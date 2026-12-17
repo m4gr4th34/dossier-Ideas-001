@@ -12,6 +12,7 @@ An Open Dossier · **Ideas-001**
 |---|---|---|---|---|
 | Idea 1 · An AI physicist with real photons in the loop | Conjecture: an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor and revises its ideas from the measured counts could deliver the first AI-conceived photonic experiment verified on hardware with no human design step. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | arlt2025, quandela2026, dalyac2026 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
+| Idea 4 · A lab economy for a basic-income currency | Conjecture: the rules of a currency that pays everyone a basic income can be tested as a real-money online game with about 100 paid participants in two weeks, and the same run can test whether LLM-simulated players predict human behaviour in an interactive economy. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 
 ## Consistency checks
@@ -25,8 +26,11 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 2 total: upside 4 + novelty 2 + data speed 5 + solo fit 3 = 14 of 20
 - [PASS] Idea 2: 255 of 1196 epoch measurements flagged as outliers is about 21%
 - [PASS] Idea 3 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
+- [PASS] Idea 4 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20
+- [PASS] Idea 4: 30 minutes at $12 an hour is a $6 reward
+- [PASS] Idea 4: 100 participants at $6 reward plus $3 average bonus, with a 42.8% fee on both, cost about $1,285
 
-**TOTAL: 7 checks · 7 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 10 checks · 10 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -52,7 +56,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 3 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 4 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -77,6 +81,14 @@ Rebuild a robotic optics laboratory as an open kit around a hobby robot arm. A g
 `Robotics, optics · proposed Thursday 17 December 2026, 13:00 PT · scores: upside 4, novelty 3, data speed 4, solo fit 4; total 15 of 20 · full chapter: idea-003.html`
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 3 is a proposal that nobody has tried. Its feasibility is claim `I3-C` in the public ledger, its novelty claim `I3-N` and its scores claim `I3-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
+### Idea 4 — A lab economy for a basic-income currency
+
+Run a proposed currency rule as a real-money online game with paid participants, after writing down what theory and LLM-simulated players predict. Laboratory economies have already shown theory failing: tokens that carried a small reward or penalty did worse than plain tokens, though theory said they should help [Camera ’20]. LLMs are reported to predict survey experiments well [Ashokkumar ’26], and a credit-like mechanism has been tested with an online panel [Elokda ’24]. We conjecture that a basic-income token can be put through the same kind of test by one person.
+
+`Experimental economics, mechanism design · proposed Thursday 17 December 2026, 14:00 PT · scores: upside 3, novelty 3, data speed 5, solo fit 4; total 15 of 20 · full chapter: idea-004.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 4 is a proposal that nobody has tried. Its feasibility is claim `I4-C` in the public ledger, its novelty claim `I4-N` and its scores claim `I4-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
@@ -107,3 +119,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **TechCrunch ’25** — Wiggers, TechCrunch (28 April 2025). Reports the SO-101 robot arm sold by Hugging Face at a base price of $100, with prices from $100 to about $500 depending on supplier, assembly and tariffs. Trade press relaying the sellers’ prices. *‘Hugging Face releases a 3D-printed robotic arm starting at $100’, https://techcrunch.com/2025/04/28/hugging-face-releases-a-3d-printed-robotic-arm-starting-at-100*
 
 - **Richtmann ’24** — Richtmann, Schmiesing, Wilken, Heine, Tranter, Anand, Osborne and Heurs (2024). Reinforcement-learning agents trained directly on a real bench reached 90% efficiency coupling laser light into an optical fibre with motorised mirrors, matching a human expert and working faster. *‘Model-free reinforcement learning with noisy actions for automated experimental control in optics’, arXiv:2405.15421, submitted 24 May 2024 (preprint)*
+
+- **Camera ’20** — Camera (2020). In laboratory economies, tokens that paid a small yield did worse than plain tokens: a positive yield led to hoarding, a negative one cut producers’ willingness to accept the token, and trade through the token collapsed in both cases although theory predicted these tokens should help. The closest precedent for testing a basic-income or holding-fee rule. *‘Introducing New Forms of Digital Money: Evidence from the Laboratory’, working paper dated 5 Aug 2020, seminar copy at https://econ.vt.edu/content/dam/econ_vt_edu/seminars/spring-2021/2-8-2021%20Gabriele%20Camera.pdf*
+
+- **Ashokkumar ’26** — Ashokkumar, Hewitt, Ghezae and Willer (2026). Across 70 preregistered US survey experiments with 469 effects and 119,330 participants, GPT-4’s predicted treatment effects correlated strongly with the real ones, about as well as pooled human forecasts, while systematically overestimating effect sizes; correlations were lower on 15 megastudies. These are text-based surveys, not interactive games. Read from the university’s publication record, not from the article. *Nature 656, 115–122 (July 2026); record at https://www.gsb.stanford.edu/faculty-research/publications/large-language-models-can-predict-results-social-science-experiments*
+
+- **Elokda ’24** — Elokda, Bolognani, Dörfler and Nax (2024). An online experiment with subjects recruited on Amazon MTurk tested a credit-like allocation mechanism called karma and found an almost Pareto improvement over random allocation, even though subjects did not follow the theoretically optimal strategy. It shows a mechanism can be tested with an online panel. *‘Dynamic Resource Allocation with Karma: An Experimental Study’, arXiv:2404.02687, doi:10.1016/j.jebo.2026.107771*

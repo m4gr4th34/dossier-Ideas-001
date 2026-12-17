@@ -1,0 +1,157 @@
+{
+ "n": 4,
+ "name": "A lab economy for a basic-income currency",
+ "field": "Experimental economics, mechanism design",
+ "slot": "Thursday 17 December 2026, 14:00 PT",
+ "scores": {
+  "upside": 3,
+  "novelty": 3,
+  "data": 5,
+  "solo": 4
+ },
+ "thesis": "Conjecture: the rules of a currency that pays everyone a basic income can be tested as a real-money online game with about 100 paid participants in two weeks, and the same run can test whether LLM-simulated players predict human behaviour in an interactive economy. Scored 15 of 20 by the AI drafter.",
+ "summary": "Run a proposed currency rule as a real-money online game with paid participants, after writing down what theory and LLM-simulated players predict. Laboratory economies have already shown theory failing: tokens that carried a small reward or penalty did worse than plain tokens, though theory said they should help [[camera2020]]. LLMs are reported to predict survey experiments well [[ashokkumar2026]], and a credit-like mechanism has been tested with an online panel [[elokda2024]]. We conjecture that a basic-income token can be put through the same kind of test by one person.",
+ "pitch": [
+  "Take the rules of a currency that pays every holder a basic income, and run them as a real-money online game. About 100 paid participants trade in small economies under different versions of the rules. Before any human plays, the predictions of theory and of LLM-simulated players are written down and time-stamped.",
+  "Mechanism design for money is usually argued on paper. This is a way to get behaviour instead of argument, in days and for the price of a laptop. It answers two questions in one run: does the rule keep the token circulating, and can simulated players stand in for real ones in an interactive economy."
+ ],
+ "pitch_punch": "A currency rule is a claim about how people will behave. People can be asked.",
+ "why_now": [
+  "Laboratory economies are an established method, and they have already embarrassed theory. In one set of experiments, tokens that paid a small reward were hoarded, tokens that carried a small penalty were refused by sellers, and in both cases trade through the token collapsed, although theory predicted that such tokens should help [[camera2020]]. A basic income paid in a token, or a fee on idle balances that funds it, is a rule of the same family. Its behaviour in human hands is expected to be just as hard to predict from theory.",
+  "The experiment no longer needs a laboratory. An online study with subjects recruited from a crowd-work panel tested a credit-like allocation mechanism and found a near-Pareto improvement over random allocation, even though the subjects did not play the theoretical optimum [[elokda2024]].",
+  "The second question is timely. A study in Nature reports that an LLM’s predicted treatment effects correlated strongly with the real effects across 70 preregistered survey experiments, about as well as pooled human forecasts, while overestimating their size, and less well on large field-style studies [[ashokkumar2026]]. Those are text-based surveys. Whether simulated players predict a repeated trading game is, to our knowledge, less tested, and this experiment would add one clean data point."
+ ],
+ "reported": "the cost estimate rests on the panel’s own price list, seen only as search-engine excerpts. Prolific’s help pages state a platform fee of 42.8% on participant rewards for corporate customers and 33.3% for academic and non-profit ones, a minimum reward of $8 an hour and a recommended $12 [[prolific2026]]. Whether the fee also applies to bonuses, and whether an independent researcher counts as corporate, was not checked. The ordinary expectation is that the real bill runs higher than a first estimate, because of pilots, dropouts and repeated sessions.",
+ "why_punch": "Theory has already lost once in the lab on exactly this kind of token.",
+ "experiment": [
+  "Days 1 to 4: build the game in an open-source experiment toolkit. Three versions are proposed: a plain token, a token with a basic income funded by new issuance, and a token with a basic income funded by a fee on idle balances. Write the preregistration, and run LLM-simulated sessions of all three to produce the predictions.",
+  "Days 5 to 7: pilot with about 20 participants to find out whether people understand the game and how many drop out.",
+  "Days 8 to 12: run about 100 participants across the three versions. The measure is the share of mutually beneficial trades that actually happen, the same kind of efficiency measure laboratory money experiments use.",
+  "Days 13 to 14: publish the human results beside the theory and the simulated predictions, whichever way they fall."
+ ],
+ "exp_punch": "The predictions are published before the people play.",
+ "breakthrough": [
+  "The result that would matter is a clear, replicable difference between the versions: a basic-income rule that visibly keeps a token circulating, or one that visibly kills it. Either would be evidence where the field has opinions. A second result, that simulated players did or did not predict the human outcome, has value whichever way it falls."
+ ],
+ "risks": [
+  "About 100 participants make only a handful of independent economies per version. The experiment is expected to be underpowered for anything but a large effect; no power calculation has been done.",
+  "Interactive online games lose participants mid-session, and one dropout can spoil a whole group.",
+  "An independent researcher has no ethics board. The study would need informed consent, no deception and minimal risk as a matter of course, and a journal may still refuse results without formal ethics review.",
+  "A stylised 30-minute game may say little about a real currency. The laboratory can refute a mechanism more convincingly than it can confirm one."
+ ],
+ "open": "that this game can be built, piloted and run by one person in two weeks, and that about 100 participants can show a difference between the rules, is a conjecture: no game has been built and no power calculation done. It is claim <span class=\"mono\">I4-C</span> in the public ledger. That no laboratory test of a token combining a basic income with a holding fee exists is claim <span class=\"mono\">I4-N</span>, true only to our knowledge after a short web search. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "A null result from a small sample would settle nothing, and the page would have to say so.",
+ "score_note": "Upside 3: evidence on one mechanism and one data point on simulated players, not a discovery. Novelty 3: the method is standard; this particular rule and the pre-registered simulated prediction are, to our knowledge, not done. Data speed 5: online panels return data within hours of launch. Solo fit 4: no hardware, but it needs careful experimental design and has no ethics board behind it.",
+ "cost": "As a first estimate, 100 participants paid $6 for a 30-minute session at $12 an hour, plus an average $3 bonus, with a 42.8% fee on both, come to about $1,285. A pilot and any repeat sessions are extra, and the estimate inherits the unverified price list.",
+ "numeric": [
+  {
+   "label": "Idea 4: 30 minutes at $12 an hour is a $6 reward",
+   "expr": "12 * 30 / 60",
+   "lo": 6,
+   "hi": 6
+  },
+  {
+   "label": "Idea 4: 100 participants at $6 reward plus $3 average bonus, with a 42.8% fee on both, cost about $1,285",
+   "expr": "100 * (6 + 3) * 1.428",
+   "lo": 1285,
+   "hi": 1286
+  }
+ ],
+ "card_cites": [
+  "camera2020",
+  "ashokkumar2026",
+  "elokda2024"
+ ],
+ "cites": {
+  "camera2020": {
+   "chip": "Camera ’20",
+   "who": "Camera (2020)",
+   "what": "In laboratory economies, tokens that paid a small yield did worse than plain tokens: a positive yield led to hoarding, a negative one cut producers’ willingness to accept the token, and trade through the token collapsed in both cases although theory predicted these tokens should help. The closest precedent for testing a basic-income or holding-fee rule.",
+   "src": "‘Introducing New Forms of Digital Money: Evidence from the Laboratory’, working paper dated 5 Aug 2020, seminar copy at https://econ.vt.edu/content/dam/econ_vt_edu/seminars/spring-2021/2-8-2021%20Gabriele%20Camera.pdf",
+   "kind": "paper",
+   "read": "page"
+  },
+  "ashokkumar2026": {
+   "chip": "Ashokkumar ’26",
+   "who": "Ashokkumar, Hewitt, Ghezae and Willer (2026)",
+   "what": "Across 70 preregistered US survey experiments with 469 effects and 119,330 participants, GPT-4’s predicted treatment effects correlated strongly with the real ones, about as well as pooled human forecasts, while systematically overestimating effect sizes; correlations were lower on 15 megastudies. These are text-based surveys, not interactive games. Read from the university’s publication record, not from the article.",
+   "src": "Nature 656, 115–122 (July 2026); record at https://www.gsb.stanford.edu/faculty-research/publications/large-language-models-can-predict-results-social-science-experiments",
+   "kind": "paper",
+   "read": "page"
+  },
+  "elokda2024": {
+   "chip": "Elokda ’24",
+   "who": "Elokda, Bolognani, Dörfler and Nax (2024)",
+   "what": "An online experiment with subjects recruited on Amazon MTurk tested a credit-like allocation mechanism called karma and found an almost Pareto improvement over random allocation, even though subjects did not follow the theoretically optimal strategy. It shows a mechanism can be tested with an online panel.",
+   "src": "‘Dynamic Resource Allocation with Karma: An Experimental Study’, arXiv:2404.02687, doi:10.1016/j.jebo.2026.107771",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "prolific2026": {
+   "chip": "Prolific ’26",
+   "who": "Prolific (vendor help pages, December 2026)",
+   "what": "The panel’s own price list: participant rewards plus a platform fee of 42.8% for corporate customers or 33.3% for academic and non-profit ones, a minimum reward of $8 an hour and a recommended $12. Seen only as search-engine excerpts of the help pages.",
+   "src": "Prolific researcher help, https://researcher-help.prolific.com/en/articles/445239-what-is-your-pricing",
+   "kind": "vendor",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I4-C",
+   "Idea 4 conjecture: a basic-income currency rule can be built as an online game, piloted and run with about 100 paid participants by one person in two weeks, and can show a difference between rule versions",
+   "EST",
+   "none; untested proposal drafted by AI; no power calculation",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I4-N",
+   "No laboratory or online experiment on a token combining a basic income with a holding fee was found; tests of LLM-simulated players against a pre-registered interactive economy appear scarce",
+   "NOVEL",
+   "prior-art web search 2026-12-17 (AI, 3 queries)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I4-E",
+   "Idea 4 scores: upside 3, novelty 3, data speed 5, solo fit 4",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I4-S1",
+   "In laboratory economies, yield-bearing tokens (positive or negative) performed worse than plain tokens and monetary trade collapsed, against theory (Camera, working paper, 5 Aug 2020)",
+   "CITE",
+   "working-paper PDF fetched once by an automated reader, 2026-12-17; no person opened it; publication status not checked",
+   "VERIFIED"
+  ],
+  [
+   "I4-S2",
+   "GPT-4 predictions correlated strongly with real treatment effects across 70 preregistered survey experiments (469 effects), overestimated effect sizes, and did less well on 15 megastudies (Ashokkumar et al., Nature 656, 115, 2026)",
+   "CITE",
+   "university publication record fetched once by an automated reader, 2026-12-17 (stored copy); the article itself was not opened",
+   "VERIFIED"
+  ],
+  [
+   "I4-S3",
+   "Karma, a credit-like mechanism, was tested online with MTurk subjects and gave an almost Pareto improvement over random allocation (Elokda et al., arXiv:2404.02687)",
+   "CITE",
+   "abstract page fetched once by an automated reader, 2026-12-17 (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I4-S4",
+   "Prolific charges a platform fee of 42.8% (corporate) or 33.3% (academic) on participant rewards, with a minimum of $8 an hour and $12 recommended",
+   "REPORTED",
+   "search-engine excerpts of the vendor's help pages only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I4-N1",
+   "12 * 30 / 60 = 6 and 100 * (6 + 3) * 1.428 is about 1,285",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ]
+ ]
+}
