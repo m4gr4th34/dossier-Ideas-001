@@ -16,9 +16,10 @@
 | Rank | Idea | Field | Total | Chapter |
 | --- | --- | --- | --- | --- |
 | 1 | Idea 1 — An AI physicist with real photons in the loop | Quantum optics, AI | 16 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-001.html) |
-| 2 | Idea 3 — A few-hundred-dollar robot arm that builds and aligns optics experiments | Robotics, optics | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-003.html) |
-| 3 | Idea 4 — A lab economy for a basic-income currency | Experimental economics, mechanism design | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-004.html) |
-| 4 | Idea 2 — A hunt for dark compact objects in Gaia’s star tracks | Astrophysics, dark matter | 14 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-002.html) |
+| 2 | Idea 5 — Graded by the sky: a fresh data release as a blind exam for AI hypotheses | AI for research, astronomy data | 16 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-005.html) |
+| 3 | Idea 3 — A few-hundred-dollar robot arm that builds and aligns optics experiments | Robotics, optics | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-003.html) |
+| 4 | Idea 4 — A lab economy for a basic-income currency | Experimental economics, mechanism design | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-004.html) |
+| 5 | Idea 2 — A hunt for dark compact objects in Gaia’s star tracks | Astrophysics, dark matter | 14 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-002.html) |
 <!-- IDEAS:END -->
 
 **Chapters are separate, living pages (author's direction, 2026-12-17).** Chapter 1, the list, is `index.html`. Each idea is its own chapter, `idea-NNN.html`, generated from `ideas/idea-NNN.json` by `tools/build_ideas.py` (see `tools/README.md`).

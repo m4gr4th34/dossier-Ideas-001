@@ -11,6 +11,7 @@ An Open Dossier · **Ideas-001**
 | Avenue | Thesis | Status | Forecast | Sources |
 |---|---|---|---|---|
 | Idea 1 · An AI physicist with real photons in the loop | Conjecture: an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor and revises its ideas from the measured counts could deliver the first AI-conceived photonic experiment verified on hardware with no human design step. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | arlt2025, quandela2026, dalyac2026 |
+| Idea 5 · Graded by the sky: a fresh data release as a blind exam for AI hypotheses | Conjecture: a large data release that postdates a model’s training can serve as a blind exam for its scientific judgment. The model writes falsifiable statements about the new data with a probability on each, a script tests them against the archive, and the result is a calibration curve graded by measurements instead of by papers or by other models. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | sehwag2026, agarwal2025, gaiadr4 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | Conjecture: the rules of a currency that pays everyone a basic income can be tested as a real-money online game with about 100 paid participants in two weeks, and the same run can test whether LLM-simulated players predict human behaviour in an interactive economy. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
@@ -29,8 +30,9 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 4 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20
 - [PASS] Idea 4: 30 minutes at $12 an hour is a $6 reward
 - [PASS] Idea 4: 100 participants at $6 reward plus $3 average bonus, with a 42.8% fee on both, cost about $1,285
+- [PASS] Idea 5 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
 
-**TOTAL: 10 checks · 10 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 11 checks · 11 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -56,7 +58,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 4 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 5 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -89,6 +91,14 @@ Run a proposed currency rule as a real-money online game with paid participants,
 `Experimental economics, mechanism design · proposed Thursday 17 December 2026, 14:00 PT · scores: upside 3, novelty 3, data speed 5, solo fit 4; total 15 of 20 · full chapter: idea-004.html`
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 4 is a proposal that nobody has tried. Its feasibility is claim `I4-C` in the public ledger, its novelty claim `I4-N` and its scores claim `I4-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
+### Idea 5 — Graded by the sky: a fresh data release as a blind exam for AI hypotheses
+
+Use a data release the model has never seen as an exam. A model whose training ended before the release writes falsifiable statements about the new data, each with a probability, and a script tests every one against the archive. Models are reported to have little idea when their scientific predictions are reliable [Sehwag ’26], and the systems that generate and test hypotheses on data score surprise against the model’s own beliefs [Agarwal ’25]. The fourth Gaia release, public since this month, supplies billions of measurements no earlier model has seen [Gaia DR4 ’26]. We conjecture that this yields a calibration curve for AI hypotheses graded by nature.
+
+`AI for research, astronomy data · proposed Thursday 17 December 2026, 15:00 PT · scores: upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20 · full chapter: idea-005.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 5 is a proposal that nobody has tried. Its feasibility is claim `I5-C` in the public ledger, its novelty claim `I5-N` and its scores claim `I5-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
@@ -125,3 +135,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Ashokkumar ’26** — Ashokkumar, Hewitt, Ghezae and Willer (2026). Across 70 preregistered US survey experiments with 469 effects and 119,330 participants, GPT-4’s predicted treatment effects correlated strongly with the real ones, about as well as pooled human forecasts, while systematically overestimating effect sizes; correlations were lower on 15 megastudies. These are text-based surveys, not interactive games. Read from the university’s publication record, not from the article. *Nature 656, 115–122 (July 2026); record at https://www.gsb.stanford.edu/faculty-research/publications/large-language-models-can-predict-results-social-science-experiments*
 
 - **Elokda ’24** — Elokda, Bolognani, Dörfler and Nax (2024). An online experiment with subjects recruited on Amazon MTurk tested a credit-like allocation mechanism called karma and found an almost Pareto improvement over random allocation, even though subjects did not follow the theoretically optimal strategy. It shows a mechanism can be tested with an online panel. *‘Dynamic Resource Allocation with Karma: An Experimental Study’, arXiv:2404.02687, doi:10.1016/j.jebo.2026.107771*
+
+- **Sehwag ’26** — Sehwag, Lau, Oskouie, Shabihi et al. (2026). A benchmark of 405 outcome-prediction tasks from recent empirical studies in physics, biology and chemistry. Models scored 14 to 26% and human experts about 20%; model accuracy stayed near 20% whatever confidence the model stated, while human experts’ accuracy rose from about 5% to about 80% with their confidence. The gap this idea targets: models do not know when their scientific predictions are reliable. *‘SciPredict: Can LLMs Predict the Outcomes of Scientific Experiments in Natural Sciences?’, arXiv:2604.10718, submitted 12 Apr 2026 (preprint)*
+
+- **Agarwal ’25** — Agarwal, Majumder, Adamson, Chakravorty et al. (2025). A system that generates hypotheses about datasets, tests them by running code, and searches for the ones that most shift the LLM’s own belief, across 21 real-world datasets; about two-thirds of its discoveries also surprised domain experts. Its abstract does not address whether the data postdate model training or whether the model’s prior beliefs are calibrated against truth. *‘AutoDiscovery: Open-ended Scientific Discovery via Bayesian Surprise’, arXiv:2507.00310, submitted 30 Jun 2025*
+
+- **Gaia DR4 ’26** — Gaia Collaboration: Brown, Vallenari, Sahlmann, de Bruijne et al. (2026). The release paper for Gaia Data Release 4: 2.8 billion sources from the first 66 months of the survey, with all astrometric, photometric and spectroscopic time series. Here it is the exam paper: a very large body of measurements that models trained before its release have not seen. *‘Gaia Data Release 4: Content and Properties’, arXiv:2612.06191 (2026)*

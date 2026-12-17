@@ -166,7 +166,9 @@ def idea_source(d, ideas):
     if d.get("rejected"):
         b.append('<h2><span class="num">%02d</span>WHAT WAS REJECTED ON THE WAY</h2>' % n)
         b += [P(t) for t in d["rejected"]]
-        b.append(punch("The rejected idea is kept on the page, because it explains the choice."))
+        b.append(punch("The rejected ideas are kept on the page, because they explain the choice."
+                       if len(d["rejected"]) > 1 else
+                       "The rejected idea is kept on the page, because it explains the choice."))
         n += 1
     b.append('<h2><span class="num">%02d</span>THE SCORE, AND THE COST</h2>' % n)
     b.append("<p>The drafter scored this idea <b>%s</b>. These are judgments by the AI system that wrote the page, claim "
@@ -390,7 +392,9 @@ def dossier_source(ideas):
                 'opinion. Closes when a referee pass is run and its findings are published here.</div>\n  </details>\n\n'
                 '  <details class="finding">\n    <summary><span class="tag open">OPEN</span>The scores have no calibration</summary>\n'
                 '    <div class="body">The four scores per idea are one system’s quick judgments on a five-point scale, with no second '
-                'scorer and no rubric beyond a sentence each. Differences of one or two points between ideas mean little. Ledger claim '
+                'scorer and no rubric beyond a sentence each. Differences of one or two points between ideas mean little. There is published reason for doubt: in one '
+                'study, LLM-judged novelty was negatively correlated (rho = -0.29) with whether an idea matched later published work '
+                '(Jiang, HindSight, arXiv:2603.15164; abstract read once by an automated reader). Ledger claim '
                 'G2. Closes if the author signs or replaces the scores, or if a second independent scoring is published beside them.</div>\n  </details>\n\n'
                 '  <details class="finding">\n    <summary><span class="tag open">OPEN</span>Some facts rest on excerpts or on sellers’ pages</summary>\n'
                 '    <div class="body">Sources marked FLAGGED in the table above were seen only as search-engine excerpts, and the '

@@ -13,6 +13,18 @@
    ]
   },
   {
+   "name": "Idea 5 · Graded by the sky: a fresh data release as a blind exam for AI hypotheses",
+   "thesis": "Conjecture: a large data release that postdates a model’s training can serve as a blind exam for its scientific judgment. The model writes falsifiable statements about the new data with a probability on each, a script tests them against the archive, and the result is a calibration curve graded by measurements instead of by papers or by other models. Scored 16 of 20 by the AI drafter.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "sehwag2026",
+    "agarwal2025",
+    "gaiadr4"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -97,6 +109,12 @@
     "expr": "100 * (6 + 3) * 1.428",
     "lo": 1285,
     "hi": 1286
+   },
+   {
+    "label": "Idea 5 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20",
+    "expr": "4 + 3 + 5 + 4",
+    "lo": 16,
+    "hi": 16
    }
   ]
  }
