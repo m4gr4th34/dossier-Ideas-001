@@ -1,6 +1,6 @@
-# @@TITLE@@
+# The 72-Hour Idea Sprint
 
-> @@ABSTRACT@@.
+> Chapter 1 — the list.
 
 ## Working draft
 

@@ -1,0 +1,148 @@
+{
+ "n": 1,
+ "name": "An AI physicist with real photons in the loop",
+ "field": "Quantum optics, AI",
+ "slot": "Thursday 17 December 2026, 11:00 PT",
+ "scores": {
+  "upside": 3,
+  "novelty": 3,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "Conjecture: an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor and revises its ideas from the measured counts could deliver the first AI-conceived photonic experiment verified on hardware with no human design step. Scored 16 of 20 by the AI drafter.",
+ "summary": "Build an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor, and revises its ideas from the measured counts. An LLM agent that proposes such experiments already exists, but its abstract reports no laboratory run [[arlt2025]]. A photonic processor with 12 photons in 24 modes is, by its maker’s account, open to cloud users now [[quandela2026]], and agents have already driven cloud hardware of another kind [[dalyac2026]]. We conjecture the pieces can be joined by one person in two weeks.",
+ "pitch": [
+  "Build an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor, and revises its ideas from the measured counts. The goal is the first AI-conceived photonic experiment verified on hardware with no human design step.",
+  "The idea answers a complaint that applies to most desk research: without a stream of measurements, a research programme drifts toward philosophy. Here the measurements are single-photon counts from a real machine, and they are expected to come back within hours of a proposal."
+ ],
+ "pitch_punch": "The agent does not stop at a design. It is told what the photons did.",
+ "why_now": [
+  "The proposing half exists. A group led by Mario Krenn describes AI-Mandel, an LLM agent that forms quantum-physics ideas from the literature and turns them into experiment designs with a specialised design tool [[arlt2025]]. Its abstract reports ideas and follow-up papers. It reports no laboratory run.",
+  "The running half exists on other hardware. An agent workflow has taken published protocols through to runs on two cloud neutral-atom processors, with human experts catching its errors [[dalyac2026]], and agents have planned and run calibration experiments on a superconducting processor for hours [[cao2024]]. In the search made for this idea, no equivalent on a photonic processor turned up."
+ ],
+ "reported": "the hardware access this idea depends on is known only from the sellers. Quandela’s cloud page lists Belenos, 12 photons in 24 modes, as available now on a freemium plan with time-based pricing for heavier use [[quandela2026]]. OVHcloud lists the same machine with immediate availability, billed per second [[ovh2026]]. Neither page gives the free allowance, the price, the photon loss or the queue time, and no independent user report was read. The ordinary reading is that a vendor page describes the best case: the machine may be offline, slow or lossy on a given day.",
+ "why_punch": "One group has the ideas and no photons. One company has the photons and sells access by the second.",
+ "experiment": [
+  "Days 1 to 2: run two-photon and three-photon interference on the processor. This measures how alike the photons are and how many are lost, and it fixes the noise model that every later prediction uses. It is also the first real data.",
+  "Days 3 to 7: build the loop. The agent proposes an interferometer, simulates it with the measured noise in the maker’s open-source simulator, runs it on the machine, and compares the counts with its prediction.",
+  "Days 8 to 14: point the loop at one target. Two candidates are a scheme that heralds an entangled state more often than published schemes do, and a multi-photon interference pattern that is not in the literature."
+ ],
+ "exp_punch": "Two days to the first counts, two weeks to the first experiment no person designed.",
+ "breakthrough": [
+  "The result that would matter is a hardware-verified effect or scheme that is absent from the literature, found and confirmed by the loop alone. The loop is also a product in its own right: an open-source AI experimentalist for any photonic cloud processor."
+ ],
+ "risks": [
+  "The design tool behind AI-Mandel is built around photon-pair sources. The cloud machine feeds single photons into a programmable interferometer, so the search is expected to need rebuilding for that hardware. This is the drafter’s assessment from general knowledge of the two systems, not a sourced fact.",
+  "Photon loss makes events with many photons rare, so the interesting designs may need more machine time than a free plan gives.",
+  "This is the obvious next step for the group that built the agent and for the company that built the machine. The window may be short."
+ ],
+ "open": "that this loop can be built by one person in two weeks, and that it can find anything new, is a conjecture. Nobody has tried it here. It is claim <span class=\"mono\">I1-C</span> in the public ledger. The statement that no photonic equivalent exists is claim <span class=\"mono\">I1-N</span>: it rests on one afternoon’s web search by an AI and is true only to our knowledge. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "It could fail on loss, on cost, or by being scooped. All three would show up in the first week.",
+ "score_note": "Upside 3: a first of its kind, but a demonstration more than a discovery unless the loop finds something. Novelty 3: the parts are published and the combination is obvious. Data speed 5: counts are expected within days. Solo fit 5: it needs an account, a laptop and no laboratory.",
+ "cost": "A Quandela Cloud account and the maker’s open-source simulator. The budget is not known until the price list is read.",
+ "card_cites": [
+  "arlt2025",
+  "quandela2026",
+  "dalyac2026"
+ ],
+ "cites": {
+  "arlt2025": {
+   "chip": "Arlt ’25",
+   "who": "Arlt, Gu and Krenn (2025)",
+   "what": "Describes AI-Mandel, an LLM agent that forms quantum-physics ideas from the literature and turns them into experiment designs with a domain-specific design tool. Its abstract reports ideas and follow-up papers but no laboratory run, which is the gap this idea aims at.",
+   "src": "‘Towards autonomous quantum physics research using LLM agents with access to intelligent tools’, arXiv:2511.11752, submitted 13 Nov 2025 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "quandela2026": {
+   "chip": "Quandela ’26",
+   "who": "Quandela (vendor page, read December 2026)",
+   "what": "The company’s cloud page lists Belenos, 12 photons in 24 modes, as available now on a freemium plan with time-based pricing, and lists two more machines as coming in early 2027. A vendor’s own description; the page gives no free allowance and no prices.",
+   "src": "Quandela Cloud product page, https://www.quandela.com/cloud",
+   "kind": "vendor",
+   "read": "page"
+  },
+  "ovh2026": {
+   "chip": "OVHcloud ’26",
+   "who": "OVHcloud (vendor page, read December 2026)",
+   "what": "Lists Quandela Belenos as a 12-qubit photonic processor with immediate availability, billed per second of processor runtime. A reseller’s own description.",
+   "src": "OVHcloud QPU as a Service page, https://www.ovhcloud.com/en-gb/public-cloud/qpu/",
+   "kind": "vendor",
+   "read": "page"
+  },
+  "dalyac2026": {
+   "chip": "Dalyac ’26",
+   "who": "Dalyac, Dauphin, Henriet and Jurczak (2026)",
+   "what": "An LLM agent workflow took published protocols through to runs on two of Pasqal’s cloud neutral-atom processors, with human experts catching the agent’s errors. It shows the agent-to-hardware loop exists on another platform.",
+   "src": "‘Lowering the implementation barrier of neutral-atom quantum computing with agentic workflows’, arXiv:2607.25834, dated 28 Jul 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "cao2024": {
+   "chip": "Cao ’24",
+   "who": "Cao, Zhang, Alghadeer, Fasciati et al. (2024)",
+   "what": "LLM-based agents planned and ran calibration and characterisation experiments on a superconducting quantum processor for hours, preparing entangled states at about the level human scientists reached.",
+   "src": "‘Agents for self-driving laboratories applied to quantum computing’, arXiv:2412.07978, submitted 10 Dec 2024; doi:10.1016/j.patter.2025.101372",
+   "kind": "paper",
+   "read": "abstract"
+  }
+ },
+ "ledger": [
+  [
+   "I1-C",
+   "Idea 1 conjecture: an agent that proposes photonic experiments, runs them on a cloud photonic processor and revises from the counts can be built by one person in two weeks and can find a result absent from the literature",
+   "EST",
+   "none; untested proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I1-N",
+   "No published agent-in-the-loop system on a photonic cloud processor was found",
+   "NOVEL",
+   "prior-art web search 2026-12-17 (AI, about 8 queries)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I1-E",
+   "Idea 1 scores: upside 3, novelty 3, data speed 5, solo fit 5",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I1-S1",
+   "AI-Mandel is an LLM agent that generates quantum-physics ideas and experiment designs; its abstract reports no laboratory run (Arlt, Gu, Krenn, arXiv:2511.11752)",
+   "CITE",
+   "abstract page fetched once by an automated reader, 2026-12-17 (stored copy); preprint, not peer-reviewed; no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I1-S2",
+   "Quandela lists Belenos (12 photons, 24 modes) as available now on a freemium cloud plan; OVHcloud lists it with per-second billing",
+   "REPORTED",
+   "vendor pages fetched once by an automated reader, 2026-12-17; vendors' own claims",
+   "REPORTED"
+  ],
+  [
+   "I1-S3",
+   "An LLM agent workflow ran protocols on two Pasqal cloud neutral-atom processors with human experts catching errors (Dalyac et al., arXiv:2607.25834)",
+   "CITE",
+   "abstract page fetched once by an automated reader, 2026-12-17 (stored copy); preprint, not peer-reviewed; no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I1-S4",
+   "LLM agents planned and ran experiments on a superconducting processor for hours (Cao et al., arXiv:2412.07978)",
+   "CITE",
+   "abstract page fetched once by an automated reader, 2026-12-17 (stored copy); preprint, not peer-reviewed; no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I1-A",
+   "The AI-Mandel design tool assumes photon-pair sources and would need rebuilding for single-photon interferometer hardware",
+   "EST",
+   "none; drafter's assessment from general knowledge, no source read",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

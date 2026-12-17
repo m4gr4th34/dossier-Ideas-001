@@ -1,5 +1,5 @@
 <!--edition
-eyebrow: An Open Dossier · <b>NNN</b>
+eyebrow: An Open Dossier · <b>Ideas-001</b>
 title: The lineage
 byline: Every chapter of this dossier — each a sealed, DOI'd release, readable in full. The work as it grew.
 active: lineage.html
@@ -48,7 +48,29 @@ chrome: index
 <!--/slot:head_extra-->
 <!--slot:body-->
 <main>
-  <p class="intro">The timeline reads oldest to newest — Chapter 1 first, each a sealed, DOI-bearing release. The working draft is the living frontier at the foot of the list: the current editions, which become the next chapter when sealed.</p>
+  <p class="intro">This dossier is written one chapter at a time, and each chapter is its own page. Chapter 1 is the list; every later chapter is one idea from a 72-hour sprint that began on 17 December 2026, one idea an hour. By the author’s direction the chapters are living pages: none is sealed and none carries a DOI. All of them are working drafts produced by an AI system and not yet reviewed by the author. Every change is in the repository’s history.</p>
+  <ol class="lineage" id="living">
+    <li>
+      <div class="ch-title">The list<span class="ch-draft-badge">living page · no DOI</span></div>
+      <p class="ch-summary">Chapter 1. Why the sprint exists, how an idea is built and scored, and every idea so far in a paragraph each. Carries the idea landscape and the console that recomputes each score total.</p>
+      <div class="ch-meta"><a class="ch-read" href="index.html">Read Chapter 1 →</a></div>
+    </li>
+    <li>
+      <div class="ch-title">Idea 1 — An AI physicist with real photons in the loop<span class="ch-draft-badge">living page · no DOI · 16 of 20</span></div>
+      <p class="ch-summary">Build an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor, and revises its ideas from the measured counts. The goal is the first AI-conceived photonic experiment verified on hardware with no human design step. Proposed Thursday 17 December 2026, 11:00 PT. A conjecture nobody has tried; not reviewed.</p>
+      <div class="ch-meta"><a class="ch-read" href="idea-001.html">Read Idea 1 →</a></div>
+    </li>
+    <li>
+      <div class="ch-title">Idea 2 — A hunt for dark compact objects in Gaia’s star tracks<span class="ch-draft-badge">living page · no DOI · 14 of 20</span></div>
+      <p class="ch-summary">Search the newly public Gaia star-position time series for blips: brief bends in a star’s apparent path caused by an unseen massive object passing in front of it. One confirmed blip would be an isolated dark object, possibly a black hole. A clean null result would limit how much of the dark matter can be made of compact objects. Proposed Thursday 17 December 2026, 12:00 PT. A conjecture nobody has tried; not reviewed.</p>
+      <div class="ch-meta"><a class="ch-read" href="idea-002.html">Read Idea 2 →</a></div>
+    </li>
+    <li>
+      <div class="ch-title">Idea 3 — A few-hundred-dollar robot arm that builds and aligns optics experiments<span class="ch-draft-badge">living page · no DOI · 15 of 20</span></div>
+      <p class="ch-summary">Rebuild a robotic optics laboratory as an open kit around a hobby robot arm that is reported to cost a few hundred dollars. The arm places optics on magnetic bases, and motorised mirror mounts finish the alignment from camera and photodiode feedback. Proposed Thursday 17 December 2026, 13:00 PT. A conjecture nobody has tried; not reviewed.</p>
+      <div class="ch-meta"><a class="ch-read" href="idea-003.html">Read Idea 3 →</a></div>
+    </li>
+  </ol>
   <ol class="lineage" id="lineage"></ol>
 </main>
 <!--/slot:body-->
@@ -183,7 +205,7 @@ chrome: index
     p.className = 'lineage-loaderr';
     p.appendChild(document.createTextNode('Sealed chapters couldn’t be loaded here — '));
     var a = document.createElement('a');
-    a.href = 'https://github.com/YOURUSER/YOURREPO/releases';
+    a.href = 'https://github.com/m4gr4th34/dossier-Ideas-001/releases';
     a.target = '_blank'; a.rel = 'noopener';
     a.textContent = 'view releases on the repository →';
     p.appendChild(a);

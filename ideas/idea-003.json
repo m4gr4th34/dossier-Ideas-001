@@ -1,0 +1,148 @@
+{
+ "n": 3,
+ "name": "A few-hundred-dollar robot arm that builds and aligns optics experiments",
+ "field": "Robotics, optics",
+ "slot": "Thursday 17 December 2026, 13:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 4,
+  "solo": 4
+ },
+ "thesis": "Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter.",
+ "summary": "Rebuild a robotic optics laboratory as an open kit around a hobby robot arm. A group at MIT has shown a robot assembling and aligning a tabletop laser cavity from scattered parts [[choi2026]]. An open robot arm is reported to sell for $100 to about $500 [[wiggers2025]], and fine alignment on motorised mirrors has been learned on a real bench to the level of a human expert [[richtmann2024]]. We conjecture that the cheap arm can do the coarse placing and leave the fine work to motors and feedback.",
+ "pitch": [
+  "Rebuild a robotic optics laboratory as an open kit around a hobby robot arm that is reported to cost a few hundred dollars. The arm places optics on magnetic bases, and motorised mirror mounts finish the alignment from camera and photodiode feedback.",
+  "If it works, the result is a bench at home that can produce optical measurements around the clock, and a kit other people can copy. It would also give an experiment-proposing agent a bench of its own."
+ ],
+ "pitch_punch": "The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone.",
+ "why_now": [
+  "The expensive version works. A group at MIT reports a robotic system that built a tabletop laser cavity from randomly placed components, aligned it, and recovered by itself when knocked out of alignment [[choi2026]]. Their earlier platform turned a user’s goal into an optical layout, assembled it with a robot arm and computer vision, and aligned it to micrometre precision with a tool the robot carries [[uddin2025]].",
+  "Fine alignment does not need a fine arm. Reinforcement-learning agents trained directly on a real bench reached 90% efficiency coupling laser light into an optical fibre using motorised mirrors, matching a human expert and working faster [[richtmann2024]]. That suggests a division of labour: the arm does placement to within a millimetre or so, and cheap motors with feedback do the rest."
+ ],
+ "reported": "what is known here about the hardware on both sides comes from press. An MIT press-office article describes the laboratory as built around an arm with seven joints, with components in coded housings on magnetic bases [[mit2026]]; it was read only as a search-engine excerpt and no price was seen. TechCrunch reports the open SO-101 arm sold by Hugging Face at a base price of $100, and $100 to about $500 depending on supplier and assembly [[wiggers2025]]. No measurement of the cheap arm’s placement repeatability was found. The ordinary expectation is that a hobby arm with toy-grade servos is far less repeatable than a research arm, and that is the first thing this idea has to measure.",
+ "why_punch": "The proof exists on a research robot. The question is how much of it survives on a toy.",
+ "experiment": [
+  "Days 1 to 4: order the arm, a visible laser module below one milliwatt, two motorised mirror mounts and a webcam, and print housings with magnetic bases.",
+  "Days 5 to 9: measure the arm’s placement repeatability with the laser itself, as the position of the spot on the camera over 50 pick-and-place cycles. This first dataset decides the design: it says how much correction the motorised mounts must supply.",
+  "Days 10 to 14: have the arm build a Michelson interferometer and align it until fringes appear. Log the success rate, the time taken and the fringe visibility."
+ ],
+ "exp_punch": "The first measurement is of the robot, not of the light.",
+ "breakthrough": [
+  "The result that would matter is an optics experiment assembled and aligned from start to finish by hardware that any laboratory or hobbyist can afford, with the design published. It would turn a demonstration from one well-funded group into something that can be copied."
+ ],
+ "risks": [
+  "Hobby servos may be too imprecise even for coarse placement. The arm’s repeatability is not known, which is why it is measured first.",
+  "The MIT group could release a low-cost version themselves.",
+  "Motorised mirror mounts may cost more than the arm. The full bill of materials has not been priced."
+ ],
+ "open": "that a hobby arm plus motorised mounts can assemble and align an interferometer at all is a conjecture: nothing has been bought or measured. It is claim <span class=\"mono\">I3-C</span> in the public ledger. That no low-cost open version of a robotic optics bench exists is claim <span class=\"mono\">I3-N</span>, true only to our knowledge after a short web search. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "If the arm cannot put a mirror down in the same place twice, the idea ends on day nine, cheaply.",
+ "score_note": "Upside 4: a copyable self-driving optics bench is a tool and a product. Novelty 3: the concept is demonstrated; the low-cost open version is, to our knowledge, not. Data speed 4: parts take days to arrive, then data is immediate. Solo fit 4: it needs optics experience and a bench, not a laboratory.",
+ "cost": "The target is under $1,500 for everything, which is a guess until the parts are priced. A visible laser below one milliwatt keeps the bench eye-safe.",
+ "card_cites": [
+  "choi2026",
+  "wiggers2025",
+  "richtmann2024"
+ ],
+ "cites": {
+  "choi2026": {
+   "chip": "Choi ’26",
+   "who": "Choi, Vaidya, Silva, Uddin, Shuvo, Choudhary and Soljačić (2026)",
+   "what": "A robotic system built a tabletop laser cavity from randomly placed components and aligned it, including beam centring, resonator alignment and mode selection, and recovered by itself from induced misalignment. The abstract page does not say which robot arm is used.",
+   "src": "‘A Framework for Closed-Loop Robotic Assembly, Alignment and Self-Recovery of Precision Optical Systems’, arXiv:2603.21496 (2026, preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "uddin2025": {
+   "chip": "Uddin ’25",
+   "who": "Uddin, Vaidya, Choudhary, Chen, Salib, Huang, Englund and Soljačić (2025)",
+   "what": "A platform in which generative AI turns a user’s goal into a free-space optical layout, a robot arm with computer vision assembles it, and a robot-deployable tool aligns it to micrometre precision before automated measurements are run.",
+   "src": "‘AI-Driven Robotics for Optics’, arXiv:2505.17985, submitted 8 May 2025 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "mit2026": {
+   "chip": "MIT News ’26",
+   "who": "MIT News (17 September 2026, university press office)",
+   "what": "Describes the MIT robotic optics laboratory as built around an arm with seven joints, with components in coded housings on magnetic bases. Read here only as a search-engine excerpt: the article could not be opened, and no price appears in the part seen.",
+   "src": "‘Robotic lab runs optics experiments on demand’, https://news.mit.edu/2026/robotic-lab-runs-optics-experiments-on-demand-0917",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "wiggers2025": {
+   "chip": "TechCrunch ’25",
+   "who": "Wiggers, TechCrunch (28 April 2025)",
+   "what": "Reports the SO-101 robot arm sold by Hugging Face at a base price of $100, with prices from $100 to about $500 depending on supplier, assembly and tariffs. Trade press relaying the sellers’ prices.",
+   "src": "‘Hugging Face releases a 3D-printed robotic arm starting at $100’, https://techcrunch.com/2025/04/28/hugging-face-releases-a-3d-printed-robotic-arm-starting-at-100",
+   "kind": "press",
+   "read": "page"
+  },
+  "richtmann2024": {
+   "chip": "Richtmann ’24",
+   "who": "Richtmann, Schmiesing, Wilken, Heine, Tranter, Anand, Osborne and Heurs (2024)",
+   "what": "Reinforcement-learning agents trained directly on a real bench reached 90% efficiency coupling laser light into an optical fibre with motorised mirrors, matching a human expert and working faster.",
+   "src": "‘Model-free reinforcement learning with noisy actions for automated experimental control in optics’, arXiv:2405.15421, submitted 24 May 2024 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  }
+ },
+ "ledger": [
+  [
+   "I3-C",
+   "Idea 3 conjecture: a hobby robot arm plus motorised mirror mounts can assemble and align a Michelson interferometer, and the first repeatability data can be taken within two weeks",
+   "EST",
+   "none; untested proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I3-N",
+   "No low-cost open version of a robotic optics-assembly bench was found",
+   "NOVEL",
+   "prior-art web search 2026-12-17 (AI, 3 queries)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I3-E",
+   "Idea 3 scores: upside 4, novelty 3, data speed 4, solo fit 4",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I3-S1",
+   "A robotic system autonomously built and aligned a tabletop laser cavity from randomly placed components and recovered from misalignment (Choi et al., arXiv:2603.21496)",
+   "CITE",
+   "abstract page fetched once by an automated reader, 2026-12-17 (stored copy); preprint, not peer-reviewed; no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I3-S2",
+   "OptoMate: AI-designed optical layouts assembled by a robot arm and aligned to micrometre precision (Uddin et al., arXiv:2505.17985)",
+   "CITE",
+   "abstract page fetched once by an automated reader, 2026-12-17 (stored copy); preprint, not peer-reviewed; no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I3-S3",
+   "The MIT laboratory uses an arm with seven joints and components in coded housings on magnetic bases (MIT News, 17 Sep 2026)",
+   "REPORTED",
+   "search-engine excerpt only; the article could not be opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I3-S4",
+   "The SO-101 arm sells at a base price of $100, and $100 to about $500 depending on supplier (TechCrunch, 28 Apr 2025)",
+   "REPORTED",
+   "article fetched once by an automated reader (stored copy); trade press relaying sellers' prices",
+   "REPORTED"
+  ],
+  [
+   "I3-S5",
+   "RL agents reached 90% fibre-coupling efficiency on a real bench with motorised mirrors, matching a human expert (Richtmann et al., arXiv:2405.15421)",
+   "CITE",
+   "abstract page fetched once by an automated reader, 2026-12-17 (stored copy); preprint, not peer-reviewed; no person opened it",
+   "VERIFIED"
+  ]
+ ]
+}

@@ -1,0 +1,468 @@
+#!/usr/bin/env python3
+"""build_ideas.py — DOSSIER-LOCAL generator for Dossier Ideas-001 (the 72-hour idea sprint).
+
+Single source: ideas/idea-NNN.json (one file per idea). From those files this script WRITES:
+
+  editions/idea-NNN.source.html   one chapter page per idea
+  editions/index.source.html      Chapter 1, the list (static prose lives in this script)
+  editions/lineage.source.html    the <main> block: the list of chapters with links
+  editions/dossier.source.html    body + citation table of the audit trail
+  avenues.json                    one landscape card per idea + the numeric checks
+  claim_ledger.csv                global rows + every idea's rows
+  README.md                       the block between the IDEAS markers
+
+It renders nothing. After running it, run the gates listed in tools/README.md.
+Stdlib only. Fail loud: a malformed idea file stops the build.
+"""
+import csv
+import glob
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = "m4gr4th34/dossier-Ideas-001"
+BYLINE = "Irfan Ali-Khan — Independent Researcher"
+SPRINT_START = "17 December 2026"
+AI_NOTE = ("AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint "
+           "that began on 17 December 2026; not yet reviewed by the author. No idea here has been tried.")
+
+
+def die(msg):
+    sys.stderr.write("build_ideas: " + msg + "\n")
+    sys.exit(1)
+
+
+def rd(rel):
+    with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+        return f.read()
+
+
+def wr(rel, text):
+    with open(os.path.join(ROOT, rel), "w", encoding="utf-8") as f:
+        f.write(text)
+    print("build_ideas: wrote " + rel)
+
+
+# ---------------------------------------------------------------- load + validate
+REQUIRED = ["n", "name", "field", "slot", "scores", "thesis", "summary", "pitch", "pitch_punch",
+            "why_now", "why_punch", "experiment", "exp_punch", "breakthrough", "risks", "open",
+            "risk_punch", "score_note", "cost", "card_cites", "cites", "ledger"]
+SCORE_KEYS = ["upside", "novelty", "data", "solo"]
+KINDS = {"paper", "vendor", "press", "repo", "agency"}
+READS = {"abstract", "abstract and part of the body", "page", "excerpt"}
+
+
+def load():
+    ideas = []
+    for p in sorted(glob.glob(os.path.join(ROOT, "ideas", "idea-*.json"))):
+        d = json.load(open(p, encoding="utf-8"))
+        for k in REQUIRED:
+            if k not in d:
+                die(os.path.basename(p) + ": missing field " + k)
+        if os.path.basename(p) != "idea-%03d.json" % d["n"]:
+            die(os.path.basename(p) + ": file name does not match n")
+        for k in SCORE_KEYS:
+            if not (isinstance(d["scores"].get(k), int) and 1 <= d["scores"][k] <= 5):
+                die(os.path.basename(p) + ": score %s must be an integer 1-5" % k)
+        d["total"] = sum(d["scores"][k] for k in SCORE_KEYS)
+        for key, c in d["cites"].items():
+            for f in ["chip", "who", "what", "src", "kind", "read"]:
+                if f not in c:
+                    die("%s: cite %s missing %s" % (os.path.basename(p), key, f))
+            if c["kind"] not in KINDS or c["read"] not in READS:
+                die("%s: cite %s has unknown kind/read" % (os.path.basename(p), key))
+            for f in ["who", "what", "src"]:
+                if '"' in c[f] or "<" in c[f] or ">" in c[f]:
+                    die("%s: cite %s field %s holds a double quote or angle bracket" % (os.path.basename(p), key, f))
+        for k in d["card_cites"]:
+            if k not in d["cites"]:
+                die("%s: card cite %s not in cites" % (os.path.basename(p), k))
+            if "[[%s]]" % k not in d["summary"]:
+                die("%s: card cite %s is not cited in the summary (its card would be missing from the markdown edition)" % (os.path.basename(p), k))
+        used = set(re.findall(r"\[\[([a-z0-9_]+)\]\]", json.dumps(d, ensure_ascii=False)))
+        for k in used:
+            if k not in d["cites"]:
+                die("%s: [[%s]] used but not defined" % (os.path.basename(p), k))
+        for k in d["cites"]:
+            if k not in used:
+                die("%s: cite %s defined but never used" % (os.path.basename(p), k))
+        ideas.append(d)
+    if not ideas:
+        die("no ideas found")
+    ns = [d["n"] for d in ideas]
+    if ns != list(range(1, len(ideas) + 1)):
+        die("idea numbers must run 1..N without gaps: " + repr(ns))
+    seen = {}
+    for d in ideas:
+        for k, c in d["cites"].items():
+            if k in seen and seen[k] != c:
+                die("cite key %s is defined differently in two ideas" % k)
+            seen[k] = c
+    chips_seen = {}
+    for k, c in seen.items():
+        if c["chip"] in chips_seen:
+            die("chip label %r used by both %s and %s" % (c["chip"], chips_seen[c["chip"]], k))
+        chips_seen[c["chip"]] = k
+    return ideas
+
+
+def chips(text, cites):
+    def sub(m):
+        k = m.group(1)
+        return '<button class="cite" data-c="%s">%s</button>' % (k, cites[k]["chip"])
+    return re.sub(r"\[\[([a-z0-9_]+)\]\]", sub, text)
+
+
+def page(d):
+    return "idea-%03d.html" % d["n"]
+
+
+def score_line(d):
+    s = d["scores"]
+    return ("upside %d, novelty %d, data speed %d, solo fit %d; total %d of 20"
+            % (s["upside"], s["novelty"], s["data"], s["solo"], d["total"]))
+
+
+def cites_json(cites):
+    out = {k: {"who": c["who"], "what": c["what"], "src": c["src"]} for k, c in cites.items()}
+    return json.dumps(out, indent=1, ensure_ascii=False)
+
+
+# ---------------------------------------------------------------- idea chapter pages
+def idea_source(d, ideas):
+    c = d["cites"]
+    P = lambda t: "<p>" + chips(t, c) + "</p>"
+    punch = lambda t: '<p class="punch">' + t + "</p>"
+    b = []
+    b.append('<p class="abstract"><b>Idea %d of the 72-hour idea sprint — %s. Proposed %s. Working draft, produced by an '
+             'AI system and not yet reviewed by the author.</b> %s This page states the idea, why it may be timely, a first '
+             'experiment expected to return real data within about two weeks, what would make it matter and what would kill it. '
+             'The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have '
+             'published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the '
+             'drafter’s judgments, not measurements. No hostile review has been run on this page.</p>'
+             % (d["n"], d["field"].lower(), d["slot"], d["thesis"].replace(" Scored %d of 20 by the AI drafter." % d["total"], "")))
+    b.append('<div class="kicker teal">IDEA %d · %s</div>' % (d["n"], d["field"].upper()))
+    b.append('<h2><span class="num">01</span>THE IDEA</h2>')
+    b += [P(t) for t in d["pitch"]]
+    b.append(punch(d["pitch_punch"]))
+    b.append('<h2><span class="num">02</span>WHY NOW</h2>')
+    b += [P(t) for t in d["why_now"]]
+    if d.get("reported"):
+        b.append('<div class="reported">\n<span class="tag">REPORTED</span><b>Non-independent source:</b> '
+                 + chips(d["reported"], c) + "\n</div>")
+    b.append(punch(d["why_punch"]))
+    b.append('<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>')
+    b.append("<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>")
+    b += [P(t) for t in d["experiment"]]
+    b.append(punch(d["exp_punch"]))
+    b.append('<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>')
+    b += [P(t) for t in d["breakthrough"]]
+    b += [P(t) for t in d["risks"]]
+    b.append('<div class="openclaim">\n<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> ' + d["open"] + "\n</div>")
+    b.append(punch(d["risk_punch"]))
+    n = 5
+    if d.get("rejected"):
+        b.append('<h2><span class="num">%02d</span>WHAT WAS REJECTED ON THE WAY</h2>' % n)
+        b += [P(t) for t in d["rejected"]]
+        b.append(punch("The rejected idea is kept on the page, because it explains the choice."))
+        n += 1
+    b.append('<h2><span class="num">%02d</span>THE SCORE, AND THE COST</h2>' % n)
+    b.append("<p>The drafter scored this idea <b>%s</b>. These are judgments by the AI system that wrote the page, claim "
+             '<span class="mono">I%d-E</span> in the ledger, and the author has not signed them. %s</p>'
+             % (score_line(d), d["n"], d["score_note"]))
+    b.append(P(d["cost"]))
+    b.append(punch("Sixteen or six, the number is an opinion until the first experiment is run."))
+    prev_l = ('<a href="%s">← Idea %d</a> &nbsp;·&nbsp; ' % (page(ideas[d["n"] - 2]), d["n"] - 1)) if d["n"] > 1 else ""
+    next_l = (' &nbsp;·&nbsp; <a href="%s">Idea %d →</a>' % (page(ideas[d["n"]]), d["n"] + 1)) if d["n"] < len(ideas) else ""
+    foot = ('<footer>\n  <b>About this chapter:</b> Idea %d of Dossier Ideas-001, on its own page. It is a living page: it stays '
+            'open, can be amended, and carries no DOI. The list of every idea, with the console that recomputes each score total, '
+            'is <a href="index.html">the front page</a>, which is Chapter 1. How each source was read, and what has not been '
+            'reviewed, is on the <a href="dossier.html">audit trail</a>. All chapters are listed <a href="lineage.html">here</a>.'
+            '\n  <br><br>%s<a href="lineage.html">All ideas</a>%s'
+            '\n  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · %s</span>\n</footer>\n'
+            % (d["n"], prev_l, next_l, AI_NOTE))
+    return ("<!--edition\neyebrow: An Open Dossier · <b>Ideas-001</b> · Idea %d\ntitle: %s\nbyline: %s\nactive: lineage.html\n-->\n"
+            "<!--slot:body-->\n%s\n<!--/slot:body-->\n<!--slot:cites-->\n"
+            "<!-- GENERATED by tools/build_ideas.py from ideas/idea-%03d.json. Edit the JSON, not this file. -->\n"
+            '<script type="application/json" id="cites-data">\n%s\n</script>\n<!--/slot:cites-->\n<!--slot:foot-->\n\n%s\n<!--/slot:foot-->\n'
+            % (d["n"], d["name"], BYLINE, "\n\n".join(b), d["n"], cites_json(c), foot))
+
+
+# ---------------------------------------------------------------- Chapter 1: the list
+def index_source(ideas):
+    allc = {}
+    for d in ideas:
+        for k in d["card_cites"]:
+            allc[k] = d["cites"][k]
+    n = len(ideas)
+    b = []
+    b.append('<p class="abstract"><b>Chapter 1 — the list. Working draft, produced by an AI system and not yet reviewed by the '
+             'author.</b> For 72 hours, starting on %s, an AI system proposes one research idea an hour: an experiment, a theory '
+             'project or a product, from any discipline. Each idea has to name a first experiment that is expected to return real '
+             'data within about two weeks on what one person can afford. This chapter is the list, and every idea also has a '
+             'chapter of its own. Each idea is a conjecture that nobody has tried, and is labelled OPEN-UNVERIFIED. What other '
+             'people have published is cited. What only a seller or a press office says is marked REPORTED. The scores are the '
+             'drafter’s judgments. A script recomputes the arithmetic on this page each time it changes; it checks the sums, '
+             'not the inputs. <b>Don\'t trust this paper — run it.</b></p>' % SPRINT_START)
+    b.append("<!--mount:howto-->\n\n<!--mount:landscape-->\n\n<!--mount:console-->")
+    b.append('<div class="kicker teal">CHAPTER 1 · THE LIST</div>')
+    b.append('<h2><span class="num">01</span>WHY A SPRINT</h2>')
+    b.append("<p>The earlier dossiers in this series were desk research: surveys, error budgets and attempted blueprints, all "
+             "assembled from what is public. They kept arriving at the same wall. Without measurements coming back, each further "
+             "round was argument about argument. The author’s verdict was that research without a steady stream of experimental "
+             "feedback is close to philosophy.</p>")
+    b.append("<p>So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real "
+             "data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, "
+             "from a public archive, or from a bench at home. It cannot come from more reading.</p>")
+    b.append("<p>The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. "
+             "Nothing here has been tried, and most of it will not survive contact with a first experiment. The point of the "
+             "list is to find the few ideas that deserve one.</p>")
+    b.append('<p class="punch">An idea without a first measurement does not make the list.</p>')
+    b.append('<h2><span class="num">02</span>HOW AN IDEA IS BUILT AND SCORED</h2>')
+    b.append("<p>Each hour the AI system searches the web, settles on one idea, checks whether someone has already done it, and "
+             "writes it up in a fixed shape: the idea, why it may be timely, the first experiment, what would make it matter, and "
+             "what would kill it. When the check finds the ground already taken, the idea is dropped or narrowed, and the "
+             "chapter says so.</p>")
+    b.append("<p>Each idea then gets four scores from 1 to 5. <b>Upside</b> is how large the result would be if it worked. "
+             "<b>Novelty</b> is how unoccupied the ground looked after the check. <b>Data speed</b> is how soon real measurements "
+             "are expected. <b>Solo fit</b> is how feasible it is for one physicist with an AI system, a laptop and a small "
+             "budget. The four are added to a total out of 20, and the console above recomputes every total.</p>")
+    b.append('<div class="openclaim">\n<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> every score on this page is '
+             'a judgment made by the AI system that drafted it, in minutes, from a web search. None is a measurement and the '
+             'author has not signed any of them. This is claim <span class="mono">G2</span> in the public ledger. The console '
+             'checks only that each total is the sum of its four parts.\n</div>')
+    b.append('<p class="punch">The scores are opinions. The labels are promises.</p>')
+    b.append('<h2><span class="num">03</span>THE IDEAS SO FAR</h2>')
+    b.append("<p>There are %d so far, in the order they were proposed. The cards at the top of the page show the same ideas "
+             "ranked by total score. Each idea has its own chapter page with the full argument and its sources.</p>" % n)
+    for d in ideas:
+        b.append("<h3>Idea %d — %s</h3>" % (d["n"], d["name"]))
+        b.append("<p>" + chips(d["summary"], allc) + "</p>")
+        b.append('<p><span class="mono">%s · proposed %s · scores: %s · full chapter: %s</span></p>'
+                 % (d["field"], d["slot"], score_line(d), page(d)))
+        b.append('<div class="openclaim">\n<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> Idea %d is a proposal '
+                 'that nobody has tried. Its feasibility is claim <span class="mono">I%d-C</span> in the public ledger, its '
+                 'novelty claim <span class="mono">I%d-N</span> and its scores claim <span class="mono">I%d-E</span>. <b>The '
+                 'first person to confirm or refute one of them gets named credit in the next version.</b>\n</div>'
+                 % (d["n"], d["n"], d["n"], d["n"]))
+    b.append('<p class="punch">Every entry above is a bet. The first experiment is how each one gets settled.</p>')
+    b.append('<h2><span class="num">04</span>HOW FAR TO TRUST THIS</h2>')
+    b.append("<p>Not far yet. Every idea was researched and written by an AI system inside one hour. Its sources were fetched "
+             "by an automated reader, most of them once and many only as an abstract page; a few were seen only as search-engine "
+             "excerpts, and the audit trail says which. No person has opened any of them.</p>")
+    b.append("<p>No hostile referee has read any idea. The plan is one such pass a day on the highest-scoring ideas, with every "
+             "finding published. The novelty checks are short web searches, so an idea called new here is new only to our "
+             "knowledge. The author has not reviewed the list.</p>")
+    b.append('<p class="punch">Read this as a notebook kept in public, not as a set of results.</p>')
+    links = " &nbsp;·&nbsp; ".join('<a href="%s">Idea %d</a>' % (page(d), d["n"]) for d in ideas)
+    foot = ('<div class="publish-cta">\n  <div class="pc-text">\n    <p class="pc-h">Want to publish like this?</p>\n'
+            '    <p class="pc-sub">You just read a survey that explains itself. You can publish one too — Open Dossier is a free '
+            'template, and an AI agent does the drafting, typesetting, citations, and verification. Idea to live publication in an '
+            'afternoon.</p>\n  </div>\n'
+            '  <a class="pc-btn" href="https://github.com/m4gr4th34/open-dossier-template/blob/main/GETTING-STARTED.md">Publish your own →</a>\n</div>\n\n'
+            '<footer>\n  <b>About this edition:</b> this page is Chapter 1 of the dossier, the list, in self-explaining form — the idea '
+            '<a href="#landscape">landscape</a> and the consistency console up top, the narrative below. Each idea is a chapter on its '
+            'own page: %s. All chapters are listed <a href="lineage.html">here</a>. The <a href="dossier.html">audit trail</a> says '
+            'how each source was read and what has not been reviewed. The pages are living: none is sealed and none carries a DOI.'
+            '\n  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · %s · every verification label is true</span>\n</footer>\n'
+            % (links, AI_NOTE))
+    lede = ("%d ideas so far, ranked by total score. Every card is this dossier’s own conjecture and wears the same label, "
+            "OPEN-UNVERIFIED: nobody has tried any of them. The score in each card is the AI drafter’s judgment. "
+            '<span class="mono">The console below recomputes each total from its four parts.</span>' % n)
+    return ("<!--edition\neyebrow: An Open Dossier · <b>Ideas-001</b>\ntitle: The 72-Hour Idea Sprint\nbyline: %s\nactive: index.html\n-->\n"
+            "<!--slot:landscape_kicker-->\nTHE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE\n<!--/slot:landscape_kicker-->\n"
+            "<!--slot:landscape_lede-->\n%s\n<!--/slot:landscape_lede-->\n"
+            "<!--slot:body-->\n%s\n<!--/slot:body-->\n<!--slot:cites-->\n"
+            "<!-- GENERATED by tools/build_ideas.py from ideas/*.json. Edit the JSON or the script, not this file. -->\n"
+            '<script type="application/json" id="cites-data">\n%s\n</script>\n<!--/slot:cites-->\n<!--slot:foot-->\n\n%s\n<!--/slot:foot-->\n'
+            % (BYLINE, lede, "\n\n".join(b), cites_json(allc), foot))
+
+
+# ---------------------------------------------------------------- avenues.json + ledger
+def avenues(ideas):
+    ranked = sorted(ideas, key=lambda d: (-d["total"], d["n"]))
+    av = [{"name": "Idea %d · %s" % (d["n"], d["name"]), "thesis": d["thesis"], "status": "OPEN-UNVERIFIED",
+           "forecast": None, "signpost": None, "cites": d["card_cites"]} for d in ranked]
+    numeric = []
+    for d in ideas:
+        s = d["scores"]
+        numeric.append({"label": "Idea %d total: upside %d + novelty %d + data speed %d + solo fit %d = %d of 20"
+                        % (d["n"], s["upside"], s["novelty"], s["data"], s["solo"], d["total"]),
+                        "expr": "%d + %d + %d + %d" % (s["upside"], s["novelty"], s["data"], s["solo"]),
+                        "lo": d["total"], "hi": d["total"]})
+        numeric += d.get("numeric", [])
+    return {"avenues": av, "checks": {
+        "_comment": "GENERATED by tools/build_ideas.py from ideas/*.json. Single source of truth for the consistency-check RULES and the NUMERIC CLAIMS. Both index.html's console and verification/verify_numbers.py evaluate the same {label, expr, lo, hi} entries with the same closed vocabulary. Fail = fix the idea file, never the interval.",
+        "min_avenues": 1, "forecast_signpost_required": True, "forecast_pct_min": 0, "forecast_pct_max": 100,
+        "numeric": numeric}}
+
+
+def ledger(ideas):
+    rows = [["id", "claim", "type", "verifier", "status"],
+            ["G1", "Every idea's total score equals the sum of its four component scores", "NUM",
+             "verify_numbers.py (declared in avenues.json)", "VERIFIED"],
+            ["G2", "All scores (upside, novelty, data speed, solo fit) are judgments by the AI drafter, made within the hour from a web search; none is a measurement",
+             "EST", "none; author sign-off pending", "OPEN-UNVERIFIED"],
+            ["G3", "No idea in this dossier has been tried, and no hostile-referee pass has been run on any of them", "EST",
+             "the drafting record; see the audit trail", "OPEN-UNVERIFIED"]]
+    ids = set(r[0] for r in rows)
+    for d in ideas:
+        for r in d["ledger"]:
+            if len(r) != 5:
+                die("idea %d: ledger row needs 5 fields: %r" % (d["n"], r))
+            if r[0] in ids:
+                die("duplicate ledger id " + r[0])
+            ids.add(r[0])
+            rows.append(r)
+    return rows
+
+
+# ---------------------------------------------------------------- lineage + audit trail + README
+def lineage_main(ideas):
+    li = ['    <li>\n      <div class="ch-title">The list<span class="ch-draft-badge">living page · no DOI</span></div>\n'
+          '      <p class="ch-summary">Chapter 1. Why the sprint exists, how an idea is built and scored, and every idea so far in a '
+          'paragraph each. Carries the idea landscape and the console that recomputes each score total.</p>\n'
+          '      <div class="ch-meta"><a class="ch-read" href="index.html">Read Chapter 1 →</a></div>\n    </li>']
+    for d in ideas:
+        li.append('    <li>\n      <div class="ch-title">Idea %d — %s<span class="ch-draft-badge">living page · no DOI · %d of 20</span></div>\n'
+                  '      <p class="ch-summary">%s Proposed %s. A conjecture nobody has tried; not reviewed.</p>\n'
+                  '      <div class="ch-meta"><a class="ch-read" href="%s">Read Idea %d →</a></div>\n    </li>'
+                  % (d["n"], d["name"], d["total"], d["pitch"][0], d["slot"], page(d), d["n"]))
+    return ('<main>\n  <p class="intro">This dossier is written one chapter at a time, and each chapter is its own page. Chapter 1 is '
+            'the list; every later chapter is one idea from a 72-hour sprint that began on %s, one idea an hour. By the author’s '
+            'direction the chapters are living pages: none is sealed and none carries a DOI. All of them are working drafts '
+            'produced by an AI system and not yet reviewed by the author. Every change is in the repository’s history.</p>\n'
+            '  <ol class="lineage" id="living">\n%s\n  </ol>\n  <ol class="lineage" id="lineage"></ol>\n</main>'
+            % (SPRINT_START, "\n".join(li)))
+
+
+READ_TEXT = {"abstract": "abstract page fetched once by an automated reader",
+             "abstract and part of the body": "abstract and part of the body fetched once by an automated reader",
+             "page": "page fetched once by an automated reader",
+             "excerpt": "seen only as a search-engine excerpt; the page was not opened"}
+
+
+def cite_status(c):
+    if c["read"] == "excerpt":
+        return "F"
+    if c["kind"] in ("vendor", "press", "repo", "agency"):
+        return "R"
+    return "V"
+
+
+def dossier_source(ideas):
+    old = rd("editions/dossier.source.html")
+    m = re.search(r"<!--slot:head_extra-->.*?<!--/slot:head_extra-->\n", old, re.S)
+    head_extra = m.group(0) if m else die("dossier.source.html: no head_extra slot")
+    m = re.search(r"<!--slot:foot-->.*?<!--/slot:foot-->\n", old, re.S)
+    foot = m.group(0) if m else die("dossier.source.html: no foot slot")
+    m = re.search(r"const lab = \{.*?</script>", old, re.S)
+    lab_js = m.group(0) if m else die("dossier.source.html: no citation-table script")
+    rows, counts = [], {"V": 0, "R": 0, "F": 0}
+    for d in ideas:
+        for k, c in d["cites"].items():
+            st = cite_status(c)
+            counts[st] += 1
+            rows.append([k, "Idea %d · %s — %s. Read: %s." % (d["n"], c["who"], c["src"], READ_TEXT[c["read"]]), st])
+    n = len(ideas)
+    body = []
+    body.append('<div class="statusbar">\n'
+                '    <span class="chip"><span class="dot t"></span>ideas&nbsp;<b>%d published</b></span>\n'
+                '    <span class="chip"><span class="dot v"></span>tried&nbsp;<b>0 of %d</b></span>\n'
+                '    <span class="chip"><span class="dot g"></span>sources&nbsp;<b>%d machine-read · %d reported · %d flagged</b></span>\n'
+                '    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>no referee pass yet · 2 resolved · 3 open</b></span>\n'
+                '  </div>' % (n, n, counts["V"], counts["R"], counts["F"]))
+    body.append('<section>\n  <div class="kicker violet">SOURCES — WHAT “VERIFIED” MEANS HERE</div>\n  <h2>Citation audit</h2>\n'
+                '  <p class="lede">Every source behind every idea, with how it was read. “Verified” in this table means one thing only: '
+                'an automated reader fetched the source page once, often a stored copy and often only the abstract, and the sentence '
+                'this dossier attaches to it matches what the reader returned. No person opened any source. Preprints are not '
+                'peer-reviewed. Seller, press-office and agency pages are marked REPORTED however plainly they read. A source seen '
+                'only as a search-engine excerpt is FLAGGED.</p>\n  <table>\n    <thead><tr><th>#</th><th>Reference</th><th>Status</th></tr></thead>\n'
+                '    <tbody id="cites"></tbody>\n  </table>\n</section>')
+    body.append('<section>\n  <div class="kicker coral">ADVERSARIAL REVIEW</div>\n  <h2>Red-team findings</h2>\n'
+                '  <p class="lede">No hostile-referee pass has been run on any idea yet. The plan is one pass a day on the '
+                'highest-scoring ideas, published here in full. The findings below are the drafter’s own catches, made while writing.</p>\n\n'
+                '  <details class="finding">\n    <summary><span class="tag open">OPEN</span>No idea has been read by a hostile referee</summary>\n'
+                '    <div class="body">Each idea was researched and written by one AI session inside an hour and published at once. '
+                'Until a fresh session attacks it, treat every novelty claim and every feasibility claim as the drafter’s unchallenged '
+                'opinion. Closes when a referee pass is run and its findings are published here.</div>\n  </details>\n\n'
+                '  <details class="finding">\n    <summary><span class="tag open">OPEN</span>The scores have no calibration</summary>\n'
+                '    <div class="body">The four scores per idea are one system’s quick judgments on a five-point scale, with no second '
+                'scorer and no rubric beyond a sentence each. Differences of one or two points between ideas mean little. Ledger claim '
+                'G2. Closes if the author signs or replaces the scores, or if a second independent scoring is published beside them.</div>\n  </details>\n\n'
+                '  <details class="finding">\n    <summary><span class="tag open">OPEN</span>Some facts rest on excerpts or on sellers’ pages</summary>\n'
+                '    <div class="body">Sources marked FLAGGED in the table above were seen only as search-engine excerpts, and the '
+                'claims that rest on them are OPEN-UNVERIFIED in the ledger. Sources marked REPORTED are sellers’, press offices’ or '
+                'agencies’ own statements. Closes source by source as each page is opened and read.</div>\n  </details>\n\n'
+                '  <details class="finding resolved">\n    <summary><span class="tag res">RESOLVED</span>An obvious idea was dropped after the novelty check</summary>\n'
+                '    <div class="body">For Idea 2 the first candidate was a test of gravity with wide binary stars in the new Gaia release. '
+                'The novelty check found a blinded, pre-registered analysis with results already public within days, so the idea was '
+                'dropped and a less occupied use of the same data was proposed instead. The rejected idea is recorded in that chapter.</div>\n  </details>\n\n'
+                '  <details class="finding resolved">\n    <summary><span class="tag res">RESOLVED</span>An unsupported cost ratio was removed</summary>\n'
+                '    <div class="body">The first draft of Idea 3 said the low-cost robot bench would cost roughly a hundredth of the MIT '
+                'one. No price for the MIT hardware was found, so the ratio had no basis. The published chapter makes no cost '
+                'comparison and says that the price was not found.</div>\n  </details>\n</section>')
+    body.append('<section>\n  <div class="kicker teal">THE METHOD</div>\n  <h2>How these chapters are made</h2>\n'
+                '  <p class="lede">What actually happened, not what a finished dossier would do.</p>\n  <ol class="phases">\n'
+                '    <li><b>One idea an hour</b><span>On the hour an AI system (Claude) runs a handful of web searches, picks one idea in a field '
+                'different from the previous two, and checks whether it has been done.</span></li>\n'
+                '    <li><b>Sources</b><span>Key sources are fetched by an automated reader, usually once and often from a stored copy. The table '
+                'above records how each was read.</span></li>\n'
+                '    <li><b>One data file per idea</b><span>The idea is written as a structured file in <code>ideas/</code>. A script generates the '
+                'chapter page, the front-page entry, the landscape card, the ledger rows and this page from those files.</span></li>\n'
+                '    <li><b>Mechanical checks</b><span>The build gates run before every push: the score totals and any other arithmetic are '
+                'recomputed, and the pages are checked against their sources. The checks cover sums and consistency, not whether an idea is good.</span></li>\n'
+                '    <li><b>Adversarial review</b><span>Not yet done. Planned once a day on the highest-scoring ideas.</span></li>\n'
+                '    <li><b>Human review</b><span>Not yet done. The author has not reviewed any chapter.</span></li>\n'
+                '    <li><b>Publication</b><span>Pushed to the repository and served as living pages. No release, no DOI, no timestamp.</span></li>\n'
+                '  </ol>\n</section>')
+    cites_js = ("<script>\n// GENERATED by tools/build_ideas.py from ideas/*.json. Edit the JSON, not this file.\n"
+                "// Format: [KEY, reference + how it was read, STATUS]. V = machine-read primary, R = REPORTED, F = FLAGGED (excerpt only).\n"
+                "const cites = " + json.dumps(rows, indent=1, ensure_ascii=False) + ";\n" + lab_js)
+    cites_js = cites_js.replace('V: ["VERIFIED — primary source", "v"]', 'V: ["MACHINE-READ ONCE — primary page", "v"]') \
+                       .replace('F: ["FLAGGED — check before submission", "fl"]', 'F: ["FLAGGED — search excerpt only", "fl"]')
+    if "MACHINE-READ ONCE" not in cites_js or "search excerpt only" not in cites_js:
+        die("dossier.source.html: status labels not found; template changed?")
+    return ("<!--edition\neyebrow: An Open Dossier · <b>Ideas-001</b>\ntitle: Audit Trail — The 72-Hour Idea Sprint\n"
+            "byline: Irfan Ali-Khan · companion verification record\nactive: dossier.html\n-->\n"
+            "<!--slot:body-->\n%s\n\n<!--/slot:body-->\n%s<!--slot:cites-->\n%s\n<!--/slot:cites-->\n%s"
+            % ("\n\n".join(body), head_extra, cites_js, foot))
+
+
+def readme_block(ideas):
+    ranked = sorted(ideas, key=lambda d: (-d["total"], d["n"]))
+    lines = ["<!-- IDEAS:START (generated by tools/build_ideas.py) -->",
+             "| Rank | Idea | Field | Total | Chapter |", "| --- | --- | --- | --- | --- |"]
+    for i, d in enumerate(ranked, 1):
+        lines.append("| %d | Idea %d — %s | %s | %d / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/%s) |"
+                     % (i, d["n"], d["name"], d["field"], d["total"], page(d)))
+    lines.append("<!-- IDEAS:END -->")
+    return "\n".join(lines)
+
+
+def main():
+    ideas = load()
+    for d in ideas:
+        wr("editions/idea-%03d.source.html" % d["n"], idea_source(d, ideas))
+    wr("editions/index.source.html", index_source(ideas))
+    wr("avenues.json", json.dumps(avenues(ideas), indent=1, ensure_ascii=False) + "\n")
+    with open(os.path.join(ROOT, "claim_ledger.csv"), "w", encoding="utf-8", newline="") as f:
+        csv.writer(f, lineterminator="\n").writerows(ledger(ideas))
+    print("build_ideas: wrote claim_ledger.csv")
+    lin = rd("editions/lineage.source.html")
+    new = re.sub(r"<main>.*?</main>", lambda m: lineage_main(ideas), lin, count=1, flags=re.S)
+    if new == lin and "id=\"living\"" not in lin:
+        die("lineage.source.html: <main> block not found")
+    wr("editions/lineage.source.html", new)
+    wr("editions/dossier.source.html", dossier_source(ideas))
+    readme = rd("README.md")
+    if "<!-- IDEAS:START" not in readme:
+        die("README.md: IDEAS markers missing")
+    wr("README.md", re.sub(r"<!-- IDEAS:START.*?<!-- IDEAS:END -->", lambda m: readme_block(ideas), readme, count=1, flags=re.S))
+    print("build_ideas: %d ideas" % len(ideas))
+
+
+if __name__ == "__main__":
+    main()

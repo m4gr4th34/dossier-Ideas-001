@@ -1,0 +1,108 @@
+<!--edition
+eyebrow: An Open Dossier · <b>Ideas-001</b> · Idea 3
+title: A few-hundred-dollar robot arm that builds and aligns optics experiments
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<p class="abstract"><b>Idea 3 of the 72-hour idea sprint — robotics, optics. Proposed Thursday 17 December 2026, 13:00 PT. Working draft, produced by an AI system and not yet reviewed by the author.</b> Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. This page states the idea, why it may be timely, a first experiment expected to return real data within about two weeks, what would make it matter and what would kill it. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the drafter’s judgments, not measurements. No hostile review has been run on this page.</p>
+
+<div class="kicker teal">IDEA 3 · ROBOTICS, OPTICS</div>
+
+<h2><span class="num">01</span>THE IDEA</h2>
+
+<p>Rebuild a robotic optics laboratory as an open kit around a hobby robot arm that is reported to cost a few hundred dollars. The arm places optics on magnetic bases, and motorised mirror mounts finish the alignment from camera and photodiode feedback.</p>
+
+<p>If it works, the result is a bench at home that can produce optical measurements around the clock, and a kit other people can copy. It would also give an experiment-proposing agent a bench of its own.</p>
+
+<p class="punch">The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone.</p>
+
+<h2><span class="num">02</span>WHY NOW</h2>
+
+<p>The expensive version works. A group at MIT reports a robotic system that built a tabletop laser cavity from randomly placed components, aligned it, and recovered by itself when knocked out of alignment <button class="cite" data-c="choi2026">Choi ’26</button>. Their earlier platform turned a user’s goal into an optical layout, assembled it with a robot arm and computer vision, and aligned it to micrometre precision with a tool the robot carries <button class="cite" data-c="uddin2025">Uddin ’25</button>.</p>
+
+<p>Fine alignment does not need a fine arm. Reinforcement-learning agents trained directly on a real bench reached 90% efficiency coupling laser light into an optical fibre using motorised mirrors, matching a human expert and working faster <button class="cite" data-c="richtmann2024">Richtmann ’24</button>. That suggests a division of labour: the arm does placement to within a millimetre or so, and cheap motors with feedback do the rest.</p>
+
+<div class="reported">
+<span class="tag">REPORTED</span><b>Non-independent source:</b> what is known here about the hardware on both sides comes from press. An MIT press-office article describes the laboratory as built around an arm with seven joints, with components in coded housings on magnetic bases <button class="cite" data-c="mit2026">MIT News ’26</button>; it was read only as a search-engine excerpt and no price was seen. TechCrunch reports the open SO-101 arm sold by Hugging Face at a base price of $100, and $100 to about $500 depending on supplier and assembly <button class="cite" data-c="wiggers2025">TechCrunch ’25</button>. No measurement of the cheap arm’s placement repeatability was found. The ordinary expectation is that a hobby arm with toy-grade servos is far less repeatable than a research arm, and that is the first thing this idea has to measure.
+</div>
+
+<p class="punch">The proof exists on a research robot. The question is how much of it survives on a toy.</p>
+
+<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>
+
+<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>
+
+<p>Days 1 to 4: order the arm, a visible laser module below one milliwatt, two motorised mirror mounts and a webcam, and print housings with magnetic bases.</p>
+
+<p>Days 5 to 9: measure the arm’s placement repeatability with the laser itself, as the position of the spot on the camera over 50 pick-and-place cycles. This first dataset decides the design: it says how much correction the motorised mounts must supply.</p>
+
+<p>Days 10 to 14: have the arm build a Michelson interferometer and align it until fringes appear. Log the success rate, the time taken and the fringe visibility.</p>
+
+<p class="punch">The first measurement is of the robot, not of the light.</p>
+
+<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>
+
+<p>The result that would matter is an optics experiment assembled and aligned from start to finish by hardware that any laboratory or hobbyist can afford, with the design published. It would turn a demonstration from one well-funded group into something that can be copied.</p>
+
+<p>Hobby servos may be too imprecise even for coarse placement. The arm’s repeatability is not known, which is why it is measured first.</p>
+
+<p>The MIT group could release a low-cost version themselves.</p>
+
+<p>Motorised mirror mounts may cost more than the arm. The full bill of materials has not been priced.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that a hobby arm plus motorised mounts can assemble and align an interferometer at all is a conjecture: nothing has been bought or measured. It is claim <span class="mono">I3-C</span> in the public ledger. That no low-cost open version of a robotic optics bench exists is claim <span class="mono">I3-N</span>, true only to our knowledge after a short web search. <b>The first person to confirm or refute either gets named credit in the next version.</b>
+</div>
+
+<p class="punch">If the arm cannot put a mirror down in the same place twice, the idea ends on day nine, cheaply.</p>
+
+<h2><span class="num">05</span>THE SCORE, AND THE COST</h2>
+
+<p>The drafter scored this idea <b>upside 4, novelty 3, data speed 4, solo fit 4; total 15 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I3-E</span> in the ledger, and the author has not signed them. Upside 4: a copyable self-driving optics bench is a tool and a product. Novelty 3: the concept is demonstrated; the low-cost open version is, to our knowledge, not. Data speed 4: parts take days to arrive, then data is immediate. Solo fit 4: it needs optics experience and a bench, not a laboratory.</p>
+
+<p>The target is under $1,500 for everything, which is a guess until the parts are priced. A visible laser below one milliwatt keeps the bench eye-safe.</p>
+
+<p class="punch">Sixteen or six, the number is an opinion until the first experiment is run.</p>
+<!--/slot:body-->
+<!--slot:cites-->
+<!-- GENERATED by tools/build_ideas.py from ideas/idea-003.json. Edit the JSON, not this file. -->
+<script type="application/json" id="cites-data">
+{
+ "choi2026": {
+  "who": "Choi, Vaidya, Silva, Uddin, Shuvo, Choudhary and Soljačić (2026)",
+  "what": "A robotic system built a tabletop laser cavity from randomly placed components and aligned it, including beam centring, resonator alignment and mode selection, and recovered by itself from induced misalignment. The abstract page does not say which robot arm is used.",
+  "src": "‘A Framework for Closed-Loop Robotic Assembly, Alignment and Self-Recovery of Precision Optical Systems’, arXiv:2603.21496 (2026, preprint)"
+ },
+ "uddin2025": {
+  "who": "Uddin, Vaidya, Choudhary, Chen, Salib, Huang, Englund and Soljačić (2025)",
+  "what": "A platform in which generative AI turns a user’s goal into a free-space optical layout, a robot arm with computer vision assembles it, and a robot-deployable tool aligns it to micrometre precision before automated measurements are run.",
+  "src": "‘AI-Driven Robotics for Optics’, arXiv:2505.17985, submitted 8 May 2025 (preprint)"
+ },
+ "mit2026": {
+  "who": "MIT News (17 September 2026, university press office)",
+  "what": "Describes the MIT robotic optics laboratory as built around an arm with seven joints, with components in coded housings on magnetic bases. Read here only as a search-engine excerpt: the article could not be opened, and no price appears in the part seen.",
+  "src": "‘Robotic lab runs optics experiments on demand’, https://news.mit.edu/2026/robotic-lab-runs-optics-experiments-on-demand-0917"
+ },
+ "wiggers2025": {
+  "who": "Wiggers, TechCrunch (28 April 2025)",
+  "what": "Reports the SO-101 robot arm sold by Hugging Face at a base price of $100, with prices from $100 to about $500 depending on supplier, assembly and tariffs. Trade press relaying the sellers’ prices.",
+  "src": "‘Hugging Face releases a 3D-printed robotic arm starting at $100’, https://techcrunch.com/2025/04/28/hugging-face-releases-a-3d-printed-robotic-arm-starting-at-100"
+ },
+ "richtmann2024": {
+  "who": "Richtmann, Schmiesing, Wilken, Heine, Tranter, Anand, Osborne and Heurs (2024)",
+  "what": "Reinforcement-learning agents trained directly on a real bench reached 90% efficiency coupling laser light into an optical fibre with motorised mirrors, matching a human expert and working faster.",
+  "src": "‘Model-free reinforcement learning with noisy actions for automated experimental control in optics’, arXiv:2405.15421, submitted 24 May 2024 (preprint)"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Idea 3 of Dossier Ideas-001, on its own page. It is a living page: it stays open, can be amended, and carries no DOI. The list of every idea, with the console that recomputes each score total, is <a href="index.html">the front page</a>, which is Chapter 1. How each source was read, and what has not been reviewed, is on the <a href="dossier.html">audit trail</a>. All chapters are listed <a href="lineage.html">here</a>.
+  <br><br><a href="idea-002.html">← Idea 2</a> &nbsp;·&nbsp; <a href="lineage.html">All ideas</a>
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. No idea here has been tried.</span>
+</footer>
+
+<!--/slot:foot-->

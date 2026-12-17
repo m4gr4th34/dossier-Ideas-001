@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DOSSIER NNN — @@TITLE@@ (Open Dossier)</title>
-<meta name="description" content="@@DESCRIPTION@@. A survey that explains itself.">
+<title>Dossier Ideas-001 — The 72-Hour Idea Sprint (Open Dossier)</title>
+<meta name="description" content="One new research idea an hour for 72 hours, each an experiment, a theory project or a product, and each with a first experiment that returns real data within about two weeks. AI-drafted, every claim labelled. A survey that explains itself.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -342,14 +342,14 @@
       <a class="btn" href="index.html">The paper</a>
       <a class="btn" href="dossier.html">Audit trail</a>
       <a class="btn" href="lineage.html">Chapters</a>
-      <a class="btn" href="https://github.com/YOURUSER/YOURREPO/issues" target="_blank" rel="noopener">Contribute ↗</a>
+      <a class="btn" href="https://github.com/m4gr4th34/dossier-Ideas-001/issues" target="_blank" rel="noopener">Contribute ↗</a>
     </div>
     <!--chrome-bar-->
     <div class="provenance" role="contentinfo" aria-label="Provenance and verification">
       <span class="pv-item"><span class="pv-k">Reading</span><span class="pv-v" id="pv-state">live tip</span></span>
       <a class="pv-item" id="pv-doi" href="#" target="_blank" rel="noopener"><span class="pv-k">Archived DOI</span><span class="pv-v" id="pv-doi-v">loading… ↗</span></a>
       <a class="pv-item" href="verify.html" target="_blank" rel="noopener"><span class="pv-k">Bitcoin timestamp</span><span class="pv-v">verify proof ↗</span></a>
-      <a class="pv-item" href="https://github.com/YOURUSER/YOURREPO" target="_blank" rel="noopener"><span class="pv-k">Source</span><span class="pv-v">full history ↗</span></a>
+      <a class="pv-item" href="https://github.com/m4gr4th34/dossier-Ideas-001" target="_blank" rel="noopener"><span class="pv-k">Source</span><span class="pv-v">full history ↗</span></a>
     </div>
     <!--/chrome-bar-->
     <!--chrome-strip-->
@@ -464,10 +464,37 @@ function buildChecks(){
   const expSign = signpostReq ? forecasts.length : withSignpost;
   c.push(["Consistency: every FORECAST has a dated signpost", withSignpost, [expSign, expSign]]);
   c.push(["Consistency: all forecast probabilities lie in ["+pctMin+","+pctMax+"]", outOfRange, [0, 0]]);
+  // NUMERIC CLAIMS — declarative, single-sourced from avenues.json ("checks" -> "numeric").
+  // verification/verify_numbers.py evaluates the SAME {label, expr, lo, hi} entries with the
+  // SAME closed vocabulary, so this page and CI cannot disagree about a number.
+  (RULES.numeric || []).forEach(n => c.push([n.label, evalClaim(n.expr), [n.lo, n.hi]]));
   return c;
 }
+// Closed claim vocabulary (mirror of verify_numbers.py): numbers, + - * / **, parentheses,
+// and the names in CLAIM_FNS. Every token is checked before the expression is evaluated.
+const CLAIM_FNS = {
+  sqrt: Math.sqrt,
+  exp: Math.exp,
+  pi: Math.PI,
+  sin_deg: d => Math.sin(d * Math.PI / 180),
+  asin_deg: x => Math.asin(x) * 180 / Math.PI
+};
+function evalClaim(expr){
+  const tok = /\s*(\d+\.?\d*(?:[eE][+-]?\d+)?|\*\*|[-+*/(),]|[a-z_]+)/y;
+  let pos = 0;
+  while(pos < expr.length){
+    if(expr.slice(pos).trim() === '') break;
+    tok.lastIndex = pos;
+    const m = tok.exec(expr);
+    if(!m) throw new Error('illegal token in claim expression: ' + expr);
+    if(/^[a-z_]/.test(m[1]) && !(m[1] in CLAIM_FNS)) throw new Error('name not in claim vocabulary: ' + m[1]);
+    pos = tok.lastIndex;
+  }
+  const names = Object.keys(CLAIM_FNS);
+  return Number(new Function(...names, '"use strict"; return (' + expr + ');')(...names.map(k => CLAIM_FNS[k])));
+}
 
-const fmt = v => v >= 1e4 ? v.toExponential(2) : (Number.isInteger(v) ? String(v) : v.toFixed(4));
+const fmt = v => v >= 1e4 ? v.toExponential(2) : (Number.isInteger(v) ? String(v) : Number(v.toPrecision(4)).toString());
 const runBtn = document.getElementById('run');
 const logEl  = document.getElementById('log');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -531,11 +558,11 @@ fetch('provenance.json').then(r=>r.json()).then(p=>{
     d.href='verify.html';
   } else if(isIndex){
     var cd=p.concept_doi||'';
-    if(!cd || cd.indexOf('TODO')===0){ v.textContent='DOI after first release'; d.href='https://github.com/YOURUSER/YOURREPO'; }
+    if(!cd || cd.indexOf('TODO')===0){ v.textContent='DOI after first release'; d.href='https://github.com/m4gr4th34/dossier-Ideas-001'; }
     else { d.href='https://doi.org/'+cd; v.textContent=cd+' \u2197'; }
   } else if(!p.version_doi || p.version_doi.indexOf('TODO')===0){
     v.textContent='DOI after first release';
-    d.href='https://github.com/YOURUSER/YOURREPO';
+    d.href='https://github.com/m4gr4th34/dossier-Ideas-001';
   } else {
     d.href='https://doi.org/'+p.version_doi; v.textContent=p.version_doi+' \u2197';
   }
@@ -610,7 +637,7 @@ fetch('provenance.json').then(r=>r.json()).then(p=>{
   // drafts are never baked, so they still fall through to the generic fallback below.
   if(document.querySelector('#pv-doi[data-doi-baked]')) return;
   document.getElementById('pv-doi-v').textContent='see repository \u2197';
-  document.getElementById('pv-doi').href='https://github.com/YOURUSER/YOURREPO';});
+  document.getElementById('pv-doi').href='https://github.com/m4gr4th34/dossier-Ideas-001';});
 </script>
 <!--/chrome-bar-->
 <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Figure, full size" aria-hidden="true">

@@ -45,11 +45,18 @@ const LINEAGE_OUT = path.join(ROOT, 'lineage.html');
 // (no mounts -> no bake), exactly like dossier/verify but for the series-level chapter index.
 // Single-sourced here because verify_edition.js already imports from this module —
 // the writer (below) and the gate (there) loop the SAME list, so they can't drift.
+// DOSSIER-LOCAL (Ideas-001, author's direction 2026-12-17): every idea is its own chapter page.
+// Chapter 1 is index.html (the list); each editions/idea-NNN.source.html renders to idea-NNN.html,
+// a machinery-free reading edition discovered here by name, so adding an idea needs no manifest edit.
+const IDEA_EDITIONS = fs.readdirSync(path.join(ROOT, 'editions'))
+  .filter(f => /^idea-\d{3}\.source\.html$/.test(f)).sort()
+  .map(f => ({ source: path.join(ROOT, 'editions', f), out: path.join(ROOT, f.replace('.source.html', '.html')) }));
 const EDITIONS = [
   { source: SOURCE, out: OUT },
   { source: DOSSIER_SOURCE, out: DOSSIER_OUT },
   { source: VERIFY_SOURCE, out: VERIFY_OUT },
   { source: LINEAGE_SOURCE, out: LINEAGE_OUT },
+  ...IDEA_EDITIONS,
 ];
 
 function die(msg) { process.stderr.write('render_edition: ' + msg + '\n'); process.exit(1); }

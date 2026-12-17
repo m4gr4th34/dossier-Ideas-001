@@ -1,11 +1,26 @@
 {
-  "title": "DOSSIER NNN — @@TITLE@@",
-  "creators": [{"name": "@@NAME@@", "affiliation": "@@AFFILIATION@@"}],
-  "description": "@@ABSTRACT@@. An Open Dossier publication: executable claims under CI, published adversarial review, auto-DOI and auto-timestamped releases.",
+  "title": "Dossier Ideas-001 — The 72-Hour Idea Sprint",
+  "creators": [
+    {
+      "name": "Ali-Khan, Irfan",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0008-9685-8197"
+    }
+  ],
+  "description": "One research idea an hour for 72 hours, each an experiment, a theory project or a product with a first experiment expected to return real data within about two weeks. AI-drafted working draft; every idea is labelled as an untested conjecture. An Open Dossier publication: executable claims under CI, published adversarial review, auto-DOI and auto-timestamped releases.",
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
   "license": "cc-by-4.0",
-  "keywords": ["open dossier", "verified open research", "@@FIELD@@"],
-  "communities": [{"identifier": "open-dossier"}]
+  "keywords": [
+    "open dossier",
+    "verified open research",
+    "research ideas",
+    "experiment proposals"
+  ],
+  "communities": [
+    {
+      "identifier": "open-dossier"
+    }
+  ]
 }

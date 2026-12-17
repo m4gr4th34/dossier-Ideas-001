@@ -86,9 +86,56 @@ check("Consistency: every FORECAST has a dated signpost", with_signpost, _expect
 # (3) All forecast probabilities lie in [PCT_MIN, PCT_MAX].
 check(f"Consistency: all forecast probabilities lie in [{PCT_MIN},{PCT_MAX}]", out_of_range, 0, 0)
 
-# TODO: add your survey's real cross-avenue / arithmetic checks here,
-# mirroring whatever you add to buildChecks() in index.html. Same rule:
-# never widen a tolerance to make a failing check pass — fix the paper.
+# ----------------------------------------------------------------
+# NUMERIC CLAIMS — declarative, single-sourced from avenues.json
+# ("checks" -> "numeric"). Each entry is {label, expr, lo, hi}: the claim
+# exactly as it reads on the page, an arithmetic expression, and the
+# interval the manuscript states. index.html's console evaluates the SAME
+# expression strings with the SAME vocabulary, so a number cannot drift
+# between the page and this verifier. A sealed chapter carries its own
+# avenues.json, so `--avenues <path>` re-runs that chapter's own claims.
+#
+# Vocabulary (closed): numbers, + - * / **, parentheses, and the names
+# below. Anything else is rejected before evaluation.
+# ----------------------------------------------------------------
+import math
+import re
+
+_ALLOWED_NAMES = {
+    "sqrt": math.sqrt,
+    "exp": math.exp,
+    "pi": math.pi,
+    "sin_deg": lambda d: math.sin(math.radians(d)),
+    "asin_deg": lambda x: math.degrees(math.asin(x)),
+}
+_TOKEN_RE = re.compile(r"\s*(\d+\.?\d*(?:[eE][+-]?\d+)?|\*\*|[-+*/(),]|[a-z_]+)")
+
+
+def eval_claim(expr):
+    """Evaluate a claim expression after checking every token is in the closed vocabulary."""
+    pos, n = 0, len(expr)
+    while pos < n:
+        if expr[pos:].strip() == "":
+            break
+        m = _TOKEN_RE.match(expr, pos)
+        if not m:
+            raise ValueError(f"illegal token in claim expression at {pos}: {expr!r}")
+        tok = m.group(1)
+        if tok[0].isalpha() or tok[0] == "_":
+            if tok not in _ALLOWED_NAMES:
+                raise ValueError(f"name {tok!r} is not in the claim vocabulary: {expr!r}")
+        pos = m.end()
+    return float(eval(expr, {"__builtins__": {}}, dict(_ALLOWED_NAMES)))  # vocabulary-checked above
+
+
+NUMERIC = RULES.get("numeric", [])
+if NUMERIC:
+    print()
+    print("=" * 72)
+    print("NUMERIC CLAIMS — every number the page asserts by arithmetic, recomputed")
+    print("=" * 72)
+for _c in NUMERIC:
+    check(_c["label"], eval_claim(_c["expr"]), _c["lo"], _c["hi"])
 
 # ----------------------------------------------------------------
 print()

@@ -1,19 +1,18 @@
-An Open Dossier · **NNN**
+An Open Dossier · **Ideas-001**
 
-# @@TITLE@@
+# The 72-Hour Idea Sprint
 
-*@@NAME@@ — @@AFFILIATION@@*
+*Irfan Ali-Khan — Independent Researcher*
 
-@@ABSTRACT@@. This dossier surveys @@FIELD@@: the live avenues, what each rests on, and where the open questions and forward bets sit. Every card in the landscape below carries an honest status label — established findings asserted, open questions and forecasts labeled as such. End it with: **Don't trust this paper — run it.**
+**Chapter 1 — the list. Working draft, produced by an AI system and not yet reviewed by the author.** For 72 hours, starting on 17 December 2026, an AI system proposes one research idea an hour: an experiment, a theory project or a product, from any discipline. Each idea has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. This chapter is the list, and every idea also has a chapter of its own. Each idea is a conjecture that nobody has tried, and is labelled OPEN-UNVERIFIED. What other people have published is cited. What only a seller or a press office says is marked REPORTED. The scores are the drafter’s judgments. A script recomputes the arithmetic on this page each time it changes; it checks the sums, not the inputs. **Don't trust this paper — run it.**
 
 ## Avenues
 
 | Avenue | Thesis | Status | Forecast | Sources |
 |---|---|---|---|---|
-| PLACEHOLDER avenue A | One-line thesis — what this avenue is and why it's in play. | ESTABLISHED | — | REF1, REF2 |
-| PLACEHOLDER avenue B | One-line thesis for an avenue with a central open question. | OPEN-UNVERIFIED | — | REF3 |
-| PLACEHOLDER avenue C | One-line thesis for an avenue you're making a forward bet on. | FORECAST | ~35% by 2030 | REF4 |
-| PLACEHOLDER avenue D | One-line thesis sourced only to an interested party / roadmap. | REPORTED | — | REF5 |
+| Idea 1 · An AI physicist with real photons in the loop | Conjecture: an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor and revises its ideas from the measured counts could deliver the first AI-conceived photonic experiment verified on hardware with no human design step. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | arlt2025, quandela2026, dalyac2026 |
+| Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
+| Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 
 ## Consistency checks
 
@@ -22,67 +21,89 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Consistency: at least one avenue in the landscape
 - [PASS] Consistency: every FORECAST has a dated signpost
 - [PASS] Consistency: all forecast probabilities lie in [0,100]
+- [PASS] Idea 1 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 2 total: upside 4 + novelty 2 + data speed 5 + solo fit 3 = 14 of 20
+- [PASS] Idea 2: 255 of 1196 epoch measurements flagged as outliers is about 21%
+- [PASS] Idea 3 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
 
-**TOTAL: 3 checks · 3 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 7 checks · 7 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
-**THE CHAPTER · NARRATIVE**
+**CHAPTER 1 · THE LIST**
 
-## 01 THE FIELD, AND WHY SURVEY IT
+## 01 WHY A SPRINT
 
-Open with the field as a story: what is the question everyone in this area is circling, why is it hard, and why is a map of the whole landscape — rather than one more result — the useful thing to publish right now? Introduce your first tappable term (Replace this with a 3-5 sentence plain-language explanation of the term, written for a smart non-specialist. What is it, why does it matter to this field, and what is the one surprising thing about it?) here, and your first sourced claim [Journal 'YY].
+The earlier dossiers in this series were desk research: surveys, error budgets and attempted blueprints, all assembled from what is public. They kept arriving at the same wall. Without measurements coming back, each further round was argument about argument. The author’s verdict was that research without a steady stream of experimental feedback is close to philosophy.
 
-*End the opening with the one line a reader should carry into the rest of the survey.*
+So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.
 
-## 02 ESTABLISHED FOUNDATIONS
+The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Nothing here has been tried, and most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
 
-State plainly what the field has actually demonstrated — the bedrock every avenue shares. These are ESTABLISHED claims: asserted directly, each with a citation [Journal 'YY]. Being confident here is correct, not incautious; documented facts are bedrock, and timidity about them is its own kind of dishonesty. Save the hedging for the claims that have earned it.
+*An idea without a first measurement does not make the list.*
 
-**Go deeper: NAME THE TECHNICAL LAYER**
+## 02 HOW AN IDEA IS BUILT AND SCORED
 
-Equations and formal detail live here, collapsed by default. The narrative above must be complete without opening this.
+Each hour the AI system searches the web, settles on one idea, checks whether someone has already done it, and writes it up in a fixed shape: the idea, why it may be timely, the first experiment, what would make it matter, and what would kill it. When the check finds the ground already taken, the idea is dropped or narrowed, and the chapter says so.
 
-```math
-E = mc^2
-```
+Each idea then gets four scores from 1 to 5. **Upside** is how large the result would be if it worked. **Novelty** is how unoccupied the ground looked after the check. **Data speed** is how soon real measurements are expected. **Solo fit** is how feasible it is for one physicist with an AI system, a laptop and a small budget. The four are added to a total out of 20, and the console above recomputes every total.
 
-## 03 THE AVENUES
+> **OPEN-UNVERIFIED** — **Honest label:** every score on this page is a judgment made by the AI system that drafted it, in minutes, from a web search. None is a measurement and the author has not signed any of them. This is claim `G2` in the public ledger. The console checks only that each total is the sum of its four parts.
 
-The heart of the survey: walk each avenue in turn, and label each exactly as strongly as its evidence allows. The four conventions below show every status home.
+*The scores are opinions. The labels are promises.*
 
-### Avenue A — a mature, documented direction
+## 03 THE IDEAS SO FAR
 
-Describe it in plain language and assert what is established about it, with sources [Journal 'YY]. No callout box — established prose carries itself.
+There are 3 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
-### Avenue B — a direction with a central open question
+### Idea 1 — An AI physicist with real photons in the loop
 
-Lay out the avenue, then mark the open question honestly, right where it arises:
+Build an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor, and revises its ideas from the measured counts. An LLM agent that proposes such experiments already exists, but its abstract reports no laboratory run [Arlt ’25]. A photonic processor with 12 photons in 24 modes is, by its maker’s account, open to cloud users now [Quandela ’26], and agents have already driven cloud hardware of another kind [Dalyac ’26]. We conjecture the pieces can be joined by one person in two weeks.
 
-> **OPEN-UNVERIFIED** — **Honest label:** DESCRIBE THE UNVERIFIED CLAIM. State that it is claim `CNN` in the public ledger and an open challenge: **the first person to confirm or refute it gets named credit in the next version.**
+`Quantum optics, AI · proposed Thursday 17 December 2026, 11:00 PT · scores: upside 3, novelty 3, data speed 5, solo fit 5; total 16 of 20 · full chapter: idea-001.html`
 
-### Avenue C — a direction you are making a forward bet on
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 1 is a proposal that nobody has tried. Its feasibility is claim `I1-C` in the public ledger, its novelty claim `I1-N` and its scores claim `I1-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
-Where you offer a judgment about how an avenue will develop, label it as a forecast — never smuggle an estimate in as a fact:
+### Idea 2 — A hunt for dark compact objects in Gaia’s star tracks
 
-> **FORECAST** — **Labeled estimate:** STATE THE ESTIMATE (e.g. ~35%) AND THE REASONING BEHIND IT. **Signpost:** name the dated, falsifiable event that will later mark this right or wrong (e.g. "by 2030, X is demonstrated at scale Y"). A forecast without a dated signpost is just an opinion with a number on it; the signpost is its verifier.
+Search the newly public Gaia star-position time series for blips: brief bends in a star’s apparent path caused by an unseen massive object passing in front of it. The fourth Gaia release is the first with time-resolved positions for all sources [Gaia Collab. ’26]. The method was proposed in 2018 [Van Tilburg ’18] and a pipeline was designed for this release in 2023 [Chen ’23], so the novelty is low; the data, though, is free and already public. We conjecture that a search of one dense field can be run by one person in two weeks.
 
-### Avenue D — a direction sourced only to an interested party
+`Astrophysics, dark matter · proposed Thursday 17 December 2026, 12:00 PT · scores: upside 4, novelty 2, data speed 5, solo fit 3; total 14 of 20 · full chapter: idea-002.html`
 
-Some avenues live mostly on vendor roadmaps, press-release figures, or claims that have not been independently reproduced. Record them — but mark the provenance plainly:
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 2 is a proposal that nobody has tried. Its feasibility is claim `I2-C` in the public ledger, its novelty claim `I2-N` and its scores claim `I2-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
-> **REPORTED** — **Non-independent source:** NAME THE INTERESTED-PARTY SOURCE and state plainly it is not independently reproduced. Give the mundane candidate explanation with at least equal prominence (or state that none has been identified). This is recorded for completeness; it is NOT the author's claim, and it gets no vote on any other claim's status.
+### Idea 3 — A few-hundred-dollar robot arm that builds and aligns optics experiments
 
-## 04 WHAT WOULD SETTLE THE OPEN QUESTIONS
+Rebuild a robotic optics laboratory as an open kit around a hobby robot arm. A group at MIT has shown a robot assembling and aligning a tabletop laser cavity from scattered parts [Choi ’26]. An open robot arm is reported to sell for $100 to about $500 [TechCrunch ’25], and fine alignment on motorised mirrors has been learned on a real bench to the level of a human expert [Richtmann ’24]. We conjecture that the cheap arm can do the coarse placing and leave the fine work to motors and feedback.
 
-For each open avenue, spell out the specific result, measurement, or signpost that would move it from open to established. This is what turns a survey from a snapshot into an instrument: a reader knows exactly what work is worth doing next, and your OPEN claims become standing invitations with named credit attached.
+`Robotics, optics · proposed Thursday 17 December 2026, 13:00 PT · scores: upside 4, novelty 3, data speed 4, solo fit 4; total 15 of 20 · full chapter: idea-003.html`
 
-## 05 SYNTHESIS
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 3 is a proposal that nobody has tried. Its feasibility is claim `I3-C` in the public ledger, its novelty claim `I3-N` and its scores claim `I3-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
-Pull the landscape together: which avenues are solid, which are live bets, which are mostly noise, and what the honest shape of the field is once every claim wears its true label. Close on the line you want to leave the reader with.
+*Every entry above is a bet. The first experiment is how each one gets settled.*
 
-*End with the line your readers should carry away.*
+## 04 HOW FAR TO TRUST THIS
+
+Not far yet. Every idea was researched and written by an AI system inside one hour. Its sources were fetched by an automated reader, most of them once and many only as an abstract page; a few were seen only as search-engine excerpts, and the audit trail says which. No person has opened any of them.
+
+No hostile referee has read any idea. The plan is one such pass a day on the highest-scoring ideas, with every finding published. The novelty checks are short web searches, so an idea called new here is new only to our knowledge. The author has not reviewed the list.
+
+*Read this as a notebook kept in public, not as a set of results.*
 
 ## References
 
-- **Journal 'YY** — @@CITE-WHO@@. @@CITE-WHAT@@ *@@CITE-SRC@@*
+- **Arlt ’25** — Arlt, Gu and Krenn (2025). Describes AI-Mandel, an LLM agent that forms quantum-physics ideas from the literature and turns them into experiment designs with a domain-specific design tool. Its abstract reports ideas and follow-up papers but no laboratory run, which is the gap this idea aims at. *‘Towards autonomous quantum physics research using LLM agents with access to intelligent tools’, arXiv:2511.11752, submitted 13 Nov 2025 (preprint)*
 
-- **Journal 'YY** — @@CITE-WHO@@. @@CITE-WHAT@@ *@@CITE-SRC@@*
+- **Quandela ’26** — Quandela (vendor page, read December 2026). The company’s cloud page lists Belenos, 12 photons in 24 modes, as available now on a freemium plan with time-based pricing, and lists two more machines as coming in early 2027. A vendor’s own description; the page gives no free allowance and no prices. *Quandela Cloud product page, https://www.quandela.com/cloud*
+
+- **Dalyac ’26** — Dalyac, Dauphin, Henriet and Jurczak (2026). An LLM agent workflow took published protocols through to runs on two of Pasqal’s cloud neutral-atom processors, with human experts catching the agent’s errors. It shows the agent-to-hardware loop exists on another platform. *‘Lowering the implementation barrier of neutral-atom quantum computing with agentic workflows’, arXiv:2607.25834, dated 28 Jul 2026 (preprint)*
+
+- **Gaia Collab. ’26** — Gaia Collaboration: Brown, Vallenari, Sahlmann, de Bruijne et al. (2026). The release paper for Gaia Data Release 4: 2.8 billion sources from the first 66 months of the survey, with all astrometric, photometric and spectroscopic time series. Its body describes epoch astrometry as positions resolved at the level of individual detector observations, which is what a blip search needs. *‘Gaia Data Release 4: Content and Properties’, arXiv:2612.06191 (2026)*
+
+- **Van Tilburg ’18** — Van Tilburg, Taki and Weiner (2018). Proposed searching astrometric data for lensing by dark objects. Its abstract calls single-source signals, outliers and mono-blips, best suited to point-like lenses, which is the case this idea targets. *‘Halometry from Astrometry’, arXiv:1804.01991, doi:10.1088/1475-7516/2018/07/041*
+
+- **Chen ’23** — Chen, Kongsore and Van Tilburg (2023). Built a pipeline to search Gaia DR4 for blips and tested it on mock catalogues made from an earlier release, projecting about 4 detectable black-hole events and limits on compact dark matter down to about 1% for 1 to 1000 solar masses. The strongest prior art: the method exists and its authors are the natural first movers. *‘Detecting Dark Compact Objects in Gaia DR4: A Data Analysis Pipeline for Transient Astrometric Lensing Searches’, arXiv:2301.00822*
+
+- **Choi ’26** — Choi, Vaidya, Silva, Uddin, Shuvo, Choudhary and Soljačić (2026). A robotic system built a tabletop laser cavity from randomly placed components and aligned it, including beam centring, resonator alignment and mode selection, and recovered by itself from induced misalignment. The abstract page does not say which robot arm is used. *‘A Framework for Closed-Loop Robotic Assembly, Alignment and Self-Recovery of Precision Optical Systems’, arXiv:2603.21496 (2026, preprint)*
+
+- **TechCrunch ’25** — Wiggers, TechCrunch (28 April 2025). Reports the SO-101 robot arm sold by Hugging Face at a base price of $100, with prices from $100 to about $500 depending on supplier, assembly and tariffs. Trade press relaying the sellers’ prices. *‘Hugging Face releases a 3D-printed robotic arm starting at $100’, https://techcrunch.com/2025/04/28/hugging-face-releases-a-3d-printed-robotic-arm-starting-at-100*
+
+- **Richtmann ’24** — Richtmann, Schmiesing, Wilken, Heine, Tranter, Anand, Osborne and Heurs (2024). Reinforcement-learning agents trained directly on a real bench reached 90% efficiency coupling laser light into an optical fibre with motorised mirrors, matching a human expert and working faster. *‘Model-free reinforcement learning with noisy actions for automated experimental control in optics’, arXiv:2405.15421, submitted 24 May 2024 (preprint)*

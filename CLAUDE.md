@@ -127,16 +127,32 @@ labeled one is not.**
   resolves it true or refuted.
 
 ## What this project is
-The strategy room for **Dossier [NNN / short-name]: [ONE-LINE TOPIC]**.
+The strategy room for **Dossier Ideas-001: the 72-hour idea sprint — one research idea an hour, each with a first experiment that returns real data within about two weeks**.
 Connected repo: this synced repository. The dossier's two reading
 surfaces (the self-explaining front door and the audit trail), its manuscript, its
 verification script, and its claim ledger all live here.
 
 ## Standing context (edit per dossier)
-- [List this dossier's open claims by ledger id.]
-- [List current open red-team findings.]
-- [Note anything a fresh session must know: the topic's sensitivities, the
-  key prior work, the boldest claims and exactly how they're labeled.]
+- **What it is.** A 72-hour sprint that began 17 December 2026 at 11:00 PT: an AI system proposes one idea an hour
+  (experiment, theory project or product, any discipline). Rule: each idea names a first experiment expected to return
+  real data within about two weeks on a solo budget. Speed over DOI: no releases, no tags, no Zenodo.
+- **DOSSIER-LOCAL structure (author's direction, 2026-12-17).** Chapter 1 is `index.html`, the list. Every idea is its own
+  living chapter page `idea-<number>.html`. All of these are GENERATED: the single source is `ideas/idea-<number>.json`, and
+  `tools/build_ideas.py` writes the idea sources under `editions/`, `editions/index.source.html`, the `<main>` of
+  `editions/lineage.source.html`, `editions/dossier.source.html`, `avenues.json`, `claim_ledger.csv` and the README table.
+  Never hand-edit those outputs; edit the JSON or the script. `render_edition.js` discovers idea editions by file name.
+  Read `tools/README.md` before adding an idea.
+- **Open claims.** Every idea is the dossier's own conjecture: `I<n>-C` (feasibility) and `I<n>-E` (scores) are
+  OPEN-UNVERIFIED, `I<n>-N` (novelty) is TO-OUR-KNOWLEDGE. `G2` (all scores are AI judgments) and `G3` (nothing tried,
+  no referee pass) are OPEN-UNVERIFIED. Source rows `I<n>-S*` say exactly how each source was read.
+- **Labels in this dossier.** Preprints whose abstract page an automated reader fetched are CITE/VERIFIED with that
+  verifier text. Seller, press-office, agency and self-published pages are REPORTED. Anything seen only as a
+  search-engine excerpt is OPEN-UNVERIFIED and FLAGGED on the audit trail. Idea text says "is expected to" and
+  "we conjecture"; nothing about an idea is asserted.
+- **Red team.** No hostile-referee pass has been run. Plan: one pass a day on the highest-scoring ideas, findings
+  published on the audit trail. Open findings: no referee pass; scores uncalibrated; some facts rest on excerpts or
+  sellers' pages.
+- **Human review:** not yet done.
 
 ## Geography (three layers)
 1. **GitHub = the truth.** The synced repo is the canonical state.
