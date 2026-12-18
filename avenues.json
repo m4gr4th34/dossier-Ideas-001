@@ -324,6 +324,18 @@
    ]
   },
   {
+   "name": "Idea 29 · Entanglement on a stargazer’s budget: can a hobby astronomy camera catch photon pairs arriving together?",
+   "thesis": "The bet, untested: the paired photons that carry Einstein’s famous paradox have just been seen with an ordinary scientific camera, with no photon counting at all. Hobby astronomy cameras now have comparable sensors at a fraction of the price. We conjecture that one of them, a blue laser pointer’s worth of pump light and a small crystal are expected to show the same paired arrivals on a kitchen table. Scored 15 of 20 by the AI drafter, below the sprint’s bar.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "mcfadden2025",
+    "camerareview",
+    "cameron2024"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -660,6 +672,12 @@
     "expr": "4 + 3 + 4 + 5",
     "lo": 16,
     "hi": 16
+   },
+   {
+    "label": "Idea 29 total: upside 3 + novelty 3 + data speed 4 + solo fit 5 = 15 of 20",
+    "expr": "3 + 3 + 4 + 5",
+    "lo": 15,
+    "hi": 15
    }
   ]
  }

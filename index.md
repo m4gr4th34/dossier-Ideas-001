@@ -37,6 +37,7 @@ An Open Dossier · **Ideas-001**
 | Idea 17 · The pattern nobody has shaken: a self-tuning rig built from audio parts hunts a fourteen-fold quasipattern | Conjecture: a dish of oil on a bass shaker, driven by a sound file with seven frequencies and tuned in a closed loop against a camera, is expected to reach wave patterns that tuning by hand has not reached, and we conjecture that the fourteen-fold quasipattern, predicted by theory and found in computer models, is the right first target. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. | OPEN-UNVERIFIED | — | topaz2004, rucklidge2007, pedersen2023 |
 | Idea 21 · Beat the errata page: an outside agent audits a fresh data release and is scored as the official list of known issues grows | Conjecture: an AI agent that reads a new flagship data release against its own documentation is expected to find some of the faults that the mission will later list as known issues, and the official list, which grows after the agent’s findings are sealed, is a referee that no model can have read. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. | OPEN-UNVERIFIED | — | gaiadr3issues, gaiadr4page, doctests2026 |
 | Idea 23 · Enter the blind test: an AI agent in the contests where engineers predict an experiment before they are shown the result | Conjecture: the blind prediction challenges that engineers run on themselves are a ready-made exam for an AI agent that claims it can foresee an experiment. The packet given to entrants is documented, the truth is a measurement, and a field of human teams is there to be ranked against. We conjecture that an agent given the same packet and open simulation software is expected to produce a rankable entry within two weeks. Scored 15 of 20 by the AI drafter, below the sprint’s bar. | OPEN-UNVERIFIED | — | kramer2019, flemisch2023, tu2026 |
+| Idea 29 · Entanglement on a stargazer’s budget: can a hobby astronomy camera catch photon pairs arriving together? | The bet, untested: the paired photons that carry Einstein’s famous paradox have just been seen with an ordinary scientific camera, with no photon counting at all. Hobby astronomy cameras now have comparable sensors at a fraction of the price. We conjecture that one of them, a blue laser pointer’s worth of pump light and a small crystal are expected to show the same paired arrivals on a kitchen table. Scored 15 of 20 by the AI drafter, below the sprint’s bar. | OPEN-UNVERIFIED | — | mcfadden2025, camerareview, cameron2024 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 
 ## Consistency checks
@@ -99,8 +100,9 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 27 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
 - [PASS] Idea 27: 49 of 1,132 affected modules is about 4 percent
 - [PASS] Idea 28 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20
+- [PASS] Idea 29 total: upside 3 + novelty 3 + data speed 4 + solo fit 5 = 15 of 20
 
-**TOTAL: 56 checks · 56 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 57 checks · 57 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -126,7 +128,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 28 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 29 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -352,6 +354,14 @@ Light that enters snow scatters from grain to grain and leaks back out over a fe
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 28 is a proposal that nobody has tried. Its feasibility is claim `I28-C` in the public ledger, its novelty claim `I28-N` and its scores claim `I28-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
+### Idea 29 — Entanglement on a stargazer’s budget: can a hobby astronomy camera catch photon pairs arriving together?
+
+Shine a laser through the right crystal and now and then one photon splits into two that are born together and fly apart in step. Seeing that pairing has always taken detectors that register single photons. A recent experiment did it differently: it let a couple of hundred photons fall on every pixel of a conventional scientific camera, took 1,500 frames, and pulled the pairing out of the statistics of the noise [McFadden ’25]. Its authors argue the approach works with standard imaging hardware [McFadden ’25]. Meanwhile a monochrome astronomy camera with less than one electron of read noise is reported to sell for a few hundred dollars [camera review], and the usual recipe for the pairs needs only a 405 nanometre laser and a thin crystal [Cameron ’24]. The question is whether the hobby camera is good enough.
+
+`Quantum optics; low-cost instruments and teaching · proposed Friday 18 December 2026, 15:00 PT · scores: upside 3, novelty 3, data speed 4, solo fit 5; total 15 of 20 · full chapter: idea-029.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 29 is a proposal that nobody has tried. Its feasibility is claim `I29-C` in the public ledger, its novelty claim `I29-N` and its scores claim `I29-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 HOW FAR TO TRUST THIS
@@ -519,3 +529,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Mu ’24** — Mu, Sifferman, Jungerman, Li, Han, Gleicher, Gupta and Li (2024). Reconstructs three-dimensional objects from the transient histograms of a proximity sensor that retails for ten US dollars. The sensor has 216 single-photon detectors pooled into three-by-three zones, returns one timing histogram per zone, and records a reference histogram of its laser pulse with each measurement; its on-board pile-up correction cannot be disabled. The page read does not give the sensor’s timing bin size. *‘Towards 3D Vision with Low-Cost Single-Photon Cameras’, arXiv:2403.17801*
 
 - **plastics study ’23** — Authors not captured in the excerpt (2023). Classifies five types of plastic without contact using an inexpensive direct time-of-flight sensor designed for consumer electronics, fitting its histogram data to a physics-based model that separates surface scattering from subsurface scattering. Seen only as search-engine excerpts. *‘Plastic Classification Using Optical Parameter Features Measured with the TMF8801 Direct Time-of-Flight Depth Sensor’, PubMed Central PMC10051388*
+
+- **McFadden ’25** — McFadden and Heintzmann (2025). Detects the spatial correlations of photon pairs from a crystal in both the image plane and the far field using a conventional scientific CMOS camera in linear mode, at about 150 to 200 photons per pixel per frame and 1,500 frames per stack, with a 266 nanometre continuous laser as pump. The measured position and momentum spreads are consistent with an Einstein-Podolsky-Rosen entanglement witness; the authors call this only a hint, citing sequential measurements and the limits of their fit, and argue the approach works with standard imaging hardware. The camera model is not given on the page read. *‘Image-Plane Detection of Spatially Entangled Photon Pairs with a CMOS Camera’, arXiv:2512.24878*
+
+- **camera review** — DIY Photography (product review, undated in the excerpt). A review of a cooled astronomy camera built on a consumer image sensor, giving prices of 599 dollars for the colour and 699 dollars for the monochrome version, a 12-bit converter, and read noise as low as 0.7 electrons in high-conversion-gain mode. The figures repeat the manufacturer’s specifications. Seen only as a search-engine excerpt. *‘ZWO ASI585MC/MM Pro: A Budget Cooled Astronomy Camera’, https://www.diyphotography.net/zwo-asi585mc-mm-pro-a-budget-cooled-astronomy-camera/*
+
+- **Cameron ’24** — Cameron and co-authors (2024). A quantum-imaging experiment whose source produces spatially entangled photon pairs centred at 810 nanometres with a collimated continuous 405 nanometre laser and a 0.5 millimetre crystal, the blue light being removed by a filter, and images them on a single-photon-sensitive camera. Seen only as a search-engine excerpt of a copy on a university page. *‘Adaptive optical imaging with entangled photons’, Science (2024)*

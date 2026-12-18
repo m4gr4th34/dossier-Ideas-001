@@ -1,0 +1,187 @@
+{
+ "n": 29,
+ "name": "Entanglement on a stargazer’s budget: can a hobby astronomy camera catch photon pairs arriving together?",
+ "field": "Quantum optics; low-cost instruments and teaching",
+ "slot": "Friday 18 December 2026, 15:00 PT",
+ "scores": {
+  "upside": 3,
+  "novelty": 3,
+  "data": 4,
+  "solo": 5
+ },
+ "thesis": "The bet, untested: the paired photons that carry Einstein’s famous paradox have just been seen with an ordinary scientific camera, with no photon counting at all. Hobby astronomy cameras now have comparable sensors at a fraction of the price. We conjecture that one of them, a blue laser pointer’s worth of pump light and a small crystal are expected to show the same paired arrivals on a kitchen table. Scored 15 of 20 by the AI drafter, below the sprint’s bar.",
+ "summary": "Shine a laser through the right crystal and now and then one photon splits into two that are born together and fly apart in step. Seeing that pairing has always taken detectors that register single photons. A recent experiment did it differently: it let a couple of hundred photons fall on every pixel of a conventional scientific camera, took 1,500 frames, and pulled the pairing out of the statistics of the noise [[mcfadden2025]]. Its authors argue the approach works with standard imaging hardware [[mcfadden2025]]. Meanwhile a monochrome astronomy camera with less than one electron of read noise is reported to sell for a few hundred dollars [[camerareview]], and the usual recipe for the pairs needs only a 405 nanometre laser and a thin crystal [[cameron2024]]. The question is whether the hobby camera is good enough.",
+ "pitch": [
+  "A photon pair from a crystal is the simplest entangled thing there is. If one lands here, its twin lands there. That link is what Einstein objected to, and it is the raw material of quantum imaging and quantum cryptography.",
+  "For decades, showing it meant buying detectors that click on single photons and electronics that time the clicks. Then cameras cooled to deep cold. Then, last year, an ordinary scientific camera, run like any camera, with the pairing hidden in how the brightness of neighbouring pixels flickers together.",
+  "That last step changes the price. Flicker statistics do not need a perfect detector. They need a quiet, linear one and patience. The cameras amateur astronomers bolt to their telescopes are quiet and linear. So: same trick, hobby camera, see what survives."
+ ],
+ "pitch_punch": "The paradox has been photographed with a lab camera. Nobody was found to have tried the one from the telescope shop.",
+ "why_now": [
+  "The method exists and is forgiving. A conventional scientific camera in linear mode recorded about 150 to 200 photons per pixel per frame; 1,500 frames per stack were mean-subtracted and correlated, with a background taken from frames two apart. Position and momentum correlations came out consistent with the Einstein-Podolsky-Rosen test. The authors say the approach works with standard imaging hardware because it does not sit in the photon-counting regime [[mcfadden2025]].",
+  "The hobby camera has caught up. One monochrome astronomy camera is reported at 599 to 699 dollars, with a 12-bit converter and read noise as low as 0.7 electrons in its high-gain mode [[camerareview]].",
+  "The light source is the cheap part. Published quantum-imaging setups make their pairs at 810 nanometres with a continuous 405 nanometre laser and a half-millimetre crystal, and block the blue with a simple filter [[cameron2024]]. Camera detection of such pairs goes back to cooled, electron-multiplying cameras [[edgar2012]]. On two searches, no attempt with a hobby astronomy camera was found. That is true only to our knowledge."
+ ],
+ "reported": "<b>Reported by the press from the seller’s figures, seen only as a search-engine excerpt.</b> The camera’s price, read noise and converter depth come from a product review that repeats the manufacturer’s specifications. Ordinary explanation to keep in view: a headline read-noise figure applies to one gain setting, says nothing about pattern noise or crosstalk between pixels, and the sensor’s sensitivity at 810 nanometres was not read from any source.",
+ "why_punch": "Fifteen hundred frames and some arithmetic. No single photon is ever counted.",
+ "experiment": [
+  "Days 1 to 4: order a 405 nanometre diode laser, a thin crystal cut for it, a long-pass and an 810 nanometre band-pass filter, two lenses and a monochrome hobby astronomy camera. Laser goggles before anything is switched on. The crystal’s delivery time sets the pace.",
+  "Days 5 to 8: line it up. Find the faint red glow from the crystal on the camera with the blue blocked. Set the exposure so each pixel collects a hundred photons or more per frame.",
+  "Days 9 to 11: record stacks of 1,500 frames with the crystal imaged onto the sensor, then with a lens placed to show the far field. Run the published analysis: subtract the mean, correlate, subtract the background from frames two apart.",
+  "Days 12 to 14: the control that decides it. Repeat at the same brightness with an ordinary LED through the same filters. Any correlation peak that survives belongs to the camera, not to the photons. Publish the frames, the code and the parts list."
+ ],
+ "exp_punch": "One peak with the crystal, no peak with the LED: that is the whole result.",
+ "breakthrough": [
+  "If the peak is there and the LED control is flat, the pairing of entangled photons becomes something a teaching lab, a maker space or a determined hobbyist can show for the price of the camera and a crystal. That is a kit, and possibly a product.",
+  "It is not new physics. The same measurement has been made with better cameras. What would be new is the price, and with it who gets to see the effect with their own equipment."
+ ],
+ "risks": [
+  "The camera lies. Neighbouring pixels on a cheap sensor share charge and pattern noise, which looks exactly like photons arriving together. The LED control exists to catch this, and it may show that the camera’s own correlations swamp the real ones.",
+  "Too little light, or too little sensitivity. A diode laser and a thin crystal may not give a hundred photons per pixel in a sensible exposure, and the sensor’s response at 810 nanometres was not checked.",
+  "Even the original is modest about what it shows. Its authors call their result only a hint of entanglement, because the two measurements were made one after the other and the fit they used has known problems [[mcfadden2025]]. A cheaper copy inherits both caveats.",
+  "A 405 nanometre laser strong enough for this can damage eyes. Goggles and an enclosed beam are part of the build.",
+  "Parts were not priced beyond the camera. The total is expected to be well above the camera alone.",
+  "This is a cost-down, not a discovery, which is why the upside is 3. Novelty rests on two searches."
+ ],
+ "open": "that a hobby astronomy camera can show the spatial correlations of photon pairs from a crystal, with an LED control showing none, is a conjecture: nothing has been built. It is claim <span class=\"mono\">I29-C</span> in the public ledger. That nobody has done this with such a camera is claim <span class=\"mono\">I29-N</span>, true only to our knowledge after two searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the LED shows the same peak.",
+ "rejected": [
+  "Nothing cleared the sprint’s bar this hour, which is 16 of 20 with an upside of at least 4. This idea is published as the best of five candidates, three of them about making AI better at research; none of those three won. The others were dropped as follows.",
+  "An audit of how often a paper’s claim to have done something for the first time is true, as a hard exam for AI novelty checkers. About 16, but with an upside of 3. Code exists that finds such claims in papers [[rtransparency]] and a framework scores overstatement against a paper’s own evidence [[rigourate2026]]; checking the claims against the earlier literature was not found on one search.",
+  "A survey archive as a laboratory: an agent that tests its hypotheses by requesting measurements from a sky survey’s public service. Crowded: agent systems for autonomous discovery in data archives are already published [[pangaea2026]].",
+  "Maps of which operating conditions a field’s experiments have covered, drawn by machine from the literature, to show the empty regions. Taken or crowded: benchmarks for extracting whole experiments from papers exist [[litxbench2026]].",
+  "Recording the heart’s magnetic field at home with room-temperature sensors. Taken: a magnetocardiograph working without a shielded room has been built from such sensors [[kurashima2023]]."
+ ],
+ "score_note": "Upside 3: it would put a famous quantum effect within reach of teaching labs and hobbyists, which is worth doing, but it is a cheaper copy of a known measurement. Novelty 3: the method is published; the hobby-camera version was not found on two searches. Data speed 4: a two-week build paced by the delivery of one crystal. Solo fit 5: photon pairs from a crystal are the author’s own field.",
+ "cost": "A hobby astronomy camera reported at 599 to 699 dollars, plus a laser, crystal, filters and lenses that were not priced.",
+ "card_cites": [
+  "mcfadden2025",
+  "camerareview",
+  "cameron2024"
+ ],
+ "cites": {
+  "mcfadden2025": {
+   "chip": "McFadden ’25",
+   "who": "McFadden and Heintzmann (2025)",
+   "what": "Detects the spatial correlations of photon pairs from a crystal in both the image plane and the far field using a conventional scientific CMOS camera in linear mode, at about 150 to 200 photons per pixel per frame and 1,500 frames per stack, with a 266 nanometre continuous laser as pump. The measured position and momentum spreads are consistent with an Einstein-Podolsky-Rosen entanglement witness; the authors call this only a hint, citing sequential measurements and the limits of their fit, and argue the approach works with standard imaging hardware. The camera model is not given on the page read.",
+   "src": "‘Image-Plane Detection of Spatially Entangled Photon Pairs with a CMOS Camera’, arXiv:2512.24878",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "camerareview": {
+   "chip": "camera review",
+   "who": "DIY Photography (product review, undated in the excerpt)",
+   "what": "A review of a cooled astronomy camera built on a consumer image sensor, giving prices of 599 dollars for the colour and 699 dollars for the monochrome version, a 12-bit converter, and read noise as low as 0.7 electrons in high-conversion-gain mode. The figures repeat the manufacturer’s specifications. Seen only as a search-engine excerpt.",
+   "src": "‘ZWO ASI585MC/MM Pro: A Budget Cooled Astronomy Camera’, https://www.diyphotography.net/zwo-asi585mc-mm-pro-a-budget-cooled-astronomy-camera/",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "cameron2024": {
+   "chip": "Cameron ’24",
+   "who": "Cameron and co-authors (2024)",
+   "what": "A quantum-imaging experiment whose source produces spatially entangled photon pairs centred at 810 nanometres with a collimated continuous 405 nanometre laser and a 0.5 millimetre crystal, the blue light being removed by a filter, and images them on a single-photon-sensitive camera. Seen only as a search-engine excerpt of a copy on a university page.",
+   "src": "‘Adaptive optical imaging with entangled photons’, Science (2024)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "edgar2012": {
+   "chip": "Edgar ’12",
+   "who": "Edgar and co-authors (2012)",
+   "what": "Observes the spatial correlations of photon pairs from a crystal with an electron-multiplying camera in both the image plane and the far field, showing entanglement of around 2,500 spatial states and correlations of the Einstein-Podolsky-Rosen type. Seen only as search-engine excerpts.",
+   "src": "‘Imaging high-dimensional spatial entanglement with a camera’, Nature Communications (2012); arXiv:1204.1293",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "rtransparency": {
+   "chip": "rtransparency code",
+   "who": "Authors not captured in the excerpt (software, undated)",
+   "what": "Source code of a function in a software package that scans the text of an article for explicit novelty claims, including phrases about doing something for the first time. Seen only as a search-engine excerpt of the code listing.",
+   "src": "rtransparency package, file R/rt_novelty.R, https://rdrr.io/cran/rtransparency/src/R/rt_novelty.R",
+   "kind": "repo",
+   "read": "excerpt"
+  },
+  "rigourate2026": {
+   "chip": "RIGOURATE ’26",
+   "who": "Authors not captured in the excerpt (2026)",
+   "what": "A framework that retrieves the evidence within a paper for each of its claims and assigns an overstatement score, assessing whether the strength of a claim is proportionate to the paper’s own methods and results. Seen only as search-engine excerpts.",
+   "src": "‘RIGOURATE: Quantifying Scientific Exaggeration with Evidence-Aligned Claim Evaluation’, arXiv:2601.04350",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "pangaea2026": {
+   "chip": "PANGAEA-GPT ’26",
+   "who": "Pantiukhin, Kuznetsov, Shapkin, Jost, Jung and Koldunov (2026)",
+   "what": "A hierarchical multi-agent framework for autonomous data discovery and analysis in a geoscientific data archive. Seen only as search-engine excerpts.",
+   "src": "‘A Hierarchical Multi-Agent System for Autonomous Discovery in Geoscientific Data Archives’, arXiv:2602.21351",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "litxbench2026": {
+   "chip": "LitXBench ’26",
+   "who": "Chong and Colindres (2026)",
+   "what": "A framework for benchmarking methods that extract whole experimental measurements, not only single properties, from the materials-science literature. Seen only as search-engine excerpts.",
+   "src": "‘LitXBench: A Benchmark for Extracting Experiments from Scientific Literature’, arXiv:2604.07649",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "kurashima2023": {
+   "chip": "Kurashima ’23",
+   "who": "Kurashima, Kataoka, Nakano, Fujiwara, Kato, Nakamura and co-authors (2023)",
+   "what": "Reports a magnetocardiograph that observes heart magnetic field maps at room temperature without a magnetically shielded room, using an array of 288 tunnelling magnetoresistance sensors and a mathematical noise-separation method. Seen only as search-engine excerpts.",
+   "src": "‘Development of Magnetocardiograph without Magnetically Shielded Room Using High-Detectivity TMR Sensors’, Sensors 23, 646 (2023), doi:10.3390/s23020646",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I29-C",
+   "Idea 29 conjecture: a hobby astronomy camera can show the spatial correlations of photon pairs from a crystal, with an LED control showing none",
+   "EST",
+   "none; untested proposal drafted by AI; nothing has been built",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I29-N",
+   "No detection of photon-pair correlations with a hobby astronomy camera was found",
+   "NOVEL",
+   "prior-art web search 2026-12-18 (AI, 2 queries, both extended, plus one preprint read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I29-E",
+   "Idea 29 scores: upside 3, novelty 3, data speed 4, solo fit 5; total 15, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I29-S1",
+   "A conventional scientific CMOS camera in linear mode detected photon-pair correlations at about 150 to 200 photons per pixel per frame over 1,500-frame stacks; the authors call the entanglement evidence only a hint (McFadden and Heintzmann, arXiv:2512.24878)",
+   "CITE",
+   "preprint page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I29-S2",
+   "A monochrome hobby astronomy camera sells for 599 to 699 dollars with read noise as low as 0.7 electrons (product review repeating the maker's figures)",
+   "REPORTED",
+   "search-engine excerpt of a press review only; page not opened; the seller's figures; sensitivity at 810 nm not read from any source",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I29-S3",
+   "Photon pairs at 810 nm are made with a 405 nm continuous laser and a 0.5 mm crystal (Science 2024); camera detection of pair correlations with an electron-multiplying camera (Nature Communications 2012)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I29-S4",
+   "Prior art for rejected candidates: code that finds first-time claims (rtransparency); overstatement scoring (arXiv:2601.04350); archive-discovery agents (arXiv:2602.21351); experiment extraction benchmark (arXiv:2604.07649); unshielded room-temperature magnetocardiograph (Sensors 2023)",
+   "CITE",
+   "search-engine excerpts only; pages not opened; two author lists not captured",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

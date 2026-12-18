@@ -42,7 +42,8 @@
 | 25 | Idea 17 — The pattern nobody has shaken: a self-tuning rig built from audio parts hunts a fourteen-fold quasipattern | Fluid physics, experiment-running agent | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-017.html) |
 | 26 | Idea 21 — Beat the errata page: an outside agent audits a fresh data release and is scored as the official list of known issues grows | AI for research, checking; astronomy data | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-021.html) |
 | 27 | Idea 23 — Enter the blind test: an AI agent in the contests where engineers predict an experiment before they are shown the result | AI for research, predicting experiments; computational mechanics | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-023.html) |
-| 28 | Idea 2 — A hunt for dark compact objects in Gaia’s star tracks | Astrophysics, dark matter | 14 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-002.html) |
+| 28 | Idea 29 — Entanglement on a stargazer’s budget: can a hobby astronomy camera catch photon pairs arriving together? | Quantum optics; low-cost instruments and teaching | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-029.html) |
+| 29 | Idea 2 — A hunt for dark compact objects in Gaia’s star tracks | Astrophysics, dark matter | 14 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-002.html) |
 <!-- IDEAS:END -->
 
 **Chapters are separate, living pages (author's direction, 2026-12-17).** Chapter 1, the list, is `index.html`. Each idea is its own chapter, `idea-NNN.html`, generated from `ideas/idea-NNN.json` by `tools/build_ideas.py` (see `tools/README.md`).

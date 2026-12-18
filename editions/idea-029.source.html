@@ -1,0 +1,156 @@
+<!--edition
+eyebrow: An Open Dossier · <b>Ideas-001</b> · Idea 29
+title: Entanglement on a stargazer’s budget: can a hobby astronomy camera catch photon pairs arriving together?
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<p class="abstract"><b>Idea 29 of the 72-hour idea sprint — quantum optics; low-cost instruments and teaching. Proposed Friday 18 December 2026, 15:00 PT. Working draft, produced by an AI system and not yet reviewed by the author.</b> The bet, untested: the paired photons that carry Einstein’s famous paradox have just been seen with an ordinary scientific camera, with no photon counting at all. Hobby astronomy cameras now have comparable sensors at a fraction of the price. We conjecture that one of them, a blue laser pointer’s worth of pump light and a small crystal are expected to show the same paired arrivals on a kitchen table. Scored 15 of 20 by the AI drafter, below the sprint’s bar. This page states the idea, why it may be timely, a first experiment expected to return real data within about two weeks, what would make it matter and what would kill it. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the drafter’s judgments, not measurements. No hostile review has been run on this page.</p>
+
+<div class="kicker teal">IDEA 29 · QUANTUM OPTICS; LOW-COST INSTRUMENTS AND TEACHING</div>
+
+<h2><span class="num">01</span>THE IDEA</h2>
+
+<p>A photon pair from a crystal is the simplest entangled thing there is. If one lands here, its twin lands there. That link is what Einstein objected to, and it is the raw material of quantum imaging and quantum cryptography.</p>
+
+<p>For decades, showing it meant buying detectors that click on single photons and electronics that time the clicks. Then cameras cooled to deep cold. Then, last year, an ordinary scientific camera, run like any camera, with the pairing hidden in how the brightness of neighbouring pixels flickers together.</p>
+
+<p>That last step changes the price. Flicker statistics do not need a perfect detector. They need a quiet, linear one and patience. The cameras amateur astronomers bolt to their telescopes are quiet and linear. So: same trick, hobby camera, see what survives.</p>
+
+<p class="punch">The paradox has been photographed with a lab camera. Nobody was found to have tried the one from the telescope shop.</p>
+
+<h2><span class="num">02</span>WHY NOW</h2>
+
+<p>The method exists and is forgiving. A conventional scientific camera in linear mode recorded about 150 to 200 photons per pixel per frame; 1,500 frames per stack were mean-subtracted and correlated, with a background taken from frames two apart. Position and momentum correlations came out consistent with the Einstein-Podolsky-Rosen test. The authors say the approach works with standard imaging hardware because it does not sit in the photon-counting regime <button class="cite" data-c="mcfadden2025">McFadden ’25</button>.</p>
+
+<p>The hobby camera has caught up. One monochrome astronomy camera is reported at 599 to 699 dollars, with a 12-bit converter and read noise as low as 0.7 electrons in its high-gain mode <button class="cite" data-c="camerareview">camera review</button>.</p>
+
+<p>The light source is the cheap part. Published quantum-imaging setups make their pairs at 810 nanometres with a continuous 405 nanometre laser and a half-millimetre crystal, and block the blue with a simple filter <button class="cite" data-c="cameron2024">Cameron ’24</button>. Camera detection of such pairs goes back to cooled, electron-multiplying cameras <button class="cite" data-c="edgar2012">Edgar ’12</button>. On two searches, no attempt with a hobby astronomy camera was found. That is true only to our knowledge.</p>
+
+<div class="reported">
+<span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by the press from the seller’s figures, seen only as a search-engine excerpt.</b> The camera’s price, read noise and converter depth come from a product review that repeats the manufacturer’s specifications. Ordinary explanation to keep in view: a headline read-noise figure applies to one gain setting, says nothing about pattern noise or crosstalk between pixels, and the sensor’s sensitivity at 810 nanometres was not read from any source.
+</div>
+
+<p class="punch">Fifteen hundred frames and some arithmetic. No single photon is ever counted.</p>
+
+<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>
+
+<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>
+
+<p>Days 1 to 4: order a 405 nanometre diode laser, a thin crystal cut for it, a long-pass and an 810 nanometre band-pass filter, two lenses and a monochrome hobby astronomy camera. Laser goggles before anything is switched on. The crystal’s delivery time sets the pace.</p>
+
+<p>Days 5 to 8: line it up. Find the faint red glow from the crystal on the camera with the blue blocked. Set the exposure so each pixel collects a hundred photons or more per frame.</p>
+
+<p>Days 9 to 11: record stacks of 1,500 frames with the crystal imaged onto the sensor, then with a lens placed to show the far field. Run the published analysis: subtract the mean, correlate, subtract the background from frames two apart.</p>
+
+<p>Days 12 to 14: the control that decides it. Repeat at the same brightness with an ordinary LED through the same filters. Any correlation peak that survives belongs to the camera, not to the photons. Publish the frames, the code and the parts list.</p>
+
+<p class="punch">One peak with the crystal, no peak with the LED: that is the whole result.</p>
+
+<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>
+
+<p>If the peak is there and the LED control is flat, the pairing of entangled photons becomes something a teaching lab, a maker space or a determined hobbyist can show for the price of the camera and a crystal. That is a kit, and possibly a product.</p>
+
+<p>It is not new physics. The same measurement has been made with better cameras. What would be new is the price, and with it who gets to see the effect with their own equipment.</p>
+
+<p>The camera lies. Neighbouring pixels on a cheap sensor share charge and pattern noise, which looks exactly like photons arriving together. The LED control exists to catch this, and it may show that the camera’s own correlations swamp the real ones.</p>
+
+<p>Too little light, or too little sensitivity. A diode laser and a thin crystal may not give a hundred photons per pixel in a sensible exposure, and the sensor’s response at 810 nanometres was not checked.</p>
+
+<p>Even the original is modest about what it shows. Its authors call their result only a hint of entanglement, because the two measurements were made one after the other and the fit they used has known problems <button class="cite" data-c="mcfadden2025">McFadden ’25</button>. A cheaper copy inherits both caveats.</p>
+
+<p>A 405 nanometre laser strong enough for this can damage eyes. Goggles and an enclosed beam are part of the build.</p>
+
+<p>Parts were not priced beyond the camera. The total is expected to be well above the camera alone.</p>
+
+<p>This is a cost-down, not a discovery, which is why the upside is 3. Novelty rests on two searches.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that a hobby astronomy camera can show the spatial correlations of photon pairs from a crystal, with an LED control showing none, is a conjecture: nothing has been built. It is claim <span class="mono">I29-C</span> in the public ledger. That nobody has done this with such a camera is claim <span class="mono">I29-N</span>, true only to our knowledge after two searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>
+</div>
+
+<p class="punch">The cheapest way this dies: the LED shows the same peak.</p>
+
+<h2><span class="num">05</span>WHAT WAS REJECTED ON THE WAY</h2>
+
+<p>Nothing cleared the sprint’s bar this hour, which is 16 of 20 with an upside of at least 4. This idea is published as the best of five candidates, three of them about making AI better at research; none of those three won. The others were dropped as follows.</p>
+
+<p>An audit of how often a paper’s claim to have done something for the first time is true, as a hard exam for AI novelty checkers. About 16, but with an upside of 3. Code exists that finds such claims in papers <button class="cite" data-c="rtransparency">rtransparency code</button> and a framework scores overstatement against a paper’s own evidence <button class="cite" data-c="rigourate2026">RIGOURATE ’26</button>; checking the claims against the earlier literature was not found on one search.</p>
+
+<p>A survey archive as a laboratory: an agent that tests its hypotheses by requesting measurements from a sky survey’s public service. Crowded: agent systems for autonomous discovery in data archives are already published <button class="cite" data-c="pangaea2026">PANGAEA-GPT ’26</button>.</p>
+
+<p>Maps of which operating conditions a field’s experiments have covered, drawn by machine from the literature, to show the empty regions. Taken or crowded: benchmarks for extracting whole experiments from papers exist <button class="cite" data-c="litxbench2026">LitXBench ’26</button>.</p>
+
+<p>Recording the heart’s magnetic field at home with room-temperature sensors. Taken: a magnetocardiograph working without a shielded room has been built from such sensors <button class="cite" data-c="kurashima2023">Kurashima ’23</button>.</p>
+
+<p class="punch">The rejected ideas are kept on the page, because they explain the choice.</p>
+
+<h2><span class="num">06</span>THE SCORE, AND THE COST</h2>
+
+<p>The drafter scored this idea <b>upside 3, novelty 3, data speed 4, solo fit 5; total 15 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I29-E</span> in the ledger, and the author has not signed them. Upside 3: it would put a famous quantum effect within reach of teaching labs and hobbyists, which is worth doing, but it is a cheaper copy of a known measurement. Novelty 3: the method is published; the hobby-camera version was not found on two searches. Data speed 4: a two-week build paced by the delivery of one crystal. Solo fit 5: photon pairs from a crystal are the author’s own field.</p>
+
+<p>A hobby astronomy camera reported at 599 to 699 dollars, plus a laser, crystal, filters and lenses that were not priced.</p>
+
+<p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
+<!--/slot:body-->
+<!--slot:cites-->
+<!-- GENERATED by tools/build_ideas.py from ideas/idea-029.json. Edit the JSON, not this file. -->
+<script type="application/json" id="cites-data">
+{
+ "mcfadden2025": {
+  "who": "McFadden and Heintzmann (2025)",
+  "what": "Detects the spatial correlations of photon pairs from a crystal in both the image plane and the far field using a conventional scientific CMOS camera in linear mode, at about 150 to 200 photons per pixel per frame and 1,500 frames per stack, with a 266 nanometre continuous laser as pump. The measured position and momentum spreads are consistent with an Einstein-Podolsky-Rosen entanglement witness; the authors call this only a hint, citing sequential measurements and the limits of their fit, and argue the approach works with standard imaging hardware. The camera model is not given on the page read.",
+  "src": "‘Image-Plane Detection of Spatially Entangled Photon Pairs with a CMOS Camera’, arXiv:2512.24878"
+ },
+ "camerareview": {
+  "who": "DIY Photography (product review, undated in the excerpt)",
+  "what": "A review of a cooled astronomy camera built on a consumer image sensor, giving prices of 599 dollars for the colour and 699 dollars for the monochrome version, a 12-bit converter, and read noise as low as 0.7 electrons in high-conversion-gain mode. The figures repeat the manufacturer’s specifications. Seen only as a search-engine excerpt.",
+  "src": "‘ZWO ASI585MC/MM Pro: A Budget Cooled Astronomy Camera’, https://www.diyphotography.net/zwo-asi585mc-mm-pro-a-budget-cooled-astronomy-camera/"
+ },
+ "cameron2024": {
+  "who": "Cameron and co-authors (2024)",
+  "what": "A quantum-imaging experiment whose source produces spatially entangled photon pairs centred at 810 nanometres with a collimated continuous 405 nanometre laser and a 0.5 millimetre crystal, the blue light being removed by a filter, and images them on a single-photon-sensitive camera. Seen only as a search-engine excerpt of a copy on a university page.",
+  "src": "‘Adaptive optical imaging with entangled photons’, Science (2024)"
+ },
+ "edgar2012": {
+  "who": "Edgar and co-authors (2012)",
+  "what": "Observes the spatial correlations of photon pairs from a crystal with an electron-multiplying camera in both the image plane and the far field, showing entanglement of around 2,500 spatial states and correlations of the Einstein-Podolsky-Rosen type. Seen only as search-engine excerpts.",
+  "src": "‘Imaging high-dimensional spatial entanglement with a camera’, Nature Communications (2012); arXiv:1204.1293"
+ },
+ "rtransparency": {
+  "who": "Authors not captured in the excerpt (software, undated)",
+  "what": "Source code of a function in a software package that scans the text of an article for explicit novelty claims, including phrases about doing something for the first time. Seen only as a search-engine excerpt of the code listing.",
+  "src": "rtransparency package, file R/rt_novelty.R, https://rdrr.io/cran/rtransparency/src/R/rt_novelty.R"
+ },
+ "rigourate2026": {
+  "who": "Authors not captured in the excerpt (2026)",
+  "what": "A framework that retrieves the evidence within a paper for each of its claims and assigns an overstatement score, assessing whether the strength of a claim is proportionate to the paper’s own methods and results. Seen only as search-engine excerpts.",
+  "src": "‘RIGOURATE: Quantifying Scientific Exaggeration with Evidence-Aligned Claim Evaluation’, arXiv:2601.04350"
+ },
+ "pangaea2026": {
+  "who": "Pantiukhin, Kuznetsov, Shapkin, Jost, Jung and Koldunov (2026)",
+  "what": "A hierarchical multi-agent framework for autonomous data discovery and analysis in a geoscientific data archive. Seen only as search-engine excerpts.",
+  "src": "‘A Hierarchical Multi-Agent System for Autonomous Discovery in Geoscientific Data Archives’, arXiv:2602.21351"
+ },
+ "litxbench2026": {
+  "who": "Chong and Colindres (2026)",
+  "what": "A framework for benchmarking methods that extract whole experimental measurements, not only single properties, from the materials-science literature. Seen only as search-engine excerpts.",
+  "src": "‘LitXBench: A Benchmark for Extracting Experiments from Scientific Literature’, arXiv:2604.07649"
+ },
+ "kurashima2023": {
+  "who": "Kurashima, Kataoka, Nakano, Fujiwara, Kato, Nakamura and co-authors (2023)",
+  "what": "Reports a magnetocardiograph that observes heart magnetic field maps at room temperature without a magnetically shielded room, using an array of 288 tunnelling magnetoresistance sensors and a mathematical noise-separation method. Seen only as search-engine excerpts.",
+  "src": "‘Development of Magnetocardiograph without Magnetically Shielded Room Using High-Detectivity TMR Sensors’, Sensors 23, 646 (2023), doi:10.3390/s23020646"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Idea 29 of Dossier Ideas-001, on its own page. It is a living page: it stays open, can be amended, and carries no DOI. The list of every idea, with the console that recomputes each score total, is <a href="index.html">the front page</a>, which is Chapter 1. How each source was read, and what has not been reviewed, is on the <a href="dossier.html">audit trail</a>. All chapters are listed <a href="lineage.html">here</a>.
+  <br><br><a href="idea-028.html">← Idea 28</a> &nbsp;·&nbsp; <a href="lineage.html">All ideas</a>
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. No idea here has been tried.</span>
+</footer>
+
+<!--/slot:foot-->
