@@ -13,6 +13,18 @@
    ]
   },
   {
+   "name": "Idea 13 · The kitchen loop: does real experimental feedback teach a model what it does not know?",
+   "thesis": "Conjecture: a language model that states sealed numerical predictions for simple tabletop experiments, and is then shown the measured results of thirty of them, is expected to become better calibrated about the next ones than the same model shown no results. The experiments are fluid and soft-matter measurements made with household materials and a phone camera, about three a day. Scored 17 of 20 by the AI drafter.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "sehwag2026",
+    "feng2025",
+    "qian2026"
+   ]
+  },
+  {
    "name": "Idea 1 · An AI physicist with real photons in the loop",
    "thesis": "Conjecture: an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor and revises its ideas from the measured counts could deliver the first AI-conceived photonic experiment verified on hardware with no human design step. Scored 16 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -264,6 +276,12 @@
     "expr": "3 + 3 + 5 + 4",
     "lo": 15,
     "hi": 15
+   },
+   {
+    "label": "Idea 13 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20",
+    "expr": "4 + 3 + 5 + 5",
+    "lo": 17,
+    "hi": 17
    }
   ]
  }

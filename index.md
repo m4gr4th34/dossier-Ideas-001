@@ -11,6 +11,7 @@ An Open Dossier · **Ideas-001**
 | Avenue | Thesis | Status | Forecast | Sources |
 |---|---|---|---|---|
 | Idea 8 · Comment and Reply: published physics disputes as an exam for AI referees | Conjecture: the Comments that physicists publish against specific papers, and the authors’ Replies, form an expert-written exam for AI referees that renews itself every month. A model shown only the criticised paper is expected to recover the published objection for a measurable fraction of Comments, and that fraction is expected to differ between Comments written before and after the model’s training cutoff. Scored 17 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | apscomments, son2025, huang2026 |
+| Idea 13 · The kitchen loop: does real experimental feedback teach a model what it does not know? | Conjecture: a language model that states sealed numerical predictions for simple tabletop experiments, and is then shown the measured results of thirty of them, is expected to become better calibrated about the next ones than the same model shown no results. The experiments are fluid and soft-matter measurements made with household materials and a phone camera, about three a day. Scored 17 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | sehwag2026, feng2025, qian2026 |
 | Idea 1 · An AI physicist with real photons in the loop | Conjecture: an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor and revises its ideas from the measured counts could deliver the first AI-conceived photonic experiment verified on hardware with no human design step. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | arlt2025, quandela2026, dalyac2026 |
 | Idea 5 · Graded by the sky: a fresh data release as a blind exam for AI hypotheses | Conjecture: a large data release that postdates a model’s training can serve as a blind exam for its scientific judgment. The model writes falsifiable statements about the new data with a probability on each, a script tests them against the archive, and the result is a calibration curve graded by measurements instead of by papers or by other models. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | sehwag2026, agarwal2025, gaiadr4 |
 | Idea 6 · Problems with a referee built in: agents on open bounds in quantum communication | Conjecture: a physicist can write down open problems from his own subfield in a form a program can check, set in advance what improvement would matter, and let autonomous agents attack them, and some of the runs will return verified results that are new. A week-old benchmark reports this working on 30 of 41 open physics problems. The method is not new; the choice of problems and the expert’s bar are. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | chen2026, kanitschar2024 |
@@ -49,8 +50,9 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 10 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
 - [PASS] Idea 11 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
 - [PASS] Idea 12 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20
+- [PASS] Idea 13 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
 
-**TOTAL: 22 checks · 22 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 23 checks · 23 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -76,7 +78,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 12 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 13 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -174,6 +176,14 @@ Every idea in this dossier is called new only after a search for prior work, and
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 12 is a proposal that nobody has tried. Its feasibility is claim `I12-C` in the public ledger, its novelty claim `I12-N` and its scores claim `I12-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
+### Idea 13 — The kitchen loop: does real experimental feedback teach a model what it does not know?
+
+Models are poor at knowing which of their experimental predictions to trust. On a benchmark of 405 real experiments their accuracy stayed near 20 percent whatever confidence they stated, while human experts’ accuracy tracked their confidence [Sehwag ’26]. Loops in which a model proposes and runs real fluid experiments have been built around a robotic water tunnel [Feng ’25], and tested in simulation for optics [Qian ’26]. We conjecture that the missing piece can be tested in a kitchen: seal the model’s predictions, run the experiment on video, show it the result, and measure whether its confidence starts to mean something.
+
+`AI for research, tabletop physics · proposed Thursday 17 December 2026, 23:00 PT · scores: upside 4, novelty 3, data speed 5, solo fit 5; total 17 of 20 · full chapter: idea-013.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 13 is a proposal that nobody has tried. Its feasibility is claim `I13-C` in the public ledger, its novelty claim `I13-N` and its scores claim `I13-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 HOW FAR TO TRUST THIS
@@ -253,3 +263,5 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Shahid ’25** — Shahid, Radensky, Fok, Siangliulue, Weld and Hope (2025). The Idea Novelty Checker: a system that judges the novelty of a scientific idea by retrieving related papers and re-ranking them with a language model, reporting about 13 percent higher agreement with experts than earlier approaches. Its abstract does not say which languages the searched literature covers. *‘Literature-Grounded Novelty Assessment of Scientific Ideas’, arXiv:2506.22026, submitted 27 Jun 2025 (preprint)*
 
 - **Robakiewicz ’26** — Robakiewicz, Alvarez, Chan and Alemu (2026). Argues that geoscience research in languages other than English is being overlooked and proposes machine translation with human post-editing to recover it, with a Russian paper on a buried gorge beneath Lake Nasser and the Chinese concept of diwa as examples. It also reports that under 5 percent of papers a year in the Science Citation Index Expanded this century are not in English. *‘Lost in non-translation: AI translation could bring non-English literature into modern geoscience research’, GSA Today 36 (6), 4–9 (2026), doi:10.1130/GSATG642A.1*
+
+- **Feng ’25** — Feng, Ye and Fan (2025). A framework in which a language model generates hypotheses, designs and runs experiments in a computer-controlled water tunnel, analyses the data and drafts a manuscript, on vibrations of cylinders in a flow. It runs hundreds of experiments and reproduces published results. Its abstract does not say that predictions were recorded before the runs or that calibration was measured. *‘Towards an AI Fluid Scientist: LLM-Powered Scientific Discovery in Experimental Fluid Mechanics’, arXiv:2512.04716, submitted 4 Dec 2025 (preprint)*
