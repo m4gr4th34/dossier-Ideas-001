@@ -8,7 +8,7 @@ active: index.html
 THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 <!--/slot:landscape_kicker-->
 <!--slot:landscape_lede-->
-23 ideas so far, ranked by total score. Every card is this dossier’s own conjecture and wears the same label, OPEN-UNVERIFIED: nobody has tried any of them. The score in each card is the AI drafter’s judgment. <span class="mono">The console below recomputes each total from its four parts.</span>
+24 ideas so far, ranked by total score. Every card is this dossier’s own conjecture and wears the same label, OPEN-UNVERIFIED: nobody has tried any of them. The score in each card is the AI drafter’s judgment. <span class="mono">The console below recomputes each total from its four parts.</span>
 <!--/slot:landscape_lede-->
 <!--slot:body-->
 <p class="abstract"><b>Chapter 1 — the list. Working draft, produced by an AI system and not yet reviewed by the author.</b> For 72 hours, starting on 17 December 2026, an AI system proposes one research idea an hour: an experiment, a theory project or a product, from any discipline. Each idea has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. This chapter is the list, and every idea also has a chapter of its own. Each idea is a conjecture that nobody has tried, and is labelled OPEN-UNVERIFIED. What other people have published is cited. What only a seller or a press office says is marked REPORTED. The scores are the drafter’s judgments. A script recomputes the arithmetic on this page each time it changes; it checks the sums, not the inputs. <b>Don't trust this paper — run it.</b></p>
@@ -45,7 +45,7 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 
 <h2><span class="num">03</span>THE IDEAS SO FAR</h2>
 
-<p>There are 23 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.</p>
+<p>There are 24 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.</p>
 
 <h3>Idea 1 — An AI physicist with real photons in the loop</h3>
 
@@ -275,6 +275,16 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 
 <div class="openclaim">
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> Idea 23 is a proposal that nobody has tried. Its feasibility is claim <span class="mono">I23-C</span> in the public ledger, its novelty claim <span class="mono">I23-N</span> and its scores claim <span class="mono">I23-E</span>. <b>The first person to confirm or refute one of them gets named credit in the next version.</b>
+</div>
+
+<h3>Idea 24 — Try again: experiments that failed at the synchrotron for a reason that has since been removed</h3>
+
+<p>After every publicly funded session at the European synchrotron in Grenoble, the team must file a two-page report on what it measured, the results and the level of success. By the facility’s rules these become public after three years <button class="cite" data-c="esrfreports">ESRF reports page</button>. A 2026 study gathered the reports behind 5,384 proposals and used them to sort proposals by topic; in the part of it that was read, it did not analyse how the experiments went <button class="cite" data-c="tan2026">Tan ’26</button>. In 2020 the facility reopened with a new storage ring that, by its own account, raised the brilliance and coherence of its beams a hundredfold <button class="cite" data-c="esrfupgrade">ESRF upgrade page</button>. We conjecture that the reports hold two things nobody has extracted: the base rates of why real experiments fail, and a list of experiments that failed for a reason the rebuild removed.</p>
+
+<p><span class="mono">AI for research, learning from experimental feedback; X-ray science · proposed Friday 18 December 2026, 10:00 PT · scores: upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20 · full chapter: idea-024.html</span></p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> Idea 24 is a proposal that nobody has tried. Its feasibility is claim <span class="mono">I24-C</span> in the public ledger, its novelty claim <span class="mono">I24-N</span> and its scores claim <span class="mono">I24-E</span>. <b>The first person to confirm or refute one of them gets named credit in the next version.</b>
 </div>
 
 <p class="punch">Every entry above is a bet. The first experiment is how each one gets settled.</p>
@@ -605,6 +615,21 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
   "who": "Tu, …, Fu and 34 co-authors (2026)",
   "what": "A benchmark of whether AI agents can predict experimental outcomes: given a setup and candidate conditions, the agent ranks the candidates by measured outcome. It has 100 public tasks in chemistry, materials science, biology and medicine and 16 private tasks from unpublished wet-lab experiments. Across 13 agent configurations, rank correlations on the public tasks ran from 0.227 to 0.478.",
   "src": "‘Science Prediction Universe’, arXiv:2611.15049"
+ },
+ "esrfreports": {
+  "who": "European Synchrotron Radiation Facility (facility’s own user guide, undated)",
+  "what": "The facility’s rules for experiment reports: a two-page free-text report per session, mandatory for publicly funded machine time, due within three months, summarising the measurements, the results and the level of success. Reports are embargoed for three years and then published through the experiment’s DOI landing page in the facility’s data portal. Review panels and management use them, and missing reports will most likely lead to a new proposal being rejected.",
+  "src": "‘Reporting and Feedback’, https://www.esrf.fr/UsersAndScience/UserGuide/ExperimentReports"
+ },
+ "tan2026": {
+  "who": "Tan, Clark, …, Rocca-Serra, Sansone and Collins, 23 authors (2026)",
+  "what": "Tests an automatic topic classifier on synchrotron experiment proposals. Proposal documents are not public, so the experiment reports for 5,384 proposals were used as a stand-in; only 209 had the complete inputs and were rated by 18 domain experts, with proposal-based precision of 56.0 percent. The portion of the page that was read does not analyse whether experiments succeeded or failed; the page was read only in part.",
+  "src": "‘Topic classification of synchrotron experiment proposals using the OpenAlex model: enhancing metadata granularity and assessing live service feasibility’, Journal of Synchrotron Radiation 33(5), 1589–1604 (2026), doi:10.1107/S1600577526006685"
+ },
+ "esrfupgrade": {
+  "who": "European Synchrotron Radiation Facility (facility’s own page, undated)",
+  "what": "The facility’s description of its 150 million euro upgrade: a new storage ring said to increase the brilliance and coherence of the X-ray beams by a factor of 100, open to users in 2020. The facility’s own figures; seen only as a search-engine excerpt.",
+  "src": "‘A new generation of high-energy synchrotron’, https://www.esrf.fr/about/upgrade"
  }
 }
 </script>
@@ -620,7 +645,7 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 </div>
 
 <footer>
-  <b>About this edition:</b> this page is Chapter 1 of the dossier, the list, in self-explaining form — the idea <a href="#landscape">landscape</a> and the consistency console up top, the narrative below. Each idea is a chapter on its own page: <a href="idea-001.html">Idea 1</a> &nbsp;·&nbsp; <a href="idea-002.html">Idea 2</a> &nbsp;·&nbsp; <a href="idea-003.html">Idea 3</a> &nbsp;·&nbsp; <a href="idea-004.html">Idea 4</a> &nbsp;·&nbsp; <a href="idea-005.html">Idea 5</a> &nbsp;·&nbsp; <a href="idea-006.html">Idea 6</a> &nbsp;·&nbsp; <a href="idea-007.html">Idea 7</a> &nbsp;·&nbsp; <a href="idea-008.html">Idea 8</a> &nbsp;·&nbsp; <a href="idea-009.html">Idea 9</a> &nbsp;·&nbsp; <a href="idea-010.html">Idea 10</a> &nbsp;·&nbsp; <a href="idea-011.html">Idea 11</a> &nbsp;·&nbsp; <a href="idea-012.html">Idea 12</a> &nbsp;·&nbsp; <a href="idea-013.html">Idea 13</a> &nbsp;·&nbsp; <a href="idea-014.html">Idea 14</a> &nbsp;·&nbsp; <a href="idea-015.html">Idea 15</a> &nbsp;·&nbsp; <a href="idea-016.html">Idea 16</a> &nbsp;·&nbsp; <a href="idea-017.html">Idea 17</a> &nbsp;·&nbsp; <a href="idea-018.html">Idea 18</a> &nbsp;·&nbsp; <a href="idea-019.html">Idea 19</a> &nbsp;·&nbsp; <a href="idea-020.html">Idea 20</a> &nbsp;·&nbsp; <a href="idea-021.html">Idea 21</a> &nbsp;·&nbsp; <a href="idea-022.html">Idea 22</a> &nbsp;·&nbsp; <a href="idea-023.html">Idea 23</a>. All chapters are listed <a href="lineage.html">here</a>. The <a href="dossier.html">audit trail</a> says how each source was read and what has not been reviewed. The pages are living: none is sealed and none carries a DOI.
+  <b>About this edition:</b> this page is Chapter 1 of the dossier, the list, in self-explaining form — the idea <a href="#landscape">landscape</a> and the consistency console up top, the narrative below. Each idea is a chapter on its own page: <a href="idea-001.html">Idea 1</a> &nbsp;·&nbsp; <a href="idea-002.html">Idea 2</a> &nbsp;·&nbsp; <a href="idea-003.html">Idea 3</a> &nbsp;·&nbsp; <a href="idea-004.html">Idea 4</a> &nbsp;·&nbsp; <a href="idea-005.html">Idea 5</a> &nbsp;·&nbsp; <a href="idea-006.html">Idea 6</a> &nbsp;·&nbsp; <a href="idea-007.html">Idea 7</a> &nbsp;·&nbsp; <a href="idea-008.html">Idea 8</a> &nbsp;·&nbsp; <a href="idea-009.html">Idea 9</a> &nbsp;·&nbsp; <a href="idea-010.html">Idea 10</a> &nbsp;·&nbsp; <a href="idea-011.html">Idea 11</a> &nbsp;·&nbsp; <a href="idea-012.html">Idea 12</a> &nbsp;·&nbsp; <a href="idea-013.html">Idea 13</a> &nbsp;·&nbsp; <a href="idea-014.html">Idea 14</a> &nbsp;·&nbsp; <a href="idea-015.html">Idea 15</a> &nbsp;·&nbsp; <a href="idea-016.html">Idea 16</a> &nbsp;·&nbsp; <a href="idea-017.html">Idea 17</a> &nbsp;·&nbsp; <a href="idea-018.html">Idea 18</a> &nbsp;·&nbsp; <a href="idea-019.html">Idea 19</a> &nbsp;·&nbsp; <a href="idea-020.html">Idea 20</a> &nbsp;·&nbsp; <a href="idea-021.html">Idea 21</a> &nbsp;·&nbsp; <a href="idea-022.html">Idea 22</a> &nbsp;·&nbsp; <a href="idea-023.html">Idea 23</a> &nbsp;·&nbsp; <a href="idea-024.html">Idea 24</a>. All chapters are listed <a href="lineage.html">here</a>. The <a href="dossier.html">audit trail</a> says how each source was read and what has not been reviewed. The pages are living: none is sealed and none carries a DOI.
   <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. No idea here has been tried. · every verification label is true</span>
 </footer>
 

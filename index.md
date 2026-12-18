@@ -23,6 +23,7 @@ An Open Dossier · **Ideas-001**
 | Idea 14 · Every laptop is a laboratory: a real-hardware exam for experimental agents, with a speaker and a microphone | Conjecture: the speaker and microphone of an ordinary laptop are enough to give an AI agent real, noisy, physical experiments that it can run by itself, hundreds a day, with answers a ruler can check. A set of such measurement tasks is expected to separate agents that can handle real instruments from agents that can only describe how. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | qian2026, hellesund2019, marmaroli2026 |
 | Idea 20 · The lost-and-found office: oddities that citizen-science volunteers flagged and nobody followed up | Conjecture: the public discussion boards of citizen-science projects hold volunteer reports of strange objects that no scientist ever followed up, and we conjecture that an AI agent reading every thread, resolving each report to an object, and checking it against the literature is expected to recover a list of them worth a second look. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | pnas2019, chasingtails2022, mantha2024 |
 | Idea 22 · Finish the abandoned experiment: telescope programmes that won their time, took their data and never published | Conjecture: observatory archives hold thousands of programmes whose question was judged worth telescope time, whose data were taken and are now public, and whose answer was never published. We conjecture that an AI agent that reads each such programme’s stated aim and runs that test on the archived data is expected to recover real results, many of them null, at almost no cost. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | patat2018, stoehr2026, spitzer2022 |
+| Idea 24 · Try again: experiments that failed at the synchrotron for a reason that has since been removed | Conjecture: one large X-ray facility requires a two-page report after every publicly funded session, saying what was measured and how well it went, and makes the reports public after three years. We conjecture that an AI reader of these reports is expected to produce a usable table of why real experiments fail, and a shortlist of experiments that failed for want of beam quality before the machine was rebuilt in 2020 and are expected to be worth trying again. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | esrfreports, tan2026, esrfupgrade |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | Conjecture: the rules of a currency that pays everyone a basic income can be tested as a real-money online game with about 100 paid participants in two weeks, and the same run can test whether LLM-simulated players predict human behaviour in an interactive economy. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half: a failure-and-know-how corpus for one experimental subfield | Conjecture: a few hours of structured interviews with experimental physicists about what failed and what nobody writes down, run by an AI interviewer and published with consent, will measurably improve a model’s answers to practical questions in that subfield, tested on an expert whose interview was held out. Scored 15 of 20 by the AI drafter, below the bar this sprint set for itself. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -84,8 +85,10 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 22: 12.2 percent against 100 is about one in eight
 - [PASS] Idea 22: 965 replies from 1,278 programmes is about 75.5 percent
 - [PASS] Idea 23 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
+- [PASS] Idea 24 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 24: 209 of 5,384 proposals is about 4 percent
 
-**TOTAL: 46 checks · 46 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 48 checks · 48 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -111,7 +114,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 23 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 24 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -297,6 +300,14 @@ In a blind prediction challenge, experimenters describe a test piece and its mat
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 23 is a proposal that nobody has tried. Its feasibility is claim `I23-C` in the public ledger, its novelty claim `I23-N` and its scores claim `I23-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
+### Idea 24 — Try again: experiments that failed at the synchrotron for a reason that has since been removed
+
+After every publicly funded session at the European synchrotron in Grenoble, the team must file a two-page report on what it measured, the results and the level of success. By the facility’s rules these become public after three years [ESRF reports page]. A 2026 study gathered the reports behind 5,384 proposals and used them to sort proposals by topic; in the part of it that was read, it did not analyse how the experiments went [Tan ’26]. In 2020 the facility reopened with a new storage ring that, by its own account, raised the brilliance and coherence of its beams a hundredfold [ESRF upgrade page]. We conjecture that the reports hold two things nobody has extracted: the base rates of why real experiments fail, and a list of experiments that failed for a reason the rebuild removed.
+
+`AI for research, learning from experimental feedback; X-ray science · proposed Friday 18 December 2026, 10:00 PT · scores: upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20 · full chapter: idea-024.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 24 is a proposal that nobody has tried. Its feasibility is claim `I24-C` in the public ledger, its novelty claim `I24-N` and its scores claim `I24-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 HOW FAR TO TRUST THIS
@@ -434,3 +445,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Flemisch ’23** — Flemisch, Nordbotten, Fernø, Juanes et al. (2023). A validation study for geological carbon storage. A laboratory-scale storage formation was built and operated, and that experiment was treated as the true physical dynamics. Nine research groups produced forecasts from a detailed characterisation of the sands, and the forecasts were compared with each other and with the experimental data. The abstract does not give the outcome of the comparison. *‘The FluidFlower International Benchmark Study: Process, Modeling Results, and Comparison to Experimental Data’, arXiv:2302.10986, submitted 9 Feb 2023*
 
 - **Tu ’26** — Tu, …, Fu and 34 co-authors (2026). A benchmark of whether AI agents can predict experimental outcomes: given a setup and candidate conditions, the agent ranks the candidates by measured outcome. It has 100 public tasks in chemistry, materials science, biology and medicine and 16 private tasks from unpublished wet-lab experiments. Across 13 agent configurations, rank correlations on the public tasks ran from 0.227 to 0.478. *‘Science Prediction Universe’, arXiv:2611.15049*
+
+- **ESRF reports page** — European Synchrotron Radiation Facility (facility’s own user guide, undated). The facility’s rules for experiment reports: a two-page free-text report per session, mandatory for publicly funded machine time, due within three months, summarising the measurements, the results and the level of success. Reports are embargoed for three years and then published through the experiment’s DOI landing page in the facility’s data portal. Review panels and management use them, and missing reports will most likely lead to a new proposal being rejected. *‘Reporting and Feedback’, https://www.esrf.fr/UsersAndScience/UserGuide/ExperimentReports*
+
+- **Tan ’26** — Tan, Clark, …, Rocca-Serra, Sansone and Collins, 23 authors (2026). Tests an automatic topic classifier on synchrotron experiment proposals. Proposal documents are not public, so the experiment reports for 5,384 proposals were used as a stand-in; only 209 had the complete inputs and were rated by 18 domain experts, with proposal-based precision of 56.0 percent. The portion of the page that was read does not analyse whether experiments succeeded or failed; the page was read only in part. *‘Topic classification of synchrotron experiment proposals using the OpenAlex model: enhancing metadata granularity and assessing live service feasibility’, Journal of Synchrotron Radiation 33(5), 1589–1604 (2026), doi:10.1107/S1600577526006685*
+
+- **ESRF upgrade page** — European Synchrotron Radiation Facility (facility’s own page, undated). The facility’s description of its 150 million euro upgrade: a new storage ring said to increase the brilliance and coherence of the X-ray beams by a factor of 100, open to users in 2020. The facility’s own figures; seen only as a search-engine excerpt. *‘A new generation of high-energy synchrotron’, https://www.esrf.fr/about/upgrade*

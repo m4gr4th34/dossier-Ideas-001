@@ -1,0 +1,173 @@
+<!--edition
+eyebrow: An Open Dossier · <b>Ideas-001</b> · Idea 24
+title: Try again: experiments that failed at the synchrotron for a reason that has since been removed
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<p class="abstract"><b>Idea 24 of the 72-hour idea sprint — ai for research, learning from experimental feedback; x-ray science. Proposed Friday 18 December 2026, 10:00 PT. Working draft, produced by an AI system and not yet reviewed by the author.</b> Conjecture: one large X-ray facility requires a two-page report after every publicly funded session, saying what was measured and how well it went, and makes the reports public after three years. We conjecture that an AI reader of these reports is expected to produce a usable table of why real experiments fail, and a shortlist of experiments that failed for want of beam quality before the machine was rebuilt in 2020 and are expected to be worth trying again. This page states the idea, why it may be timely, a first experiment expected to return real data within about two weeks, what would make it matter and what would kill it. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the drafter’s judgments, not measurements. No hostile review has been run on this page.</p>
+
+<div class="kicker teal">IDEA 24 · AI FOR RESEARCH, LEARNING FROM EXPERIMENTAL FEEDBACK; X-RAY SCIENCE</div>
+
+<h2><span class="num">01</span>THE IDEA</h2>
+
+<p>Most failed experiments leave no trace. The paper is never written, and the next group makes the same mistake. Large user facilities are an exception. They hand out machine time through a contest, and afterwards they want an account of how it was spent.</p>
+
+<p>At one such facility the account is a two-page free-text report, and it asks for the level of success. Some reports are expected to say plainly that the signal was not there, that the sample did not survive, or that the beam was not good enough. The last kind is the interesting one.</p>
+
+<p>Machines improve. A measurement that failed in 2012 for lack of coherent light may be routine after a rebuild that reportedly multiplied it by a hundred. An AI reader can go through the reports, sort the failures by cause, and pull out the ones whose cause has been removed. Each of those is an experiment that a review panel already approved once.</p>
+
+<p class="punch">A failed experiment with a dated reason is a proposal waiting for the reason to expire.</p>
+
+<h2><span class="num">02</span>WHY NOW</h2>
+
+<p>The reports exist by rule. One is required for each session of publicly funded machine time, within three months, covering the measurements, the results and the level of success. They are embargoed for three years and then published through the experiment’s public data page. Review panels use them, and a missing report is likely to sink a team’s next proposal <button class="cite" data-c="esrfreports">ESRF reports page</button>.</p>
+
+<p>The collection has been machine-read once, for another purpose. A 23-author study gathered the experiment reports for 5,384 proposals to test an automatic topic classifier. Only 209 of them, about 4 percent, had every field the classifier needed, and the part of the study that was read does not look at whether experiments succeeded <button class="cite" data-c="tan2026">Tan ’26</button>. Individual reports are indexed by search engines; one, seen only as an excerpt, says the data did not show the change the team was looking for <button class="cite" data-c="report60366">ESRF report 60366</button>.</p>
+
+<p>The removal of the reason has a date. The facility’s own page says the new ring raises brilliance and coherence a hundredfold and opened to users in 2020 <button class="cite" data-c="esrfupgrade">ESRF upgrade page</button>, and a press article reports the reopening in August 2020 <button class="cite" data-c="physicsworld2020">Physics World ’20</button>. Facility scientists describe it as the first fourth-generation high-energy source, with beam parameters not available before <button class="cite" data-c="jankowski2022">Jankowski ’22</button>. Language-model assistants for running such instruments are being built <button class="cite" data-c="companion2023">beamline companion ’23</button>. On two searches, nothing was found that reads the reports for outcomes. That is true only to our knowledge.</p>
+
+<div class="reported">
+<span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by the facility and by the press, not independently checked.</b> The hundredfold gain in brilliance and coherence is the facility’s own figure, seen as search-engine excerpts of its page and of a press article. Ordinary explanation to keep in view: a headline factor for the source does not mean a hundredfold gain at every instrument or for every kind of measurement, and many experiments fail for reasons that no upgrade of the source touches.
+</div>
+
+<p class="punch">Thousands of first-hand accounts of how experiments went, and the only question a machine has asked them is what topic they are about.</p>
+
+<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>
+
+<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>
+
+<p>Days 1 to 3: collect 300 public reports from sessions before 2019, spread across instruments. The automated reader used for this chapter could not open the report files, so this step is expected to start by hand in a browser.</p>
+
+<p>Days 4 to 8: have a model label each report as a success, a partial success or a failure, with the stated cause: the sample, the equipment, lost machine time, a signal too weak, or no effect found. A person checks 60 of the labels.</p>
+
+<p>Days 9 to 11: take the failures blamed on beam quality or weak signal. For each, write one line on whether a brighter, more coherent beam is expected to remove the cause, and check whether the team published the result later anyway.</p>
+
+<p>Days 12 to 14: publish the table of causes and the shortlist, without names. Offering the shortlist to the original teams or to the facility is the author’s decision.</p>
+
+<p class="punch">Three hundred reports in; one table of why experiments fail and one shortlist of second chances out.</p>
+
+<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>
+
+<p>The shortlist. Every item is expected to be a measurement that experts wanted, that a panel approved, and that was stopped by a limit that may no longer exist. If even a few hold up, it is a new way to generate experiments: from dated failures, not from gaps in the literature.</p>
+
+<p>The table. How often experiments fail, and why, is the feedback that AI planners lack, because the published literature records the successes. A base rate drawn from thousands of real sessions is expected to do more for a model’s judgement of feasibility than more reading of papers. Other facilities collect similar reports.</p>
+
+<p>The reports are written with the next round of machine time in mind, since review panels read them <button class="cite" data-c="esrfreports">ESRF reports page</button>. Failures are expected to be phrased gently and causes left vague.</p>
+
+<p>Beam quality may be a rare cause. Samples and equipment may account for most failures, and no upgrade fixes those.</p>
+
+<p>The teams know. Groups whose experiment failed for lack of brightness have had six years to try again. The shortlist may be a list of things already done.</p>
+
+<p>Access. The reports are public by rule, but the automated reader failed twice this hour to open report files. Bulk collection may need the facility’s help, and reports from the last three years are still under embargo.</p>
+
+<p>Parsing. In the earlier study only about 4 percent of the proposals had every field its classifier needed <button class="cite" data-c="tan2026">Tan ’26</button>, a sign of how uneven the records are.</p>
+
+<p>Judging whether an experiment is feasible now takes an instrument scientist. A model’s one-line verdict is a lead, not a finding.</p>
+
+<p>Novelty rests on two searches, and the earlier study’s page was read only in part.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that an AI reader of facility experiment reports can produce a usable table of failure causes and a shortlist of experiments worth retrying after the 2020 rebuild is a conjecture: no report has been read in full. It is claim <span class="mono">I24-C</span> in the public ledger. That nobody has mined such reports for outcomes is claim <span class="mono">I24-N</span>, true only to our knowledge after two searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>
+</div>
+
+<p class="punch">The cheapest way this dies: the reports never say why.</p>
+
+<h2><span class="num">05</span>WHAT WAS REJECTED ON THE WAY</h2>
+
+<p>Five candidates were sketched this hour, three of them about making AI better at research. This one cleared the sprint’s bar, with the lowest total that does. The others were dropped as follows.</p>
+
+<p>An audit of the leftover wiggles in published fits, read straight out of vector figures. About 15. Tools exist to judge residual plots automatically <button class="cite" data-c="licook2024">Li, Cook ’24</button> and to pull numbers out of vector figures with a check on their accuracy <button class="cite" data-c="sun2026">Sun ’26</button>. It lost because structure left over in a fit is usually a known imperfection, and telling the rare real one apart needs the authors.</p>
+
+<p>Bug fixes in research code that changed a published number, as an exam for AI code reviewers. Taken: a benchmark of 635 mismatches between papers and their code already exists <button class="cite" data-c="scicoqa2026">SciCoQA ’26</button>.</p>
+
+<p>A science network made of the small smart telescopes many hobbyists now own. Taken: an occultation group has published a test report on one such telescope <button class="cite" data-c="weber2025">Weber ’25</button>.</p>
+
+<p>A fresh look for time structure in the public raw data of the 2015 Bell tests. Taken: statistical re-analyses of those data exist, one of them covering four of the experiments <button class="cite" data-c="bellanalysis2022">Bell re-analysis ’22</button>.</p>
+
+<p class="punch">The rejected ideas are kept on the page, because they explain the choice.</p>
+
+<h2><span class="num">06</span>THE SCORE, AND THE COST</h2>
+
+<p>The drafter scored this idea <b>upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I24-E</span> in the ledger, and the author has not signed them. Upside 4: a shortlist of approved experiments whose stated obstacle has been removed, and the first large table of why real experiments fail. Novelty 3: the same reports have been machine-read for topic; reading them for outcome was not found on two searches. Data speed 5: a first table from 300 reports is expected within days of collecting them, though collecting may have to start by hand. Solo fit 4: a laptop job, but judging what is feasible now needs an instrument scientist, and any retry needs machine time awarded to someone.</p>
+
+<p>Nothing is bought. Model usage and the author’s time.</p>
+
+<p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
+<!--/slot:body-->
+<!--slot:cites-->
+<!-- GENERATED by tools/build_ideas.py from ideas/idea-024.json. Edit the JSON, not this file. -->
+<script type="application/json" id="cites-data">
+{
+ "esrfreports": {
+  "who": "European Synchrotron Radiation Facility (facility’s own user guide, undated)",
+  "what": "The facility’s rules for experiment reports: a two-page free-text report per session, mandatory for publicly funded machine time, due within three months, summarising the measurements, the results and the level of success. Reports are embargoed for three years and then published through the experiment’s DOI landing page in the facility’s data portal. Review panels and management use them, and missing reports will most likely lead to a new proposal being rejected.",
+  "src": "‘Reporting and Feedback’, https://www.esrf.fr/UsersAndScience/UserGuide/ExperimentReports"
+ },
+ "tan2026": {
+  "who": "Tan, Clark, …, Rocca-Serra, Sansone and Collins, 23 authors (2026)",
+  "what": "Tests an automatic topic classifier on synchrotron experiment proposals. Proposal documents are not public, so the experiment reports for 5,384 proposals were used as a stand-in; only 209 had the complete inputs and were rated by 18 domain experts, with proposal-based precision of 56.0 percent. The portion of the page that was read does not analyse whether experiments succeeded or failed; the page was read only in part.",
+  "src": "‘Topic classification of synchrotron experiment proposals using the OpenAlex model: enhancing metadata granularity and assessing live service feasibility’, Journal of Synchrotron Radiation 33(5), 1589–1604 (2026), doi:10.1107/S1600577526006685"
+ },
+ "esrfupgrade": {
+  "who": "European Synchrotron Radiation Facility (facility’s own page, undated)",
+  "what": "The facility’s description of its 150 million euro upgrade: a new storage ring said to increase the brilliance and coherence of the X-ray beams by a factor of 100, open to users in 2020. The facility’s own figures; seen only as a search-engine excerpt.",
+  "src": "‘A new generation of high-energy synchrotron’, https://www.esrf.fr/about/upgrade"
+ },
+ "physicsworld2020": {
+  "who": "Banks, Physics World (21 August 2020)",
+  "what": "A press article reporting that the European synchrotron reopened after an upgrade costing 150 million euros, with brilliance and coherence boosted by around a factor of 100 over its predecessor. Seen only as a search-engine excerpt.",
+  "src": "‘European synchrotron reopens following €150m upgrade’, https://physicsworld.com/a/european-synchrotron-reopens-following-e150m-upgrade/"
+ },
+ "report60366": {
+  "who": "A user group’s experiment report (author names not recorded here; undated in the excerpt)",
+  "what": "One experiment report on the facility’s public file server. The excerpt says that the data collected on a set of doped single crystals did not show any obvious change in the diffraction spots. Seen only as a search-engine excerpt; the automated reader could not open the file.",
+  "src": "https://ftp.esrf.fr/pub/smis2.esrf.fr/60366_A.pdf"
+ },
+ "jankowski2022": {
+  "who": "Jankowski, Belova, Chushkin, Zontone, Levantino, Narayanan, Konovalov and Pastore (2022)",
+  "what": "A review by scientists at the facility of one of its research groups after the upgrade. The abstract calls the upgrade recent and successful, describes the facility as the first of the fourth-generation high-energy sources, and says its unprecedented beam parameters open new opportunities for studying structure, kinetics and dynamics at the nanoscale. The abstract gives no numerical factor.",
+  "src": "‘The Complex Systems and Biomedical Sciences group at the ESRF: current status and new opportunities after Extremely Brilliant Source upgrade’, arXiv:2211.14084, submitted 25 Nov 2022"
+ },
+ "companion2023": {
+  "who": "Authors not recorded (2023)",
+  "what": "A prototype natural-language assistant for operating synchrotron beamlines, built on language models. Seen only as a search-engine excerpt; the author list was not captured.",
+  "src": "‘Virtual Scientific Companion for Synchrotron Beamlines: A Prototype’, arXiv:2312.17180"
+ },
+ "licook2024": {
+  "who": "Li, Cook, Tanaka, VanderPlas and Ackermann (2024)",
+  "what": "Trains a computer-vision model to automate the assessment of residual plots from linear regression, as a scalable stand-in for human visual tests. Seen only as search-engine excerpts of the abstract.",
+  "src": "‘Automated Assessment of Residual Plots with Computer Vision Models’, arXiv:2411.01001, submitted 1 Nov 2024"
+ },
+ "sun2026": {
+  "who": "Sun and Xiao (2026)",
+  "what": "Extracts numerical data from vector figures in one automatic pass, with a theory of the attainable precision and a check that re-renders the recovered values against the drawn figure. Decoded figures matched external archives closely. The abstract does not describe testing fit residuals across a body of papers.",
+  "src": "‘Automated High-Precision Extraction and Forensic Verification of Data-Bearing Vector Figures’, arXiv:2606.31345, submitted 30 Jun 2026"
+ },
+ "scicoqa2026": {
+  "who": "Baumgärtner and Gurevych (2026)",
+  "what": "A dataset of 635 discrepancies between scientific papers and their code, 92 real and 543 synthetic, for testing whether language models can detect them. Seen only as search-engine excerpts.",
+  "src": "‘SciCoQA: Quality Assurance for Scientific Paper–Code Alignment’, arXiv:2601.12910"
+ },
+ "weber2025": {
+  "who": "Weber, International Occultation Timing Association, European Section (2025)",
+  "what": "A self-published test report on whether and how one consumer smart telescope can be used to time the occultation of stars by asteroids. Seen only as a search-engine excerpt.",
+  "src": "‘Seestar S50 for Occultation Work’, version 2.0, 17 December 2025, https://iota-es.de/seestar_report.pdf"
+ },
+ "bellanalysis2022": {
+  "who": "Author not captured in the excerpt (2022, revised 2023)",
+  "what": "Applies a likelihood-based statistical method to the loophole-free Bell experiments of 2015 and 2016 performed in Delft, Munich, at NIST and in Vienna, and to two other experiments. Seen only as a search-engine excerpt.",
+  "src": "arXiv:2209.00702 (title not captured in the excerpt)"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Idea 24 of Dossier Ideas-001, on its own page. It is a living page: it stays open, can be amended, and carries no DOI. The list of every idea, with the console that recomputes each score total, is <a href="index.html">the front page</a>, which is Chapter 1. How each source was read, and what has not been reviewed, is on the <a href="dossier.html">audit trail</a>. All chapters are listed <a href="lineage.html">here</a>.
+  <br><br><a href="idea-023.html">← Idea 23</a> &nbsp;·&nbsp; <a href="lineage.html">All ideas</a>
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. No idea here has been tried.</span>
+</footer>
+
+<!--/slot:foot-->

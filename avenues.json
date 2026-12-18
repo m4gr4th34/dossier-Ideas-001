@@ -156,6 +156,18 @@
    ]
   },
   {
+   "name": "Idea 24 · Try again: experiments that failed at the synchrotron for a reason that has since been removed",
+   "thesis": "Conjecture: one large X-ray facility requires a two-page report after every publicly funded session, saying what was measured and how well it went, and makes the reports public after three years. We conjecture that an AI reader of these reports is expected to produce a usable table of why real experiments fail, and a shortlist of experiments that failed for want of beam quality before the machine was rebuilt in 2020 and are expected to be worth trying again. Scored 16 of 20 by the AI drafter.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "esrfreports",
+    "tan2026",
+    "esrfupgrade"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -540,6 +552,18 @@
     "expr": "4 + 3 + 4 + 4",
     "lo": 15,
     "hi": 15
+   },
+   {
+    "label": "Idea 24 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20",
+    "expr": "4 + 3 + 5 + 4",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 24: 209 of 5,384 proposals is about 4 percent",
+    "expr": "209 / 5384 * 100",
+    "lo": 3.8,
+    "hi": 3.9
    }
   ]
  }
