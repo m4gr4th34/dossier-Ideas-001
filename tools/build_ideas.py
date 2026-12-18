@@ -175,7 +175,7 @@ def idea_source(d, ideas):
              '<span class="mono">I%d-E</span> in the ledger, and the author has not signed them. %s</p>'
              % (score_line(d), d["n"], d["score_note"]))
     b.append(P(d["cost"]))
-    b.append(punch("Sixteen or six, the number is an opinion until the first experiment is run."))
+    b.append(punch("High or low, the score is an opinion until the first experiment is run."))
     prev_l = ('<a href="%s">← Idea %d</a> &nbsp;·&nbsp; ' % (page(ideas[d["n"] - 2]), d["n"] - 1)) if d["n"] > 1 else ""
     next_l = (' &nbsp;·&nbsp; <a href="%s">Idea %d →</a>' % (page(ideas[d["n"]]), d["n"] + 1)) if d["n"] < len(ideas) else ""
     foot = ('<footer>\n  <b>About this chapter:</b> Idea %d of Dossier Ideas-001, on its own page. It is a living page: it stays '
