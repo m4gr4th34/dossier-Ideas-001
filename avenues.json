@@ -120,6 +120,18 @@
    ]
   },
   {
+   "name": "Idea 12 · The language blind spot: are machine novelty checks only reading English?",
+   "thesis": "Conjecture: the novelty checks that idea-generating systems rely on, this dossier’s included, miss prior work published only in languages other than English more often than they miss comparable work in English, and searching in the source language is expected to recover much of the difference. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "liuzhao2026",
+    "shahid2025",
+    "robakiewicz2026"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -246,6 +258,12 @@
     "expr": "3 + 3 + 5 + 5",
     "lo": 16,
     "hi": 16
+   },
+   {
+    "label": "Idea 12 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20",
+    "expr": "3 + 3 + 5 + 4",
+    "lo": 15,
+    "hi": 15
    }
   ]
  }

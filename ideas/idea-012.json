@@ -1,0 +1,186 @@
+{
+ "n": 12,
+ "name": "The language blind spot: are machine novelty checks only reading English?",
+ "field": "AI for research, retrieval",
+ "slot": "Thursday 17 December 2026, 22:00 PT",
+ "scores": {
+  "upside": 3,
+  "novelty": 3,
+  "data": 5,
+  "solo": 4
+ },
+ "thesis": "Conjecture: the novelty checks that idea-generating systems rely on, this dossier’s included, miss prior work published only in languages other than English more often than they miss comparable work in English, and searching in the source language is expected to recover much of the difference. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour.",
+ "summary": "Every idea in this dossier is called new only after a search for prior work, and every one of those searches was run in English. The systems built to check novelty by machine are tested on English-language papers; one is scored on disguised copies of published papers [[liuzhao2026]], and the abstract of another does not say which languages its search covers [[shahid2025]]. Geoscientists have argued this year that ideas and data sit unread in Russian and Chinese papers and that machine translation could bring them back [[robakiewicz2026]]. We conjecture that the miss rate can be measured directly, by disguising papers that exist only in another language and seeing whether a novelty check finds them.",
+ "pitch": [
+  "A machine that proposes research ideas has to ask of each one: has this been done? It answers by searching. The search is in English, over indexes that are mostly English, and nobody has measured what that costs.",
+  "The measurement is simple. Take a hundred recent papers published only in Chinese-language journals, and a hundred like them published in English. Rewrite the central idea of each as a fresh proposal in English. Hand all two hundred to a novelty check and count how often it finds the paper the proposal came from. Then run the search again with the queries translated into the source language, and count again.",
+  "The difference between the two counts is the blind spot. The gain from translated queries is the fix. And the last step turns the same tool on this dossier: its ideas, searched for again in four more languages."
+ ],
+ "pitch_punch": "New to our knowledge has so far meant new in English.",
+ "why_now": [
+  "Machine novelty checking is now a field of its own, with its own benchmarks. One study tests checks on 1,060 proposals and reports a module that catches 97 percent of disguised copies of published papers [[liuzhao2026]]; another builds a retrieve-and-rerank checker that agrees better with experts than earlier ones [[shahid2025]]. In what was read of either, language is not mentioned. The disguised-copy method is exactly what is needed here; it has only been pointed at English sources.",
+  "The concern is being voiced from inside the sciences. An article in a geoscience society’s journal this year argues that work in other languages is being overlooked, gives a Russian paper describing a buried gorge beneath Lake Nasser and a Chinese tectonic concept as examples, and proposes machine translation with human checking as the remedy [[robakiewicz2026]].",
+  "There is a reason to expect the blind spot to be small, and it should be said as loudly. The same article reports that in this century under 5 percent of papers a year in one major citation index are in languages other than English [[robakiewicz2026]]. But an index of that kind is itself selected towards English, so the figure may describe the index more than the literature. Which of the two readings is right is what the experiment would show."
+ ],
+ "reported": null,
+ "why_punch": "Either the gap is small and this dossier’s novelty claims are safer than feared, or it is large and nobody’s are.",
+ "experiment": [
+  "Days 1 to 3: collect one hundred recent physics and optics papers whose full text exists only in Chinese, and one hundred English-language papers matched by year and topic. Note for each whether an English abstract exists, since that is the obvious way a Chinese paper becomes findable.",
+  "Days 4 to 5: a model rewrites the central idea of each paper as a short research proposal in English, with titles, names and distinctive phrases removed.",
+  "Days 6 to 9: run each proposal through three checks: a plain web search of the kind this sprint uses, a search of an open scholarly index, and both again with the queries translated into the source language. Record whether the source paper is found.",
+  "Days 10 to 12: check thirty outcomes by hand. Report the miss rate for English sources, for Chinese sources with an English abstract, and for Chinese sources without one, and how much translated queries recover.",
+  "Days 13 to 14: search again for prior work on each idea in this dossier, with queries in Chinese, Japanese, Russian and German. Publish whatever turns up, including anything that shows an idea is taken."
+ ],
+ "exp_punch": "The last two days are spent trying to kill this dossier’s own ideas in four more languages.",
+ "breakthrough": [
+  "This is a measurement, not a discovery, and it is scored that way. The outcome that would matter most is a large gap: if a novelty check misses a third of what exists only in Chinese, then every machine-generated idea called novel carries an unknown chance of being a rediscovery, and every system of this kind needs searches in more than one language.",
+  "A small gap would be worth knowing too. It would mean English abstracts and indexing already do the work, and it would make this dossier’s own claims of novelty somewhat more believable."
+ ],
+ "risks": [
+  "The gap may be small for a dull reason: most journals in other languages publish English abstracts and are indexed, so their papers are found anyway. The experiment separates the two cases, but a small gap ends the story.",
+  "Papers that exist only in Chinese are hard to identify from outside, and the sample will be whatever a model and an author who does not read Chinese can assemble. Selection could bias the result in either direction.",
+  "A disguised copy is an artificial test. A real idea resembles prior work less exactly than a reworded one does, so real misses are likely to be more frequent than the measured rate.",
+  "The cause may be indexing and not language. A paper missed because its journal is not in any open index would be missed in English too. The matched English sample is meant to control for this and will do so imperfectly.",
+  "The author depends on machine translation to judge whether a found paper is really the source. The hand check on thirty items is the only guard."
+ ],
+ "open": "that novelty checks run in English miss prior work published only in another language more often than comparable work in English, and that translated queries are expected to recover much of the difference, is a conjecture: nothing has been collected or run. It is claim <span class=\"mono\">I12-C</span> in the public ledger. That no measurement of this kind for machine novelty checks exists is claim <span class=\"mono\">I12-N</span>, true only to our knowledge after one search, itself in English. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: English abstracts already close the gap.",
+ "rejected": [
+  "Nothing this hour cleared the bar the sprint set for itself, 16 of 20 with an upside of at least 4. Five candidates were sketched; this one and one other scored 15, and this one was chosen because it tests a step every chapter here depends on. The others were dropped as follows.",
+  "A census in which an AI agent reruns published experiments from quantum-computing papers on today’s rented machines. Taken: one group has posted an automated pipeline that reran quantitative claims from six papers on four backends [[lomas2026]], and another turned 59 published quantum-science papers into reproduction tasks for agents [[du2026]].",
+  "An exam made from recorded physics seminars: given the talk, predict the questions the audience asked. The other 15. The nearest work found collects the questions that popular talks evoke in crowd workers [[westera2020]], not the questions experts ask. It lost because audience questions mix requests for clarification with real objections, a weaker answer key than the published Comments of an earlier chapter.",
+  "Predicting from an approved observing proposal whether it will lead to a publication. Taken in essence at a neutron source, where language models rank beamtime proposals about as well as reviewers at identifying those with high publication potential [[ding2025]].",
+  "An independent replication of the reported human brain response to rotations of an Earth-strength magnetic field. High upside and, on one search, no independent replication found; but the original used a shielded cage with coils about two metres across and 64-channel recording on dozens of participants [[wang2019]]. It lost on solo fit, at about 12 of 20."
+ ],
+ "score_note": "Upside 3: a measurement that would change how novelty checks are run, not a discovery. Novelty 3: the disguised-copy method is published and the worry about non-English literature has been voiced; applying one to the other was not found, on one search run in English. Data speed 5: all sources are public and the first counts need no hardware. Solo fit 4: the author does not read Chinese and depends on machine translation for the hand check.",
+ "cost": "Model usage for rewriting two hundred papers and running a few hundred searches. Not priced; expected to be small.",
+ "card_cites": [
+  "liuzhao2026",
+  "shahid2025",
+  "robakiewicz2026"
+ ],
+ "cites": {
+  "liuzhao2026": {
+   "chip": "Liu, Zhao ’26",
+   "who": "Liu, Zhao, Xie and Zhai (2026)",
+   "what": "Evaluates novelty checks for AI-generated research ideas on 1,060 proposals and finds that checks which reject non-novel work also reject ideas people later pursued. Its own module catches 97 percent of disguised copies of published papers at a 1.5 percent false-alarm rate.",
+   "src": "‘Do AI Scientists Know What’s New?’, arXiv:2610.36511, submitted 28 Oct 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "shahid2025": {
+   "chip": "Shahid ’25",
+   "who": "Shahid, Radensky, Fok, Siangliulue, Weld and Hope (2025)",
+   "what": "The Idea Novelty Checker: a system that judges the novelty of a scientific idea by retrieving related papers and re-ranking them with a language model, reporting about 13 percent higher agreement with experts than earlier approaches. Its abstract does not say which languages the searched literature covers.",
+   "src": "‘Literature-Grounded Novelty Assessment of Scientific Ideas’, arXiv:2506.22026, submitted 27 Jun 2025 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "robakiewicz2026": {
+   "chip": "Robakiewicz ’26",
+   "who": "Robakiewicz, Alvarez, Chan and Alemu (2026)",
+   "what": "Argues that geoscience research in languages other than English is being overlooked and proposes machine translation with human post-editing to recover it, with a Russian paper on a buried gorge beneath Lake Nasser and the Chinese concept of diwa as examples. It also reports that under 5 percent of papers a year in the Science Citation Index Expanded this century are not in English.",
+   "src": "‘Lost in non-translation: AI translation could bring non-English literature into modern geoscience research’, GSA Today 36 (6), 4–9 (2026), doi:10.1130/GSATG642A.1",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "lomas2026": {
+   "chip": "Lomas ’26",
+   "who": "Lomas and the AI x Quantum Research Team (blog post, 10 February 2026)",
+   "what": "A self-published report of an automated pipeline that extracts quantitative claims from six quantum-computing papers and reruns them on an emulator and three hardware backends. The post’s headline says 25 of 27 claims passed, while its own table sums to 26 of 28. Self-published and not reviewed.",
+   "src": "‘Systematic paper replication’, https://quantuminspire.vercel.app/blog/systematic-paper-replication",
+   "kind": "press",
+   "read": "page"
+  },
+  "du2026": {
+   "chip": "Du ’26",
+   "who": "Du, Zhao, Wang, Lu et al. (2026)",
+   "what": "OmniQ, a research environment that turns 59 published quantum-science papers into reproduction tasks; five agentic systems and six harnesses often fail to reproduce them, and repairs by human experts raised one model from 68 to 85 percent. Prior art for agents reproducing quantum papers.",
+   "src": "‘Reimagining computational quantum research with AI scientists’, arXiv:2611.02833, submitted 3 Nov 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "westera2020": {
+   "chip": "Westera ’20",
+   "who": "Westera, Mayol and Rohde (2020)",
+   "what": "TED-Q, a crowdsourced dataset of popular talks annotated with the questions they evoke in readers and, where available, the answers. The nearest thing found to a corpus of questions raised by talks; the questions come from crowd workers, not from experts in the room.",
+   "src": "‘TED-Q: TED Talks and the Questions they Evoke’, Proceedings of LREC 2020",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "ding2025": {
+   "chip": "Ding ’25",
+   "who": "Ding, Thomson, Taylor and Do (2025)",
+   "what": "Tests language models for ranking proposals at three beamlines of a neutron source; model rankings correlate with human rankings and cost over a hundred times less. Shows language models already at work inside user facilities.",
+   "src": "‘LLMs Can Assist with Proposal Selection at Large User Facilities’, arXiv:2512.10895, submitted 11 Dec 2025 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "wang2019": {
+   "chip": "Wang ’19",
+   "who": "Wang, Hilburn, Wu, Mizuhara, Cousté, Abrahams, Bernstein, Matani, Shimojo and Kirschvink (2019)",
+   "what": "Reports a drop in alpha-band brain activity in people following rotations of an Earth-strength magnetic field, strongest for one direction of rotation of a downward-tilted field. Thirty-six adults were recruited; the apparatus was a shielded aluminium cage with nested square coils about two metres on a side and 64-channel recording.",
+   "src": "‘Transduction of the Geomagnetic Field as Evidenced from alpha-Band Activity in the Human Brain’, eNeuro 6 (2), ENEURO.0483-18.2019 (2019), doi:10.1523/ENEURO.0483-18.2019",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  }
+ },
+ "ledger": [
+  [
+   "I12-C",
+   "Idea 12 conjecture: novelty checks run in English are expected to miss prior work published only in another language more often than comparable English work, and translated queries are expected to recover much of the difference",
+   "EST",
+   "none; untested proposal drafted by AI; nothing collected or run",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I12-N",
+   "No measurement of the miss rate of machine novelty checks on prior work published only in languages other than English was found",
+   "NOVEL",
+   "prior-art web search 2026-12-17 (AI, 1 query in English, plus abstracts)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I12-E",
+   "Idea 12 scores: upside 3, novelty 3, data speed 5, solo fit 4; total 15, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I12-S1",
+   "A novelty-check study uses 1,060 proposals and catches 97 percent of disguised copies (arXiv:2610.36511); the Idea Novelty Checker's abstract does not state the languages searched (arXiv:2506.22026)",
+   "CITE",
+   "each abstract page fetched once by an automated reader (stored copies); no person opened them",
+   "VERIFIED"
+  ],
+  [
+   "I12-S2",
+   "A 2026 GSA Today article argues non-English geoscience literature is overlooked and reports under 5 percent of papers a year in the Science Citation Index Expanded this century are not in English (doi:10.1130/GSATG642A.1)",
+   "CITE",
+   "article page fetched once by an automated reader; no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I12-S3",
+   "Prior art for rejected candidates: OmniQ (arXiv:2611.02833), TED-Q (LREC 2020), proposal ranking at a neutron source (arXiv:2512.10895), human magnetoreception (eNeuro 2019, doi:10.1523/ENEURO.0483-18.2019)",
+   "CITE",
+   "each abstract or article page fetched once by an automated reader (stored copies); no person opened them",
+   "VERIFIED"
+  ],
+  [
+   "I12-S4",
+   "An automated pipeline reran quantitative claims from six quantum-computing papers on four backends (self-published blog, 10 Feb 2026); its headline count and its table disagree",
+   "REPORTED",
+   "self-published post fetched once by an automated reader",
+   "REPORTED"
+  ],
+  [
+   "I12-S5",
+   "Whether an independent replication of the 2019 human magnetoreception result exists was not established",
+   "EST",
+   "one web search found none; not a systematic search",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

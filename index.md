@@ -20,6 +20,7 @@ An Open Dossier · **Ideas-001**
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | Conjecture: the rules of a currency that pays everyone a basic income can be tested as a real-money online game with about 100 paid participants in two weeks, and the same run can test whether LLM-simulated players predict human behaviour in an interactive economy. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half: a failure-and-know-how corpus for one experimental subfield | Conjecture: a few hours of structured interviews with experimental physicists about what failed and what nobody writes down, run by an AI interviewer and published with consent, will measurably improve a model’s answers to practical questions in that subfield, tested on an expert whose interview was held out. Scored 15 of 20 by the AI drafter, below the bar this sprint set for itself. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
+| Idea 12 · The language blind spot: are machine novelty checks only reading English? | Conjecture: the novelty checks that idea-generating systems rely on, this dossier’s included, miss prior work published only in languages other than English more often than they miss comparable work in English, and searching in the source language is expected to recover much of the difference. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. | OPEN-UNVERIFIED | — | liuzhao2026, shahid2025, robakiewicz2026 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 
 ## Consistency checks
@@ -47,8 +48,9 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 9 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20
 - [PASS] Idea 10 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
 - [PASS] Idea 11 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 12 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20
 
-**TOTAL: 21 checks · 21 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 22 checks · 22 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -74,7 +76,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 11 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 12 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -164,6 +166,14 @@ Every idea in this dossier promises a first experiment within two weeks on one p
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 11 is a proposal that nobody has tried. Its feasibility is claim `I11-C` in the public ledger, its novelty claim `I11-N` and its scores claim `I11-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
+### Idea 12 — The language blind spot: are machine novelty checks only reading English?
+
+Every idea in this dossier is called new only after a search for prior work, and every one of those searches was run in English. The systems built to check novelty by machine are tested on English-language papers; one is scored on disguised copies of published papers [Liu, Zhao ’26], and the abstract of another does not say which languages its search covers [Shahid ’25]. Geoscientists have argued this year that ideas and data sit unread in Russian and Chinese papers and that machine translation could bring them back [Robakiewicz ’26]. We conjecture that the miss rate can be measured directly, by disguising papers that exist only in another language and seeing whether a novelty check finds them.
+
+`AI for research, retrieval · proposed Thursday 17 December 2026, 22:00 PT · scores: upside 3, novelty 3, data speed 5, solo fit 4; total 15 of 20 · full chapter: idea-012.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 12 is a proposal that nobody has tried. Its feasibility is claim `I12-C` in the public ledger, its novelty claim `I12-N` and its scores claim `I12-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 HOW FAR TO TRUST THIS
@@ -237,3 +247,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **AWS pricing ’26** — Amazon Web Services (pricing page, December 2026). The vendor’s price list for on-demand use of quantum processors: $0.30 per task on every machine, and $0.01 per shot on QuEra’s Aquila. Seen only as search-engine excerpts of the pricing page. *Amazon Braket pricing, https://aws.amazon.com/braket/pricing/*
 
 - **Pearce ’20** — Pearce (2020). A study of 119 articles on open-source scientific hardware, 86 from the journal HardwareX, finding average savings of 87 percent against proprietary equivalents where one existed. It notes that nearly all HardwareX articles report a cost because the journal requires it, and that costs cover materials only, with labour counted as zero. *‘Economic savings for scientific free and open source technology: A review’, HardwareX 8, e00139 (2020), doi:10.1016/j.ohx.2020.e00139*
+
+- **Liu, Zhao ’26** — Liu, Zhao, Xie and Zhai (2026). Evaluates novelty checks for AI-generated research ideas on 1,060 proposals and finds that checks which reject non-novel work also reject ideas people later pursued. Its own module catches 97 percent of disguised copies of published papers at a 1.5 percent false-alarm rate. *‘Do AI Scientists Know What’s New?’, arXiv:2610.36511, submitted 28 Oct 2026 (preprint)*
+
+- **Shahid ’25** — Shahid, Radensky, Fok, Siangliulue, Weld and Hope (2025). The Idea Novelty Checker: a system that judges the novelty of a scientific idea by retrieving related papers and re-ranking them with a language model, reporting about 13 percent higher agreement with experts than earlier approaches. Its abstract does not say which languages the searched literature covers. *‘Literature-Grounded Novelty Assessment of Scientific Ideas’, arXiv:2506.22026, submitted 27 Jun 2025 (preprint)*
+
+- **Robakiewicz ’26** — Robakiewicz, Alvarez, Chan and Alemu (2026). Argues that geoscience research in languages other than English is being overlooked and proposes machine translation with human post-editing to recover it, with a Russian paper on a buried gorge beneath Lake Nasser and the Chinese concept of diwa as examples. It also reports that under 5 percent of papers a year in the Science Citation Index Expanded this century are not in English. *‘Lost in non-translation: AI translation could bring non-English literature into modern geoscience research’, GSA Today 36 (6), 4–9 (2026), doi:10.1130/GSATG642A.1*
