@@ -18,6 +18,7 @@ An Open Dossier · **Ideas-001**
 | Idea 9 · The unperformed-experiments ledger: old proposals that have become cheap | Conjecture: among the experiments that physicists proposed in print between 1995 and 2015 and that nobody has reported performing, a few are now cheap enough for one person, because the equipment they needed can be rented by the shot or bought as commodity parts. A machine-built ledger of such proposals, checked against two answer keys, is expected to find at least one, and that one can then be run. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | zamecnik2026, arlt2025, giergiel2018 |
 | Idea 10 · The logbook exam: a working observatory’s public log as a daily test of experimental judgment | Conjecture: the public electronic logbook of a gravitational-wave observatory, where staff record every fault, test and fix, can be turned into an exam in experimental troubleshooting that renews itself daily. A model shown a fault report and the log before it is expected to predict the diagnosis the staff later reached for a measurable fraction of cases, and reading the log’s history is expected to raise that fraction. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | ligoalog, mukund2026, qian2026 |
 | Idea 11 · Instrument-first ideas: an atlas of what one person can rent, borrow or build, and a test of whether it helps | Conjecture: an idea generator that is shown a dated list of the real instruments one person can rent by the hour, use for free, or build from a published parts list will propose first experiments that can actually be priced and started within two weeks more often than the same generator without the list. Scored 16 of 20 by the AI drafter, with an upside of 3: by this sprint’s own rule, which asks for an upside of at least 4, nothing cleared the bar this hour. | OPEN-UNVERIFIED | — | zhou2026, awsbraket2026, pearce2020 |
+| Idea 14 · Every laptop is a laboratory: a real-hardware exam for experimental agents, with a speaker and a microphone | Conjecture: the speaker and microphone of an ordinary laptop are enough to give an AI agent real, noisy, physical experiments that it can run by itself, hundreds a day, with answers a ruler can check. A set of such measurement tasks is expected to separate agents that can handle real instruments from agents that can only describe how. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | qian2026, hellesund2019, marmaroli2026 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | Conjecture: the rules of a currency that pays everyone a basic income can be tested as a real-money online game with about 100 paid participants in two weeks, and the same run can test whether LLM-simulated players predict human behaviour in an interactive economy. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half: a failure-and-know-how corpus for one experimental subfield | Conjecture: a few hours of structured interviews with experimental physicists about what failed and what nobody writes down, run by an AI interviewer and published with consent, will measurably improve a model’s answers to practical questions in that subfield, tested on an expert whose interview was held out. Scored 15 of 20 by the AI drafter, below the bar this sprint set for itself. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -51,8 +52,9 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 11 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
 - [PASS] Idea 12 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20
 - [PASS] Idea 13 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
+- [PASS] Idea 14 total: upside 4 + novelty 2 + data speed 5 + solo fit 5 = 16 of 20
 
-**TOTAL: 23 checks · 23 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 24 checks · 24 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -78,7 +80,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 13 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 14 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -184,6 +186,14 @@ Models are poor at knowing which of their experimental predictions to trust. On 
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 13 is a proposal that nobody has tried. Its feasibility is claim `I13-C` in the public ledger, its novelty claim `I13-N` and its scores claim `I13-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
+### Idea 14 — Every laptop is a laboratory: a real-hardware exam for experimental agents, with a speaker and a microphone
+
+The exams that test whether an AI agent can run an experiment are simulated: the newest one models an optics bench in software and uses real hardware only to validate the model [Qian ’26]. Real loops need a laboratory, or at least a person’s hands. A laptop is neither: it can play any sound and record what comes back. People already measure the speed of sound to within 3 percent with a phone and a cardboard tube [Hellesund ’19], and one hobby project has a language model probe a room through the sound card to guess what kind of room it is [sound-card harness ’26]. We conjecture that this can be made into a proper exam: physical quantities to measure, with error bars, checked against a ruler.
+
+`AI for research, acoustics · proposed Friday 18 December 2026, 00:00 PT · scores: upside 4, novelty 2, data speed 5, solo fit 5; total 16 of 20 · full chapter: idea-014.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 14 is a proposal that nobody has tried. Its feasibility is claim `I14-C` in the public ledger, its novelty claim `I14-N` and its scores claim `I14-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 HOW FAR TO TRUST THIS
@@ -265,3 +275,7 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Robakiewicz ’26** — Robakiewicz, Alvarez, Chan and Alemu (2026). Argues that geoscience research in languages other than English is being overlooked and proposes machine translation with human post-editing to recover it, with a Russian paper on a buried gorge beneath Lake Nasser and the Chinese concept of diwa as examples. It also reports that under 5 percent of papers a year in the Science Citation Index Expanded this century are not in English. *‘Lost in non-translation: AI translation could bring non-English literature into modern geoscience research’, GSA Today 36 (6), 4–9 (2026), doi:10.1130/GSATG642A.1*
 
 - **Feng ’25** — Feng, Ye and Fan (2025). A framework in which a language model generates hypotheses, designs and runs experiments in a computer-controlled water tunnel, analyses the data and drafts a manuscript, on vibrations of cylinders in a flow. It runs hundreds of experiments and reproduces published results. Its abstract does not say that predictions were recorded before the runs or that calibration was measured. *‘Towards an AI Fluid Scientist: LLM-Powered Scientific Discovery in Experimental Fluid Mechanics’, arXiv:2512.04716, submitted 4 Dec 2025 (preprint)*
+
+- **Hellesund ’19** — Hellesund (2019). A variation on a classic teaching experiment: the speed of sound in air measured with a smartphone and a cardboard tube, to within 3 percent of the theoretical value. Shows what a person achieves with the instrument this idea gives to an agent. *‘Measuring the Speed of Sound in Air Using a Smartphone and a Cardboard Tube’, arXiv:1812.06732, submitted 17 Dec 2018; doi:10.1088/1361-6552/ab0e21*
+
+- **sound-card harness ’26** — pmarmaroli (open code repository, pull request merged 21 September 2026). A small self-published project in which a language model uses a laptop’s sound card, through tools for measuring an impulse response and listening to ambient sound, to classify its surroundings as a car, a bathroom, outdoors or an office within sixty seconds. The closest thing found to this idea; a classification task, not a measurement. *acoustic-env-harness, https://github.com/pmarmaroli/acoustic-env-harness/pull/1*

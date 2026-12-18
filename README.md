@@ -23,11 +23,12 @@
 | 6 | Idea 9 — The unperformed-experiments ledger: old proposals that have become cheap | AI for research, quantum physics | 16 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-009.html) |
 | 7 | Idea 10 — The logbook exam: a working observatory’s public log as a daily test of experimental judgment | AI for research, experimental physics | 16 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-010.html) |
 | 8 | Idea 11 — Instrument-first ideas: an atlas of what one person can rent, borrow or build, and a test of whether it helps | AI for research, experimental method | 16 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-011.html) |
-| 9 | Idea 3 — A few-hundred-dollar robot arm that builds and aligns optics experiments | Robotics, optics | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-003.html) |
-| 10 | Idea 4 — A lab economy for a basic-income currency | Experimental economics, mechanism design | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-004.html) |
-| 11 | Idea 7 — The unwritten half: a failure-and-know-how corpus for one experimental subfield | AI for research, experimental physics | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-007.html) |
-| 12 | Idea 12 — The language blind spot: are machine novelty checks only reading English? | AI for research, retrieval | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-012.html) |
-| 13 | Idea 2 — A hunt for dark compact objects in Gaia’s star tracks | Astrophysics, dark matter | 14 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-002.html) |
+| 9 | Idea 14 — Every laptop is a laboratory: a real-hardware exam for experimental agents, with a speaker and a microphone | AI for research, acoustics | 16 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-014.html) |
+| 10 | Idea 3 — A few-hundred-dollar robot arm that builds and aligns optics experiments | Robotics, optics | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-003.html) |
+| 11 | Idea 4 — A lab economy for a basic-income currency | Experimental economics, mechanism design | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-004.html) |
+| 12 | Idea 7 — The unwritten half: a failure-and-know-how corpus for one experimental subfield | AI for research, experimental physics | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-007.html) |
+| 13 | Idea 12 — The language blind spot: are machine novelty checks only reading English? | AI for research, retrieval | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-012.html) |
+| 14 | Idea 2 — A hunt for dark compact objects in Gaia’s star tracks | Astrophysics, dark matter | 14 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-002.html) |
 <!-- IDEAS:END -->
 
 **Chapters are separate, living pages (author's direction, 2026-12-17).** Chapter 1, the list, is `index.html`. Each idea is its own chapter, `idea-NNN.html`, generated from `ideas/idea-NNN.json` by `tools/build_ideas.py` (see `tools/README.md`).

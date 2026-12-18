@@ -1,0 +1,149 @@
+<!--edition
+eyebrow: An Open Dossier · <b>Ideas-001</b> · Idea 14
+title: Every laptop is a laboratory: a real-hardware exam for experimental agents, with a speaker and a microphone
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<p class="abstract"><b>Idea 14 of the 72-hour idea sprint — ai for research, acoustics. Proposed Friday 18 December 2026, 00:00 PT. Working draft, produced by an AI system and not yet reviewed by the author.</b> Conjecture: the speaker and microphone of an ordinary laptop are enough to give an AI agent real, noisy, physical experiments that it can run by itself, hundreds a day, with answers a ruler can check. A set of such measurement tasks is expected to separate agents that can handle real instruments from agents that can only describe how. This page states the idea, why it may be timely, a first experiment expected to return real data within about two weeks, what would make it matter and what would kill it. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the drafter’s judgments, not measurements. No hostile review has been run on this page.</p>
+
+<div class="kicker teal">IDEA 14 · AI FOR RESEARCH, ACOUSTICS</div>
+
+<h2><span class="num">01</span>THE IDEA</h2>
+
+<p>Put a cardboard tube in front of a laptop and close the lid on the question: how long is the tube? The agent may play any sound it likes and listen to the result. Nothing else. To answer it has to choose a signal, find the resonances, allow for the delay in the sound card and the echo off the wall, estimate its own uncertainty, and commit to a number.</p>
+
+<p>A person with a ruler knows the answer. So the exam can be marked without a judge: the true length either falls inside the agent’s error bar or it does not. The same goes for the volume of a bottle, the distance to a wall, the temperature of the room from the speed of sound.</p>
+
+<p>No one has to stand there. Once the object is in place the agent can run hundreds of trials, which makes this the fastest real-world practice ground an experimental agent could have. And every reader already owns the apparatus, so anyone can repeat the exam on their own desk.</p>
+
+<p class="punch">Real waves, real noise, a ruler for an answer key, and no laboratory.</p>
+
+<h2><span class="num">02</span>WHY NOW</h2>
+
+<p>Testing agents on experiments has just become a subject, and it is being done in simulation. One benchmark published this month has 18 models run tabletop optics in a software model of the bench; the best passes about half the tasks, where passing requires a physically accurate result with an error bar that covers the truth <button class="cite" data-c="qian2026">Qian ’26</button>. That pass rule is the right one. The instrument is not real.</p>
+
+<p>Sound is the cheap way to make it real. Measuring the speed of sound with a phone and a cardboard tube is a standard teaching experiment, good to within 3 percent <button class="cite" data-c="hellesund2019">Hellesund ’19</button>. The free phone app used for such experiments can be started, stopped and read out by another program over the network, by its own documentation <button class="cite" data-c="phyphoxdocs">phyphox docs ’26</button>. Models have been taught about physical effects in sound, mostly from simulated data <button class="cite" data-c="wang2025">Wang ’25</button>.</p>
+
+<p>And someone has connected the pieces once. A small open project gives a language model tools to play and record through a laptop’s sound card and asks it, within sixty seconds, to classify the room as a car, a bathroom, outdoors or an office <button class="cite" data-c="marmaroli2026">sound-card harness ’26</button>. That shows the loop works. It is a classification task with four answers; what was not found is an exam of measurement, with quantities, uncertainties and physical ground truth.</p>
+
+<div class="reported">
+<span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by the projects themselves.</b> The description of the sound-card project comes from one automated read of its public code page; it is a small self-published project and nothing about how well it works was checked. That the phone app can be controlled by another program comes from one automated read of the app’s own documentation. The ordinary reading, that both do what their pages say, is all that is relied on, and neither has been tried.
+</div>
+
+<p class="punch">The simulated exams have the right marking scheme. A laptop has the real physics.</p>
+
+<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>
+
+<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>
+
+<p>Days 1 to 3: write the two tools the agent gets, play a waveform and record for a set time, and nothing else. Choose six tasks of rising difficulty: distance to a wall, speed of sound, length of a tube, volume of a bottle, the size of the room from its lowest resonances, and the sharpness of a ringing wine glass. Measure the true answers with a tape, a thermometer and a kitchen scale.</p>
+
+<p>Days 4 to 5: the author does each task by hand with the same two tools, to prove it can be done and to set the standard an expert reaches.</p>
+
+<p>Days 6 to 11: two or three current agents attempt each task many times, each time returning a number and an error bar. Record the pass rate, where a pass means the truth lies inside the stated range and the range is not uselessly wide. Move the laptop to a second room and repeat, to see what depended on the room.</p>
+
+<p>Days 12 to 14: publish the tools, the tasks, the recordings and the scores, with instructions for running the same exam on any laptop.</p>
+
+<p class="punch">The first trial can run tonight, on the machine this is being read on.</p>
+
+<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>
+
+<p>The result that would matter is an exam that discriminates: agents that reason well about experiments on paper but fail when the sound card adds a delay nobody mentioned, next to agents that notice and correct for it. If it does discriminate, it is a test of experimental competence on real hardware that any laboratory or hobbyist can run and that cannot be passed by remembering the answer, since the answer is whatever is on the desk.</p>
+
+<p>It would also be a practice ground. An agent could attempt hundreds of real measurements a day and be marked on each, which is the kind of feedback the rest of this dossier keeps finding in short supply.</p>
+
+<p>It may be too easy. Sweeping a tone and reading off the peaks is a known recipe, and a capable agent may pass every task on the first day. Then the exam needs harder tasks, and whether they exist with this instrument is not known.</p>
+
+<p>It may be too messy. Laptops filter and level their own audio, and every room is different. If the same agent passes on one machine and fails on another for reasons of hardware, scores cannot be compared across desks, only within one.</p>
+
+<p>The physics is old. Nothing measured here is unknown, so the exam tests craft and not discovery. That is intended, but it limits what a good score means.</p>
+
+<p>Someone has already built the loop. The hobby project is small and its task is different, but the central trick is theirs, which is why novelty is scored low.</p>
+
+<p>A pass depends on the error bar, and an agent can learn to quote wide ones. The pass rule has to penalise width, and where to draw that line is a judgment.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that a laptop’s speaker and microphone can support a set of physical measurement tasks which current agents sometimes pass and sometimes fail, with answers checkable by ruler, is a conjecture: no task has been run. It is claim <span class="mono">I14-C</span> in the public ledger. That no exam of physical measurement for AI agents on commodity audio hardware exists is claim <span class="mono">I14-N</span>, true only to our knowledge after two searches, which did find one project that closes the same loop for a classification task. <b>The first person to confirm or refute either gets named credit in the next version.</b>
+</div>
+
+<p class="punch">The cheapest way this dies: the agents all pass on day one.</p>
+
+<h2><span class="num">05</span>WHAT WAS REJECTED ON THE WAY</h2>
+
+<p>Five candidates were sketched this hour. The other four were dropped as follows.</p>
+
+<p>Scoring research ideas without any ground truth, by how well each judge’s verdict predicts the others’. High upside if it worked. The method is already established for evaluating language models, where it is reported to resist deception better than a model acting as judge <button class="cite" data-c="qiucarroll2026">Qiu, Carroll ’26</button>; applying it to ideas would be an application, and there would still be no experiment at the end of it.</p>
+
+<p>A standard form for an AI-proposed experiment, with a sealed prediction and a stated result that would refute it. Taken: a benchmark already requires proposals to carry a six-field contract built around a falsifying outcome <button class="cite" data-c="zwang2026">Z. Wang ’26</button>.</p>
+
+<p>Using the signal measurements of five-dollar wireless boards as a tabletop physics instrument. Crowded: wireless sensing of people and of the environment, including rainfall, soil moisture and water level, already has its own review literature <button class="cite" data-c="isacreview2025">sensing review ’25</button>.</p>
+
+<p>Measuring room temperature at home from the speed of sound. Folded into this idea as one of its tasks; by itself it is a teaching experiment, already done to within 3 percent <button class="cite" data-c="hellesund2019">Hellesund ’19</button>.</p>
+
+<p class="punch">The rejected ideas are kept on the page, because they explain the choice.</p>
+
+<h2><span class="num">06</span>THE SCORE, AND THE COST</h2>
+
+<p>The drafter scored this idea <b>upside 4, novelty 2, data speed 5, solo fit 5; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I14-E</span> in the ledger, and the author has not signed them. Upside 4: a real-hardware exam for experimental agents that anyone can run and nobody can memorise, and a fast practice ground. Novelty 2: the loop itself has been built once for a different task, and the idea is plainly in the air. Data speed 5: the apparatus is already on the desk. Solo fit 5: a laptop, a tape measure, and an author who is an experimental physicist.</p>
+
+<p>Model usage for a few thousand short trials. Nothing is bought.</p>
+
+<p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
+<!--/slot:body-->
+<!--slot:cites-->
+<!-- GENERATED by tools/build_ideas.py from ideas/idea-014.json. Edit the JSON, not this file. -->
+<script type="application/json" id="cites-data">
+{
+ "qian2026": {
+  "who": "Qian, Gao, Xiong, Hu, Dong, Zhu, Dou and Liu (2026)",
+  "what": "OpticsLab, a benchmark of tabletop optics experiments run in a simulator validated against real hardware, with 20 topics and 18 models. Expert protocols solve 92 to 100 percent of each topic; the best model passes about half the tasks under strict calibration and scores zero when assembling complex setups from scratch on the hardest topic.",
+  "src": "‘OpticsLab: Can LLM Agents Run Laboratory Experiments?’, arXiv:2612.13082, submitted 9 Dec 2026 (preprint)"
+ },
+ "hellesund2019": {
+  "who": "Hellesund (2019)",
+  "what": "A variation on a classic teaching experiment: the speed of sound in air measured with a smartphone and a cardboard tube, to within 3 percent of the theoretical value. Shows what a person achieves with the instrument this idea gives to an agent.",
+  "src": "‘Measuring the Speed of Sound in Air Using a Smartphone and a Cardboard Tube’, arXiv:1812.06732, submitted 17 Dec 2018; doi:10.1088/1361-6552/ab0e21"
+ },
+ "marmaroli2026": {
+  "who": "pmarmaroli (open code repository, pull request merged 21 September 2026)",
+  "what": "A small self-published project in which a language model uses a laptop’s sound card, through tools for measuring an impulse response and listening to ambient sound, to classify its surroundings as a car, a bathroom, outdoors or an office within sixty seconds. The closest thing found to this idea; a classification task, not a measurement.",
+  "src": "acoustic-env-harness, https://github.com/pmarmaroli/acoustic-env-harness/pull/1"
+ },
+ "phyphoxdocs": {
+  "who": "phyphox, RWTH Aachen University (documentation, read December 2026)",
+  "what": "The app’s own documentation of its remote interface: experiments on the phone can be started, stopped and cleared, and measured data retrieved, by requests to a web server running on the phone. A statement by the project about its own software.",
+  "src": "phyphox remote-interface documentation, https://phyphox.org/docs/remote-interface/"
+ },
+ "wang2025": {
+  "who": "Wang, Nie, Zhou et al. (2025)",
+  "what": "ACORN, a framework that teaches language models about physical effects in sound such as Doppler shift and multipath, trained on data from a physics-based simulator that combines real sound sources with modelled channels, with some tests on real tasks. Prior art for connecting language models to the physics of sound.",
+  "src": "‘Teaching Physical Awareness to LLMs through Sounds’, arXiv:2506.08524, submitted 10 Jun 2025 (preprint)"
+ },
+ "qiucarroll2026": {
+  "who": "Qiu, Carroll and Allen (2026)",
+  "what": "A peer-prediction method that rewards honest and informative model answers by how well they predict one another, with no ground-truth labels; it is reported to resist deception and to work better as the gap between evaluator and evaluated grows. Prior art for judging without an answer key.",
+  "src": "‘Truthfulness Despite Weak Supervision: Evaluating and Training LLMs Using Peer Prediction’, arXiv:2601.20299, submitted 28 Jan 2026"
+ },
+ "zwang2026": {
+  "who": "Wang et al. (2026)",
+  "what": "Lit2Test, a benchmark in which research proposals must include a six-field contract built around an outcome that would falsify them; across 1,200 blind comparisons of four models the ranking followed the quality of the proposed tests. Prior art for a standard form for testable proposals.",
+  "src": "‘What Proves You Wrong: Benchmarking Language Models on Falsifiable Research Ideation’, arXiv:2608.22948, submitted 24 Aug 2026 (preprint)"
+ },
+ "isacreview2025": {
+  "who": "Authors not recorded (2025)",
+  "what": "A review of sensing with communication signals covering both human activity and the environment, including rainfall, soil moisture and water level. Seen only as a search-engine excerpt; the authors’ names were not in the excerpt.",
+  "src": "arXiv:2507.13766"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Idea 14 of Dossier Ideas-001, on its own page. It is a living page: it stays open, can be amended, and carries no DOI. The list of every idea, with the console that recomputes each score total, is <a href="index.html">the front page</a>, which is Chapter 1. How each source was read, and what has not been reviewed, is on the <a href="dossier.html">audit trail</a>. All chapters are listed <a href="lineage.html">here</a>.
+  <br><br><a href="idea-013.html">← Idea 13</a> &nbsp;·&nbsp; <a href="lineage.html">All ideas</a>
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. No idea here has been tried.</span>
+</footer>
+
+<!--/slot:foot-->
