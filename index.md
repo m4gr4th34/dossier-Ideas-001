@@ -25,6 +25,7 @@ An Open Dossier · **Ideas-001**
 | Idea 22 · Finish the abandoned experiment: telescope programmes that won their time, took their data and never published | Conjecture: observatory archives hold thousands of programmes whose question was judged worth telescope time, whose data were taken and are now public, and whose answer was never published. We conjecture that an AI agent that reads each such programme’s stated aim and runs that test on the archived data is expected to recover real results, many of them null, at almost no cost. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | patat2018, stoehr2026, spitzer2022 |
 | Idea 24 · Try again: experiments that failed at the synchrotron for a reason that has since been removed | Conjecture: one large X-ray facility requires a two-page report after every publicly funded session, saying what was measured and how well it went, and makes the reports public after three years. We conjecture that an AI reader of these reports is expected to produce a usable table of why real experiments fail, and a shortlist of experiments that failed for want of beam quality before the machine was rebuilt in 2020 and are expected to be worth trying again. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | esrfreports, tan2026, esrfupgrade |
 | Idea 25 · Experiments that never happened: how often AI research agents report a patent’s made-up example as a measured result | Conjecture: patents are allowed to contain experiments that were never run, written with invented numbers, and people who cite them almost always take them for real. We conjecture that AI research agents, which read patents as a technical source, are expected to make the same mistake at a rate that can be measured in two weeks and cut with a simple filter. Scored 16 of 20 by the AI drafter, but with an upside of 3, so it does not clear the sprint’s bar. | OPEN-UNVERIFIED | — | sciencepolicy2019, freilich2019, jianggoetz2024 |
+| Idea 26 · What made it convincing: the revisions that moved expert-graded evidence up a notch, as a school for AI experiment planners | Conjecture: one journal grades the strength of evidence in every paper it reviews on a fixed six-word scale, publishes the reviews, and grades the paper again after the authors revise. We conjecture that the cases where the grade went up are a record of which added work experts accepted as strengthening a claim, and that this record is expected to teach and test an AI on the question that matters most when planning research: which experiment next. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | adamson2026, elifeeditorial2022, hardwicke2024 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | Conjecture: the rules of a currency that pays everyone a basic income can be tested as a real-money online game with about 100 paid participants in two weeks, and the same run can test whether LLM-simulated players predict human behaviour in an interactive economy. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half: a failure-and-know-how corpus for one experimental subfield | Conjecture: a few hours of structured interviews with experimental physicists about what failed and what nobody writes down, run by an AI interviewer and published with consent, will measurably improve a model’s answers to practical questions in that subfield, tested on an expert whose interview was held out. Scored 15 of 20 by the AI drafter, below the bar this sprint set for itself. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -90,8 +91,11 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 24: 209 of 5,384 proposals is about 4 percent
 - [PASS] Idea 25 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
 - [PASS] Idea 25: 17 percent is about one in six
+- [PASS] Idea 26 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 26: 899 of 2,051 articles is about 43.8 percent
+- [PASS] Idea 26: 364 improved papers at 76.6 percent implies about 475 that started as incomplete
 
-**TOTAL: 50 checks · 50 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 53 checks · 53 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -117,7 +121,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 25 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 26 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -319,6 +323,14 @@ A patent may describe an experiment that was never performed, with specific numb
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 25 is a proposal that nobody has tried. Its feasibility is claim `I25-C` in the public ledger, its novelty claim `I25-N` and its scores claim `I25-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
+### Idea 26 — What made it convincing: the revisions that moved expert-graded evidence up a notch, as a school for AI experiment planners
+
+One life-science journal attaches to every reviewed paper a short assessment that grades the strength of its evidence with one of six fixed words, from inadequate to exceptional, and grades the paper again after revision. By the journal’s own count, across 2,051 articles the grade rose between the first and final version in 43.8 percent of cases, and among papers that started as incomplete it rose in 76.6 percent [Adamson ’26]. The reviews and the authors’ replies are public alongside [eLife editorial ’22]. An independent study found that readers often misorder the six words, which is a warning about how sharp the grades are [Hardwicke ’24]. We conjecture that the upgraded cases can be sorted by what the authors did, and that the result is a rare thing: expert-graded evidence before and after a specific piece of added work.
+
+`AI for research, learning from experimental feedback; peer review records · proposed Friday 18 December 2026, 12:00 PT · scores: upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20 · full chapter: idea-026.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 26 is a proposal that nobody has tried. Its feasibility is claim `I26-C` in the public ledger, its novelty claim `I26-N` and its scores claim `I26-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 HOW FAR TO TRUST THIS
@@ -468,3 +480,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Freilich ’19** — Freilich (2019). A historical, theoretical and empirical study of prophetic examples, the fictional experiments permitted in patents. From a dataset of over 2 million United States patents and applications in the biological and chemical industries, it finds that at least 17 percent of experiments are fictional, and that 99 percent of scientific articles citing prophetic examples cite them as if they reported factual results. *‘Prophetic Patents’, UC Davis Law Review 53(2), 663 (December 2019); the journal’s abstract page was read*
 
 - **Jiang, Goetz ’24** — Jiang and Goetz (2024). A survey of natural language processing applied to patents, describing language models as promising for extracting knowledge from the patent literature and noting, in a footnote, prophetic examples among the features that complicate it. Seen only as search-engine excerpts. *‘Natural Language Processing in Patents: A Survey’, arXiv:2403.04105*
+
+- **Adamson ’26** — Adamson, eLife (journal staff analysis, 17 March 2026). The journal’s own analysis of 2,051 articles first published as reviewed preprints by the end of 2024 and finalised by the end of 2025, after excluding 516 without a final version and 351 with more than one strength-of-evidence term. The six terms run from inadequate to exceptional. The term improved between first and final version in 43.8 percent (899), stayed the same in 53.7 percent and decreased in 2.4 percent; of articles first described as incomplete, 76.6 percent improved (364). The page does not say whether the underlying data are available. *‘The eLife Model: Comparing eLife Assessments across revisions’, https://elifesciences.org/inside-elife/e9d530fc/the-elife-model-comparing-elife-assessments-across-revisions*
+
+- **eLife editorial ’22** — Authors not captured in the excerpt (2022). The editorial announcing that the journal would end accept or reject decisions after peer review and publish every paper it reviews together with its reviews and an assessment of the significance of the findings and the strength of the evidence. Seen only as a search-engine excerpt. *‘Peer review without gatekeeping’, eLife (2022), doi:10.7554/eLife.83889*
+
+- **Hardwicke ’24** — Hardwicke, Schiavone, Clarke and Vazire (2024). Tests whether readers interpret the journal’s assessment phrases as intended. Among 301 people with a doctoral or graduate degree, only 20 percent of implied rankings for importance and 15 percent for strength of support matched the intended order, against 62 and 67 percent for an alternative vocabulary; phrases in the middle of the scale such as solid and convincing were most often misranked. *‘An empirical appraisal of eLife’s assessment vocabulary’, PLOS Biology 22(8), e3002645 (2024), doi:10.1371/journal.pbio.3002645*

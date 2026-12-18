@@ -1,0 +1,156 @@
+<!--edition
+eyebrow: An Open Dossier · <b>Ideas-001</b> · Idea 26
+title: What made it convincing: the revisions that moved expert-graded evidence up a notch, as a school for AI experiment planners
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<p class="abstract"><b>Idea 26 of the 72-hour idea sprint — ai for research, learning from experimental feedback; peer review records. Proposed Friday 18 December 2026, 12:00 PT. Working draft, produced by an AI system and not yet reviewed by the author.</b> Conjecture: one journal grades the strength of evidence in every paper it reviews on a fixed six-word scale, publishes the reviews, and grades the paper again after the authors revise. We conjecture that the cases where the grade went up are a record of which added work experts accepted as strengthening a claim, and that this record is expected to teach and test an AI on the question that matters most when planning research: which experiment next. This page states the idea, why it may be timely, a first experiment expected to return real data within about two weeks, what would make it matter and what would kill it. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the drafter’s judgments, not measurements. No hostile review has been run on this page.</p>
+
+<div class="kicker teal">IDEA 26 · AI FOR RESEARCH, LEARNING FROM EXPERIMENTAL FEEDBACK; PEER REVIEW RECORDS</div>
+
+<h2><span class="num">01</span>THE IDEA</h2>
+
+<p>An AI that plans research needs to know which next experiment would make a shaky claim solid. There is almost no data on that. Published papers show the finished case, not the gap that was closed.</p>
+
+<p>One journal has been recording the gap. Every paper it reviews gets a public grade for strength of evidence, in one of six fixed words. The reviewers’ requests are public. The authors’ reply is public. And after revision the paper is graded again.</p>
+
+<p>So for hundreds of papers there is a before, a list of what experts asked for, an account of what the authors did, and an after. The proposal is to sort the upgrades by cause, whether a new experiment, a new analysis or a narrower claim, and then to use them as an exam: given the first version and its reviews, can a model say which addition will move the grade?</p>
+
+<p class="punch">A grade, a list of requests, a reply, a new grade. That is one worked example of how evidence gets stronger, and there are hundreds.</p>
+
+<h2><span class="num">02</span>WHY NOW</h2>
+
+<p>The numbers are large enough. The journal’s own analysis covers 2,051 articles first posted by the end of 2024. The grade for strength of evidence improved in 43.8 percent of them, stayed the same in 53.7 percent and fell in 2.4 percent. Of papers first graded incomplete, 76.6 percent improved, which is 364 papers <button class="cite" data-c="adamson2026">Adamson ’26</button>. The journal states that each reviewed paper is published with its assessment, its public reviews and the authors’ response <button class="cite" data-c="elifeeditorial2022">eLife editorial ’22</button>.</p>
+
+<p>The grades are not perfect instruments. In a study of 301 people with graduate degrees, only 15 percent ranked the journal’s strength-of-support phrases in the intended order, and the middle of the scale, around solid and convincing, was misranked most often <button class="cite" data-c="hardwicke2024">Hardwicke ’24</button>. That study tested readers, not the editors who assign the words.</p>
+
+<p>AI reviewers are already being compared with human ones on published papers <button class="cite" data-c="peerreviewbench2026">PeerReview Bench ’26</button>. On two searches, nothing was found that uses the before-and-after grades to study which revisions raise the grade, or to train or test a model on it. That is true only to our knowledge.</p>
+
+<div class="reported">
+<span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by the journal, not independently checked.</b> The counts of articles and the shares whose grade improved come from an analysis written by a member of the journal’s staff and published on its own site. Ordinary explanation to keep in view: a journal has an interest in showing that its process improves papers, the analysis left out 351 articles that carried more than one grade, and a higher grade after revision can reflect a narrower claim or a more lenient second look as well as stronger evidence.
+</div>
+
+<p class="punch">The journal counted how often the grade went up. Nobody was found to have asked what made it go up.</p>
+
+<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>
+
+<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>
+
+<p>Days 1 to 3: collect 200 articles first graded incomplete or solid whose grade later rose, with both assessments, the public reviews and the authors’ response. These are expected to be retrievable from the journal’s open site; that was not checked.</p>
+
+<p>Days 4 to 8: for each, have a model read the reply and label what was done: a new experiment, a new analysis of existing data, a narrowed or reworded claim, or something else. A person checks 50 labels.</p>
+
+<p>Days 9 to 12: the exam. Give a model only the first version’s assessment and reviews and ask which requested addition, if carried out, is expected to raise the grade. Score it against what happened, on articles posted after the model’s training cut-off.</p>
+
+<p>Days 13 to 14: publish the breakdown of causes, the exam score and the labelled set.</p>
+
+<p class="punch">Two hundred upgrades sorted by cause, and one question put to a model: what would have made this convincing?</p>
+
+<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>
+
+<p>If the upgrades are mostly new experiments, this is expected to be the first sizeable record of experts judging that a specific piece of added work strengthened a specific claim. A model that learns from it could look at an unfinished argument and name the experiment that closes it, which is the skill an AI needs to plan research and the one this sprint’s own scores cannot measure.</p>
+
+<p>If the upgrades turn out to be mostly narrower claims, that is a finding about peer review in its own right, and still a lesson for an AI: sometimes the honest way to make evidence match a claim is to shrink the claim.</p>
+
+<p>The upgrade may not be about evidence. A grade can rise because the authors narrowed the claim, or because the second look was kinder. The first step measures how often.</p>
+
+<p>The words are blunt. Readers misorder them <button class="cite" data-c="hardwicke2024">Hardwicke ’24</button>, editors may be inconsistent too, and 351 articles were left out of the journal’s analysis for carrying more than one grade <button class="cite" data-c="adamson2026">Adamson ’26</button>.</p>
+
+<p>Memory. The journal’s pages are public, so a model may have seen the final grades. The exam has to use recent articles.</p>
+
+<p>The field is life science only. Whether a sense of what strengthens evidence carries over to physics is unknown.</p>
+
+<p>Access was not checked. The reviews and replies are public by the journal’s account, but bulk collection may be slow.</p>
+
+<p>Novelty rests on two searches.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that the cases where an expert grade for strength of evidence rose after revision can be sorted by cause and used to teach or test an AI on which added work strengthens a claim is a conjecture: no article has been read. It is claim <span class="mono">I26-C</span> in the public ledger. That nobody has done this is claim <span class="mono">I26-N</span>, true only to our knowledge after two searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>
+</div>
+
+<p class="punch">The cheapest way this dies: most upgrades are a softer second look, not a harder experiment.</p>
+
+<h2><span class="num">05</span>WHAT WAS REJECTED ON THE WAY</h2>
+
+<p>Five candidates were sketched this hour, three of them about making AI better at research. This one cleared the sprint’s bar, with the lowest total that does. The others were dropped as follows.</p>
+
+<p>A census of wrong or inconsistent physical constants typed into research code. About 16, but with an upside of 3. No such scan was found on two searches, and a survey lists 3,432 public astronomy software packages to start from <button class="cite" data-c="astrosoftware2025">astronomy software survey ’25</button>; a tool for other kinds of scientific code bugs exists <button class="cite" data-c="scicodelint2026">scicode-lint ’26</button>. It lost on upside: most differences are expected to be harmless.</p>
+
+<p>Scoring an idea by how long it survives automated attack. Taken: benchmarks of falsification-driven ideation are reported <button class="cite" data-c="falsifiable2026">falsifiable ideation ’26</button>.</p>
+
+<p>Whether fireworks silence the next morning’s birdsong, read from a network of home bird-sound recorders. About 15, with an upside of 3. Radar work reports about a thousand times as many birds in flight on New Year’s Eve as on other nights <button class="cite" data-c="fireworks2024">fireworks radar study ’24</button>; the sound-network version was not found.</p>
+
+<p>A kitchen-table test of the entanglement of the two photons from positron annihilation. Taken: it is already described as an undergraduate laboratory experiment <button class="cite" data-c="knights2018">Knights ’18</button>.</p>
+
+<p class="punch">The rejected ideas are kept on the page, because they explain the choice.</p>
+
+<h2><span class="num">06</span>THE SCORE, AND THE COST</h2>
+
+<p>The drafter scored this idea <b>upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I26-E</span> in the ledger, and the author has not signed them. Upside 4: a record of expert-graded evidence before and after specific added work, which is expected to teach an AI which next experiment strengthens a claim. Novelty 3: the grade changes have been counted by the journal; sorting them by cause and using them for AI was not found on two searches. Data speed 5: everything is published and a first breakdown is expected within days. Solo fit 4: a laptop job, but the papers are life science, outside the author’s field, and the labels need hand checking.</p>
+
+<p>Nothing is bought. Model usage and the author’s time.</p>
+
+<p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
+<!--/slot:body-->
+<!--slot:cites-->
+<!-- GENERATED by tools/build_ideas.py from ideas/idea-026.json. Edit the JSON, not this file. -->
+<script type="application/json" id="cites-data">
+{
+ "adamson2026": {
+  "who": "Adamson, eLife (journal staff analysis, 17 March 2026)",
+  "what": "The journal’s own analysis of 2,051 articles first published as reviewed preprints by the end of 2024 and finalised by the end of 2025, after excluding 516 without a final version and 351 with more than one strength-of-evidence term. The six terms run from inadequate to exceptional. The term improved between first and final version in 43.8 percent (899), stayed the same in 53.7 percent and decreased in 2.4 percent; of articles first described as incomplete, 76.6 percent improved (364). The page does not say whether the underlying data are available.",
+  "src": "‘The eLife Model: Comparing eLife Assessments across revisions’, https://elifesciences.org/inside-elife/e9d530fc/the-elife-model-comparing-elife-assessments-across-revisions"
+ },
+ "elifeeditorial2022": {
+  "who": "Authors not captured in the excerpt (2022)",
+  "what": "The editorial announcing that the journal would end accept or reject decisions after peer review and publish every paper it reviews together with its reviews and an assessment of the significance of the findings and the strength of the evidence. Seen only as a search-engine excerpt.",
+  "src": "‘Peer review without gatekeeping’, eLife (2022), doi:10.7554/eLife.83889"
+ },
+ "hardwicke2024": {
+  "who": "Hardwicke, Schiavone, Clarke and Vazire (2024)",
+  "what": "Tests whether readers interpret the journal’s assessment phrases as intended. Among 301 people with a doctoral or graduate degree, only 20 percent of implied rankings for importance and 15 percent for strength of support matched the intended order, against 62 and 67 percent for an alternative vocabulary; phrases in the middle of the scale such as solid and convincing were most often misranked.",
+  "src": "‘An empirical appraisal of eLife’s assessment vocabulary’, PLOS Biology 22(8), e3002645 (2024), doi:10.1371/journal.pbio.3002645"
+ },
+ "peerreviewbench2026": {
+  "who": "Authors not recorded (2026)",
+  "what": "Compares human and AI-generated reviews of 82 papers from one family of journals, item by item, and concludes that current AI reviewers complement human reviewers without replacing them. Seen only as a search-engine excerpt; the authors’ names were not in the excerpt.",
+  "src": "arXiv:2605.20668"
+ },
+ "astrosoftware2025": {
+  "who": "Authors not captured in the excerpt (2025)",
+  "what": "A systematic survey of software development in astronomy that starts from two registries of research software and analyses 3,432 public git-based scientific software packages. Seen only as a search-engine excerpt.",
+  "src": "arXiv:2511.12195 (title not captured in the excerpt)"
+ },
+ "scicodelint2026": {
+  "who": "Authors not captured in the excerpt (2026)",
+  "what": "A tool that detects methodology bugs in scientific Python code using patterns generated by a language model. Seen only as a search-engine excerpt.",
+  "src": "‘scicode-lint: Detecting Methodology Bugs in Scientific Python Code with LLM-Generated Patterns’, arXiv:2603.17893"
+ },
+ "falsifiable2026": {
+  "who": "Authors not captured in the excerpt (2026)",
+  "what": "A benchmark of language models on generating research ideas that can be falsified. Seen only as a search-engine excerpt of its related-work section.",
+  "src": "‘What Proves You Wrong: Benchmarking Language Models on Falsifiable Research Ideation’, arXiv:2608.22948"
+ },
+ "fireworks2024": {
+  "who": "Authors not captured in the excerpt (2024)",
+  "what": "Uses weather radar and systematic bird counts to measure flight responses to New Year’s Eve fireworks: on average about 1,000 times as many birds were in flight as on other nights, with disturbance falling off most strongly in the first five kilometres. Seen only as a search-engine excerpt of a repository record.",
+  "src": "‘Fireworks disturbance across bird communities’, Frontiers in Ecology and the Environment 22(1), e2694 (2024)"
+ },
+ "knights2018": {
+  "who": "Knights, Ryburn, Tungate and Nikolopoulos (2018)",
+  "what": "Describes an advanced undergraduate laboratory experiment in which the polarisations of the two entangled photons from electron-positron annihilation are analysed through Compton scattering. Seen only as search-engine excerpts.",
+  "src": "‘An undergraduate laboratory study of the polarisation of annihilation photons using Compton scattering’, European Journal of Physics (2018), doi:10.1088/1361-6404/aab334; arXiv:1801.07786"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Idea 26 of Dossier Ideas-001, on its own page. It is a living page: it stays open, can be amended, and carries no DOI. The list of every idea, with the console that recomputes each score total, is <a href="index.html">the front page</a>, which is Chapter 1. How each source was read, and what has not been reviewed, is on the <a href="dossier.html">audit trail</a>. All chapters are listed <a href="lineage.html">here</a>.
+  <br><br><a href="idea-025.html">← Idea 25</a> &nbsp;·&nbsp; <a href="lineage.html">All ideas</a>
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. No idea here has been tried.</span>
+</footer>
+
+<!--/slot:foot-->

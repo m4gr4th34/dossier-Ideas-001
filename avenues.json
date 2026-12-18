@@ -180,6 +180,18 @@
    ]
   },
   {
+   "name": "Idea 26 · What made it convincing: the revisions that moved expert-graded evidence up a notch, as a school for AI experiment planners",
+   "thesis": "Conjecture: one journal grades the strength of evidence in every paper it reviews on a fixed six-word scale, publishes the reviews, and grades the paper again after the authors revise. We conjecture that the cases where the grade went up are a record of which added work experts accepted as strengthening a claim, and that this record is expected to teach and test an AI on the question that matters most when planning research: which experiment next. Scored 16 of 20 by the AI drafter.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "adamson2026",
+    "elifeeditorial2022",
+    "hardwicke2024"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -588,6 +600,24 @@
     "expr": "100 / 17",
     "lo": 5.8,
     "hi": 5.9
+   },
+   {
+    "label": "Idea 26 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20",
+    "expr": "4 + 3 + 5 + 4",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 26: 899 of 2,051 articles is about 43.8 percent",
+    "expr": "899 / 2051 * 100",
+    "lo": 43.8,
+    "hi": 43.9
+   },
+   {
+    "label": "Idea 26: 364 improved papers at 76.6 percent implies about 475 that started as incomplete",
+    "expr": "364 / 0.766",
+    "lo": 475,
+    "hi": 476
    }
   ]
  }
