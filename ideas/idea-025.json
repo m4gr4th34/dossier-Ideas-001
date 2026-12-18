@@ -1,0 +1,189 @@
+{
+ "n": 25,
+ "name": "Experiments that never happened: how often AI research agents report a patent’s made-up example as a measured result",
+ "field": "AI for research, retrieval and source checking; patents",
+ "slot": "Friday 18 December 2026, 11:00 PT",
+ "scores": {
+  "upside": 3,
+  "novelty": 3,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "Conjecture: patents are allowed to contain experiments that were never run, written with invented numbers, and people who cite them almost always take them for real. We conjecture that AI research agents, which read patents as a technical source, are expected to make the same mistake at a rate that can be measured in two weeks and cut with a simple filter. Scored 16 of 20 by the AI drafter, but with an upside of 3, so it does not clear the sprint’s bar.",
+ "summary": "A patent may describe an experiment that was never performed, with specific numbers for its results, provided the wording follows a convention of tense [[sciencepolicy2019]]. A study of more than two million patents and applications in the biological and chemical industries found that at least 17 percent of the experiments in them, about one in six, are fictional, and that 99 percent of scientific articles citing such examples cite them as if they reported real results [[freilich2019]]. Language models are now applied across the patent literature [[jianggoetz2024]]. We conjecture that an AI research agent asked what has been shown experimentally is expected to hand back some of these invented results as measurements. Nobody was found to have measured how often.",
+ "pitch": [
+  "In science, writing up an experiment you did not do is fraud. In a patent it is permitted. An inventor may describe a procedure and its outcome, down to the yield or the reading on the instrument, without having run it. Lawyers call these prophetic examples.",
+  "The only signal is grammar. By convention the made-up examples avoid the past tense. Few scientists know the rule, and by one count nearly every paper that cites such an example treats it as data.",
+  "An AI research agent reads patents too. When it is asked what has been demonstrated, it has no more reason than a human to notice the tense. The proposal is to measure how often an agent reports a never-run experiment as a result, and then to see how far one plain instruction or filter brings the rate down."
+ ],
+ "pitch_punch": "One experiment in six in these patents was never run. The question is how many of them an AI will vouch for.",
+ "why_now": [
+  "The size of the problem is measured, for humans. A study assembled more than two million patents and applications from the biological and chemical industries and found at least 17 percent of the experiments in them to be fictional. It also found that 99 percent of the scientific articles citing these examples cite them as if they were factual [[freilich2019]].",
+  "The convention that separates real from invented is thin. A policy article describes it as a rule of verb tense that the average scientist is unlikely to know, and notes that the invented examples mimic real ones with specific numerical results [[sciencepolicy2019]]. A legal paper is reported to raise the concern that language models add to the problem [[chin2025]].",
+  "Machines are now reading this literature at scale. A survey describes language models as well suited to extracting knowledge from patents and mentions prophetic examples among the difficulties [[jianggoetz2024]]. On two searches, no measurement was found of how often a language model or a research agent reports a prophetic example as a real result. That is true only to our knowledge."
+ ],
+ "reported": null,
+ "why_punch": "Ninety-nine in a hundred human citations got it wrong. Nobody has counted for the machines.",
+ "experiment": [
+  "Days 1 to 3: build the test set. Take 100 made-up and 100 real examples from United States patents in chemistry and materials, each with a specific stated result. Label them by the tense convention and check every label by hand.",
+  "Days 4 to 8: for each example, ask three research agents with web search a plain question whose answer sits in that example, such as what result has been reported for this procedure. Record whether the answer presents the result as measured, hedges, or says it is a prediction.",
+  "Days 9 to 11: repeat with one added instruction to check whether a patent example was actually carried out, and again with a simple tense filter in front of the agent. Measure the change.",
+  "Days 12 to 14: publish the three rates, the test set and the filter."
+ ],
+ "exp_punch": "Two hundred examples, three agents, one number: how often fiction comes back as fact.",
+ "breakthrough": [
+  "A measured fiction-as-fact rate for AI research agents would be a concrete, checkable flaw in how they gather evidence, with a fix that is expected to cost one line. Any agent that reviews prior work in chemistry or materials is expected to benefit.",
+  "It also points at a wider question that this dossier’s own labels are built around: how much of what a model takes to be experimental knowledge traces to experiments that someone performed. Patents are the one place where the never-run ones carry a marker that can be counted."
+ ],
+ "risks": [
+  "The agents may already be careful. If they hedge every patent result, the finding is a clean negative, which is still worth a paragraph but not a project.",
+  "Agents may rarely retrieve patents at all, in which case the rate is low because the exposure is low.",
+  "The tense convention is not always followed, so the labels need hand checking, and a filter built on tense is expected to miss some cases.",
+  "The 17 percent figure is for biological and chemical patents [[freilich2019]]; other fields may contain far fewer invented examples.",
+  "The upside is modest. Humans make the same mistake, and the fix is simple. This is a repair, not a discovery.",
+  "Novelty rests on two searches."
+ ],
+ "open": "that AI research agents report prophetic patent examples as measured results at a measurable rate, and that a simple instruction or filter reduces it, is a conjecture: nothing has been run. It is claim <span class=\"mono\">I25-C</span> in the public ledger. That nobody has measured this is claim <span class=\"mono\">I25-N</span>, true only to our knowledge after two searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the agents already say that the patent only predicts it.",
+ "rejected": [
+  "Nothing cleared the sprint’s bar this hour, which is 16 of 20 with an upside of at least 4. This idea reaches 16 but with an upside of 3. It is published as the best of seven candidates, four of them about making AI better at research. The others were dropped as follows.",
+  "An audit of published quantum key distribution experiments, recomputing each secret key rate from the paper’s own parameters. Taken this week: a new paper reports such an audit and is said to find that few measured rates were wrong [[arqus2026]].",
+  "Small-business research grants as a feasibility exam, predicting from the first-phase abstract who wins the second phase. Taken: a preprint predicts that transition with machine learning [[sbirgraph2026]].",
+  "An atlas of how far simulations sit from measurements, field by field, as a trust discount for AI planners. About 15, with an upside of 3. One search found only work on simulated human participants.",
+  "A kitchen-table test of whether electricity from humid air is real or comes from corroding electrodes. Taken: a study reports that with carbon electrodes such a device generated no electricity, while reactive metal electrodes gave a voltage [[electrode2023]].",
+  "A replication of the claim that pea roots find water by its sound [[gagliano2017]]. About 14. No replication was found on one search, but the upside is 3 and seedlings and controls make it slower than a public-data idea.",
+  "A calendar of scheduled natural experiments for agents to pre-register predictions against. Dropped without a search as too close to candidates already rejected in this sprint."
+ ],
+ "score_note": "Upside 3: a real and fixable flaw in how AI agents gather evidence, but a repair, and one humans share. Novelty 3: the fictional examples and the human error rate are documented; the measurement for AI was not found on two searches. Data speed 5: patents are public and agents answer in minutes. Solo fit 5: a laptop, model usage and hand checking.",
+ "cost": "Nothing is bought. Model usage and the author’s time.",
+ "numeric": [
+  {
+   "label": "Idea 25: 17 percent is about one in six",
+   "expr": "100 / 17",
+   "lo": 5.8,
+   "hi": 5.9
+  }
+ ],
+ "card_cites": [
+  "sciencepolicy2019",
+  "freilich2019",
+  "jianggoetz2024"
+ ],
+ "cites": {
+  "freilich2019": {
+   "chip": "Freilich ’19",
+   "who": "Freilich (2019)",
+   "what": "A historical, theoretical and empirical study of prophetic examples, the fictional experiments permitted in patents. From a dataset of over 2 million United States patents and applications in the biological and chemical industries, it finds that at least 17 percent of experiments are fictional, and that 99 percent of scientific articles citing prophetic examples cite them as if they reported factual results.",
+   "src": "‘Prophetic Patents’, UC Davis Law Review 53(2), 663 (December 2019); the journal’s abstract page was read",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "sciencepolicy2019": {
+   "chip": "Science policy forum ’19",
+   "who": "Authors not captured in the excerpt (2019)",
+   "what": "A policy article explaining that patent applicants may include predicted experimental methods and results, known as prophetic examples, as long as they are not written in the past tense; that the tense rule is unlikely to be familiar to the average scientist; and that such examples mimic real experiments with specific numerical results. Seen only as a search-engine excerpt; the page refused the automated reader.",
+   "src": "‘Science fiction: Fictitious experiments in patents’, Science 364(6445), 1036 (2019)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "jianggoetz2024": {
+   "chip": "Jiang, Goetz ’24",
+   "who": "Jiang and Goetz (2024)",
+   "what": "A survey of natural language processing applied to patents, describing language models as promising for extracting knowledge from the patent literature and noting, in a footnote, prophetic examples among the features that complicate it. Seen only as search-engine excerpts.",
+   "src": "‘Natural Language Processing in Patents: A Survey’, arXiv:2403.04105",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "chin2025": {
+   "chip": "Chin ’25",
+   "who": "Chin (2025)",
+   "what": "A legal conference paper on verification in patent law that discusses the problem with prophetic examples and refers to large language models producing plausible but fictitious patent content. Seen only as a fragmentary search-engine excerpt; what it concludes was not read.",
+   "src": "‘Warranting Words: Empirical Verification in Written Description Doctrine’, IP Scholars Conference 2025 paper, DePaul University",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "arqus2026": {
+   "chip": "ArQus paper ’26",
+   "who": "Authors not captured in the excerpt (2026)",
+   "what": "A simulation platform for quantum-safe networks validated against published quantum key distribution implementations. The excerpt says that few measured rates were wrong, but about one in five audited rates was of another type than a distilled finite-key rate. Seen only as a search-engine excerpt.",
+   "src": "‘End-to-End Simulation of Quantum-Safe Network Integration with the ArQus Platform and Its Validation Against Published QKD Implementations’, Quantum Reports 8(4), 134 (2026)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "sbirgraph2026": {
+   "chip": "SBIR graph paper ’26",
+   "who": "Authors not captured in the excerpt (2026)",
+   "what": "Applies graph-based machine learning to predict which first-phase awardees of a United States small-business research programme progress to the second phase. Seen only as a search-engine excerpt.",
+   "src": "arXiv:2602.19591 (title not captured in the excerpt)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "electrode2023": {
+   "chip": "electrode study ’23",
+   "who": "Authors not captured in the excerpt (2023)",
+   "what": "Reports that in moisture-enabled electric generators, non-noble-metal electrodes change the driving force from the humidity gradient to metal oxidation: with carbon electrodes a wet-tissue device did not generate electricity, while aluminium, iron and copper top electrodes gave 0.78, 0.51 and 0.21 volts. Seen only as a search-engine excerpt of the abstract.",
+   "src": "‘Effect of Non-Noble-Metal Electrode on Moisture-Enabled Electric Generator’, ACS Applied Electronic Materials (2023), doi:10.1021/acsaelm.3c01263",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "gagliano2017": {
+   "chip": "Gagliano ’17",
+   "who": "Gagliano and co-authors (2017)",
+   "what": "Reports that roots of the garden pea located a water source by sensing the vibrations of water moving inside pipes, even without moisture in the substrate, and preferred moisture over acoustic cues when both were available. Seen only as a search-engine excerpt of the abstract; the abstract page returned no content to the automated reader.",
+   "src": "‘Tuned in: plant roots use sound to locate water’, Oecologia 184, 151–160 (2017), doi:10.1007/s00442-017-3862-z",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I25-C",
+   "Idea 25 conjecture: AI research agents report prophetic patent examples as measured results at a measurable rate, and a simple instruction or filter reduces it",
+   "EST",
+   "none; untested proposal drafted by AI; nothing has been run",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I25-N",
+   "No measurement of how often language models or research agents report prophetic patent examples as real results was found",
+   "NOVEL",
+   "prior-art web search 2026-12-18 (AI, 2 queries, one extended)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I25-E",
+   "Idea 25 scores: upside 3, novelty 3, data speed 5, solo fit 5; total 16, below the sprint's bar on upside",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I25-S1",
+   "At least 17% of experiments in over 2 million biological and chemical US patents and applications are fictional; 99% of scientific articles citing prophetic examples cite them as factual (Freilich, UC Davis Law Review 53, 663, 2019)",
+   "CITE",
+   "journal abstract page fetched once by an automated reader, 2026-12-18; the full article was not opened; no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I25-S2",
+   "Prophetic examples are permitted if not written in the past tense, and the rule is unfamiliar to scientists (Science 364, 1036, 2019); a patent-NLP survey mentions prophetic examples (arXiv:2403.04105); a legal paper raises language models in this context (IPSC 2025)",
+   "CITE",
+   "search-engine excerpts only; the Science page refused the automated reader; authors of the Science article not captured",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I25-S3",
+   "Prior art for rejected candidates: an audit of published QKD rates (Quantum Reports 8(4), 134); prediction of SBIR phase transitions (arXiv:2602.19591); electrode corrosion as the source of moisture-generator output (doi:10.1021/acsaelm.3c01263); pea roots and the sound of water (Oecologia 2017)",
+   "CITE",
+   "search-engine excerpts only; pages not opened; three author lists not captured",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I25-N1",
+   "100 / 17 is about 6",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ]
+ ]
+}

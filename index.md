@@ -24,6 +24,7 @@ An Open Dossier · **Ideas-001**
 | Idea 20 · The lost-and-found office: oddities that citizen-science volunteers flagged and nobody followed up | Conjecture: the public discussion boards of citizen-science projects hold volunteer reports of strange objects that no scientist ever followed up, and we conjecture that an AI agent reading every thread, resolving each report to an object, and checking it against the literature is expected to recover a list of them worth a second look. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | pnas2019, chasingtails2022, mantha2024 |
 | Idea 22 · Finish the abandoned experiment: telescope programmes that won their time, took their data and never published | Conjecture: observatory archives hold thousands of programmes whose question was judged worth telescope time, whose data were taken and are now public, and whose answer was never published. We conjecture that an AI agent that reads each such programme’s stated aim and runs that test on the archived data is expected to recover real results, many of them null, at almost no cost. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | patat2018, stoehr2026, spitzer2022 |
 | Idea 24 · Try again: experiments that failed at the synchrotron for a reason that has since been removed | Conjecture: one large X-ray facility requires a two-page report after every publicly funded session, saying what was measured and how well it went, and makes the reports public after three years. We conjecture that an AI reader of these reports is expected to produce a usable table of why real experiments fail, and a shortlist of experiments that failed for want of beam quality before the machine was rebuilt in 2020 and are expected to be worth trying again. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | esrfreports, tan2026, esrfupgrade |
+| Idea 25 · Experiments that never happened: how often AI research agents report a patent’s made-up example as a measured result | Conjecture: patents are allowed to contain experiments that were never run, written with invented numbers, and people who cite them almost always take them for real. We conjecture that AI research agents, which read patents as a technical source, are expected to make the same mistake at a rate that can be measured in two weeks and cut with a simple filter. Scored 16 of 20 by the AI drafter, but with an upside of 3, so it does not clear the sprint’s bar. | OPEN-UNVERIFIED | — | sciencepolicy2019, freilich2019, jianggoetz2024 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | Conjecture: the rules of a currency that pays everyone a basic income can be tested as a real-money online game with about 100 paid participants in two weeks, and the same run can test whether LLM-simulated players predict human behaviour in an interactive economy. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half: a failure-and-know-how corpus for one experimental subfield | Conjecture: a few hours of structured interviews with experimental physicists about what failed and what nobody writes down, run by an AI interviewer and published with consent, will measurably improve a model’s answers to practical questions in that subfield, tested on an expert whose interview was held out. Scored 15 of 20 by the AI drafter, below the bar this sprint set for itself. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -87,8 +88,10 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 23 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
 - [PASS] Idea 24 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
 - [PASS] Idea 24: 209 of 5,384 proposals is about 4 percent
+- [PASS] Idea 25 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 25: 17 percent is about one in six
 
-**TOTAL: 48 checks · 48 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 50 checks · 50 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -114,7 +117,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 24 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 25 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -308,6 +311,14 @@ After every publicly funded session at the European synchrotron in Grenoble, the
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 24 is a proposal that nobody has tried. Its feasibility is claim `I24-C` in the public ledger, its novelty claim `I24-N` and its scores claim `I24-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
+### Idea 25 — Experiments that never happened: how often AI research agents report a patent’s made-up example as a measured result
+
+A patent may describe an experiment that was never performed, with specific numbers for its results, provided the wording follows a convention of tense [Science policy forum ’19]. A study of more than two million patents and applications in the biological and chemical industries found that at least 17 percent of the experiments in them, about one in six, are fictional, and that 99 percent of scientific articles citing such examples cite them as if they reported real results [Freilich ’19]. Language models are now applied across the patent literature [Jiang, Goetz ’24]. We conjecture that an AI research agent asked what has been shown experimentally is expected to hand back some of these invented results as measurements. Nobody was found to have measured how often.
+
+`AI for research, retrieval and source checking; patents · proposed Friday 18 December 2026, 11:00 PT · scores: upside 3, novelty 3, data speed 5, solo fit 5; total 16 of 20 · full chapter: idea-025.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 25 is a proposal that nobody has tried. Its feasibility is claim `I25-C` in the public ledger, its novelty claim `I25-N` and its scores claim `I25-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 HOW FAR TO TRUST THIS
@@ -451,3 +462,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Tan ’26** — Tan, Clark, …, Rocca-Serra, Sansone and Collins, 23 authors (2026). Tests an automatic topic classifier on synchrotron experiment proposals. Proposal documents are not public, so the experiment reports for 5,384 proposals were used as a stand-in; only 209 had the complete inputs and were rated by 18 domain experts, with proposal-based precision of 56.0 percent. The portion of the page that was read does not analyse whether experiments succeeded or failed; the page was read only in part. *‘Topic classification of synchrotron experiment proposals using the OpenAlex model: enhancing metadata granularity and assessing live service feasibility’, Journal of Synchrotron Radiation 33(5), 1589–1604 (2026), doi:10.1107/S1600577526006685*
 
 - **ESRF upgrade page** — European Synchrotron Radiation Facility (facility’s own page, undated). The facility’s description of its 150 million euro upgrade: a new storage ring said to increase the brilliance and coherence of the X-ray beams by a factor of 100, open to users in 2020. The facility’s own figures; seen only as a search-engine excerpt. *‘A new generation of high-energy synchrotron’, https://www.esrf.fr/about/upgrade*
+
+- **Science policy forum ’19** — Authors not captured in the excerpt (2019). A policy article explaining that patent applicants may include predicted experimental methods and results, known as prophetic examples, as long as they are not written in the past tense; that the tense rule is unlikely to be familiar to the average scientist; and that such examples mimic real experiments with specific numerical results. Seen only as a search-engine excerpt; the page refused the automated reader. *‘Science fiction: Fictitious experiments in patents’, Science 364(6445), 1036 (2019)*
+
+- **Freilich ’19** — Freilich (2019). A historical, theoretical and empirical study of prophetic examples, the fictional experiments permitted in patents. From a dataset of over 2 million United States patents and applications in the biological and chemical industries, it finds that at least 17 percent of experiments are fictional, and that 99 percent of scientific articles citing prophetic examples cite them as if they reported factual results. *‘Prophetic Patents’, UC Davis Law Review 53(2), 663 (December 2019); the journal’s abstract page was read*
+
+- **Jiang, Goetz ’24** — Jiang and Goetz (2024). A survey of natural language processing applied to patents, describing language models as promising for extracting knowledge from the patent literature and noting, in a footnote, prophetic examples among the features that complicate it. Seen only as search-engine excerpts. *‘Natural Language Processing in Patents: A Survey’, arXiv:2403.04105*

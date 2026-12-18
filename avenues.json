@@ -168,6 +168,18 @@
    ]
   },
   {
+   "name": "Idea 25 · Experiments that never happened: how often AI research agents report a patent’s made-up example as a measured result",
+   "thesis": "Conjecture: patents are allowed to contain experiments that were never run, written with invented numbers, and people who cite them almost always take them for real. We conjecture that AI research agents, which read patents as a technical source, are expected to make the same mistake at a rate that can be measured in two weeks and cut with a simple filter. Scored 16 of 20 by the AI drafter, but with an upside of 3, so it does not clear the sprint’s bar.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "sciencepolicy2019",
+    "freilich2019",
+    "jianggoetz2024"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -564,6 +576,18 @@
     "expr": "209 / 5384 * 100",
     "lo": 3.8,
     "hi": 3.9
+   },
+   {
+    "label": "Idea 25 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20",
+    "expr": "3 + 3 + 5 + 5",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 25: 17 percent is about one in six",
+    "expr": "100 / 17",
+    "lo": 5.8,
+    "hi": 5.9
    }
   ]
  }
