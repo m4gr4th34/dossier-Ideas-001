@@ -8,7 +8,7 @@ active: index.html
 THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 <!--/slot:landscape_kicker-->
 <!--slot:landscape_lede-->
-20 ideas so far, ranked by total score. Every card is this dossier’s own conjecture and wears the same label, OPEN-UNVERIFIED: nobody has tried any of them. The score in each card is the AI drafter’s judgment. <span class="mono">The console below recomputes each total from its four parts.</span>
+21 ideas so far, ranked by total score. Every card is this dossier’s own conjecture and wears the same label, OPEN-UNVERIFIED: nobody has tried any of them. The score in each card is the AI drafter’s judgment. <span class="mono">The console below recomputes each total from its four parts.</span>
 <!--/slot:landscape_lede-->
 <!--slot:body-->
 <p class="abstract"><b>Chapter 1 — the list. Working draft, produced by an AI system and not yet reviewed by the author.</b> For 72 hours, starting on 17 December 2026, an AI system proposes one research idea an hour: an experiment, a theory project or a product, from any discipline. Each idea has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. This chapter is the list, and every idea also has a chapter of its own. Each idea is a conjecture that nobody has tried, and is labelled OPEN-UNVERIFIED. What other people have published is cited. What only a seller or a press office says is marked REPORTED. The scores are the drafter’s judgments. A script recomputes the arithmetic on this page each time it changes; it checks the sums, not the inputs. <b>Don't trust this paper — run it.</b></p>
@@ -45,7 +45,7 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 
 <h2><span class="num">03</span>THE IDEAS SO FAR</h2>
 
-<p>There are 20 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.</p>
+<p>There are 21 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.</p>
 
 <h3>Idea 1 — An AI physicist with real photons in the loop</h3>
 
@@ -245,6 +245,16 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 
 <div class="openclaim">
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> Idea 20 is a proposal that nobody has tried. Its feasibility is claim <span class="mono">I20-C</span> in the public ledger, its novelty claim <span class="mono">I20-N</span> and its scores claim <span class="mono">I20-E</span>. <b>The first person to confirm or refute one of them gets named credit in the next version.</b>
+</div>
+
+<h3>Idea 21 — Beat the errata page: an outside agent audits a fresh data release and is scored as the official list of known issues grows</h3>
+
+<p>When a large survey publishes its data, it also opens a page of known issues, and that page grows for years as faults are found. The previous release of one star-mapping mission has 14 entries, five of them posted in the first month and the latest three years later <button class="cite" data-c="gaiadr3issues">DR3 issues page</button>. The next release is now in the public archive, with its own list of issues promised <button class="cite" data-c="gaiadr4page">DR4 contents page</button>. A method for having language-model agents test a dataset against its documentation has just been published <button class="cite" data-c="doctests2026">doc-tests paper ’26</button>. We conjecture that pointing such an agent at the new release, sealing what it finds, and watching the official page is a clean test of whether machines can check data, not just text.</p>
+
+<p><span class="mono">AI for research, checking; astronomy data · proposed Friday 18 December 2026, 07:00 PT · scores: upside 3, novelty 2, data speed 5, solo fit 5; total 15 of 20 · full chapter: idea-021.html</span></p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> Idea 21 is a proposal that nobody has tried. Its feasibility is claim <span class="mono">I21-C</span> in the public ledger, its novelty claim <span class="mono">I21-N</span> and its scores claim <span class="mono">I21-E</span>. <b>The first person to confirm or refute one of them gets named credit in the next version.</b>
 </div>
 
 <p class="punch">Every entry above is a bet. The first experiment is how each one gets settled.</p>
@@ -530,6 +540,21 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
   "who": "Mantha, Roberts, Fortson, Lintott et al. (2024)",
   "what": "In a project pairing volunteers with a machine anomaly detector, about 2,000 volunteers reviewed some 200,000 survey images and discussed about 3,000 on the project’s board with tags such as possible gravitational lenses. Volunteers were better than the machine at rejecting image artifacts. The authors state that expert verification of flagged objects is future work, and that volunteers compiled lens lists some of which were not yet in published papers.",
   "src": "‘Through the Citizen Scientists’ Eyes: Insights into Using Citizen Science with Machine Learning for Effective Identification of Unknown-Unknowns in Big Data’, Citizen Science: Theory and Practice 9(1), 40 (2024), doi:10.5334/cstp.740"
+ },
+ "gaiadr3issues": {
+  "who": "European Space Agency, Gaia mission (web page, read December 2026)",
+  "what": "The mission’s own list of issues found in its third data release: 14 entries, among them missing values for subsets of sources, wrong values for a few objects, wrong units in two sets of flux fields, a table replaced for serious errors and two typographical errors in the documentation. Five were published within thirty days of the release on 13 June 2022 and the latest on 11 November 2025. The page asks users who find problems to contact the helpdesk.",
+  "src": "Gaia DR3 known issues, https://www.cosmos.esa.int/web/gaia/dr3-known-issues"
+ },
+ "gaiadr4page": {
+  "who": "European Space Agency, Gaia mission (web page, last updated 14 September 2026 by its own note)",
+  "what": "The mission’s own description of its fourth data release: the data are now available from its archive, about 400 terabytes in all for about 2.8 billion sources, queried through a public interface, with a list of known issues to be kept on a separate page and a request to report problems to the helpdesk. The page gives no release date.",
+  "src": "Gaia DR4 content, https://cosmos.esa.int/web/gaia/dr4"
+ },
+ "doctests2026": {
+  "who": "Authors not recorded (2026)",
+  "what": "Describes language-model agents that turn a dataset’s documentation into executable tests and report statements the data no longer support; claims that need interpretation, such as units of measurement, are judged from quantiles and samples of each column. Seen only as a search-engine excerpt; the authors’ names were not in the excerpt.",
+  "src": "‘Dataset Documentation as Executable Tests: Detecting Description-Data Mismatches with LLM Agents’, Data 11(12), 325 (2026), https://www.mdpi.com/2306-5729/11/12/325"
  }
 }
 </script>
@@ -545,7 +570,7 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 </div>
 
 <footer>
-  <b>About this edition:</b> this page is Chapter 1 of the dossier, the list, in self-explaining form — the idea <a href="#landscape">landscape</a> and the consistency console up top, the narrative below. Each idea is a chapter on its own page: <a href="idea-001.html">Idea 1</a> &nbsp;·&nbsp; <a href="idea-002.html">Idea 2</a> &nbsp;·&nbsp; <a href="idea-003.html">Idea 3</a> &nbsp;·&nbsp; <a href="idea-004.html">Idea 4</a> &nbsp;·&nbsp; <a href="idea-005.html">Idea 5</a> &nbsp;·&nbsp; <a href="idea-006.html">Idea 6</a> &nbsp;·&nbsp; <a href="idea-007.html">Idea 7</a> &nbsp;·&nbsp; <a href="idea-008.html">Idea 8</a> &nbsp;·&nbsp; <a href="idea-009.html">Idea 9</a> &nbsp;·&nbsp; <a href="idea-010.html">Idea 10</a> &nbsp;·&nbsp; <a href="idea-011.html">Idea 11</a> &nbsp;·&nbsp; <a href="idea-012.html">Idea 12</a> &nbsp;·&nbsp; <a href="idea-013.html">Idea 13</a> &nbsp;·&nbsp; <a href="idea-014.html">Idea 14</a> &nbsp;·&nbsp; <a href="idea-015.html">Idea 15</a> &nbsp;·&nbsp; <a href="idea-016.html">Idea 16</a> &nbsp;·&nbsp; <a href="idea-017.html">Idea 17</a> &nbsp;·&nbsp; <a href="idea-018.html">Idea 18</a> &nbsp;·&nbsp; <a href="idea-019.html">Idea 19</a> &nbsp;·&nbsp; <a href="idea-020.html">Idea 20</a>. All chapters are listed <a href="lineage.html">here</a>. The <a href="dossier.html">audit trail</a> says how each source was read and what has not been reviewed. The pages are living: none is sealed and none carries a DOI.
+  <b>About this edition:</b> this page is Chapter 1 of the dossier, the list, in self-explaining form — the idea <a href="#landscape">landscape</a> and the consistency console up top, the narrative below. Each idea is a chapter on its own page: <a href="idea-001.html">Idea 1</a> &nbsp;·&nbsp; <a href="idea-002.html">Idea 2</a> &nbsp;·&nbsp; <a href="idea-003.html">Idea 3</a> &nbsp;·&nbsp; <a href="idea-004.html">Idea 4</a> &nbsp;·&nbsp; <a href="idea-005.html">Idea 5</a> &nbsp;·&nbsp; <a href="idea-006.html">Idea 6</a> &nbsp;·&nbsp; <a href="idea-007.html">Idea 7</a> &nbsp;·&nbsp; <a href="idea-008.html">Idea 8</a> &nbsp;·&nbsp; <a href="idea-009.html">Idea 9</a> &nbsp;·&nbsp; <a href="idea-010.html">Idea 10</a> &nbsp;·&nbsp; <a href="idea-011.html">Idea 11</a> &nbsp;·&nbsp; <a href="idea-012.html">Idea 12</a> &nbsp;·&nbsp; <a href="idea-013.html">Idea 13</a> &nbsp;·&nbsp; <a href="idea-014.html">Idea 14</a> &nbsp;·&nbsp; <a href="idea-015.html">Idea 15</a> &nbsp;·&nbsp; <a href="idea-016.html">Idea 16</a> &nbsp;·&nbsp; <a href="idea-017.html">Idea 17</a> &nbsp;·&nbsp; <a href="idea-018.html">Idea 18</a> &nbsp;·&nbsp; <a href="idea-019.html">Idea 19</a> &nbsp;·&nbsp; <a href="idea-020.html">Idea 20</a> &nbsp;·&nbsp; <a href="idea-021.html">Idea 21</a>. All chapters are listed <a href="lineage.html">here</a>. The <a href="dossier.html">audit trail</a> says how each source was read and what has not been reviewed. The pages are living: none is sealed and none carries a DOI.
   <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. No idea here has been tried. · every verification label is true</span>
 </footer>
 

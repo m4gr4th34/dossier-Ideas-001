@@ -228,6 +228,18 @@
    ]
   },
   {
+   "name": "Idea 21 · Beat the errata page: an outside agent audits a fresh data release and is scored as the official list of known issues grows",
+   "thesis": "Conjecture: an AI agent that reads a new flagship data release against its own documentation is expected to find some of the faults that the mission will later list as known issues, and the official list, which grows after the agent’s findings are sealed, is a referee that no model can have read. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "gaiadr3issues",
+    "gaiadr4page",
+    "doctests2026"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -462,6 +474,18 @@
     "expr": "3000 / 200000 * 100",
     "lo": 1.5,
     "hi": 1.5
+   },
+   {
+    "label": "Idea 21 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
+    "expr": "3 + 2 + 5 + 5",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 21: five of fourteen listed issues is about 36 percent",
+    "expr": "5 / 14 * 100",
+    "lo": 35.5,
+    "hi": 36.0
    }
   ]
  }

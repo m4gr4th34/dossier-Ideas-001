@@ -29,6 +29,7 @@ An Open Dossier · **Ideas-001**
 | Idea 15 · Listening for falling satellites: a census of re-entry sonic booms in public seismic and citizen-sensor data | Conjecture: the sonic booms of spacecraft and rocket stages falling back through the atmosphere can be found, for many re-entries and not only one, in seismic and infrasound recordings that are already public, including those of inexpensive citizen stations. A first census is expected to show how often a falling object is heard and where the method fails. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. | OPEN-UNVERIFIED | — | imperial2026, spacecom2026, pishake2024 |
 | Idea 16 · Scores you can lose: sealed, independently timestamped predictions in place of an AI drafter’s opinion scores | Conjecture: an AI drafter that must attach to each idea a few numerical predictions about the idea’s own first experiment, sealed with a timestamp that a third party can verify, will turn out to be measurably miscalibrated, and the record of how its predictions resolve is expected to be a better guide to its ideas than the scores it gives them. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. | OPEN-UNVERIFIED | — | bisht2026, vaccaro2026, hypstudy2026 |
 | Idea 17 · The pattern nobody has shaken: a self-tuning rig built from audio parts hunts a fourteen-fold quasipattern | Conjecture: a dish of oil on a bass shaker, driven by a sound file with seven frequencies and tuned in a closed loop against a camera, is expected to reach wave patterns that tuning by hand has not reached, and we conjecture that the fourteen-fold quasipattern, predicted by theory and found in computer models, is the right first target. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. | OPEN-UNVERIFIED | — | topaz2004, rucklidge2007, pedersen2023 |
+| Idea 21 · Beat the errata page: an outside agent audits a fresh data release and is scored as the official list of known issues grows | Conjecture: an AI agent that reads a new flagship data release against its own documentation is expected to find some of the faults that the mission will later list as known issues, and the official list, which grows after the agent’s findings are sealed, is a referee that no model can have read. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. | OPEN-UNVERIFIED | — | gaiadr3issues, gaiadr4page, doctests2026 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 
 ## Consistency checks
@@ -74,8 +75,10 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 19: the two conventions differ by a factor of about four at this angle
 - [PASS] Idea 20 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
 - [PASS] Idea 20: about 3,000 of some 200,000 images discussed is 1.5 percent
+- [PASS] Idea 21 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
+- [PASS] Idea 21: five of fourteen listed issues is about 36 percent
 
-**TOTAL: 39 checks · 39 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 41 checks · 41 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -101,7 +104,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 20 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 21 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -263,6 +266,14 @@ Some of the best-known finds in citizen science began as a volunteer’s remark 
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 20 is a proposal that nobody has tried. Its feasibility is claim `I20-C` in the public ledger, its novelty claim `I20-N` and its scores claim `I20-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
+### Idea 21 — Beat the errata page: an outside agent audits a fresh data release and is scored as the official list of known issues grows
+
+When a large survey publishes its data, it also opens a page of known issues, and that page grows for years as faults are found. The previous release of one star-mapping mission has 14 entries, five of them posted in the first month and the latest three years later [DR3 issues page]. The next release is now in the public archive, with its own list of issues promised [DR4 contents page]. A method for having language-model agents test a dataset against its documentation has just been published [doc-tests paper ’26]. We conjecture that pointing such an agent at the new release, sealing what it finds, and watching the official page is a clean test of whether machines can check data, not just text.
+
+`AI for research, checking; astronomy data · proposed Friday 18 December 2026, 07:00 PT · scores: upside 3, novelty 2, data speed 5, solo fit 5; total 15 of 20 · full chapter: idea-021.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 21 is a proposal that nobody has tried. Its feasibility is claim `I21-C` in the public ledger, its novelty claim `I21-N` and its scores claim `I21-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 HOW FAR TO TRUST THIS
@@ -382,3 +393,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Chasing Tails ’22** — Authors not recorded (2022). An account of a citizen-science search for active asteroids, which states that volunteers posting on the project’s discussion board became, surprisingly, one of the two primary paths for identifying candidate objects, the other being analysis of the classification data. Seen only as a search-engine excerpt; the author’s name was not in the excerpt. *‘Chasing Tails: Active Asteroid, Centaur, and Quasi-Hilda Discovery with Astroinformatics and Citizen Science’, arXiv:2208.12364*
 
 - **Mantha ’24** — Mantha, Roberts, Fortson, Lintott et al. (2024). In a project pairing volunteers with a machine anomaly detector, about 2,000 volunteers reviewed some 200,000 survey images and discussed about 3,000 on the project’s board with tags such as possible gravitational lenses. Volunteers were better than the machine at rejecting image artifacts. The authors state that expert verification of flagged objects is future work, and that volunteers compiled lens lists some of which were not yet in published papers. *‘Through the Citizen Scientists’ Eyes: Insights into Using Citizen Science with Machine Learning for Effective Identification of Unknown-Unknowns in Big Data’, Citizen Science: Theory and Practice 9(1), 40 (2024), doi:10.5334/cstp.740*
+
+- **DR3 issues page** — European Space Agency, Gaia mission (web page, read December 2026). The mission’s own list of issues found in its third data release: 14 entries, among them missing values for subsets of sources, wrong values for a few objects, wrong units in two sets of flux fields, a table replaced for serious errors and two typographical errors in the documentation. Five were published within thirty days of the release on 13 June 2022 and the latest on 11 November 2025. The page asks users who find problems to contact the helpdesk. *Gaia DR3 known issues, https://www.cosmos.esa.int/web/gaia/dr3-known-issues*
+
+- **DR4 contents page** — European Space Agency, Gaia mission (web page, last updated 14 September 2026 by its own note). The mission’s own description of its fourth data release: the data are now available from its archive, about 400 terabytes in all for about 2.8 billion sources, queried through a public interface, with a list of known issues to be kept on a separate page and a request to report problems to the helpdesk. The page gives no release date. *Gaia DR4 content, https://cosmos.esa.int/web/gaia/dr4*
+
+- **doc-tests paper ’26** — Authors not recorded (2026). Describes language-model agents that turn a dataset’s documentation into executable tests and report statements the data no longer support; claims that need interpretation, such as units of measurement, are judged from quantiles and samples of each column. Seen only as a search-engine excerpt; the authors’ names were not in the excerpt. *‘Dataset Documentation as Executable Tests: Detecting Description-Data Mismatches with LLM Agents’, Data 11(12), 325 (2026), https://www.mdpi.com/2306-5729/11/12/325*
