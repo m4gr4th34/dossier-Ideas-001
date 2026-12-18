@@ -21,6 +21,7 @@ An Open Dossier · **Ideas-001**
 | Idea 10 · The logbook exam: a working observatory’s public log as a daily test of experimental judgment | Conjecture: the public electronic logbook of a gravitational-wave observatory, where staff record every fault, test and fix, can be turned into an exam in experimental troubleshooting that renews itself daily. A model shown a fault report and the log before it is expected to predict the diagnosis the staff later reached for a measurable fraction of cases, and reading the log’s history is expected to raise that fraction. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | ligoalog, mukund2026, qian2026 |
 | Idea 11 · Instrument-first ideas: an atlas of what one person can rent, borrow or build, and a test of whether it helps | Conjecture: an idea generator that is shown a dated list of the real instruments one person can rent by the hour, use for free, or build from a published parts list will propose first experiments that can actually be priced and started within two weeks more often than the same generator without the list. Scored 16 of 20 by the AI drafter, with an upside of 3: by this sprint’s own rule, which asks for an upside of at least 4, nothing cleared the bar this hour. | OPEN-UNVERIFIED | — | zhou2026, awsbraket2026, pearce2020 |
 | Idea 14 · Every laptop is a laboratory: a real-hardware exam for experimental agents, with a speaker and a microphone | Conjecture: the speaker and microphone of an ordinary laptop are enough to give an AI agent real, noisy, physical experiments that it can run by itself, hundreds a day, with answers a ruler can check. A set of such measurement tasks is expected to separate agents that can handle real instruments from agents that can only describe how. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | qian2026, hellesund2019, marmaroli2026 |
+| Idea 20 · The lost-and-found office: oddities that citizen-science volunteers flagged and nobody followed up | Conjecture: the public discussion boards of citizen-science projects hold volunteer reports of strange objects that no scientist ever followed up, and we conjecture that an AI agent reading every thread, resolving each report to an object, and checking it against the literature is expected to recover a list of them worth a second look. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | pnas2019, chasingtails2022, mantha2024 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | Conjecture: the rules of a currency that pays everyone a basic income can be tested as a real-money online game with about 100 paid participants in two weeks, and the same run can test whether LLM-simulated players predict human behaviour in an interactive economy. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half: a failure-and-know-how corpus for one experimental subfield | Conjecture: a few hours of structured interviews with experimental physicists about what failed and what nobody writes down, run by an AI interviewer and published with consent, will measurably improve a model’s answers to practical questions in that subfield, tested on an expert whose interview was held out. Scored 15 of 20 by the AI drafter, below the bar this sprint set for itself. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -71,8 +72,10 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 19: a measured 0.092 for the doubled angle is about 0.024 for the single angle
 - [PASS] Idea 19: 0.092 is about six times the 0.015 threshold
 - [PASS] Idea 19: the two conventions differ by a factor of about four at this angle
+- [PASS] Idea 20 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 20: about 3,000 of some 200,000 images discussed is 1.5 percent
 
-**TOTAL: 37 checks · 37 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 39 checks · 39 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -98,7 +101,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 19 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 20 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -252,6 +255,14 @@ In 2006 two theorists tabulated what 63 published models predicted for a propert
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 19 is a proposal that nobody has tried. Its feasibility is claim `I19-C` in the public ledger, its novelty claim `I19-N` and its scores claim `I19-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
+### Idea 20 — The lost-and-found office: oddities that citizen-science volunteers flagged and nobody followed up
+
+Some of the best-known finds in citizen science began as a volunteer’s remark on a project’s discussion board, not as an answer to the question the project asked [PNAS perspective ’19]. In one project the board became one of the two main routes by which candidate objects were identified at all [Chasing Tails ’22]. In another, volunteers tagged about 3,000 images, and the paper says that expert checking of what they flagged was beyond its scope and that some of the volunteers’ own lists had not yet appeared in any publication [Mantha ’24]. We conjecture that such unclaimed reports are common, because a science team reads its board for the thing it set out to find, and that an AI agent can now read all of the boards for everything else.
+
+`AI for research, retrieval; astronomy · proposed Friday 18 December 2026, 06:00 PT · scores: upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20 · full chapter: idea-020.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 20 is a proposal that nobody has tried. Its feasibility is claim `I20-C` in the public ledger, its novelty claim `I20-N` and its scores claim `I20-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 HOW FAR TO TRUST THIS
@@ -365,3 +376,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Daya Bay ’12** — Daya Bay Collaboration (2012). Reports the disappearance of reactor antineutrinos and measures the doubled-angle quantity as 0.092, with uncertainties of 0.016 statistical and 0.005 systematic, a non-zero value at 5.2 standard deviations. *‘Observation of electron-antineutrino disappearance at Daya Bay’, Physical Review Letters 108, 171803 (2012), doi:10.1103/PhysRevLett.108.171803, arXiv:1203.1669*
 
 - **Kronfeld ’05** — Kronfeld, Allison, Aubin et al. (2005). Summarises three lattice calculations of quantities that were unknown or poorly known when computed, a decay form factor, a decay constant and the mass of a meson, with emphasis on their later confirmation by experiments. The abstract does not give the confirmation numbers. *‘Predictions from Lattice QCD’, arXiv:hep-lat/0509169, submitted 28 Sep 2005 (conference talk)*
+
+- **PNAS perspective ’19** — Authors not recorded (2019). A perspective on a decade of a citizen-science platform, which describes the discussion forums as central to volunteer-led investigations and recounts how a new class of compact green galaxies was first noticed by volunteers in a forum thread. Seen only as a search-engine excerpt; the authors’ names were not in the excerpt and the page could not be opened. *‘Citizen science frontiers: Efficiency, engagement, and serendipitous discovery with human-machine systems’, PNAS 116(6), 1902 (2019)*
+
+- **Chasing Tails ’22** — Authors not recorded (2022). An account of a citizen-science search for active asteroids, which states that volunteers posting on the project’s discussion board became, surprisingly, one of the two primary paths for identifying candidate objects, the other being analysis of the classification data. Seen only as a search-engine excerpt; the author’s name was not in the excerpt. *‘Chasing Tails: Active Asteroid, Centaur, and Quasi-Hilda Discovery with Astroinformatics and Citizen Science’, arXiv:2208.12364*
+
+- **Mantha ’24** — Mantha, Roberts, Fortson, Lintott et al. (2024). In a project pairing volunteers with a machine anomaly detector, about 2,000 volunteers reviewed some 200,000 survey images and discussed about 3,000 on the project’s board with tags such as possible gravitational lenses. Volunteers were better than the machine at rejecting image artifacts. The authors state that expert verification of flagged objects is future work, and that volunteers compiled lens lists some of which were not yet in published papers. *‘Through the Citizen Scientists’ Eyes: Insights into Using Citizen Science with Machine Learning for Effective Identification of Unknown-Unknowns in Big Data’, Citizen Science: Theory and Practice 9(1), 40 (2024), doi:10.5334/cstp.740*

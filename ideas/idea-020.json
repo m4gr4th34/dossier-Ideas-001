@@ -1,0 +1,226 @@
+{
+ "n": 20,
+ "name": "The lost-and-found office: oddities that citizen-science volunteers flagged and nobody followed up",
+ "field": "AI for research, retrieval; astronomy",
+ "slot": "Friday 18 December 2026, 06:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 5,
+  "solo": 4
+ },
+ "thesis": "Conjecture: the public discussion boards of citizen-science projects hold volunteer reports of strange objects that no scientist ever followed up, and we conjecture that an AI agent reading every thread, resolving each report to an object, and checking it against the literature is expected to recover a list of them worth a second look. Scored 16 of 20 by the AI drafter.",
+ "summary": "Some of the best-known finds in citizen science began as a volunteer’s remark on a project’s discussion board, not as an answer to the question the project asked [[pnas2019]]. In one project the board became one of the two main routes by which candidate objects were identified at all [[chasingtails2022]]. In another, volunteers tagged about 3,000 images, and the paper says that expert checking of what they flagged was beyond its scope and that some of the volunteers’ own lists had not yet appeared in any publication [[mantha2024]]. We conjecture that such unclaimed reports are common, because a science team reads its board for the thing it set out to find, and that an AI agent can now read all of the boards for everything else.",
+ "pitch": [
+  "A citizen-science project asks thousands of people one narrow question about each picture or light curve. Beside the question is a discussion board, where people say what they actually saw. Most of it is chatter. Some of it is a careful stranger writing that this one looks wrong, with a tag and a guess.",
+  "The team behind a project reads the board for its own science, with the time it has. When the project ends, the board stays where it is. Nobody is assigned to the odd thing in the corner of somebody else’s survey.",
+  "An agent can do the dull part in full. Read every thread. Keep the ones where a volunteer claims something unusual about a specific object. Work out which object. Look it up: is it in the catalogues, has it been published, did the project’s own papers mention it? What is left is a list of reports that nobody answered, each with the name of the person who made it."
+ ],
+ "pitch_punch": "The discoveries are already written down, by the people who made them, in threads nobody was assigned to read.",
+ "why_now": [
+  "The channel is proven. A review of the platform’s first decade, seen here only as an excerpt, credits the discussion boards as central to the volunteers’ own discoveries and tells how a new class of galaxy began as a forum thread with a joke for a title [[pnas2019]]. A thesis on a project hunting active asteroids says that volunteers posting on the board became, to the authors’ surprise, one of the two main paths to candidates [[chasingtails2022]].",
+  "The backlog is admitted in print. In a project that paired volunteers with a machine anomaly detector, about 2,000 volunteers worked through some 200,000 images and discussed about 3,000 of them on the board, with tags such as possible gravitational lenses. The authors state that expert verification of the flagged objects is future work, and note that volunteers compiled lists of lenses some of which were not yet in published papers [[mantha2024]].",
+  "The boards persist and can be read. A data paper notes that a project’s board stays live by default after the project is paused or completed [[vanhyning]], and one study reports obtaining board comments from two astronomy projects through a programming interface [[forumstudy]]. Whether bulk reading is within the platform’s terms was not checked.",
+  "What was not found, on one long search: a cross-project audit of flagged reports that were never followed up. Studies of the boards exist, but they concern how volunteers behave, not what became of what they found. That is true only to our knowledge."
+ ],
+ "reported": null,
+ "why_punch": "One paper says in plain words that checking what the volunteers flagged was beyond its scope.",
+ "experiment": [
+  "Days 1 to 3: choose three astronomy projects whose subjects carry sky positions, starting with the one whose backlog is documented. Read their boards through the public interface, slowly, within whatever limits the platform sets.",
+  "Days 4 to 7: have the agent keep the threads in which a volunteer claims something unusual about a specific object, group them by object, and resolve each to a position or catalogue name. Check 100 of its decisions by hand.",
+  "Days 8 to 11: look each object up in the standard catalogues and in the full text of the literature, including the project’s own papers. Sort into already known, already published, and unanswered.",
+  "Days 12 to 14: for the twenty most promising unanswered reports, pull newer public survey data as a first check. Send the list, with each volunteer credited, to the project teams before publishing anything."
+ ],
+ "exp_punch": "The first unanswered list is expected within a week, and it comes with the names of the people who deserve the credit.",
+ "breakthrough": [
+  "A single confirmed object from the list would be a discovery that had been sitting in public view, made by a volunteer and recovered by a machine. The earlier finds from these boards were not marginal: they include classes of object that astronomers had not known to look for.",
+  "The method is not tied to astronomy or to one platform. Wherever volunteers or hobbyists talk beside their data, in ecology, weather, seismology and old manuscripts, there is a board that nobody reads in full. An agent that turns those boards into checked lists would be a standing source of leads that cost nothing to generate."
+ ],
+ "risks": [
+  "The list may be empty. Teams built these boards precisely so that promising posts would reach them, and an active team with good moderators may have left nothing behind. The one documented backlog is two years old and may have been cleared.",
+  "Most flags are not discoveries. In the project studied, volunteers were good at rejecting image artifacts, but a volunteer’s puzzlement is usually a known kind of object [[mantha2024]]. The yield of real novelty could be a handful in thousands.",
+  "A catalogue check is not a confirmation. Beyond the first look, each candidate needs someone who knows the field, and often telescope time that a solo researcher does not have.",
+  "Credit and courtesy. These reports belong to the volunteers who made them, and the teams have first claim on their own projects. A list published over their heads would do harm. The first output has to go to them.",
+  "Access. Reading the boards in bulk through the interface rests on one study’s report [[forumstudy]]; an attempt to open the interface this hour was not approved in time. The platform’s terms were not checked.",
+  "Novelty rests on one search. The platform’s own team may run tools like this internally without publishing them."
+ ],
+ "open": "that the discussion boards of citizen-science projects hold volunteer-flagged oddities that were never followed up, and that an AI agent is expected to recover a list worth checking, is a conjecture: no board has been read. It is claim <span class=\"mono\">I20-C</span> in the public ledger. That no cross-project audit of unanswered volunteer reports exists is claim <span class=\"mono\">I20-N</span>, true only to our knowledge after one long search. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the teams were diligent, and every interesting thread already has an answer.",
+ "rejected": [
+  "Six candidates were sketched this hour, four of them about making AI better at research. This one cleared the sprint’s bar, with the lowest total that does. The others were dropped as follows.",
+  "An exam in telling an instrument’s artifact from a discovery, built from famous claims that turned out to be artifacts. The runner-up, at about 15. The set of such cases is small and every model has read how each one ended. A benchmark of simulated optics experiments already tests agents at the bench [[qian2026]], and an excerpt of its introduction, not opened, says its apparatus adds undocumented systematic biases that the agent must expose.",
+  "A test of whether an AI referee judges the physics or the prose, by swapping the style of sound and flawed papers. Taken: one study finds that asking a language model to rewrite a paper raises the scores given by AI reviewers through stylistic changes, not scientific ones [[laundering2026]].",
+  "A count of how many of this sprint’s own first thoughts were already taken. Too small and too inward to matter, and the larger question has been asked: experts judged 24 percent of 50 machine-generated research documents to be paraphrased or substantially borrowed from existing work [[gupta2025]].",
+  "Smart-home sensors pooled into a citizen observatory. Taken in the making: a developer has announced an open-source add-on that would pool mains-frequency readings from home energy meters into a public map [[gridwitness2026]].",
+  "A long-term census of flying insects from weather radar. Taken: a ten-year record from 140 radars found no continent-wide net decline, with a mosaic of local rises and falls [[tielens2025]]."
+ ],
+ "score_note": "Upside 4: discoveries have come through this channel before, and one recovered object would justify the method across many platforms. Novelty 3: the boards and their discoveries are well studied; an audit of what was left unanswered was not found on one long search. Data speed 5: the boards are public and a first list is expected within a week, though the means of bulk access is unverified. Solo fit 4: confirming anything needs the project teams and people who know the field.",
+ "cost": "Nothing is bought. Model usage and the author’s time; the boards and the survey archives are public.",
+ "numeric": [
+  {
+   "label": "Idea 20: about 3,000 of some 200,000 images discussed is 1.5 percent",
+   "expr": "3000 / 200000 * 100",
+   "lo": 1.5,
+   "hi": 1.5
+  }
+ ],
+ "card_cites": [
+  "pnas2019",
+  "chasingtails2022",
+  "mantha2024"
+ ],
+ "cites": {
+  "mantha2024": {
+   "chip": "Mantha ’24",
+   "who": "Mantha, Roberts, Fortson, Lintott et al. (2024)",
+   "what": "In a project pairing volunteers with a machine anomaly detector, about 2,000 volunteers reviewed some 200,000 survey images and discussed about 3,000 on the project’s board with tags such as possible gravitational lenses. Volunteers were better than the machine at rejecting image artifacts. The authors state that expert verification of flagged objects is future work, and that volunteers compiled lens lists some of which were not yet in published papers.",
+   "src": "‘Through the Citizen Scientists’ Eyes: Insights into Using Citizen Science with Machine Learning for Effective Identification of Unknown-Unknowns in Big Data’, Citizen Science: Theory and Practice 9(1), 40 (2024), doi:10.5334/cstp.740",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "pnas2019": {
+   "chip": "PNAS perspective ’19",
+   "who": "Authors not recorded (2019)",
+   "what": "A perspective on a decade of a citizen-science platform, which describes the discussion forums as central to volunteer-led investigations and recounts how a new class of compact green galaxies was first noticed by volunteers in a forum thread. Seen only as a search-engine excerpt; the authors’ names were not in the excerpt and the page could not be opened.",
+   "src": "‘Citizen science frontiers: Efficiency, engagement, and serendipitous discovery with human-machine systems’, PNAS 116(6), 1902 (2019)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "chasingtails2022": {
+   "chip": "Chasing Tails ’22",
+   "who": "Authors not recorded (2022)",
+   "what": "An account of a citizen-science search for active asteroids, which states that volunteers posting on the project’s discussion board became, surprisingly, one of the two primary paths for identifying candidate objects, the other being analysis of the classification data. Seen only as a search-engine excerpt; the author’s name was not in the excerpt.",
+   "src": "‘Chasing Tails: Active Asteroid, Centaur, and Quasi-Hilda Discovery with Astroinformatics and Citizen Science’, arXiv:2208.12364",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "vanhyning": {
+   "chip": "Van Hyning",
+   "who": "Van Hyning et al. (year not recorded)",
+   "what": "A data paper on a manuscript-transcription project hosted on the platform from 2015 to 2019, which releases the project’s discussion comments and tags and notes that, by default, the discussion forum remains live after a project is paused or completed. Seen only as a search-engine excerpt.",
+   "src": "Data paper, Journal of Open Humanities Data, https://openhumanitiesdata.metajnl.com/articles/237/",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "forumstudy": {
+   "chip": "forum-coding study",
+   "who": "Authors not recorded (year not recorded)",
+   "what": "A study that codes forum posts from the discussion pages of two astronomy citizen-science projects and from an online astronomy forum, stating that the comments were obtained through a programming interface. Seen only as a search-engine excerpt; authors, title and year were not in the excerpt.",
+   "src": "Article in Research and Practice in Technology Enhanced Learning, https://rptel.apsce.net/index.php/RPTEL/article/download/2027-22034/531",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "qian2026": {
+   "chip": "Qian ’26",
+   "who": "Qian, Gao, Xiong, Hu, Dong, Zhu, Dou and Liu (2026)",
+   "what": "OpticsLab, a benchmark of tabletop optics experiments run in a simulator validated against real hardware, with 20 topics and 18 models. Expert protocols solve 92 to 100 percent of each topic; the best model passes about half the tasks under strict calibration and scores zero when assembling complex setups from scratch on the hardest topic.",
+   "src": "‘OpticsLab: Can LLM Agents Run Laboratory Experiments?’, arXiv:2612.13082, submitted 9 Dec 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "laundering2026": {
+   "chip": "laundering study ’26",
+   "who": "Authors not recorded (2026)",
+   "what": "A position paper with experiments which finds that prompting a language model to rewrite a paper significantly increases the scores given by AI reviewers, through stylistic changes and not scientific improvements, with a mean increase of 0.45 points on a ten-point scale across 24 conditions. Seen only as search-engine excerpts; the authors’ names were not in the excerpts.",
+   "src": "‘Stop Automating Peer Review Without Rigorous Evaluation’, arXiv:2605.03202",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "gupta2025": {
+   "chip": "Gupta ’25",
+   "who": "Gupta and Pruthi (2025)",
+   "what": "Thirteen experts looked for overlap between 50 machine-generated research documents and existing work, and judged 24 percent to be paraphrased or significantly borrowed, with the cases cross-checked by the authors of the source papers. Seen only as search-engine excerpts.",
+   "src": "‘All That Glitters is Not Novel: Plagiarism in AI Generated Research’, ACL 2025, arXiv:2502.16487",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "gridwitness2026": {
+   "chip": "GridWitness ’26",
+   "who": "GridWitness (developer’s forum post, 2026)",
+   "what": "A developer’s own announcement of an open-source add-on, still being built, that would let home energy meters contribute anonymous mains-frequency measurements to a public map of one national grid. Self-published and not independently described; seen only as a search-engine excerpt.",
+   "src": "Community forum post, https://community.home-assistant.io/t/gridwitness-rfi-would-you-run-this-support-it/1017657",
+   "kind": "repo",
+   "read": "excerpt"
+  },
+  "tielens2025": {
+   "chip": "Tielens ’25",
+   "who": "Tielens, Stepanian and Kelly (2025)",
+   "what": "Uses the United States weather-radar network to build a ten-year daily record of flying-insect density and finds no continental-scale net decline, with a mosaic of increasing and declining trends at the landscape scale and fewer insects above warming landscapes. Seen only as search-engine excerpts.",
+   "src": "‘Systematic Continental Scale Monitoring by Weather Surveillance Radar Shows Fewer Insects Above Warming Landscapes in the United States’, Global Change Biology (2025), https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12625803/",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I20-C",
+   "Idea 20 conjecture: citizen-science discussion boards hold volunteer-flagged oddities that were never followed up, and an AI agent is expected to recover a list worth checking",
+   "EST",
+   "none; untested proposal drafted by AI; no board read",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I20-N",
+   "No cross-project audit of unanswered volunteer reports on citizen-science boards was found",
+   "NOVEL",
+   "prior-art web search 2026-12-18 (AI, 2 queries, one of them extended, plus one full text)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I20-E",
+   "Idea 20 scores: upside 4, novelty 3, data speed 5, solo fit 4; total 16",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I20-S1",
+   "About 2,000 volunteers reviewed some 200,000 images and discussed about 3,000 on the board; expert verification of flagged objects is stated as future work; volunteers compiled lens lists not all yet published (Mantha et al., Citizen Science: Theory and Practice 9(1), 40)",
+   "CITE",
+   "open-access article fetched once by an automated reader, 2026-12-18; no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I20-S2",
+   "Discussion forums were central to volunteer discoveries (PNAS 116, 1902); board posts became one of two primary paths to candidates (arXiv:2208.12364); boards stay live after a project ends (Journal of Open Humanities Data); comments were obtained through a programming interface (RPTEL article)",
+   "CITE",
+   "search-engine excerpts only; pages not opened; one page refused the automated reader",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I20-S3",
+   "Whether bulk reading of the boards is technically open and within the platform's terms",
+   "EST",
+   "not checked; one attempt to open the interface was not approved in time",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I20-S4",
+   "OpticsLab is a simulated benchmark of tabletop optics experiments for agents (Qian et al., arXiv:2612.13082); its introduction says the apparatus adds undocumented systematic biases that must be exposed",
+   "CITE",
+   "abstract page fetched once by an automated reader, 2026-12-17 (stored copy); the statement about systematic biases seen only as a search-engine excerpt, 2026-12-18; no person opened either",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I20-S5",
+   "Prior art for rejected candidates: rewriting raises AI reviewer scores (arXiv:2605.03202); 24 percent of 50 machine-generated research documents borrowed (arXiv:2502.16487); ten-year radar record of insects from 140 radars (Global Change Biology 2025)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I20-S6",
+   "A developer has announced an add-on to pool mains-frequency readings from home energy meters (GridWitness forum post)",
+   "REPORTED",
+   "search-engine excerpt of a self-published forum post only; page not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I20-N1",
+   "3000 / 200000 * 100 = 1.5",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ]
+ ]
+}

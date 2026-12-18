@@ -132,6 +132,18 @@
    ]
   },
   {
+   "name": "Idea 20 · The lost-and-found office: oddities that citizen-science volunteers flagged and nobody followed up",
+   "thesis": "Conjecture: the public discussion boards of citizen-science projects hold volunteer reports of strange objects that no scientist ever followed up, and we conjecture that an AI agent reading every thread, resolving each report to an object, and checking it against the literature is expected to recover a list of them worth a second look. Scored 16 of 20 by the AI drafter.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "pnas2019",
+    "chasingtails2022",
+    "mantha2024"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -438,6 +450,18 @@
     "expr": "0.092 / sin_deg(asin_deg(sqrt(0.092)) / 2) ** 2",
     "lo": 3.8,
     "hi": 4.0
+   },
+   {
+    "label": "Idea 20 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20",
+    "expr": "4 + 3 + 5 + 4",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 20: about 3,000 of some 200,000 images discussed is 1.5 percent",
+    "expr": "3000 / 200000 * 100",
+    "lo": 1.5,
+    "hi": 1.5
    }
   ]
  }
