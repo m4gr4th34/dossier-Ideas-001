@@ -1,0 +1,289 @@
+{
+ "n": 17,
+ "name": "The pattern nobody has shaken: a self-tuning rig built from audio parts hunts a fourteen-fold quasipattern",
+ "field": "Fluid physics, experiment-running agent",
+ "slot": "Friday 18 December 2026, 03:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 4,
+  "solo": 4
+ },
+ "thesis": "Conjecture: a dish of oil on a bass shaker, driven by a sound file with seven frequencies and tuned in a closed loop against a camera, is expected to reach wave patterns that tuning by hand has not reached, and we conjecture that the fourteen-fold quasipattern, predicted by theory and found in computer models, is the right first target. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour.",
+ "summary": "Shake a dish of liquid up and down and its surface breaks into standing waves: stripes, squares, hexagons and, with the right drive, patterns with the forbidden symmetries of quasicrystals. Theorists worked out how the mix of frequencies in the drive selects the pattern [[topaz2004]], and a computer model then produced a pattern with fourteen-fold symmetry [[rucklidge2007]]. A teaching rig built around a commercial audio shaker already makes these waves [[pedersen2023]]. We conjecture that a program that tunes the drive against what a camera sees is the missing piece, because the recipe for fourteen-fold order has more settings than a person can tune by hand.",
+ "pitch": [
+  "A layer of oil on a vibrating plate is one of the oldest experiments in physics and one of the richest. Above a threshold the flat surface gives way to a pattern, and which pattern appears depends on what the vibration is made of. One frequency gives stripes, squares or hexagons. Two frequencies gave experimenters twelve-fold quasipatterns, ordered like a quasicrystal, in the 1990s.",
+  "Theory goes further than the laboratory has. It says how to build a drive that favours a chosen pattern, and it names patterns with fourteen-fold and twenty-fold order that so far exist in computer models. The published recipe for fourteen-fold order uses seven frequencies. Seven amplitudes and six relative phases make thirteen settings, and the pattern is expected only in a narrow window just above threshold.",
+  "That is a search problem, and a cheap one to automate. A sound file can hold any seven-frequency drive. A camera above the dish and a Fourier transform of each picture give a score for how close the surface is to fourteen-fold order. A program proposes a drive, waits, looks, scores, and proposes again, through the night, with every picture kept."
+ ],
+ "pitch_punch": "The drive is a sound file. The detector is a webcam. The search is thirteen settings wide, which is too many for a hand and few enough for a program.",
+ "why_now": [
+  "The target is written down. A 2004 paper showed that the pattern can be steered through the harmonic content of the drive [[topaz2004]]; in excerpts of its full text, which were not opened, it conjectures a seven-frequency drive that should favour a fourteen-fold quasipattern and says that none had been observed in experiments at that time. A 2007 paper reported twelve-fold and fourteen-fold quasipatterns in a partial differential equation that imitates the experiment [[rucklidge2007]]. A 2009 paper designed drives that give twelve-, fourteen- and twenty-fold approximate quasipatterns in such a model, and found good agreement between prediction and model only very close to threshold [[rucklidge2009]].",
+  "The rig no longer needs a laboratory. A university published a modular teaching setup in 2023 that drives a bath of silicone oil with a commercial audio shaker and a low-cost amplifier, over roughly 15 to 60 hertz, and measured the threshold against frequency [[pedersen2023]].",
+  "The search method exists, elsewhere. Programs that steer a real instrument toward unusual results, not toward a set target, have been run on a force microscope [[bulanadi2026]], and programs that hunt for diverse patterns were shown in a simulated system [[reinke2019]]. On three searches this hour, no closed-loop search of the multi-frequency shaken-fluid experiment was found, and no report that a fourteen-fold pattern has been seen in a real fluid. Both statements are true only to our knowledge, and the second covers two decades of literature that were not read."
+ ],
+ "reported": "<b>Reported by a seller and the press, seen only as search-engine excerpts.</b> Two of the rejected candidates below rest on such pages: the count of remote laboratories comes from the seller’s own site, and the account of a marketplace where software agents hire people comes from a trade publication. Neither page was opened. Ordinary explanation to keep in view: a seller counts its own catalogue generously, and press accounts of a new marketplace repeat the founders’ numbers.",
+ "why_punch": "The recipe has been in print for twenty years. What it lacked was something patient enough to tune it.",
+ "experiment": [
+  "Days 1 to 3: build. A bass shaker of the kind used in the published teaching rig, a small audio amplifier, a computer’s audio output as the signal source, a dish 15 to 20 centimetres across, silicone oil, a camera and ring light above, and a small accelerometer fixed to the dish.",
+  "Days 4 to 6: calibrate, which is already real data. Measure the acceleration the dish actually gets at each frequency and correct the sound file until the measured drive matches the intended one. Then map the threshold for waves against frequency and compare it with the published curve for the same oil.",
+  "Days 7 to 10: close the loop and test it on known ground. Without being told the settings, the program must find squares, hexagons and the twelve-fold quasipattern that two-frequency drives produced in the 1990s. If it cannot rediscover what is known, it stops here and that is the result.",
+  "Days 11 to 14: start from the published seven-frequency recipe and let the program tune the thirteen settings for fourteen-fold order just above threshold. Publish every setting and every picture, whatever the surface does."
+ ],
+ "exp_punch": "Two weeks buys a calibrated rig, a threshold curve, and an honest answer to whether a program can rediscover the 1990s on a kitchen table.",
+ "breakthrough": [
+  "If the rig shows a clean fourteen-fold quasipattern, that would be a first laboratory sighting of a state that theory predicted and models produced, provided nobody has reported one since the papers read here. That is a result in pattern formation in its own right, found by a program on audio hardware.",
+  "The lasting gain may be the rig. It is a physical system with a large space of settings, an inexpensive detector and a literature full of predictions, and it returns data every night. That is the thing this sprint was started for."
+ ],
+ "risks": [
+  "Precision. In an excerpt of a professional study, which was not opened, the drive is held by accelerometer feedback and the cell is kept at constant temperature to a few thousandths of a degree [[forcing2005]]. Oil thickens and thins with temperature, so the threshold moves, and the pattern is expected only very close to threshold [[rucklidge2009]]. A rig on a table may never sit still enough.",
+  "Size. A quasipattern needs a dish many wavelengths across before its symmetry means anything. The teaching rig’s authors note that their small bath limits what the Fourier transform can resolve [[pedersen2023]]. In a small dish the walls choose the pattern.",
+  "The recipe is a conjecture for an idealised fluid. The models that show fourteen-fold order are equations built to resemble the experiment, not the experiment [[rucklidge2007]]. The real fluid may simply refuse.",
+  "Someone may have done it. The statement that no laboratory had seen a fourteen-fold pattern dates from 2004 and was read only as an excerpt. Twenty years is a long time, and one search is not a literature review.",
+  "A program that hunts for the unusual finds noise. The microscope study warns that noisy data can look novel [[bulanadi2026]]. Here the score is tied to one named symmetry, and a claim would need the pattern to persist and to return on another day.",
+  "The cost and the build time are estimates. No seller’s price was checked, and a shaker that drives the dish evenly across its width may cost more than the cheap one."
+ ],
+ "open": "that a closed-loop rig built from audio parts is expected to reach pattern states that hand-tuning has not, and that the fourteen-fold quasipattern is within its reach, is a conjecture: nothing has been built. It is claim <span class=\"mono\">I17-C</span> in the public ledger. That no closed-loop search of the multi-frequency shaken-fluid experiment exists, and that no laboratory has reported a fourteen-fold quasipattern, is claim <span class=\"mono\">I17-N</span>, true only to our knowledge after three searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the oil warms by a degree and the window the pattern lives in has moved.",
+ "rejected": [
+  "Nothing this hour cleared the bar the sprint set for itself, 16 of 20 with an upside of at least 4. Seven candidates were sketched, four of them about making AI better at research. This one had the highest upside and is published at 15 with that said plainly. The others were dropped as follows.",
+  "Registered Reports as a standing exam for predicting experiments. In that format a journal accepts a study before its results exist, and by one comparison, seen as an excerpt, only 44 percent of first hypotheses come out positive against 96 percent in the ordinary literature [[scheel2021]]. It would score about 15, held down by novelty: locked predictions of 50 cardiovascular trials were registered before the results were announced [[esc2026]], survey experiments have been predicted at scale [[ashokkumar2026]], and a benchmark of neuroscience results has language models ahead of human experts [[luo2024]].",
+  "Paid households as a calibrated physical instrument, each person making one measurement with a phone at home. About 15. A marketplace where software agents hire people for physical tasks already exists, by a press account [[builtin2026]], and phone experiments have been run with a lecture hall of 350 students and with a worldwide audience [[staacks2022]]. What a household can measure is limited.",
+  "Language models with a fixed knowledge date, to test idea-ranking without leaks from the future. Taken: a family of such models, each trained only on text from before its cutoff, has been built [[he2025]].",
+  "An AI operator for real remote teaching laboratories. The seller’s site counts 76 public laboratories [[labsland2026]], and a benchmark for instrument-operating agents says it uses simulators and gives no control of real hardware [[labosbench2026]]. Not taken, as far as found, but close to two earlier chapters of this dossier and scored about 14.",
+  "A phone network that hears rocket launches. Taken: 243 launches were recorded by smartphones 10 to 70 kilometres from the pad [[popenhagen2025]].",
+  "A language model that predicts how accepted values of particle properties will drift. Dropped without a search for rivals: today’s models already know today’s values, so any test on the past would leak."
+ ],
+ "score_note": "Upside 4: a first laboratory fourteen-fold quasipattern would be a real result, and the rig remains as a nightly source of data. Novelty 3: the target and the recipe are twenty years old and in print; what was not found is a closed-loop search for it or a report that it has been seen. Data speed 4: parts and a build come first, with threshold data expected in the first week. Solo fit 4: a few hundred dollars and bench work, without the temperature and drive control of a professional cell.",
+ "cost": "An estimate, not a quotation: a few hundred dollars for the shaker, amplifier, accelerometer, camera, dish and oil. No seller’s price was checked.",
+ "numeric": [
+  {
+   "label": "Idea 17: seven amplitudes and six relative phases make thirteen settings",
+   "expr": "7 + 6",
+   "lo": 13,
+   "hi": 13
+  }
+ ],
+ "card_cites": [
+  "topaz2004",
+  "rucklidge2007",
+  "pedersen2023"
+ ],
+ "cites": {
+  "topaz2004": {
+   "chip": "Topaz ’04",
+   "who": "Topaz, Porter and Silber (2004)",
+   "what": "Shows that the pattern of waves on a shaken fluid can be steered by changing the harmonic content of the drive, through three-wave interactions between the growing waves and damped ones. The conjectured seven-frequency drive for a fourteen-fold quasipattern, and the statement that none had been observed in experiments, were seen only as search-engine excerpts of the full text.",
+   "src": "‘Multi-frequency control of Faraday wave patterns’, Physical Review E 70, 066206 (2004), doi:10.1103/PhysRevE.70.066206, arXiv:nlin/0406034",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "rucklidge2007": {
+   "chip": "Rucklidge ’07",
+   "who": "Rucklidge and Silber (2007)",
+   "what": "Tests two proposed mechanisms for quasipatterns in a parametrically forced partial differential equation that shares features of the shaken-fluid experiment, and finds twelve-fold and fourteen-fold quasipatterns there. The fourteen-fold pattern is a result of the model, not of a laboratory.",
+   "src": "‘Quasipatterns in parametrically forced systems’, Physical Review E 75, 055203 (2007), doi:10.1103/PhysRevE.75.055203, arXiv:nlin/0610063",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "rucklidge2009": {
+   "chip": "Rucklidge ’09",
+   "who": "Rucklidge and Silber (2009)",
+   "what": "Designs single- and multi-frequency drives that produce superlattice patterns and twelve-, fourteen- and twenty-fold approximate quasipatterns in a model equation, and reports that prediction and model agree well only very close to threshold.",
+   "src": "‘Design of parametrically forced patterns and quasipatterns’, SIAM Journal on Applied Dynamical Systems (2009), doi:10.1137/080719066, arXiv:0805.0878",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "pedersen2023": {
+   "chip": "Pedersen ’23",
+   "who": "Pedersen, Abildgaard, Jacobsen and Juul (2023)",
+   "what": "A modular teaching rig for waves on a vibrated bath: a commercial audio shaker and low-cost amplifier drive silicone oil of about 20 centistokes over roughly 15 to 60 hertz, and the threshold is measured against frequency. The authors note that the small bath limits Fourier resolution. No cost is stated.",
+   "src": "‘A modular experimental system for teaching fluid dynamics with Faraday waves’, European Journal of Physics 44, 065002 (2023); author copy at https://pure.au.dk/ws/files/417794172/Pedersen_2023_Eur._J._Phys._44_065002.pdf",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "forcing2005": {
+   "chip": "forcing-control study ’05",
+   "who": "Authors not recorded (2005)",
+   "what": "A professional shaken-fluid experiment in which the drive is controlled by accelerometer feedback and the cell is held at constant temperature to within 0.005 degrees; by choosing the form of the drive it reports a previously unobserved point where two patterns of very different wavelength meet. Seen only as a search-engine excerpt; the authors’ names were not in the excerpt.",
+   "src": "‘Forcing function control of Faraday wave instabilities in viscous shallow fluids’, arXiv:physics/0509087",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "bulanadi2026": {
+   "chip": "Bulanadi ’26",
+   "who": "Bulanadi, Chowdhury, Funakubo, Ziatdinov, Vasudevan, Biswas and Liu (2026)",
+   "what": "Runs automated experiments on a force microscope that seek unusual measurements instead of a set target, and finds more varied results than random sampling. The authors warn that noisy data can also look novel and that the best scoring method depends on the system.",
+   "src": "‘Beyond Optimization: Exploring Novelty Discovery in Autonomous Experiments’, ACS Nanoscience Au 6, 86–94 (2026); copy at https://www.osti.gov/pages/servlets/purl/3019781",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "reinke2019": {
+   "chip": "Reinke ’19",
+   "who": "Reinke, Etcheverry and Oudeyer (2019)",
+   "what": "Shows that exploration algorithms driven by self-set goals can find diverse self-organised patterns automatically in a continuous version of the Game of Life. The system is simulated, not physical.",
+   "src": "‘Intrinsically Motivated Discovery of Diverse Patterns in Self-Organizing Systems’, arXiv:1908.06663, submitted 19 Aug 2019",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "scheel2021": {
+   "chip": "Scheel ’21",
+   "who": "Scheel, Schijen and Lakens (2021)",
+   "what": "Compares the first hypothesis of published Registered Reports in psychology with a sample of ordinary articles and finds 96 percent positive results in the ordinary articles against 44 percent in Registered Reports. Seen only as a search-engine excerpt.",
+   "src": "‘An Excess of Positive Results: Comparing the Standard Psychology Literature With Registered Reports’, Advances in Methods and Practices in Psychological Science 4(2), 2021",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "esc2026": {
+   "chip": "ESC study ’26",
+   "who": "Authors not recorded (2026)",
+   "what": "A prospective study in which three language models predicted the results of 50 late-breaking cardiovascular trials from their registered designs, with predictions locked and registered before the congress; it reports statistically significant discrimination between positive and negative trials. Seen only as a search-engine excerpt of a preprint listing.",
+   "src": "‘A pre-registered prospective study of large language models predicting late-breaking cardiovascular trial results at ESC Congress 2026’, preprint, doi:10.64898/2026.09.23.26363773",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "ashokkumar2026": {
+   "chip": "Ashokkumar ’26",
+   "who": "Ashokkumar, Hewitt, Ghezae and Willer (2026)",
+   "what": "Across 70 preregistered US survey experiments with 469 effects and 119,330 participants, GPT-4’s predicted treatment effects correlated strongly with the real ones, about as well as pooled human forecasts, while systematically overestimating effect sizes; correlations were lower on 15 megastudies. These are text-based surveys, not interactive games. Read from the university’s publication record, not from the article.",
+   "src": "Nature 656, 115–122 (July 2026); record at https://www.gsb.stanford.edu/faculty-research/publications/large-language-models-can-predict-results-social-science-experiments",
+   "kind": "paper",
+   "read": "page"
+  },
+  "luo2024": {
+   "chip": "Luo ’24",
+   "who": "Luo, Rechardt, Sun et al. (2024)",
+   "what": "Builds a forward-looking benchmark for predicting the outcomes of neuroscience experiments and finds that language models outperform human experts on it, with a model tuned on the neuroscience literature doing better still.",
+   "src": "‘Large language models surpass human experts in predicting neuroscience results’, doi:10.1038/s41562-024-02046-9, arXiv:2403.03230",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "builtin2026": {
+   "chip": "Built In ’26",
+   "who": "Built In (trade press, 11 March 2026)",
+   "what": "Describes an online marketplace, launched in February 2026, where software agents hire people to carry out tasks in the physical world such as deliveries, photographs and attending events. A press account that repeats the site’s own figures; seen only as a search-engine excerpt.",
+   "src": "‘At RentAHuman, AI Is the Boss and Humans Are Meatworkers’, https://builtin.com/articles/what-is-rentahuman",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "staacks2022": {
+   "chip": "Staacks ’22",
+   "who": "Staacks, Dorsel, Hütz, Stallmach, Splith, Heinke and Stampfer (2022)",
+   "what": "Describes collecting experiment data from large audiences with a smartphone app, illustrated by a lecture with 350 students and a worldwide experiment that measured the tilt of the Earth’s axis.",
+   "src": "‘Collaborative smartphone experiments for large audiences with phyphox’, doi:10.1088/1361-6404/ac7830, arXiv:2206.07157",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "he2025": {
+   "chip": "He ’25",
+   "who": "He, Lv, Manela and Wu (2025)",
+   "what": "Introduces a family of instruction-following language models, each trained only on data available before a stated cutoff date, so that tests on past periods cannot draw on later knowledge. Built for finance. Seen only as a search-engine excerpt.",
+   "src": "‘Chronologically Consistent Generative AI’, arXiv:2510.11677",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "labsland2026": {
+   "chip": "LabsLand ’26",
+   "who": "LabsLand (seller’s site, December 2026)",
+   "what": "The seller’s own description: real laboratory equipment operated through a web browser, with featured examples drawn from 76 public laboratories. Seen only as a search-engine excerpt.",
+   "src": "LabsLand, https://labsland.com/",
+   "kind": "vendor",
+   "read": "excerpt"
+  },
+  "labosbench2026": {
+   "chip": "LabOSBench ’26",
+   "who": "Authors not recorded (2026)",
+   "what": "A benchmark for agents that operate scientific instruments through graphical interfaces, built on web-based simulators; its authors state that it gives no direct control of real laboratory hardware. Seen only as a search-engine excerpt; the authors’ names were not in the excerpt.",
+   "src": "‘LabOSBench: Benchmarking Computer Use Agents for Scientific Instrument Control’, arXiv:2606.16802",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "popenhagen2025": {
+   "chip": "Popenhagen ’25",
+   "who": "Popenhagen and Garcés (2025)",
+   "what": "A dataset of the acoustic signatures of 243 rocket launches recorded by a network of smartphones 10 to 70 kilometres from the launch sites, 1089 recordings in all. Seen only as a search-engine excerpt.",
+   "src": "‘Acoustic Rocket Signatures Collected by Smartphones’, Signals 6(1), 5 (2025), https://www.mdpi.com/2624-6120/6/1/5",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I17-C",
+   "Idea 17 conjecture: a closed-loop rig built from audio parts is expected to reach shaken-fluid pattern states that hand-tuning has not, with the fourteen-fold quasipattern as first target",
+   "EST",
+   "none; untested proposal drafted by AI; nothing built",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I17-N",
+   "No closed-loop search of the multi-frequency shaken-fluid experiment, and no laboratory report of a fourteen-fold quasipattern, was found",
+   "NOVEL",
+   "prior-art web search 2026-12-18 (AI, 3 queries, plus abstracts); two decades of literature not read",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I17-E",
+   "Idea 17 scores: upside 4, novelty 3, data speed 4, solo fit 4; total 15, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I17-S1",
+   "Wave patterns on a shaken fluid can be steered by the harmonic content of the drive (Topaz et al., PRE 70, 066206); twelve- and fourteen-fold quasipatterns appear in a model equation (Rucklidge and Silber, PRE 75, 055203); designed drives give 12-, 14- and 20-fold approximate quasipatterns in a model, agreeing with prediction only very close to threshold (Rucklidge and Silber, arXiv:0805.0878)",
+   "CITE",
+   "each abstract page fetched once by an automated reader (stored copies); no person opened them",
+   "VERIFIED"
+  ],
+  [
+   "I17-S2",
+   "A seven-frequency drive was conjectured to favour a fourteen-fold quasipattern, which had not been observed in experiments as of 2004 (Topaz et al., full text)",
+   "CITE",
+   "search-engine excerpts of the full text only; the full text was not opened; status after 2004 unknown",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I17-S3",
+   "A teaching rig drives silicone oil with a commercial audio shaker over roughly 15 to 60 Hz and notes that a small bath limits Fourier resolution (Pedersen et al., EJP 44, 065002); novelty-seeking automated experiments ran on a force microscope, with the warning that noise can look novel (Bulanadi et al., ACS Nanoscience Au 6, 86)",
+   "CITE",
+   "each full text fetched once by an automated reader, 2026-12-18 (stored copies); no person opened them",
+   "VERIFIED"
+  ],
+  [
+   "I17-S4",
+   "Automated discovery of diverse patterns was shown in a simulated system (Reinke et al., arXiv:1908.06663); a neuroscience benchmark has language models ahead of human experts (Luo et al., arXiv:2403.03230); phone experiments were run with 350 students and a worldwide audience (Staacks et al., arXiv:2206.07157)",
+   "CITE",
+   "abstract page fetched once by an automated reader, 2026-12-18 (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I17-S5",
+   "A professional cell uses accelerometer feedback and temperature control to 0.005 degrees (arXiv:physics/0509087); 96 against 44 percent positive results (Scheel et al. 2021); locked predictions of 50 cardiovascular trials (preprint, doi:10.64898/2026.09.23.26363773); language models with fixed knowledge dates (arXiv:2510.11677); an instrument benchmark on simulators only (arXiv:2606.16802); 243 rocket launches recorded by smartphones (Signals 6, 5)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I17-S6",
+   "GPT-4 predictions correlated strongly with real treatment effects across 70 preregistered survey experiments (Ashokkumar et al., Nature 656, 115, 2026)",
+   "CITE",
+   "university publication record fetched once by an automated reader, 2026-12-17 (stored copy); the article itself was not opened",
+   "VERIFIED"
+  ],
+  [
+   "I17-S7",
+   "A seller's site counts 76 public remote laboratories (LabsLand); a marketplace where software agents hire people launched in February 2026 (Built In)",
+   "REPORTED",
+   "search-engine excerpts of the seller's site and of a press article only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I17-S8",
+   "Experiments with two-frequency drives produced twelve-fold quasipatterns in the 1990s (Edwards and Fauve, J. Fluid Mech. 278, 123, 1994, as cited in later papers)",
+   "CITE",
+   "search-engine excerpts of later papers that cite it only; the original was not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

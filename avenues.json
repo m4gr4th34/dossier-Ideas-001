@@ -180,6 +180,18 @@
    ]
   },
   {
+   "name": "Idea 17 · The pattern nobody has shaken: a self-tuning rig built from audio parts hunts a fourteen-fold quasipattern",
+   "thesis": "Conjecture: a dish of oil on a bass shaker, driven by a sound file with seven frequencies and tuned in a closed loop against a camera, is expected to reach wave patterns that tuning by hand has not reached, and we conjecture that the fourteen-fold quasipattern, predicted by theory and found in computer models, is the right first target. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "topaz2004",
+    "rucklidge2007",
+    "pedersen2023"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -336,6 +348,18 @@
     "expr": "3 + 2 + 5 + 5",
     "lo": 15,
     "hi": 15
+   },
+   {
+    "label": "Idea 17 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20",
+    "expr": "4 + 3 + 4 + 4",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 17: seven amplitudes and six relative phases make thirteen settings",
+    "expr": "7 + 6",
+    "lo": 13,
+    "hi": 13
    }
   ]
  }

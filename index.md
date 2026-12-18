@@ -25,6 +25,7 @@ An Open Dossier · **Ideas-001**
 | Idea 12 · The language blind spot: are machine novelty checks only reading English? | Conjecture: the novelty checks that idea-generating systems rely on, this dossier’s included, miss prior work published only in languages other than English more often than they miss comparable work in English, and searching in the source language is expected to recover much of the difference. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. | OPEN-UNVERIFIED | — | liuzhao2026, shahid2025, robakiewicz2026 |
 | Idea 15 · Listening for falling satellites: a census of re-entry sonic booms in public seismic and citizen-sensor data | Conjecture: the sonic booms of spacecraft and rocket stages falling back through the atmosphere can be found, for many re-entries and not only one, in seismic and infrasound recordings that are already public, including those of inexpensive citizen stations. A first census is expected to show how often a falling object is heard and where the method fails. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. | OPEN-UNVERIFIED | — | imperial2026, spacecom2026, pishake2024 |
 | Idea 16 · Scores you can lose: sealed, independently timestamped predictions in place of an AI drafter’s opinion scores | Conjecture: an AI drafter that must attach to each idea a few numerical predictions about the idea’s own first experiment, sealed with a timestamp that a third party can verify, will turn out to be measurably miscalibrated, and the record of how its predictions resolve is expected to be a better guide to its ideas than the scores it gives them. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. | OPEN-UNVERIFIED | — | bisht2026, vaccaro2026, hypstudy2026 |
+| Idea 17 · The pattern nobody has shaken: a self-tuning rig built from audio parts hunts a fourteen-fold quasipattern | Conjecture: a dish of oil on a bass shaker, driven by a sound file with seven frequencies and tuned in a closed loop against a camera, is expected to reach wave patterns that tuning by hand has not reached, and we conjecture that the fourteen-fold quasipattern, predicted by theory and found in computer models, is the right first target. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. | OPEN-UNVERIFIED | — | topaz2004, rucklidge2007, pedersen2023 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 
 ## Consistency checks
@@ -57,8 +58,10 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 14 total: upside 4 + novelty 2 + data speed 5 + solo fit 5 = 16 of 20
 - [PASS] Idea 15 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
 - [PASS] Idea 16 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
+- [PASS] Idea 17 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
+- [PASS] Idea 17: seven amplitudes and six relative phases make thirteen settings
 
-**TOTAL: 26 checks · 26 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 28 checks · 28 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -84,7 +87,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 16 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 17 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -214,6 +217,14 @@ Every idea in this dossier carries four scores out of five, and every one is an 
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 16 is a proposal that nobody has tried. Its feasibility is claim `I16-C` in the public ledger, its novelty claim `I16-N` and its scores claim `I16-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
+### Idea 17 — The pattern nobody has shaken: a self-tuning rig built from audio parts hunts a fourteen-fold quasipattern
+
+Shake a dish of liquid up and down and its surface breaks into standing waves: stripes, squares, hexagons and, with the right drive, patterns with the forbidden symmetries of quasicrystals. Theorists worked out how the mix of frequencies in the drive selects the pattern [Topaz ’04], and a computer model then produced a pattern with fourteen-fold symmetry [Rucklidge ’07]. A teaching rig built around a commercial audio shaker already makes these waves [Pedersen ’23]. We conjecture that a program that tunes the drive against what a camera sees is the missing piece, because the recipe for fourteen-fold order has more settings than a person can tune by hand.
+
+`Fluid physics, experiment-running agent · proposed Friday 18 December 2026, 03:00 PT · scores: upside 4, novelty 3, data speed 4, solo fit 4; total 15 of 20 · full chapter: idea-017.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 17 is a proposal that nobody has tried. Its feasibility is claim `I17-C` in the public ledger, its novelty claim `I17-N` and its scores claim `I17-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 HOW FAR TO TRUST THIS
@@ -309,3 +320,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Vaccaro ’26** — Vaccaro (2026). Argues that preregistration, the practice of publicly committing to hypotheses, methods and analysis plans before data are collected, should be extended to experiments that use AI agents, and proposes a template for it. *‘Preregistration for Experiments with AI Agents’, arXiv:2606.11217, submitted 3 May 2026 (preprint)*
 
 - **hypothesis study ’26** — Authors not recorded (2026). A pre-registered study of selecting machine-generated hypotheses which states that its registration times come from the local file system, are not attested by a third party, and are offered as a record and not as proof. Seen only as a search-engine excerpt; the authors’ names were not in the excerpt. *‘Selecting LLM-Generated Hypotheses Raises Truth Beyond What an LLM Panel Expects: A Pre-registered Study on NAS-Bench-201 and HPOBench’, arXiv:2611.00643*
+
+- **Topaz ’04** — Topaz, Porter and Silber (2004). Shows that the pattern of waves on a shaken fluid can be steered by changing the harmonic content of the drive, through three-wave interactions between the growing waves and damped ones. The conjectured seven-frequency drive for a fourteen-fold quasipattern, and the statement that none had been observed in experiments, were seen only as search-engine excerpts of the full text. *‘Multi-frequency control of Faraday wave patterns’, Physical Review E 70, 066206 (2004), doi:10.1103/PhysRevE.70.066206, arXiv:nlin/0406034*
+
+- **Rucklidge ’07** — Rucklidge and Silber (2007). Tests two proposed mechanisms for quasipatterns in a parametrically forced partial differential equation that shares features of the shaken-fluid experiment, and finds twelve-fold and fourteen-fold quasipatterns there. The fourteen-fold pattern is a result of the model, not of a laboratory. *‘Quasipatterns in parametrically forced systems’, Physical Review E 75, 055203 (2007), doi:10.1103/PhysRevE.75.055203, arXiv:nlin/0610063*
+
+- **Pedersen ’23** — Pedersen, Abildgaard, Jacobsen and Juul (2023). A modular teaching rig for waves on a vibrated bath: a commercial audio shaker and low-cost amplifier drive silicone oil of about 20 centistokes over roughly 15 to 60 hertz, and the threshold is measured against frequency. The authors note that the small bath limits Fourier resolution. No cost is stated. *‘A modular experimental system for teaching fluid dynamics with Faraday waves’, European Journal of Physics 44, 065002 (2023); author copy at https://pure.au.dk/ws/files/417794172/Pedersen_2023_Eur._J._Phys._44_065002.pdf*
