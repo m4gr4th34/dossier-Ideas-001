@@ -29,7 +29,8 @@
 | 12 | Idea 7 — The unwritten half: a failure-and-know-how corpus for one experimental subfield | AI for research, experimental physics | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-007.html) |
 | 13 | Idea 12 — The language blind spot: are machine novelty checks only reading English? | AI for research, retrieval | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-012.html) |
 | 14 | Idea 15 — Listening for falling satellites: a census of re-entry sonic booms in public seismic and citizen-sensor data | Geophysics, space debris | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-015.html) |
-| 15 | Idea 2 — A hunt for dark compact objects in Gaia’s star tracks | Astrophysics, dark matter | 14 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-002.html) |
+| 15 | Idea 16 — Scores you can lose: sealed, independently timestamped predictions in place of an AI drafter’s opinion scores | AI for research, method | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-016.html) |
+| 16 | Idea 2 — A hunt for dark compact objects in Gaia’s star tracks | Astrophysics, dark matter | 14 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-002.html) |
 <!-- IDEAS:END -->
 
 **Chapters are separate, living pages (author's direction, 2026-12-17).** Chapter 1, the list, is `index.html`. Each idea is its own chapter, `idea-NNN.html`, generated from `ideas/idea-NNN.json` by `tools/build_ideas.py` (see `tools/README.md`).

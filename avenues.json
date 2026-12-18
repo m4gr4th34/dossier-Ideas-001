@@ -168,6 +168,18 @@
    ]
   },
   {
+   "name": "Idea 16 · Scores you can lose: sealed, independently timestamped predictions in place of an AI drafter’s opinion scores",
+   "thesis": "Conjecture: an AI drafter that must attach to each idea a few numerical predictions about the idea’s own first experiment, sealed with a timestamp that a third party can verify, will turn out to be measurably miscalibrated, and the record of how its predictions resolve is expected to be a better guide to its ideas than the scores it gives them. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "bisht2026",
+    "vaccaro2026",
+    "hypstudy2026"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -316,6 +328,12 @@
    {
     "label": "Idea 15 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20",
     "expr": "4 + 3 + 4 + 4",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 16 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
+    "expr": "3 + 2 + 5 + 5",
     "lo": 15,
     "hi": 15
    }

@@ -1,0 +1,178 @@
+{
+ "n": 16,
+ "name": "Scores you can lose: sealed, independently timestamped predictions in place of an AI drafter’s opinion scores",
+ "field": "AI for research, method",
+ "slot": "Friday 18 December 2026, 02:00 PT",
+ "scores": {
+  "upside": 3,
+  "novelty": 2,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "Conjecture: an AI drafter that must attach to each idea a few numerical predictions about the idea’s own first experiment, sealed with a timestamp that a third party can verify, will turn out to be measurably miscalibrated, and the record of how its predictions resolve is expected to be a better guide to its ideas than the scores it gives them. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour.",
+ "summary": "Every idea in this dossier carries four scores out of five, and every one is an opinion that can never be shown wrong. A position paper on AI scientists asks for something stronger: a central register in which every machine-generated hypothesis is recorded before it is tested [[bisht2026]]. Templates for registering experiments with AI agents in advance now exist [[vaccaro2026]], and at least one study that registered its own predictions admits that its timestamps come from its own computer and prove nothing to an outsider [[hypstudy2026]]. We conjecture that the missing piece is small: sealed predictions about real first experiments, stamped by a third party, and scored when the experiments are run.",
+ "pitch": [
+  "This dossier gives each idea a score for upside, novelty, speed and fit. Nothing can ever happen that would make one of those scores wrong. That is what the audit page means when it says the scores are uncalibrated.",
+  "A prediction is different. For each idea, the drafter writes down a few numbers about what the first days of the experiment will show: how many items the search will find, what fraction will survive the hand check, what the first pass rate will be. Each comes with a range. The file is sealed and its fingerprint is anchored in a public record that the author does not control, so nobody, including the drafter, can adjust it afterwards.",
+  "Then the first days of each experiment are run, and the predictions resolve. After a dozen ideas there is a table: how often the truth fell inside the drafter’s ranges. That table is a fact about the drafter, and a reader can use it to decide how much weight to give the next idea."
+ ],
+ "pitch_punch": "A score is an opinion. A sealed prediction is a bet the drafter can lose in public.",
+ "why_now": [
+  "The demand has been stated. A position paper lists, among its remedies for the weaknesses of AI scientists, a central preregistration repository for AI-generated hypotheses [[bisht2026]]. A separate paper argues that the practice of committing to hypotheses and analysis plans in advance should be extended to experiments run with AI agents, and offers a template [[vaccaro2026]].",
+  "The practice is spreading, with a weakness its users admit. One study of machine-generated hypotheses registered its stages in advance and then noted that the times came from its own file system and were not attested by anyone else, so that the record is offered as a record and not as proof [[hypstudy2026]]. A timestamp that only the author can vouch for does not stop an author, or a model, from quietly revising a prediction.",
+  "This dossier format already carries the fix for its releases: a fingerprint of the published files anchored in a public blockchain. Using the same mechanism for predictions, before any experiment, is a small step. What was found this hour were registrations of computational studies; a running, third-party-stamped record of an AI drafter’s predictions about physical experiments, with its hit rate, was not found. That is true only to our knowledge, and the field is crowded."
+ ],
+ "reported": null,
+ "why_punch": "People keep asking for a register of machine hypotheses. The ones that exist are stamped by their own authors.",
+ "experiment": [
+  "Days 1 to 2: write the form. For each of this dossier’s ideas the drafter states three to five numerical predictions about the first days of its first experiment, each with a range it claims will hold four times in five, and each with the exact procedure that will decide it.",
+  "Day 3: seal the file. Publish its fingerprint in this repository and anchor it in a public timestamp service, without making a release. From this point the predictions cannot be changed unnoticed.",
+  "Days 4 to 12: run the first step of as many first experiments as need no hardware and no other people: counting what public sources contain, sampling, the first trial on a laptop. Record each outcome against its prediction.",
+  "Days 13 to 14: publish the table: how many predictions resolved, how often the truth fell in range, how wide the ranges were, and how the result compares with the scores the drafter gave the same ideas."
+ ],
+ "exp_punch": "The dossier would then contain, for the first time, numbers about its own drafter that the drafter did not choose.",
+ "breakthrough": [
+  "No breakthrough is claimed. The best outcome is a habit that spreads: ideas from machines arrive with sealed predictions, and readers look at a drafter’s record before they look at its enthusiasm. For this dossier the gain is immediate, since the open finding that its scores have no calibration would close, one way or the other.",
+  "There is a sharper result available. If the drafter’s scores turn out to bear no relation to how its predictions resolve, the scores should be dropped from the format."
+ ],
+ "risks": [
+  "Predictions about the first days of an experiment are easy to make safe. A drafter can choose quantities it already half knows, and ranges wide enough to hold anything. The width of the ranges is reported, but there is no rule that forces a prediction to be interesting.",
+  "A dozen ideas with a few predictions each is a small sample, and the predictions for one idea are not independent of each other. The resulting hit rate will be rough.",
+  "The first steps that need no hardware and no other people are not a fair sample of the ideas. The kitchen and the interviews will not resolve in two weeks.",
+  "This is a crowded corner. Registration in advance is an old practice, templates for AI agents exist, and it is likely that someone has already anchored such a register in a public timestamp. Novelty is scored low for that reason.",
+  "The drafter and the person running the first steps are closely linked. Sealing prevents changing a prediction; it does not prevent choosing which experiments to run first."
+ ],
+ "open": "that an AI drafter’s sealed numerical predictions about its own ideas’ first experiments will show measurable miscalibration, and that their resolution is expected to be more informative than its scores, is a conjecture: no prediction has been sealed. It is claim <span class=\"mono\">I16-C</span> in the public ledger. That no running, third-party-timestamped record of an AI drafter’s predictions about physical experiments exists is claim <span class=\"mono\">I16-N</span>, true only to our knowledge after one search of a crowded field. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the drafter learns to predict only what it already knows.",
+ "rejected": [
+  "Nothing this hour cleared the bar the sprint set for itself, 16 of 20 with an upside of at least 4. Five candidates were sketched; this one had the highest total, at 15, and is published with that said plainly. The others were dropped as follows.",
+  "A remote trial of whether an AI assistant helps ordinary people do a real physical experiment at home, using the sound measurements of an earlier chapter as the task. The runner-up, at about 14. Trials of this kind have needed laboratories: one randomised 153 novices and found that assistance did not significantly raise completion of a laboratory workflow [[hong2026]], and a pilot in a real biology laboratory compared an AI model with internet access alone [[romero2025]]. A version on kitchen tables was not found, but simple tasks may tell little about real laboratory skill.",
+  "Ranking this dossier’s ideas by running the first day of each. Taken as a method: when 43 researchers carried out machine-generated and human ideas, the machine ideas lost significantly more of their score [[si2025]]. It is also simply the work that should be done next.",
+  "A hundred-dollar open time tagger for photon-counting experiments. Taken: an open-source, low-cost time-tagging module with 30 picosecond precision has been published [[rossetta2022]].",
+  "A census of flying insects from photographs of car number plates. Taken: a national citizen survey already counts insects on number plates through a phone app [[bugsmatter2022]]."
+ ],
+ "score_note": "Upside 3: a better habit and a closed audit finding, not a discovery. Novelty 2: advance registration is established, templates for AI agents exist, and only the combination of third-party stamps, physical experiments and a running hit rate was not found, on one search. Data speed 5: sealing takes a day and several first steps need only public data. Solo fit 5: the machinery is already in the dossier format.",
+ "cost": "Model usage and the author’s time. Nothing is bought.",
+ "card_cites": [
+  "bisht2026",
+  "vaccaro2026",
+  "hypstudy2026"
+ ],
+ "cites": {
+  "bisht2026": {
+   "chip": "Bisht ’26",
+   "who": "Bisht, Kumar, Jablonka, Mausam and Krishnan (2026)",
+   "what": "A position paper arguing that agentic AI scientists are not built for autonomous discovery. One of its four challenges is that the underlying models are trained on corpora that omit the tacit procedural and failure knowledge of laboratory practice. An argument, not a measurement; it names the gap this idea tries to fill.",
+   "src": "‘Agentic AI Scientists Are Not Built For Autonomous Scientific Discovery’, arXiv:2605.08956, submitted 12 May 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "vaccaro2026": {
+   "chip": "Vaccaro ’26",
+   "who": "Vaccaro (2026)",
+   "what": "Argues that preregistration, the practice of publicly committing to hypotheses, methods and analysis plans before data are collected, should be extended to experiments that use AI agents, and proposes a template for it.",
+   "src": "‘Preregistration for Experiments with AI Agents’, arXiv:2606.11217, submitted 3 May 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "hypstudy2026": {
+   "chip": "hypothesis study ’26",
+   "who": "Authors not recorded (2026)",
+   "what": "A pre-registered study of selecting machine-generated hypotheses which states that its registration times come from the local file system, are not attested by a third party, and are offered as a record and not as proof. Seen only as a search-engine excerpt; the authors’ names were not in the excerpt.",
+   "src": "‘Selecting LLM-Generated Hypotheses Raises Truth Beyond What an LLM Panel Expects: A Pre-registered Study on NAS-Bench-201 and HPOBench’, arXiv:2611.00643",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "hong2026": {
+   "chip": "Hong ’26",
+   "who": "Hong, Kleinman, Mathiowetz et al. (2026)",
+   "what": "A pre-registered randomised trial of 153 novices in which assistance from language models did not significantly raise completion of a multi-step laboratory workflow, 5.2 percent against 6.6 percent with internet access alone, though the assisted group did numerically better on four of five tasks.",
+   "src": "‘Measuring Mid-2025 LLM-Assistance on Novice Performance in Biology’, arXiv:2602.16703, submitted 18 Feb 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "romero2025": {
+   "chip": "Romero-Severson ’25",
+   "who": "Romero-Severson, Harvey, Generous and Mach (2025)",
+   "what": "A pilot study in a real biology laboratory comparing participants who had an AI reasoning model with a control group who had only internet access, with lessons on designing such studies. Its abstract gives no outcome numbers.",
+   "src": "‘Measuring skill-based uplift from AI in a real biological laboratory’, arXiv:2512.10960, submitted 29 Oct 2025 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "si2025": {
+   "chip": "Si ’25",
+   "who": "Si, Hashimoto and Yang (2025)",
+   "what": "Forty-three expert researchers each carried out a randomly assigned research idea, written either by an expert or by a language model. After execution the machine-generated ideas lost significantly more review score than the human ones on every measure, erasing their earlier advantage.",
+   "src": "‘The Ideation-Execution Gap: Execution Outcomes of LLM-Generated versus Human Research Ideas’, arXiv:2506.20803, submitted 25 Jun 2025",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "rossetta2022": {
+   "chip": "Rossetta ’22",
+   "who": "Rossetta, Slenders, Donato et al. (2022)",
+   "what": "An open-source, low-cost, multi-channel time-tagging module built on a programmable logic chip that tags single-photon events with 30 picosecond precision, made for fluorescence microscopy. Seen only as a search-engine excerpt.",
+   "src": "‘The BrightEyes-TTM as an open-source time-tagging module for democratising single-photon microscopy’, Nature Communications 13, 7406 (2022), doi:10.1038/s41467-022-35064-0",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "bugsmatter2022": {
+   "chip": "Bugs Matter ’22",
+   "who": "Buglife and Kent Wildlife Trust (survey report, 2022)",
+   "what": "A citizen survey in which drivers clean their number plate, make a journey, and count the insects on it through a phone app; its own report states a 58.5 percent fall in insects sampled between 2004 and 2021. A charity’s report on its own survey, seen only as a search-engine excerpt.",
+   "src": "The Bugs Matter Citizen Science Survey, 2021 national report, https://cdn.buglife.org.uk/2022/05/Bugs-Matter-2021-National-Report.pdf",
+   "kind": "agency",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I16-C",
+   "Idea 16 conjecture: an AI drafter's sealed numerical predictions about its own ideas' first experiments are expected to show measurable miscalibration, and their resolution is expected to be more informative than its scores",
+   "EST",
+   "none; untested proposal drafted by AI; no prediction sealed",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I16-N",
+   "No running, third-party-timestamped record of an AI drafter's predictions about physical experiments was found",
+   "NOVEL",
+   "prior-art web search 2026-12-18 (AI, 1 query in a crowded field, plus abstracts)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I16-E",
+   "Idea 16 scores: upside 3, novelty 2, data speed 5, solo fit 5; total 15, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I16-S1",
+   "A position paper proposes a central preregistration repository for AI-generated hypotheses (Bisht et al., arXiv:2605.08956); a template for preregistering experiments with AI agents exists (Vaccaro, arXiv:2606.11217)",
+   "CITE",
+   "each abstract page fetched once by an automated reader (stored copies); no person opened them",
+   "VERIFIED"
+  ],
+  [
+   "I16-S2",
+   "A pre-registered study states its registration times are local and not attested by a third party (arXiv:2611.00643)",
+   "CITE",
+   "search-engine excerpt only; page not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I16-S3",
+   "Prior art for rejected candidates: novice uplift trial (arXiv:2602.16703), laboratory uplift pilot (arXiv:2512.10960), ideation-execution gap (arXiv:2506.20803)",
+   "CITE",
+   "abstract page fetched once by an automated reader, 2026-12-18 (stored copy); preprint; no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I16-S4",
+   "An open-source time-tagging module with 30 ps precision exists (Nature Communications 13, 7406); a citizen survey counts insects on number plates (Bugs Matter report)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

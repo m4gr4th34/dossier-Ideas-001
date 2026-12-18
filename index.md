@@ -24,6 +24,7 @@ An Open Dossier · **Ideas-001**
 | Idea 7 · The unwritten half: a failure-and-know-how corpus for one experimental subfield | Conjecture: a few hours of structured interviews with experimental physicists about what failed and what nobody writes down, run by an AI interviewer and published with consent, will measurably improve a model’s answers to practical questions in that subfield, tested on an expert whose interview was held out. Scored 15 of 20 by the AI drafter, below the bar this sprint set for itself. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
 | Idea 12 · The language blind spot: are machine novelty checks only reading English? | Conjecture: the novelty checks that idea-generating systems rely on, this dossier’s included, miss prior work published only in languages other than English more often than they miss comparable work in English, and searching in the source language is expected to recover much of the difference. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. | OPEN-UNVERIFIED | — | liuzhao2026, shahid2025, robakiewicz2026 |
 | Idea 15 · Listening for falling satellites: a census of re-entry sonic booms in public seismic and citizen-sensor data | Conjecture: the sonic booms of spacecraft and rocket stages falling back through the atmosphere can be found, for many re-entries and not only one, in seismic and infrasound recordings that are already public, including those of inexpensive citizen stations. A first census is expected to show how often a falling object is heard and where the method fails. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. | OPEN-UNVERIFIED | — | imperial2026, spacecom2026, pishake2024 |
+| Idea 16 · Scores you can lose: sealed, independently timestamped predictions in place of an AI drafter’s opinion scores | Conjecture: an AI drafter that must attach to each idea a few numerical predictions about the idea’s own first experiment, sealed with a timestamp that a third party can verify, will turn out to be measurably miscalibrated, and the record of how its predictions resolve is expected to be a better guide to its ideas than the scores it gives them. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. | OPEN-UNVERIFIED | — | bisht2026, vaccaro2026, hypstudy2026 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 
 ## Consistency checks
@@ -55,8 +56,9 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 13 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
 - [PASS] Idea 14 total: upside 4 + novelty 2 + data speed 5 + solo fit 5 = 16 of 20
 - [PASS] Idea 15 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
+- [PASS] Idea 16 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
 
-**TOTAL: 25 checks · 25 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 26 checks · 26 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -82,7 +84,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 15 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 16 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -204,6 +206,14 @@ In January 2026 two researchers showed that earthquake sensors can track a falli
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 15 is a proposal that nobody has tried. Its feasibility is claim `I15-C` in the public ledger, its novelty claim `I15-N` and its scores claim `I15-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
+### Idea 16 — Scores you can lose: sealed, independently timestamped predictions in place of an AI drafter’s opinion scores
+
+Every idea in this dossier carries four scores out of five, and every one is an opinion that can never be shown wrong. A position paper on AI scientists asks for something stronger: a central register in which every machine-generated hypothesis is recorded before it is tested [Bisht ’26]. Templates for registering experiments with AI agents in advance now exist [Vaccaro ’26], and at least one study that registered its own predictions admits that its timestamps come from its own computer and prove nothing to an outsider [hypothesis study ’26]. We conjecture that the missing piece is small: sealed predictions about real first experiments, stamped by a third party, and scored when the experiments are run.
+
+`AI for research, method · proposed Friday 18 December 2026, 02:00 PT · scores: upside 3, novelty 2, data speed 5, solo fit 5; total 15 of 20 · full chapter: idea-016.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 16 is a proposal that nobody has tried. Its feasibility is claim `I16-C` in the public ledger, its novelty claim `I16-N` and its scores claim `I16-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 HOW FAR TO TRUST THIS
@@ -295,3 +305,7 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Space.com ’26** — Space.com (news report, early 2026). A news report on the same study stating that at least three large pieces of space debris fall back to Earth every day on average. Seen only as a search-engine excerpt. *‘Earthquake sensors can track space junk that crashes back to Earth’, https://www.space.com/space-exploration/satellites/earthquake-sensors-can-track-space-junk-that-crashes-back-to-earth*
 
 - **capsule paper ’24** — Authors not recorded (2024). A paper reporting seismic and acoustic detection of the return of the OSIRIS-REx sample capsule with an off-grid citizen seismometer fitted with an infrasound sensor, described as the first such detection its authors knew of. Seen only as a search-engine excerpt of a copy hosted by the instrument’s maker; the authors’ names were not in the excerpt. *‘Seismoacoustic measurements of the OSIRIS-REx re-entry with an off-grid Raspberry PiShake’*
+
+- **Vaccaro ’26** — Vaccaro (2026). Argues that preregistration, the practice of publicly committing to hypotheses, methods and analysis plans before data are collected, should be extended to experiments that use AI agents, and proposes a template for it. *‘Preregistration for Experiments with AI Agents’, arXiv:2606.11217, submitted 3 May 2026 (preprint)*
+
+- **hypothesis study ’26** — Authors not recorded (2026). A pre-registered study of selecting machine-generated hypotheses which states that its registration times come from the local file system, are not attested by a third party, and are offered as a record and not as proof. Seen only as a search-engine excerpt; the authors’ names were not in the excerpt. *‘Selecting LLM-Generated Hypotheses Raises Truth Beyond What an LLM Panel Expects: A Pre-registered Study on NAS-Bench-201 and HPOBench’, arXiv:2611.00643*
