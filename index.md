@@ -26,6 +26,7 @@ An Open Dossier · **Ideas-001**
 | Idea 24 · Try again: experiments that failed at the synchrotron for a reason that has since been removed | Conjecture: one large X-ray facility requires a two-page report after every publicly funded session, saying what was measured and how well it went, and makes the reports public after three years. We conjecture that an AI reader of these reports is expected to produce a usable table of why real experiments fail, and a shortlist of experiments that failed for want of beam quality before the machine was rebuilt in 2020 and are expected to be worth trying again. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | esrfreports, tan2026, esrfupgrade |
 | Idea 25 · Experiments that never happened: how often AI research agents report a patent’s made-up example as a measured result | Conjecture: patents are allowed to contain experiments that were never run, written with invented numbers, and people who cite them almost always take them for real. We conjecture that AI research agents, which read patents as a technical source, are expected to make the same mistake at a rate that can be measured in two weeks and cut with a simple filter. Scored 16 of 20 by the AI drafter, but with an upside of 3, so it does not clear the sprint’s bar. | OPEN-UNVERIFIED | — | sciencepolicy2019, freilich2019, jianggoetz2024 |
 | Idea 26 · What made it convincing: the revisions that moved expert-graded evidence up a notch, as a school for AI experiment planners | Conjecture: one journal grades the strength of evidence in every paper it reviews on a fixed six-word scale, publishes the reviews, and grades the paper again after the authors revise. We conjecture that the cases where the grade went up are a record of which added work experts accepted as strengthening a claim, and that this record is expected to teach and test an AI on the question that matters most when planning research: which experiment next. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | adamson2026, elifeeditorial2022, hardwicke2024 |
+| Idea 27 · Recall notices for science: when a numerical library fixes a wrong-answer bug, find the published results that were exposed | Conjecture: the numerical libraries that science runs on keep a public record of every bug they fix, including the ones that silently returned wrong numbers. Nothing tells the researchers whose published analysis called the faulty function. We conjecture that an AI agent can read those fixes, find the public research code that was exposed, and, where the code still runs, re-run it with the old and the corrected library to see whether a published number moves. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | numbugs2017, crossproject2020, fuschneider2020 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | Conjecture: the rules of a currency that pays everyone a basic income can be tested as a real-money online game with about 100 paid participants in two weeks, and the same run can test whether LLM-simulated players predict human behaviour in an interactive economy. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half: a failure-and-know-how corpus for one experimental subfield | Conjecture: a few hours of structured interviews with experimental physicists about what failed and what nobody writes down, run by an AI interviewer and published with consent, will measurably improve a model’s answers to practical questions in that subfield, tested on an expert whose interview was held out. Scored 15 of 20 by the AI drafter, below the bar this sprint set for itself. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -94,8 +95,10 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 26 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
 - [PASS] Idea 26: 899 of 2,051 articles is about 43.8 percent
 - [PASS] Idea 26: 364 improved papers at 76.6 percent implies about 475 that started as incomplete
+- [PASS] Idea 27 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 27: 49 of 1,132 affected modules is about 4 percent
 
-**TOTAL: 53 checks · 53 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 55 checks · 55 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -121,7 +124,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 26 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 27 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -331,6 +334,14 @@ One life-science journal attaches to every reviewed paper a short assessment tha
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 26 is a proposal that nobody has tried. Its feasibility is claim `I26-C` in the public ledger, its novelty claim `I26-N` and its scores claim `I26-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
+### Idea 27 — Recall notices for science: when a numerical library fixes a wrong-answer bug, find the published results that were exposed
+
+When a car part is found faulty, owners get a recall notice. When a numerical library fixes a bug that returned wrong answers, nobody tells the scientists who used it. One study of numerical libraries catalogued 269 such bugs [numerical bug study ’17]. An analysis of a scientific software ecosystem found 1,132 downstream modules affected by known upstream bugs, of which only 49 had been reported [cross-project bug study ’20]. And in one well-known case, a script whose output depended on the operating system was said by a news headline to have put more than a hundred studies in doubt; a careful look at ten of them found that six were not affected and four might be, depending on details their papers did not state [Fu, Schneider ’20]. We conjecture that an agent can do this tracing routinely, and carry it one step further than anyone was found to have done: to the published result.
+
+`AI for research, automated checking of research code · proposed Friday 18 December 2026, 13:00 PT · scores: upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20 · full chapter: idea-027.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 27 is a proposal that nobody has tried. Its feasibility is claim `I27-C` in the public ledger, its novelty claim `I27-N` and its scores claim `I27-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 HOW FAR TO TRUST THIS
@@ -486,3 +497,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **eLife editorial ’22** — Authors not captured in the excerpt (2022). The editorial announcing that the journal would end accept or reject decisions after peer review and publish every paper it reviews together with its reviews and an assessment of the significance of the findings and the strength of the evidence. Seen only as a search-engine excerpt. *‘Peer review without gatekeeping’, eLife (2022), doi:10.7554/eLife.83889*
 
 - **Hardwicke ’24** — Hardwicke, Schiavone, Clarke and Vazire (2024). Tests whether readers interpret the journal’s assessment phrases as intended. Among 301 people with a doctoral or graduate degree, only 20 percent of implied rankings for importance and 15 percent for strength of support matched the intended order, against 62 and 67 percent for an alternative vocabulary; phrases in the middle of the scale such as solid and convincing were most often misranked. *‘An empirical appraisal of eLife’s assessment vocabulary’, PLOS Biology 22(8), e3002645 (2024), doi:10.1371/journal.pbio.3002645*
+
+- **numerical bug study ’17** — Authors not captured in the excerpt (2017). A study of real-world numerical bugs in five numerical libraries, NumPy, SciPy, LAPACK, the GNU Scientific Library and Elemental, which identifies and examines 269 bugs and proposes a categorisation with their frequency, symptoms and fixes. Seen only as a search-engine excerpt of a preprint. *Preprint of a paper at the Automated Software Engineering conference, 2017, https://huiguoo.github.io/files/ase17main-numerical_bug_study-preprint.pdf (title not captured in the excerpt)*
+
+- **cross-project bug study ’20** — Authors not captured in the excerpt (2020). Presents an approach to estimating the impact of a cross-project bug within its software ecosystem by finding the downstream modules that call the faulty upstream function under the conditions that trigger the failure. It reports that only 49 of the 1,132 affected downstream modules it found had previously been reported as affected. Seen only as a search-engine excerpt of an index page. *Proceedings of the International Conference on Software Engineering 2020, doi:10.1145/3377811.3380442 (title not captured in the excerpt)*
+
+- **Fu, Schneider ’20** — Fu and Schneider (2020). Analyses the ten articles suggested to be affected by a glitch in a set of scripts for calculating chemical shifts, whose output depended on the operating system’s default file sorting; a news headline had suggested errors in more than 100 studies. Six of the ten were not affected; four used the affected values in support of their findings and could be significantly affected, depending on whether one script was run on a particular operating system, which the papers do not say. The authors state that no auditing process is available to check whether a citing paper’s findings depend on invalid knowledge. *‘Towards Knowledge Maintenance in Scientific Digital Libraries with the Keystone Framework’, ACM/IEEE Joint Conference on Digital Libraries 2020*

@@ -1,0 +1,178 @@
+<!--edition
+eyebrow: An Open Dossier · <b>Ideas-001</b> · Idea 27
+title: Recall notices for science: when a numerical library fixes a wrong-answer bug, find the published results that were exposed
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<p class="abstract"><b>Idea 27 of the 72-hour idea sprint — ai for research, automated checking of research code. Proposed Friday 18 December 2026, 13:00 PT. Working draft, produced by an AI system and not yet reviewed by the author.</b> Conjecture: the numerical libraries that science runs on keep a public record of every bug they fix, including the ones that silently returned wrong numbers. Nothing tells the researchers whose published analysis called the faulty function. We conjecture that an AI agent can read those fixes, find the public research code that was exposed, and, where the code still runs, re-run it with the old and the corrected library to see whether a published number moves. This page states the idea, why it may be timely, a first experiment expected to return real data within about two weeks, what would make it matter and what would kill it. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the drafter’s judgments, not measurements. No hostile review has been run on this page.</p>
+
+<div class="kicker teal">IDEA 27 · AI FOR RESEARCH, AUTOMATED CHECKING OF RESEARCH CODE</div>
+
+<h2><span class="num">01</span>THE IDEA</h2>
+
+<p>Scientific code stands on shared libraries for linear algebra, statistics, fitting and coordinates. Those libraries are maintained in the open. When a maintainer fixes a function that was quietly returning a wrong number, the fix is recorded, with the versions affected and often the exact input that triggers it.</p>
+
+<p>What does not exist is the next step. No list is kept of the research code that called that function while it was wrong, and no one writes to the authors. A paper can rest on a number that the library’s own maintainers have since declared a bug.</p>
+
+<p>An agent can close the gap. Read the fix. Work out which calls trigger the fault. Search public research code for those calls. Where a project still runs, execute it twice, with the faulty library and the corrected one, and compare the outputs. If a published figure moves, that is a recall notice with evidence attached.</p>
+
+<p class="punch">The bug is public, the fix is public and the research code is public. Only the letter to the authors is missing.</p>
+
+<h2><span class="num">02</span>WHY NOW</h2>
+
+<p>The raw material is catalogued. A study of five numerical libraries, among them the two most used in scientific Python, identified and examined 269 numerical bugs <button class="cite" data-c="numbugs2017">numerical bug study ’17</button>. A survey of astronomy alone lists 3,432 public software packages tied to the research literature <button class="cite" data-c="astrosoftware2025">astronomy software survey ’25</button>.</p>
+
+<p>The tracing has been shown to work one level up. An analysis that followed known bugs through a scientific software ecosystem found 1,132 affected downstream modules, of which only 49, about 4 percent, had been reported as affected <button class="cite" data-c="crossproject2020">cross-project bug study ’20</button>. A 2026 system uses four cooperating AI agents to decide whether a program is affected by a bug fix in a deep-learning library, with 90 percent recall on 122 test pairs; its authors say it could be extended to scientific computing libraries but did not test that <button class="cite" data-c="depradar2026">DepRadar ’26</button>.</p>
+
+<p>The last step is the hard one and is done by hand today. In the best-known case, two researchers went through ten papers said to be affected by a faulty script and found that six were not, while four could be, depending on which operating system the authors had used. They note that no auditing process exists to check whether a paper’s findings depend on something since found invalid <button class="cite" data-c="fuschneider2020">Fu, Schneider ’20</button>. On two searches, nothing was found that carries known library bugs through to re-run published results. That is true only to our knowledge.</p>
+
+<p class="punch">Of 1,132 affected modules, 49 had been told. That was the software. Nobody has counted the papers.</p>
+
+<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>
+
+<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>
+
+<p>Days 1 to 3: from the public change records of two or three numerical libraries, pick 20 fixed bugs that silently returned wrong numbers. For each, write down the affected versions and the smallest input that triggers it.</p>
+
+<p>Days 4 to 8: have an agent search a list of public research packages for calls that match each trigger. Estimate which library version each project used from its pinned requirements or, failing that, from the dates of its commits.</p>
+
+<p>Days 9 to 12: for the ten most exposed projects that still run, execute the project’s own examples or tests twice, once with the faulty library version and once with the fixed one, and compare the outputs.</p>
+
+<p>Days 13 to 14: publish the method and the counts. Publish a project’s name only where a difference was reproduced, and only after its authors have been told; telling them is the author’s decision.</p>
+
+<p class="punch">Twenty known bugs, a few thousand research projects, ten double runs: does any published number move?</p>
+
+<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>
+
+<p>If re-runs show published numbers that change when a known bug is removed, this is expected to be the first standing mechanism for telling scientists that a result of theirs rests on a fault the library has already admitted. A count of how often that happens would be new.</p>
+
+<p>For AI it is a source of something scarce: real, maintainer-confirmed cases of silently wrong scientific code, with the trigger and the size of the effect. That is expected to be better training and test material for an AI code reviewer than invented bugs.</p>
+
+<p>Exposure is not effect. Calling a function that had a bug does not mean hitting the faulty path. In the one case studied by hand, six of ten papers turned out not to be affected <button class="cite" data-c="fuschneider2020">Fu, Schneider ’20</button>.</p>
+
+<p>Versions are often unknown. Most research projects do not record which library version produced the published numbers, so exposure can only be estimated from dates.</p>
+
+<p>Most research code no longer runs. The double run is expected to work for a minority of projects.</p>
+
+<p>The effect may be nil. Bugs in heavily used paths are caught fast; the ones that last tend to sit in rare corners, and a changed twelfth digit is not a changed result.</p>
+
+<p>A list of possibly wrong papers can do harm if it is wrong itself. Nothing is to be named without a reproduced difference.</p>
+
+<p>The tracing technique is not new <button class="cite" data-c="crossproject2020">cross-project bug study ’20</button>, and novelty for the last step rests on two searches.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that an AI agent can trace maintainer-confirmed wrong-answer bugs in numerical libraries to public research code and reproduce a change in a published result is a conjecture: nothing has been run. It is claim <span class="mono">I27-C</span> in the public ledger. That nobody has carried such bugs through to re-run published results is claim <span class="mono">I27-N</span>, true only to our knowledge after two searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>
+</div>
+
+<p class="punch">The cheapest way this dies: every exposed project either no longer runs or gives the same answer to ten digits.</p>
+
+<h2><span class="num">05</span>WHAT WAS REJECTED ON THE WAY</h2>
+
+<p>Eight candidates were sketched this hour, five of them about making AI better at research. This one cleared the sprint’s bar, with the lowest total that does. The others were dropped as follows.</p>
+
+<p>An AI theorist that proposes new particle-physics models and tests each against published collider results within hours. Taken: an agent system is reported to run collider studies end to end from a model to exclusion limits <button class="cite" data-c="collideragent2026">ColliderAgent ’26</button>, and another engine for autonomous particle phenomenology appeared three days ago <button class="cite" data-c="phenomaton2026">Phenomaton ’26</button>.</p>
+
+<p>The same loop for cosmology, with public survey likelihoods as the referee. Taken: an agent framework is reported to search for dark-energy and modified-gravity models and rank them against survey data <button class="cite" data-c="cosmoagent2026">CosmoAgent ’26</button>.</p>
+
+<p>An agent testing ideas about gravity on open gravitational-wave data. Crowded: agent workflows for gravitational-wave work are already published <button class="cite" data-c="gwagent2026">GWAgent ’26</button>.</p>
+
+<p>An audit of time-zone and clock errors in deposited environmental datasets, using the daily cycle of sunlight as the check. About 15, with an upside of 3. Measurement networks already run this check on their own data <button class="cite" data-c="fluxqa2023">flux-network QA paper ’23</button>.</p>
+
+<p>A tracker of which published results depend on a calibration that was later revised. Dropped after one search found only field-by-field reprocessing studies; the upside is 3 and the dependence is rarely stated in papers.</p>
+
+<p>A hunt through open seismic archives for more long-lived single-frequency hums like the one a Greenland landslide set off in 2023. Taken: an analysis of historical data is reported to have revealed five other previously undetected events <button class="cite" data-c="egu2024">EGU abstract ’24</button>.</p>
+
+<p>Reading local wildlife from the DNA caught in a home air filter. Taken or crowded: a national survey has used airborne DNA from an air-quality network <button class="cite" data-c="tournayre">Tournayre et al.</button>, and home ventilation filters have been studied as samplers <button class="cite" data-c="hvacthesis">HVAC filter thesis</button>.</p>
+
+<p class="punch">The rejected ideas are kept on the page, because they explain the choice.</p>
+
+<h2><span class="num">06</span>THE SCORE, AND THE COST</h2>
+
+<p>The drafter scored this idea <b>upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I27-E</span> in the ledger, and the author has not signed them. Upside 4: reproduced changes in published numbers, traced to bugs the libraries have already admitted, and a standing way to notify authors. Novelty 3: tracing bugs to downstream software has been done; carrying it to re-run published results was not found on two searches. Data speed 5: bug records and research code are public and a double run takes hours. Solo fit 4: a laptop job, but getting other people’s research code to run is slow work, and any notice to authors needs care.</p>
+
+<p>Nothing is bought. A laptop, model usage and the author’s time.</p>
+
+<p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
+<!--/slot:body-->
+<!--slot:cites-->
+<!-- GENERATED by tools/build_ideas.py from ideas/idea-027.json. Edit the JSON, not this file. -->
+<script type="application/json" id="cites-data">
+{
+ "numbugs2017": {
+  "who": "Authors not captured in the excerpt (2017)",
+  "what": "A study of real-world numerical bugs in five numerical libraries, NumPy, SciPy, LAPACK, the GNU Scientific Library and Elemental, which identifies and examines 269 bugs and proposes a categorisation with their frequency, symptoms and fixes. Seen only as a search-engine excerpt of a preprint.",
+  "src": "Preprint of a paper at the Automated Software Engineering conference, 2017, https://huiguoo.github.io/files/ase17main-numerical_bug_study-preprint.pdf (title not captured in the excerpt)"
+ },
+ "crossproject2020": {
+  "who": "Authors not captured in the excerpt (2020)",
+  "what": "Presents an approach to estimating the impact of a cross-project bug within its software ecosystem by finding the downstream modules that call the faulty upstream function under the conditions that trigger the failure. It reports that only 49 of the 1,132 affected downstream modules it found had previously been reported as affected. Seen only as a search-engine excerpt of an index page.",
+  "src": "Proceedings of the International Conference on Software Engineering 2020, doi:10.1145/3377811.3380442 (title not captured in the excerpt)"
+ },
+ "fuschneider2020": {
+  "who": "Fu and Schneider (2020)",
+  "what": "Analyses the ten articles suggested to be affected by a glitch in a set of scripts for calculating chemical shifts, whose output depended on the operating system’s default file sorting; a news headline had suggested errors in more than 100 studies. Six of the ten were not affected; four used the affected values in support of their findings and could be significantly affected, depending on whether one script was run on a particular operating system, which the papers do not say. The authors state that no auditing process is available to check whether a citing paper’s findings depend on invalid knowledge.",
+  "src": "‘Towards Knowledge Maintenance in Scientific Digital Libraries with the Keystone Framework’, ACM/IEEE Joint Conference on Digital Libraries 2020"
+ },
+ "depradar2026": {
+  "who": "Gao, Zhao, Hu, Yang, Xu and Xia (2026)",
+  "what": "A multi-agent system that takes a bug-fix change in a deep-learning library, builds a defect pattern with its trigger conditions, and checks whether a downstream client program is affected. On 122 client pairs it reached 80 percent precision and 90 percent recall. It was evaluated on two deep-learning libraries; the authors say it is generalisable to scientific computing libraries but do not evaluate them.",
+  "src": "‘DepRadar: Agentic Coordination for Context Aware Defect Impact Analysis in Deep Learning Libraries’, arXiv:2601.09440; International Conference on Software Engineering 2026"
+ },
+ "astrosoftware2025": {
+  "who": "Authors not captured in the excerpt (2025)",
+  "what": "A systematic survey of software development in astronomy that starts from two registries of research software and analyses 3,432 public git-based scientific software packages. Seen only as a search-engine excerpt.",
+  "src": "arXiv:2511.12195 (title not captured in the excerpt)"
+ },
+ "collideragent2026": {
+  "who": "Authors not captured in the excerpt (2026)",
+  "what": "Presents what its authors call the first language-driven agent system able to carry out collider phenomenology end to end, translating natural-language input and standard physics notation into outputs such as kinematic distributions and exclusion limits. Seen only as a search-engine excerpt.",
+  "src": "‘An End-to-end Architecture for Collider Physics and Beyond’, arXiv:2603.14553"
+ },
+ "phenomaton2026": {
+  "who": "Authors not captured in the excerpt (15 December 2026)",
+  "what": "Describes an engine for autonomous particle phenomenology in which agents write and check particle-physics model files and compare computed quantities with analytic expressions. Seen only as a search-engine excerpt.",
+  "src": "‘Phenomaton: an engine for autonomous particle phenomenology’, arXiv:2612.24004"
+ },
+ "cosmoagent2026": {
+  "who": "Alexander, Gouskos, Koushiappas, Niu and Sun (2026)",
+  "what": "An agent framework using language models to search for dark-energy and modified-gravity models; a pipeline derives the equations, solves the background dynamics and evaluates the likelihood against supernova and baryon-acoustic-oscillation data, ranking theories by an information criterion. Seen only as a search-engine excerpt.",
+  "src": "‘CosmoAgent: AI Agent for Theoretical Cosmology’, arXiv:2610.16536"
+ },
+ "gwagent2026": {
+  "who": "Authors not captured in the excerpt (2026)",
+  "what": "Presents a language-model workflow that constructs interpretable analytic surrogate models from simulation data, demonstrated on gravitational waveforms from eccentric binary black hole mergers. Seen only as search-engine excerpts.",
+  "src": "‘Discovery of Interpretable Surrogates via Agentic AI: Application to Gravitational Waves’, arXiv:2605.11280, submitted 11 May 2026"
+ },
+ "fluxqa2023": {
+  "who": "Authors not captured in the excerpt (2023)",
+  "what": "Describes quality-assurance modules for a network of environmental measurement sites, including a timestamp-alignment module that targets wrong timestamp specification, mismatched time zones and the use of daylight saving time. Seen only as a search-engine excerpt of one table.",
+  "src": "Scientific Data 10, 614 (2023), doi:10.1038/s41597-023-02531-2 (title not captured in the excerpt)"
+ },
+ "egu2024": {
+  "who": "Authors not captured in the excerpt (2024)",
+  "what": "A conference abstract on the long-period seismic signal that followed a landslide and tsunami in a Greenland fjord on 16 September 2023, stating that analysis of historical seismic data revealed five other previously undetected events. Seen only as a search-engine excerpt.",
+  "src": "‘Global observations of an up to 9 day long, recurring, monochromatic seismic source near 10.9 mHz associated with tsunamigenic landslides in a Northeast Greenland fjord’, EGU General Assembly 2024, abstract EGU24-5821"
+ },
+ "tournayre": {
+  "who": "Tournayre, Littlefair, Garrett, Allerton, Brown, Cristescu and Clare (year not captured)",
+  "what": "Reports what its authors call the first national survey of terrestrial biodiversity using airborne environmental DNA collected by a national ambient air-quality monitoring network. Seen only as a search-engine excerpt of a repository copy.",
+  "src": "‘First national survey of terrestrial biodiversity using airborne eDNA’, repository copy at https://eprintspublications.npl.co.uk/10382/1/eid10382.pdf"
+ },
+ "hvacthesis": {
+  "who": "Author not captured in the excerpt (year not captured)",
+  "what": "A thesis describing home ventilation filters as long-term, high-volume samplers for characterising the airborne microbial community of a home, and comparing three ways of sampling the filter dust. Seen only as a search-engine excerpt.",
+  "src": "‘Indoor biological exposures: what can HVAC filter dust tell us?’, University of Texas repository, https://tdl-ir.tdl.org/handle/2152/39291"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Idea 27 of Dossier Ideas-001, on its own page. It is a living page: it stays open, can be amended, and carries no DOI. The list of every idea, with the console that recomputes each score total, is <a href="index.html">the front page</a>, which is Chapter 1. How each source was read, and what has not been reviewed, is on the <a href="dossier.html">audit trail</a>. All chapters are listed <a href="lineage.html">here</a>.
+  <br><br><a href="idea-026.html">← Idea 26</a> &nbsp;·&nbsp; <a href="lineage.html">All ideas</a>
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. No idea here has been tried.</span>
+</footer>
+
+<!--/slot:foot-->
