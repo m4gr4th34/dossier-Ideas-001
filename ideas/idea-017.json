@@ -284,6 +284,13 @@
    "CITE",
    "search-engine excerpts of later papers that cite it only; the original was not opened",
    "OPEN-UNVERIFIED"
+  ],
+  [
+   "I17-N1",
+   "7 + 6 = 13",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
   ]
  ]
 }

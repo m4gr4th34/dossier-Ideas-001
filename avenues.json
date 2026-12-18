@@ -25,6 +25,18 @@
    ]
   },
   {
+   "name": "Idea 18 · Nature keeps running the experiment: re-testing published anomalies on the data that arrived after they were published",
+   "thesis": "Conjecture: when a published anomaly was found in a public data stream that is still flowing, the cleanest experiment is to freeze the published test and run it only on the data that arrived afterwards. We conjecture that an AI agent can keep a register of such claims, each with the date on which enough new data will exist, and run each test when its date comes. The first target is a 2023 claim that cosmic-ray rates foreshadow earthquakes. Scored 17 of 20 by the AI drafter.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "homola2023",
+    "mclean2016",
+    "kohler2026"
+   ]
+  },
+  {
    "name": "Idea 1 · An AI physicist with real photons in the loop",
    "thesis": "Conjecture: an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor and revises its ideas from the measured counts could deliver the first AI-conceived photonic experiment verified on hardware with no human design step. Scored 16 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -360,6 +372,36 @@
     "expr": "7 + 6",
     "lo": 13,
     "hi": 13
+   },
+   {
+    "label": "Idea 18 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20",
+    "expr": "4 + 3 + 5 + 5",
+    "lo": 17,
+    "hi": 17
+   },
+   {
+    "label": "Idea 18: a window of 1675 days in five-day steps is 335 steps",
+    "expr": "1675 / 5",
+    "lo": 335,
+    "hi": 335
+   },
+   {
+    "label": "Idea 18: April 2014 plus 10.63 years falls in late 2024",
+    "expr": "2014.25 + 10.63",
+    "lo": 2024.8,
+    "hi": 2024.95
+   },
+   {
+    "label": "Idea 18: from late 2024 to mid-December 2026 is roughly 150 five-day steps",
+    "expr": "(2026.96 - (2014.25 + 10.63)) * 365.25 / 5",
+    "lo": 145,
+    "hi": 155
+   },
+   {
+    "label": "Idea 18: a 1675-day window opening in late 2024 closes in the middle of 2029",
+    "expr": "2014.25 + 10.63 + 1675 / 365.25",
+    "lo": 2029.3,
+    "hi": 2029.6
    }
   ]
  }

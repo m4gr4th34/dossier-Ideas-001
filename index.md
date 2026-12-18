@@ -12,6 +12,7 @@ An Open Dossier · **Ideas-001**
 |---|---|---|---|---|
 | Idea 8 · Comment and Reply: published physics disputes as an exam for AI referees | Conjecture: the Comments that physicists publish against specific papers, and the authors’ Replies, form an expert-written exam for AI referees that renews itself every month. A model shown only the criticised paper is expected to recover the published objection for a measurable fraction of Comments, and that fraction is expected to differ between Comments written before and after the model’s training cutoff. Scored 17 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | apscomments, son2025, huang2026 |
 | Idea 13 · The kitchen loop: does real experimental feedback teach a model what it does not know? | Conjecture: a language model that states sealed numerical predictions for simple tabletop experiments, and is then shown the measured results of thirty of them, is expected to become better calibrated about the next ones than the same model shown no results. The experiments are fluid and soft-matter measurements made with household materials and a phone camera, about three a day. Scored 17 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | sehwag2026, feng2025, qian2026 |
+| Idea 18 · Nature keeps running the experiment: re-testing published anomalies on the data that arrived after they were published | Conjecture: when a published anomaly was found in a public data stream that is still flowing, the cleanest experiment is to freeze the published test and run it only on the data that arrived afterwards. We conjecture that an AI agent can keep a register of such claims, each with the date on which enough new data will exist, and run each test when its date comes. The first target is a 2023 claim that cosmic-ray rates foreshadow earthquakes. Scored 17 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | homola2023, mclean2016, kohler2026 |
 | Idea 1 · An AI physicist with real photons in the loop | Conjecture: an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor and revises its ideas from the measured counts could deliver the first AI-conceived photonic experiment verified on hardware with no human design step. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | arlt2025, quandela2026, dalyac2026 |
 | Idea 5 · Graded by the sky: a fresh data release as a blind exam for AI hypotheses | Conjecture: a large data release that postdates a model’s training can serve as a blind exam for its scientific judgment. The model writes falsifiable statements about the new data with a probability on each, a script tests them against the archive, and the result is a calibration curve graded by measurements instead of by papers or by other models. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | sehwag2026, agarwal2025, gaiadr4 |
 | Idea 6 · Problems with a referee built in: agents on open bounds in quantum communication | Conjecture: a physicist can write down open problems from his own subfield in a form a program can check, set in advance what improvement would matter, and let autonomous agents attack them, and some of the runs will return verified results that are new. A week-old benchmark reports this working on 30 of 41 open physics problems. The method is not new; the choice of problems and the expert’s bar are. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | chen2026, kanitschar2024 |
@@ -60,8 +61,13 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 16 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
 - [PASS] Idea 17 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
 - [PASS] Idea 17: seven amplitudes and six relative phases make thirteen settings
+- [PASS] Idea 18 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
+- [PASS] Idea 18: a window of 1675 days in five-day steps is 335 steps
+- [PASS] Idea 18: April 2014 plus 10.63 years falls in late 2024
+- [PASS] Idea 18: from late 2024 to mid-December 2026 is roughly 150 five-day steps
+- [PASS] Idea 18: a 1675-day window opening in late 2024 closes in the middle of 2029
 
-**TOTAL: 28 checks · 28 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 33 checks · 33 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -87,7 +93,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 17 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 18 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -225,6 +231,14 @@ Shake a dish of liquid up and down and its surface breaks into standing waves: s
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 17 is a proposal that nobody has tried. Its feasibility is claim `I17-C` in the public ledger, its novelty claim `I17-N` and its scores claim `I17-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
+### Idea 18 — Nature keeps running the experiment: re-testing published anomalies on the data that arrived after they were published
+
+Some published discoveries are patterns in a data stream that never stopped: earthquake catalogues, cosmic-ray monitors, sunspot counts. For these, nature has been running the replication ever since. A 2023 paper reported that changes in cosmic-ray rates are followed about two weeks later by changes in global earthquake activity, at more than six standard deviations after tuning that its own authors flag [Homola ’23]. Finance has tested its published anomalies on later data for a decade and found that they shrink [McLean ’16], and AI agents now rebuild published social-science analyses from the papers alone [Kohler ’26]. We conjecture that the two can be joined for the natural sciences, where no trader can erase an effect, so any shrinkage is expected to measure how much of the original was tuning.
+
+`AI for research, replication; geophysics · proposed Friday 18 December 2026, 04:00 PT · scores: upside 4, novelty 3, data speed 5, solo fit 5; total 17 of 20 · full chapter: idea-018.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 18 is a proposal that nobody has tried. Its feasibility is claim `I18-C` in the public ledger, its novelty claim `I18-N` and its scores claim `I18-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 HOW FAR TO TRUST THIS
@@ -326,3 +340,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Rucklidge ’07** — Rucklidge and Silber (2007). Tests two proposed mechanisms for quasipatterns in a parametrically forced partial differential equation that shares features of the shaken-fluid experiment, and finds twelve-fold and fourteen-fold quasipatterns there. The fourteen-fold pattern is a result of the model, not of a laboratory. *‘Quasipatterns in parametrically forced systems’, Physical Review E 75, 055203 (2007), doi:10.1103/PhysRevE.75.055203, arXiv:nlin/0610063*
 
 - **Pedersen ’23** — Pedersen, Abildgaard, Jacobsen and Juul (2023). A modular teaching rig for waves on a vibrated bath: a commercial audio shaker and low-cost amplifier drive silicone oil of about 20 centistokes over roughly 15 to 60 hertz, and the threshold is measured against frequency. The authors note that the small bath limits Fourier resolution. No cost is stated. *‘A modular experimental system for teaching fluid dynamics with Faraday waves’, European Journal of Physics 44, 065002 (2023); author copy at https://pure.au.dk/ws/files/417794172/Pedersen_2023_Eur._J._Phys._44_065002.pdf*
+
+- **Homola ’23** — Homola, Marchenko, Napolitano et al. (2023). Reports that changes in cosmic-ray detection rates, in five-day steps, correlate with the global sum of earthquake magnitudes taken 15 days later, at more than six standard deviations in the best 1675-day window, returning with a period near 10.6 years. One observatory’s rates from 2005 to 2018 and two neutron-monitor stations were used. The authors state that settings were tuned, that sensitivity to shifting the steps is not understood, and that all data are public; no code statement appears. *‘Observation of large scale precursor correlations between cosmic rays and earthquakes with a periodicity similar to the solar cycle’, Journal of Atmospheric and Solar-Terrestrial Physics 247, 106068 (2023), doi:10.1016/j.jastp.2023.106068, arXiv:2204.12310*
+
+- **McLean ’16** — McLean and Pontiff (2016). Compares the returns of published stock-market anomalies inside the original sample, after the sample ends and after publication, and finds that returns decline after publication, by more than a third on average across 97 anomalies as a later paper describes it. Seen only as search-engine excerpts of an earlier draft and of a later paper’s description. *‘Does Academic Research Destroy Stock Return Predictability?’, Journal of Finance (2016); draft at http://ssrn.com/abstract=2156623*
+
+- **Kohler ’26** — Kohler, Zollikofer, Einsiedler et al. (2026). Has AI agents reproduce results from 48 social-science papers by writing the analysis from the paper’s description, and finds that agents largely recover the published results, with failures traced both to agent errors and to steps the papers leave unstated. Seen only as a search-engine excerpt. *‘Read the Paper, Write the Code: Agentic Reproduction of Social-Science Results’, arXiv:2604.21965*

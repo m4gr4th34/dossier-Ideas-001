@@ -17,21 +17,22 @@
 | --- | --- | --- | --- | --- |
 | 1 | Idea 8 — Comment and Reply: published physics disputes as an exam for AI referees | AI for research, physics | 17 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-008.html) |
 | 2 | Idea 13 — The kitchen loop: does real experimental feedback teach a model what it does not know? | AI for research, tabletop physics | 17 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-013.html) |
-| 3 | Idea 1 — An AI physicist with real photons in the loop | Quantum optics, AI | 16 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-001.html) |
-| 4 | Idea 5 — Graded by the sky: a fresh data release as a blind exam for AI hypotheses | AI for research, astronomy data | 16 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-005.html) |
-| 5 | Idea 6 — Problems with a referee built in: agents on open bounds in quantum communication | AI for research, quantum information | 16 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-006.html) |
-| 6 | Idea 9 — The unperformed-experiments ledger: old proposals that have become cheap | AI for research, quantum physics | 16 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-009.html) |
-| 7 | Idea 10 — The logbook exam: a working observatory’s public log as a daily test of experimental judgment | AI for research, experimental physics | 16 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-010.html) |
-| 8 | Idea 11 — Instrument-first ideas: an atlas of what one person can rent, borrow or build, and a test of whether it helps | AI for research, experimental method | 16 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-011.html) |
-| 9 | Idea 14 — Every laptop is a laboratory: a real-hardware exam for experimental agents, with a speaker and a microphone | AI for research, acoustics | 16 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-014.html) |
-| 10 | Idea 3 — A few-hundred-dollar robot arm that builds and aligns optics experiments | Robotics, optics | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-003.html) |
-| 11 | Idea 4 — A lab economy for a basic-income currency | Experimental economics, mechanism design | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-004.html) |
-| 12 | Idea 7 — The unwritten half: a failure-and-know-how corpus for one experimental subfield | AI for research, experimental physics | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-007.html) |
-| 13 | Idea 12 — The language blind spot: are machine novelty checks only reading English? | AI for research, retrieval | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-012.html) |
-| 14 | Idea 15 — Listening for falling satellites: a census of re-entry sonic booms in public seismic and citizen-sensor data | Geophysics, space debris | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-015.html) |
-| 15 | Idea 16 — Scores you can lose: sealed, independently timestamped predictions in place of an AI drafter’s opinion scores | AI for research, method | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-016.html) |
-| 16 | Idea 17 — The pattern nobody has shaken: a self-tuning rig built from audio parts hunts a fourteen-fold quasipattern | Fluid physics, experiment-running agent | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-017.html) |
-| 17 | Idea 2 — A hunt for dark compact objects in Gaia’s star tracks | Astrophysics, dark matter | 14 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-002.html) |
+| 3 | Idea 18 — Nature keeps running the experiment: re-testing published anomalies on the data that arrived after they were published | AI for research, replication; geophysics | 17 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-018.html) |
+| 4 | Idea 1 — An AI physicist with real photons in the loop | Quantum optics, AI | 16 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-001.html) |
+| 5 | Idea 5 — Graded by the sky: a fresh data release as a blind exam for AI hypotheses | AI for research, astronomy data | 16 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-005.html) |
+| 6 | Idea 6 — Problems with a referee built in: agents on open bounds in quantum communication | AI for research, quantum information | 16 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-006.html) |
+| 7 | Idea 9 — The unperformed-experiments ledger: old proposals that have become cheap | AI for research, quantum physics | 16 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-009.html) |
+| 8 | Idea 10 — The logbook exam: a working observatory’s public log as a daily test of experimental judgment | AI for research, experimental physics | 16 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-010.html) |
+| 9 | Idea 11 — Instrument-first ideas: an atlas of what one person can rent, borrow or build, and a test of whether it helps | AI for research, experimental method | 16 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-011.html) |
+| 10 | Idea 14 — Every laptop is a laboratory: a real-hardware exam for experimental agents, with a speaker and a microphone | AI for research, acoustics | 16 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-014.html) |
+| 11 | Idea 3 — A few-hundred-dollar robot arm that builds and aligns optics experiments | Robotics, optics | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-003.html) |
+| 12 | Idea 4 — A lab economy for a basic-income currency | Experimental economics, mechanism design | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-004.html) |
+| 13 | Idea 7 — The unwritten half: a failure-and-know-how corpus for one experimental subfield | AI for research, experimental physics | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-007.html) |
+| 14 | Idea 12 — The language blind spot: are machine novelty checks only reading English? | AI for research, retrieval | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-012.html) |
+| 15 | Idea 15 — Listening for falling satellites: a census of re-entry sonic booms in public seismic and citizen-sensor data | Geophysics, space debris | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-015.html) |
+| 16 | Idea 16 — Scores you can lose: sealed, independently timestamped predictions in place of an AI drafter’s opinion scores | AI for research, method | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-016.html) |
+| 17 | Idea 17 — The pattern nobody has shaken: a self-tuning rig built from audio parts hunts a fourteen-fold quasipattern | Fluid physics, experiment-running agent | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-017.html) |
+| 18 | Idea 2 — A hunt for dark compact objects in Gaia’s star tracks | Astrophysics, dark matter | 14 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-002.html) |
 <!-- IDEAS:END -->
 
 **Chapters are separate, living pages (author's direction, 2026-12-17).** Chapter 1, the list, is `index.html`. Each idea is its own chapter, `idea-NNN.html`, generated from `ideas/idea-NNN.json` by `tools/build_ideas.py` (see `tools/README.md`).

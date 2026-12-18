@@ -1,0 +1,245 @@
+{
+ "n": 18,
+ "name": "Nature keeps running the experiment: re-testing published anomalies on the data that arrived after they were published",
+ "field": "AI for research, replication; geophysics",
+ "slot": "Friday 18 December 2026, 04:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "Conjecture: when a published anomaly was found in a public data stream that is still flowing, the cleanest experiment is to freeze the published test and run it only on the data that arrived afterwards. We conjecture that an AI agent can keep a register of such claims, each with the date on which enough new data will exist, and run each test when its date comes. The first target is a 2023 claim that cosmic-ray rates foreshadow earthquakes. Scored 17 of 20 by the AI drafter.",
+ "summary": "Some published discoveries are patterns in a data stream that never stopped: earthquake catalogues, cosmic-ray monitors, sunspot counts. For these, nature has been running the replication ever since. A 2023 paper reported that changes in cosmic-ray rates are followed about two weeks later by changes in global earthquake activity, at more than six standard deviations after tuning that its own authors flag [[homola2023]]. Finance has tested its published anomalies on later data for a decade and found that they shrink [[mclean2016]], and AI agents now rebuild published social-science analyses from the papers alone [[kohler2026]]. We conjecture that the two can be joined for the natural sciences, where no trader can erase an effect, so any shrinkage is expected to measure how much of the original was tuning.",
+ "pitch": [
+  "Take a published claim of a statistical pattern in a public, continuing record. Rebuild the authors’ analysis and show that it returns their numbers on their data. Then freeze it, change nothing, and run it only on what the record has added since. No new instrument is needed. The experiment was done by the Earth and the Sun while nobody was looking.",
+  "Each claim has a clock, and working it out is part of the job. In the first target, the strongest signal sits in a window of 1675 days, which is 335 steps of five days, starting in April 2014, and the paper says the effect returns about every 10.6 years. April 2014 plus 10.63 years is late 2024. So the next window opened about two years ago, holds roughly 150 of its 335 steps today, and closes in the middle of 2029. A partial test can be run now and the full one has a date.",
+  "This is work for an agent. Each re-test means reading a paper, rebuilding its pipeline, proving the rebuild against the published figures, freezing it and waiting. A person does this once. A program can keep a register of hundreds of claims, each with its frozen test and the day it comes due."
+ ],
+ "pitch_punch": "The data stream did not stop when the paper was published. Neither did the experiment.",
+ "why_now": [
+  "The first target is specific and its data are public. The paper compares, in five-day steps, the change in cosmic-ray rate with the summed magnitude of all earthquakes of magnitude 4 and above, taken 15 days later, and counts how often the two move together. It reports more than six standard deviations at the best window and about three and a half at a second station with the settings held fixed [[homola2023]]. Its authors say that the settings were tuned, that sensitivity to shifting the steps is not understood, and that solar activity links the monitors to each other; they state that all data are in public databases and say nothing about code. The institute’s press release adds that the correlation does not appear when single locations are analysed [[ifj2023]]. The neutron-monitor records are, by the database’s own front page, free for non-commercial use [[nmdb2026]].",
+  "The method has a record elsewhere. A study of published stock-market anomalies, seen here only as excerpts, found that their returns fall by more than a third after publication [[mclean2016]]. Agents that rebuild published analyses exist: one study had agents reproduce results from 48 social-science papers and found that failures came both from the agents and from papers that leave steps unstated [[kohler2026]], and a workflow run over 4,452 economics replication packages reproduces and extends them [[mitworkflow2026]].",
+  "What was not found this hour: an independent re-test of the cosmic-ray claim on later data, or a standing programme of such re-tests for the natural sciences. The collaboration’s own 2024 overview still presents the correlation as a recent observation and names an early-warning system as the goal [[credo2024]]. Both absences are true only to our knowledge, on three searches."
+ ],
+ "reported": "<b>Reported by a data provider and a press office, seen only as search-engine excerpts.</b> That the cosmic-ray monitor records are free for non-commercial use comes from the database’s own front page. That the correlation does not appear in location-specific analyses comes from the institute’s press release. Ordinary explanation to keep in view for the claim itself: with several settings tuned on the same records, and with the Sun driving every cosmic-ray monitor at once, a large apparent significance can arise with no link between cosmic rays and earthquakes. The paper’s authors raise both points themselves.",
+ "why_punch": "A six-sigma claim about earthquakes has sat for three years beside a public record that could test it.",
+ "experiment": [
+  "Days 1 to 4: rebuild the published analysis from the public records and recover the paper’s own figures for its own window. If the rebuild cannot reproduce them, stop and publish that.",
+  "Day 5: freeze and timestamp the test before looking at anything new. Same steps, same 15-day lag, same counting rule, no retuning. The new data are those after April 2022, when the preprint was posted, and the predicted window is the one the paper’s own period implies, opening in late 2024. Write down in advance what the reported strength would give with the steps available so far.",
+  "Days 6 to 8: run it, once, and publish the result with the code.",
+  "Days 9 to 14: have the agent start the register. Twenty more published claims that meet the same conditions, each with its data source, whether the method is stated well enough to freeze, and the date its test comes due. Run a second claim if one is already due."
+ ],
+ "exp_punch": "In two weeks: one frozen test of one famous claim, and a list of the next twenty with their due dates.",
+ "breakthrough": [
+  "If the correlation appears in the new window at anything like the reported strength, a claim that most seismologists would dismiss has passed a test it could have failed, and that would deserve immediate attention. If it does not, a widely reported discovery has had its first independent test with nothing tuned. Both are real results from real data.",
+  "The larger prize is the register. In finance, later data mix two things: the original effect may have been luck, or traders may have removed it. For earthquakes and cosmic rays there are no traders, so the fraction of published anomalies that survive on later data is expected to be a clean measure of how far to trust the next one. And the register returns results on a calendar, with no hardware at all."
+ ],
+ "risks": [
+  "The rebuild may fail. There is no statement that code is available, the settings were tuned, and the authors say that shifting the five-day steps changes the result in a way they do not understand [[homola2023]]. If the original numbers cannot be recovered, there is nothing to extend.",
+  "The claim can absorb a null. The spacings between the paper’s earlier extremes run from about nine to eleven years [[homola2023]], so a missing signal can be put down to a late cycle. The full window does not close until 2029, and the partial test has less than half the steps.",
+  "The public records may not all continue. The paper’s strongest result uses one observatory’s public counting rates through 2018; whether that page is still updated was not checked. The two neutron-monitor stations are the fallback, and their result was weaker.",
+  "Someone may have done this already. One long search found no re-test, which is not proof that none exists.",
+  "Choosing which claims enter the register is itself a choice that can be tuned. The entry conditions have to be fixed before any test is run, and every test run has to be published, including the dull ones.",
+  "The novelty is narrow. Re-testing on later data is old in finance, and agents that reproduce papers are common in the social sciences. What was not found is the two together, with due dates, for natural-science records."
+ ],
+ "open": "that an AI agent can rebuild, freeze and re-run published anomaly tests on later data, and that the survival rate is expected to be informative, is a conjecture: nothing has been rebuilt. It is claim <span class=\"mono\">I18-C</span> in the public ledger. That no independent re-test of the cosmic-ray and earthquake claim on later data exists, and no standing programme of such re-tests for the natural sciences, is claim <span class=\"mono\">I18-N</span>, true only to our knowledge after three searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the published numbers cannot be reproduced from the published description.",
+ "rejected": [
+  "Six candidates were sketched this hour, four of them about making AI better at research. This one cleared the sprint’s bar. The others were dropped as follows.",
+  "An exam in which an AI referee reads each national laboratory’s error budget in an international comparison and predicts whose result will fall outside the pack. The runner-up, at about 16 with an upside of 3. Statisticians already analyse these comparisons to detect biases that the quoted uncertainties do not cover [[toman2010]]; a language model reading the budgets was not found. It lost because a missing error is, by definition, not in the document.",
+  "An exam in critiquing an experimental design before any data exist, built from the open reviews of Registered Reports. Not found as such, but close in form to an earlier chapter, and AI reviewers have already been set against human ones on 82 papers from one family of journals [[peerreviewbench2026]]. About 15.",
+  "Patent examiners’ rejections as ground truth for machine novelty checks. Taken: a dataset of 8,143 examination records exists, and its authors find that language models retrieve prior art well but struggle to judge novelty [[lim2025]].",
+  "A reference class for experiments: promised against delivered sensitivity across physics proposals. A systematic study was not found; the gap between expected and delivered performance has been discussed for one collider [[tevatron2012]]. Useful, but an upside of 3.",
+  "A home rig that automates thousands of contacts to map how static charging depends on contact history. A professional group has shown that contact history orders identical samples into a series [[sobarzo2025]]. About 15, as a hardware build."
+ ],
+ "score_note": "Upside 4: either a six-sigma earthquake claim survives a test it could fail, or the first clean survival rate for published natural-science anomalies begins to accumulate. Novelty 3: later-data tests are old in finance and reproduction agents are common; the combination with due dates for natural-science records was not found on three searches. Data speed 5: every record is public and the first frozen test is expected within a week. Solo fit 5: a laptop and no purchases.",
+ "cost": "Nothing is bought. Model usage and the author’s time; the records are public.",
+ "numeric": [
+  {
+   "label": "Idea 18: a window of 1675 days in five-day steps is 335 steps",
+   "expr": "1675 / 5",
+   "lo": 335,
+   "hi": 335
+  },
+  {
+   "label": "Idea 18: April 2014 plus 10.63 years falls in late 2024",
+   "expr": "2014.25 + 10.63",
+   "lo": 2024.8,
+   "hi": 2024.95
+  },
+  {
+   "label": "Idea 18: from late 2024 to mid-December 2026 is roughly 150 five-day steps",
+   "expr": "(2026.96 - (2014.25 + 10.63)) * 365.25 / 5",
+   "lo": 145,
+   "hi": 155
+  },
+  {
+   "label": "Idea 18: a 1675-day window opening in late 2024 closes in the middle of 2029",
+   "expr": "2014.25 + 10.63 + 1675 / 365.25",
+   "lo": 2029.3,
+   "hi": 2029.6
+  }
+ ],
+ "card_cites": [
+  "homola2023",
+  "mclean2016",
+  "kohler2026"
+ ],
+ "cites": {
+  "homola2023": {
+   "chip": "Homola ’23",
+   "who": "Homola, Marchenko, Napolitano et al. (2023)",
+   "what": "Reports that changes in cosmic-ray detection rates, in five-day steps, correlate with the global sum of earthquake magnitudes taken 15 days later, at more than six standard deviations in the best 1675-day window, returning with a period near 10.6 years. One observatory’s rates from 2005 to 2018 and two neutron-monitor stations were used. The authors state that settings were tuned, that sensitivity to shifting the steps is not understood, and that all data are public; no code statement appears.",
+   "src": "‘Observation of large scale precursor correlations between cosmic rays and earthquakes with a periodicity similar to the solar cycle’, Journal of Atmospheric and Solar-Terrestrial Physics 247, 106068 (2023), doi:10.1016/j.jastp.2023.106068, arXiv:2204.12310",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "ifj2023": {
+   "chip": "IFJ PAN press ’23",
+   "who": "Institute of Nuclear Physics, Polish Academy of Sciences (press release, 14 June 2023)",
+   "what": "The institute’s own account of the 2023 paper: the correlation appears only when the cosmic-ray data are shifted 15 days against the earthquake data, and it does not appear in location-specific analyses, only on a global scale. A press office describing its own researchers’ work; seen only as a search-engine excerpt.",
+   "src": "‘Intriguing correlation between earthquakes and cosmic radiation’, https://www.eurekalert.org/news-releases/992637",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "nmdb2026": {
+   "chip": "NMDB ’26",
+   "who": "Neutron Monitor Database (project site, December 2026)",
+   "what": "The database’s own front page: it gives access to neutron-monitor measurements from stations around the world, and the data are free for non-commercial use within restrictions set by the individual providers. Seen only as a search-engine excerpt.",
+   "src": "Real-Time Database for high-resolution Neutron Monitor measurements, https://nmdb.eu/",
+   "kind": "agency",
+   "read": "excerpt"
+  },
+  "mclean2016": {
+   "chip": "McLean ’16",
+   "who": "McLean and Pontiff (2016)",
+   "what": "Compares the returns of published stock-market anomalies inside the original sample, after the sample ends and after publication, and finds that returns decline after publication, by more than a third on average across 97 anomalies as a later paper describes it. Seen only as search-engine excerpts of an earlier draft and of a later paper’s description.",
+   "src": "‘Does Academic Research Destroy Stock Return Predictability?’, Journal of Finance (2016); draft at http://ssrn.com/abstract=2156623",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "kohler2026": {
+   "chip": "Kohler ’26",
+   "who": "Kohler, Zollikofer, Einsiedler et al. (2026)",
+   "what": "Has AI agents reproduce results from 48 social-science papers by writing the analysis from the paper’s description, and finds that agents largely recover the published results, with failures traced both to agent errors and to steps the papers leave unstated. Seen only as a search-engine excerpt.",
+   "src": "‘Read the Paper, Write the Code: Agentic Reproduction of Social-Science Results’, arXiv:2604.21965",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "mitworkflow2026": {
+   "chip": "economics workflow ’26",
+   "who": "Authors not recorded (2026)",
+   "what": "An open-source workflow in which a language model reproduces, checks and extends economics articles from their published replication packages, run across 4,452 packages from five journals. Seen only as a search-engine excerpt; the authors’ names were not in the excerpt.",
+   "src": "Working paper, https://economics.mit.edu/sites/default/files/2026-09/metascience.pdf",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "credo2024": {
+   "chip": "CREDO ’24",
+   "who": "CREDO Collaboration (2024)",
+   "what": "The collaboration’s own overview of its programme, which presents the correlation between cosmic rays and earthquakes as a recent observation and names an early-warning system against earthquakes as the ultimate goal. Seen only as a search-engine excerpt.",
+   "src": "‘Recent Developments within The Cosmic Ray Extremely Distributed Observatory (CREDO)’, arXiv:2403.03916",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "toman2010": {
+   "chip": "Toman ’10",
+   "who": "Toman and Elster (2010)",
+   "what": "Proposes a procedure for analysing international key-comparison data whose goal is to detect biases in reported measurement results that are not accounted for by the quoted uncertainties. Seen only as a search-engine excerpt of the publisher’s record.",
+   "src": "‘Analysis of key comparisons: Estimating laboratories’ biases by a fixed effects model using Bayesian Model Averaging’, Metrologia 47 (2010); record at https://www.nist.gov/node/559366",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "peerreviewbench2026": {
+   "chip": "PeerReview Bench ’26",
+   "who": "Authors not recorded (2026)",
+   "what": "Compares human and AI-generated reviews of 82 papers from one family of journals, item by item, and concludes that current AI reviewers complement human reviewers without replacing them. Seen only as a search-engine excerpt; the authors’ names were not in the excerpt.",
+   "src": "arXiv:2605.20668",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "lim2025": {
+   "chip": "Lim ’25",
+   "who": "Lim, Nam, Na et al. (2025)",
+   "what": "A dataset of 8,143 United States patent examination records that keeps the full trail from application to rejection or allowance; the authors find that language models retrieve relevant prior art fairly well but struggle to assess novelty and non-obviousness. Seen only as search-engine excerpts.",
+   "src": "‘PANORAMA: A Dataset and Benchmarks Capturing Decision Trails and Rationales in Patent Examination’, arXiv:2510.24774",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "tevatron2012": {
+   "chip": "Tevatron lessons ’12",
+   "who": "Authors not recorded (2012)",
+   "what": "A review of how a collider’s delivered performance compared with what had been planned, noting a period when performance fell significantly below expectations. Seen only as a search-engine excerpt; the authors’ names were not in the excerpt.",
+   "src": "‘Performance evolution and expectations management: lessons from Tevatron and other machines’, arXiv:1202.3950",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "sobarzo2025": {
+   "chip": "Sobarzo ’25",
+   "who": "Sobarzo, Pertl, Balazs et al. (2025)",
+   "what": "Shows that samples of the same insulating material, contacted repeatedly, order themselves into a charging series, and that a sample’s history of contacts controls how it exchanges charge. Seen only as search-engine excerpts of a repository record.",
+   "src": "‘Spontaneous ordering of identical materials into a triboelectric series’, Nature 638, 664–669 (2025), doi:10.1038/s41586-024-08530-6",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I18-C",
+   "Idea 18 conjecture: an AI agent can rebuild, freeze and re-run published anomaly tests on data that arrived after publication, and the survival rate is expected to be informative",
+   "EST",
+   "none; untested proposal drafted by AI; nothing rebuilt",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I18-N",
+   "No independent re-test of the 2023 cosmic-ray and earthquake claim on later data, and no standing programme of later-data re-tests for the natural sciences, was found",
+   "NOVEL",
+   "prior-art web search 2026-12-18 (AI, 3 queries, plus one full text)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I18-E",
+   "Idea 18 scores: upside 4, novelty 3, data speed 5, solo fit 5; total 17",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I18-S1",
+   "Homola et al. (JASTP 247, 106068) report a correlation in five-day steps with a 15-day lag at more than six standard deviations in the best 1675-day window opening in April 2014, about 3.5 at a second station with settings fixed, a period near 10.6 years, one observatory's rates used for 2005 to 2018, tuned settings, unexplained sensitivity to step shifts, public data and no code statement",
+   "CITE",
+   "preprint full text (arXiv:2204.12310) fetched once by an automated reader (stored copy 2026-11-11); no person opened it; the journal version was not compared",
+   "VERIFIED"
+  ],
+  [
+   "I18-S2",
+   "The correlation does not appear in location-specific analyses (institute press release); neutron-monitor data are free for non-commercial use (database front page)",
+   "REPORTED",
+   "search-engine excerpts of a press release and of the provider's page only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I18-S3",
+   "Published stock-market anomalies lose more than a third of their return after publication (McLean and Pontiff 2016); agents reproduced results from 48 social-science papers (arXiv:2604.21965); a workflow ran over 4,452 economics replication packages; the collaboration's 2024 overview repeats the claim (arXiv:2403.03916)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I18-S4",
+   "Prior art for rejected candidates: key-comparison bias analysis (Metrologia 47, 2010); human and AI reviews of 82 papers (arXiv:2605.20668); 8,143 patent examination records (arXiv:2510.24774); collider performance against expectations (arXiv:1202.3950); contact history and charging order (Nature 638, 664)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I18-N1",
+   "1675 / 5 = 335; 2014.25 + 10.63 is late 2024; about 150 five-day steps from then to mid-December 2026; 2014.25 + 10.63 + 1675 / 365.25 is mid-2029. The arithmetic is checked; the inputs are the paper's stated window start, length and period, and the paper does not itself state these later dates",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ]
+ ]
+}
