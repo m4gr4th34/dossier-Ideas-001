@@ -60,6 +60,18 @@
    ]
   },
   {
+   "name": "Idea 10 · The logbook exam: a working observatory’s public log as a daily test of experimental judgment",
+   "thesis": "Conjecture: the public electronic logbook of a gravitational-wave observatory, where staff record every fault, test and fix, can be turned into an exam in experimental troubleshooting that renews itself daily. A model shown a fault report and the log before it is expected to predict the diagnosis the staff later reached for a measurable fraction of cases, and reading the log’s history is expected to raise that fraction. Scored 16 of 20 by the AI drafter.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "ligoalog",
+    "mukund2026",
+    "qian2026"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -208,6 +220,12 @@
    {
     "label": "Idea 9 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20",
     "expr": "4 + 3 + 4 + 5",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 10 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20",
+    "expr": "4 + 3 + 5 + 4",
     "lo": 16,
     "hi": 16
    }
