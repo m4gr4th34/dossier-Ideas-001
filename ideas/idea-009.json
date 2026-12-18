@@ -1,0 +1,216 @@
+{
+ "n": 9,
+ "name": "The unperformed-experiments ledger: old proposals that have become cheap",
+ "field": "AI for research, quantum physics",
+ "slot": "Thursday 17 December 2026, 19:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 4,
+  "solo": 5
+ },
+ "thesis": "Conjecture: among the experiments that physicists proposed in print between 1995 and 2015 and that nobody has reported performing, a few are now cheap enough for one person, because the equipment they needed can be rented by the shot or bought as commodity parts. A machine-built ledger of such proposals, checked against two answer keys, is expected to find at least one, and that one can then be run. Scored 16 of 20 by the AI drafter.",
+ "summary": "Physics journals are full of papers that propose an experiment. Some were performed; many were not, and nobody keeps the list. Machine-built collections of open problems exist for mathematics [[zamecnik2026]], and agents that invent new experiments exist for quantum optics [[arlt2025]]. A catalogue of experiments already proposed by physicists, already refereed, and still unperformed was not found. One such gap is stated in the literature itself: a 2018 paper notes that the first proposed time crystal, atoms bouncing on an oscillating mirror, still awaited demonstration [[giergiel2018]]. We conjecture that a ledger of these can be built from public citation data, tested against answer keys, and used to pick one experiment to run.",
+ "pitch": [
+  "Every year physicists publish papers whose whole point is: here is an experiment someone should do. Some get done within months. Others wait decades. Many are never done, and the reason is often not that the physics was wrong but that the equipment was out of reach at the time.",
+  "Equipment gets cheaper. A protocol that needed a dedicated laboratory in 2005 may today need a few dollars of time on a rented quantum processor, or parts from a catalogue. Nobody goes back through the old proposals to ask which ones have quietly become easy.",
+  "A language model can. For each proposal it reads the papers that cite it and sorts them: someone reports doing it; someone says it still has not been done; or nobody says anything. The proposals in the last two piles, priced at today’s costs, are a list of experiments whose physics a referee has already approved. The first experiment of this idea is to build that list for one subfield and then perform one entry."
+ ],
+ "pitch_punch": "These are ideas that already passed peer review. They are waiting only for someone to notice the price dropped.",
+ "why_now": [
+  "Idea generation by machine has a quality problem, and this sprint has it too: its own scores are uncalibrated guesses. Proposals mined from the literature come with something a fresh machine-made idea lacks, which is that a physicist thought the experiment worth proposing and a referee agreed. Mining what already exists has been done at scale for open problems in mathematics: one system was run on about 3,800 open problems drawn from papers and solved about 200 [[zamecnik2026]], and a collection of 12,151 open-problem records has been assembled [[yao2026]]. For experiments, the nearest things found were an agent that forms new quantum-optics ideas and designs for them, with no laboratory run reported [[arlt2025]], and a hand-made list of unverified theoretical hypotheses from 2011 [[dzhunushaliev2011]].",
+  "The literature marks its own gaps. Authors write that a proposal still awaits demonstration, as one 2018 paper does for the original time-crystal proposal while noting that other versions had been realised [[giergiel2018]]. Sentences like that are an answer key that nobody has collected.",
+  "And the price of trying has collapsed for one class of proposals. Quantum processors are rented by the task and the shot [[awsbraket2026]], and the citation links needed to trace what became of each proposal are published as open data [[openalex2026]]."
+ ],
+ "reported": "<b>Reported by sellers and providers, and seen only as search-engine excerpts.</b> The per-task and per-shot prices for rented quantum processors come from Amazon’s pricing page. The statement that citation links are open data with a free access key comes from OpenAlex’s own documentation. Neither page was opened in full this hour, prices change, and a free tier can be withdrawn. The ordinary reading, that the pages mean what they say today, is all this chapter relies on.",
+ "why_punch": "A proposal can wait twenty years for the technology, and nobody tells it when the technology arrives.",
+ "experiment": [
+  "Days 1 to 3: collect quantum-physics preprints from 1995 to 2015 whose abstracts propose an experiment. How many there are is not known; counting them is the first result.",
+  "Days 4 to 6: for each proposal, fetch the papers that cite it from an open citation index. A model reads their titles and abstracts and files the proposal under one of three headings, with the citing paper as evidence: performed, still awaited, or silent.",
+  "Days 7 to 9: test the filing against two answer keys, both fixed before the run. First, forty well-known proposals with well-known realisations, listed by hand: how many does the pipeline correctly file as performed? Second, thirty proposals filed as awaited or silent in quantum optics, checked by the author against his own knowledge of the field: how many were in fact performed?",
+  "Days 10 to 14: price the surviving entries at today’s costs, choose one that can be done for a few hundred dollars on a rented processor or a tabletop, and run it. Publish the ledger, both validation scores, and the data."
+ ],
+ "exp_punch": "Week one produces the ledger and its error rate. Week two produces a measurement.",
+ "breakthrough": [
+  "The result that would matter is a refereed proposal, unperformed for a decade or more, carried out by one person in days for the price of a dinner. One clear case would show that the literature holds a reserve of vetted experiments made feasible by falling costs, and that a machine can find them.",
+  "The ledger then becomes a standing source of ideas with a property this sprint’s own ideas lack: each entry’s physics was checked by people before the machine touched it. The error rate measured in week one says how far to trust the rest."
+ ],
+ "risks": [
+  "The obvious objection may simply be right: anything both cheap and interesting has been done, and what remains unperformed is dull, superseded or still impossible. The thirty-item hand check is where this shows up.",
+  "Performed is not a yes-or-no property. Partial demonstrations, demonstrations on a different platform, and realisations that never cite the proposal will all be misfiled. The first answer key bounds the error; it does not remove it.",
+  "The answer keys are small and one of them is one person’s memory. An author who has been out of the laboratory will miss recent work.",
+  "A proposal run on a noisy rented processor may yield a demonstration of little scientific weight. Whether the result is worth having depends on which entry is chosen, and that is a judgment.",
+  "Week two can fail on its own. The ledger may be finished on time with no entry that is both unperformed and affordable. That would be a result, but not the one hoped for."
+ ],
+ "open": "that a ledger of unperformed experimental proposals can be built from public data in about a week, that its filing can be validated to a useful error rate, and that at least one entry can be performed by one person within the second week, is a conjecture: nothing has been collected or run. It is claim <span class=\"mono\">I9-C</span> in the public ledger. That no machine-built catalogue of unperformed experimental proposals exists is claim <span class=\"mono\">I9-N</span>, true only to our knowledge after three searches over two hours. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the market was efficient, and nothing good was left on the table.",
+ "rejected": [
+  "This idea was the runner-up of the previous hour, set aside then because it had no answer key. It returns with two. Four other candidates were sketched this hour and dropped as follows.",
+  "An AI observer that rents time on robotic telescopes and measures the rotation periods of asteroids nobody has measured. Taken in its essentials: an agent framework already runs end-to-end observations on a real telescope array, from target lists to image analysis to follow-up proposals [[wang2024]]. It is also a sibling of this dossier’s first idea.",
+  "Two models holding opposite hypotheses that must agree on one decisive test. Taken: an automated adversarial collaboration has been built for competing theories in cognitive science, so far on simulated data [[chandramouli2026]].",
+  "A checker that reads a methods section and lists what is missing for someone to rebuild the experiment. Taken in a neighbouring field: language models have been used to measure how well written method descriptions in astrophysics constrain a reimplementation [[lin2026]].",
+  "A search for holes in the reference tables of optical constants, followed by measuring one. Honest and quick, since the main open database lists 3,135 records on 605 materials in a machine-readable form [[polyanskiy2024]], but a filled table entry is a small result. It lost on upside, at about 15 of 20."
+ ],
+ "score_note": "Upside 4: one clear case would open a reserve of human-vetted experiments, and the ledger would keep producing. Novelty 3: mining the literature for open problems is established in mathematics; the experimental version was not found on three searches, and language-model novelty judgments are unreliable. Data speed 4: the ledger and its error rate arrive in a week, the measurement depends on what the ledger holds. Solo fit 5: open data, a laptop, model usage, and at most a few hundred dollars of rented hardware.",
+ "cost": "Model usage for reading the citing abstracts of a few thousand proposals, plus the chosen experiment. Not priced; the experiment is capped by choice at a few hundred dollars.",
+ "card_cites": [
+  "zamecnik2026",
+  "arlt2025",
+  "giergiel2018"
+ ],
+ "cites": {
+  "zamecnik2026": {
+   "chip": "Zámečník ’26",
+   "who": "Zámečník, Kripner, Koutecký, Balko et al. (2026)",
+   "what": "Bolzano, an open-source multi-agent system with prover agents and a verifier agent, run without problem-specific guidance on about 3,800 open problems drawn from four sets of papers; it solved about 200. Prior art for harvesting open problems from papers at scale.",
+   "src": "‘Bolzano: From Expert-Guided Proof Search to Automated Open-Problem Solving’, arXiv:2610.09769, submitted 7 Oct 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "yao2026": {
+   "chip": "Yao ’26",
+   "who": "Yao, Wang and Zhang (2026)",
+   "what": "A cross-disciplinary corpus of 12,151 open research-problem records, with a 200-problem mathematics benchmark stated formally. Prior art for a collection of open problems.",
+   "src": "‘OpenFrontiers: A Collection of Open Research Problems and a Benchmark for Scientific Rediscovery’, arXiv:2610.37739, submitted 28 Oct 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "arlt2025": {
+   "chip": "Arlt ’25",
+   "who": "Arlt, Gu and Krenn (2025)",
+   "what": "Describes AI-Mandel, an LLM agent that forms quantum-physics ideas from the literature and turns them into experiment designs with a domain-specific design tool. Its abstract reports ideas and follow-up papers but no laboratory run, which is the gap this idea aims at.",
+   "src": "‘Towards autonomous quantum physics research using LLM agents with access to intelligent tools’, arXiv:2511.11752, submitted 13 Nov 2025 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "dzhunushaliev2011": {
+   "chip": "Dzhunushaliev ’11",
+   "who": "Dzhunushaliev (2011)",
+   "what": "A hand-made list of hypotheses in theoretical physics that lack experimental verification. The nearest thing found to a catalogue of untested physics; it lists theories, not unperformed experiments.",
+   "src": "‘Blind physics: a catalogue of unverified hypotheses’, arXiv:1111.6557, submitted 15 Nov 2011 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "awsbraket2026": {
+   "chip": "AWS pricing ’26",
+   "who": "Amazon Web Services (pricing page, December 2026)",
+   "what": "The vendor’s price list for on-demand use of quantum processors: $0.30 per task on every machine, and $0.01 per shot on QuEra’s Aquila. Seen only as search-engine excerpts of the pricing page.",
+   "src": "Amazon Braket pricing, https://aws.amazon.com/braket/pricing/",
+   "kind": "vendor",
+   "read": "excerpt"
+  },
+  "giergiel2018": {
+   "chip": "Giergiel ’18",
+   "who": "Giergiel, Kosior, Hannaford and Sacha (2018)",
+   "what": "Analyses the conditions needed to realise the first proposed discrete time crystal, ultra-cold atoms bouncing on an oscillating mirror, and states that this proposal still awaited experimental demonstration although time crystals had been demonstrated in spin systems. An example, dated 2018, of the literature recording that a proposal is unperformed; whether it has been performed since was not checked.",
+   "src": "‘Time crystals: analysis of experimental conditions’, arXiv:1805.05718, submitted 15 May 2018",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "openalex2026": {
+   "chip": "OpenAlex ’26",
+   "who": "OpenAlex (developer documentation, 2026)",
+   "what": "The provider’s own documentation for an open catalogue of scholarly works: a free access key, and a filter that lists the works citing a given work. Seen only as search-engine excerpts of the documentation pages.",
+   "src": "OpenAlex API reference, https://developers.openalex.org/api-reference/introduction",
+   "kind": "vendor",
+   "read": "excerpt"
+  },
+  "wang2024": {
+   "chip": "Wang ’24",
+   "who": "Wang, Zhang, Li, Hu et al. (2024)",
+   "what": "StarWhisper Telescope: an agent framework built on language models that automates end-to-end observations for a supernova survey, generating observation lists, running image analysis and triggering follow-up proposals. Prior art for an AI observer on real telescopes.",
+   "src": "‘StarWhisper Telescope: An AI framework for automating end-to-end astronomical observations’, arXiv:2412.06412, submitted 9 Dec 2024",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "chandramouli2026": {
+   "chip": "Chandramouli ’26",
+   "who": "Chandramouli, Kachergis and Jagadish (2026)",
+   "what": "An automated adversarial collaboration in which model agents holding competing cognitive theories design experiments to tell them apart; on simulated data it recovered the true theory across noise settings. Prior art for opposed models agreeing a decisive test.",
+   "src": "‘Automated Adversarial Collaboration for Advancing Theory Building in the Cognitive Sciences’, arXiv:2604.25521, submitted 28 Apr 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "lin2026": {
+   "chip": "Lin ’26",
+   "who": "Lin and Sie (2026)",
+   "what": "Uses language models and information theory to measure how tightly a written method description constrains the implementations produced from it, on a case in astrophysics; models recover the core method but miss expert calibration knowledge. Prior art for checking whether a methods section is complete enough to rebuild from.",
+   "src": "‘Quantifying the Reconstructability of Astrophysical Methods with Large Language Models and Information Theory: A Case Study in Spectral Reconstruction’, arXiv:2605.11154, submitted 11 May 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "polyanskiy2024": {
+   "chip": "Polyanskiy ’24",
+   "who": "Polyanskiy (2024)",
+   "what": "Describes the refractiveindex.info database of optical constants: as of December 2023, 3,135 data records on 605 materials, each a human-readable file, with the collection published openly. The paper does not discuss gaps in coverage.",
+   "src": "‘Refractiveindex.info database of optical constants’, Scientific Data 11, 94 (2024), doi:10.1038/s41597-023-02898-2",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  }
+ },
+ "ledger": [
+  [
+   "I9-C",
+   "Idea 9 conjecture: a ledger of unperformed experimental proposals in quantum physics can be built from public data in about a week and validated against two answer keys, and at least one entry can then be performed by one person for a few hundred dollars",
+   "EST",
+   "none; untested proposal drafted by AI; nothing collected or run",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I9-N",
+   "No machine-built catalogue of experiments proposed in the literature and still unperformed was found",
+   "NOVEL",
+   "prior-art web search 2026-12-17 (AI, 3 extended queries over two hours, plus abstracts)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I9-E",
+   "Idea 9 scores: upside 4, novelty 3, data speed 4, solo fit 5; total 16",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I9-S1",
+   "A 2018 paper states that the first proposed discrete time crystal, atoms bouncing on an oscillating mirror, still awaited experimental demonstration (Giergiel et al., arXiv:1805.05718); status since 2018 not checked",
+   "CITE",
+   "abstract page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I9-S2",
+   "Open-problem mining exists for mathematics (Bolzano, arXiv:2610.09769; OpenFrontiers, arXiv:2610.37739); AI-Mandel forms new quantum-optics ideas with no laboratory run reported (arXiv:2511.11752); a 2011 hand-made list of unverified hypotheses exists (arXiv:1111.6557)",
+   "CITE",
+   "each abstract page fetched once by an automated reader (stored copies); no person opened them",
+   "VERIFIED"
+  ],
+  [
+   "I9-S3",
+   "Prior art for rejected candidates: StarWhisper Telescope (arXiv:2412.06412), automated adversarial collaboration (arXiv:2604.25521), reconstructability of astrophysical methods (arXiv:2605.11154)",
+   "CITE",
+   "each abstract page fetched once by an automated reader, 2026-12-17 (stored copies); no person opened them",
+   "VERIFIED"
+  ],
+  [
+   "I9-S4",
+   "The refractiveindex.info database held 3,135 records on 605 materials as of December 2023 (Polyanskiy, Scientific Data 11, 94, 2024)",
+   "CITE",
+   "the first third of the open-access article fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I9-S5",
+   "OpenAlex offers a free API key and a filter listing the works that cite a given work",
+   "REPORTED",
+   "search-engine excerpts of the provider's documentation only",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I9-S6",
+   "Amazon Braket lists $0.30 per task and per-shot prices for rented quantum processors",
+   "REPORTED",
+   "search-engine excerpts of the vendor's pricing page only",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

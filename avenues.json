@@ -48,6 +48,18 @@
    ]
   },
   {
+   "name": "Idea 9 · The unperformed-experiments ledger: old proposals that have become cheap",
+   "thesis": "Conjecture: among the experiments that physicists proposed in print between 1995 and 2015 and that nobody has reported performing, a few are now cheap enough for one person, because the equipment they needed can be rented by the shot or bought as commodity parts. A machine-built ledger of such proposals, checked against two answer keys, is expected to find at least one, and that one can then be run. Scored 16 of 20 by the AI drafter.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "zamecnik2026",
+    "arlt2025",
+    "giergiel2018"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -192,6 +204,12 @@
     "expr": "85 / 88 * 100",
     "lo": 96.5,
     "hi": 96.7
+   },
+   {
+    "label": "Idea 9 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20",
+    "expr": "4 + 3 + 4 + 5",
+    "lo": 16,
+    "hi": 16
    }
   ]
  }

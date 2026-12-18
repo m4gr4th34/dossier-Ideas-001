@@ -411,10 +411,10 @@
 </header>
 <div class="wrap">
   <div class="statusbar">
-    <span class="chip"><span class="dot t"></span>ideas&nbsp;<b>8 published</b></span>
-    <span class="chip"><span class="dot v"></span>tried&nbsp;<b>0 of 8</b></span>
-    <span class="chip"><span class="dot g"></span>sources&nbsp;<b>51 machine-read · 9 reported · 4 flagged</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>no referee pass yet · 2 resolved · 3 open</b></span>
+    <span class="chip"><span class="dot t"></span>ideas&nbsp;<b>9 published</b></span>
+    <span class="chip"><span class="dot v"></span>tried&nbsp;<b>0 of 9</b></span>
+    <span class="chip"><span class="dot g"></span>sources&nbsp;<b>60 machine-read · 9 reported · 6 flagged</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>no referee pass yet · 2 resolved · 4 open</b></span>
   </div>
 
 <section>
@@ -445,6 +445,11 @@
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Some facts rest on excerpts or on sellers’ pages</summary>
     <div class="body">Sources marked FLAGGED in the table above were seen only as search-engine excerpts, and the claims that rest on them are OPEN-UNVERIFIED in the ledger. Sources marked REPORTED are sellers’, press offices’ or agencies’ own statements. Closes source by source as each page is opened and read.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>A benchmark published a week before the sprint bears on Ideas 1 and 3</summary>
+    <div class="body">Found at 19:00 PT on 17 December, six hours after those chapters were written: OpticsLab tests 18 language models on running tabletop optics experiments in a simulator checked against real hardware. By its abstract, the best model passes about half the tasks under strict calibration and scores zero when assembling complex setups from scratch on the hardest topic (Qian et al., OpticsLab, arXiv:2612.13082, submitted 9 December 2026; abstract read once by an automated reader). It is simulated, so it does not take the place of Idea 1 (real photons) or Idea 3 (a real robot bench), but it is the closest prior work to both, neither chapter cites it, and its results suggest both first experiments are harder than their chapters say. Closes when both chapters cite it and their risks and scores are revisited.</div>
   </details>
 
   <details class="finding resolved">
@@ -811,6 +816,61 @@ const cites = [
  [
   "dzhunushaliev2011",
   "Idea 8 · Dzhunushaliev (2011) — ‘Blind physics: a catalogue of unverified hypotheses’, arXiv:1111.6557, submitted 15 Nov 2011 (preprint). Read: abstract page fetched once by an automated reader.",
+  "V"
+ ],
+ [
+  "zamecnik2026",
+  "Idea 9 · Zámečník, Kripner, Koutecký, Balko et al. (2026) — ‘Bolzano: From Expert-Guided Proof Search to Automated Open-Problem Solving’, arXiv:2610.09769, submitted 7 Oct 2026 (preprint). Read: abstract page fetched once by an automated reader.",
+  "V"
+ ],
+ [
+  "yao2026",
+  "Idea 9 · Yao, Wang and Zhang (2026) — ‘OpenFrontiers: A Collection of Open Research Problems and a Benchmark for Scientific Rediscovery’, arXiv:2610.37739, submitted 28 Oct 2026 (preprint). Read: abstract page fetched once by an automated reader.",
+  "V"
+ ],
+ [
+  "arlt2025",
+  "Idea 9 · Arlt, Gu and Krenn (2025) — ‘Towards autonomous quantum physics research using LLM agents with access to intelligent tools’, arXiv:2511.11752, submitted 13 Nov 2025 (preprint). Read: abstract page fetched once by an automated reader.",
+  "V"
+ ],
+ [
+  "dzhunushaliev2011",
+  "Idea 9 · Dzhunushaliev (2011) — ‘Blind physics: a catalogue of unverified hypotheses’, arXiv:1111.6557, submitted 15 Nov 2011 (preprint). Read: abstract page fetched once by an automated reader.",
+  "V"
+ ],
+ [
+  "awsbraket2026",
+  "Idea 9 · Amazon Web Services (pricing page, December 2026) — Amazon Braket pricing, https://aws.amazon.com/braket/pricing/. Read: seen only as a search-engine excerpt; the page was not opened.",
+  "F"
+ ],
+ [
+  "giergiel2018",
+  "Idea 9 · Giergiel, Kosior, Hannaford and Sacha (2018) — ‘Time crystals: analysis of experimental conditions’, arXiv:1805.05718, submitted 15 May 2018. Read: abstract page fetched once by an automated reader.",
+  "V"
+ ],
+ [
+  "openalex2026",
+  "Idea 9 · OpenAlex (developer documentation, 2026) — OpenAlex API reference, https://developers.openalex.org/api-reference/introduction. Read: seen only as a search-engine excerpt; the page was not opened.",
+  "F"
+ ],
+ [
+  "wang2024",
+  "Idea 9 · Wang, Zhang, Li, Hu et al. (2024) — ‘StarWhisper Telescope: An AI framework for automating end-to-end astronomical observations’, arXiv:2412.06412, submitted 9 Dec 2024. Read: abstract page fetched once by an automated reader.",
+  "V"
+ ],
+ [
+  "chandramouli2026",
+  "Idea 9 · Chandramouli, Kachergis and Jagadish (2026) — ‘Automated Adversarial Collaboration for Advancing Theory Building in the Cognitive Sciences’, arXiv:2604.25521, submitted 28 Apr 2026 (preprint). Read: abstract page fetched once by an automated reader.",
+  "V"
+ ],
+ [
+  "lin2026",
+  "Idea 9 · Lin and Sie (2026) — ‘Quantifying the Reconstructability of Astrophysical Methods with Large Language Models and Information Theory: A Case Study in Spectral Reconstruction’, arXiv:2605.11154, submitted 11 May 2026 (preprint). Read: abstract page fetched once by an automated reader.",
+  "V"
+ ],
+ [
+  "polyanskiy2024",
+  "Idea 9 · Polyanskiy (2024) — ‘Refractiveindex.info database of optical constants’, Scientific Data 11, 94 (2024), doi:10.1038/s41597-023-02898-2. Read: abstract and part of the body fetched once by an automated reader.",
   "V"
  ]
 ];

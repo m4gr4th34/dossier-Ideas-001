@@ -14,6 +14,7 @@ An Open Dossier · **Ideas-001**
 | Idea 1 · An AI physicist with real photons in the loop | Conjecture: an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor and revises its ideas from the measured counts could deliver the first AI-conceived photonic experiment verified on hardware with no human design step. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | arlt2025, quandela2026, dalyac2026 |
 | Idea 5 · Graded by the sky: a fresh data release as a blind exam for AI hypotheses | Conjecture: a large data release that postdates a model’s training can serve as a blind exam for its scientific judgment. The model writes falsifiable statements about the new data with a probability on each, a script tests them against the archive, and the result is a calibration curve graded by measurements instead of by papers or by other models. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | sehwag2026, agarwal2025, gaiadr4 |
 | Idea 6 · Problems with a referee built in: agents on open bounds in quantum communication | Conjecture: a physicist can write down open problems from his own subfield in a form a program can check, set in advance what improvement would matter, and let autonomous agents attack them, and some of the runs will return verified results that are new. A week-old benchmark reports this working on 30 of 41 open physics problems. The method is not new; the choice of problems and the expert’s bar are. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | chen2026, kanitschar2024 |
+| Idea 9 · The unperformed-experiments ledger: old proposals that have become cheap | Conjecture: among the experiments that physicists proposed in print between 1995 and 2015 and that nobody has reported performing, a few are now cheap enough for one person, because the equipment they needed can be rented by the shot or bought as commodity parts. A machine-built ledger of such proposals, checked against two answer keys, is expected to find at least one, and that one can then be run. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | zamecnik2026, arlt2025, giergiel2018 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | Conjecture: the rules of a currency that pays everyone a basic income can be tested as a real-money online game with about 100 paid participants in two weeks, and the same run can test whether LLM-simulated players predict human behaviour in an interactive economy. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half: a failure-and-know-how corpus for one experimental subfield | Conjecture: a few hours of structured interviews with experimental physicists about what failed and what nobody writes down, run by an AI interviewer and published with consent, will measurably improve a model’s answers to practical questions in that subfield, tested on an expert whose interview was held out. Scored 15 of 20 by the AI drafter, below the bar this sprint set for itself. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -41,8 +42,9 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 7 (rejected candidate): 500 configurations at $0.30 per task plus 100 shots at $0.01 cost $650
 - [PASS] Idea 8 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
 - [PASS] Idea 8: 85 of 88 critiques is 96.6 percent
+- [PASS] Idea 9 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20
 
-**TOTAL: 18 checks · 18 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 19 checks · 19 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -68,7 +70,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 8 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 9 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -134,6 +136,14 @@ Physics journals publish formal Comments: short refereed notes in which one grou
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 8 is a proposal that nobody has tried. Its feasibility is claim `I8-C` in the public ledger, its novelty claim `I8-N` and its scores claim `I8-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
+### Idea 9 — The unperformed-experiments ledger: old proposals that have become cheap
+
+Physics journals are full of papers that propose an experiment. Some were performed; many were not, and nobody keeps the list. Machine-built collections of open problems exist for mathematics [Zámečník ’26], and agents that invent new experiments exist for quantum optics [Arlt ’25]. A catalogue of experiments already proposed by physicists, already refereed, and still unperformed was not found. One such gap is stated in the literature itself: a 2018 paper notes that the first proposed time crystal, atoms bouncing on an oscillating mirror, still awaited demonstration [Giergiel ’18]. We conjecture that a ledger of these can be built from public citation data, tested against answer keys, and used to pick one experiment to run.
+
+`AI for research, quantum physics · proposed Thursday 17 December 2026, 19:00 PT · scores: upside 4, novelty 3, data speed 4, solo fit 5; total 16 of 20 · full chapter: idea-009.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 9 is a proposal that nobody has tried. Its feasibility is claim `I9-C` in the public ledger, its novelty claim `I9-N` and its scores claim `I9-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 HOW FAR TO TRUST THIS
@@ -191,3 +201,7 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Son ’25** — Son, Hong, Fan, Nam et al. (2025). SPOT: 83 published papers containing 91 errors serious enough to require errata or retraction, used to test whether LLMs can verify manuscripts. The best model reached 21.1% recall. Prior art for using known errors as ground truth for an AI referee. *‘When AI Co-Scientists Fail: SPOT-a Benchmark for Automated Verification of Scientific Research’, arXiv:2505.11855, submitted 17 May 2025 (preprint)*
 
 - **Huang ’26** — Huang (2026). An autonomous agent reproduced 111 open-access computational physics papers and, unasked, raised methodological concerns on about 42 percent. Of 88 critiques, 85 appeared only after the agent ran a calculation, against a ceiling of 1.8 percent from reading alone. A warning that reading-only refereeing may find little. *‘Grounded autonomous scrutiny at scale: emergent critique from reproduction of published computational physics papers’, arXiv:2604.12198, submitted 14 Apr 2026 (preprint)*
+
+- **Zámečník ’26** — Zámečník, Kripner, Koutecký, Balko et al. (2026). Bolzano, an open-source multi-agent system with prover agents and a verifier agent, run without problem-specific guidance on about 3,800 open problems drawn from four sets of papers; it solved about 200. Prior art for harvesting open problems from papers at scale. *‘Bolzano: From Expert-Guided Proof Search to Automated Open-Problem Solving’, arXiv:2610.09769, submitted 7 Oct 2026 (preprint)*
+
+- **Giergiel ’18** — Giergiel, Kosior, Hannaford and Sacha (2018). Analyses the conditions needed to realise the first proposed discrete time crystal, ultra-cold atoms bouncing on an oscillating mirror, and states that this proposal still awaited experimental demonstration although time crystals had been demonstrated in spin systems. An example, dated 2018, of the literature recording that a proposal is unperformed; whether it has been performed since was not checked. *‘Time crystals: analysis of experimental conditions’, arXiv:1805.05718, submitted 15 May 2018*
