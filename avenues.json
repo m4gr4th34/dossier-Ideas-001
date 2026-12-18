@@ -60,6 +60,18 @@
    ]
   },
   {
+   "name": "Idea 7 · The unwritten half: a failure-and-know-how corpus for one experimental subfield",
+   "thesis": "Conjecture: a few hours of structured interviews with experimental physicists about what failed and what nobody writes down, run by an AI interviewer and published with consent, will measurably improve a model’s answers to practical questions in that subfield, tested on an expert whose interview was held out. Scored 15 of 20 by the AI drafter, below the bar this sprint set for itself.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "bisht2026",
+    "stark2026",
+    "wang2026"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -144,6 +156,18 @@
     "expr": "30 / 41 * 100",
     "lo": 73.0,
     "hi": 73.5
+   },
+   {
+    "label": "Idea 7 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20",
+    "expr": "4 + 3 + 4 + 4",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 7 (rejected candidate): 500 configurations at $0.30 per task plus 100 shots at $0.01 cost $650",
+    "expr": "500 * (0.30 + 100 * 0.01)",
+    "lo": 650,
+    "hi": 650
    }
   ]
  }

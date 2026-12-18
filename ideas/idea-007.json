@@ -1,0 +1,248 @@
+{
+ "n": 7,
+ "name": "The unwritten half: a failure-and-know-how corpus for one experimental subfield",
+ "field": "AI for research, experimental physics",
+ "slot": "Thursday 17 December 2026, 17:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 4,
+  "solo": 4
+ },
+ "thesis": "Conjecture: a few hours of structured interviews with experimental physicists about what failed and what nobody writes down, run by an AI interviewer and published with consent, will measurably improve a model’s answers to practical questions in that subfield, tested on an expert whose interview was held out. Scored 15 of 20 by the AI drafter, below the bar this sprint set for itself.",
+ "summary": "Collect what experimentalists know and never publish. An AI interviewer asks working physicists in one subfield what failed, what every newcomer gets wrong and what they check first, and the consented transcripts become an open corpus. A position paper argues that exactly this tacit and failure knowledge is missing from what models are trained on [[bisht2026]]. Tools to capture it inside one research group exist, without a reported measured benefit [[stark2026]], and agents already keep a memory of their own failures [[wang2026]]. We conjecture that the corpus yields a measurable improvement on questions drawn from an expert it has never heard from.",
+ "pitch": [
+  "Collect what experimentalists know and never publish. An AI interviewer talks for about 45 minutes with each of a handful of working physicists in one subfield, here experimental quantum optics. It asks what they tried that did not work and why, what every newcomer gets wrong, which published recipes do not work as written, and what they check first when a setup misbehaves. Each interviewee edits and approves the transcript, and the approved parts become an open corpus.",
+  "Then the corpus is tested. For one expert at a time, practical questions are written from that expert’s interview, the interview is held out, and a model answers with and without the others’ transcripts. If the answers improve, a few hours of conversation have supplied something the literature did not.",
+  "This goes at the supply side of better AI ideas. A model that has read every paper still does not know why the obvious experiment was never published."
+ ],
+ "pitch_punch": "The literature records what worked. The corridor remembers what did not.",
+ "why_now": [
+  "The gap has been named. A position paper on AI scientists lists, among four structural problems, that the models are trained on a corpus that omits the tacit procedural and failure knowledge of laboratory practice, and treats this as a problem of design, not of scale [[bisht2026]]. A separate essay argues that the bias against publishing negative results now matters more because language models inherit it from their training literature [[lee2026]]. Both are arguments. Neither reports a measurement.",
+  "Tools exist at the edges. An open-source system helps a research group capture its own tacit knowledge for its own use; its abstract reports no measured improvement in research outcomes or model accuracy [[stark2026]]. Research agents can be given a shared memory of failures, and it helps them, but the failures in that memory are the agents’ own, not those of human experts [[wang2026]].",
+  "What was not found is the piece in between: an open corpus of failure and know-how gathered from human experimentalists across laboratories, with a measured effect on a model’s answers."
+ ],
+ "reported": null,
+ "why_punch": "Everyone agrees the knowledge is missing. Nobody found has measured what a little of it is worth.",
+ "experiment": [
+  "Days 1 to 2: write the interview guide and the consent text. The author is the first interviewee, which tests the guide and yields the first transcript.",
+  "Days 3 to 9: six to ten interviews with experimental quantum-optics physicists, each about 45 minutes, conducted by an AI interviewer. Every interviewee receives the transcript, removes what they wish, and approves the rest. Third parties are not named.",
+  "Days 10 to 12: build the test. From each expert’s transcript, write 15 to 20 practical questions with that expert’s answer, for example a protocol with a hidden practical flaw. Hold that expert out. A model answers each question twice, once with the other experts’ transcripts available and once without. Answers are graded blind against the expert’s own.",
+  "Days 13 to 14: publish the approved corpus, the questions and the two scores."
+ ],
+ "exp_punch": "The first transcript exists on day two, and the first score on day twelve.",
+ "breakthrough": [
+  "The result that would matter is a clear, held-out improvement from a few hours of interviews: evidence that unwritten laboratory knowledge is both collectable and useful to a model, with a recipe any subfield could repeat. A clear null would also be informative, since it would mean either that models already have this knowledge or that it does not transfer between laboratories.",
+  "There is a practical by-product. The corpus could serve as a feasibility check on the optics ideas this sprint itself proposes."
+ ],
+ "risks": [
+  "Experts may not want their failures on the record. Editing rights and anonymity help; some will still decline, and those who agree may tell only the comfortable stories.",
+  "The test is small and soft. With six to ten experts and graded free-text answers, a modest improvement will be hard to tell from noise, and the grading has to be blind to mean anything.",
+  "The test measures overlap, not usefulness. Held-out questions reward knowledge the experts share. Know-how that only one person has, which may be the most valuable kind, cannot score.",
+  "Interviews capture only what can be said. Much of experimental skill is in the hands, and none of that reaches a transcript.",
+  "It depends on other people’s calendars. Two weeks is realistic only if colleagues answer quickly."
+ ],
+ "open": "that interviews with a handful of experimentalists can be collected, approved and turned into a held-out test within two weeks, and that the test will show an improvement, is a conjecture: no interview has been held. It is claim <span class=\"mono\">I7-C</span> in the public ledger. That no open, cross-laboratory corpus of human experimental failure knowledge with a measured effect exists is claim <span class=\"mono\">I7-N</span>, true only to our knowledge after a short search. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The likeliest failure is polite: everyone agrees it matters and nobody has time this month.",
+ "rejected": [
+  "This hour nothing cleared the bar the sprint set for itself, 16 of 20 with an upside of at least 4. Seven candidates were sketched; this one scored highest at 15 and is published with that said plainly. The others were dropped as follows.",
+  "A miner that turns the open problems stated in papers into checkable task cards. Taken: one system has been run on about 3,800 open problems drawn from four sets of papers and solved about 200 [[zamecnik2026]], and a collection of 12,151 open-problem records already exists [[yao2026]].",
+  "Mining the questions on which leading models disagree. Taken as a signal: models of similar accuracy disagree on 16 to 66 percent of benchmark items, and the consequences for research have been studied [[yangwang2026]].",
+  "A physical-plausibility check for machine-written experimental plans. Taken: a benchmark of 683 expert-curated protocols already tests whether models can spot physically infeasible ones, and the best reaches a score of only 53.0 [[liu2026]].",
+  "A first-person video dataset of an expert aligning optics, for teaching robots. Large first-person manipulation datasets exist, one of them totalling 1,107 hours [[jawaid2025]]; an optics version needs a bench and weeks of recording. It lost on data speed.",
+  "New many-body physics on a public neutral-atom simulator. The machine’s maker and a national laboratory reported a new dynamical phase transition on arrays of up to 180 atoms [[klymko2026]], and access is cheap: at the listed $0.30 per task and $0.01 per shot [[awsbraket2026]], 500 configurations of 100 shots cost $650. But no specific unexplored target was identified within the hour, and the maker’s own team is far ahead. It lost on novelty.",
+  "A network of amateur telescopes measuring star sizes by photon correlations. The single-pair version is done: two 0.25 m backyard telescopes measured Sirius at about 7 sigma, after 13.55 hours of integration [[mozdzen2025]]. A network would be slow and costly to assemble. It lost on data speed."
+ ],
+ "score_note": "Upside 4: a measured recipe for collecting knowledge that models lack would generalise to any experimental field. Novelty 3: the need is widely stated and capture tools exist; the open cross-laboratory corpus with a held-out test was not found. Data speed 4: the first transcript is immediate, the rest wait on people. Solo fit 4: the author is himself an experimentalist in the subfield and knows others; nothing needs buying.",
+ "cost": "Other people’s time is the cost. Model usage for interviews and grading is expected to be small; it has not been priced.",
+ "numeric": [
+  {
+   "label": "Idea 7 (rejected candidate): 500 configurations at $0.30 per task plus 100 shots at $0.01 cost $650",
+   "expr": "500 * (0.30 + 100 * 0.01)",
+   "lo": 650,
+   "hi": 650
+  }
+ ],
+ "card_cites": [
+  "bisht2026",
+  "stark2026",
+  "wang2026"
+ ],
+ "cites": {
+  "bisht2026": {
+   "chip": "Bisht ’26",
+   "who": "Bisht, Kumar, Jablonka, Mausam and Krishnan (2026)",
+   "what": "A position paper arguing that agentic AI scientists are not built for autonomous discovery. One of its four challenges is that the underlying models are trained on corpora that omit the tacit procedural and failure knowledge of laboratory practice. An argument, not a measurement; it names the gap this idea tries to fill.",
+   "src": "‘Agentic AI Scientists Are Not Built For Autonomous Scientific Discovery’, arXiv:2605.08956, submitted 12 May 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "lee2026": {
+   "chip": "Lee ’26",
+   "who": "Lee (2026)",
+   "what": "An essay arguing that the publishing bias against negative results matters more now that language models absorb it from their training literature, and outlining experiments to test this. No numerical results.",
+   "src": "‘LLMs Have Made Failure Worth Publishing’, arXiv:2604.06236, submitted 4 Apr 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "stark2026": {
+   "chip": "Stark ’26",
+   "who": "Stark, Saikrishnan, Seenivasan, Boscoe, Lizarraga and Do (2026)",
+   "what": "AquiLLM, an open-source retrieval system built on open-weight models to help research groups capture and query their own tacit knowledge, shaped by input from astrophysicists and environmental researchers. Its abstract reports no measured improvement in research outcomes or model accuracy.",
+   "src": "‘AquiLLM: An Architecture for Supporting Tacit Knowledge Capture in Research Groups’, arXiv:2608.08883, submitted 9 Aug 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "wang2026": {
+   "chip": "Wang ’26",
+   "who": "Wang (2026)",
+   "what": "A shared memory in which a curator agent records the failed attempts of AI research agents for later agents to use; it beat baseline agents while using fewer tokens. The failures recorded are the agents’ own, not those of human experts.",
+   "src": "‘Negative Knowledge as Failure-aware Shared Memory for AutoResearch’, arXiv:2606.21024, submitted 19 Jun 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "zamecnik2026": {
+   "chip": "Zámečník ’26",
+   "who": "Zámečník, Kripner, Koutecký, Balko et al. (2026)",
+   "what": "Bolzano, an open-source multi-agent system with prover agents and a verifier agent, run without problem-specific guidance on about 3,800 open problems drawn from four sets of papers; it solved about 200. Prior art for harvesting open problems from papers at scale.",
+   "src": "‘Bolzano: From Expert-Guided Proof Search to Automated Open-Problem Solving’, arXiv:2610.09769, submitted 7 Oct 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "yao2026": {
+   "chip": "Yao ’26",
+   "who": "Yao, Wang and Zhang (2026)",
+   "what": "A cross-disciplinary corpus of 12,151 open research-problem records, with a 200-problem mathematics benchmark stated formally. Prior art for a collection of open problems.",
+   "src": "‘OpenFrontiers: A Collection of Open Research Problems and a Benchmark for Scientific Rediscovery’, arXiv:2610.37739, submitted 28 Oct 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "yangwang2026": {
+   "chip": "Yang, Wang ’26",
+   "who": "Yang and Wang (2026)",
+   "what": "Language models with similar benchmark accuracy still disagree on 16 to 66 percent of items, and 16 to 38 percent among top models; in re-analysed studies the choice of model changed estimated effects by more than 80 percent. Prior art for cross-model disagreement as a signal.",
+   "src": "‘Benchmark Illusion: Disagreement among LLMs and Its Scientific Consequences’, arXiv:2602.11898, submitted 12 Feb 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "liu2026": {
+   "chip": "Liu ’26",
+   "who": "Liu, Gu, Cheng, Sun, You and Hu (2026)",
+   "what": "PhysDox, a benchmark of 683 expert-curated and 5,000 further sensing protocols for testing whether models can detect physically infeasible experimental plans; the best model reaches a peak macro-F1 of 53.0. Prior art for a physical-feasibility check.",
+   "src": "‘PhysDox: Benchmarking LLMs on Physical Feasibility Auditing of Physiological Sensing Protocols’, arXiv:2606.05003, submitted 3 Jun 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "jawaid2025": {
+   "chip": "Jawaid ’25",
+   "who": "Jawaid and Xiang (2025)",
+   "what": "OpenEgo, a first-person manipulation dataset totalling 1,107 hours across six public datasets and 290 tasks, with hand-pose annotations. Seen only as a search-engine excerpt of the paper.",
+   "src": "‘OpenEgo: A Large-Scale Multimodal Egocentric Dataset for Dexterous Manipulation’, arXiv:2509.05513",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "klymko2026": {
+   "chip": "AWS blog ’26",
+   "who": "Klymko, Khudorozhkov, Kornjača, Komar, Lopes, Macrì and Chaloux, AWS Quantum Technologies Blog (17 November 2026)",
+   "what": "A vendor blog post on a study by a national laboratory, the machine’s maker and two universities: on QuEra’s Aquila, with chains of up to 52 atoms and square arrays of up to 180, the team reports long-lived prethermal regimes and a first-order dynamical phase transition absent from the equilibrium phase diagram. The post gives the journal reference as Nature, doi:10.1038/s41586-026-11225-9; the paper itself was not read.",
+   "src": "‘Observing prethermal dynamical phase transitions on QuEra Aquila with Amazon Braket’, https://aws.amazon.com/blogs/quantum-computing/observing-prethermal-dynamical-phase-transitions-on-quera-aquila-with-amazon-braket/",
+   "kind": "vendor",
+   "read": "page"
+  },
+  "awsbraket2026": {
+   "chip": "AWS pricing ’26",
+   "who": "Amazon Web Services (pricing page, December 2026)",
+   "what": "The vendor’s price list for on-demand use of quantum processors: $0.30 per task on every machine, and $0.01 per shot on QuEra’s Aquila. Seen only as search-engine excerpts of the pricing page.",
+   "src": "Amazon Braket pricing, https://aws.amazon.com/braket/pricing/",
+   "kind": "vendor",
+   "read": "excerpt"
+  },
+  "mozdzen2025": {
+   "chip": "Mozdzen ’25",
+   "who": "Mozdzen, Scott, Rodriguez and Mauskopf (2025)",
+   "what": "Two 0.25 m backyard telescopes 3.3 m apart measured the squared visibility of Sirius as 0.94 ± 0.16, at about 7 sigma, after 13.55 hours of integration. Shows that small-telescope intensity interferometry works, and how slowly.",
+   "src": "‘Intensity Interferometer Results on Sirius with 0.25 m Telescopes’, arXiv:2501.09894, submitted 17 Jan 2025",
+   "kind": "paper",
+   "read": "abstract"
+  }
+ },
+ "ledger": [
+  [
+   "I7-C",
+   "Idea 7 conjecture: six to ten consented interviews with experimental quantum-optics physicists can be collected in two weeks and will measurably improve a model's answers to practical questions drawn from a held-out expert",
+   "EST",
+   "none; untested proposal drafted by AI; no interview held",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I7-N",
+   "No open, cross-laboratory corpus of human experimental failure and tacit knowledge with a measured held-out effect on model answers was found",
+   "NOVEL",
+   "prior-art web search 2026-12-17 (AI, 1 extended query plus abstracts)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I7-E",
+   "Idea 7 scores: upside 4, novelty 3, data speed 4, solo fit 4; total 15, below the sprint's own bar of 16",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I7-S1",
+   "A position paper lists the omission of tacit procedural and failure knowledge from LLM training corpora as a structural challenge for AI scientists (Bisht et al., arXiv:2605.08956)",
+   "CITE",
+   "abstract page fetched once by an automated reader, 2026-12-17 (stored copy); preprint; no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I7-S2",
+   "AquiLLM supports tacit-knowledge capture in research groups; its abstract reports no measured improvement (Stark et al., arXiv:2608.08883)",
+   "CITE",
+   "abstract page fetched once by an automated reader, 2026-12-17 (stored copy); preprint; no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I7-S3",
+   "A shared memory of AI agents' own failed attempts improves later agents (Wang, arXiv:2606.21024)",
+   "CITE",
+   "abstract page fetched once by an automated reader, 2026-12-17 (stored copy); preprint; no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I7-S4",
+   "Prior art for rejected candidates: Bolzano (arXiv:2610.09769), OpenFrontiers (arXiv:2610.37739), Benchmark Illusion (arXiv:2602.11898), PhysDox (arXiv:2606.05003), Sirius intensity interferometry (arXiv:2501.09894), and the essay on failure publishing (arXiv:2604.06236)",
+   "CITE",
+   "each abstract page fetched once by an automated reader, 2026-12-17 (stored copies); no person opened them",
+   "VERIFIED"
+  ],
+  [
+   "I7-S5",
+   "OpenEgo totals 1,107 hours of first-person manipulation data (Jawaid and Xiang, arXiv:2509.05513)",
+   "CITE",
+   "search-engine excerpt only; page not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I7-S6",
+   "A dynamical phase transition was observed on QuEra's Aquila with up to 180 atoms (AWS blog, 17 Nov 2026, citing Nature doi:10.1038/s41586-026-11225-9)",
+   "REPORTED",
+   "vendor blog fetched once by an automated reader (stored copy); the Nature paper was not read",
+   "REPORTED"
+  ],
+  [
+   "I7-S7",
+   "Amazon Braket lists $0.30 per task and $0.01 per shot for QuEra Aquila",
+   "REPORTED",
+   "search-engine excerpts of the vendor's pricing page only",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I7-N1",
+   "500 * (0.30 + 100 * 0.01) = 650",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ]
+ ]
+}

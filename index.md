@@ -15,6 +15,7 @@ An Open Dossier · **Ideas-001**
 | Idea 6 · Problems with a referee built in: agents on open bounds in quantum communication | Conjecture: a physicist can write down open problems from his own subfield in a form a program can check, set in advance what improvement would matter, and let autonomous agents attack them, and some of the runs will return verified results that are new. A week-old benchmark reports this working on 30 of 41 open physics problems. The method is not new; the choice of problems and the expert’s bar are. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | chen2026, kanitschar2024 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | Conjecture: the rules of a currency that pays everyone a basic income can be tested as a real-money online game with about 100 paid participants in two weeks, and the same run can test whether LLM-simulated players predict human behaviour in an interactive economy. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
+| Idea 7 · The unwritten half: a failure-and-know-how corpus for one experimental subfield | Conjecture: a few hours of structured interviews with experimental physicists about what failed and what nobody writes down, run by an AI interviewer and published with consent, will measurably improve a model’s answers to practical questions in that subfield, tested on an expert whose interview was held out. Scored 15 of 20 by the AI drafter, below the bar this sprint set for itself. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 
 ## Consistency checks
@@ -35,8 +36,10 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 6 total: upside 4 + novelty 2 + data speed 5 + solo fit 5 = 16 of 20
 - [PASS] Idea 6: 263 of 316 flagged issues confirmed is about 83%
 - [PASS] Idea 6: 30 of 41 open problems advanced is about 73%
+- [PASS] Idea 7 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
+- [PASS] Idea 7 (rejected candidate): 500 configurations at $0.30 per task plus 100 shots at $0.01 cost $650
 
-**TOTAL: 14 checks · 14 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 16 checks · 16 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -62,7 +65,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 6 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 7 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -112,6 +115,14 @@ Write open problems from one’s own subfield as task cards that a program can c
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 6 is a proposal that nobody has tried. Its feasibility is claim `I6-C` in the public ledger, its novelty claim `I6-N` and its scores claim `I6-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
+### Idea 7 — The unwritten half: a failure-and-know-how corpus for one experimental subfield
+
+Collect what experimentalists know and never publish. An AI interviewer asks working physicists in one subfield what failed, what every newcomer gets wrong and what they check first, and the consented transcripts become an open corpus. A position paper argues that exactly this tacit and failure knowledge is missing from what models are trained on [Bisht ’26]. Tools to capture it inside one research group exist, without a reported measured benefit [Stark ’26], and agents already keep a memory of their own failures [Wang ’26]. We conjecture that the corpus yields a measurable improvement on questions drawn from an expert it has never heard from.
+
+`AI for research, experimental physics · proposed Thursday 17 December 2026, 17:00 PT · scores: upside 4, novelty 3, data speed 4, solo fit 4; total 15 of 20 · full chapter: idea-007.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 7 is a proposal that nobody has tried. Its feasibility is claim `I7-C` in the public ledger, its novelty claim `I7-N` and its scores claim `I7-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 HOW FAR TO TRUST THIS
@@ -157,3 +168,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Chen ’26** — Chen, Ma, Liang, Liu, Feng et al., 73 authors (2026). OpenPhysics-Bench: 50 research tasks in seven areas of physics, 41 of them open problems, each with a literature reference and a programmatic verifier. Across 1,200 autonomous six-hour runs, agents went beyond the reference on 30 of the 41 open problems, with 35 new results identified by independent verification; agents did better at proofs and certified computations than at new constructions. A week-old preprint by the benchmark’s own authors, not peer-reviewed. *‘OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics’, arXiv:2612.18501, submitted 11 Dec 2026 (preprint)*
 
 - **Kanitschar ’24** — Kanitschar and Huber (2024). A framework that computes secret-key rates for high-dimensional quantum key distribution from the dual of a semidefinite program, with matrix-completion techniques to tighten the bounds, for time-bin and frequency-bin entangled photons. Here it marks the kind of problem proposed: bounds that a certificate can prove, with room left to tighten them. *‘A practical framework for analyzing high-dimensional QKD setups’, arXiv:2406.08544, doi:10.1103/PhysRevLett.135.01080*
+
+- **Bisht ’26** — Bisht, Kumar, Jablonka, Mausam and Krishnan (2026). A position paper arguing that agentic AI scientists are not built for autonomous discovery. One of its four challenges is that the underlying models are trained on corpora that omit the tacit procedural and failure knowledge of laboratory practice. An argument, not a measurement; it names the gap this idea tries to fill. *‘Agentic AI Scientists Are Not Built For Autonomous Scientific Discovery’, arXiv:2605.08956, submitted 12 May 2026 (preprint)*
+
+- **Stark ’26** — Stark, Saikrishnan, Seenivasan, Boscoe, Lizarraga and Do (2026). AquiLLM, an open-source retrieval system built on open-weight models to help research groups capture and query their own tacit knowledge, shaped by input from astrophysicists and environmental researchers. Its abstract reports no measured improvement in research outcomes or model accuracy. *‘AquiLLM: An Architecture for Supporting Tacit Knowledge Capture in Research Groups’, arXiv:2608.08883, submitted 9 Aug 2026 (preprint)*
+
+- **Wang ’26** — Wang (2026). A shared memory in which a curator agent records the failed attempts of AI research agents for later agents to use; it beat baseline agents while using fewer tokens. The failures recorded are the agents’ own, not those of human experts. *‘Negative Knowledge as Failure-aware Shared Memory for AutoResearch’, arXiv:2606.21024, submitted 19 Jun 2026 (preprint)*
