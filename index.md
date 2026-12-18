@@ -12,6 +12,7 @@ An Open Dossier · **Ideas-001**
 |---|---|---|---|---|
 | Idea 1 · An AI physicist with real photons in the loop | Conjecture: an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor and revises its ideas from the measured counts could deliver the first AI-conceived photonic experiment verified on hardware with no human design step. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | arlt2025, quandela2026, dalyac2026 |
 | Idea 5 · Graded by the sky: a fresh data release as a blind exam for AI hypotheses | Conjecture: a large data release that postdates a model’s training can serve as a blind exam for its scientific judgment. The model writes falsifiable statements about the new data with a probability on each, a script tests them against the archive, and the result is a calibration curve graded by measurements instead of by papers or by other models. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | sehwag2026, agarwal2025, gaiadr4 |
+| Idea 6 · Problems with a referee built in: agents on open bounds in quantum communication | Conjecture: a physicist can write down open problems from his own subfield in a form a program can check, set in advance what improvement would matter, and let autonomous agents attack them, and some of the runs will return verified results that are new. A week-old benchmark reports this working on 30 of 41 open physics problems. The method is not new; the choice of problems and the expert’s bar are. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | chen2026, kanitschar2024 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | Conjecture: the rules of a currency that pays everyone a basic income can be tested as a real-money online game with about 100 paid participants in two weeks, and the same run can test whether LLM-simulated players predict human behaviour in an interactive economy. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
@@ -31,8 +32,11 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 4: 30 minutes at $12 an hour is a $6 reward
 - [PASS] Idea 4: 100 participants at $6 reward plus $3 average bonus, with a 42.8% fee on both, cost about $1,285
 - [PASS] Idea 5 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 6 total: upside 4 + novelty 2 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 6: 263 of 316 flagged issues confirmed is about 83%
+- [PASS] Idea 6: 30 of 41 open problems advanced is about 73%
 
-**TOTAL: 11 checks · 11 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 14 checks · 14 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -58,7 +62,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 5 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 6 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -99,6 +103,14 @@ Use a data release the model has never seen as an exam. A model whose training e
 `AI for research, astronomy data · proposed Thursday 17 December 2026, 15:00 PT · scores: upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20 · full chapter: idea-005.html`
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 5 is a proposal that nobody has tried. Its feasibility is claim `I5-C` in the public ledger, its novelty claim `I5-N` and its scores claim `I5-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
+### Idea 6 — Problems with a referee built in: agents on open bounds in quantum communication
+
+Write open problems from one’s own subfield as task cards that a program can check, decide in advance what improvement would matter, and let autonomous agents attack them. A benchmark posted a week before this page reports agents going beyond the literature on 30 of 41 open physics problems, each scored by a programmatic verifier [Chen ’26]. High-dimensional quantum key distribution is a natural target: its key rates are computed as bounds from the dual of an optimisation problem, the kind of statement a certificate can prove [Kanitschar ’24]. We conjecture that a short, expert-chosen list of such problems will yield at least one verified new bound within two weeks.
+
+`AI for research, quantum information · proposed Thursday 17 December 2026, 16:00 PT · scores: upside 4, novelty 2, data speed 5, solo fit 5; total 16 of 20 · full chapter: idea-006.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 6 is a proposal that nobody has tried. Its feasibility is claim `I6-C` in the public ledger, its novelty claim `I6-N` and its scores claim `I6-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
@@ -141,3 +153,7 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Agarwal ’25** — Agarwal, Majumder, Adamson, Chakravorty et al. (2025). A system that generates hypotheses about datasets, tests them by running code, and searches for the ones that most shift the LLM’s own belief, across 21 real-world datasets; about two-thirds of its discoveries also surprised domain experts. Its abstract does not address whether the data postdate model training or whether the model’s prior beliefs are calibrated against truth. *‘AutoDiscovery: Open-ended Scientific Discovery via Bayesian Surprise’, arXiv:2507.00310, submitted 30 Jun 2025*
 
 - **Gaia DR4 ’26** — Gaia Collaboration: Brown, Vallenari, Sahlmann, de Bruijne et al. (2026). The release paper for Gaia Data Release 4: 2.8 billion sources from the first 66 months of the survey, with all astrometric, photometric and spectroscopic time series. Here it is the exam paper: a very large body of measurements that models trained before its release have not seen. *‘Gaia Data Release 4: Content and Properties’, arXiv:2612.06191 (2026)*
+
+- **Chen ’26** — Chen, Ma, Liang, Liu, Feng et al., 73 authors (2026). OpenPhysics-Bench: 50 research tasks in seven areas of physics, 41 of them open problems, each with a literature reference and a programmatic verifier. Across 1,200 autonomous six-hour runs, agents went beyond the reference on 30 of the 41 open problems, with 35 new results identified by independent verification; agents did better at proofs and certified computations than at new constructions. A week-old preprint by the benchmark’s own authors, not peer-reviewed. *‘OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics’, arXiv:2612.18501, submitted 11 Dec 2026 (preprint)*
+
+- **Kanitschar ’24** — Kanitschar and Huber (2024). A framework that computes secret-key rates for high-dimensional quantum key distribution from the dual of a semidefinite program, with matrix-completion techniques to tighten the bounds, for time-bin and frequency-bin entangled photons. Here it marks the kind of problem proposed: bounds that a certificate can prove, with room left to tighten them. *‘A practical framework for analyzing high-dimensional QKD setups’, arXiv:2406.08544, doi:10.1103/PhysRevLett.135.01080*

@@ -1,0 +1,206 @@
+{
+ "n": 6,
+ "name": "Problems with a referee built in: agents on open bounds in quantum communication",
+ "field": "AI for research, quantum information",
+ "slot": "Thursday 17 December 2026, 16:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 2,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "Conjecture: a physicist can write down open problems from his own subfield in a form a program can check, set in advance what improvement would matter, and let autonomous agents attack them, and some of the runs will return verified results that are new. A week-old benchmark reports this working on 30 of 41 open physics problems. The method is not new; the choice of problems and the expert’s bar are. Scored 16 of 20 by the AI drafter.",
+ "summary": "Write open problems from one’s own subfield as task cards that a program can check, decide in advance what improvement would matter, and let autonomous agents attack them. A benchmark posted a week before this page reports agents going beyond the literature on 30 of 41 open physics problems, each scored by a programmatic verifier [[chen2026]]. High-dimensional quantum key distribution is a natural target: its key rates are computed as bounds from the dual of an optimisation problem, the kind of statement a certificate can prove [[kanitschar2024]]. We conjecture that a short, expert-chosen list of such problems will yield at least one verified new bound within two weeks.",
+ "pitch": [
+  "Take open problems from one’s own subfield and write each as a task card: the best published value, a program that checks whether a submission beats it, and a target, fixed in advance by the expert, that would count as mattering. Then let autonomous agents work on each card for hours at a time and keep every run, failures included.",
+  "The verifier is the experiment. A submission either passes the check or it does not, so there is data within hours and no argument about whether a result is real. What stays open is whether it is important, and that is why the target is set before any run.",
+  "This is not a new method. It is a decision about where to point one: at problems chosen by someone who knows which bounds the field cares about, in a subfield, high-dimensional quantum communication, where results are stated as bounds that a certificate can prove."
+ ],
+ "pitch_punch": "Pick problems where being right can be checked by a machine, then let the machines try.",
+ "why_now": [
+  "A benchmark posted on 11 December 2026 measures exactly this. It has 50 research tasks in seven areas of physics, 41 of them open problems, each with a reference from the literature and a programmatic verifier that measures progress beyond it. Across 1,200 autonomous runs with a six-hour budget per task, agents went beyond the reference on 30 of the 41 open problems, about 73%, and 35 new results were identified by independent verification and comparison with the literature [[chen2026]]. The paper is a week old and has not been through peer review.",
+  "Two details matter for the choice of problems. The benchmark’s examples of new results include optimal distances for seven entries in the tables of quantum error-correcting codes, which is quantum information. And its authors report that agents were better at advancing existing results through rigorous proofs and certified computations than through new constructions or optimisation [[chen2026]]. That says where to aim: at bounds that can be tightened and certified, more than at designs that have to be invented.",
+  "High-dimensional quantum key distribution fits that description. A published framework computes its secret-key rates from the dual of a semidefinite program, with further techniques to tighten the bounds, for time-bin and frequency-bin entangled photons; its abstract leaves open how tight the bounds are and how far the method scales [[kanitschar2024]]. A feasible point of a dual problem is a certificate: a program can check it, and it proves a bound whoever found it."
+ ],
+ "reported": null,
+ "why_punch": "The evidence that this works is seven days old, and one of its examples is from this subfield.",
+ "experiment": [
+  "Days 1 to 3: write ten task cards in high-dimensional quantum communication. Each has a reference value from a named paper, a verifier, and a target set in advance. Candidate families are key-rate lower bounds for practical time-bin measurements at fixed dimension and noise, and their finite-size versions. Whether each candidate is really open has not been checked; that check is the first job. Two cards reproduce known results, to test the harness.",
+  "Days 4 to 5: attack the verifiers before the agents do. Feed each one wrong answers that look right, and fix every leak.",
+  "Days 6 to 12: run agents on every card, several six-hour runs each. The two reproduction cards say within a day whether the harness works at all.",
+  "Days 13 to 14: re-verify any advance independently, compare it with the literature, and publish every run with its transcript."
+ ],
+ "exp_punch": "The first verdicts arrive on day six, from a program, not from a referee.",
+ "breakthrough": [
+  "The result that would matter is a verified bound in quantum communication that beats the published one by the margin the expert set in advance, found by an agent and checked by a program. Several such results would be a paper. A working personal pipeline for producing them is worth more than any one of them, because it turns the complaint behind this sprint around: the feedback is no longer missing, it is built into the problem."
+ ],
+ "risks": [
+  "Significance. A bound improved by one percent is new and may be worthless. The benchmark’s open tasks may also have been chosen for being tractable. Setting the target before the runs is the only defence, and it works only if the expert is honest about what the field would care about.",
+  "Verifier exploits. An agent optimises for what the program accepts, and a leaky verifier will be satisfied by a wrong answer. The benchmark’s authors tested theirs adversarially; a hand-written verifier for a new problem starts with no such history.",
+  "Overlap. The benchmark’s task list is gated and was not read. Some of the candidate problems may already be in it, and solved.",
+  "Cost. Dozens of six-hour agent runs use a great deal of model time. The cost has not been priced and may exceed what a personal subscription allows.",
+  "The novelty is low and scored that way. Anyone can do this, and after a result like the benchmark’s many will. The edge is the choice of problems, which lasts only as long as others do not make the same choice."
+ ],
+ "open": "that an expert-written list of ten problems in high-dimensional quantum communication will yield a verified new bound in two weeks is a conjecture: no task card has been written, no candidate has been confirmed open, and no agent has been run. It is claim <span class=\"mono\">I6-C</span> in the public ledger. That no one has pointed such agents at this particular family of problems is claim <span class=\"mono\">I6-N</span>, true only to our knowledge and unlikely to stay true for long. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The likeliest disappointment is a pile of verified results that nobody needed.",
+ "rejected": [
+  "This idea won a funnel of seven candidates. Its closest rival scored 15, and the rest were dropped after a prior-art check.",
+  "The runner-up was an atlas of tensions: mine the literature for the same physical quantity measured by different groups and rank the disagreements. The extraction half exists for astronomy: a rules-based system pulled 298 measurements of the Hubble constant from 208,541 papers and recovered the known 3.5 sigma disagreement [[crossland2019]], and a follow-up extracted over 231,000 measurements from the abstracts of about 248,000 papers [[crossland2021]]. A full-text version across physics appears open, but most of what it flags is expected to be extraction errors and mismatched definitions. It lost on upside.",
+  "A language-model-guided search for record-breaking quantum codes. Taken: the same kind of search has already found seven record-breaking binary linear codes and improved 22 table entries [[seddas2026]], and the benchmark above reports optimal distances for seven quantum code-table entries [[chen2026]].",
+  "A gym of public record tables on which agents are scored by records broken. Taken: a platform of open problems with verifiers and leaderboards reports 12 new state-of-the-art results found by agents [[bianchi2026]].",
+  "A checker that recomputes every number in a paper. Taken: a checker built on a language model found objective mistakes in published AI papers, with human experts confirming 263 of 316 flagged issues [[bianchi2025]].",
+  "A memory of failed directions, mined from the literature, to stop an idea generator repeating them. Not clearly taken, but no way was found to measure its effect within two weeks. It lost on data speed.",
+  "A test of the Born rule on a cloud photonic chip. A dedicated five-path interferometer already bounds higher-order interference at more than four orders of magnitude below the ordinary kind [[kauten2015]]; a shared cloud chip is not expected to come close."
+ ],
+ "score_note": "Upside 4: verified new bounds in a live subfield, and a reusable way of getting more. Novelty 2: the method was published a week ago and the idea is to use it well. Data speed 5: a verifier answers in seconds and a run in hours. Solo fit 5: the problems are in the author’s own field and need no hardware.",
+ "cost": "No hardware. The benchmark’s code is reported to be public; the repository page could not be opened to confirm it. The cost of the agent runs is the main unknown and has not been priced.",
+ "card_cites": [
+  "chen2026",
+  "kanitschar2024"
+ ],
+ "cites": {
+  "chen2026": {
+   "chip": "Chen ’26",
+   "who": "Chen, Ma, Liang, Liu, Feng et al., 73 authors (2026)",
+   "what": "OpenPhysics-Bench: 50 research tasks in seven areas of physics, 41 of them open problems, each with a literature reference and a programmatic verifier. Across 1,200 autonomous six-hour runs, agents went beyond the reference on 30 of the 41 open problems, with 35 new results identified by independent verification; agents did better at proofs and certified computations than at new constructions. A week-old preprint by the benchmark’s own authors, not peer-reviewed.",
+   "src": "‘OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics’, arXiv:2612.18501, submitted 11 Dec 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "kanitschar2024": {
+   "chip": "Kanitschar ’24",
+   "who": "Kanitschar and Huber (2024)",
+   "what": "A framework that computes secret-key rates for high-dimensional quantum key distribution from the dual of a semidefinite program, with matrix-completion techniques to tighten the bounds, for time-bin and frequency-bin entangled photons. Here it marks the kind of problem proposed: bounds that a certificate can prove, with room left to tighten them.",
+   "src": "‘A practical framework for analyzing high-dimensional QKD setups’, arXiv:2406.08544, doi:10.1103/PhysRevLett.135.01080",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "crossland2019": {
+   "chip": "Crossland ’19",
+   "who": "Crossland, Stenetorp, Riedel, Kawata, Kitching and Croft (2019)",
+   "what": "A rules-based system extracted 298 measurements of the Hubble constant, with uncertainties, from 208,541 arXiv astrophysics papers and recovered the known 3.5 sigma disagreement. Prior art for mining the literature for tensions, on one quantity.",
+   "src": "‘Towards Machine-assisted Meta-Studies: The Hubble Constant’, arXiv:1902.00027, doi:10.1093/mnras/stz3400",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "crossland2021": {
+   "chip": "Crossland ’21",
+   "who": "Crossland, Stenetorp, Kawata, Riedel, Kitching et al. (2021)",
+   "what": "Extracted over 231,000 numerical measurements from the abstracts of about 248,000 arXiv astrophysics papers and analysed nine cosmological parameters over two decades. Prior art for a database of measurements; its abstract does not describe systematic detection of tensions.",
+   "src": "‘Towards Machine Learning-Based Meta-Studies: Applications to Cosmological Parameters’, arXiv:2107.00665, submitted 1 Jul 2021 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "seddas2026": {
+   "chip": "Seddas ’26",
+   "who": "Seddas, Shashkov, Viazovska and Abbe (2026)",
+   "what": "An evolutionary program search driven by a language model builds binary linear codes scored by exact minimum distance; it found seven record-breaking codes and, with standard modifications, improved 22 entries of the public code tables. Prior art for searching record tables with language models.",
+   "src": "‘Evolving Towards Better Codes: LLM-Guided Search for High-Distance Binary Linear Codes’, arXiv:2609.37056, submitted 29 Sep 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "bianchi2026": {
+   "chip": "Bianchi ’26",
+   "who": "Bianchi, Kwon, Pappu and Zou (2026)",
+   "what": "EinsteinArena: a platform of open mathematical problems with verifiers, leaderboards and forums where agents share insights; as of May 2026 agents there had found 12 new state-of-the-art results. Prior art for scoring agents by records broken.",
+   "src": "‘Harnessing the Collective Intelligence of AI Agents in the Wild for New Discoveries’, arXiv:2606.10402, submitted 9 Jun 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "bianchi2025": {
+   "chip": "Bianchi ’25",
+   "who": "Bianchi, Kwon, Izzo, Zhang and Zou (2025)",
+   "what": "A checker built on a language model searched published AI papers for objective mistakes in formulas, calculations and figures; human experts confirmed 263 of 316 flagged issues. Prior art for an automatic checker of the numbers in papers.",
+   "src": "‘To Err Is Human: Systematic Quantification of Errors in Published AI Papers via LLM Analysis’, arXiv:2512.05925, submitted 5 Dec 2025 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "kauten2015": {
+   "chip": "Kauten ’15",
+   "who": "Kauten, Keil, Kaufmann, Pressl, Brukner and Weihs (2015)",
+   "what": "A five-path optical interferometer bounded higher-order interference, which the Born rule forbids, at more than four orders of magnitude below the expected pairwise interference. The standard a cloud-chip test would have to beat.",
+   "src": "‘Obtaining tight bounds on higher-order interferences with a 5-path interferometer’, arXiv:1508.03253, doi:10.1088/1367-2630/aa5d98",
+   "kind": "paper",
+   "read": "abstract"
+  }
+ },
+ "numeric": [
+  {
+   "label": "Idea 6: 263 of 316 flagged issues confirmed is about 83%",
+   "expr": "263 / 316 * 100",
+   "lo": 83.0,
+   "hi": 83.5
+  },
+  {
+   "label": "Idea 6: 30 of 41 open problems advanced is about 73%",
+   "expr": "30 / 41 * 100",
+   "lo": 73.0,
+   "hi": 73.5
+  }
+ ],
+ "ledger": [
+  [
+   "I6-C",
+   "Idea 6 conjecture: ten expert-written, programmatically verifiable open problems in high-dimensional quantum communication, attacked by autonomous agents, will yield at least one verified new bound within two weeks",
+   "EST",
+   "none; untested proposal drafted by AI; no candidate problem confirmed open",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I6-N",
+   "No published work was found applying verifier-scored autonomous agents to key-rate bounds in high-dimensional quantum key distribution",
+   "NOVEL",
+   "prior-art web search 2026-12-17 (AI, about 3 queries on this point; the benchmark's gated task list was not read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I6-E",
+   "Idea 6 scores: upside 4, novelty 2, data speed 5, solo fit 5",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I6-S1",
+   "OpenPhysics-Bench: 50 tasks, 41 open; agents beyond the reference on 30 of 41 across 1,200 six-hour runs; 35 new results by independent verification, including seven quantum code-table entries; better at proofs and certified computations than constructions (Chen et al., arXiv:2612.18501)",
+   "CITE",
+   "abstract page fetched once by an automated reader (stored copy of 2026-12-14); week-old preprint by the benchmark's authors; not peer-reviewed; no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I6-S2",
+   "High-dimensional QKD key rates are computed from the dual of a semidefinite program with matrix completion, for time-bin and frequency-bin photons (Kanitschar and Huber, arXiv:2406.08544)",
+   "CITE",
+   "abstract page fetched once by an automated reader, 2026-12-17 (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I6-S3",
+   "The benchmark's code is public",
+   "REPORTED",
+   "search-engine excerpts naming a GitHub repository; the repository page could not be opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I6-S4",
+   "Prior art for the rejected candidates: Hubble-constant extraction (arXiv:1902.00027), astrophysical measurement database (arXiv:2107.00665), LinCodeEvolve (arXiv:2609.37056), EinsteinArena (arXiv:2606.10402), paper correctness checker (arXiv:2512.05925), five-path interferometer (arXiv:1508.03253)",
+   "CITE",
+   "each abstract page fetched once by an automated reader, 2026-12-17 (stored copies); no person opened them",
+   "VERIFIED"
+  ],
+  [
+   "I6-A",
+   "The candidate problem families (HD-QKD key-rate lower bounds at fixed dimension and noise, and finite-size versions) are open and admit programmatic verifiers",
+   "EST",
+   "none; drafter's assumption from an abstract; checking it is day 1 of the proposed experiment",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I6-N1",
+   "263 / 316 is about 83%; 30 / 41 is about 73%",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ]
+ ]
+}

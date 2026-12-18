@@ -25,6 +25,17 @@
    ]
   },
   {
+   "name": "Idea 6 · Problems with a referee built in: agents on open bounds in quantum communication",
+   "thesis": "Conjecture: a physicist can write down open problems from his own subfield in a form a program can check, set in advance what improvement would matter, and let autonomous agents attack them, and some of the runs will return verified results that are new. A week-old benchmark reports this working on 30 of 41 open physics problems. The method is not new; the choice of problems and the expert’s bar are. Scored 16 of 20 by the AI drafter.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "chen2026",
+    "kanitschar2024"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -115,6 +126,24 @@
     "expr": "4 + 3 + 5 + 4",
     "lo": 16,
     "hi": 16
+   },
+   {
+    "label": "Idea 6 total: upside 4 + novelty 2 + data speed 5 + solo fit 5 = 16 of 20",
+    "expr": "4 + 2 + 5 + 5",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 6: 263 of 316 flagged issues confirmed is about 83%",
+    "expr": "263 / 316 * 100",
+    "lo": 83.0,
+    "hi": 83.5
+   },
+   {
+    "label": "Idea 6: 30 of 41 open problems advanced is about 73%",
+    "expr": "30 / 41 * 100",
+    "lo": 73.0,
+    "hi": 73.5
    }
   ]
  }
