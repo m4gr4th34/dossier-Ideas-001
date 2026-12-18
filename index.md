@@ -22,6 +22,7 @@ An Open Dossier · **Ideas-001**
 | Idea 11 · Instrument-first ideas: an atlas of what one person can rent, borrow or build, and a test of whether it helps | Conjecture: an idea generator that is shown a dated list of the real instruments one person can rent by the hour, use for free, or build from a published parts list will propose first experiments that can actually be priced and started within two weeks more often than the same generator without the list. Scored 16 of 20 by the AI drafter, with an upside of 3: by this sprint’s own rule, which asks for an upside of at least 4, nothing cleared the bar this hour. | OPEN-UNVERIFIED | — | zhou2026, awsbraket2026, pearce2020 |
 | Idea 14 · Every laptop is a laboratory: a real-hardware exam for experimental agents, with a speaker and a microphone | Conjecture: the speaker and microphone of an ordinary laptop are enough to give an AI agent real, noisy, physical experiments that it can run by itself, hundreds a day, with answers a ruler can check. A set of such measurement tasks is expected to separate agents that can handle real instruments from agents that can only describe how. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | qian2026, hellesund2019, marmaroli2026 |
 | Idea 20 · The lost-and-found office: oddities that citizen-science volunteers flagged and nobody followed up | Conjecture: the public discussion boards of citizen-science projects hold volunteer reports of strange objects that no scientist ever followed up, and we conjecture that an AI agent reading every thread, resolving each report to an object, and checking it against the literature is expected to recover a list of them worth a second look. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | pnas2019, chasingtails2022, mantha2024 |
+| Idea 22 · Finish the abandoned experiment: telescope programmes that won their time, took their data and never published | Conjecture: observatory archives hold thousands of programmes whose question was judged worth telescope time, whose data were taken and are now public, and whose answer was never published. We conjecture that an AI agent that reads each such programme’s stated aim and runs that test on the archived data is expected to recover real results, many of them null, at almost no cost. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | patat2018, stoehr2026, spitzer2022 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | Conjecture: the rules of a currency that pays everyone a basic income can be tested as a real-money online game with about 100 paid participants in two weeks, and the same run can test whether LLM-simulated players predict human behaviour in an interactive economy. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half: a failure-and-know-how corpus for one experimental subfield | Conjecture: a few hours of structured interviews with experimental physicists about what failed and what nobody writes down, run by an AI interviewer and published with consent, will measurably improve a model’s answers to practical questions in that subfield, tested on an expert whose interview was held out. Scored 15 of 20 by the AI drafter, below the bar this sprint set for itself. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -77,8 +78,12 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 20: about 3,000 of some 200,000 images discussed is 1.5 percent
 - [PASS] Idea 21 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
 - [PASS] Idea 21: five of fourteen listed issues is about 36 percent
+- [PASS] Idea 22 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 22: 1,278 of 2,716 programmes is about 47 percent
+- [PASS] Idea 22: 12.2 percent against 100 is about one in eight
+- [PASS] Idea 22: 965 replies from 1,278 programmes is about 75.5 percent
 
-**TOTAL: 41 checks · 41 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 45 checks · 45 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -104,7 +109,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 21 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 22 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -274,6 +279,14 @@ When a large survey publishes its data, it also opens a page of known issues, an
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 21 is a proposal that nobody has tried. Its feasibility is claim `I21-C` in the public ledger, its novelty claim `I21-N` and its scores claim `I21-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
+### Idea 22 — Finish the abandoned experiment: telescope programmes that won their time, took their data and never published
+
+Getting time on a large telescope means writing a proposal with a hypothesis and winning a contest that most applicants lose. Yet at one major observatory, 47 percent of the programmes in a studied sample had produced no refereed paper years later, and when asked why, their leaders most often said they were still working, that the result was null or inconclusive, or that they lacked the resources [Patat ’18]. At a second observatory about 70 percent of observed projects have been published, which leaves about three in ten [Stoehr ’26], and at two space telescopes about a tenth of the data were unpublished a decade on [Spitzer statistics ’22]. The data are in public archives. We conjecture that these are the cheapest experiments in science: already chosen, already paid for and already performed.
+
+`AI for research, experiment-running agents; astronomy · proposed Friday 18 December 2026, 08:00 PT · scores: upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20 · full chapter: idea-022.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 22 is a proposal that nobody has tried. Its feasibility is claim `I22-C` in the public ledger, its novelty claim `I22-N` and its scores claim `I22-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 HOW FAR TO TRUST THIS
@@ -399,3 +412,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **DR4 contents page** — European Space Agency, Gaia mission (web page, last updated 14 September 2026 by its own note). The mission’s own description of its fourth data release: the data are now available from its archive, about 400 terabytes in all for about 2.8 billion sources, queried through a public interface, with a list of known issues to be kept on a separate page and a request to report problems to the helpdesk. The page gives no release date. *Gaia DR4 content, https://cosmos.esa.int/web/gaia/dr4*
 
 - **doc-tests paper ’26** — Authors not recorded (2026). Describes language-model agents that turn a dataset’s documentation into executable tests and report statements the data no longer support; claims that need interpretation, such as units of measurement, are judged from quantiles and samples of each column. Seen only as a search-engine excerpt; the authors’ names were not in the excerpt. *‘Dataset Documentation as Executable Tests: Detecting Description-Data Mismatches with LLM Agents’, Data 11(12), 325 (2026), https://www.mdpi.com/2306-5729/11/12/325*
+
+- **Patat ’18** — Patat, Boffin, Bordelon, Grothkopf, Meakins, Mieske and Rejkuba (2018). Surveys the leaders of observing programmes at one observatory that had not published. Of 2,716 highly ranked programmes scheduled from October 2006 to March 2013, 1,278 had no refereed paper by April 2016. From 965 replies, the leading reasons were still working on the data (23.7 percent), insufficient data quality (13.3), null or inconclusive results (12.2), other reasons, most often that the leader left the field (12.2), insufficient data quantity (9.9) and lack of resources (9.7); about a tenth had in fact published. The authors call the non-publication of null results a growing cultural problem. *‘The ESO Survey of Non-Publishing Programmes’, The Messenger 170, 51–57 (2017); arXiv:1802.03272*
+
+- **Stoehr ’26** — Stoehr, Díaz Trigo, Hatziminaoglou et al. (2026). Publication statistics for one radio observatory from 2012 to 2024: 4,190 refereed papers based on 2,670 projects, about 70 percent of observed projects published, and about 40 percent of 2024 publications using archival data. *‘ALMA publication statistics’, arXiv:2601.16687, submitted 23 Jan 2026*
+
+- **Spitzer statistics ’22** — Authors not recorded (2022). Publication statistics for a space telescope, stating that about 10 percent of its cryogenic science data remained unpublished over a decade after they were taken, with a similar share for a second space observatory, and suggesting that observatories call attention to their unpublished data. Seen only as a search-engine excerpt; the authors’ names were not in the excerpt. *‘Spitzer Publication Statistics’, arXiv:2201.07924*
