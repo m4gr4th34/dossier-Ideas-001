@@ -72,6 +72,18 @@
    ]
   },
   {
+   "name": "Idea 11 · Instrument-first ideas: an atlas of what one person can rent, borrow or build, and a test of whether it helps",
+   "thesis": "Conjecture: an idea generator that is shown a dated list of the real instruments one person can rent by the hour, use for free, or build from a published parts list will propose first experiments that can actually be priced and started within two weeks more often than the same generator without the list. Scored 16 of 20 by the AI drafter, with an upside of 3: by this sprint’s own rule, which asks for an upside of at least 4, nothing cleared the bar this hour.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "zhou2026",
+    "awsbraket2026",
+    "pearce2020"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -226,6 +238,12 @@
    {
     "label": "Idea 10 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20",
     "expr": "4 + 3 + 5 + 4",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 11 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20",
+    "expr": "3 + 3 + 5 + 5",
     "lo": 16,
     "hi": 16
    }

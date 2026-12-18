@@ -16,6 +16,7 @@ An Open Dossier · **Ideas-001**
 | Idea 6 · Problems with a referee built in: agents on open bounds in quantum communication | Conjecture: a physicist can write down open problems from his own subfield in a form a program can check, set in advance what improvement would matter, and let autonomous agents attack them, and some of the runs will return verified results that are new. A week-old benchmark reports this working on 30 of 41 open physics problems. The method is not new; the choice of problems and the expert’s bar are. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | chen2026, kanitschar2024 |
 | Idea 9 · The unperformed-experiments ledger: old proposals that have become cheap | Conjecture: among the experiments that physicists proposed in print between 1995 and 2015 and that nobody has reported performing, a few are now cheap enough for one person, because the equipment they needed can be rented by the shot or bought as commodity parts. A machine-built ledger of such proposals, checked against two answer keys, is expected to find at least one, and that one can then be run. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | zamecnik2026, arlt2025, giergiel2018 |
 | Idea 10 · The logbook exam: a working observatory’s public log as a daily test of experimental judgment | Conjecture: the public electronic logbook of a gravitational-wave observatory, where staff record every fault, test and fix, can be turned into an exam in experimental troubleshooting that renews itself daily. A model shown a fault report and the log before it is expected to predict the diagnosis the staff later reached for a measurable fraction of cases, and reading the log’s history is expected to raise that fraction. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | ligoalog, mukund2026, qian2026 |
+| Idea 11 · Instrument-first ideas: an atlas of what one person can rent, borrow or build, and a test of whether it helps | Conjecture: an idea generator that is shown a dated list of the real instruments one person can rent by the hour, use for free, or build from a published parts list will propose first experiments that can actually be priced and started within two weeks more often than the same generator without the list. Scored 16 of 20 by the AI drafter, with an upside of 3: by this sprint’s own rule, which asks for an upside of at least 4, nothing cleared the bar this hour. | OPEN-UNVERIFIED | — | zhou2026, awsbraket2026, pearce2020 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | Conjecture: the rules of a currency that pays everyone a basic income can be tested as a real-money online game with about 100 paid participants in two weeks, and the same run can test whether LLM-simulated players predict human behaviour in an interactive economy. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half: a failure-and-know-how corpus for one experimental subfield | Conjecture: a few hours of structured interviews with experimental physicists about what failed and what nobody writes down, run by an AI interviewer and published with consent, will measurably improve a model’s answers to practical questions in that subfield, tested on an expert whose interview was held out. Scored 15 of 20 by the AI drafter, below the bar this sprint set for itself. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -45,8 +46,9 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 8: 85 of 88 critiques is 96.6 percent
 - [PASS] Idea 9 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20
 - [PASS] Idea 10 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 11 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
 
-**TOTAL: 20 checks · 20 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 21 checks · 21 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -72,7 +74,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 10 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 11 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -154,6 +156,14 @@ The LIGO Hanford observatory keeps a logbook that anyone can read, in which staf
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 10 is a proposal that nobody has tried. Its feasibility is claim `I10-C` in the public ledger, its novelty claim `I10-N` and its scores claim `I10-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
+### Idea 11 — Instrument-first ideas: an atlas of what one person can rent, borrow or build, and a test of whether it helps
+
+Every idea in this dossier promises a first experiment within two weeks on one person’s budget, and every such promise so far is an unchecked guess. Idea generators have been tested under budgets of computing time and money [Zhou ’26], not against the physical instruments a person can actually get. Those exist and have prices: quantum processors rented by the shot [AWS pricing ’26], and open-hardware instruments whose parts cost is published because their journal requires it [Pearce ’20]. We conjecture that collecting them into one dated atlas, and putting the atlas in front of the generator, measurably raises the share of ideas whose first experiment can be booked.
+
+`AI for research, experimental method · proposed Thursday 17 December 2026, 21:00 PT · scores: upside 3, novelty 3, data speed 5, solo fit 5; total 16 of 20 · full chapter: idea-011.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 11 is a proposal that nobody has tried. Its feasibility is claim `I11-C` in the public ledger, its novelty claim `I11-N` and its scores claim `I11-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 HOW FAR TO TRUST THIS
@@ -221,3 +231,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Mukund ’26** — Mukund, Luo, Zhang, Barsotti and Katsavounidis (2026). MARVEL, an open-source question-answering framework for gravitational-wave research whose index covers papers, theses, LIGO documents and long-running detector logbooks. It was evaluated on two public surrogate datasets because benchmarking on private data was not possible. An assistant that retrieves from logbooks, not a test built from them. *‘MARVEL: A Multi Agent-based Research Validator and Enabler using Large Language Models’, arXiv:2601.03436, submitted 6 Jan 2026 (preprint)*
 
 - **Qian ’26** — Qian, Gao, Xiong, Hu, Dong, Zhu, Dou and Liu (2026). OpticsLab, a benchmark of tabletop optics experiments run in a simulator validated against real hardware, with 20 topics and 18 models. Expert protocols solve 92 to 100 percent of each topic; the best model passes about half the tasks under strict calibration and scores zero when assembling complex setups from scratch on the hardest topic. *‘OpticsLab: Can LLM Agents Run Laboratory Experiments?’, arXiv:2612.13082, submitted 9 Dec 2026 (preprint)*
+
+- **Zhou ’26** — Zhou, Yang, Wang, Zhuang, Wang, Yu and Wang (2026). AlphaIdeaBench: 100 research-ideation tasks, each with an explicit budget of computing, credit and time, with proposals scored by a language-model judge on 12 dimensions including feasibility. The nearest prior work on ideas under resource limits; the resources are computational and nothing is checked against real instruments. *‘AlphaIdeaBench: Benchmarking Automated Research Idea Generation under Feasibility Constraints with Peer Review Alignment’, arXiv:2610.33644, submitted 27 Oct 2026 (preprint)*
+
+- **AWS pricing ’26** — Amazon Web Services (pricing page, December 2026). The vendor’s price list for on-demand use of quantum processors: $0.30 per task on every machine, and $0.01 per shot on QuEra’s Aquila. Seen only as search-engine excerpts of the pricing page. *Amazon Braket pricing, https://aws.amazon.com/braket/pricing/*
+
+- **Pearce ’20** — Pearce (2020). A study of 119 articles on open-source scientific hardware, 86 from the journal HardwareX, finding average savings of 87 percent against proprietary equivalents where one existed. It notes that nearly all HardwareX articles report a cost because the journal requires it, and that costs cover materials only, with labour counted as zero. *‘Economic savings for scientific free and open source technology: A review’, HardwareX 8, e00139 (2020), doi:10.1016/j.ohx.2020.e00139*
