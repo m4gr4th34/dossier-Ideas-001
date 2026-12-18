@@ -252,6 +252,18 @@
    ]
   },
   {
+   "name": "Idea 23 · Enter the blind test: an AI agent in the contests where engineers predict an experiment before they are shown the result",
+   "thesis": "Conjecture: the blind prediction challenges that engineers run on themselves are a ready-made exam for an AI agent that claims it can foresee an experiment. The packet given to entrants is documented, the truth is a measurement, and a field of human teams is there to be ranked against. We conjecture that an agent given the same packet and open simulation software is expected to produce a rankable entry within two weeks. Scored 15 of 20 by the AI drafter, below the sprint’s bar.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "kramer2019",
+    "flemisch2023",
+    "tu2026"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -522,6 +534,12 @@
     "expr": "965 / 1278 * 100",
     "lo": 75.4,
     "hi": 75.6
+   },
+   {
+    "label": "Idea 23 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20",
+    "expr": "4 + 3 + 4 + 4",
+    "lo": 15,
+    "hi": 15
    }
   ]
  }

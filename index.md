@@ -31,6 +31,7 @@ An Open Dossier · **Ideas-001**
 | Idea 16 · Scores you can lose: sealed, independently timestamped predictions in place of an AI drafter’s opinion scores | Conjecture: an AI drafter that must attach to each idea a few numerical predictions about the idea’s own first experiment, sealed with a timestamp that a third party can verify, will turn out to be measurably miscalibrated, and the record of how its predictions resolve is expected to be a better guide to its ideas than the scores it gives them. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. | OPEN-UNVERIFIED | — | bisht2026, vaccaro2026, hypstudy2026 |
 | Idea 17 · The pattern nobody has shaken: a self-tuning rig built from audio parts hunts a fourteen-fold quasipattern | Conjecture: a dish of oil on a bass shaker, driven by a sound file with seven frequencies and tuned in a closed loop against a camera, is expected to reach wave patterns that tuning by hand has not reached, and we conjecture that the fourteen-fold quasipattern, predicted by theory and found in computer models, is the right first target. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. | OPEN-UNVERIFIED | — | topaz2004, rucklidge2007, pedersen2023 |
 | Idea 21 · Beat the errata page: an outside agent audits a fresh data release and is scored as the official list of known issues grows | Conjecture: an AI agent that reads a new flagship data release against its own documentation is expected to find some of the faults that the mission will later list as known issues, and the official list, which grows after the agent’s findings are sealed, is a referee that no model can have read. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. | OPEN-UNVERIFIED | — | gaiadr3issues, gaiadr4page, doctests2026 |
+| Idea 23 · Enter the blind test: an AI agent in the contests where engineers predict an experiment before they are shown the result | Conjecture: the blind prediction challenges that engineers run on themselves are a ready-made exam for an AI agent that claims it can foresee an experiment. The packet given to entrants is documented, the truth is a measurement, and a field of human teams is there to be ranked against. We conjecture that an agent given the same packet and open simulation software is expected to produce a rankable entry within two weeks. Scored 15 of 20 by the AI drafter, below the sprint’s bar. | OPEN-UNVERIFIED | — | kramer2019, flemisch2023, tu2026 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 
 ## Consistency checks
@@ -82,8 +83,9 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 22: 1,278 of 2,716 programmes is about 47 percent
 - [PASS] Idea 22: 12.2 percent against 100 is about one in eight
 - [PASS] Idea 22: 965 replies from 1,278 programmes is about 75.5 percent
+- [PASS] Idea 23 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
 
-**TOTAL: 45 checks · 45 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 46 checks · 46 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -109,7 +111,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 22 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 23 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -287,6 +289,14 @@ Getting time on a large telescope means writing a proposal with a hypothesis and
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 22 is a proposal that nobody has tried. Its feasibility is claim `I22-C` in the public ledger, its novelty claim `I22-N` and its scores claim `I22-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
+### Idea 23 — Enter the blind test: an AI agent in the contests where engineers predict an experiment before they are shown the result
+
+In a blind prediction challenge, experimenters describe a test piece and its material, keep the result from the entrants, and ask modelling groups to predict what happens. In the third round of one long-running fracture challenge, 21 teams predicted how a 3D-printed steel part would deform and break [Kramer ’19]. In a carbon-storage study, nine groups forecast a laboratory experiment whose outcome was then treated as the truth [Flemisch ’23]. Benchmarks for AI agents that predict experimental outcomes have appeared in chemistry, materials science, biology and medicine [Tu ’26]. We conjecture that the engineering contests are a missing exam: the same packet, the same deadline, a measured truth and a human field to rank against. Past contests can only be a rehearsal, because their results are published and a model may remember them.
+
+`AI for research, predicting experiments; computational mechanics · proposed Friday 18 December 2026, 09:00 PT · scores: upside 4, novelty 3, data speed 4, solo fit 4; total 15 of 20 · full chapter: idea-023.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 23 is a proposal that nobody has tried. Its feasibility is claim `I23-C` in the public ledger, its novelty claim `I23-N` and its scores claim `I23-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 HOW FAR TO TRUST THIS
@@ -418,3 +428,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Stoehr ’26** — Stoehr, Díaz Trigo, Hatziminaoglou et al. (2026). Publication statistics for one radio observatory from 2012 to 2024: 4,190 refereed papers based on 2,670 projects, about 70 percent of observed projects published, and about 40 percent of 2024 publications using archival data. *‘ALMA publication statistics’, arXiv:2601.16687, submitted 23 Jan 2026*
 
 - **Spitzer statistics ’22** — Authors not recorded (2022). Publication statistics for a space telescope, stating that about 10 percent of its cryogenic science data remained unpublished over a decade after they were taken, with a similar share for a second space observatory, and suggesting that observatories call attention to their unpublished data. Seen only as a search-engine excerpt; the authors’ names were not in the excerpt. *‘Spitzer Publication Statistics’, arXiv:2201.07924*
+
+- **Kramer ’19** — Kramer, Jones, Mostafa, Ravaji, Tancogne-Dejean, Roth, Bandpay, Pack, Foster et al. (2019). Reports the third round of a blind fracture challenge. Entrants predicted the deformation and failure of an additively manufactured stainless-steel bar with holes and internal cavities, given tension and notched-tension tests, scans and measurements of the part. 21 teams submitted predictions using many methods. All blind predictions identified the nominal crack path and initiation location, and teams did better on global deformation and failure than in earlier rounds. *‘The third Sandia fracture challenge: predictions of ductile fracture in additively manufactured metal’, International Journal of Fracture (2019), doi:10.1007/s10704-019-00361-1; abstract read on a university repository record*
+
+- **Flemisch ’23** — Flemisch, Nordbotten, Fernø, Juanes et al. (2023). A validation study for geological carbon storage. A laboratory-scale storage formation was built and operated, and that experiment was treated as the true physical dynamics. Nine research groups produced forecasts from a detailed characterisation of the sands, and the forecasts were compared with each other and with the experimental data. The abstract does not give the outcome of the comparison. *‘The FluidFlower International Benchmark Study: Process, Modeling Results, and Comparison to Experimental Data’, arXiv:2302.10986, submitted 9 Feb 2023*
+
+- **Tu ’26** — Tu, …, Fu and 34 co-authors (2026). A benchmark of whether AI agents can predict experimental outcomes: given a setup and candidate conditions, the agent ranks the candidates by measured outcome. It has 100 public tasks in chemistry, materials science, biology and medicine and 16 private tasks from unpublished wet-lab experiments. Across 13 agent configurations, rank correlations on the public tasks ran from 0.227 to 0.478. *‘Science Prediction Universe’, arXiv:2611.15049*
