@@ -1,6 +1,18 @@
 {
  "avenues": [
   {
+   "name": "Idea 8 · Comment and Reply: published physics disputes as an exam for AI referees",
+   "thesis": "Conjecture: the Comments that physicists publish against specific papers, and the authors’ Replies, form an expert-written exam for AI referees that renews itself every month. A model shown only the criticised paper is expected to recover the published objection for a measurable fraction of Comments, and that fraction is expected to differ between Comments written before and after the model’s training cutoff. Scored 17 of 20 by the AI drafter.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "apscomments",
+    "son2025",
+    "huang2026"
+   ]
+  },
+  {
    "name": "Idea 1 · An AI physicist with real photons in the loop",
    "thesis": "Conjecture: an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor and revises its ideas from the measured counts could deliver the first AI-conceived photonic experiment verified on hardware with no human design step. Scored 16 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -168,6 +180,18 @@
     "expr": "500 * (0.30 + 100 * 0.01)",
     "lo": 650,
     "hi": 650
+   },
+   {
+    "label": "Idea 8 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20",
+    "expr": "4 + 3 + 5 + 5",
+    "lo": 17,
+    "hi": 17
+   },
+   {
+    "label": "Idea 8: 85 of 88 critiques is 96.6 percent",
+    "expr": "85 / 88 * 100",
+    "lo": 96.5,
+    "hi": 96.7
    }
   ]
  }

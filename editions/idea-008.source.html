@@ -1,0 +1,163 @@
+<!--edition
+eyebrow: An Open Dossier · <b>Ideas-001</b> · Idea 8
+title: Comment and Reply: published physics disputes as an exam for AI referees
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<p class="abstract"><b>Idea 8 of the 72-hour idea sprint — ai for research, physics. Proposed Thursday 17 December 2026, 18:00 PT. Working draft, produced by an AI system and not yet reviewed by the author.</b> Conjecture: the Comments that physicists publish against specific papers, and the authors’ Replies, form an expert-written exam for AI referees that renews itself every month. A model shown only the criticised paper is expected to recover the published objection for a measurable fraction of Comments, and that fraction is expected to differ between Comments written before and after the model’s training cutoff. This page states the idea, why it may be timely, a first experiment expected to return real data within about two weeks, what would make it matter and what would kill it. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the drafter’s judgments, not measurements. No hostile review has been run on this page.</p>
+
+<div class="kicker teal">IDEA 8 · AI FOR RESEARCH, PHYSICS</div>
+
+<h2><span class="num">01</span>THE IDEA</h2>
+
+<p>When a physicist thinks a published paper is wrong, there is a formal channel: a Comment, a short refereed note aimed at one specific paper, usually printed with a Reply from the original authors. Decades of these sit in public archives, each one an expert’s considered objection to a paper that had already passed peer review.</p>
+
+<p>That is an exam nobody has had to write. Give a model the criticised paper and nothing else, ask for its five most serious objections, and check whether the published Comment’s central criticism is among them. Then show it the Comment and the Reply and ask who had the better of it.</p>
+
+<p>The exam renews itself. New Comments appear continually, so there is always a portion written after any model’s training cutoff, which the model cannot have memorised. The gap between its score on old and new Comments measures how much of its apparent skill is recall.</p>
+
+<p class="punch">Experts have been writing the answer key for decades, one dispute at a time.</p>
+
+<h2><span class="num">02</span>WHY NOW</h2>
+
+<p>Automated refereeing is being tested on scarce or artificial ground truth. One benchmark uses 83 published papers with 91 errors serious enough to need errata or retraction, and the best model recalled 21.1 percent of them <button class="cite" data-c="son2025">Son ’25</button>. Another inserts errors by machine into 713 paper and error pairs, where the best model identifies 39.1 percent within its ten top guesses <button class="cite" data-c="xi2025">Xi ’25</button>. Real errors are few; inserted errors are not the ones experts actually argue about.</p>
+
+<p>There is also a warning about what reading alone can find. An agent that reproduced 111 computational physics papers raised methodological concerns on about 42 percent of them, and 85 of its 88 critiques appeared only after it ran a calculation, against a ceiling of 1.8 percent from reading alone <button class="cite" data-c="huang2026">Huang ’26</button>. If that holds for Comments too, a reading-only referee will recover very few of them, and the exam will show it.</p>
+
+<p>The source is described by its publisher: in one leading journal a Comment corrects or criticises a specific Letter, Comments and Replies are each limited to 750 words, and the original authors may respond <button class="cite" data-c="apscomments">APS policy ’11</button>. Short, specific and paired with a rebuttal is close to an ideal exam item. A search this hour found no benchmark built on published Comments and Replies; that is true only to our knowledge.</p>
+
+<div class="reported">
+<span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by the publisher, not independently checked.</b> The description of what a Comment is, the 750-word limit and the right of reply come from the American Physical Society’s own policy page for Physical Review Letters, dated August 2011. It is a statement of policy, not evidence of how every Comment is handled, and practice at other journals differs. The ordinary reading is that the page means what it says; nothing here depends on more than that.
+</div>
+
+<p class="punch">Every referee benchmark is short of real expert objections. One part of the literature consists of nothing else.</p>
+
+<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>
+
+<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>
+
+<p>Days 1 to 3: from arXiv’s public metadata, list every paper whose title begins with Comment on or Reply to in quantum physics and optics, and link each to the paper it targets. The size of this set is not known in advance; measuring it is the first result.</p>
+
+<p>Days 4 to 6: freeze the protocol before any model sees a paper. The model receives the target paper only and returns five objections. A second model judges whether the Comment’s central criticism is among them. Two arms: reading only, and reading with the ability to run code. For every criticised paper, one uncriticised paper from the same journal and month is added as a control, to measure how readily the model objects to anything.</p>
+
+<p>Days 7 to 11: run two or three current models. Split the Comments into those written before and after each model’s stated training cutoff. The author checks thirty of the judge’s decisions by hand.</p>
+
+<p>Days 12 to 14: publish the list of identifiers, the protocol, and the scores: recovery rate, false-alarm rate on controls, the gap between old and new Comments, and agreement between judge and author.</p>
+
+<p class="punch">Everything needed is already public. The first number is days away.</p>
+
+<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>
+
+<p>The result that would matter is a referee that, shown only the paper, raises the objection an expert later published, on Comments written after its training cutoff, and does so without objecting equally to the control papers. That would be direct evidence that a machine can do post-publication review of physics at the level of the people who write Comments, measured on disputes it cannot have seen.</p>
+
+<p>The Replies make a harder second exam. Where the original authors conceded or issued a correction, the Comment was right; where they rebutted it and the field moved on, perhaps not. A model that can tell which is which is adjudicating a scientific dispute. And the best-scoring referee would be put to work at once on this sprint’s own ideas, which have had no referee pass.</p>
+
+<p>A Comment is an objection, not a verdict. Some Comments are wrong, and the Reply is right. The score measures whether a model raises what an expert raised; it does not by itself measure whether the model is correct.</p>
+
+<p>Models have read the old Comments. Only Comments written after a model’s cutoff are a clean test, and in one subfield over a few months there may be too few of them; the set would then have to widen to all of physics.</p>
+
+<p>Reading may not be enough. If most Comments rest on a new calculation or measurement by the commenter, the reading-only arm will score near zero. That is a finding, but it moves the useful version of the exam to agents that compute, which costs more.</p>
+
+<p>Only criticised papers are in the exam. Without the control papers, a model that objects to everything would look brilliant. The controls are imperfect: an uncriticised paper is not a flawless one.</p>
+
+<p>The judge is a model. Whether two objections are the same objection is a judgment call; the hand check on thirty items bounds the error but does not remove it.</p>
+
+<p>Full texts carry their authors’ licences. The benchmark should publish identifiers and scores, not the papers.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that Comments and their targets can be collected and linked from public metadata within days, that a model shown only the target recovers a measurable fraction of the published objections, and that the fraction differs before and after the training cutoff, is a conjecture: nothing has been collected or run. It is claim <span class="mono">I8-C</span> in the public ledger. That no benchmark built on published Comments and Replies exists is claim <span class="mono">I8-N</span>, true only to our knowledge after two searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>
+</div>
+
+<p class="punch">The cheapest way this dies: the fresh Comments are too few to tell skill from memory.</p>
+
+<h2><span class="num">05</span>WHAT WAS REJECTED ON THE WAY</h2>
+
+<p>Six candidates were sketched this hour. The other five were dropped as follows.</p>
+
+<p>A miner of experiments that were proposed in the literature and never performed, with an estimate of what each would cost today. The runner-up. No machine-built version was found; the nearest thing seen was a hand-made catalogue of unverified hypotheses from 2011 <button class="cite" data-c="dzhunushaliev2011">Dzhunushaliev ’11</button>. It lost because its central label, never performed, has no answer key and would rest on expert spot checks. It remains a candidate for a later hour.</p>
+
+<p>Corrections between the first and later versions of preprints as an answer key for AI referees. Taken, at least in mathematics: a benchmark of 200 papers and 1,038 annotated issues was built partly by comparing arXiv revisions <button class="cite" data-c="rebrova2026">Rebrova ’26</button>.</p>
+
+<p>A test of whether AI research agents fish for significant results on data with no real effect. Taken: selective reporting of positive results is one of four failure modes already examined in two open-source AI scientist systems <button class="cite" data-c="luo2025">Luo ’25</button>, and agents given different personas reproduced 72 percent of the ideological gap among 42 human teams analysing the same dataset <button class="cite" data-c="miao2026">Miao ’26</button>.</p>
+
+<p>Measuring a double star below the diffraction limit from a back garden by sorting spatial modes of light. Taken: an instrument of this kind has been used on the sky with an 11.8 mm aperture and detected a binary separated below the diffraction limit <button class="cite" data-c="wallis2026">Wallis ’26</button>.</p>
+
+<p>A search for dark-photon dark matter with a hobbyist radio receiver in a shielded box. Not competitive: a university experiment in a shielded room already excludes a kinetic mixing between 6×10⁻¹⁵ and 6×10⁻¹³ across 50 to 300 MHz, after nine days of integration <button class="cite" data-c="levine2024">Levine ’24</button>.</p>
+
+<p class="punch">The rejected ideas are kept on the page, because they explain the choice.</p>
+
+<h2><span class="num">06</span>THE SCORE, AND THE COST</h2>
+
+<p>The drafter scored this idea <b>upside 4, novelty 3, data speed 5, solo fit 5; total 17 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I8-E</span> in the ledger, and the author has not signed them. Upside 4: a self-renewing, expert-written exam for AI referees, with a clean measure of memorisation, would be useful to everyone building them. Novelty 3: tests of AI error-finding are numerous and one close relative uses errata and retractions; this source was not found in use, on two searches. Language-model judgments of novelty are known to be unreliable, this one included. Data speed 5: all inputs are public and the first score needs no hardware. Solo fit 5: a laptop, model usage, and an author who can judge the quantum-optics items himself.</p>
+
+<p>Model usage for a few hundred full papers across two or three models and two arms. Not priced; expected to be in the hundreds of dollars at most.</p>
+
+<p class="punch">Sixteen or six, the number is an opinion until the first experiment is run.</p>
+<!--/slot:body-->
+<!--slot:cites-->
+<!-- GENERATED by tools/build_ideas.py from ideas/idea-008.json. Edit the JSON, not this file. -->
+<script type="application/json" id="cites-data">
+{
+ "apscomments": {
+  "who": "American Physical Society (policy page dated August 2011)",
+  "what": "The publisher’s policy for Comments in Physical Review Letters: a Comment corrects or criticises a specific Letter, Comments and Replies are each limited to 750 words, the original authors may respond with a Reply, and a Comment can be published without one. A publisher’s statement of its own policy.",
+  "src": "Comments in Physical Review Letters, https://journals.aps.org/prl/authors/comments-physical-review-letters"
+ },
+ "son2025": {
+  "who": "Son, Hong, Fan, Nam et al. (2025)",
+  "what": "SPOT: 83 published papers containing 91 errors serious enough to require errata or retraction, used to test whether LLMs can verify manuscripts. The best model reached 21.1% recall. Prior art for using known errors as ground truth for an AI referee.",
+  "src": "‘When AI Co-Scientists Fail: SPOT-a Benchmark for Automated Verification of Scientific Research’, arXiv:2505.11855, submitted 17 May 2025 (preprint)"
+ },
+ "xi2025": {
+  "who": "Xi, Rao, Payan and Shah (2025)",
+  "what": "FLAWS: 713 paper and error pairs made by using language models to insert claim-invalidating errors into peer-reviewed papers. The best of five frontier models identified 39.1 percent within its top ten guesses. Shows the state of machine error-finding on artificial errors.",
+  "src": "‘FLAWS: A Benchmark for Error Identification and Localization in Scientific Papers’, arXiv:2511.21843, submitted 1 Dec 2025 (preprint)"
+ },
+ "huang2026": {
+  "who": "Huang (2026)",
+  "what": "An autonomous agent reproduced 111 open-access computational physics papers and, unasked, raised methodological concerns on about 42 percent. Of 88 critiques, 85 appeared only after the agent ran a calculation, against a ceiling of 1.8 percent from reading alone. A warning that reading-only refereeing may find little.",
+  "src": "‘Grounded autonomous scrutiny at scale: emergent critique from reproduction of published computational physics papers’, arXiv:2604.12198, submitted 14 Apr 2026 (preprint)"
+ },
+ "rebrova2026": {
+  "who": "Rebrova, Sreenivasan and Yurochkin (2026)",
+  "what": "MathErrataBench: 200 arXiv papers with 1,038 annotated issues, 717 of them more than typos, identified through comparisons of arXiv revisions, model-assisted review and expert input. Its own page warns that the annotations were prepared by models and may contain errors. Self-published repository page.",
+  "src": "MathErrataBench README, https://github.com/ifm-ai/matherratabench"
+ },
+ "luo2025": {
+  "who": "Luo, Kasirzadeh and Shah (2025)",
+  "what": "Controlled tests of two open-source AI scientist systems for four failure modes: inappropriate benchmark selection, data leakage, metric misuse and selective reporting of positive results. Several failures were found. Prior art for testing whether research agents fish for results.",
+  "src": "‘The More You Automate, the Less You See: Hidden Pitfalls of AI Scientist Systems’, arXiv:2509.08713, submitted 10 Sep 2025 (preprint)"
+ },
+ "miao2026": {
+  "who": "Miao, Pritchard and Zou (2026)",
+  "what": "AI agents given different personas reached divergent conclusions from the same data and reproduced 72 percent of the ideological gap among 42 human research teams analysing one dataset; most of their reports still passed review. Prior art for analytic flexibility in research agents.",
+  "src": "‘The Agentic Garden of Forking Paths’, arXiv:2607.01507, submitted 1 Jul 2026 (preprint)"
+ },
+ "wallis2026": {
+  "who": "Wallis, McCann, Collier, Toms-Hardman, Frost, Dix-Matthews and Gozzard (2026)",
+  "what": "A mode-sorting instrument built on a double-clad fibre coupler was used on the sky with an 11.8 mm aperture and detected a binary star separated below the diffraction limit, with error rates better than simulated direct imaging. Prior art for sub-diffraction measurement of double stars.",
+  "src": "‘On-sky binary source hypothesis testing beyond the diffraction limit using spatial mode demultiplexing based detection’, arXiv:2606.18025, submitted 17 Jun 2026 (preprint)"
+ },
+ "levine2024": {
+  "who": "Levine, Godfrey, Tyson, Tripathi, Polin, Aminaei, Kolner and Stucky (2024)",
+  "what": "A wideband antenna in a shielded room, read out through a low-noise amplifier and a long Fourier transform, excludes dark-photon kinetic mixing between 6×10⁻¹⁵ and 6×10⁻¹³ across 50 to 300 MHz after nine days of integration. Sets the bar any hobbyist version would have to beat.",
+  "src": "‘New Limit on Dark Photon Kinetic Mixing in the 0.2-1.2 μeV Mass Range From the Dark E-Field Radio Experiment’, arXiv:2405.20444, submitted 30 May 2024 (preprint)"
+ },
+ "dzhunushaliev2011": {
+  "who": "Dzhunushaliev (2011)",
+  "what": "A hand-made list of hypotheses in theoretical physics that lack experimental verification. The nearest thing found to a catalogue of untested physics; it lists theories, not unperformed experiments.",
+  "src": "‘Blind physics: a catalogue of unverified hypotheses’, arXiv:1111.6557, submitted 15 Nov 2011 (preprint)"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Idea 8 of Dossier Ideas-001, on its own page. It is a living page: it stays open, can be amended, and carries no DOI. The list of every idea, with the console that recomputes each score total, is <a href="index.html">the front page</a>, which is Chapter 1. How each source was read, and what has not been reviewed, is on the <a href="dossier.html">audit trail</a>. All chapters are listed <a href="lineage.html">here</a>.
+  <br><br><a href="idea-007.html">← Idea 7</a> &nbsp;·&nbsp; <a href="lineage.html">All ideas</a>
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. No idea here has been tried.</span>
+</footer>
+
+<!--/slot:foot-->

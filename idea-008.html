@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossier Ideas-001 — The 72-Hour Idea Sprint (Open Dossier)</title>
+<meta name="description" content="One new research idea an hour for 72 hours, each an experiment, a theory project or a product, and each with a first experiment that returns real data within about two weeks. AI-drafted, every claim labelled. A survey that explains itself.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+  :root{
+    --ink:#17262c;--ink2:#586a6f;--paper:#f3f6f5;--card:#ffffff;
+    --teal:#0c8f86;--teal-soft:#e2efed;--coral:#cf5d36;--coral-soft:#fbe9e3;--violet:#6b4e9b;--violet-soft:#efe9f6;
+    --pass:#1d9b62;--fail:#cf3a2c;--open:#bd861d;--open-soft:#fdf6e9;--line:rgba(23,38,44,.085);
+    --serif:'Spectral',Georgia,serif;
+    --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --r-lg:16px; --r-sm:10px; --r-pill:999px;
+    --shadow-soft:0 2px 12px rgba(23,38,44,.05);
+    --shadow-lift:0 16px 44px rgba(23,38,44,.09);
+    --teal-glow:rgba(12,143,134,.30);
+  }
+  @supports (color: oklch(0 0 0)){
+    @media (color-gamut: p3){
+      :root{
+        --teal: oklch(0.585 0.15 187);
+        --pass: oklch(0.665 0.19 156);
+        --open: oklch(0.725 0.175 73);
+        --fail: oklch(0.625 0.245 27);
+        --coral: oklch(0.685 0.205 41);
+        --teal-glow: oklch(0.59 0.15 187 / .5);
+      }
+    }
+  }
+  ::selection{background:var(--teal-soft);color:var(--ink)}
+  a,button{-webkit-tap-highlight-color:transparent}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;
+    opacity:.05;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+  *{box-sizing:border-box}
+  /* Reserve the scrollbar gutter on every page so the centering axis never moves
+     between scrolling and non-scrolling editions — the body (720, reading measure)
+     and chrome (820, nav width) both margin:0 auto onto a now-immovable midpoint,
+     so nav/provenance/eyebrow sit at identical x on all four editions. */
+  html{scrollbar-gutter:stable}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  /* paper's reading column is 720; its chrome is 820 — the narrowest width that keeps
+     the 4-button nav AND the 4-item provenance bar single-row (measured: nav needs
+     >=818, bar >=769). With the eyebrow now identity-only (identical text on every
+     edition) and the scrollbar gutter reserved above, the chrome is geometrically
+     identical across all four editions: no wrap-bounce on the eyebrow, nav, or bar. */
+  .chrome{max-width:820px;margin:0 auto;padding:0 20px}
+  a{color:var(--teal)}
+  header{padding:54px 0 26px;border-bottom:3px solid var(--ink)}
+  .eyebrow{font-family:var(--mono);font-size:12px;line-height:1.65;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+  .eyebrow b{color:var(--coral)}
+  h1{font-family:var(--serif);font-weight:800;font-size:clamp(27px,4.6vw,44px);line-height:1.12;margin:.4em 0 .25em;letter-spacing:-.014em}
+  .byline{font-family:var(--serif);font-style:italic;color:var(--ink2)}
+  .byline-updated{font-family:var(--mono);font-style:normal;font-size:12.5px;color:var(--ink2);letter-spacing:.01em}
+  .byline-status{display:block;font-family:var(--mono);font-style:normal;font-size:12.5px;color:var(--ink2);letter-spacing:.01em;margin-top:5px}
+  .byline-utc{text-decoration:underline dotted;text-underline-offset:2px;cursor:help;border:0}
+  .howto{background:var(--card);border:1.5px solid var(--ink);padding:14px 16px;font-size:15px;margin:18px 0 8px}
+  .howto .mono{font-family:var(--mono);font-size:13px}
+  h2{font-family:var(--serif);font-weight:600;font-size:27px;margin:48px 0 6px;line-height:1.2}
+  h2 .num{color:var(--coral);font-family:var(--mono);font-size:15px;font-weight:600;vertical-align:middle;margin-right:10px}
+  h3{font-family:var(--serif);font-weight:600;font-size:20px;margin:26px 0 2px}
+  p{margin:14px 0;max-width:68ch}
+
+  /* tappable terms */
+  .term{background:linear-gradient(transparent 70%, var(--teal-soft) 70%);border:none;border-bottom:1.5px dashed var(--teal);
+        padding:0 1px;font:inherit;color:inherit;cursor:pointer;text-align:left}
+  .term:focus-visible{outline:2.5px solid var(--coral);outline-offset:2px}
+  /* citation chips */
+  .cite{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--violet);background:var(--violet-soft);
+        border:1px solid var(--violet);border-radius:10px;padding:1px 8px;cursor:pointer;vertical-align:2px}
+  .cite:focus-visible{outline:2.5px solid var(--coral);outline-offset:2px}
+  /* the expansion card both produce */
+  .popcard{display:block;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);
+           padding:12px 14px;margin:10px 0;font-size:15px;color:var(--ink2);max-width:68ch;animation:open .18s ease-out}
+  .popcard.citecard{border-left-color:var(--violet)}
+  .popcard b{color:var(--ink)}
+  .popcard .src{font-family:var(--mono);font-size:11.5px;color:var(--ink2);display:block;margin-top:6px}
+  @keyframes open{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.popcard{animation:none}}
+
+  /* go-deeper layers */
+  details.deeper{background:var(--card);border:1px solid var(--line);margin:16px 0}
+  details.deeper summary{cursor:pointer;padding:12px 15px;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--violet);list-style:none}
+  details.deeper summary::-webkit-details-marker{display:none}
+  details.deeper summary::before{content:'\25B8 ';color:var(--violet)}
+  details.deeper[open] summary::before{content:'\25BE '}
+  details.deeper .body{padding:0 15px 14px;font-size:15px;color:var(--ink2)}
+  .eq{
+    font-size:15px; margin:14px 0; padding:16px 18px;
+    background:var(--card); border:1px solid var(--line);
+    border-radius:var(--r-lg); box-shadow:var(--shadow-soft);
+    overflow-x:auto; overflow-y:hidden;
+  }
+  .eq .katex{color:var(--ink); font-size:1.05em}
+  .eq .katex-display{margin:0}              /* container already provides spacing */
+  span.math .katex{color:var(--ink)}        /* inline math inherits ink */
+
+  /* ===== honest-label callouts at the claim site =====
+     One per survey status that needs a visible home in prose:
+       .openclaim  amber   OPEN-UNVERIFIED  (the author's own open claim)
+       .forecast   violet  FORECAST         (labeled estimate + dated signpost)
+       .reported   coral   REPORTED         (interested-party / not independently reproduced)
+     ESTABLISHED needs no box — it is asserted plainly, with citations. */
+  .openclaim,.forecast,.reported{padding:14px 16px;margin:18px 0;font-size:15.5px;border:1px solid;border-left-width:5px}
+  .openclaim{background:var(--open-soft);border-color:var(--open)}
+  .forecast{background:var(--violet-soft);border-color:var(--violet)}
+  .reported{background:var(--coral-soft);border-color:var(--coral)}
+  .openclaim .tag,.forecast .tag,.reported .tag{font-family:var(--mono);font-size:11px;padding:2px 7px;margin-right:8px;border:1px solid}
+  .openclaim .tag{color:var(--open);border-color:var(--open)}
+  .forecast .tag{color:var(--violet);border-color:var(--violet)}
+  .reported .tag{color:var(--coral);border-color:var(--coral)}
+
+  .punch{font-family:var(--serif);font-style:italic;font-size:20px;border-left:4px solid var(--coral);padding:6px 0 6px 16px;margin:26px 0;max-width:60ch}
+  footer{margin-top:56px;padding:22px 0 60px;border-top:3px solid var(--ink);font-size:14px;color:var(--ink2)}
+  .mono{font-family:var(--mono)}
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+  .btn{font-family:var(--mono);font-size:13.5px;line-height:1.65;font-weight:600;text-decoration:none;padding:11px 16px;border:1.5px solid var(--ink);color:var(--ink);background:var(--card);white-space:nowrap}
+  .btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+  .cta{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 4px}
+  .btn:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.provenance{display:flex;flex-wrap:wrap;gap:0;margin:18px 0 4px;border:1.5px solid var(--ink);background:var(--card);font-family:var(--mono);font-size:12px;overflow:hidden;min-height:46px}
+.provenance .pv-item{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:9px 14px;border-right:1px solid var(--line);text-decoration:none;color:var(--ink);min-width:0}
+.provenance .pv-item:last-child{border-right:none}
+.provenance a.pv-item:hover{background:var(--teal-soft,#e3f0f0)}
+.provenance .pv-k{font-size:9.5px;line-height:1.65;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.provenance .pv-v{font-size:12.5px;line-height:1.65;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.provenance a.pv-item .pv-v{color:var(--teal)}
+#pv-state{color:var(--open,#b07d1f)}
+@media(max-width:560px){.provenance .pv-item{flex:1 1 45%;border-bottom:1px solid var(--line)}}
+.publish-cta{margin:46px 0 8px;padding:22px 24px;border:1.5px solid var(--teal);background:var(--teal-soft,#e3f0f0);
+  display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;justify-content:space-between}
+.publish-cta .pc-text{flex:1 1 320px;min-width:0}
+.publish-cta .pc-h{font-family:var(--serif);font-weight:700;font-size:20px;color:var(--ink);margin:0 0 3px}
+.publish-cta .pc-sub{font-size:14px;color:var(--ink2);margin:0}
+.publish-cta a.pc-btn{flex:0 0 auto;font-family:var(--mono);font-size:14px;font-weight:600;text-decoration:none;
+  background:var(--teal);color:#fff;padding:12px 20px;white-space:nowrap;
+  border-radius:var(--r-sm);
+  background:linear-gradient(180deg, color-mix(in oklab, white 14%, var(--teal)), var(--teal));
+  box-shadow:0 4px 14px var(--teal-glow), inset 0 1px 0 rgba(255,255,255,.32);
+  transition:filter .2s ease, box-shadow .2s ease, transform .12s ease}
+.publish-cta a.pc-btn:hover{
+  background:linear-gradient(180deg, color-mix(in oklab, white 14%, var(--teal)), var(--teal));
+  box-shadow:0 8px 22px var(--teal-glow), inset 0 1px 0 rgba(255,255,255,.36);
+  transform:translateY(-1px);
+  filter:brightness(1.04);
+}
+
+  /* ===== elevated-light "instrument" surface treatment ===== */
+  .howto,.popcard,details.deeper,.provenance{
+    border-radius:var(--r-lg); overflow:hidden;
+    background:linear-gradient(180deg,#ffffff,#f4f8f7);
+    box-shadow:var(--shadow-soft), inset 0 1px 0 rgba(255,255,255,.85);
+  }
+  /* status callouts keep their honest-label colour; only round + lift */
+  .openclaim,.forecast,.reported{
+    border-radius:var(--r-lg);
+    box-shadow:var(--shadow-soft), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .openclaim .tag,.forecast .tag,.reported .tag{border-radius:var(--r-pill)}
+  .btn{border-radius:var(--r-sm); transition:box-shadow .2s ease, transform .2s ease}
+  .btn:not(.primary):hover{ box-shadow:var(--shadow-soft); transform:translateY(-2px); }
+  .btn.primary{
+    background:var(--teal);
+    background:linear-gradient(180deg, color-mix(in oklab, white 14%, var(--teal)), var(--teal));
+    box-shadow:0 4px 14px var(--teal-glow), inset 0 1px 0 rgba(255,255,255,.32);
+  }
+  .btn.primary:hover{
+    background:linear-gradient(180deg, color-mix(in oklab, white 14%, var(--teal)), var(--teal));
+    box-shadow:0 8px 22px var(--teal-glow), inset 0 1px 0 rgba(255,255,255,.36);
+  }
+  .publish-cta{border-radius:var(--r-lg)}
+  h1{font-weight:500; letter-spacing:-.014em}
+
+  /* ===== instrument-surface polish for the merged landscape (avenue grid + console) ===== */
+  .av-card,.console{
+    border-radius:var(--r-lg); overflow:hidden;
+    background:linear-gradient(180deg,#ffffff,#f4f8f7);
+    box-shadow:var(--shadow-soft), inset 0 1px 0 rgba(255,255,255,.85);
+    transition:box-shadow .2s ease, transform .2s ease;
+  }
+  .av-card:hover{
+    box-shadow:var(--shadow-lift), inset 0 1px 0 rgba(255,255,255,.85); transform:translateY(-3px);
+  }
+  .s-chip{border-radius:var(--r-pill)}
+  button#run{
+    border-radius:var(--r-sm);
+    background:linear-gradient(180deg, color-mix(in oklab, white 14%, var(--teal)), var(--teal));
+    box-shadow:0 4px 14px var(--teal-glow), inset 0 1px 0 rgba(255,255,255,.32);
+    transition:box-shadow .2s ease, transform .2s ease;
+  }
+  button#run:hover{
+    background:linear-gradient(180deg, color-mix(in oklab, white 14%, var(--teal)), var(--teal));
+    box-shadow:0 8px 22px var(--teal-glow), inset 0 1px 0 rgba(255,255,255,.36);
+    transform:translateY(-1px);
+  }
+
+  /* ===== figures + dependency-free lightbox (inert with no figures) ===== */
+  figure{
+    margin:28px 0; padding:0;
+    background:var(--card); border:1px solid var(--line);
+    border-radius:var(--r-lg); overflow:hidden;
+    box-shadow:var(--shadow-soft);
+  }
+  figure img{
+    display:block; width:100%; height:auto; cursor:zoom-in;
+  }
+  /* figure.living-figure.wide — break a data-dense figure out of the paper column to a
+     page-wide, viewport-capped width. Body-safe transform breakout (the lightbox appends to
+     the document body, so the figure's own transform can't trap the fixed overlay). The counter-scale keys
+     off rendered width, so wider = more drawable art at the SAME tier text sizes. min()
+     collapses the breakout to exactly column width on narrow viewports — degrades to a normal
+     figure. */
+  figure.living-figure.wide{
+    width:min(1140px, calc(100vw - 48px));
+    max-width:none;
+    margin-left:50%;
+    transform:translateX(-50%);
+  }
+  figcaption{
+    font-family:var(--mono); font-size:12.5px; line-height:1.5;
+    color:var(--ink2); text-align:center;
+    padding:11px 16px 13px; border-top:1px solid var(--line);
+  }
+  /* lightbox — overlay must clear the grain overlay at z-index:9999 */
+  .lbx{
+    position:fixed; inset:0; z-index:10000;
+    display:none; align-items:center; justify-content:center;
+    background:rgba(23,38,44,.78); padding:24px; cursor:zoom-out;
+    -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
+  }
+  .lbx.open{display:flex}
+  .lbx img{
+    max-width:min(1100px,94vw); max-height:92vh; width:auto; height:auto;
+    border-radius:var(--r-lg); box-shadow:var(--shadow-lift);
+    background:var(--card);
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .lbx img{transition:transform .2s ease}
+  }
+
+  /* ===== lineage strip (hidden until lineage.json has chapters) ===== */
+  .lineage-strip{
+    display:none;                      /* revealed by script when chapters>0 */
+    align-items:center; flex-wrap:wrap; gap:8px 16px;
+    margin:14px 0 0; padding:11px 16px;
+    background:linear-gradient(180deg,#ffffff,#f4f8f7);
+    border:1px solid var(--line); border-radius:var(--r-lg);
+    box-shadow:var(--shadow-soft);
+    font-family:var(--mono); font-size:12.5px; color:var(--ink2);
+  }
+  .lineage-strip.show{display:flex}
+  .lineage-strip b{color:var(--ink); font-weight:600}
+  .lineage-strip a{color:var(--teal)}
+  .lineage-strip .sep{color:var(--line); }
+  .lineage-strip .ls-all{margin-left:auto; font-weight:500}
+
+  /* ===== merged from the landscape (index.html): abstract + kicker/lede ===== */
+  .abstract{font-family:var(--serif);font-size:17.5px;max-width:70ch;margin-top:18px}
+  .abstract b{color:var(--teal)}
+  .kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+  .kicker.teal{color:var(--teal)}.kicker.coral{color:var(--coral)}.kicker.violet{color:var(--violet)}
+  p.lede{color:var(--ink2);max-width:66ch;margin-top:6px}
+  /* region-spacing system — a heading relates to what FOLLOWS, not what precedes. The kickers had
+     margin below but none above (glued to the previous region, floating 48px from their own h2 —
+     the footnote effect). Fix: a uniform region PAUSE above the kicker (2x the 26px paragraph gap,
+     exceeding the 48px sub-section h2 rhythm), and the kicker set tight above its h2 so the eyebrow
+     OWNS its title. Rhythm: region pause (52) > paragraph gap (26) > kicker->title (8). */
+  .kicker{margin-top:52px}
+  .kicker + h2{margin-top:8px}
+  /* seam reconciliation: when the essay-first seam below fires, ITS 64+border+30 IS the boundary --
+     zero the kicker's pause so they don't double-stack (prototyped: 147px crater -> 95px). */
+  h2 ~ #landscape .kicker{margin-top:0}
+  /* inter-register seam — fires ONLY when the landscape follows essay sections (an h2 sibling
+     precedes it); inert when the apparatus opens the page. A section-break marker belongs between
+     registers, not before the first one. */
+  h2 ~ #landscape{margin-top:64px;padding-top:30px;border-top:1px solid var(--line)}
+
+  /* ===== survey landscape — card grid (survey-default keystone) ===== */
+  .av-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:18px}
+  .av-card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--line);padding:15px 16px 16px;display:flex;flex-direction:column;gap:9px}
+  .av-card.t-est{border-top-color:var(--pass)}
+  .av-card.t-open{border-top-color:var(--open)}
+  .av-card.t-forecast{border-top-color:var(--violet)}
+  .av-card.t-reported{border-top-color:var(--coral)}
+  .av-card .av-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .av-card .av-name{font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.2}
+  .av-card .av-thesis{color:var(--ink2);font-size:14.5px;margin:0}
+  .av-card .av-meta{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:4px}
+  .av-card .fc{font-family:var(--mono);font-size:13px}
+  .av-card .fc .pct{font-weight:600}
+  .av-card .fc .by{color:var(--ink2)}
+  .av-card .fc.missing{color:var(--fail)}
+  .av-card .srcs{display:flex;flex-wrap:wrap;gap:5px}
+  .av-card .srcs .ref{font-family:var(--mono);font-size:11px;color:var(--violet);background:var(--violet-soft);border:1px solid var(--violet);border-radius:9px;padding:0 7px}
+  .av-card .srcs .none{color:var(--ink2);font-size:12px;font-family:var(--mono)}
+
+  /* ===== status chips — one home per honest label (incl. new REPORTED token #4) ===== */
+  .s-chip{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.05em;padding:2px 8px;border:1px solid;white-space:nowrap;display:inline-block;flex:0 0 auto}
+  .s-est{color:var(--pass);border-color:var(--pass)}
+  .s-open{color:var(--open);border-color:var(--open)}
+  .s-forecast{color:var(--violet);border-color:var(--violet)}
+  .s-reported{color:var(--coral);border-color:var(--coral);background:var(--coral-soft)}
+  .s-default{color:var(--ink2);border-color:var(--line)}
+  .legend{display:flex;flex-wrap:wrap;gap:14px 18px;margin-top:14px;font-size:13px;color:var(--ink2)}
+  .legend span.item{display:inline-flex;align-items:center;gap:7px}
+
+  /* verification/consistency console */
+  .console{background:var(--card);border:1.5px solid var(--ink);margin-top:18px}
+  .console-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .console-head .label{font-family:var(--mono);font-size:12.5px;color:var(--ink2)}
+  button#run{font-family:var(--mono);font-size:14px;font-weight:600;background:var(--teal);color:#fff;border:none;padding:10px 18px;cursor:pointer}
+  button#run[disabled]{background:var(--ink2);cursor:default}
+  #log{font-family:var(--mono);font-size:13px;padding:10px 16px 14px;min-height:80px}
+  .row{display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);align-items:baseline}
+  .row:last-child{border-bottom:none}
+  .badge{flex:0 0 auto;font-weight:600;padding:1px 7px;font-size:11.5px}
+  .badge.p{color:var(--pass);border:1px solid var(--pass)}
+  .badge.f{color:var(--fail);border:1px solid var(--fail)}
+  .row .what{flex:1 1 auto;min-width:0}
+  .row .nums{flex:0 0 auto;color:var(--ink2)}
+  .tally{margin-top:10px;padding-top:10px;border-top:2px solid var(--ink);font-weight:600}
+  @media(max-width:560px){.row{flex-wrap:wrap}.row .nums{width:100%;padding-left:46px}}
+  /* Chrome width is UNIVERSAL and skin-owned: this rule is injected AFTER the head_extra slot so no
+     edition's head_extra can widen the nav/provenance/eyebrow chrome (an edition may set its own
+     .wrap body width, but the chrome stays identical on every page -> no cross-edition shift). */
+  .chrome{max-width:820px}
+</style>
+</head>
+<body data-chrome="reading">
+<header>
+  <div class="chrome">
+    <div class="eyebrow">An Open Dossier · <b>Ideas-001</b> · Idea 8</div>
+    <div class="cta">
+      <a class="btn" href="index.html">The paper</a>
+      <a class="btn" href="dossier.html">Audit trail</a>
+      <a class="btn primary" href="lineage.html">Chapters</a>
+      <a class="btn" href="https://github.com/m4gr4th34/dossier-Ideas-001/issues" target="_blank" rel="noopener">Contribute ↗</a>
+    </div>
+    <div class="provenance" role="contentinfo" aria-label="Provenance and verification">
+      <span class="pv-item"><span class="pv-k">Reading</span><span class="pv-v" id="pv-state">live tip</span></span>
+      <a class="pv-item" id="pv-doi" href="#" target="_blank" rel="noopener"><span class="pv-k">Archived DOI</span><span class="pv-v" id="pv-doi-v">loading… ↗</span></a>
+      <a class="pv-item" href="verify.html" target="_blank" rel="noopener"><span class="pv-k">Bitcoin timestamp</span><span class="pv-v">verify proof ↗</span></a>
+      <a class="pv-item" href="https://github.com/m4gr4th34/dossier-Ideas-001" target="_blank" rel="noopener"><span class="pv-k">Source</span><span class="pv-v">full history ↗</span></a>
+    </div>
+    <div class="lineage-strip" id="lineageStrip" aria-label="Lineage"></div>
+    <h1>Comment and Reply: published physics disputes as an exam for AI referees</h1>
+    <div class="byline" id="byline">Irfan Ali-Khan — Independent Researcher</div>
+  </div>
+</header>
+<div class="wrap">
+  <p class="abstract"><b>Idea 8 of the 72-hour idea sprint — ai for research, physics. Proposed Thursday 17 December 2026, 18:00 PT. Working draft, produced by an AI system and not yet reviewed by the author.</b> Conjecture: the Comments that physicists publish against specific papers, and the authors’ Replies, form an expert-written exam for AI referees that renews itself every month. A model shown only the criticised paper is expected to recover the published objection for a measurable fraction of Comments, and that fraction is expected to differ between Comments written before and after the model’s training cutoff. This page states the idea, why it may be timely, a first experiment expected to return real data within about two weeks, what would make it matter and what would kill it. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the drafter’s judgments, not measurements. No hostile review has been run on this page.</p>
+
+<div class="kicker teal">IDEA 8 · AI FOR RESEARCH, PHYSICS</div>
+
+<h2><span class="num">01</span>THE IDEA</h2>
+
+<p>When a physicist thinks a published paper is wrong, there is a formal channel: a Comment, a short refereed note aimed at one specific paper, usually printed with a Reply from the original authors. Decades of these sit in public archives, each one an expert’s considered objection to a paper that had already passed peer review.</p>
+
+<p>That is an exam nobody has had to write. Give a model the criticised paper and nothing else, ask for its five most serious objections, and check whether the published Comment’s central criticism is among them. Then show it the Comment and the Reply and ask who had the better of it.</p>
+
+<p>The exam renews itself. New Comments appear continually, so there is always a portion written after any model’s training cutoff, which the model cannot have memorised. The gap between its score on old and new Comments measures how much of its apparent skill is recall.</p>
+
+<p class="punch">Experts have been writing the answer key for decades, one dispute at a time.</p>
+
+<h2><span class="num">02</span>WHY NOW</h2>
+
+<p>Automated refereeing is being tested on scarce or artificial ground truth. One benchmark uses 83 published papers with 91 errors serious enough to need errata or retraction, and the best model recalled 21.1 percent of them <button class="cite" data-c="son2025">Son ’25</button>. Another inserts errors by machine into 713 paper and error pairs, where the best model identifies 39.1 percent within its ten top guesses <button class="cite" data-c="xi2025">Xi ’25</button>. Real errors are few; inserted errors are not the ones experts actually argue about.</p>
+
+<p>There is also a warning about what reading alone can find. An agent that reproduced 111 computational physics papers raised methodological concerns on about 42 percent of them, and 85 of its 88 critiques appeared only after it ran a calculation, against a ceiling of 1.8 percent from reading alone <button class="cite" data-c="huang2026">Huang ’26</button>. If that holds for Comments too, a reading-only referee will recover very few of them, and the exam will show it.</p>
+
+<p>The source is described by its publisher: in one leading journal a Comment corrects or criticises a specific Letter, Comments and Replies are each limited to 750 words, and the original authors may respond <button class="cite" data-c="apscomments">APS policy ’11</button>. Short, specific and paired with a rebuttal is close to an ideal exam item. A search this hour found no benchmark built on published Comments and Replies; that is true only to our knowledge.</p>
+
+<div class="reported">
+<span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by the publisher, not independently checked.</b> The description of what a Comment is, the 750-word limit and the right of reply come from the American Physical Society’s own policy page for Physical Review Letters, dated August 2011. It is a statement of policy, not evidence of how every Comment is handled, and practice at other journals differs. The ordinary reading is that the page means what it says; nothing here depends on more than that.
+</div>
+
+<p class="punch">Every referee benchmark is short of real expert objections. One part of the literature consists of nothing else.</p>
+
+<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>
+
+<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>
+
+<p>Days 1 to 3: from arXiv’s public metadata, list every paper whose title begins with Comment on or Reply to in quantum physics and optics, and link each to the paper it targets. The size of this set is not known in advance; measuring it is the first result.</p>
+
+<p>Days 4 to 6: freeze the protocol before any model sees a paper. The model receives the target paper only and returns five objections. A second model judges whether the Comment’s central criticism is among them. Two arms: reading only, and reading with the ability to run code. For every criticised paper, one uncriticised paper from the same journal and month is added as a control, to measure how readily the model objects to anything.</p>
+
+<p>Days 7 to 11: run two or three current models. Split the Comments into those written before and after each model’s stated training cutoff. The author checks thirty of the judge’s decisions by hand.</p>
+
+<p>Days 12 to 14: publish the list of identifiers, the protocol, and the scores: recovery rate, false-alarm rate on controls, the gap between old and new Comments, and agreement between judge and author.</p>
+
+<p class="punch">Everything needed is already public. The first number is days away.</p>
+
+<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>
+
+<p>The result that would matter is a referee that, shown only the paper, raises the objection an expert later published, on Comments written after its training cutoff, and does so without objecting equally to the control papers. That would be direct evidence that a machine can do post-publication review of physics at the level of the people who write Comments, measured on disputes it cannot have seen.</p>
+
+<p>The Replies make a harder second exam. Where the original authors conceded or issued a correction, the Comment was right; where they rebutted it and the field moved on, perhaps not. A model that can tell which is which is adjudicating a scientific dispute. And the best-scoring referee would be put to work at once on this sprint’s own ideas, which have had no referee pass.</p>
+
+<p>A Comment is an objection, not a verdict. Some Comments are wrong, and the Reply is right. The score measures whether a model raises what an expert raised; it does not by itself measure whether the model is correct.</p>
+
+<p>Models have read the old Comments. Only Comments written after a model’s cutoff are a clean test, and in one subfield over a few months there may be too few of them; the set would then have to widen to all of physics.</p>
+
+<p>Reading may not be enough. If most Comments rest on a new calculation or measurement by the commenter, the reading-only arm will score near zero. That is a finding, but it moves the useful version of the exam to agents that compute, which costs more.</p>
+
+<p>Only criticised papers are in the exam. Without the control papers, a model that objects to everything would look brilliant. The controls are imperfect: an uncriticised paper is not a flawless one.</p>
+
+<p>The judge is a model. Whether two objections are the same objection is a judgment call; the hand check on thirty items bounds the error but does not remove it.</p>
+
+<p>Full texts carry their authors’ licences. The benchmark should publish identifiers and scores, not the papers.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that Comments and their targets can be collected and linked from public metadata within days, that a model shown only the target recovers a measurable fraction of the published objections, and that the fraction differs before and after the training cutoff, is a conjecture: nothing has been collected or run. It is claim <span class="mono">I8-C</span> in the public ledger. That no benchmark built on published Comments and Replies exists is claim <span class="mono">I8-N</span>, true only to our knowledge after two searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>
+</div>
+
+<p class="punch">The cheapest way this dies: the fresh Comments are too few to tell skill from memory.</p>
+
+<h2><span class="num">05</span>WHAT WAS REJECTED ON THE WAY</h2>
+
+<p>Six candidates were sketched this hour. The other five were dropped as follows.</p>
+
+<p>A miner of experiments that were proposed in the literature and never performed, with an estimate of what each would cost today. The runner-up. No machine-built version was found; the nearest thing seen was a hand-made catalogue of unverified hypotheses from 2011 <button class="cite" data-c="dzhunushaliev2011">Dzhunushaliev ’11</button>. It lost because its central label, never performed, has no answer key and would rest on expert spot checks. It remains a candidate for a later hour.</p>
+
+<p>Corrections between the first and later versions of preprints as an answer key for AI referees. Taken, at least in mathematics: a benchmark of 200 papers and 1,038 annotated issues was built partly by comparing arXiv revisions <button class="cite" data-c="rebrova2026">Rebrova ’26</button>.</p>
+
+<p>A test of whether AI research agents fish for significant results on data with no real effect. Taken: selective reporting of positive results is one of four failure modes already examined in two open-source AI scientist systems <button class="cite" data-c="luo2025">Luo ’25</button>, and agents given different personas reproduced 72 percent of the ideological gap among 42 human teams analysing the same dataset <button class="cite" data-c="miao2026">Miao ’26</button>.</p>
+
+<p>Measuring a double star below the diffraction limit from a back garden by sorting spatial modes of light. Taken: an instrument of this kind has been used on the sky with an 11.8 mm aperture and detected a binary separated below the diffraction limit <button class="cite" data-c="wallis2026">Wallis ’26</button>.</p>
+
+<p>A search for dark-photon dark matter with a hobbyist radio receiver in a shielded box. Not competitive: a university experiment in a shielded room already excludes a kinetic mixing between 6×10⁻¹⁵ and 6×10⁻¹³ across 50 to 300 MHz, after nine days of integration <button class="cite" data-c="levine2024">Levine ’24</button>.</p>
+
+<p class="punch">The rejected ideas are kept on the page, because they explain the choice.</p>
+
+<h2><span class="num">06</span>THE SCORE, AND THE COST</h2>
+
+<p>The drafter scored this idea <b>upside 4, novelty 3, data speed 5, solo fit 5; total 17 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I8-E</span> in the ledger, and the author has not signed them. Upside 4: a self-renewing, expert-written exam for AI referees, with a clean measure of memorisation, would be useful to everyone building them. Novelty 3: tests of AI error-finding are numerous and one close relative uses errata and retractions; this source was not found in use, on two searches. Language-model judgments of novelty are known to be unreliable, this one included. Data speed 5: all inputs are public and the first score needs no hardware. Solo fit 5: a laptop, model usage, and an author who can judge the quantum-optics items himself.</p>
+
+<p>Model usage for a few hundred full papers across two or three models and two arms. Not priced; expected to be in the hundreds of dollars at most.</p>
+
+<p class="punch">Sixteen or six, the number is an opinion until the first experiment is run.</p>
+
+<footer>
+  <b>About this chapter:</b> Idea 8 of Dossier Ideas-001, on its own page. It is a living page: it stays open, can be amended, and carries no DOI. The list of every idea, with the console that recomputes each score total, is <a href="index.html">the front page</a>, which is Chapter 1. How each source was read, and what has not been reviewed, is on the <a href="dossier.html">audit trail</a>. All chapters are listed <a href="lineage.html">here</a>.
+  <br><br><a href="idea-007.html">← Idea 7</a> &nbsp;·&nbsp; <a href="lineage.html">All ideas</a>
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. No idea here has been tried.</span>
+</footer>
+
+</div>
+
+<!-- GENERATED by tools/build_ideas.py from ideas/idea-008.json. Edit the JSON, not this file. -->
+<script type="application/json" id="cites-data">
+{
+ "apscomments": {
+  "who": "American Physical Society (policy page dated August 2011)",
+  "what": "The publisher’s policy for Comments in Physical Review Letters: a Comment corrects or criticises a specific Letter, Comments and Replies are each limited to 750 words, the original authors may respond with a Reply, and a Comment can be published without one. A publisher’s statement of its own policy.",
+  "src": "Comments in Physical Review Letters, https://journals.aps.org/prl/authors/comments-physical-review-letters"
+ },
+ "son2025": {
+  "who": "Son, Hong, Fan, Nam et al. (2025)",
+  "what": "SPOT: 83 published papers containing 91 errors serious enough to require errata or retraction, used to test whether LLMs can verify manuscripts. The best model reached 21.1% recall. Prior art for using known errors as ground truth for an AI referee.",
+  "src": "‘When AI Co-Scientists Fail: SPOT-a Benchmark for Automated Verification of Scientific Research’, arXiv:2505.11855, submitted 17 May 2025 (preprint)"
+ },
+ "xi2025": {
+  "who": "Xi, Rao, Payan and Shah (2025)",
+  "what": "FLAWS: 713 paper and error pairs made by using language models to insert claim-invalidating errors into peer-reviewed papers. The best of five frontier models identified 39.1 percent within its top ten guesses. Shows the state of machine error-finding on artificial errors.",
+  "src": "‘FLAWS: A Benchmark for Error Identification and Localization in Scientific Papers’, arXiv:2511.21843, submitted 1 Dec 2025 (preprint)"
+ },
+ "huang2026": {
+  "who": "Huang (2026)",
+  "what": "An autonomous agent reproduced 111 open-access computational physics papers and, unasked, raised methodological concerns on about 42 percent. Of 88 critiques, 85 appeared only after the agent ran a calculation, against a ceiling of 1.8 percent from reading alone. A warning that reading-only refereeing may find little.",
+  "src": "‘Grounded autonomous scrutiny at scale: emergent critique from reproduction of published computational physics papers’, arXiv:2604.12198, submitted 14 Apr 2026 (preprint)"
+ },
+ "rebrova2026": {
+  "who": "Rebrova, Sreenivasan and Yurochkin (2026)",
+  "what": "MathErrataBench: 200 arXiv papers with 1,038 annotated issues, 717 of them more than typos, identified through comparisons of arXiv revisions, model-assisted review and expert input. Its own page warns that the annotations were prepared by models and may contain errors. Self-published repository page.",
+  "src": "MathErrataBench README, https://github.com/ifm-ai/matherratabench"
+ },
+ "luo2025": {
+  "who": "Luo, Kasirzadeh and Shah (2025)",
+  "what": "Controlled tests of two open-source AI scientist systems for four failure modes: inappropriate benchmark selection, data leakage, metric misuse and selective reporting of positive results. Several failures were found. Prior art for testing whether research agents fish for results.",
+  "src": "‘The More You Automate, the Less You See: Hidden Pitfalls of AI Scientist Systems’, arXiv:2509.08713, submitted 10 Sep 2025 (preprint)"
+ },
+ "miao2026": {
+  "who": "Miao, Pritchard and Zou (2026)",
+  "what": "AI agents given different personas reached divergent conclusions from the same data and reproduced 72 percent of the ideological gap among 42 human research teams analysing one dataset; most of their reports still passed review. Prior art for analytic flexibility in research agents.",
+  "src": "‘The Agentic Garden of Forking Paths’, arXiv:2607.01507, submitted 1 Jul 2026 (preprint)"
+ },
+ "wallis2026": {
+  "who": "Wallis, McCann, Collier, Toms-Hardman, Frost, Dix-Matthews and Gozzard (2026)",
+  "what": "A mode-sorting instrument built on a double-clad fibre coupler was used on the sky with an 11.8 mm aperture and detected a binary star separated below the diffraction limit, with error rates better than simulated direct imaging. Prior art for sub-diffraction measurement of double stars.",
+  "src": "‘On-sky binary source hypothesis testing beyond the diffraction limit using spatial mode demultiplexing based detection’, arXiv:2606.18025, submitted 17 Jun 2026 (preprint)"
+ },
+ "levine2024": {
+  "who": "Levine, Godfrey, Tyson, Tripathi, Polin, Aminaei, Kolner and Stucky (2024)",
+  "what": "A wideband antenna in a shielded room, read out through a low-noise amplifier and a long Fourier transform, excludes dark-photon kinetic mixing between 6×10⁻¹⁵ and 6×10⁻¹³ across 50 to 300 MHz after nine days of integration. Sets the bar any hobbyist version would have to beat.",
+  "src": "‘New Limit on Dark Photon Kinetic Mixing in the 0.2-1.2 μeV Mass Range From the Dark E-Field Radio Experiment’, arXiv:2405.20444, submitted 30 May 2024 (preprint)"
+ },
+ "dzhunushaliev2011": {
+  "who": "Dzhunushaliev (2011)",
+  "what": "A hand-made list of hypotheses in theoretical physics that lack experimental verification. The nearest thing found to a catalogue of untested physics; it lists theories, not unperformed experiments.",
+  "src": "‘Blind physics: a catalogue of unverified hypotheses’, arXiv:1111.6557, submitted 15 Nov 2011 (preprint)"
+ }
+}
+</script>
+<script>
+// citation database — add an entry per chip:
+// KEY: {who:"Author(s) (Year)", what:"What they showed, 2 sentences, plain language.", src:"Journal Vol, Page"}
+const CITES = Object.assign(
+  { demo: {who:"This is a citation chip", what:"Tap any chip like this one and you get the source plus a two-sentence plain-language summary of what it actually showed \u2014 instead of a bare [7] sending you down a rabbit hole.", src:"You never leave the page."} },
+  (document.getElementById('cites-data') ? JSON.parse(document.getElementById('cites-data').textContent) : {})
+);
+// one shared toggle behavior for terms and citations
+function closeCard(btn){ const c = btn._card; if(c){ c.remove(); btn._card = null; btn.setAttribute('aria-expanded','false'); } }
+function toggle(btn, html, extraClass){
+  if(btn._card){ closeCard(btn); return; }
+  const card = document.createElement('span');
+  card.className = 'popcard' + (extraClass ? ' ' + extraClass : '');
+  card.innerHTML = html;
+  const block = btn.closest('p, .howto, .body, .openclaim, .forecast, .reported') || btn.parentNode;
+  block.insertAdjacentElement('afterend', card);
+  btn._card = card; btn.setAttribute('aria-expanded','true');
+}
+document.querySelectorAll('.term').forEach(btn=>{
+  btn.setAttribute('aria-expanded','false');
+  btn.addEventListener('click', ()=> toggle(btn, btn.dataset.d));
+});
+document.querySelectorAll('.cite').forEach(btn=>{
+  btn.setAttribute('aria-expanded','false');
+  btn.addEventListener('click', ()=>{
+    const c = CITES[btn.dataset.c];
+    if(!c) return;
+    toggle(btn, '<b>'+c.who+':</b> '+c.what+'<span class="src">'+c.src+'</span>', 'citecard');
+  });
+});
+</script>
+<script>
+// ---------------------------------------------------------------
+// SURVEY LANDSCAPE — single source of truth for the cards.
+// One object per avenue. Replace the sample rows with yours.
+//   name     : avenue/option name
+//   thesis   : one-line plain-language thesis
+//   status   : ESTABLISHED | OPEN-UNVERIFIED | FORECAST | REPORTED
+//              (any other ladder status renders as a neutral chip)
+//   forecast : integer percent, or null  (only meaningful for FORECAST)
+//   signpost : dated, falsifiable signpost string — MANDATORY for a
+//              FORECAST (a forecast without one is just an opinion with
+//              a number on it; the card flags it in red)
+//   cites    : array of citation keys (match dossier.html's audit)
+// ---------------------------------------------------------------
+let AVENUES = [];
+let RULES = {};
+
+const STATUS = {
+  "ESTABLISHED":     {cls:"s-est",      tcls:"t-est"},
+  "OPEN-UNVERIFIED": {cls:"s-open",     tcls:"t-open"},
+  "FORECAST":        {cls:"s-forecast", tcls:"t-forecast"},
+  "REPORTED":        {cls:"s-reported", tcls:"t-reported"},
+};
+const statusMeta = s => STATUS[s] || {cls:"s-default", tcls:""};
+
+function chip(s){ return '<span class="s-chip '+statusMeta(s).cls+'">'+s+'</span>'; }
+function forecastCell(a){
+  if(a.status !== "FORECAST") return '';
+  if(!a.signpost)             return '<span class="fc missing">⚠ forecast needs a dated signpost</span>';
+  const pct = (a.forecast==null) ? '?' : a.forecast+'%';
+  return '<span class="fc"><span class="pct">~'+pct+'</span> <span class="by">by '+a.signpost+'</span></span>';
+}
+function sourcesCell(a){
+  if(!a.cites || !a.cites.length) return '<span class="srcs"><span class="none">no sources</span></span>';
+  return '<span class="srcs">'+a.cites.map(c=>'<span class="ref">'+c+'</span>').join('')+'</span>';
+}
+
+function renderCards(){
+  document.getElementById('av-grid').innerHTML = AVENUES.map(a =>
+    '<div class="av-card '+statusMeta(a.status).tcls+'">'+
+      '<div class="av-top"><span class="av-name">'+a.name+'</span>'+chip(a.status)+'</div>'+
+      '<p class="av-thesis">'+a.thesis+'</p>'+
+      '<div class="av-meta">'+forecastCell(a)+sourcesCell(a)+'</div>'+
+    '</div>'
+  ).join('');
+}
+
+// ---------------------------------------------------------------
+// CONSISTENCY CONSOLE — checks computed from AVENUES; the RULES they
+// enforce are single-sourced from avenues.json's "checks" block (the
+// same file verify_numbers.py reads), so a threshold can't drift
+// between this page and the verifier. RULES is set by the loader below.
+// ---------------------------------------------------------------
+function buildChecks(){
+  const c = [];
+  const minAvenues   = (RULES.min_avenues ?? 1);
+  const signpostReq  = (RULES.forecast_signpost_required ?? true);
+  const pctMin       = (RULES.forecast_pct_min ?? 0);
+  const pctMax       = (RULES.forecast_pct_max ?? 100);
+
+  const forecasts    = AVENUES.filter(a=>a.status==="FORECAST");
+  const withSignpost = forecasts.filter(a=>!!a.signpost).length;
+  const outOfRange   = AVENUES.filter(a=>a.forecast!=null && (a.forecast<pctMin || a.forecast>pctMax)).length;
+
+  c.push(["Consistency: at least one avenue in the landscape", AVENUES.length, [minAvenues, 9999]]);
+  const expSign = signpostReq ? forecasts.length : withSignpost;
+  c.push(["Consistency: every FORECAST has a dated signpost", withSignpost, [expSign, expSign]]);
+  c.push(["Consistency: all forecast probabilities lie in ["+pctMin+","+pctMax+"]", outOfRange, [0, 0]]);
+  // NUMERIC CLAIMS — declarative, single-sourced from avenues.json ("checks" -> "numeric").
+  // verification/verify_numbers.py evaluates the SAME {label, expr, lo, hi} entries with the
+  // SAME closed vocabulary, so this page and CI cannot disagree about a number.
+  (RULES.numeric || []).forEach(n => c.push([n.label, evalClaim(n.expr), [n.lo, n.hi]]));
+  return c;
+}
+// Closed claim vocabulary (mirror of verify_numbers.py): numbers, + - * / **, parentheses,
+// and the names in CLAIM_FNS. Every token is checked before the expression is evaluated.
+const CLAIM_FNS = {
+  sqrt: Math.sqrt,
+  exp: Math.exp,
+  pi: Math.PI,
+  sin_deg: d => Math.sin(d * Math.PI / 180),
+  asin_deg: x => Math.asin(x) * 180 / Math.PI
+};
+function evalClaim(expr){
+  const tok = /\s*(\d+\.?\d*(?:[eE][+-]?\d+)?|\*\*|[-+*/(),]|[a-z_]+)/y;
+  let pos = 0;
+  while(pos < expr.length){
+    if(expr.slice(pos).trim() === '') break;
+    tok.lastIndex = pos;
+    const m = tok.exec(expr);
+    if(!m) throw new Error('illegal token in claim expression: ' + expr);
+    if(/^[a-z_]/.test(m[1]) && !(m[1] in CLAIM_FNS)) throw new Error('name not in claim vocabulary: ' + m[1]);
+    pos = tok.lastIndex;
+  }
+  const names = Object.keys(CLAIM_FNS);
+  return Number(new Function(...names, '"use strict"; return (' + expr + ');')(...names.map(k => CLAIM_FNS[k])));
+}
+
+const fmt = v => v >= 1e4 ? v.toExponential(2) : (Number.isInteger(v) ? String(v) : Number(v.toPrecision(4)).toString());
+const runBtn = document.getElementById('run');
+const logEl  = document.getElementById('log');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function renderLandscapeError(){
+  document.getElementById('av-grid').innerHTML =
+    '<div class="av-card"><div class="av-top"><span class="av-name">Landscape unavailable</span></div>'+
+    '<p class="av-thesis">The avenue data loads from <span class="mono">avenues.json</span>. '+
+    'View this page on the live site or a local server — a file:// double-click can\'t fetch it.</p></div>';
+  document.getElementById('ncheck').textContent = '0';
+}
+// data-baked guard: a static-baked floor (bake_machinery.js) already carries the cards +
+// console verdict; still load AVENUES/RULES so the Run button works, but DON'T re-render the
+// cards or let a fetch failure (file://) overwrite the baked floor.
+const baked = !!document.querySelector('#av-grid[data-baked]');
+if (document.getElementById('av-grid')) {
+fetch('avenues.json').then(r=>r.json()).then(d=>{
+  AVENUES = Array.isArray(d.avenues) ? d.avenues : [];
+  RULES   = d.checks || {};
+  if(!baked){
+    renderCards();
+    document.getElementById('ncheck').textContent = buildChecks().length;
+  }
+}).catch(()=>{ if(!baked) renderLandscapeError(); });
+
+runBtn.addEventListener('click', () => {
+  runBtn.disabled = true; logEl.innerHTML = '';
+  const checks = buildChecks(); let pass = 0;
+  checks.forEach((ck, i) => {
+    const [label, val, [lo, hi]] = ck, ok = val >= lo && val <= hi;
+    if(ok) pass++;
+    const row = document.createElement('div'); row.className = 'row'; row.style.opacity = '0';
+    row.innerHTML = '<span class="badge ' + (ok?'p':'f') + '">' + (ok?'PASS':'FAIL') + '</span>' +
+      '<span class="what">' + String(i+1).padStart(2,'0') + ' · ' + label + '</span>' +
+      '<span class="nums">' + fmt(val) + ' ∈ [' + fmt(lo) + ', ' + fmt(hi) + ']</span>';
+    logEl.appendChild(row);
+    const show = () => { row.style.transition = 'opacity .25s'; row.style.opacity = '1'; };
+    reduced ? show() : setTimeout(show, 90 * i);
+    if(i === checks.length - 1){
+      const t = document.createElement('div'); t.className = 'tally';
+      t.textContent = 'TOTAL: ' + checks.length + ' checks · ' + pass + ' pass · ' +
+        (checks.length - pass) + ' fail' +
+        (pass === checks.length ? ' — the survey is internally consistent.' : ' — fix the paper, not the tolerance.');
+      const fin = () => { logEl.appendChild(t); runBtn.disabled = false; runBtn.textContent = 'Run again'; };
+      reduced ? fin() : setTimeout(fin, 90 * i + 350);
+    }
+  });
+});
+}
+</script>
+<script>
+fetch('provenance.json').then(r=>r.json()).then(p=>{
+  const d=document.getElementById('pv-doi'), v=document.getElementById('pv-doi-v');
+  // Lineage is an index over ALL chapters, not a single reading edition: it shows the
+  // concept (all-versions) DOI and an index-appropriate reading label. The trinity shows
+  // this release's version DOI. The no-DOI branch stays FIRST for both (an honestly
+  // un-DOI'd dossier shows "not DOI-archived" on every surface, lineage included).
+  var isIndex = document.body.dataset.chrome === 'index';
+  if(p.doi_archived===false){
+    v.textContent='not DOI-archived \u2197';
+    d.href='verify.html';
+  } else if(isIndex){
+    var cd=p.concept_doi||'';
+    if(!cd || cd.indexOf('TODO')===0){ v.textContent='DOI after first release'; d.href='https://github.com/m4gr4th34/dossier-Ideas-001'; }
+    else { d.href='https://doi.org/'+cd; v.textContent=cd+' \u2197'; }
+  } else if(!p.version_doi || p.version_doi.indexOf('TODO')===0){
+    v.textContent='DOI after first release';
+    d.href='https://github.com/m4gr4th34/dossier-Ideas-001';
+  } else {
+    d.href='https://doi.org/'+p.version_doi; v.textContent=p.version_doi+' \u2197';
+  }
+  // Draft-state labels (root reading editions): render ONLY client-side-verifiable states from
+  // provenance.json. "identical to <tag>" is deliberately impossible — not verifiable without
+  // hashing — so we never claim it. released = a real tag AND a real release date (mirrors
+  // check_placeholders' semantics). updatedSince = the working "last worked on" date is after the
+  // release date (day granularity; ISO date strings compare lexically) -> worked on since the freeze.
+  var released = p.release_tag && p.release_tag !== 'v0.0.0' &&
+                 !/^TODO/.test(p.release_tag) &&
+                 /^\d{4}-\d{2}-\d{2}$/.test(p.released || '');
+  var updatedSince = released && p.updated && p.updated > p.released;
+  document.getElementById('pv-state').textContent =
+    isIndex ? 'the chapter index'
+      : !released ? 'working draft · unreleased'
+      : updatedSince ? 'living draft · updated since ' + p.release_tag
+      : 'living draft · last release ' + p.release_tag;
+  // Byline "last updated" date: appended client-side (never baked -> HTML stays deterministic for
+  // check-edition). Only on author/meta bylines (index + dossier) -- NOT lineage (chapter index,
+  // not a dated edition) and NOT verify (its byline is an aphorism). p.updated is the working
+  // "last worked on" date (render-stamped); real-date-gated so the YYYY-MM-DD placeholder never shows.
+  (function(){
+    if (isIndex) return;                          // lineage: no date on the series subtitle
+    var path = location.pathname;
+    if (/verify\.html$/.test(path)) return;       // verify: byline is an aphorism, no date
+    var dt = p.updated;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dt) || dt === 'YYYY-MM-DD') return;  // real-date gate
+    var by = document.getElementById('byline');
+    if (!by) return;
+    var span = document.createElement('span');
+    span.className = 'byline-updated';
+    span.textContent = ' \u00b7 updated ' + dt + ' ';
+    var utc = document.createElement('abbr');
+    utc.className = 'byline-utc';
+    utc.textContent = '(UTC)';
+    // Self-explaining tooltip (matches the dossier's "explain any term" idiom) -- no external link,
+    // no link rot. The date is UTC to stay consistent with the release date (also UTC) and to be
+    // timezone-neutral for any reader.
+    utc.title = 'Coordinated Universal Time \u2014 the timezone-neutral standard; may differ from your local date.';
+    span.appendChild(utc);
+    by.appendChild(span);
+  })();
+  // Byline STATUS STRIP: a one-line, truthful draft-state label. Root reading editions only (skip
+  // the chapter index and verify's aphorism byline). Frozen live/ pages never reach here \u2014 their
+  // provenance.json fetch 404s -> .catch -> the strip is self-suppressing, and their statically
+  // baked "release <tag>" chip + record-note banner stand untouched. Every wording is a state
+  // verifiable from provenance.json alone; no identity/divergence claim beyond the day-granular
+  // updated-vs-released date.
+  (function(){
+    if (isIndex) return;                          // chapter index: not a dated reading edition
+    if (/verify\.html$/.test(location.pathname)) return;  // verify: byline is an aphorism
+    var by = document.getElementById('byline'); if (!by) return;
+    var strip = document.createElement('span');
+    strip.className = 'byline-status';
+    if (!released) {
+      strip.textContent = 'Working draft \u2014 not yet released.';
+    } else {
+      strip.textContent = 'Living draft \u2014 last frozen as ' + p.release_tag + ' (' + p.released + '). ';
+      var a = document.createElement('a');
+      a.href = 'lineage.html';
+      a.textContent = 'All versions \u2197';
+      strip.appendChild(a);
+    }
+    by.appendChild(strip);
+  })();
+}).catch(()=>{
+  // data-doi-baked guard: a frozen chapters/<tag>/ (or live/<tag>/) page bakes its DOI state
+  // statically at freeze/reskin time (freeze_chapter.py bake_doi_chip). Its provenance.json fetch
+  // 404s by design -> this .catch fires, but the baked chip is the SEALED TRUTH (a real doi.org
+  // link, or the honest "not DOI-archived"); overwriting it with a generic "see repository" would
+  // un-bake honesty on every JS-on load. Leave a baked chip entirely alone (text + href). Root/live
+  // drafts are never baked, so they still fall through to the generic fallback below.
+  if(document.querySelector('#pv-doi[data-doi-baked]')) return;
+  document.getElementById('pv-doi-v').textContent='see repository \u2197';
+  document.getElementById('pv-doi').href='https://github.com/m4gr4th34/dossier-Ideas-001';});
+</script>
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Figure, full size" aria-hidden="true">
+  <img id="lbx-img" alt="">
+</div>
+<script>
+(function(){
+  var lbx = document.getElementById('lbx');
+  var lbxImg = document.getElementById('lbx-img');
+  if(!lbx || !lbxImg) return;
+  var imgs = document.querySelectorAll('figure img');
+  if(!imgs.length) return;            // INERT when there are no figures
+  var lastFocus = null;
+  function open(src, alt){
+    lastFocus = document.activeElement;
+    lbxImg.src = src; lbxImg.alt = alt || '';
+    lbx.classList.add('open'); lbx.setAttribute('aria-hidden','false');
+    lbx.tabIndex = -1; lbx.focus();
+  }
+  function close(){
+    lbx.classList.remove('open'); lbx.setAttribute('aria-hidden','true');
+    lbxImg.src = '';
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  imgs.forEach(function(img){
+    img.setAttribute('role','button');
+    img.setAttribute('tabindex','0');
+    if(!img.getAttribute('aria-label'))
+      img.setAttribute('aria-label','View figure full size');
+    img.addEventListener('click', function(){ open(img.currentSrc||img.src, img.alt); });
+    img.addEventListener('keydown', function(e){
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(img.currentSrc||img.src, img.alt); }
+    });
+  });
+  lbx.addEventListener('click', close);   // backdrop OR image click closes (cursor:zoom-out)
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape' && lbx.classList.contains('open')) close();
+  });
+})();
+</script>
+<script>
+// Lineage strip — mirrors the provenance fetch shape against lineage.json.
+// ANCESTORS-ONLY / OUTWARD: links the latest SEALED chapter + "view all", never a
+// forward/next chapter (a sealed chapter cannot know its successors). Hidden
+// unless chapters exist; built via createElement/textContent (no innerHTML).
+fetch('lineage.json').then(function(r){return r.json();}).then(function(d){
+  var chs = (d.chapters||[]).slice().sort(function(a,b){return a.n-b.n;});
+  if(chs.length < 1) return;                 // solo dossier (no releases) -> strip stays hidden
+  var strip = document.getElementById('lineageStrip');
+  if(!strip) return;
+  var currentN = Math.max.apply(null, chs.map(function(c){return c.n;}));
+  var latest = chs.filter(function(c){return c.n===currentN;})[0];
+
+  function sep(){ var s=document.createElement('span'); s.className='sep'; s.textContent='·'; return s; }
+
+  // The reader is on the WORKING DRAFT (the live, unreleased tip) — NOT on a
+  // sealed chapter. Label it as such; never call the latest seal "current".
+  var lead=document.createElement('span');
+  var b=document.createElement('b'); b.textContent='Working draft';
+  lead.appendChild(b);
+  strip.appendChild(lead);
+
+  // ANCESTOR back-link only: the latest SEALED release (Chapter currentN) is the
+  // working draft's immediate ancestor — never a forward/next claim.
+  strip.appendChild(sep());
+  var rel=document.createElement('a');
+  rel.href=(latest.path||'')+'index.html';
+  rel.textContent='latest release Chapter '+latest.n;
+  strip.appendChild(rel);
+
+  var all=document.createElement('a');
+  all.className='ls-all'; all.href='lineage.html';
+  all.textContent='View all chapters →';
+  strip.appendChild(all);
+
+  strip.classList.add('show');
+}).catch(function(){ /* hide: strip stays display:none (standalone or load failure) */ });
+</script>
+</body>
+</html>

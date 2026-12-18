@@ -10,6 +10,7 @@ An Open Dossier · **Ideas-001**
 
 | Avenue | Thesis | Status | Forecast | Sources |
 |---|---|---|---|---|
+| Idea 8 · Comment and Reply: published physics disputes as an exam for AI referees | Conjecture: the Comments that physicists publish against specific papers, and the authors’ Replies, form an expert-written exam for AI referees that renews itself every month. A model shown only the criticised paper is expected to recover the published objection for a measurable fraction of Comments, and that fraction is expected to differ between Comments written before and after the model’s training cutoff. Scored 17 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | apscomments, son2025, huang2026 |
 | Idea 1 · An AI physicist with real photons in the loop | Conjecture: an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor and revises its ideas from the measured counts could deliver the first AI-conceived photonic experiment verified on hardware with no human design step. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | arlt2025, quandela2026, dalyac2026 |
 | Idea 5 · Graded by the sky: a fresh data release as a blind exam for AI hypotheses | Conjecture: a large data release that postdates a model’s training can serve as a blind exam for its scientific judgment. The model writes falsifiable statements about the new data with a probability on each, a script tests them against the archive, and the result is a calibration curve graded by measurements instead of by papers or by other models. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | sehwag2026, agarwal2025, gaiadr4 |
 | Idea 6 · Problems with a referee built in: agents on open bounds in quantum communication | Conjecture: a physicist can write down open problems from his own subfield in a form a program can check, set in advance what improvement would matter, and let autonomous agents attack them, and some of the runs will return verified results that are new. A week-old benchmark reports this working on 30 of 41 open physics problems. The method is not new; the choice of problems and the expert’s bar are. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | chen2026, kanitschar2024 |
@@ -38,8 +39,10 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 6: 30 of 41 open problems advanced is about 73%
 - [PASS] Idea 7 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
 - [PASS] Idea 7 (rejected candidate): 500 configurations at $0.30 per task plus 100 shots at $0.01 cost $650
+- [PASS] Idea 8 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
+- [PASS] Idea 8: 85 of 88 critiques is 96.6 percent
 
-**TOTAL: 16 checks · 16 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 18 checks · 18 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -65,7 +68,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 7 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 8 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -123,6 +126,14 @@ Collect what experimentalists know and never publish. An AI interviewer asks wor
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 7 is a proposal that nobody has tried. Its feasibility is claim `I7-C` in the public ledger, its novelty claim `I7-N` and its scores claim `I7-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
+### Idea 8 — Comment and Reply: published physics disputes as an exam for AI referees
+
+Physics journals publish formal Comments: short refereed notes in which one group criticises a specific paper, often with a Reply from the authors. By the publisher’s own description, a Comment in one leading journal corrects or criticises a specific Letter, and the authors may answer [APS policy ’11]. Existing tests of AI referees use small sets of errata and retractions [Son ’25], or find that most real critiques only surface after rerunning a paper’s calculations [Huang ’26]. We conjecture that the Comment literature can be turned into a larger exam with a fresh, unmemorised portion every month: show a model the criticised paper alone, and score whether it raises the objection an expert went on to publish.
+
+`AI for research, physics · proposed Thursday 17 December 2026, 18:00 PT · scores: upside 4, novelty 3, data speed 5, solo fit 5; total 17 of 20 · full chapter: idea-008.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 8 is a proposal that nobody has tried. Its feasibility is claim `I8-C` in the public ledger, its novelty claim `I8-N` and its scores claim `I8-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 HOW FAR TO TRUST THIS
@@ -174,3 +185,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Stark ’26** — Stark, Saikrishnan, Seenivasan, Boscoe, Lizarraga and Do (2026). AquiLLM, an open-source retrieval system built on open-weight models to help research groups capture and query their own tacit knowledge, shaped by input from astrophysicists and environmental researchers. Its abstract reports no measured improvement in research outcomes or model accuracy. *‘AquiLLM: An Architecture for Supporting Tacit Knowledge Capture in Research Groups’, arXiv:2608.08883, submitted 9 Aug 2026 (preprint)*
 
 - **Wang ’26** — Wang (2026). A shared memory in which a curator agent records the failed attempts of AI research agents for later agents to use; it beat baseline agents while using fewer tokens. The failures recorded are the agents’ own, not those of human experts. *‘Negative Knowledge as Failure-aware Shared Memory for AutoResearch’, arXiv:2606.21024, submitted 19 Jun 2026 (preprint)*
+
+- **APS policy ’11** — American Physical Society (policy page dated August 2011). The publisher’s policy for Comments in Physical Review Letters: a Comment corrects or criticises a specific Letter, Comments and Replies are each limited to 750 words, the original authors may respond with a Reply, and a Comment can be published without one. A publisher’s statement of its own policy. *Comments in Physical Review Letters, https://journals.aps.org/prl/authors/comments-physical-review-letters*
+
+- **Son ’25** — Son, Hong, Fan, Nam et al. (2025). SPOT: 83 published papers containing 91 errors serious enough to require errata or retraction, used to test whether LLMs can verify manuscripts. The best model reached 21.1% recall. Prior art for using known errors as ground truth for an AI referee. *‘When AI Co-Scientists Fail: SPOT-a Benchmark for Automated Verification of Scientific Research’, arXiv:2505.11855, submitted 17 May 2025 (preprint)*
+
+- **Huang ’26** — Huang (2026). An autonomous agent reproduced 111 open-access computational physics papers and, unasked, raised methodological concerns on about 42 percent. Of 88 critiques, 85 appeared only after the agent ran a calculation, against a ceiling of 1.8 percent from reading alone. A warning that reading-only refereeing may find little. *‘Grounded autonomous scrutiny at scale: emergent critique from reproduction of published computational physics papers’, arXiv:2604.12198, submitted 14 Apr 2026 (preprint)*
