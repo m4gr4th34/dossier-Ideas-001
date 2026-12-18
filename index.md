@@ -23,6 +23,7 @@ An Open Dossier · **Ideas-001**
 | Idea 4 · A lab economy for a basic-income currency | Conjecture: the rules of a currency that pays everyone a basic income can be tested as a real-money online game with about 100 paid participants in two weeks, and the same run can test whether LLM-simulated players predict human behaviour in an interactive economy. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half: a failure-and-know-how corpus for one experimental subfield | Conjecture: a few hours of structured interviews with experimental physicists about what failed and what nobody writes down, run by an AI interviewer and published with consent, will measurably improve a model’s answers to practical questions in that subfield, tested on an expert whose interview was held out. Scored 15 of 20 by the AI drafter, below the bar this sprint set for itself. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
 | Idea 12 · The language blind spot: are machine novelty checks only reading English? | Conjecture: the novelty checks that idea-generating systems rely on, this dossier’s included, miss prior work published only in languages other than English more often than they miss comparable work in English, and searching in the source language is expected to recover much of the difference. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. | OPEN-UNVERIFIED | — | liuzhao2026, shahid2025, robakiewicz2026 |
+| Idea 15 · Listening for falling satellites: a census of re-entry sonic booms in public seismic and citizen-sensor data | Conjecture: the sonic booms of spacecraft and rocket stages falling back through the atmosphere can be found, for many re-entries and not only one, in seismic and infrasound recordings that are already public, including those of inexpensive citizen stations. A first census is expected to show how often a falling object is heard and where the method fails. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. | OPEN-UNVERIFIED | — | imperial2026, spacecom2026, pishake2024 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 
 ## Consistency checks
@@ -53,8 +54,9 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 12 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20
 - [PASS] Idea 13 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
 - [PASS] Idea 14 total: upside 4 + novelty 2 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 15 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
 
-**TOTAL: 24 checks · 24 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 25 checks · 25 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -80,7 +82,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 14 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 15 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -194,6 +196,14 @@ The exams that test whether an AI agent can run an experiment are simulated: the
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 14 is a proposal that nobody has tried. Its feasibility is claim `I14-C` in the public ledger, its novelty claim `I14-N` and its scores claim `I14-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
+### Idea 15 — Listening for falling satellites: a census of re-entry sonic booms in public seismic and citizen-sensor data
+
+In January 2026 two researchers showed that earthquake sensors can track a falling spacecraft: they reconstructed the path, speed and break-up of a 2024 re-entry over California from its sonic booms [Imperial news ’26]. That was one event, on a professional network. Large pieces of debris are reported to fall about three times a day [Space.com ’26], and a low-cost citizen instrument has recorded a returning capsule [capsule paper ’24]. We conjecture that a search of public archives for many past re-entries would return a first count of how many were heard, and by which sensors.
+
+`Geophysics, space debris · proposed Friday 18 December 2026, 01:00 PT · scores: upside 4, novelty 3, data speed 4, solo fit 4; total 15 of 20 · full chapter: idea-015.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 15 is a proposal that nobody has tried. Its feasibility is claim `I15-C` in the public ledger, its novelty claim `I15-N` and its scores claim `I15-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 HOW FAR TO TRUST THIS
@@ -279,3 +289,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Hellesund ’19** — Hellesund (2019). A variation on a classic teaching experiment: the speed of sound in air measured with a smartphone and a cardboard tube, to within 3 percent of the theoretical value. Shows what a person achieves with the instrument this idea gives to an agent. *‘Measuring the Speed of Sound in Air Using a Smartphone and a Cardboard Tube’, arXiv:1812.06732, submitted 17 Dec 2018; doi:10.1088/1361-6552/ab0e21*
 
 - **sound-card harness ’26** — pmarmaroli (open code repository, pull request merged 21 September 2026). A small self-published project in which a language model uses a laptop’s sound card, through tools for measuring an impulse response and listening to ambient sound, to classify its surroundings as a car, a bathroom, outdoors or an office within sixty seconds. The closest thing found to this idea; a classification task, not a measurement. *acoustic-env-harness, https://github.com/pmarmaroli/acoustic-env-harness/pull/1*
+
+- **Imperial news ’26** — Imperial College London (news article, January 2026). A university news article on a study by Fernando and Charalambous published in Science: data from about 125 seismometers in southern California were used to reconstruct the path, speed, altitude and break-up of the Shenzhou-15 orbital module during its re-entry on 2 April 2024, placing its track about 25 miles from the predicted one. A press office describing its own researcher’s paper. *‘Scientists devise way to track space junk as it falls to Earth’, https://www.imperial.ac.uk/news/articles/engineering/earth-science/2026/scientists-devise-way-to-track-space-junk-as-it-falls-to-earth/*
+
+- **Space.com ’26** — Space.com (news report, early 2026). A news report on the same study stating that at least three large pieces of space debris fall back to Earth every day on average. Seen only as a search-engine excerpt. *‘Earthquake sensors can track space junk that crashes back to Earth’, https://www.space.com/space-exploration/satellites/earthquake-sensors-can-track-space-junk-that-crashes-back-to-earth*
+
+- **capsule paper ’24** — Authors not recorded (2024). A paper reporting seismic and acoustic detection of the return of the OSIRIS-REx sample capsule with an off-grid citizen seismometer fitted with an infrasound sensor, described as the first such detection its authors knew of. Seen only as a search-engine excerpt of a copy hosted by the instrument’s maker; the authors’ names were not in the excerpt. *‘Seismoacoustic measurements of the OSIRIS-REx re-entry with an off-grid Raspberry PiShake’*

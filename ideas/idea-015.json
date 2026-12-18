@@ -1,0 +1,202 @@
+{
+ "n": 15,
+ "name": "Listening for falling satellites: a census of re-entry sonic booms in public seismic and citizen-sensor data",
+ "field": "Geophysics, space debris",
+ "slot": "Friday 18 December 2026, 01:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 4,
+  "solo": 4
+ },
+ "thesis": "Conjecture: the sonic booms of spacecraft and rocket stages falling back through the atmosphere can be found, for many re-entries and not only one, in seismic and infrasound recordings that are already public, including those of inexpensive citizen stations. A first census is expected to show how often a falling object is heard and where the method fails. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour.",
+ "summary": "In January 2026 two researchers showed that earthquake sensors can track a falling spacecraft: they reconstructed the path, speed and break-up of a 2024 re-entry over California from its sonic booms [[imperial2026]]. That was one event, on a professional network. Large pieces of debris are reported to fall about three times a day [[spacecom2026]], and a low-cost citizen instrument has recorded a returning capsule [[pishake2024]]. We conjecture that a search of public archives for many past re-entries would return a first count of how many were heard, and by which sensors.",
+ "pitch": [
+  "When a dead satellite or a spent rocket stage comes down, it is travelling many times faster than sound, and it drags a shock wave behind it. On the ground that arrives as a boom, and a seismometer feels it. A line of seismometers feels it one after another, which gives the path.",
+  "That has been shown once, for one large object over one well-instrumented region. But objects fall every day, and there are thousands of sensors whose recordings are public, among them the small instruments that hobbyists keep in garages and schools.",
+  "So go back through the archives. For each known re-entry over a region with sensors, look for the sweep of arrivals. The result is a census: how many were heard, how small an object can be heard, and whether the hobbyist network is good enough to matter."
+ ],
+ "pitch_punch": "The method was proved on one falling spacecraft. Nobody has yet counted the rest.",
+ "why_now": [
+  "The method is a year old. By the account of one author’s university, seismic data from about 125 stations gave the path, speed, altitude and break-up of the Shenzhou-15 orbital module, which was moving at 25 to 30 times the speed of sound, and placed its track about 25 miles from the one predicted from orbit [[imperial2026]]. Another release gives the number of stations as 127 and the journal reference [[sciencedaily2026]]. The authors speak of locating debris in seconds instead of days; what was read does not describe a search over many events.",
+  "The problem is growing. One report puts the rate at three or more large pieces of debris falling back each day [[spacecom2026]], and predictions of where they come down can be wrong by thousands of miles in the worst cases [[imperial2026]].",
+  "The cheap sensors may be good enough. A paper describes recording the return of a sample capsule on an off-grid citizen seismometer with an infrasound channel [[pishake2024]], and the maker of that instrument tells its owners that booms from re-entering debris are among the things they may see [[rshake2026]]. A search this hour found no catalogue of re-entry booms across many events; that is true only to our knowledge, and the original authors are the obvious people to be building one."
+ ],
+ "reported": "<b>Reported by press offices, the press and a seller, not read at source.</b> The account of the January 2026 study comes from a university news article and from excerpts of other coverage; the journal paper itself (Science 391, 412, doi:10.1126/science.adz4676, as given in one release) was not opened. The two accounts disagree on the number of stations, 125 or 127. The rate of falling debris comes from a news excerpt, and the statement that owners of the citizen instrument may see re-entry booms comes from an excerpt of its maker’s own blog. The ordinary reading holds for each: a press office describing its own researchers’ paper is usually right about the outline and may be loose about the details.",
+ "why_punch": "Three large objects a day, thousands of public sensors, and one published detection.",
+ "experiment": [
+  "Days 1 to 3: repeat the published case. Fetch public seismic data for southern California and Nevada on 2 April 2024, find the arrivals, and recover the track. Then look at the citizen stations in the same area: did they record it too?",
+  "Days 4 to 6: assemble a list of re-entries of large objects over the past three years from public listings, with their predicted times and ground tracks, and keep those that passed over regions dense with sensors.",
+  "Days 7 to 12: for each, search the public recordings in the predicted window for a sweep of sharp arrivals crossing the stations faster than sound. Inspect every candidate by eye. Run the same search on windows with no known re-entry, to learn how often it cries wolf.",
+  "Days 13 to 14: publish the census: which re-entries were heard, on which networks, how many stations, and for the ones that were missed, why."
+ ],
+ "exp_punch": "Day three says whether one person with public data can repeat a result from Science.",
+ "breakthrough": [
+  "The result that would matter is a list: a dozen or more re-entries, each with a track recovered from sound alone, some of them heard only by citizen stations. That would turn a single demonstration into a monitoring method with a known reach, and would show that a network nobody planned for the purpose can help say where debris came down.",
+  "An honest shortfall would matter too. If only the very largest objects over the very best networks can be heard, that is the reach of the method, and it is not yet written down anywhere that was found."
+ ],
+ "risks": [
+  "Most things fall where nobody is listening. The oceans and empty land take most re-entries, and the list of events over dense networks may be very short.",
+  "The time and place of an uncontrolled re-entry are poorly known in advance, sometimes by hours. The search window for each event is then large, and large windows breed false alarms.",
+  "Booms have other causes. Aircraft, meteors, thunder and blasting all produce sharp arrivals, and telling them apart from a re-entry needs the geometry to fit, which takes care and experience.",
+  "The people who invented the method are almost certainly doing this already, with better tools. A lone census may be overtaken before it is finished.",
+  "Citizen stations sit in noisy houses and have one or two channels. They may add little beyond what professional networks already give.",
+  "The author is a physicist and not a seismologist. Day three is the test of whether that matters."
+ ],
+ "open": "that the sonic booms of several past re-entries can be recovered from public seismic and infrasound archives within two weeks, some of them on citizen stations, is a conjecture: no data has been fetched. It is claim <span class=\"mono\">I15-C</span> in the public ledger. That no catalogue of re-entry sonic booms across many events exists is claim <span class=\"mono\">I15-N</span>, true only to our knowledge after one search of news coverage and without reading the original paper. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: day three, and the published event cannot be reproduced.",
+ "rejected": [
+  "Nothing this hour cleared the bar the sprint set for itself, 16 of 20 with an upside of at least 4. All three candidates about AI for research turned out to be taken, and this idea from geophysics had the highest score, at 15. The others were dropped as follows.",
+  "An exam in telling real measured data from fabricated data. Taken: a benchmark of 1,173 machine-generated and 1,215 human-written papers already supports detectors of fabricated tables, one of which separates them almost perfectly on familiar material [[huangpen2026]].",
+  "Measuring how the ideas of a long automated idea-generating run converge on one another, using this sprint as the specimen. Taken: the collapse of diversity when language models generate research proposals together has been studied directly [[chentong2026]].",
+  "Calibrating this dossier’s scores against a panel of physicists. Needed here, but not new: a blind comparison of machine-generated and expert ideas by more than a hundred researchers is the established method [[si2024]].",
+  "Building a lattice model that theorists have proposed and nobody has built, as an electrical circuit measured with a sound card. Circuits of this kind are a mature and inexpensive platform [[sahin2025]], and a classroom version of the simplest model was published this year [[english2026]]. No unbuilt target was identified within the hour. About 13 of 20."
+ ],
+ "score_note": "Upside 4: a first measure of how far a new monitoring method reaches, on a problem that is getting worse. Novelty 3: the method is published and its inventors point towards automation; a census across many events was not found, on a search of news coverage only. Data speed 4: the archives are public, but each event needs a wide search. Solo fit 4: no hardware, but the craft is seismology and the author would be learning it.",
+ "cost": "Nothing but time and a laptop. Public data only.",
+ "card_cites": [
+  "imperial2026",
+  "spacecom2026",
+  "pishake2024"
+ ],
+ "cites": {
+  "imperial2026": {
+   "chip": "Imperial news ’26",
+   "who": "Imperial College London (news article, January 2026)",
+   "what": "A university news article on a study by Fernando and Charalambous published in Science: data from about 125 seismometers in southern California were used to reconstruct the path, speed, altitude and break-up of the Shenzhou-15 orbital module during its re-entry on 2 April 2024, placing its track about 25 miles from the predicted one. A press office describing its own researcher’s paper.",
+   "src": "‘Scientists devise way to track space junk as it falls to Earth’, https://www.imperial.ac.uk/news/articles/engineering/earth-science/2026/scientists-devise-way-to-track-space-junk-as-it-falls-to-earth/",
+   "kind": "press",
+   "read": "page"
+  },
+  "sciencedaily2026": {
+   "chip": "ScienceDaily ’26",
+   "who": "ScienceDaily, from a Johns Hopkins University release (24 January 2026)",
+   "what": "A release on the same study, giving the number of seismometers as 127 and the reference as Fernando and Charalambous, Science 391 (6783), 412 (2026), doi:10.1126/science.adz4676. Seen only as a search-engine excerpt.",
+   "src": "https://sciencedaily.com/releases/2026/01/260124003808.htm",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "spacecom2026": {
+   "chip": "Space.com ’26",
+   "who": "Space.com (news report, early 2026)",
+   "what": "A news report on the same study stating that at least three large pieces of space debris fall back to Earth every day on average. Seen only as a search-engine excerpt.",
+   "src": "‘Earthquake sensors can track space junk that crashes back to Earth’, https://www.space.com/space-exploration/satellites/earthquake-sensors-can-track-space-junk-that-crashes-back-to-earth",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "pishake2024": {
+   "chip": "capsule paper ’24",
+   "who": "Authors not recorded (2024)",
+   "what": "A paper reporting seismic and acoustic detection of the return of the OSIRIS-REx sample capsule with an off-grid citizen seismometer fitted with an infrasound sensor, described as the first such detection its authors knew of. Seen only as a search-engine excerpt of a copy hosted by the instrument’s maker; the authors’ names were not in the excerpt.",
+   "src": "‘Seismoacoustic measurements of the OSIRIS-REx re-entry with an off-grid Raspberry PiShake’",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "rshake2026": {
+   "chip": "Raspberry Shake ’26",
+   "who": "Raspberry Shake (company blog, 2026)",
+   "what": "The instrument maker’s own guide to signals its customers may record, which lists sonic booms from re-entering space debris among them. A seller’s statement, seen only as a search-engine excerpt.",
+   "src": "‘Things you might find with your Raspberry Shake, Part 2’, https://raspberryshake.org/news/things-you-might-find-with-your-raspberry-shake-part-2/",
+   "kind": "vendor",
+   "read": "excerpt"
+  },
+  "huangpen2026": {
+   "chip": "Huang, Pen ’26",
+   "who": "Huang, Pen and Qu (2026)",
+   "what": "FabTab, a benchmark of 1,173 AI-generated and 1,215 human-authored papers in empirical language research, with a detector of fabricated tables that reaches 0.987 on a standard separation measure in familiar material and 0.883 outside it. Prior art for telling real results from fabricated ones.",
+   "src": "‘TAB-AUDIT: Detecting AI-Fabricated Scientific Tables via Multi-View Likelihood Mismatch’, arXiv:2603.19712, submitted 20 Mar 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "chentong2026": {
+   "chip": "Chen, Tong ’26",
+   "who": "Chen, Tong, Yang et al. (2026)",
+   "what": "A study of how diversity collapses when several language models generate research ideas together, at the levels of model, agent and group; it reports diminishing diversity from stronger models and faster convergence in densely connected groups. Prior art for measuring convergence in machine ideation.",
+   "src": "‘Diversity Collapse in Multi-Agent LLM Systems: Structural Coupling and Collective Failure in Open-Ended Idea Generation’, arXiv:2604.18005, submitted 20 Apr 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "si2024": {
+   "chip": "Si ’24",
+   "who": "Si, Yang and Hashimoto (2024)",
+   "what": "More than a hundred researchers in language technology wrote ideas and blind-reviewed them alongside ideas from a language-model agent; the machine ideas were judged more novel and slightly less feasible. The established way to compare machine ideas with expert judgment.",
+   "src": "‘Can LLMs Generate Novel Research Ideas? A Large-Scale Human Study with 100+ NLP Researchers’, arXiv:2409.04109, submitted 6 Sep 2024",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "sahin2025": {
+   "chip": "Sahin ’25",
+   "who": "Sahin, Jalil and Lee (2025)",
+   "what": "A review of electrical-circuit platforms that realise topological, non-Hermitian, nonlinear and periodically driven lattice physics, including circuits with active elements. Shows the platform is mature.",
+   "src": "‘Topolectrical circuits: recent experimental advances and developments’, arXiv:2502.18563, submitted 25 Feb 2025",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "english2026": {
+   "chip": "English ’26",
+   "who": "English, Halchenko and Palmero (2026)",
+   "what": "An accessible electrical circuit that emulates the simplest lattice model with protected edge modes, with experiments that agree with theory. A classroom-level realisation.",
+   "src": "‘Topologically Protected Spatially Localized Modes: An Easy Experimental Realization of the Su–Schrieffer–Heeger Model’, arXiv:2602.02612, submitted 2 Feb 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  }
+ },
+ "ledger": [
+  [
+   "I15-C",
+   "Idea 15 conjecture: the sonic booms of several past re-entries can be recovered from public seismic and infrasound archives within two weeks, some of them on citizen stations",
+   "EST",
+   "none; untested proposal drafted by AI; no data fetched",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I15-N",
+   "No catalogue of re-entry sonic booms across many events was found",
+   "NOVEL",
+   "prior-art web search 2026-12-18 (AI, 1 extended query over news coverage; the original paper was not read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I15-E",
+   "Idea 15 scores: upside 4, novelty 3, data speed 4, solo fit 4; total 15, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I15-S1",
+   "A 2026 Science study reconstructed the Shenzhou-15 module's re-entry track from about 125 seismometers, about 25 miles from the predicted track (Imperial College London news article)",
+   "REPORTED",
+   "university press article fetched once by an automated reader; the journal paper was not read",
+   "REPORTED"
+  ],
+  [
+   "I15-S2",
+   "The same study is given as Science 391, 412 (2026), doi:10.1126/science.adz4676, with 127 seismometers (ScienceDaily); the two accounts differ on the station count",
+   "REPORTED",
+   "search-engine excerpt only",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I15-S3",
+   "At least three large pieces of debris re-enter per day on average (Space.com)",
+   "REPORTED",
+   "search-engine excerpt of a news report only",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I15-S4",
+   "A citizen seismometer with infrasound recorded the OSIRIS-REx capsule return (2024 paper); the maker's blog lists re-entry booms among recordable signals",
+   "REPORTED",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I15-S5",
+   "Prior art for rejected candidates: TAB-AUDIT (arXiv:2603.19712), diversity collapse (arXiv:2604.18005), human study of LLM ideas (arXiv:2409.04109), topolectrical review (arXiv:2502.18563), SSH circuit (arXiv:2602.02612)",
+   "CITE",
+   "each abstract page fetched once by an automated reader (stored copies); no person opened them",
+   "VERIFIED"
+  ]
+ ]
+}

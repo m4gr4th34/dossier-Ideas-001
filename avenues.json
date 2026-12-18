@@ -156,6 +156,18 @@
    ]
   },
   {
+   "name": "Idea 15 · Listening for falling satellites: a census of re-entry sonic booms in public seismic and citizen-sensor data",
+   "thesis": "Conjecture: the sonic booms of spacecraft and rocket stages falling back through the atmosphere can be found, for many re-entries and not only one, in seismic and infrasound recordings that are already public, including those of inexpensive citizen stations. A first census is expected to show how often a falling object is heard and where the method fails. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "imperial2026",
+    "spacecom2026",
+    "pishake2024"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -300,6 +312,12 @@
     "expr": "4 + 2 + 5 + 5",
     "lo": 16,
     "hi": 16
+   },
+   {
+    "label": "Idea 15 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20",
+    "expr": "4 + 3 + 4 + 4",
+    "lo": 15,
+    "hi": 15
    }
   ]
  }
