@@ -37,6 +37,18 @@
    ]
   },
   {
+   "name": "Idea 19 · The scorekeeper: a dated ledger of what theorists predicted before the measurement came in",
+   "thesis": "Conjecture: theory papers publish numbers for quantities nobody has measured yet, the measurements arrive years later, and nobody keeps the score across methods and fields. We conjecture that an AI agent can build that ledger from dated preprints, that it is expected to show which kinds of prediction carry error bars worth believing, and that those track records are a better prior for judging a new idea than any model’s opinion. Scored 17 of 20 by the AI drafter.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "albright2006",
+    "dayabay2012",
+    "kronfeld2005"
+   ]
+  },
+  {
    "name": "Idea 1 · An AI physicist with real photons in the loop",
    "thesis": "Conjecture: an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor and revises its ideas from the measured counts could deliver the first AI-conceived photonic experiment verified on hardware with no human design step. Scored 16 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -402,6 +414,30 @@
     "expr": "2014.25 + 10.63 + 1675 / 365.25",
     "lo": 2029.3,
     "hi": 2029.6
+   },
+   {
+    "label": "Idea 19 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20",
+    "expr": "4 + 3 + 5 + 5",
+    "lo": 17,
+    "hi": 17
+   },
+   {
+    "label": "Idea 19: a measured 0.092 for the doubled angle is about 0.024 for the single angle",
+    "expr": "sin_deg(asin_deg(sqrt(0.092)) / 2) ** 2",
+    "lo": 0.023,
+    "hi": 0.024
+   },
+   {
+    "label": "Idea 19: 0.092 is about six times the 0.015 threshold",
+    "expr": "0.092 / 0.015",
+    "lo": 6.0,
+    "hi": 6.3
+   },
+   {
+    "label": "Idea 19: the two conventions differ by a factor of about four at this angle",
+    "expr": "0.092 / sin_deg(asin_deg(sqrt(0.092)) / 2) ** 2",
+    "lo": 3.8,
+    "hi": 4.0
    }
   ]
  }

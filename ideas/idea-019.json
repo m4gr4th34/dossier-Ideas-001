@@ -1,0 +1,263 @@
+{
+ "n": 19,
+ "name": "The scorekeeper: a dated ledger of what theorists predicted before the measurement came in",
+ "field": "AI for research, calibration; physics",
+ "slot": "Friday 18 December 2026, 05:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "Conjecture: theory papers publish numbers for quantities nobody has measured yet, the measurements arrive years later, and nobody keeps the score across methods and fields. We conjecture that an AI agent can build that ledger from dated preprints, that it is expected to show which kinds of prediction carry error bars worth believing, and that those track records are a better prior for judging a new idea than any model’s opinion. Scored 17 of 20 by the AI drafter.",
+ "summary": "In 2006 two theorists tabulated what 63 published models predicted for a property of neutrinos that had not yet been measured, and noted that about half put it within reach of the coming reactor experiments [[albright2006]]. In 2012 the measurement came in, well above that threshold [[dayabay2012]]. Elsewhere, three lattice calculations were published before experiments confirmed them [[kronfeld2005]]. Cases like these are scattered through the literature, each known to its own subfield. We conjecture that an AI agent can gather them into one dated ledger of prediction, stated range, method and outcome, and that the ledger is expected to give something physics does not have: a calibration curve for theory.",
+ "pitch": [
+  "Physics has an unusual habit. Theorists publish numbers for things nobody has measured, and then, years later, somebody measures them. Each such pair is a finished experiment, not on nature but on the method that made the prediction.",
+  "The ledger has one row per prediction: the quantity, the predicted value and its stated range, the kind of method, the date of the first preprint version, and the value that was later measured. From enough rows come plain answers. How often does the truth land inside the stated range? Which methods are sharp and right, which are sharp and wrong, and which only ever quote ranges too wide to miss?",
+  "Two uses follow. An AI drafter weighing an idea that leans on a theoretical prediction can look up how predictions of that kind have fared, in place of a score it made up. And the rows whose measurements have not arrived yet form a forward list, each with a date on which it will be settled."
+ ],
+ "pitch_punch": "Every prediction that was later measured is a completed experiment on the method that made it. Nobody has collected the results.",
+ "why_now": [
+  "One case is ready to score today. The 2006 survey lists 63 models with their predictions [[albright2006]]; a 2008 update, seen as an excerpt, says most of them fell between one ten-thousandth and 0.04 in the squared sine of the angle, and guessed that five to ten would survive a positive signal [[albright2008]]. The 2012 measurement gave 0.092 in the other common convention, at 5.2 standard deviations [[dayabay2012]], which is about 0.024 in the survey’s units and about six times the threshold the survey had named. The retrospectives found this hour are qualitative: one notes that the large value agrees with models that assume no symmetry at all [[altarelli2012]]. A model-by-model score was not found.",
+  "Subfields keep their own partial tallies. A 2005 talk summarised three lattice calculations of quantities that were unknown or poorly known, with emphasis on their later confirmation [[kronfeld2005]]. These tallies are written by the practitioners of one method and are not set beside the others.",
+  "Reading thousands of papers for structured numbers has become practical: one pipeline turned arXiv full texts into 6,145 structured descriptions of dark-matter models [[dmregistry2026]]. Machine prediction of experimental outcomes already has a benchmark [[sehwag2026]]. What was not found on three searches is the human record: a dated, cross-method ledger of theory predictions scored against later measurements. That is true only to our knowledge."
+ ],
+ "reported": null,
+ "why_punch": "The table of 63 predictions was printed in 2006. The answer arrived in 2012. The marking is still to be done.",
+ "experiment": [
+  "Days 1 to 3: mark the 63. Take each model’s predicted range from the survey and score it against the measured value. Report how many ranges contain it, how wide they were, how each family of models did, and how the 2008 guess of five to ten survivors compares.",
+  "Days 4 to 9: have the agent build a second domain with no ready-made table: the masses of hadrons discovered in the last decade. For each, find preprints whose first version predates the discovery, and extract the predicted mass, its range and the method. Aim for 200 rows and check 40 of them by hand.",
+  "Days 10 to 12: compute the calibration table. For each method, the fraction of stated ranges that contained the truth, and whether a plain average of all predictions would have beaten the best single method.",
+  "Days 13 to 14: open the forward ledger. Thirty published predictions for quantities not yet measured, each with the experiment expected to settle it, sealed and timestamped."
+ ],
+ "exp_punch": "The first three days need one table from one paper and one number from another.",
+ "breakthrough": [
+  "A calibration table for theoretical methods would be new information about physics as a practice: where a quoted uncertainty has meant something and where it has not. It would also be the first prior an AI drafter could cite, when it calls an idea plausible, that is not its own impression.",
+  "The forward ledger is the part that keeps paying. Each measurement that arrives settles rows that were sealed before it, across every method at once, with no possibility of adjusting afterwards."
+ ],
+ "risks": [
+  "Selection. Discovery papers tend to cite the predictions that came close, and wrong ones are revised or forgotten. The search has to be locked to first versions dated before the measurement, and papers that never appeared as preprints will be missed.",
+  "Many predictions carry no stated uncertainty, and some quote ranges that nothing could miss. A scoring rule has to reward being sharp as well as being right, and the choice of rule can tilt the table.",
+  "Prediction and fit blur. Hints often precede the decisive measurement, and models published after a hint are partly tuned to it. A date alone does not separate the two.",
+  "Extraction errors. The two papers used here quote the same angle in two conventions that differ by a factor of about four [[albright2008]] [[dayabay2012]]. A machine reader that confuses them fills the ledger with false misses. Hand checks are required.",
+  "The table may measure habit and not physics: some communities quote ranges and others quote single numbers. Families of models are not all trying to do the same thing.",
+  "The novelty is narrow. Surveys of one quantity exist, practitioners’ tallies exist, and machine-built registers of models exist. What was not found is the cross-method score."
+ ],
+ "open": "that an AI agent can build a dated ledger of theoretical predictions and later measurements, and that calibration by method is expected to be informative, is a conjecture: no row has been scored. It is claim <span class=\"mono\">I19-C</span> in the public ledger. That no dated, cross-method ledger scoring theory predictions against later measurements exists is claim <span class=\"mono\">I19-N</span>, true only to our knowledge after three searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: most predictions turn out to carry no stated range, and there is nothing to calibrate.",
+ "rejected": [
+  "Seven candidates were sketched this hour, five of them about making AI better at research. This one cleared the sprint’s bar. The others were dropped as follows.",
+  "An agent that crosses a catalogue of dated shocks, such as geomagnetic storms, with many public sensor records, finding an effect on some storms and confirming it on later ones. The runner-up, at about 16. Single pairs have been studied: one study found 9 to 17 percent less bird migration during severe space weather [[gulson2023]]. It lost on the burden of testing many pairs at once and on closeness to the previous chapter.",
+  "An audit of a public database of optical constants against the relations that causality imposes. Not found as a database-wide audit; a recent reuse of the same database reports checks for missing and negative values [[solardb2026]], and the database itself is documented [[polyanskiy2024]]. About 16, but with an upside of 3: over a limited range of wavelengths such tests have little power.",
+  "An exam in predicting whether a proposed measurement will see its signal. Taken: a benchmark of 683 expert-curated protocol cases audits physical feasibility [[physdox2026]].",
+  "A searchable database of every curve plotted in the physics literature. Taken in materials science: one open database holds 194,000 curves from over 13,000 publications [[starrydata]].",
+  "A citizen array of low-cost pressure sensors for waves in the atmosphere. Taken: networks of such sensors recording once a second have tracked wave events, among them the wave from the Hunga Tonga eruption [[allen2024]].",
+  "A closed-loop acoustic levitator that explores how levitated particles arrange themselves. Learning-based control of several levitated particles exists [[acoustoreinforce2026]]; as a discovery rig it scores about 15."
+ ],
+ "score_note": "Upside 4: a calibration table for theoretical methods and a standing forward ledger would change how much weight a prediction gets, for people and for machines. Novelty 3: single-quantity surveys, practitioners’ tallies and machine-built model registers exist; the dated cross-method score was not found on three searches. Data speed 5: the first case is one published table and one published number. Solo fit 5: a laptop and public preprints.",
+ "cost": "Nothing is bought. Model usage and the author’s time; the preprints are public.",
+ "numeric": [
+  {
+   "label": "Idea 19: a measured 0.092 for the doubled angle is about 0.024 for the single angle",
+   "expr": "sin_deg(asin_deg(sqrt(0.092)) / 2) ** 2",
+   "lo": 0.023,
+   "hi": 0.024
+  },
+  {
+   "label": "Idea 19: 0.092 is about six times the 0.015 threshold",
+   "expr": "0.092 / 0.015",
+   "lo": 6.0,
+   "hi": 6.3
+  },
+  {
+   "label": "Idea 19: the two conventions differ by a factor of about four at this angle",
+   "expr": "0.092 / sin_deg(asin_deg(sqrt(0.092)) / 2) ** 2",
+   "lo": 3.8,
+   "hi": 4.0
+  }
+ ],
+ "card_cites": [
+  "albright2006",
+  "dayabay2012",
+  "kronfeld2005"
+ ],
+ "cites": {
+  "albright2006": {
+   "chip": "Albright ’06",
+   "who": "Albright and Chen (2006)",
+   "what": "Surveys 63 models of neutrino masses and mixings, published or posted before June 2006, that give numerical predictions for the then-unmeasured reactor angle. About half predict a value of the doubled-angle quantity above roughly 0.015, within reach of the coming reactor experiments, so that about half the models could be ruled out by the result.",
+   "src": "‘Model Predictions for Neutrino Oscillation Parameters’, Physical Review D 74, 113006 (2006), doi:10.1103/PhysRevD.74.113006, arXiv:hep-ph/0608137",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "albright2008": {
+   "chip": "survey update ’08",
+   "who": "Authors not recorded (2008)",
+   "what": "A follow-up to the 2006 survey stating that most of the 63 models predict a squared sine of the angle between one ten-thousandth and 0.04, and that even with a positive signal of the order of five to ten models would survive. Seen only as a search-engine excerpt; the authors’ names were not in the excerpt.",
+   "src": "‘Differentiating Neutrino Models on the Basis of theta-13 and Lepton Flavor Violation’, arXiv:0803.4176",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "dayabay2012": {
+   "chip": "Daya Bay ’12",
+   "who": "Daya Bay Collaboration (2012)",
+   "what": "Reports the disappearance of reactor antineutrinos and measures the doubled-angle quantity as 0.092, with uncertainties of 0.016 statistical and 0.005 systematic, a non-zero value at 5.2 standard deviations.",
+   "src": "‘Observation of electron-antineutrino disappearance at Daya Bay’, Physical Review Letters 108, 171803 (2012), doi:10.1103/PhysRevLett.108.171803, arXiv:1203.1669",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "kronfeld2005": {
+   "chip": "Kronfeld ’05",
+   "who": "Kronfeld, Allison, Aubin et al. (2005)",
+   "what": "Summarises three lattice calculations of quantities that were unknown or poorly known when computed, a decay form factor, a decay constant and the mass of a meson, with emphasis on their later confirmation by experiments. The abstract does not give the confirmation numbers.",
+   "src": "‘Predictions from Lattice QCD’, arXiv:hep-lat/0509169, submitted 28 Sep 2005 (conference talk)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "altarelli2012": {
+   "chip": "Altarelli ’12",
+   "who": "Altarelli, Feruglio, Masina and Merlo (2012)",
+   "what": "Notes that the relatively large measured angle agrees with the predictions of models with no symmetry in the lepton sector, and proposes a variant that fits the data better. Seen only as a search-engine excerpt of the abstract.",
+   "src": "‘Repressing anarchy in neutrino mass textures’, Journal of High Energy Physics 11 (2012) 139, doi:10.1007/JHEP11(2012)139, arXiv:1207.0587",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "dmregistry2026": {
+   "chip": "DarkMatterFM ’26",
+   "who": "Authors not recorded (2026)",
+   "what": "A machine-readable register of dark-matter models extracted from arXiv full texts by a staged language-model pipeline: 6,145 structured model cards, with a reported accuracy study on a sample. Seen only as a search-engine excerpt; the authors’ names were not in the excerpt.",
+   "src": "‘DarkMatterFM-Registry: A Machine-Readable Registry of Dark-Matter Models Extracted from the arXiv Literature’, arXiv:2611.08583",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "sehwag2026": {
+   "chip": "Sehwag ’26",
+   "who": "Sehwag, Lau, Oskouie, Shabihi et al. (2026)",
+   "what": "A benchmark of 405 outcome-prediction tasks from recent empirical studies in physics, biology and chemistry. Models scored 14 to 26% and human experts about 20%; model accuracy stayed near 20% whatever confidence the model stated, while human experts’ accuracy rose from about 5% to about 80% with their confidence. The gap this idea targets: models do not know when their scientific predictions are reliable.",
+   "src": "‘SciPredict: Can LLMs Predict the Outcomes of Scientific Experiments in Natural Sciences?’, arXiv:2604.10718, submitted 12 Apr 2026 (preprint)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "gulson2023": {
+   "chip": "Gulson-Castillo ’23",
+   "who": "Gulson-Castillo, Van Doren, Bui et al. (2023)",
+   "what": "Uses 22 to 23 years of weather-radar and magnetometer records and finds a 9 to 17 percent decrease in the intensity of nocturnal bird migration during severe space weather, after controlling for ordinary weather; the authors call the evidence correlational. Seen only as search-engine excerpts.",
+   "src": "‘Space weather disrupts nocturnal bird migration’, PNAS 120 (42), e2306317120 (2023), doi:10.1073/pnas.2306317120",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "solardb2026": {
+   "chip": "solar database ’26",
+   "who": "Authors not recorded (2026)",
+   "what": "Builds a database of how materials respond to solar radiation from the files of a public optical-constants database, after checking the imported values for missing, infinite and negative entries. Seen only as a search-engine excerpt; the authors’ names were not in the excerpt.",
+   "src": "‘A database of optical and thermal-radiative behaviour of materials under solar radiation’, arXiv:2611.21281",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "polyanskiy2024": {
+   "chip": "Polyanskiy ’24",
+   "who": "Polyanskiy (2024)",
+   "what": "Describes the refractiveindex.info database of optical constants: as of December 2023, 3,135 data records on 605 materials, each a human-readable file, with the collection published openly. The paper does not discuss gaps in coverage.",
+   "src": "‘Refractiveindex.info database of optical constants’, Scientific Data 11, 94 (2024), doi:10.1038/s41597-023-02898-2",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "physdox2026": {
+   "chip": "PhysDox ’26",
+   "who": "Authors not recorded (2026)",
+   "what": "A benchmark for auditing whether experimental protocols are physically feasible, with 683 expert-curated cases and 5,000 further cases across six sensing domains, built around protocols that read fluently but break physical or hardware limits. Seen only as a search-engine excerpt; the authors’ names were not in the excerpt.",
+   "src": "arXiv:2606.05003",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "starrydata": {
+   "chip": "Starrydata",
+   "who": "Starrydata project (dataset record, year not recorded)",
+   "what": "The project’s own description of an open database that collects curves digitised from plots in the literature: 194,000 curves from more than 82,000 samples in over 13,000 publications, mainly on functional inorganic materials. Seen only as a search-engine excerpt of a repository record.",
+   "src": "‘Starrydata: from published plots to shared materials data’, https://mdr.nims.go.jp/datasets/be1aaf76-761d-4b73-8ba4-f958348efade",
+   "kind": "repo",
+   "read": "excerpt"
+  },
+  "allen2024": {
+   "chip": "Allen ’24",
+   "who": "Allen, Yuter, Miller and Tomkins (2024)",
+   "what": "Presents a method for identifying and tracking pressure-wave events in networks of low-cost sensors that record once a second, with examples including the wave from the Hunga Tonga eruption. Seen only as search-engine excerpts.",
+   "src": "‘Objective identification of pressure wave events from networks of 1 Hz, high-precision sensors’, Atmospheric Measurement Techniques 17, 113 (2024)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "acoustoreinforce2026": {
+   "chip": "Wei ’26",
+   "who": "Wei, Christopoulos, Shen et al. (2026)",
+   "what": "A reinforcement-learning path planner that controls the motion of several acoustically levitated particles, tested in real environments. Seen only as a search-engine excerpt.",
+   "src": "‘AcoustoReinforce: Multi-Particle Acoustophoretic Path Planning with Deep Reinforcement Learning’, AAAI 2026, https://ojs.aaai.org/index.php/AAAI/article/view/40217",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I19-C",
+   "Idea 19 conjecture: an AI agent can build a dated ledger of theoretical predictions and later measurements, and calibration by method is expected to be informative",
+   "EST",
+   "none; untested proposal drafted by AI; no row scored",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I19-N",
+   "No dated, cross-method ledger scoring theory predictions against later measurements was found",
+   "NOVEL",
+   "prior-art web search 2026-12-18 (AI, 3 queries, plus abstracts)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I19-E",
+   "Idea 19 scores: upside 4, novelty 3, data speed 5, solo fit 5; total 17",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I19-S1",
+   "A 2006 survey lists 63 models with numerical predictions for the reactor angle, about half above roughly 0.015 in the doubled-angle quantity (Albright and Chen, PRD 74, 113006); the 2012 measurement gave 0.092 with uncertainties 0.016 and 0.005 at 5.2 standard deviations (Daya Bay, PRL 108, 171803); three lattice calculations were summarised with emphasis on later confirmation (Kronfeld et al., arXiv:hep-lat/0509169)",
+   "CITE",
+   "each abstract page fetched once by an automated reader (stored copies); no person opened them",
+   "VERIFIED"
+  ],
+  [
+   "I19-S2",
+   "Most of the 63 models fell between 0.0001 and 0.04 in the squared sine, and five to ten were expected to survive a positive signal (arXiv:0803.4176); the large value agrees with models of no symmetry (JHEP 11 (2012) 139); a language-model pipeline produced 6,145 dark-matter model cards (arXiv:2611.08583)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I19-S3",
+   "SciPredict is a benchmark for machine prediction of experimental outcomes (arXiv:2604.10718)",
+   "CITE",
+   "abstract page fetched once by an automated reader, 2026-12-17 (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I19-S4",
+   "Prior art for rejected candidates: bird migration and space weather (PNAS 120, e2306317120); checks on an optical database (arXiv:2611.21281); feasibility benchmark (arXiv:2606.05003); 194,000 digitised curves (Starrydata record); pressure-sensor networks (AMT 17, 113); control of levitated particles (AAAI 2026)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I19-S5",
+   "A public database of optical constants held 3,135 records on 605 materials as of December 2023 (Polyanskiy, Scientific Data 11, 94, 2024)",
+   "CITE",
+   "the first third of the open-access article fetched once by an automated reader on 2026-12-17 (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I19-N1",
+   "0.092 for the doubled angle is about 0.024 for the single angle; 0.092 / 0.015 is about 6; the two conventions differ by a factor of about 4 at this angle",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ]
+ ]
+}

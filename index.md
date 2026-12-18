@@ -13,6 +13,7 @@ An Open Dossier · **Ideas-001**
 | Idea 8 · Comment and Reply: published physics disputes as an exam for AI referees | Conjecture: the Comments that physicists publish against specific papers, and the authors’ Replies, form an expert-written exam for AI referees that renews itself every month. A model shown only the criticised paper is expected to recover the published objection for a measurable fraction of Comments, and that fraction is expected to differ between Comments written before and after the model’s training cutoff. Scored 17 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | apscomments, son2025, huang2026 |
 | Idea 13 · The kitchen loop: does real experimental feedback teach a model what it does not know? | Conjecture: a language model that states sealed numerical predictions for simple tabletop experiments, and is then shown the measured results of thirty of them, is expected to become better calibrated about the next ones than the same model shown no results. The experiments are fluid and soft-matter measurements made with household materials and a phone camera, about three a day. Scored 17 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | sehwag2026, feng2025, qian2026 |
 | Idea 18 · Nature keeps running the experiment: re-testing published anomalies on the data that arrived after they were published | Conjecture: when a published anomaly was found in a public data stream that is still flowing, the cleanest experiment is to freeze the published test and run it only on the data that arrived afterwards. We conjecture that an AI agent can keep a register of such claims, each with the date on which enough new data will exist, and run each test when its date comes. The first target is a 2023 claim that cosmic-ray rates foreshadow earthquakes. Scored 17 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | homola2023, mclean2016, kohler2026 |
+| Idea 19 · The scorekeeper: a dated ledger of what theorists predicted before the measurement came in | Conjecture: theory papers publish numbers for quantities nobody has measured yet, the measurements arrive years later, and nobody keeps the score across methods and fields. We conjecture that an AI agent can build that ledger from dated preprints, that it is expected to show which kinds of prediction carry error bars worth believing, and that those track records are a better prior for judging a new idea than any model’s opinion. Scored 17 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | albright2006, dayabay2012, kronfeld2005 |
 | Idea 1 · An AI physicist with real photons in the loop | Conjecture: an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor and revises its ideas from the measured counts could deliver the first AI-conceived photonic experiment verified on hardware with no human design step. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | arlt2025, quandela2026, dalyac2026 |
 | Idea 5 · Graded by the sky: a fresh data release as a blind exam for AI hypotheses | Conjecture: a large data release that postdates a model’s training can serve as a blind exam for its scientific judgment. The model writes falsifiable statements about the new data with a probability on each, a script tests them against the archive, and the result is a calibration curve graded by measurements instead of by papers or by other models. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | sehwag2026, agarwal2025, gaiadr4 |
 | Idea 6 · Problems with a referee built in: agents on open bounds in quantum communication | Conjecture: a physicist can write down open problems from his own subfield in a form a program can check, set in advance what improvement would matter, and let autonomous agents attack them, and some of the runs will return verified results that are new. A week-old benchmark reports this working on 30 of 41 open physics problems. The method is not new; the choice of problems and the expert’s bar are. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | chen2026, kanitschar2024 |
@@ -66,8 +67,12 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 18: April 2014 plus 10.63 years falls in late 2024
 - [PASS] Idea 18: from late 2024 to mid-December 2026 is roughly 150 five-day steps
 - [PASS] Idea 18: a 1675-day window opening in late 2024 closes in the middle of 2029
+- [PASS] Idea 19 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
+- [PASS] Idea 19: a measured 0.092 for the doubled angle is about 0.024 for the single angle
+- [PASS] Idea 19: 0.092 is about six times the 0.015 threshold
+- [PASS] Idea 19: the two conventions differ by a factor of about four at this angle
 
-**TOTAL: 33 checks · 33 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 37 checks · 37 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -93,7 +98,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 18 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 19 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -239,6 +244,14 @@ Some published discoveries are patterns in a data stream that never stopped: ear
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 18 is a proposal that nobody has tried. Its feasibility is claim `I18-C` in the public ledger, its novelty claim `I18-N` and its scores claim `I18-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
+### Idea 19 — The scorekeeper: a dated ledger of what theorists predicted before the measurement came in
+
+In 2006 two theorists tabulated what 63 published models predicted for a property of neutrinos that had not yet been measured, and noted that about half put it within reach of the coming reactor experiments [Albright ’06]. In 2012 the measurement came in, well above that threshold [Daya Bay ’12]. Elsewhere, three lattice calculations were published before experiments confirmed them [Kronfeld ’05]. Cases like these are scattered through the literature, each known to its own subfield. We conjecture that an AI agent can gather them into one dated ledger of prediction, stated range, method and outcome, and that the ledger is expected to give something physics does not have: a calibration curve for theory.
+
+`AI for research, calibration; physics · proposed Friday 18 December 2026, 05:00 PT · scores: upside 4, novelty 3, data speed 5, solo fit 5; total 17 of 20 · full chapter: idea-019.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 19 is a proposal that nobody has tried. Its feasibility is claim `I19-C` in the public ledger, its novelty claim `I19-N` and its scores claim `I19-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 HOW FAR TO TRUST THIS
@@ -346,3 +359,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **McLean ’16** — McLean and Pontiff (2016). Compares the returns of published stock-market anomalies inside the original sample, after the sample ends and after publication, and finds that returns decline after publication, by more than a third on average across 97 anomalies as a later paper describes it. Seen only as search-engine excerpts of an earlier draft and of a later paper’s description. *‘Does Academic Research Destroy Stock Return Predictability?’, Journal of Finance (2016); draft at http://ssrn.com/abstract=2156623*
 
 - **Kohler ’26** — Kohler, Zollikofer, Einsiedler et al. (2026). Has AI agents reproduce results from 48 social-science papers by writing the analysis from the paper’s description, and finds that agents largely recover the published results, with failures traced both to agent errors and to steps the papers leave unstated. Seen only as a search-engine excerpt. *‘Read the Paper, Write the Code: Agentic Reproduction of Social-Science Results’, arXiv:2604.21965*
+
+- **Albright ’06** — Albright and Chen (2006). Surveys 63 models of neutrino masses and mixings, published or posted before June 2006, that give numerical predictions for the then-unmeasured reactor angle. About half predict a value of the doubled-angle quantity above roughly 0.015, within reach of the coming reactor experiments, so that about half the models could be ruled out by the result. *‘Model Predictions for Neutrino Oscillation Parameters’, Physical Review D 74, 113006 (2006), doi:10.1103/PhysRevD.74.113006, arXiv:hep-ph/0608137*
+
+- **Daya Bay ’12** — Daya Bay Collaboration (2012). Reports the disappearance of reactor antineutrinos and measures the doubled-angle quantity as 0.092, with uncertainties of 0.016 statistical and 0.005 systematic, a non-zero value at 5.2 standard deviations. *‘Observation of electron-antineutrino disappearance at Daya Bay’, Physical Review Letters 108, 171803 (2012), doi:10.1103/PhysRevLett.108.171803, arXiv:1203.1669*
+
+- **Kronfeld ’05** — Kronfeld, Allison, Aubin et al. (2005). Summarises three lattice calculations of quantities that were unknown or poorly known when computed, a decay form factor, a decay constant and the mass of a meson, with emphasis on their later confirmation by experiments. The abstract does not give the confirmation numbers. *‘Predictions from Lattice QCD’, arXiv:hep-lat/0509169, submitted 28 Sep 2005 (conference talk)*
