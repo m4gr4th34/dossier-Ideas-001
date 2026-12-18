@@ -8,7 +8,7 @@ active: index.html
 THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 <!--/slot:landscape_kicker-->
 <!--slot:landscape_lede-->
-27 ideas so far, ranked by total score. Every card is this dossier’s own conjecture and wears the same label, OPEN-UNVERIFIED: nobody has tried any of them. The score in each card is the AI drafter’s judgment. <span class="mono">The console below recomputes each total from its four parts.</span>
+28 ideas so far, ranked by total score. Every card is this dossier’s own conjecture and wears the same label, OPEN-UNVERIFIED: nobody has tried any of them. The score in each card is the AI drafter’s judgment. <span class="mono">The console below recomputes each total from its four parts.</span>
 <!--/slot:landscape_lede-->
 <!--slot:body-->
 <p class="abstract"><b>Chapter 1 — the list. Working draft, produced by an AI system and not yet reviewed by the author.</b> For 72 hours, starting on 17 December 2026, an AI system proposes one research idea an hour: an experiment, a theory project or a product, from any discipline. Each idea has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. This chapter is the list, and every idea also has a chapter of its own. Each idea is a conjecture that nobody has tried, and is labelled OPEN-UNVERIFIED. What other people have published is cited. What only a seller or a press office says is marked REPORTED. The scores are the drafter’s judgments. A script recomputes the arithmetic on this page each time it changes; it checks the sums, not the inputs. <b>Don't trust this paper — run it.</b></p>
@@ -45,7 +45,7 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 
 <h2><span class="num">03</span>THE IDEAS SO FAR</h2>
 
-<p>There are 27 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.</p>
+<p>There are 28 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.</p>
 
 <h3>Idea 1 — An AI physicist with real photons in the loop</h3>
 
@@ -315,6 +315,16 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 
 <div class="openclaim">
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> Idea 27 is a proposal that nobody has tried. Its feasibility is claim <span class="mono">I27-C</span> in the public ledger, its novelty claim <span class="mono">I27-N</span> and its scores claim <span class="mono">I27-E</span>. <b>The first person to confirm or refute one of them gets named credit in the next version.</b>
+</div>
+
+<h3>Idea 28 — Snow, timed: a ten-dollar lidar chip as a probe of snow density and grain size</h3>
+
+<p>Light that enters snow scatters from grain to grain and leaks back out over a few billionths of a second. A 2024 study showed that the shape of that delayed glow carries the snow’s density and grain size, and recovered both from measurements with a laboratory photon-counting lidar, at the price of 40 minutes to several hours per sample <button class="cite" data-c="henley2024">Henley ’24</button>. Its authors point to a portable field instrument as the next step and note that components like those in a recent phone could make it feasible <button class="cite" data-c="henley2024">Henley ’24</button>. Meanwhile computer-vision researchers have been reading raw photon-timing histograms out of a proximity sensor that retails for ten dollars <button class="cite" data-c="mu2024">Mu ’24</button>, and others have used a chip of the same family to tell plastics apart by the light scattered beneath their surface <button class="cite" data-c="plastics2023">plastics study ’23</button>. Nobody was found to have pointed one at snow.</p>
+
+<p><span class="mono">Optics and snow physics; low-cost photon counting · proposed Friday 18 December 2026, 14:00 PT · scores: upside 4, novelty 3, data speed 4, solo fit 5; total 16 of 20 · full chapter: idea-028.html</span></p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> Idea 28 is a proposal that nobody has tried. Its feasibility is claim <span class="mono">I28-C</span> in the public ledger, its novelty claim <span class="mono">I28-N</span> and its scores claim <span class="mono">I28-E</span>. <b>The first person to confirm or refute one of them gets named credit in the next version.</b>
 </div>
 
 <p class="punch">Every entry above is a bet. The first experiment is how each one gets settled.</p>
@@ -705,6 +715,21 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
   "who": "Fu and Schneider (2020)",
   "what": "Analyses the ten articles suggested to be affected by a glitch in a set of scripts for calculating chemical shifts, whose output depended on the operating system’s default file sorting; a news headline had suggested errors in more than 100 studies. Six of the ten were not affected; four used the affected values in support of their findings and could be significantly affected, depending on whether one script was run on a particular operating system, which the papers do not say. The authors state that no auditing process is available to check whether a citing paper’s findings depend on invalid knowledge.",
   "src": "‘Towards Knowledge Maintenance in Scientific Digital Libraries with the Keystone Framework’, ACM/IEEE Joint Conference on Digital Libraries 2020"
+ },
+ "henley2024": {
+  "who": "Henley, Hollmann, Meyer and Raskar (2024)",
+  "what": "Introduces a model of the time-dependent reflectance of dry snow as a function of density, grain radius and black carbon content, and retrieves these from photon-counting lidar measurements at 640 and 905 nanometres with 16 picosecond bins and source-detector separations of about 4 to 10 centimetres. Density estimates were nearly linear against ground truth but biased low; grain size was roughly one to one with one outlier; integration took about 40 minutes to several hours per sample. The authors propose a portable field instrument, note that components like those in a recent phone could make it feasible, and mention remote retrieval of snow water equivalent.",
+  "src": "‘Measurement of Snowpack Density, Grain Size, and Black Carbon Concentration Using Time-domain Diffuse Optics’, arXiv:2310.20068; published in the Journal of Glaciology in 2024 according to a search-engine excerpt"
+ },
+ "mu2024": {
+  "who": "Mu, Sifferman, Jungerman, Li, Han, Gleicher, Gupta and Li (2024)",
+  "what": "Reconstructs three-dimensional objects from the transient histograms of a proximity sensor that retails for ten US dollars. The sensor has 216 single-photon detectors pooled into three-by-three zones, returns one timing histogram per zone, and records a reference histogram of its laser pulse with each measurement; its on-board pile-up correction cannot be disabled. The page read does not give the sensor’s timing bin size.",
+  "src": "‘Towards 3D Vision with Low-Cost Single-Photon Cameras’, arXiv:2403.17801"
+ },
+ "plastics2023": {
+  "who": "Authors not captured in the excerpt (2023)",
+  "what": "Classifies five types of plastic without contact using an inexpensive direct time-of-flight sensor designed for consumer electronics, fitting its histogram data to a physics-based model that separates surface scattering from subsurface scattering. Seen only as search-engine excerpts.",
+  "src": "‘Plastic Classification Using Optical Parameter Features Measured with the TMF8801 Direct Time-of-Flight Depth Sensor’, PubMed Central PMC10051388"
  }
 }
 </script>
@@ -720,7 +745,7 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 </div>
 
 <footer>
-  <b>About this edition:</b> this page is Chapter 1 of the dossier, the list, in self-explaining form — the idea <a href="#landscape">landscape</a> and the consistency console up top, the narrative below. Each idea is a chapter on its own page: <a href="idea-001.html">Idea 1</a> &nbsp;·&nbsp; <a href="idea-002.html">Idea 2</a> &nbsp;·&nbsp; <a href="idea-003.html">Idea 3</a> &nbsp;·&nbsp; <a href="idea-004.html">Idea 4</a> &nbsp;·&nbsp; <a href="idea-005.html">Idea 5</a> &nbsp;·&nbsp; <a href="idea-006.html">Idea 6</a> &nbsp;·&nbsp; <a href="idea-007.html">Idea 7</a> &nbsp;·&nbsp; <a href="idea-008.html">Idea 8</a> &nbsp;·&nbsp; <a href="idea-009.html">Idea 9</a> &nbsp;·&nbsp; <a href="idea-010.html">Idea 10</a> &nbsp;·&nbsp; <a href="idea-011.html">Idea 11</a> &nbsp;·&nbsp; <a href="idea-012.html">Idea 12</a> &nbsp;·&nbsp; <a href="idea-013.html">Idea 13</a> &nbsp;·&nbsp; <a href="idea-014.html">Idea 14</a> &nbsp;·&nbsp; <a href="idea-015.html">Idea 15</a> &nbsp;·&nbsp; <a href="idea-016.html">Idea 16</a> &nbsp;·&nbsp; <a href="idea-017.html">Idea 17</a> &nbsp;·&nbsp; <a href="idea-018.html">Idea 18</a> &nbsp;·&nbsp; <a href="idea-019.html">Idea 19</a> &nbsp;·&nbsp; <a href="idea-020.html">Idea 20</a> &nbsp;·&nbsp; <a href="idea-021.html">Idea 21</a> &nbsp;·&nbsp; <a href="idea-022.html">Idea 22</a> &nbsp;·&nbsp; <a href="idea-023.html">Idea 23</a> &nbsp;·&nbsp; <a href="idea-024.html">Idea 24</a> &nbsp;·&nbsp; <a href="idea-025.html">Idea 25</a> &nbsp;·&nbsp; <a href="idea-026.html">Idea 26</a> &nbsp;·&nbsp; <a href="idea-027.html">Idea 27</a>. All chapters are listed <a href="lineage.html">here</a>. The <a href="dossier.html">audit trail</a> says how each source was read and what has not been reviewed. The pages are living: none is sealed and none carries a DOI.
+  <b>About this edition:</b> this page is Chapter 1 of the dossier, the list, in self-explaining form — the idea <a href="#landscape">landscape</a> and the consistency console up top, the narrative below. Each idea is a chapter on its own page: <a href="idea-001.html">Idea 1</a> &nbsp;·&nbsp; <a href="idea-002.html">Idea 2</a> &nbsp;·&nbsp; <a href="idea-003.html">Idea 3</a> &nbsp;·&nbsp; <a href="idea-004.html">Idea 4</a> &nbsp;·&nbsp; <a href="idea-005.html">Idea 5</a> &nbsp;·&nbsp; <a href="idea-006.html">Idea 6</a> &nbsp;·&nbsp; <a href="idea-007.html">Idea 7</a> &nbsp;·&nbsp; <a href="idea-008.html">Idea 8</a> &nbsp;·&nbsp; <a href="idea-009.html">Idea 9</a> &nbsp;·&nbsp; <a href="idea-010.html">Idea 10</a> &nbsp;·&nbsp; <a href="idea-011.html">Idea 11</a> &nbsp;·&nbsp; <a href="idea-012.html">Idea 12</a> &nbsp;·&nbsp; <a href="idea-013.html">Idea 13</a> &nbsp;·&nbsp; <a href="idea-014.html">Idea 14</a> &nbsp;·&nbsp; <a href="idea-015.html">Idea 15</a> &nbsp;·&nbsp; <a href="idea-016.html">Idea 16</a> &nbsp;·&nbsp; <a href="idea-017.html">Idea 17</a> &nbsp;·&nbsp; <a href="idea-018.html">Idea 18</a> &nbsp;·&nbsp; <a href="idea-019.html">Idea 19</a> &nbsp;·&nbsp; <a href="idea-020.html">Idea 20</a> &nbsp;·&nbsp; <a href="idea-021.html">Idea 21</a> &nbsp;·&nbsp; <a href="idea-022.html">Idea 22</a> &nbsp;·&nbsp; <a href="idea-023.html">Idea 23</a> &nbsp;·&nbsp; <a href="idea-024.html">Idea 24</a> &nbsp;·&nbsp; <a href="idea-025.html">Idea 25</a> &nbsp;·&nbsp; <a href="idea-026.html">Idea 26</a> &nbsp;·&nbsp; <a href="idea-027.html">Idea 27</a> &nbsp;·&nbsp; <a href="idea-028.html">Idea 28</a>. All chapters are listed <a href="lineage.html">here</a>. The <a href="dossier.html">audit trail</a> says how each source was read and what has not been reviewed. The pages are living: none is sealed and none carries a DOI.
   <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. No idea here has been tried. · every verification label is true</span>
 </footer>
 

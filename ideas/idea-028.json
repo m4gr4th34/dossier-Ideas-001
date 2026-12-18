@@ -1,0 +1,234 @@
+{
+ "n": 28,
+ "name": "Snow, timed: a ten-dollar lidar chip as a probe of snow density and grain size",
+ "field": "Optics and snow physics; low-cost photon counting",
+ "slot": "Friday 18 December 2026, 14:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 4,
+  "solo": 5
+ },
+ "thesis": "Conjecture: a laboratory method reads the density and grain size of snow from how long laser light lingers inside it, using photon-counting equipment that fills a bench. The proximity sensors sold for phones are photon counters too, and one of them retails for about ten dollars. We conjecture that such a chip, held just above the snow, is expected to resolve enough of the lingering light to estimate density, and possibly grain size. Scored 16 of 20 by the AI drafter.",
+ "summary": "Light that enters snow scatters from grain to grain and leaks back out over a few billionths of a second. A 2024 study showed that the shape of that delayed glow carries the snow’s density and grain size, and recovered both from measurements with a laboratory photon-counting lidar, at the price of 40 minutes to several hours per sample [[henley2024]]. Its authors point to a portable field instrument as the next step and note that components like those in a recent phone could make it feasible [[henley2024]]. Meanwhile computer-vision researchers have been reading raw photon-timing histograms out of a proximity sensor that retails for ten dollars [[mu2024]], and others have used a chip of the same family to tell plastics apart by the light scattered beneath their surface [[plastics2023]]. Nobody was found to have pointed one at snow.",
+ "pitch": [
+  "Snow is not white the way paint is white. Light goes in, bounces between ice grains thousands of times, and comes back out late. How late depends on how tightly the snow is packed and how big the grains are.",
+  "Those two numbers matter. Density turns a snow depth into an amount of water. Grain size governs how much sunlight the snow absorbs, and how it bonds. Today they are measured by digging a pit and weighing samples, or with instruments that cost as much as a car.",
+  "The lidar chip that helps a phone focus its camera fires a brief laser pulse and times individual returning photons. That is the same measurement, in a part smaller than a fingernail. The proposal is to hold one just above the snow, read out its raw timing data, and see how much of the delayed glow it can resolve."
+ ],
+ "pitch_punch": "The laboratory proved the physics. The phone industry built the detector. Nobody has introduced them.",
+ "why_now": [
+  "The physics is demonstrated. A model predicts the time-dependent reflectance of dry snow from its density, grain radius and soot content, and a lidar built from laboratory photon-counting parts recovered them from measurements at two wavelengths. Density came out nearly linear against ground truth, though biased low; grain size roughly one to one with an outlier. Integration took from about 40 minutes to several hours per sample [[henley2024]]. An earlier field study had measured the scattering and absorption of glacier ice separately with a photon-counting lidar [[allgaier2022]].",
+  "The authors name the next step themselves: a rugged, portable instrument, with the remark that components like those in a recent phone could make it feasible, and a detector placed closer to the surface for faster collection [[henley2024]].",
+  "The cheap detector is ready. One proximity sensor used in research retails for ten dollars, pools 216 single-photon detectors into nine zones, returns a timing histogram for each, and records the shape of its own laser pulse with every measurement [[mu2024]]. Its maker describes the family as built on single-photon detectors with histogram output and a 940 nanometre laser [[amspage]]. Such chips have already been used to classify materials by subsurface scattering [[plastics2023]] [[callenberg2021]]. On two searches, no use of one on snow was found. That is true only to our knowledge."
+ ],
+ "reported": "<b>Reported by the seller, seen only as a search-engine excerpt.</b> The description of the sensor family, its laser wavelength and its histogram output comes from the manufacturer’s product page. Ordinary explanation to keep in view: a product page describes a part built for measuring distance, and nothing on it speaks to timing light inside a scattering material; the timing resolution that matters here was not read from any source.",
+ "why_punch": "Hours per sample on a laboratory bench; a phone part that does the same kind of counting for ten dollars.",
+ "experiment": [
+  "Days 1 to 3: buy the sensor on a breakout board and a microcontroller. Read out the raw and reference histograms. Point it at a black card and a white card to learn the shape of its own pulse and its internal stray light.",
+  "Days 4 to 7: make test snow at home: shaved ice, crushed ice sieved to different grain sizes, each packed to several densities and weighed in a known volume. Hold the sensor a centimetre or two above the surface in the dark, with a small baffle between laser and detector, and record the histograms.",
+  "Days 8 to 11: fit the tail of each histogram. Plot the decay of the late light against the weighed density, and the early shape against grain size measured from close-up photographs.",
+  "Days 12 to 14: if there is real snow within reach, repeat on it, with a density sample weighed on the spot. Publish the data, the code and the baffle design either way."
+ ],
+ "exp_punch": "One chip, a freezer, a kitchen scale: does the tail of the histogram follow the density?",
+ "breakthrough": [
+  "If the tail tracks density, one ten-dollar part mounted over a snowfield is expected to give both depth, which is what it was built to measure, and density. Depth times density is the amount of water in the snowpack, the figure that water managers and avalanche forecasters want, from a part cheap enough to scatter by the hundred.",
+  "Grain size would be a second prize, and the same trick is expected to carry to other pale, grainy materials: powders, foams, paper, soil crusts."
+ ],
+ "risks": [
+  "Timing. The laboratory system used 16 picosecond bins and laser pulses under 90 picoseconds [[henley2024]]. The chip’s pulse and bins are expected to be many times coarser; its exact figures were not read. The whole signal may fit in a few bins.",
+  "Geometry. The laboratory put the laser spot and the detector’s view 4 to 10 centimetres apart [[henley2024]]. On the chip they are millimetres apart, so the prompt reflection from the surface is expected to swamp the delayed light, and the chip’s built-in correction for detector saturation cannot be switched off [[mu2024]].",
+  "One colour. With a single wavelength, soot cannot be measured, and density and grain size may not separate. A density reading alone is the realistic first goal.",
+  "Wet snow. The model assumes dry, deep, uniform snow [[henley2024]]. Snow near melting, common in mild winters, is outside it.",
+  "Home-made snow is not snow. Shaved ice has odd grain shapes, and a kitchen scale and close-up photographs are crude ground truth.",
+  "The next step was named in print in 2024. Someone may have taken it; novelty rests on two searches."
+ ],
+ "open": "that a ten-dollar photon-counting proximity sensor can resolve enough of the delayed light from snow to estimate its density is a conjecture: nothing has been built or measured. It is claim <span class=\"mono\">I28-C</span> in the public ledger. That no such chip has been used on snow is claim <span class=\"mono\">I28-N</span>, true only to our knowledge after two searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the surface flash drowns the glow, and the chip cannot tell snow from a white card.",
+ "rejected": [
+  "Six candidates were sketched this hour, three of them about making AI better at research. None of those three won: two were taken and one had too little upside. The winner is a physics experiment that cleared the sprint’s bar with the lowest total that does. The others were dropped as follows.",
+  "The same chip pointed at living tissue, as a cheap blood-oxygen or muscle monitor. Dropped: the drafter’s own rough estimate, not checked against a source, is that water absorbs the chip’s wavelength strongly enough to cut the delayed light too short to time, and a pulse oximeter built on photon-timing histograms has been described [[tofoximeter2021]].",
+  "Confirmed errors in free textbooks as an exam for AI error-finders. About 16, but with an upside of 3. One publisher’s reader-reported corrections are reviewed by subject experts [[openstaxhelp]], and the nearest benchmark uses errors inserted by a model [[flaws2025]]. It lost on upside: the errors are in introductory material.",
+  "Open referee reports in physics, including those on rejected papers, as an exam for AI referees. Taken: a dataset already gathers more than 36,000 papers and 89,000 reviews from two open-review sites, one of them a physics publisher [[orb2023]], and another covers multi-round review at a multidisciplinary journal [[firstpass2026]].",
+  "Research directions that were set aside for a stated reason, checked for whether the reason still holds. Taken or close: a preprint mines articles for statements that part of the work was not done and the obstacle named [[parked2026]].",
+  "A home-built nuclear magnetic resonance set in the Earth’s field for water in leaves, wood or snow. Taken: leaf water has been tracked by proton relaxometry at fields below the Earth’s [[fabricant2024]]."
+ ],
+ "score_note": "Upside 4: depth and density from one cheap part would give the water content of a snowpack at a cost that allows dense networks. Novelty 3: the method is published and its authors pointed at phone-class parts; doing it with one was not found on two searches. Data speed 4: parts arrive in days and a freezer supplies samples, but it is a build, and real snow depends on the weather. Solo fit 5: the author’s own trade is photon timing, and the parts cost tens of dollars.",
+ "cost": "A sensor breakout board, a microcontroller and a kitchen scale: tens of dollars. The ten-dollar figure is for the bare chip as reported in a research paper; board prices were not checked.",
+ "card_cites": [
+  "henley2024",
+  "mu2024",
+  "plastics2023"
+ ],
+ "cites": {
+  "henley2024": {
+   "chip": "Henley ’24",
+   "who": "Henley, Hollmann, Meyer and Raskar (2024)",
+   "what": "Introduces a model of the time-dependent reflectance of dry snow as a function of density, grain radius and black carbon content, and retrieves these from photon-counting lidar measurements at 640 and 905 nanometres with 16 picosecond bins and source-detector separations of about 4 to 10 centimetres. Density estimates were nearly linear against ground truth but biased low; grain size was roughly one to one with one outlier; integration took about 40 minutes to several hours per sample. The authors propose a portable field instrument, note that components like those in a recent phone could make it feasible, and mention remote retrieval of snow water equivalent.",
+   "src": "‘Measurement of Snowpack Density, Grain Size, and Black Carbon Concentration Using Time-domain Diffuse Optics’, arXiv:2310.20068; published in the Journal of Glaciology in 2024 according to a search-engine excerpt",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "mu2024": {
+   "chip": "Mu ’24",
+   "who": "Mu, Sifferman, Jungerman, Li, Han, Gleicher, Gupta and Li (2024)",
+   "what": "Reconstructs three-dimensional objects from the transient histograms of a proximity sensor that retails for ten US dollars. The sensor has 216 single-photon detectors pooled into three-by-three zones, returns one timing histogram per zone, and records a reference histogram of its laser pulse with each measurement; its on-board pile-up correction cannot be disabled. The page read does not give the sensor’s timing bin size.",
+   "src": "‘Towards 3D Vision with Low-Cost Single-Photon Cameras’, arXiv:2403.17801",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "plastics2023": {
+   "chip": "plastics study ’23",
+   "who": "Authors not captured in the excerpt (2023)",
+   "what": "Classifies five types of plastic without contact using an inexpensive direct time-of-flight sensor designed for consumer electronics, fitting its histogram data to a physics-based model that separates surface scattering from subsurface scattering. Seen only as search-engine excerpts.",
+   "src": "‘Plastic Classification Using Optical Parameter Features Measured with the TMF8801 Direct Time-of-Flight Depth Sensor’, PubMed Central PMC10051388",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "allgaier2022": {
+   "chip": "Allgaier ’22",
+   "who": "Allgaier, Cooper, Carlson, Cooley, Ryan and Smith (2022)",
+   "what": "Demonstrates a technique based on the diffuse propagation of nanosecond laser pulses in near-surface glacier ice that measures the scattering and absorption coefficients independently, using a photon-counting detector. Seen only as search-engine excerpts of the abstract.",
+   "src": "‘Direct measurement of optical properties of glacier ice using a photon-counting diffuse LiDAR’, Journal of Glaciology (2022); arXiv:2201.07897",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "callenberg2021": {
+   "chip": "Callenberg ’21",
+   "who": "Callenberg and co-authors (2021)",
+   "what": "Modifies an evaluation platform for a commodity single-photon proximity sensor to unlock time-of-flight histograms, and demonstrates range imaging, material classification and tracking around a corner with it. Seen only as search-engine excerpts; the first author’s name comes from a later survey’s excerpt.",
+   "src": "‘Low-Cost SPAD Sensing for Non-Line-Of-Sight Tracking, Material Classification and Depth Imaging’, https://light.cs.princeton.edu/wp-content/uploads/2021/06/CheapSPAD.pdf",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "amspage": {
+   "chip": "ams product page",
+   "who": "ams OSRAM (seller’s product page, undated)",
+   "what": "The manufacturer’s description of a multi-zone direct time-of-flight sensor in a single package with its laser, based on single-photon detectors, a time-to-digital converter and histogram technology, with a stated range of five metres. Seen only as a search-engine excerpt.",
+   "src": "https://ams-osram.com/products/sensors/direct-time-of-flight-sensors-dtof/ams-tmf8828-configurable-8x8-multi-zone-time-of-flight-sensor",
+   "kind": "vendor",
+   "read": "excerpt"
+  },
+  "tofoximeter2021": {
+   "chip": "ToF pulse oximeter ’21",
+   "who": "Authors not captured in the excerpt (2021)",
+   "what": "Describes a prototype pulse oximeter that measures photon intensity and mean arrival time through tissue with a single-photon detector board and pulsed laser sources, one of them low-cost. Seen only as a search-engine excerpt.",
+   "src": "‘A pulse oximeter based on Time-of-Flight histograms’, arXiv:2102.13054",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "openstaxhelp": {
+   "chip": "OpenStax help page",
+   "who": "OpenStax (publisher’s help page, undated)",
+   "what": "The publisher’s account of its errata process: corrections suggested by users are sent to subject matter experts for review and implemented in the online textbooks twice a year; past suggestions can be reviewed through an errata tool. Seen only as a search-engine excerpt.",
+   "src": "‘Errata correction process’, https://help.openstax.org/s/article/Errata-correction-process",
+   "kind": "agency",
+   "read": "excerpt"
+  },
+  "flaws2025": {
+   "chip": "FLAWS ’25",
+   "who": "Xi, Rao, Payan and Shah (2025)",
+   "what": "A benchmark of 713 paper-error pairs, built by having language models insert claim-invalidating errors into peer-reviewed papers, to test whether models can identify and localise them. Seen only as search-engine excerpts.",
+   "src": "‘FLAWS: A Benchmark for Error Identification and Localization in Scientific Papers’, arXiv:2511.21843",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "orb2023": {
+   "chip": "ORB ’23",
+   "who": "Szumega, Bougueroua, Gkotse, Jouvelot and Ravotti (2023)",
+   "what": "A dataset of more than 36,000 scientific papers with more than 89,000 reviews and final decisions, gathered from two open-review websites, one of them a physics publisher. Seen only as search-engine excerpts.",
+   "src": "‘The Open Review-Based (ORB) dataset: Towards Automatic Assessment of Scientific Papers and Experiment Proposals in High-Energy Physics’, arXiv:2312.04576",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "firstpass2026": {
+   "chip": "FIRSTPASS ’26",
+   "who": "Singh, Luitel, Singh and Durkee (2026)",
+   "what": "A peer-review dataset of 3,668 records with complete multi-round editorial dialogues from one multidisciplinary journal’s transparent peer review, spanning biology, chemistry, neuroscience, physics and earth science. Seen only as a search-engine excerpt.",
+   "src": "‘FIRSTPASS: A Multi-Domain, Multi-Round Peer Review Dataset Grounded in Real Editorial Outcomes’, arXiv:2608.26129",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "parked2026": {
+   "chip": "parked-questions preprint ’26",
+   "who": "Nicolaysen (2026)",
+   "what": "A preprint that searches research articles for statements that part of the reported work was not done and the reason given, calling them parked research questions; all coding was done by language models, with a human validation study still to come. Seen only as search-engine excerpts; not peer reviewed.",
+   "src": "Preprints.org manuscript 202610.0368, posted 7 October 2026 (title not captured in full)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "fabricant2024": {
+   "chip": "Fabricant ’24",
+   "who": "Fabricant, Put and Barskiy (2024)",
+   "what": "A proton-relaxometry study of tree leaves by nuclear magnetic resonance at 7 microtesla, measuring relaxation times and tracking water content as leaves dry, without commercial spectrometers. Seen only as search-engine excerpts.",
+   "src": "‘Proton relaxometry of tree leaves at hypogeomagnetic fields’, Frontiers in Plant Science 15, 1352282 (2024), doi:10.3389/fpls.2024.1352282",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I28-C",
+   "Idea 28 conjecture: a ten-dollar photon-counting proximity sensor can resolve enough of the delayed light from snow to estimate its density",
+   "EST",
+   "none; untested proposal drafted by AI; nothing has been built or measured",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I28-N",
+   "No use of a consumer time-of-flight proximity sensor to measure snow density or grain size was found",
+   "NOVEL",
+   "prior-art web search 2026-12-18 (AI, 2 queries, both extended, plus two papers read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I28-E",
+   "Idea 28 scores: upside 4, novelty 3, data speed 4, solo fit 5; total 16",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I28-S1",
+   "A laboratory photon-counting lidar retrieved snow density and grain size from time-resolved reflectance at two wavelengths, with 16 ps bins, 4 to 10 cm separations and 40 minutes to hours per sample; the authors propose a field instrument using phone-class components (Henley et al., arXiv:2310.20068)",
+   "CITE",
+   "preprint page fetched once by an automated reader (stored copy); journal publication known only from a search excerpt; no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I28-S2",
+   "A proximity sensor retailing for ten US dollars returns per-zone transient histograms and a reference histogram of its laser pulse; its pile-up correction cannot be disabled (Mu et al., arXiv:2403.17801)",
+   "CITE",
+   "preprint page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I28-S3",
+   "The sensor family uses single-photon detectors with histogram output (manufacturer's page)",
+   "REPORTED",
+   "search-engine excerpt of the seller's page only; page not opened; timing resolution not read from any source",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I28-S4",
+   "A consumer time-of-flight chip classified plastics by subsurface scattering (PMC10051388); a commodity sensor was used for material classification (Callenberg et al. 2021); glacier ice scattering and absorption measured by photon-counting lidar (arXiv:2201.07897); a time-of-flight pulse oximeter (arXiv:2102.13054)",
+   "CITE",
+   "search-engine excerpts only; pages not opened; one page refused the automated reader",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I28-S5",
+   "Prior art for rejected candidates: textbook errata reviewed by experts (publisher's help page); 713 inserted-error pairs (arXiv:2511.21843); 36,000 papers with 89,000 open reviews (arXiv:2312.04576); 3,668 multi-round review records (arXiv:2608.26129); parked research questions (Preprints.org 202610.0368); leaf relaxometry at 7 microtesla (Front. Plant Sci. 2024)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I28-S6",
+   "Water absorbs the chip's 940 nm light strongly enough to make the delayed light from tissue too short to time with this chip",
+   "EST",
+   "none; the AI drafter's rough estimate, not checked against any source",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

@@ -204,6 +204,18 @@
    ]
   },
   {
+   "name": "Idea 28 · Snow, timed: a ten-dollar lidar chip as a probe of snow density and grain size",
+   "thesis": "Conjecture: a laboratory method reads the density and grain size of snow from how long laser light lingers inside it, using photon-counting equipment that fills a bench. The proximity sensors sold for phones are photon counters too, and one of them retails for about ten dollars. We conjecture that such a chip, held just above the snow, is expected to resolve enough of the lingering light to estimate density, and possibly grain size. Scored 16 of 20 by the AI drafter.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "henley2024",
+    "mu2024",
+    "plastics2023"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -642,6 +654,12 @@
     "expr": "49 / 1132 * 100",
     "lo": 4.3,
     "hi": 4.4
+   },
+   {
+    "label": "Idea 28 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20",
+    "expr": "4 + 3 + 4 + 5",
+    "lo": 16,
+    "hi": 16
    }
   ]
  }
