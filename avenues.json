@@ -299,6 +299,17 @@
    ]
   },
   {
+   "name": "Idea 44 · The radar knows",
+   "thesis": "A wind farm shows on weather radar while its blades turn and fades when they stop. The archive goes back years. Nobody reads it that way. Untested conjecture, scored 16 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "rocturbines",
+    "frech2026"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1079,6 +1090,30 @@
     "expr": "20 * 10",
     "lo": 200,
     "hi": 200
+   },
+   {
+    "label": "Idea 44 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20",
+    "expr": "4 + 3 + 5 + 4",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 44: −25 dB is 25 dB above −50 dB",
+    "expr": "-25 - (-50)",
+    "lo": 25,
+    "hi": 25
+   },
+   {
+    "label": "Idea 44: at 50 km the centre of a 0.5 degree beam is about 580 m up, with standard bending",
+    "expr": "50000 * 0.5 * pi / 180 + 50000**2 / (2 * (4/3) * 6371000)",
+    "lo": 571.8,
+    "hi": 595.2
+   },
+   {
+    "label": "Idea 44: and its lower edge, half a degree below, is about 150 m up",
+    "expr": "50000**2 / (2 * (4/3) * 6371000)",
+    "lo": 144.2,
+    "hi": 150.1
    }
   ]
  }

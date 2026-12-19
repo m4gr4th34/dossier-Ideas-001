@@ -1,0 +1,272 @@
+<!--edition
+eyebrow: An Open Dossier · <b>Ideas-001</b> · Idea 44
+title: The radar knows: weather-radar clutter as a public record of when wind farms stop
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<div class="kicker teal">IDEA 44 · ENERGY SYSTEMS; WEATHER-RADAR DATA REUSE</div>
+
+<p class="punch">A wind farm shows on weather radar while its blades turn and fades when they stop. The archive goes back years. Nobody reads it that way.</p>
+
+<p class="scores"><span class="mono"><b>16</b> of 20</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>4</b> solo fit</span> <span class="mono pill ok">cleared the bar</span></p>
+
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> With the owner’s records in hand, a stopped turbine sat 25 dB or more below a spinning one. Nobody has read that backwards.</p><p class="glance g-test"><b>First test</b> Five wind farms, one month of public radar scans, and the grid operator’s own output data as the answer key.</p><p class="glance g-kill"><b>How it dies</b> The radar beam passes over the top of most wind farms and never sees the blades.</p></div>
+
+<p class="abstract"><b>The bet · untested.</b> Weather radars throw away echoes from things that stand still and cannot throw away echoes from spinning turbine blades, so a wind farm shows up on radar while it turns and fades when it stops. Radar engineers have measured this in order to remove it. We conjecture that reading it the other way, across a public radar archive, is expected to give a five-minute record of which wind farms were turning, back for years, and that most farms are expected to sit too far from a radar for it to work. <b>Nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author.</p>
+
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>A weather radar ignores what stands still. That is how it sees rain in front of a hill. A spinning turbine blade moves, so the radar cannot ignore it, and wind farms paint permanent smudges on the weather map.</p><p>Forecasters hate the smudges, and radar engineers have studied them closely in order to get rid of them. One group checked against a wind farm’s own records: a turbine that stops nearly vanishes from the radar, and comes back when it turns.</p><p>Read that backwards and the smudge is a meter. Every few minutes, for every wind farm in view of a radar, the public archive already holds the answer to a question the owners treat as private: is it turning?</p><p>That is a record of storm shutdowns, icing, grid cut-offs and repairs, for years back, with no access to anyone’s control room. This candidate came from reading a nuisance list on purpose.</p></div></details>
+
+<h2><span class="num">01</span>Why now</h2>
+
+<p class="fact"><b>The mechanism is documented by the radar’s own operators.</b> The filter removes returns with little or no motion; rotating blades have motion, and reflectivity, velocity and spectrum width are all contaminated. Beyond 18 km the clutter generally stays in the lowest scan and inside the wind-farm area <button class="cite" data-c="rocturbines">radar operations page</button>.</p>
+
+<p class="fact"><b>The contrast is large and has been checked against turbine records.</b> With operator data from two turbines 9.5 km from a radar: clutter power near −50 dB below 1 rpm, mostly −25 to 0 dB above about 5 rpm, and detection near 90 percent above about 6 rpm <button class="cite" data-c="frech2026">Frech ’26</button>.</p>
+
+<p class="fact"><b>Nobody reads it the other way.</b> That study monitors the clutter and says operator data are needed to validate it; it does not infer turbine operation, curtailment or yaw from the radar <button class="cite" data-c="frech2026">Frech ’26</button>. No such inversion was found in one extended search.</p>
+
+<p class="fact"><b>Everything needed is public.</b> Turbine positions and specifications come from a government database verified against aerial imagery <button class="cite" data-c="uswtdb">turbine database</button>; the radar’s base data are openly archived <button class="cite" data-c="nexradopen">radar archive, as used</button>; and one grid operator’s unit-level output for individual wind farms has been used in a published comparison, which gives an answer key <button class="cite" data-c="ercotunits">unit-output comparison</button>. All three seen as excerpts.</p>
+
+<h2><span class="num">02</span>The first two weeks</h2>
+
+<p class="note">A plan, not a record: none of this has been done, and each duration is an expectation.</p>
+
+<p class="step"><b>Days 1 to 2</b> Choose five wind farms 20 to 60 km from a radar with a clear line of sight, in the one region where unit-level output is public. Pick a past month that contains a known shutdown.</p>
+
+<p class="step"><b>Days 3 to 6</b> Pull the lowest radar scan over each farm for the month and build a clutter index from the three base products. Add nearby fixed towers as a control for bent beams, and drop the minutes with rain.</p>
+
+<p class="step"><b>Days 7 to 10</b> Compare the index with the farm’s real output. Fix a threshold for stopped against turning and report hit and false-alarm rates.</p>
+
+<p class="step"><b>Days 11 to 14</b> A blind run. Predict stop and start times for a second month and other farms, then open the output data. Publish every miss.</p>
+
+<h2><span class="num">03</span>If it works</h2>
+
+<p class="win nolead">A public, backdated record of when wind farms stopped in storms and freezes, built from data that already exist.</p>
+
+<p class="win nolead">A check on shutdown rules that today rest on the owner’s word, such as stopping at night for bats.</p>
+
+<p class="win nolead">A method that could carry over to any country that opens its radar archive, since the physics is the same.</p>
+
+<h2><span class="num">04</span>How it dies</h2>
+
+<p class="kill"><b>Most farms may be invisible.</b> Siting rules keep turbines away from radars, and by the drafter’s arithmetic on assumed inputs the bottom of the lowest beam is about 150 m above the radar’s level at 50 km, around the height of a blade tip.</p>
+
+<p class="kill"><b>Bent beams can fake a stop.</b> In some weather the beam lifts off the ground and all ground clutter fades at once; the fixed-tower control is there to catch this, and it may not be enough.</p>
+
+<p class="kill"><b>It is a yes or no.</b> A farm ordered to cut output usually keeps turning, so the economic kind of curtailment may not show at all.</p>
+
+<p class="kill nolead">Rain hides the smudge, and storms are when the answer matters most.</p>
+
+<p class="kill nolead">The published contrast comes from one radar type at 9.5 km using signals inside the radar; the public archive holds only processed products at coarser resolution.</p>
+
+<p class="kill nolead">An energy-data firm may already do this quietly; a web search cannot see that.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that the public weather-radar archive, read backwards, is expected to show when individual wind farms were turning and when they stopped, well enough to pass a blind test against real output data, is a conjecture: nothing has been downloaded or run. It is claim <span class="mono">I44-C</span> in the public ledger. That turbine operation has not been inferred from weather-radar clutter in the published literature is claim <span class="mono">I44-N</span>, true only to our knowledge after one extended search and two papers read. <b>The first person to confirm or refute either gets named credit in the next version.</b>
+</div>
+
+<h2><span class="num">05</span>What lost this hour</h2>
+
+<p class="note">Six candidates were sketched this hour, three of them about making AI better at research; all three were taken or were audits, and the winner comes from energy. The others were dropped as follows.</p>
+
+<p class="lost"><b>A space telescope’s dust diary.</b> The second survivor. Its pipeline flags sudden brightenings, about 15 a month on ten or more detector channels, thought to be dust knocked off the spacecraft by micrometeorite hits, with the rate dropping over time <button class="cite" data-c="jenkins2010">Jenkins ’10</button>. Counting them over the whole mission could measure the dust that hits a spacecraft, but a falling rate points to old dust shaking loose and the reading would stay ambiguous. About 15 of 20.</p>
+
+<p class="lost"><b>Greenhouse gases from the air lines that astronomers remove from their spectra.</b> Taken: carbon dioxide and methane have been retrieved from eight years of one spectrograph’s public data <button class="cite" data-c="astroclimes2025">Astroclimes ’25</button>.</p>
+
+<p class="lost"><b>AI agents that re-run published results with different quality flags.</b> Taken in its general form: many AI analysts on one dataset already expose how far analytic choices move a result <button class="cite" data-c="bertran2026multiverse">Bertran ’26, multiverse</button>.</p>
+
+<p class="lost"><b>An exam in which AI names the cause of a detector glitch, graded by the logbook.</b> Taken: an agent system grounded in detector logbooks exists <button class="cite" data-c="marvel2026">MARVEL ’26</button>.</p>
+
+<p class="lost"><b>An AI referee that counts how many looks a stacking study really took.</b> An audit with no data of its own; the nearest benchmark has the best model finding 39 percent of planted errors <button class="cite" data-c="flaws2025planted">FLAWS ’25, planted errors</button>. About 13 of 20.</p>
+
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 44 of the 72-hour idea sprint, in energy systems; weather-radar data reuse, proposed Saturday 19 December 2026, 06:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I44-E</span> in the ledger, and the author has not signed them. Upside 4: a public, backdated record of wind-farm stops would be new evidence for storm forensics and for checking shutdown rules, and could become a product; it adds no physics. Novelty 3: the forward relation is published with operator data; the inversion was not found. Data speed 5: radar archive, turbine database and one region’s output data are public. Solo fit 4: a laptop is enough; radar geometry and bent beams take care.</p><p>A laptop and public downloads. Not priced.</p></div></details>
+
+<p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
+<!--/slot:body-->
+<!--slot:head_extra-->
+
+  /* MODERN-LOOK:START (written by tools/build_ideas.py; edit MODERN_CSS there) */
+  :root{--paper:#f6f7f9;--ink:#0d1117;--ink2:#5b6472;--card:#ffffff;--line:rgba(13,17,23,.09);
+        --accent:#4f46e5;--accent-soft:#eef0ff;--teal:#4f46e5;--teal-soft:#eef0ff;--teal-glow:rgba(79,70,229,.28);
+        --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+        --serif:var(--display)}
+  body::after{display:none}
+  body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  header{background-color:#0d1117;color:#fff;border-bottom:none;padding:26px 0 46px;
+         background-image:radial-gradient(900px 380px at 88% -12%,rgba(99,102,241,.50),transparent 60%),radial-gradient(700px 340px at -5% 115%,rgba(20,184,166,.26),transparent 60%)}
+  .eyebrow{color:rgba(255,255,255,.60);letter-spacing:.12em;font-size:11.5px}
+  .eyebrow b{color:#a5b4fc}
+  h1{font-family:var(--display);font-weight:800;letter-spacing:-.032em;line-height:1.04;font-size:clamp(30px,5.6vw,54px);margin:.75em 0 .38em;color:#fff;text-wrap:balance}
+  .byline{font-family:var(--display);font-style:normal;color:rgba(255,255,255,.74);font-size:15px}
+  .byline-updated,.byline-status{color:rgba(255,255,255,.50)}
+  header .btn{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-family:var(--display);font-weight:600;font-size:13.5px;padding:8px 15px;box-shadow:none}
+  header .btn.primary,header .btn.primary:hover{background:#fff;color:#0d1117;border-color:#fff;box-shadow:none}
+  .provenance{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px}
+  .provenance .pv-item{color:#fff;border-right-color:rgba(255,255,255,.12)}
+  .provenance .pv-k{color:rgba(255,255,255,.52)}
+  .provenance a.pv-item .pv-v{color:#a5b4fc}
+  .provenance a.pv-item:hover{background:rgba(255,255,255,.07)}
+  .lineage-strip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
+  .lineage-strip b{color:#fff}.lineage-strip a{color:#a5b4fc}
+  h2{font-family:var(--display);font-weight:750;font-size:29px;letter-spacing:-.022em;line-height:1.15;margin:58px 0 8px}
+  h2 .num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 9px;margin-right:12px;vertical-align:6px}
+  h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.015em;line-height:1.25;margin:36px 0 4px}
+  .abstract{font-family:var(--display);font-size:17px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 34px rgba(13,17,23,.06);max-width:none}
+  .abstract b{color:var(--ink)}
+  .abstract b:first-child{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .kicker{letter-spacing:.1em}
+  .kicker.teal{color:var(--accent)}
+  .punch{font-family:var(--display);font-style:normal;font-weight:700;font-size:21px;line-height:1.3;letter-spacing:-.015em;border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0 22px;max-width:46ch}
+  .openclaim,.forecast,.reported{border-radius:14px;border-width:1px;border-left-width:4px}
+  .cite{border-radius:999px;border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+  .popcard{border-radius:12px;border-left-width:3px;box-shadow:0 6px 22px rgba(13,17,23,.06)}
+  .popcard.citecard{border-left-color:var(--accent)}
+  .howto{border:1px solid var(--line);border-radius:14px}
+  .av-card{border-radius:16px;border:1px solid var(--line);border-top:1px solid var(--line);box-shadow:0 6px 24px rgba(13,17,23,.05)}
+  .av-card.t-open,.av-card.t-est,.av-card.t-forecast,.av-card.t-reported{border-top-color:var(--line)}
+  .av-card .av-name{font-family:var(--display);font-weight:700;letter-spacing:-.012em}
+  .s-chip{border-radius:999px}
+  .console{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  button#run{border-radius:999px;background:var(--accent)}
+  .tally{border-top:1px solid var(--line)}
+  .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
+  .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
+  footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
+  /* MODERN-LOOK:END */
+
+  .kicker:first-child{margin-top:34px}
+  .kicker + .punch{font-size:clamp(28px,4.8vw,42px);font-weight:800;letter-spacing:-.032em;line-height:1.08;border-left:none;padding:0;margin:10px 0 18px;max-width:20ch;text-wrap:balance}
+  .scores{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 26px;max-width:none}
+  .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+  .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
+  .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
+  h2 + .punch{margin-top:12px}
+  @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
+<!--/slot:head_extra-->
+<!--slot:cites-->
+<!-- GENERATED by tools/build_ideas.py from ideas/idea-044.json. Edit the JSON, not this file. -->
+<script type="application/json" id="cites-data">
+{
+ "rocturbines": {
+  "who": "The weather-radar network’s operations centre, a government agency",
+  "what": "Explains that the clutter filter removes returns with little or no motion, that rotating turbine blades are processed as weather, and that no filter currently removes turbine clutter while keeping weather. Reflectivity, velocity and spectrum width are affected; beyond 18 km turbines generally affect only the lowest scan and the clutter stays within the wind-farm area. The page does not address turbines that are not rotating.",
+  "src": "NOAA Radar Operations Center, ‘How rotating wind turbine blades impact the NEXRAD Doppler weather radar’"
+ },
+ "frech2026": {
+  "who": "Frech, Boehm and Tracksdorf (2026)",
+  "what": "Describes an operational wind-turbine-clutter detection algorithm on 17 weather radars and validates it against operator data from two turbines about 9.5 km from one radar: clutter power near −50 dB below 1 rpm, mostly −25 to 0 dB above about 5 rpm, detection near 90 percent above about 6 rpm. It monitors the clutter and does not use it to monitor turbine operation; curtailment and yaw are not analysed.",
+  "src": "‘Monitoring and quantifying wind turbine clutter in DWD weather radar measurements’, Atmos. Meas. Tech. 19, 1711–1727 (2026)"
+ },
+ "uswtdb": {
+  "who": "A government survey’s database page (page not opened)",
+  "what": "A public database of the locations and technical specifications of wind turbines in the United States, position-verified from aerial imagery and free to use. Seen only as search-engine excerpts.",
+  "src": "United States Wind Turbine Database, U.S. Geological Survey"
+ },
+ "nexradopen": {
+  "who": "Authors not captured (2024)",
+  "what": "A fireball study whose authors retrieved openly accessible base data from the nearest weather radars through a public cloud archive. Seen only as a search-engine excerpt.",
+  "src": "‘Telescope-to-Fireball Characterization of Earth Impactor 2022 WJ1’, arXiv:2411.14595"
+ },
+ "ercotunits": {
+  "who": "A state agency document (page not opened)",
+  "what": "A verification study that used a grid operator’s dispatch data for 2017 and 2018 from 109 individual wind farms, with turbine locations from the public turbine database. Seen only as a search-engine excerpt.",
+  "src": "Maryland Department of Natural Resources, ‘Verification of Power Calculations’"
+ },
+ "jenkins2010": {
+  "who": "Jenkins and co-authors (2010)",
+  "what": "An overview of a space telescope’s processing pipeline, which detects sudden background brightenings thought to come from dust particles leaving the spacecraft after micrometeorite hits; events on ten or more readout channels occur about 15 times a month, with the rate dropping. Seen only as search-engine excerpts.",
+  "src": "‘Overview of the Kepler Science Processing Pipeline’, Astrophys. J. Lett. 713, L87 (arXiv:1001.0258)"
+ },
+ "astroclimes2025": {
+  "who": "Fetzner Keniger, Armstrong, Brogi, Gandhi and Lafarga (2025)",
+  "what": "An algorithm that measures carbon dioxide and methane in Earth’s atmosphere by fitting the air’s absorption lines in stellar spectra, applied to all public data from one spectrograph from 2016 to 2024. Seen only as search-engine excerpts.",
+  "src": "‘Astroclimes: measuring the abundance of CO2 and CH4 in the Earth’s atmosphere using astronomical observations’, arXiv:2509.10258"
+ },
+ "bertran2026multiverse": {
+  "who": "Bertran, Fogliato and Wu (2026)",
+  "what": "Has many AI analysts independently test the same hypothesis on the same dataset, with an AI auditor screening each run, and finds wide dispersion of results traced to analytic choices. Seen only as search-engine excerpts.",
+  "src": "‘Many AI Analysts, One Dataset: Navigating the Agentic Data Science Multiverse’, arXiv:2602.18710"
+ },
+ "marvel2026": {
+  "who": "Mukund, Barsotti and co-authors (2026)",
+  "what": "A multi-agent research assistant whose answers are grounded in an index of literature, theses, observatory documents and long-running detector logbooks. Seen only as search-engine excerpts.",
+  "src": "‘MARVEL: A Multi Agent-based Research Validator and Enabler using Large Language Models’, arXiv:2601.03436"
+ },
+ "flaws2025planted": {
+  "who": "Authors not captured (2025)",
+  "what": "A benchmark of 713 papers with inserted claim-invalidating errors; the best model identified 39.1 percent among its top ten candidates. Seen only as a search-engine excerpt.",
+  "src": "FLAWS benchmark, arXiv:2511.21843"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Idea 44 of Dossier Ideas-001, on its own page. It is a living page: it stays open, can be amended, and carries no DOI. The list of every idea, with the console that recomputes each score total, is <a href="index.html">the front page</a>, which is Chapter 1. How each source was read, and what has not been reviewed, is on the <a href="dossier.html">audit trail</a>. All chapters are listed <a href="lineage.html">here</a>.
+  <br><br><a href="idea-043.html">← Idea 43</a> &nbsp;·&nbsp; <a href="lineage.html">All ideas</a>
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. No idea here has been tried.</span>
+</footer>
+
+<!--/slot:foot-->

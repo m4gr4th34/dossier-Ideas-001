@@ -35,6 +35,7 @@ An Open Dossier · **Ideas-001**
 | Idea 40 · The blind analyst | Tell an AI analyst the expected answer and it drifts there. Physics has a cure for that: don’t let it see. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | allen2026, maccoun2017, cuccarese2026 |
 | Idea 41 · The hum overhead | Satellites hum. A network built to watch the Sun has been recording that hum for years, in the open. Nobody has stacked it. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | bassa2024, grigg2025, singh2019 |
 | Idea 43 · Noise wanted | Every observatory keeps a list of what ruins its data. Each entry is a detection of something. Read the lists. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | larsonprofile, glanzer2023, mao2026sources |
+| Idea 44 · The radar knows | A wind farm shows on weather radar while its blades turn and fades when they stop. The archive goes back years. Nobody reads it that way. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | rocturbines, frech2026 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | A currency rule is a claim about how people will behave. People can be asked. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half | The literature records what worked. The corridor remembers what did not. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -154,8 +155,12 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 43 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
 - [PASS] Idea 43: 233,981 and 379,805 classified glitches make 613,786
 - [PASS] Idea 43: twenty facilities at about ten classes each make about 200 rows
+- [PASS] Idea 44 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 44: −25 dB is 25 dB above −50 dB
+- [PASS] Idea 44: at 50 km the centre of a 0.5 degree beam is about 580 m up, with standard bending
+- [PASS] Idea 44: and its lower edge, half a degree below, is about 150 m up
 
-**TOTAL: 96 checks · 96 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 100 checks · 100 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -181,7 +186,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 43 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 44 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 > **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal that nobody has tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
@@ -615,6 +620,16 @@ Every observatory keeps a list of what ruins its data. Each entry is a detection
 
 The reflections that spoiled precise GPS positions turned out to measure soil moisture and snow depth [Larson profile]. One observatory has sorted more than 600,000 of its glitches into named classes, in the open [Glanzer ’23]. Machine idea generators with a historical backtest draw their questions from published papers, and one that was checked uses no instrument documentation or artefact catalogues [Mao ’26, sources]. We conjecture that an AI system reading nuisance lists is expected to find signals that another field would want.
 
+### Idea 44 — The radar knows: weather-radar clutter as a public record of when wind farms stop
+
+A wind farm shows on weather radar while its blades turn and fades when they stop. The archive goes back years. Nobody reads it that way.
+
+`16 of 20 · cleared the bar · untested: claims I44-C, I44-N, I44-E · chapter idea-044.html`
+
+**The case in one paragraph, with sources**
+
+Weather-radar filters remove returns with little or no motion, and rotating turbine blades get processed as weather [radar operations page]. A 2026 study with operator data found clutter power near −50 dB when a turbine turned at under 1 rpm and mostly −25 to 0 dB above about 5 rpm; it did not use the clutter to monitor turbines [Frech ’26]. We conjecture that the public radar archive, read backwards, is expected to show when each wind farm in view was turning and when it stopped.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -870,3 +885,7 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Glanzer ’23** — Glanzer and co-authors (2023). Presents the classification of 233,981 glitches from one LIGO site and 379,805 from the other into morphological classes, by citizen-science volunteers and machine learning, up to the end of the third observing run. Seen only as search-engine excerpts. *‘Data quality up to the third observing run of Advanced LIGO: Gravity Spy glitch classifications’, Class. Quantum Grav. 40, 065004 (arXiv:2208.12849)*
 
 - **Mao ’26, sources** — Mao (August 2026). A protocol in which a system generates research questions from literature before a cutoff and a separate later corpus labels each one, with an astronomy pilot of ten questions and a scaled run of 424. Questions are built from claims in published papers; no instrument documentation, quality flags or artefact catalogues are used. Two human annotators agreed only weakly. *‘Historical Backtesting for Scientific Question Discovery: A Protocol and Astronomy Pilot’, arXiv:2608.16795*
+
+- **radar operations page** — The weather-radar network’s operations centre, a government agency. Explains that the clutter filter removes returns with little or no motion, that rotating turbine blades are processed as weather, and that no filter currently removes turbine clutter while keeping weather. Reflectivity, velocity and spectrum width are affected; beyond 18 km turbines generally affect only the lowest scan and the clutter stays within the wind-farm area. The page does not address turbines that are not rotating. *NOAA Radar Operations Center, ‘How rotating wind turbine blades impact the NEXRAD Doppler weather radar’*
+
+- **Frech ’26** — Frech, Boehm and Tracksdorf (2026). Describes an operational wind-turbine-clutter detection algorithm on 17 weather radars and validates it against operator data from two turbines about 9.5 km from one radar: clutter power near −50 dB below 1 rpm, mostly −25 to 0 dB above about 5 rpm, detection near 90 percent above about 6 rpm. It monitors the clutter and does not use it to monitor turbine operation; curtailment and yaw are not analysed. *‘Monitoring and quantifying wind turbine clutter in DWD weather radar measurements’, Atmos. Meas. Tech. 19, 1711–1727 (2026)*

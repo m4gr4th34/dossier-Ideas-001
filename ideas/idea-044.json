@@ -1,0 +1,231 @@
+{
+ "n": 44,
+ "name": "The radar knows: weather-radar clutter as a public record of when wind farms stop",
+ "field": "Energy systems; weather-radar data reuse",
+ "slot": "Saturday 19 December 2026, 06:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 5,
+  "solo": 4
+ },
+ "thesis": "The bet, untested: weather radars throw away echoes from things that stand still and cannot throw away echoes from spinning turbine blades, so a wind farm shows up on radar while it turns and fades when it stops. Radar engineers have measured this in order to remove it. We conjecture that reading it the other way, across a public radar archive, is expected to give a five-minute record of which wind farms were turning, back for years, and that most farms are expected to sit too far from a radar for it to work.",
+ "summary": "Weather-radar filters remove returns with little or no motion, and rotating turbine blades get processed as weather [[rocturbines]]. A 2026 study with operator data found clutter power near −50 dB when a turbine turned at under 1 rpm and mostly −25 to 0 dB above about 5 rpm; it did not use the clutter to monitor turbines [[frech2026]]. We conjecture that the public radar archive, read backwards, is expected to show when each wind farm in view was turning and when it stopped.",
+ "pitch": [
+  "A weather radar ignores what stands still. That is how it sees rain in front of a hill. A spinning turbine blade moves, so the radar cannot ignore it, and wind farms paint permanent smudges on the weather map.",
+  "Forecasters hate the smudges, and radar engineers have studied them closely in order to get rid of them. One group checked against a wind farm’s own records: a turbine that stops nearly vanishes from the radar, and comes back when it turns.",
+  "Read that backwards and the smudge is a meter. Every few minutes, for every wind farm in view of a radar, the public archive already holds the answer to a question the owners treat as private: is it turning?",
+  "That is a record of storm shutdowns, icing, grid cut-offs and repairs, for years back, with no access to anyone’s control room. This candidate came from reading a nuisance list on purpose."
+ ],
+ "pitch_punch": "A wind farm shows on weather radar while its blades turn and fades when they stop. The archive goes back years. Nobody reads it that way.",
+ "why_now": [
+  "The mechanism is documented by the radar’s own operators. The filter removes returns with little or no motion; rotating blades have motion, and reflectivity, velocity and spectrum width are all contaminated. Beyond 18 km the clutter generally stays in the lowest scan and inside the wind-farm area [[rocturbines]].",
+  "The contrast is large and has been checked against turbine records. With operator data from two turbines 9.5 km from a radar: clutter power near −50 dB below 1 rpm, mostly −25 to 0 dB above about 5 rpm, and detection near 90 percent above about 6 rpm [[frech2026]].",
+  "Nobody reads it the other way. That study monitors the clutter and says operator data are needed to validate it; it does not infer turbine operation, curtailment or yaw from the radar [[frech2026]]. No such inversion was found in one extended search.",
+  "Everything needed is public. Turbine positions and specifications come from a government database verified against aerial imagery [[uswtdb]]; the radar’s base data are openly archived [[nexradopen]]; and one grid operator’s unit-level output for individual wind farms has been used in a published comparison, which gives an answer key [[ercotunits]]. All three seen as excerpts."
+ ],
+ "why_punch": "With the owner’s records in hand, a stopped turbine sat 25 dB or more below a spinning one. Nobody has read that backwards.",
+ "experiment": [
+  "Days 1 to 2: choose five wind farms 20 to 60 km from a radar with a clear line of sight, in the one region where unit-level output is public. Pick a past month that contains a known shutdown.",
+  "Days 3 to 6: pull the lowest radar scan over each farm for the month and build a clutter index from the three base products. Add nearby fixed towers as a control for bent beams, and drop the minutes with rain.",
+  "Days 7 to 10: compare the index with the farm’s real output. Fix a threshold for stopped against turning and report hit and false-alarm rates.",
+  "Days 11 to 14: a blind run. Predict stop and start times for a second month and other farms, then open the output data. Publish every miss."
+ ],
+ "exp_punch": "Five wind farms, one month of public radar scans, and the grid operator’s own output data as the answer key.",
+ "breakthrough": [
+  "A public, backdated record of when wind farms stopped in storms and freezes, built from data that already exist.",
+  "A check on shutdown rules that today rest on the owner’s word, such as stopping at night for bats.",
+  "A method that could carry over to any country that opens its radar archive, since the physics is the same."
+ ],
+ "risks": [
+  "Most farms may be invisible. Siting rules keep turbines away from radars, and by the drafter’s arithmetic on assumed inputs the bottom of the lowest beam is about 150 m above the radar’s level at 50 km, around the height of a blade tip.",
+  "Bent beams can fake a stop. In some weather the beam lifts off the ground and all ground clutter fades at once; the fixed-tower control is there to catch this, and it may not be enough.",
+  "It is a yes or no. A farm ordered to cut output usually keeps turning, so the economic kind of curtailment may not show at all.",
+  "Rain hides the smudge, and storms are when the answer matters most.",
+  "The published contrast comes from one radar type at 9.5 km using signals inside the radar; the public archive holds only processed products at coarser resolution.",
+  "An energy-data firm may already do this quietly; a web search cannot see that."
+ ],
+ "open": "that the public weather-radar archive, read backwards, is expected to show when individual wind farms were turning and when they stopped, well enough to pass a blind test against real output data, is a conjecture: nothing has been downloaded or run. It is claim <span class=\"mono\">I44-C</span> in the public ledger. That turbine operation has not been inferred from weather-radar clutter in the published literature is claim <span class=\"mono\">I44-N</span>, true only to our knowledge after one extended search and two papers read. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the radar beam passes over the top of most wind farms and never sees the blades.",
+ "rejected": [
+  "Six candidates were sketched this hour, three of them about making AI better at research; all three were taken or were audits, and the winner comes from energy. The others were dropped as follows.",
+  "A space telescope’s dust diary. The second survivor. Its pipeline flags sudden brightenings, about 15 a month on ten or more detector channels, thought to be dust knocked off the spacecraft by micrometeorite hits, with the rate dropping over time [[jenkins2010]]. Counting them over the whole mission could measure the dust that hits a spacecraft, but a falling rate points to old dust shaking loose and the reading would stay ambiguous. About 15 of 20.",
+  "Greenhouse gases from the air lines that astronomers remove from their spectra. Taken: carbon dioxide and methane have been retrieved from eight years of one spectrograph’s public data [[astroclimes2025]].",
+  "AI agents that re-run published results with different quality flags. Taken in its general form: many AI analysts on one dataset already expose how far analytic choices move a result [[bertran2026multiverse]].",
+  "An exam in which AI names the cause of a detector glitch, graded by the logbook. Taken: an agent system grounded in detector logbooks exists [[marvel2026]].",
+  "An AI referee that counts how many looks a stacking study really took. An audit with no data of its own; the nearest benchmark has the best model finding 39 percent of planted errors [[flaws2025planted]]. About 13 of 20."
+ ],
+ "score_note": "Upside 4: a public, backdated record of wind-farm stops would be new evidence for storm forensics and for checking shutdown rules, and could become a product; it adds no physics. Novelty 3: the forward relation is published with operator data; the inversion was not found. Data speed 5: radar archive, turbine database and one region’s output data are public. Solo fit 4: a laptop is enough; radar geometry and bent beams take care.",
+ "cost": "A laptop and public downloads. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 44: −25 dB is 25 dB above −50 dB",
+   "expr": "-25 - (-50)",
+   "lo": 25,
+   "hi": 25
+  },
+  {
+   "label": "Idea 44: at 50 km the centre of a 0.5 degree beam is about 580 m up, with standard bending",
+   "expr": "50000 * 0.5 * pi / 180 + 50000**2 / (2 * (4/3) * 6371000)",
+   "lo": 571.8,
+   "hi": 595.2
+  },
+  {
+   "label": "Idea 44: and its lower edge, half a degree below, is about 150 m up",
+   "expr": "50000**2 / (2 * (4/3) * 6371000)",
+   "lo": 144.2,
+   "hi": 150.1
+  }
+ ],
+ "card_cites": [
+  "rocturbines",
+  "frech2026"
+ ],
+ "cites": {
+  "rocturbines": {
+   "chip": "radar operations page",
+   "who": "The weather-radar network’s operations centre, a government agency",
+   "what": "Explains that the clutter filter removes returns with little or no motion, that rotating turbine blades are processed as weather, and that no filter currently removes turbine clutter while keeping weather. Reflectivity, velocity and spectrum width are affected; beyond 18 km turbines generally affect only the lowest scan and the clutter stays within the wind-farm area. The page does not address turbines that are not rotating.",
+   "src": "NOAA Radar Operations Center, ‘How rotating wind turbine blades impact the NEXRAD Doppler weather radar’",
+   "kind": "agency",
+   "read": "page"
+  },
+  "frech2026": {
+   "chip": "Frech ’26",
+   "who": "Frech, Boehm and Tracksdorf (2026)",
+   "what": "Describes an operational wind-turbine-clutter detection algorithm on 17 weather radars and validates it against operator data from two turbines about 9.5 km from one radar: clutter power near −50 dB below 1 rpm, mostly −25 to 0 dB above about 5 rpm, detection near 90 percent above about 6 rpm. It monitors the clutter and does not use it to monitor turbine operation; curtailment and yaw are not analysed.",
+   "src": "‘Monitoring and quantifying wind turbine clutter in DWD weather radar measurements’, Atmos. Meas. Tech. 19, 1711–1727 (2026)",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "uswtdb": {
+   "chip": "turbine database",
+   "who": "A government survey’s database page (page not opened)",
+   "what": "A public database of the locations and technical specifications of wind turbines in the United States, position-verified from aerial imagery and free to use. Seen only as search-engine excerpts.",
+   "src": "United States Wind Turbine Database, U.S. Geological Survey",
+   "kind": "agency",
+   "read": "excerpt"
+  },
+  "nexradopen": {
+   "chip": "radar archive, as used",
+   "who": "Authors not captured (2024)",
+   "what": "A fireball study whose authors retrieved openly accessible base data from the nearest weather radars through a public cloud archive. Seen only as a search-engine excerpt.",
+   "src": "‘Telescope-to-Fireball Characterization of Earth Impactor 2022 WJ1’, arXiv:2411.14595",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "ercotunits": {
+   "chip": "unit-output comparison",
+   "who": "A state agency document (page not opened)",
+   "what": "A verification study that used a grid operator’s dispatch data for 2017 and 2018 from 109 individual wind farms, with turbine locations from the public turbine database. Seen only as a search-engine excerpt.",
+   "src": "Maryland Department of Natural Resources, ‘Verification of Power Calculations’",
+   "kind": "agency",
+   "read": "excerpt"
+  },
+  "jenkins2010": {
+   "chip": "Jenkins ’10",
+   "who": "Jenkins and co-authors (2010)",
+   "what": "An overview of a space telescope’s processing pipeline, which detects sudden background brightenings thought to come from dust particles leaving the spacecraft after micrometeorite hits; events on ten or more readout channels occur about 15 times a month, with the rate dropping. Seen only as search-engine excerpts.",
+   "src": "‘Overview of the Kepler Science Processing Pipeline’, Astrophys. J. Lett. 713, L87 (arXiv:1001.0258)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "astroclimes2025": {
+   "chip": "Astroclimes ’25",
+   "who": "Fetzner Keniger, Armstrong, Brogi, Gandhi and Lafarga (2025)",
+   "what": "An algorithm that measures carbon dioxide and methane in Earth’s atmosphere by fitting the air’s absorption lines in stellar spectra, applied to all public data from one spectrograph from 2016 to 2024. Seen only as search-engine excerpts.",
+   "src": "‘Astroclimes: measuring the abundance of CO2 and CH4 in the Earth’s atmosphere using astronomical observations’, arXiv:2509.10258",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "bertran2026multiverse": {
+   "chip": "Bertran ’26, multiverse",
+   "who": "Bertran, Fogliato and Wu (2026)",
+   "what": "Has many AI analysts independently test the same hypothesis on the same dataset, with an AI auditor screening each run, and finds wide dispersion of results traced to analytic choices. Seen only as search-engine excerpts.",
+   "src": "‘Many AI Analysts, One Dataset: Navigating the Agentic Data Science Multiverse’, arXiv:2602.18710",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "marvel2026": {
+   "chip": "MARVEL ’26",
+   "who": "Mukund, Barsotti and co-authors (2026)",
+   "what": "A multi-agent research assistant whose answers are grounded in an index of literature, theses, observatory documents and long-running detector logbooks. Seen only as search-engine excerpts.",
+   "src": "‘MARVEL: A Multi Agent-based Research Validator and Enabler using Large Language Models’, arXiv:2601.03436",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "flaws2025planted": {
+   "chip": "FLAWS ’25, planted errors",
+   "who": "Authors not captured (2025)",
+   "what": "A benchmark of 713 papers with inserted claim-invalidating errors; the best model identified 39.1 percent among its top ten candidates. Seen only as a search-engine excerpt.",
+   "src": "FLAWS benchmark, arXiv:2511.21843",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I44-C",
+   "Idea 44 conjecture: the public weather-radar archive, read backwards, shows when individual wind farms were turning and when they stopped, well enough to pass a blind test against real output data",
+   "EST",
+   "none; untested proposal drafted by AI; nothing has been downloaded or run",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I44-N",
+   "No published inference of wind-turbine operation from weather-radar clutter was found",
+   "NOVEL",
+   "prior-art web search 2026-12-19 (AI, 1 extended query, 1 standard query, 2 pages read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I44-E",
+   "Idea 44 scores: upside 4, novelty 3, data speed 5, solo fit 4; total 16, clears the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I44-X1",
+   "Inputs to the beam-height estimate: lowest scan at 0.5 degrees, beam about 1 degree wide, standard four-thirds Earth bending, level terrain",
+   "EST",
+   "none; assumed by the AI drafter, not checked for any site",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I44-N1",
+   "Sums only, on the inputs of I44-X1: beam centre about 580 m and lower edge about 150 m above radar level at 50 km; 25 dB between -50 and -25",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I44-S1",
+   "Clutter power near -50 dB below 1 rpm and mostly -25 to 0 dB above about 5 rpm, from operator data for two turbines at 9.5 km; clutter not used to monitor turbines (Atmos. Meas. Tech. 19, 1711)",
+   "CITE",
+   "journal PDF fetched once by an automated reader; no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I44-S2",
+   "The radar's clutter filter removes returns with little or no motion; rotating blades are processed as weather; beyond 18 km only the lowest scan is affected (NOAA Radar Operations Center page)",
+   "REPORTED",
+   "agency page fetched once by an automated reader (stored copy); no person opened it",
+   "REPORTED"
+  ],
+  [
+   "I44-S3",
+   "Public turbine database (USGS); openly archived radar base data (as used in arXiv:2411.14595); unit-level dispatch data for 109 wind farms used in a comparison (state agency document)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I44-S4",
+   "Prior art for rejected candidates: flagged brightenings in a space telescope's pipeline (arXiv:1001.0258); greenhouse gases from stellar spectra (arXiv:2509.10258); many AI analysts on one dataset (arXiv:2602.18710); logbook-grounded agents (arXiv:2601.03436); planted-error benchmark (arXiv:2511.21843)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}
