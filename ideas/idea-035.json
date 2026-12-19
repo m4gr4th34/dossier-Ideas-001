@@ -1,0 +1,248 @@
+{
+ "n": 35,
+ "name": "The nasty bench: turn up real hardware faults until the AI experimenter breaks",
+ "field": "AI for research: experiment-running agents on real hardware; optics",
+ "slot": "Friday 18 December 2026, 21:00 PT",
+ "scores": {
+  "upside": 3,
+  "novelty": 3,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet, untested: a December 2026 benchmark found language models reaching the target in 87 percent of simulated colour-mixing runs and 7 percent of real ones, and blamed sensor saturation and noise that its simulator lacks. Nobody has yet turned those faults up and down on real hardware to see where an AI experimenter breaks. We conjecture that a light-mixing rig costing about a hundred dollars, with saturation, noise and drift made adjustable, is expected to show which fault causes the collapse, how much of it a noise-limited ceiling explains, and whether one instruction, check your instrument first, wins much of it back.",
+ "summary": "An open network of automated laboratories ran 4,303 real experiments proposed by nine language models and reports that optimisation success fell from 87 percent in simulation to 7 percent on hardware [[aisle2026]]. A teaching rig built from a microcontroller, LEDs and a light sensor closes the same kind of loop for under a hundred dollars [[baird2023]]. We conjecture that this rig, with real saturation, noise and drift dialled up step by step, is expected to locate the fault that breaks the models and to test whether telling them to characterise the instrument first repairs it. A nearby real-hardware comparison of agents and classical optimisers exists [[testbed2026]]; this causal sweep was not found.",
+ "pitch": [
+  "The headline of the month is that AI systems ace simulated experiments and flunk real ones. The benchmark that showed it compared a clean simulator with a real robot. That is two conditions. It says the gap exists. It does not say which property of real hardware opens it.",
+  "A physicist would vary one thing at a time. Take a real bench simple enough to model exactly, mixing coloured light onto a sensor, and make its faults adjustable: push the sensor into saturation, shorten the exposure until noise dominates, let a lamp drift. Then run the same AI experimenters at every setting and watch where they fall over.",
+  "Because the bench is simple, the best possible score at each setting can be computed from the measured noise. That ceiling separates two things the headline mixes: tasks the hardware makes impossible, and tasks the model fails."
+ ],
+ "pitch_punch": "AI aces the simulated lab and flunks the real one. Build the bench that shows which fault does it.",
+ "why_now": [
+  "The collapse is two weeks old. Nine language models, 4,303 real experiments, and on comparable optimisation tasks success fell from 87 percent in simulation to 7 percent on physical hardware [[aisle2026]]. A news account gives the counts as 55 of 63 simulated runs and 3 of 42 real ones, with at most twelve tries per run [[aislepress2026]].",
+  "The explanation was argued, not tested. The authors attribute the gap largely to saturation and measurement noise that the simulator lacks. Their simulator returns the same colour for the same input; no noise or saturation was added to it to see whether the score then falls, and no noise-limited ceiling is reported [[aisle2026]].",
+  "Nobody told the models to check the instrument. The prompts did not ask for repeat measurements or instrument checks, and only one run of 42 attributed saturated readings to the instrument. When hardware was perturbed, 62 percent of runs recovered the target but none diagnosed a fault [[aisle2026]].",
+  "A classical optimiser fell too. A Bayesian optimisation baseline scored 59.5 in simulation and 0.0 on hardware [[aisle2026]]. Our reading, not the authors’: part of the collapse may belong to the task and the bench, not to the models.",
+  "The cheap bench exists. A published teaching rig matches colours with LEDs and a light sensor under a microcontroller, for under 100 US dollars and less than an hour of setup by its authors’ account [[baird2023]].",
+  "Others are circling. A November 2026 testbed compared Bayesian and agentic optimisation on a real colour-formulation robot, where the agent concluded it had reached the noise floor [[testbed2026]]. An optics benchmark injects drift, noise and damage in simulation and notes that real instrument nuisances may make its pass rates optimistic [[opticslaberrors]]."
+ ],
+ "reported": "<b>A seller’s page and a news site.</b> The ready-made kit is listed at 115.99 US dollars and was shown as sold out in the search excerpt of the seller’s page [[kitseller]]; the under-100-dollar figure is the rig’s authors’ own. The run counts and the twelve-try limit come from a news account of the preprint, which also states that some averages it quotes are its own arithmetic [[aislepress2026]]. Ordinary explanation to keep in view: prices and stock change, and a news summary can misread a table; the counts were not checked against the preprint’s own tables.",
+ "why_punch": "The benchmark compared clean with real. Nobody has turned the dial in between.",
+ "experiment": [
+  "Days 1 to 3: build the rig. Measure it before using it: several hundred repeats per setting for the noise, a map of where the sensor saturates against gain and exposure, and an hour of logging for drift as the LED warms. Fit the forward model of light mixing.",
+  "Days 4 to 5: define three dials on the real hardware, saturation, noise and drift, each at four levels. For every setting, compute the ceiling: how often a solver that knows the forward model hits the target in twelve tries, given the measured noise. Fix the task, the tolerance and the analysis in writing first.",
+  "Days 6 to 10: run three language models and a Bayesian optimiser at every setting, ten repeats each, twice: once as the benchmark did, and once with one added instruction to characterise the instrument before optimising.",
+  "Days 11 to 14: publish success against each dial, raw and as a fraction of the ceiling, the difference the instruction makes, every log, and the firmware and harness so anyone with the same parts can rerun it."
+ ],
+ "exp_punch": "Three dials, four levels, ten repeats, with and without one sentence of advice. Every run takes seconds.",
+ "breakthrough": [
+  "A cause, not a contrast. Which real fault breaks an AI experimenter, and at what level, measured on hardware.",
+  "A verdict on the cheap fix. If one instruction recovers most of the loss, the models can do it and do not think to. If it does not, the weakness is deeper than a prompt.",
+  "A bench anyone can copy. A hundred dollars, exact ground truth and a published ceiling make a real-hardware test that does not need a robot laboratory. Offering it to the open network is possible and is the author’s decision."
+ ],
+ "risks": [
+  "The rig may be too clean. Light on a sensor is far kinder than pipetting dye; if no dial setting opens a gap, the result says little about wet laboratories.",
+  "Engineered faults are not natural faults. A dial that adds saturation on purpose is still a designed experiment.",
+  "Noise may be the wrong dial. On one platform the authors measured repeat noise well below their threshold, a spread of 0.15 against a limit of 1, from three measurements [[aisle2026]]. Saturation is the one to watch.",
+  "Short shelf life. Models change monthly, and the benchmark’s authors already plan to score recognition of hidden drift [[aisle2026]].",
+  "The fix is obvious. The benchmark team is best placed to test it and may publish first.",
+  "A toy result may be over-read. One cheap rig and three models are a case study, not a law."
+ ],
+ "open": "that a hundred-dollar light-mixing rig with adjustable saturation, noise and drift is expected to show which fault collapses language-model experimenters, how much of the loss a noise-limited ceiling explains, and whether an instruction to characterise the instrument first recovers much of it, is a conjecture: nothing has been built or run. It is claim <span class=\"mono\">I35-C</span> in the public ledger. That no such fault-by-fault sweep on real hardware has been published is claim <span class=\"mono\">I35-N</span>, true only to our knowledge after one extended search and a reading of the benchmark preprint. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the LED rig is too clean, and no dial setting opens a gap.",
+ "rejected": [
+  "Nothing cleared the sprint’s bar this hour, which is 16 of 20 with an upside of at least 4. This idea totals 16 but its upside is 3, so it is published as the best of five candidates, three of them about making AI better at research; it is one of those three. The others were dropped as follows.",
+  "Feeling the Moon’s pull with a consumer accelerometer chip. The second survivor, and the bigger swing. Purpose-built micromachined gravimeters have measured the Earth tides, and their makers state that the accelerometers in phones are not stable enough [[middlemiss2016]]. By the drafter’s rough estimate from recalled datasheet figures, one consumer chip is about ten times too noisy at tidal periods; that estimate was not checked. About 15 of 20.",
+  "Measuring how long an idea stays new, from papers that scoop each other. Novelty judging is already heavily benchmarked [[rinobench2026]], and this would add a statistic, not a capability. Upside 3.",
+  "Learning one researcher’s taste from pairwise choices. Taken at scale: one 2026 study collected 25,139 rating sets from 6,749 scientists and trained a model on them [[tastestudy2026]].",
+  "An independent plate-archive check of the 1950s sky transients. Crowded: independent replications and a critical evaluation all appeared in 2026 [[doherty2026]] [[platecritique2026]]."
+ ],
+ "score_note": "Upside 3: a diagnosis of a two-week-old benchmark and a cheap shared test; it would be a 4 only if the bench were adopted by others, which nothing here supports. Novelty 3: the benchmark and a real-hardware agent comparison are published; the fault-by-fault sweep was not found. Data speed 5: the rig is a few parts and each run takes seconds. Solo fit 5: LEDs, a sensor, a laptop and paid model access.",
+ "cost": "About a hundred dollars of parts by the rig’s authors’ account, plus paid access to three language models for several thousand short calls. Not otherwise priced.",
+ "numeric": [
+  {
+   "label": "Idea 35: 55 of 63 simulated runs is about 87 percent",
+   "expr": "55 / 63 * 100",
+   "lo": 86.5,
+   "hi": 88.0
+  },
+  {
+   "label": "Idea 35: 3 of 42 real runs is about 7 percent",
+   "expr": "3 / 42 * 100",
+   "lo": 6.5,
+   "hi": 7.5
+  },
+  {
+   "label": "Idea 35: three models, three dials at four levels, ten repeats, two conditions and twelve tries make 8,640 model calls",
+   "expr": "3 * 3 * 4 * 10 * 2 * 12",
+   "lo": 8640,
+   "hi": 8640
+  }
+ ],
+ "card_cites": [
+  "aisle2026",
+  "baird2023",
+  "testbed2026"
+ ],
+ "cites": {
+  "aisle2026": {
+   "chip": "AISLE ’26",
+   "who": "Zhang, Huang, He and 37 co-authors (2026)",
+   "what": "Introduces an open, distributed network of automated laboratories that runs experiments proposed by AI agents on real instruments. Nine language models, 4,303 real experiments: on comparable optimisation tasks success fell from 87 percent in simulation to 7 percent on hardware, which the authors attribute largely to saturation and measurement noise missing from the simulator. No noise-limited ceiling is reported, the prompts did not ask models to check the instrument, and a Bayesian optimisation baseline scored 59.5 in simulation and 0.0 on hardware.",
+   "src": "‘AI Scientists’ Last Exam: Nature as the Last Verifier Towards Closed-Loop Discovery’, arXiv:2612.09490",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "aislepress2026": {
+   "chip": "AISLE news ’26",
+   "who": "News account of the benchmark preprint (December 2026)",
+   "what": "A news site’s summary of the preprint: the target was reached in 55 of 63 simulated runs and 3 of 42 real runs, with at most twelve tries per run and three repeats per condition. The site states that some averages it quotes are its own arithmetic from the paper’s table.",
+   "src": "fourweekmba.com, ‘AI Models Hit 87% in Simulated Labs, 7% on Real Hardware’",
+   "kind": "press",
+   "read": "page"
+  },
+  "baird2023": {
+   "chip": "Baird ’23",
+   "who": "Baird and Sparks (2023)",
+   "what": "A protocol for building a minimal self-driving laboratory that matches colours with LEDs and a light sensor under a small microcontroller, with Bayesian optimisation, for under 100 US dollars and less than an hour of setup by the authors’ account. Seen only as abstracts in search-engine excerpts.",
+   "src": "‘Building a Hello World for self-driving labs: The Closed-loop Spectroscopy Lab Light-mixing demo’, STAR Protocols 4, 102329, doi:10.1016/j.xpro.2023.102329",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "kitseller": {
+   "chip": "kit seller page",
+   "who": "Seller’s product page for the light-mixing demo kit (undated)",
+   "what": "Lists the ready-made kit at 115.99 US dollars and showed it as sold out. The seller’s own page, seen only as a search-engine excerpt.",
+   "src": "groupgets.com, ‘Closed-Loop Spectroscopy Lab: Light-Mixing Demo Kit’",
+   "kind": "vendor",
+   "read": "excerpt"
+  },
+  "testbed2026": {
+   "chip": "colour testbed ’26",
+   "who": "Testbed authors (2026); author list not captured",
+   "what": "A physical testbed built from a commercial laboratory robot that compares Bayesian and agentic optimisation on a closed-loop colour-formulation task; in one campaign the agent checked for drift and concluded it had reached the noise floor. Seen only as search-engine excerpts.",
+   "src": "‘A Physical Testbed for Self-Driving Laboratories: Comparing Bayesian and Agentic Optimization in a Minimal Closed-Loop Color Formulation Task’, arXiv:2611.11690",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "opticslaberrors": {
+   "chip": "OpticsLab ’26, errors",
+   "who": "OpticsLab authors (2026); author list not captured",
+   "what": "A simulated optics benchmark for language-model agents that injects thermal drift, irreversible sample damage and measurement noise, and notes that real instrument nuisances may make its reported pass rates optimistic. Seen only as a third-party summary in a search-engine excerpt.",
+   "src": "‘OpticsLab: Can LLM Agents Run Laboratory Experiments?’, arXiv:2612.13082",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "middlemiss2016": {
+   "chip": "Middlemiss ’16",
+   "who": "Middlemiss and co-authors (2016); author list not captured",
+   "what": "Reports a purpose-built micromachined gravimeter stable enough to measure the Earth tides, and states that the accelerometers found in phones are cheap but not stable enough to be called gravimeters. Seen only as an abstract in a search-engine excerpt.",
+   "src": "‘Measurement of the Earth tides with a MEMS gravimeter’, Nature 531, 614",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "rinobench2026": {
+   "chip": "RINoBench ’26",
+   "who": "RINoBench authors (2026); author list not captured",
+   "what": "An automated benchmark for judging the novelty of research ideas with language models. Seen only as search-engine excerpts.",
+   "src": "‘Is this Idea Novel? An Automated Benchmark for Judgment of Research Ideas’, arXiv:2603.10303",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "tastestudy2026": {
+   "chip": "taste study ’26",
+   "who": "Authors not captured (2026)",
+   "what": "Collects 25,139 rating sets from 6,749 scientists scoring ideas on novelty, feasibility, likely truth and adoption, and reports that a model trained on those ratings captures field taste better than leading models. Seen only as search-engine excerpts.",
+   "src": "‘Contemporary AI lacks the imagination to diverge or negate in science’, arXiv:2606.08251",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "doherty2026": {
+   "chip": "Doherty ’26",
+   "who": "Doherty (2026)",
+   "what": "An independent re-analysis of a published catalogue of transient detections on 1950s sky-survey plates, reporting that the original statistical claims replicate; it mentions a second independent replication. Seen only as search-engine excerpts.",
+   "src": "‘Independent Replication of Nuclear Test-Transient Correlations and Earth Shadow Deficit in POSS-I Photographic Plates’, arXiv:2604.00056",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "platecritique2026": {
+   "chip": "plate critique ’26",
+   "who": "Authors not captured (2026)",
+   "what": "A critical evaluation of the same plate studies, arguing that the reported correlation becomes insignificant after normalising by observing days and that the features have not been shown to be optical transients. Seen only as search-engine excerpts.",
+   "src": "‘Critical Evaluation of Studies Alleging Evidence for Technosignatures’, arXiv:2601.21946",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I35-C",
+   "Idea 35 conjecture: a hundred-dollar light-mixing rig with adjustable saturation, noise and drift shows which fault collapses language-model experimenters, how much a noise-limited ceiling explains, and whether a characterise-first instruction recovers much of the loss",
+   "EST",
+   "none; untested proposal drafted by AI; nothing has been built or run",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I35-N",
+   "No fault-by-fault sweep of real hardware imperfections against language-model experimenters, with a noise-limited ceiling, was found",
+   "NOVEL",
+   "prior-art web search 2026-12-18 (AI, 1 extended query, 1 further query, 1 preprint page read in two parts)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I35-E",
+   "Idea 35 scores: upside 3, novelty 3, data speed 5, solo fit 5; total 16, below the sprint's bar on upside",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I35-N1",
+   "Sums only: 55 of 63 is about 87 percent, 3 of 42 is about 7 percent, and the planned sweep makes 8,640 model calls",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I35-S1",
+   "Benchmark preprint: nine models, 4,303 real experiments; optimisation success 87 percent simulated, 7 percent on hardware; gap attributed to saturation and noise absent from a deterministic simulator; no noise-limited ceiling; prompts did not ask for instrument checks; 62 percent recovered after perturbation and none diagnosed a fault; Bayesian baseline 59.5 simulated, 0.0 on hardware; repeat-noise spread 0.15 from three measurements (arXiv:2612.09490)",
+   "CITE",
+   "preprint page fetched by an automated reader in two parts (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I35-S2",
+   "Run counts 55 of 63 and 3 of 42, twelve tries per run, three repeats per condition (news account of the preprint)",
+   "REPORTED",
+   "news page fetched once by an automated reader; a press summary, not checked against the preprint's tables",
+   "REPORTED"
+  ],
+  [
+   "I35-S3",
+   "A light-mixing teaching rig for under 100 US dollars and under an hour of setup (STAR Protocols 4, 102329); a real colour-formulation testbed comparing Bayesian and agentic optimisation (arXiv:2611.11690); a simulated optics benchmark with injected errors (arXiv:2612.13082)",
+   "CITE",
+   "search-engine excerpts only; pages not opened; two author lists not captured",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I35-S4",
+   "The ready-made kit is listed at 115.99 US dollars and was shown as sold out (seller's page)",
+   "REPORTED",
+   "search-engine excerpt of a seller's page only",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I35-S5",
+   "Prior art for rejected candidates: a purpose-built MEMS gravimeter measured Earth tides (Nature 531, 614); a novelty-judgment benchmark (arXiv:2603.10303); 25,139 rating sets from 6,749 scientists (arXiv:2606.08251); a replication and a critique of the plate-transient studies (arXiv:2604.00056, arXiv:2601.21946)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I35-S6",
+   "Drafter's rough estimate: one consumer accelerometer chip is about ten times too noisy at tidal periods to see the Earth tides",
+   "EST",
+   "none; estimated by the AI drafter from recalled datasheet figures, not checked",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

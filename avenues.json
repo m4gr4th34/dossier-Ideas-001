@@ -239,6 +239,18 @@
    ]
   },
   {
+   "name": "Idea 35 · The nasty bench",
+   "thesis": "AI aces the simulated lab and flunks the real one. Build the bench that shows which fault does it. Untested conjecture, scored 16 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "aisle2026",
+    "baird2023",
+    "testbed2026"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -792,6 +804,30 @@
     "expr": "5000 * 3 / 3600",
     "lo": 4.0,
     "hi": 4.4
+   },
+   {
+    "label": "Idea 35 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20",
+    "expr": "3 + 3 + 5 + 5",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 35: 55 of 63 simulated runs is about 87 percent",
+    "expr": "55 / 63 * 100",
+    "lo": 86.5,
+    "hi": 88.0
+   },
+   {
+    "label": "Idea 35: 3 of 42 real runs is about 7 percent",
+    "expr": "3 / 42 * 100",
+    "lo": 6.5,
+    "hi": 7.5
+   },
+   {
+    "label": "Idea 35: three models, three dials at four levels, ten repeats, two conditions and twelve tries make 8,640 model calls",
+    "expr": "3 * 3 * 4 * 10 * 2 * 12",
+    "lo": 8640,
+    "hi": 8640
    }
   ]
  }

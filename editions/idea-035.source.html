@@ -1,0 +1,283 @@
+<!--edition
+eyebrow: An Open Dossier · <b>Ideas-001</b> · Idea 35
+title: The nasty bench: turn up real hardware faults until the AI experimenter breaks
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<div class="kicker teal">IDEA 35 · AI FOR RESEARCH: EXPERIMENT-RUNNING AGENTS ON REAL HARDWARE; OPTICS</div>
+
+<p class="punch">AI aces the simulated lab and flunks the real one. Build the bench that shows which fault does it.</p>
+
+<p class="scores"><span class="mono"><b>16</b> of 20</span> <span class="mono"><b>3</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>5</b> solo fit</span> <span class="mono pill no">below the bar on upside</span></p>
+
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> The benchmark compared clean with real. Nobody has turned the dial in between.</p><p class="glance g-test"><b>First test</b> Three dials, four levels, ten repeats, with and without one sentence of advice. Every run takes seconds.</p><p class="glance g-kill"><b>How it dies</b> The LED rig is too clean, and no dial setting opens a gap.</p></div>
+
+<p class="abstract"><b>The bet · untested.</b> A December 2026 benchmark found language models reaching the target in 87 percent of simulated colour-mixing runs and 7 percent of real ones, and blamed sensor saturation and noise that its simulator lacks. Nobody has yet turned those faults up and down on real hardware to see where an AI experimenter breaks. We conjecture that a light-mixing rig costing about a hundred dollars, with saturation, noise and drift made adjustable, is expected to show which fault causes the collapse, how much of it a noise-limited ceiling explains, and whether one instruction, check your instrument first, wins much of it back. <b>Nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author.</p>
+
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>The headline of the month is that AI systems ace simulated experiments and flunk real ones. The benchmark that showed it compared a clean simulator with a real robot. That is two conditions. It says the gap exists. It does not say which property of real hardware opens it.</p><p>A physicist would vary one thing at a time. Take a real bench simple enough to model exactly, mixing coloured light onto a sensor, and make its faults adjustable: push the sensor into saturation, shorten the exposure until noise dominates, let a lamp drift. Then run the same AI experimenters at every setting and watch where they fall over.</p><p>Because the bench is simple, the best possible score at each setting can be computed from the measured noise. That ceiling separates two things the headline mixes: tasks the hardware makes impossible, and tasks the model fails.</p></div></details>
+
+<h2><span class="num">01</span>Why now</h2>
+
+<p class="fact"><b>The collapse is two weeks old.</b> Nine language models, 4,303 real experiments, and on comparable optimisation tasks success fell from 87 percent in simulation to 7 percent on physical hardware <button class="cite" data-c="aisle2026">AISLE ’26</button>. A news account gives the counts as 55 of 63 simulated runs and 3 of 42 real ones, with at most twelve tries per run <button class="cite" data-c="aislepress2026">AISLE news ’26</button>.</p>
+
+<p class="fact"><b>The explanation was argued, not tested.</b> The authors attribute the gap largely to saturation and measurement noise that the simulator lacks. Their simulator returns the same colour for the same input; no noise or saturation was added to it to see whether the score then falls, and no noise-limited ceiling is reported <button class="cite" data-c="aisle2026">AISLE ’26</button>.</p>
+
+<p class="fact"><b>Nobody told the models to check the instrument.</b> The prompts did not ask for repeat measurements or instrument checks, and only one run of 42 attributed saturated readings to the instrument. When hardware was perturbed, 62 percent of runs recovered the target but none diagnosed a fault <button class="cite" data-c="aisle2026">AISLE ’26</button>.</p>
+
+<p class="fact"><b>A classical optimiser fell too.</b> A Bayesian optimisation baseline scored 59.5 in simulation and 0.0 on hardware <button class="cite" data-c="aisle2026">AISLE ’26</button>. Our reading, not the authors’: part of the collapse may belong to the task and the bench, not to the models.</p>
+
+<p class="fact"><b>The cheap bench exists.</b> A published teaching rig matches colours with LEDs and a light sensor under a microcontroller, for under 100 US dollars and less than an hour of setup by its authors’ account <button class="cite" data-c="baird2023">Baird ’23</button>.</p>
+
+<p class="fact"><b>Others are circling.</b> A November 2026 testbed compared Bayesian and agentic optimisation on a real colour-formulation robot, where the agent concluded it had reached the noise floor <button class="cite" data-c="testbed2026">colour testbed ’26</button>. An optics benchmark injects drift, noise and damage in simulation and notes that real instrument nuisances may make its pass rates optimistic <button class="cite" data-c="opticslaberrors">OpticsLab ’26, errors</button>.</p>
+
+<div class="reported">
+<span class="tag">REPORTED</span><b>Non-independent source:</b> <b>A seller’s page and a news site.</b> The ready-made kit is listed at 115.99 US dollars and was shown as sold out in the search excerpt of the seller’s page <button class="cite" data-c="kitseller">kit seller page</button>; the under-100-dollar figure is the rig’s authors’ own. The run counts and the twelve-try limit come from a news account of the preprint, which also states that some averages it quotes are its own arithmetic <button class="cite" data-c="aislepress2026">AISLE news ’26</button>. Ordinary explanation to keep in view: prices and stock change, and a news summary can misread a table; the counts were not checked against the preprint’s own tables.
+</div>
+
+<h2><span class="num">02</span>The first two weeks</h2>
+
+<p class="note">A plan, not a record: none of this has been done, and each duration is an expectation.</p>
+
+<p class="step"><b>Days 1 to 3</b> Build the rig. Measure it before using it: several hundred repeats per setting for the noise, a map of where the sensor saturates against gain and exposure, and an hour of logging for drift as the LED warms. Fit the forward model of light mixing.</p>
+
+<p class="step"><b>Days 4 to 5</b> Define three dials on the real hardware, saturation, noise and drift, each at four levels. For every setting, compute the ceiling: how often a solver that knows the forward model hits the target in twelve tries, given the measured noise. Fix the task, the tolerance and the analysis in writing first.</p>
+
+<p class="step"><b>Days 6 to 10</b> Run three language models and a Bayesian optimiser at every setting, ten repeats each, twice: once as the benchmark did, and once with one added instruction to characterise the instrument before optimising.</p>
+
+<p class="step"><b>Days 11 to 14</b> Publish success against each dial, raw and as a fraction of the ceiling, the difference the instruction makes, every log, and the firmware and harness so anyone with the same parts can rerun it.</p>
+
+<h2><span class="num">03</span>If it works</h2>
+
+<p class="win"><b>A cause, not a contrast.</b> Which real fault breaks an AI experimenter, and at what level, measured on hardware.</p>
+
+<p class="win"><b>A verdict on the cheap fix.</b> If one instruction recovers most of the loss, the models can do it and do not think to. If it does not, the weakness is deeper than a prompt.</p>
+
+<p class="win"><b>A bench anyone can copy.</b> A hundred dollars, exact ground truth and a published ceiling make a real-hardware test that does not need a robot laboratory. Offering it to the open network is possible and is the author’s decision.</p>
+
+<h2><span class="num">04</span>How it dies</h2>
+
+<p class="kill"><b>The rig may be too clean.</b> Light on a sensor is far kinder than pipetting dye; if no dial setting opens a gap, the result says little about wet laboratories.</p>
+
+<p class="kill"><b>Engineered faults are not natural faults.</b> A dial that adds saturation on purpose is still a designed experiment.</p>
+
+<p class="kill"><b>Noise may be the wrong dial.</b> On one platform the authors measured repeat noise well below their threshold, a spread of 0.15 against a limit of 1, from three measurements <button class="cite" data-c="aisle2026">AISLE ’26</button>. Saturation is the one to watch.</p>
+
+<p class="kill"><b>Short shelf life.</b> Models change monthly, and the benchmark’s authors already plan to score recognition of hidden drift <button class="cite" data-c="aisle2026">AISLE ’26</button>.</p>
+
+<p class="kill"><b>The fix is obvious.</b> The benchmark team is best placed to test it and may publish first.</p>
+
+<p class="kill"><b>A toy result may be over-read.</b> One cheap rig and three models are a case study, not a law.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that a hundred-dollar light-mixing rig with adjustable saturation, noise and drift is expected to show which fault collapses language-model experimenters, how much of the loss a noise-limited ceiling explains, and whether an instruction to characterise the instrument first recovers much of it, is a conjecture: nothing has been built or run. It is claim <span class="mono">I35-C</span> in the public ledger. That no such fault-by-fault sweep on real hardware has been published is claim <span class="mono">I35-N</span>, true only to our knowledge after one extended search and a reading of the benchmark preprint. <b>The first person to confirm or refute either gets named credit in the next version.</b>
+</div>
+
+<h2><span class="num">05</span>What lost this hour</h2>
+
+<p class="note">Nothing cleared the sprint’s bar this hour, which is 16 of 20 with an upside of at least 4. This idea totals 16 but its upside is 3, so it is published as the best of five candidates, three of them about making AI better at research; it is one of those three. The others were dropped as follows.</p>
+
+<p class="lost"><b>Feeling the Moon’s pull with a consumer accelerometer chip.</b> The second survivor, and the bigger swing. Purpose-built micromachined gravimeters have measured the Earth tides, and their makers state that the accelerometers in phones are not stable enough <button class="cite" data-c="middlemiss2016">Middlemiss ’16</button>. By the drafter’s rough estimate from recalled datasheet figures, one consumer chip is about ten times too noisy at tidal periods; that estimate was not checked. About 15 of 20.</p>
+
+<p class="lost"><b>Measuring how long an idea stays new, from papers that scoop each other.</b> Novelty judging is already heavily benchmarked <button class="cite" data-c="rinobench2026">RINoBench ’26</button>, and this would add a statistic, not a capability. Upside 3.</p>
+
+<p class="lost"><b>Learning one researcher’s taste from pairwise choices.</b> Taken at scale: one 2026 study collected 25,139 rating sets from 6,749 scientists and trained a model on them <button class="cite" data-c="tastestudy2026">taste study ’26</button>.</p>
+
+<p class="lost"><b>An independent plate-archive check of the 1950s sky transients.</b> Crowded: independent replications and a critical evaluation all appeared in 2026 <button class="cite" data-c="doherty2026">Doherty ’26</button> <button class="cite" data-c="platecritique2026">plate critique ’26</button>.</p>
+
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 35 of the 72-hour idea sprint, in ai for research: experiment-running agents on real hardware; optics, proposed Friday 18 December 2026, 21:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 3, novelty 3, data speed 5, solo fit 5; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I35-E</span> in the ledger, and the author has not signed them. Upside 3: a diagnosis of a two-week-old benchmark and a cheap shared test; it would be a 4 only if the bench were adopted by others, which nothing here supports. Novelty 3: the benchmark and a real-hardware agent comparison are published; the fault-by-fault sweep was not found. Data speed 5: the rig is a few parts and each run takes seconds. Solo fit 5: LEDs, a sensor, a laptop and paid model access.</p><p>About a hundred dollars of parts by the rig’s authors’ account, plus paid access to three language models for several thousand short calls. Not otherwise priced.</p></div></details>
+
+<p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
+<!--/slot:body-->
+<!--slot:head_extra-->
+
+  /* MODERN-LOOK:START (written by tools/build_ideas.py; edit MODERN_CSS there) */
+  :root{--paper:#f6f7f9;--ink:#0d1117;--ink2:#5b6472;--card:#ffffff;--line:rgba(13,17,23,.09);
+        --accent:#4f46e5;--accent-soft:#eef0ff;--teal:#4f46e5;--teal-soft:#eef0ff;--teal-glow:rgba(79,70,229,.28);
+        --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+        --serif:var(--display)}
+  body::after{display:none}
+  body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  header{background-color:#0d1117;color:#fff;border-bottom:none;padding:26px 0 46px;
+         background-image:radial-gradient(900px 380px at 88% -12%,rgba(99,102,241,.50),transparent 60%),radial-gradient(700px 340px at -5% 115%,rgba(20,184,166,.26),transparent 60%)}
+  .eyebrow{color:rgba(255,255,255,.60);letter-spacing:.12em;font-size:11.5px}
+  .eyebrow b{color:#a5b4fc}
+  h1{font-family:var(--display);font-weight:800;letter-spacing:-.032em;line-height:1.04;font-size:clamp(30px,5.6vw,54px);margin:.75em 0 .38em;color:#fff;text-wrap:balance}
+  .byline{font-family:var(--display);font-style:normal;color:rgba(255,255,255,.74);font-size:15px}
+  .byline-updated,.byline-status{color:rgba(255,255,255,.50)}
+  header .btn{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-family:var(--display);font-weight:600;font-size:13.5px;padding:8px 15px;box-shadow:none}
+  header .btn.primary,header .btn.primary:hover{background:#fff;color:#0d1117;border-color:#fff;box-shadow:none}
+  .provenance{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px}
+  .provenance .pv-item{color:#fff;border-right-color:rgba(255,255,255,.12)}
+  .provenance .pv-k{color:rgba(255,255,255,.52)}
+  .provenance a.pv-item .pv-v{color:#a5b4fc}
+  .provenance a.pv-item:hover{background:rgba(255,255,255,.07)}
+  .lineage-strip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
+  .lineage-strip b{color:#fff}.lineage-strip a{color:#a5b4fc}
+  h2{font-family:var(--display);font-weight:750;font-size:29px;letter-spacing:-.022em;line-height:1.15;margin:58px 0 8px}
+  h2 .num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 9px;margin-right:12px;vertical-align:6px}
+  h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.015em;line-height:1.25;margin:36px 0 4px}
+  .abstract{font-family:var(--display);font-size:17px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 34px rgba(13,17,23,.06);max-width:none}
+  .abstract b{color:var(--ink)}
+  .abstract b:first-child{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .kicker{letter-spacing:.1em}
+  .kicker.teal{color:var(--accent)}
+  .punch{font-family:var(--display);font-style:normal;font-weight:700;font-size:21px;line-height:1.3;letter-spacing:-.015em;border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0 22px;max-width:46ch}
+  .openclaim,.forecast,.reported{border-radius:14px;border-width:1px;border-left-width:4px}
+  .cite{border-radius:999px;border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+  .popcard{border-radius:12px;border-left-width:3px;box-shadow:0 6px 22px rgba(13,17,23,.06)}
+  .popcard.citecard{border-left-color:var(--accent)}
+  .howto{border:1px solid var(--line);border-radius:14px}
+  .av-card{border-radius:16px;border:1px solid var(--line);border-top:1px solid var(--line);box-shadow:0 6px 24px rgba(13,17,23,.05)}
+  .av-card.t-open,.av-card.t-est,.av-card.t-forecast,.av-card.t-reported{border-top-color:var(--line)}
+  .av-card .av-name{font-family:var(--display);font-weight:700;letter-spacing:-.012em}
+  .s-chip{border-radius:999px}
+  .console{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  button#run{border-radius:999px;background:var(--accent)}
+  .tally{border-top:1px solid var(--line)}
+  .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
+  .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
+  footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
+  /* MODERN-LOOK:END */
+
+  .kicker:first-child{margin-top:34px}
+  .kicker + .punch{font-size:clamp(28px,4.8vw,42px);font-weight:800;letter-spacing:-.032em;line-height:1.08;border-left:none;padding:0;margin:10px 0 18px;max-width:20ch;text-wrap:balance}
+  .scores{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 26px;max-width:none}
+  .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+  .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
+  .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
+  h2 + .punch{margin-top:12px}
+  @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
+<!--/slot:head_extra-->
+<!--slot:cites-->
+<!-- GENERATED by tools/build_ideas.py from ideas/idea-035.json. Edit the JSON, not this file. -->
+<script type="application/json" id="cites-data">
+{
+ "aisle2026": {
+  "who": "Zhang, Huang, He and 37 co-authors (2026)",
+  "what": "Introduces an open, distributed network of automated laboratories that runs experiments proposed by AI agents on real instruments. Nine language models, 4,303 real experiments: on comparable optimisation tasks success fell from 87 percent in simulation to 7 percent on hardware, which the authors attribute largely to saturation and measurement noise missing from the simulator. No noise-limited ceiling is reported, the prompts did not ask models to check the instrument, and a Bayesian optimisation baseline scored 59.5 in simulation and 0.0 on hardware.",
+  "src": "‘AI Scientists’ Last Exam: Nature as the Last Verifier Towards Closed-Loop Discovery’, arXiv:2612.09490"
+ },
+ "aislepress2026": {
+  "who": "News account of the benchmark preprint (December 2026)",
+  "what": "A news site’s summary of the preprint: the target was reached in 55 of 63 simulated runs and 3 of 42 real runs, with at most twelve tries per run and three repeats per condition. The site states that some averages it quotes are its own arithmetic from the paper’s table.",
+  "src": "fourweekmba.com, ‘AI Models Hit 87% in Simulated Labs, 7% on Real Hardware’"
+ },
+ "baird2023": {
+  "who": "Baird and Sparks (2023)",
+  "what": "A protocol for building a minimal self-driving laboratory that matches colours with LEDs and a light sensor under a small microcontroller, with Bayesian optimisation, for under 100 US dollars and less than an hour of setup by the authors’ account. Seen only as abstracts in search-engine excerpts.",
+  "src": "‘Building a Hello World for self-driving labs: The Closed-loop Spectroscopy Lab Light-mixing demo’, STAR Protocols 4, 102329, doi:10.1016/j.xpro.2023.102329"
+ },
+ "kitseller": {
+  "who": "Seller’s product page for the light-mixing demo kit (undated)",
+  "what": "Lists the ready-made kit at 115.99 US dollars and showed it as sold out. The seller’s own page, seen only as a search-engine excerpt.",
+  "src": "groupgets.com, ‘Closed-Loop Spectroscopy Lab: Light-Mixing Demo Kit’"
+ },
+ "testbed2026": {
+  "who": "Testbed authors (2026); author list not captured",
+  "what": "A physical testbed built from a commercial laboratory robot that compares Bayesian and agentic optimisation on a closed-loop colour-formulation task; in one campaign the agent checked for drift and concluded it had reached the noise floor. Seen only as search-engine excerpts.",
+  "src": "‘A Physical Testbed for Self-Driving Laboratories: Comparing Bayesian and Agentic Optimization in a Minimal Closed-Loop Color Formulation Task’, arXiv:2611.11690"
+ },
+ "opticslaberrors": {
+  "who": "OpticsLab authors (2026); author list not captured",
+  "what": "A simulated optics benchmark for language-model agents that injects thermal drift, irreversible sample damage and measurement noise, and notes that real instrument nuisances may make its reported pass rates optimistic. Seen only as a third-party summary in a search-engine excerpt.",
+  "src": "‘OpticsLab: Can LLM Agents Run Laboratory Experiments?’, arXiv:2612.13082"
+ },
+ "middlemiss2016": {
+  "who": "Middlemiss and co-authors (2016); author list not captured",
+  "what": "Reports a purpose-built micromachined gravimeter stable enough to measure the Earth tides, and states that the accelerometers found in phones are cheap but not stable enough to be called gravimeters. Seen only as an abstract in a search-engine excerpt.",
+  "src": "‘Measurement of the Earth tides with a MEMS gravimeter’, Nature 531, 614"
+ },
+ "rinobench2026": {
+  "who": "RINoBench authors (2026); author list not captured",
+  "what": "An automated benchmark for judging the novelty of research ideas with language models. Seen only as search-engine excerpts.",
+  "src": "‘Is this Idea Novel? An Automated Benchmark for Judgment of Research Ideas’, arXiv:2603.10303"
+ },
+ "tastestudy2026": {
+  "who": "Authors not captured (2026)",
+  "what": "Collects 25,139 rating sets from 6,749 scientists scoring ideas on novelty, feasibility, likely truth and adoption, and reports that a model trained on those ratings captures field taste better than leading models. Seen only as search-engine excerpts.",
+  "src": "‘Contemporary AI lacks the imagination to diverge or negate in science’, arXiv:2606.08251"
+ },
+ "doherty2026": {
+  "who": "Doherty (2026)",
+  "what": "An independent re-analysis of a published catalogue of transient detections on 1950s sky-survey plates, reporting that the original statistical claims replicate; it mentions a second independent replication. Seen only as search-engine excerpts.",
+  "src": "‘Independent Replication of Nuclear Test-Transient Correlations and Earth Shadow Deficit in POSS-I Photographic Plates’, arXiv:2604.00056"
+ },
+ "platecritique2026": {
+  "who": "Authors not captured (2026)",
+  "what": "A critical evaluation of the same plate studies, arguing that the reported correlation becomes insignificant after normalising by observing days and that the features have not been shown to be optical transients. Seen only as search-engine excerpts.",
+  "src": "‘Critical Evaluation of Studies Alleging Evidence for Technosignatures’, arXiv:2601.21946"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Idea 35 of Dossier Ideas-001, on its own page. It is a living page: it stays open, can be amended, and carries no DOI. The list of every idea, with the console that recomputes each score total, is <a href="index.html">the front page</a>, which is Chapter 1. How each source was read, and what has not been reviewed, is on the <a href="dossier.html">audit trail</a>. All chapters are listed <a href="lineage.html">here</a>.
+  <br><br><a href="idea-034.html">← Idea 34</a> &nbsp;·&nbsp; <a href="lineage.html">All ideas</a>
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. No idea here has been tried.</span>
+</footer>
+
+<!--/slot:foot-->

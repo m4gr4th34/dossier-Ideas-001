@@ -30,6 +30,7 @@ An Open Dossier · **Ideas-001**
 | Idea 27 · Recall notices for science | The bug is public, the fix is public and the research code is public. Only the letter to the authors is missing. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | numbugs2017, crossproject2020, fuschneider2020 |
 | Idea 28 · Snow, timed | The laboratory proved the physics. The phone industry built the detector. Nobody has introduced them. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | henley2024, mu2024, plastics2023 |
 | Idea 31 · Proof on trial | Three proofs checked by machine in ten weeks. Each one coughed up an assumption nobody had written down. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | benshahar2026, deng2026, niu2016 |
+| Idea 35 · The nasty bench | AI aces the simulated lab and flunks the real one. Build the bench that shows which fault does it. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | aisle2026, baird2023, testbed2026 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | A currency rule is a claim about how people will behave. People can be asked. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half | The literature records what worked. The corridor remembers what did not. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -115,8 +116,12 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 34 total: upside 4 + novelty 2 + data speed 3 + solo fit 4 = 13 of 20
 - [PASS] Idea 34: one 500 nm photon carries about 4 × 10^-19 joules (value in units of 10^-19 J)
 - [PASS] Idea 34: 5,000 trials at one every three seconds take a little over four hours
+- [PASS] Idea 35 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 35: 55 of 63 simulated runs is about 87 percent
+- [PASS] Idea 35: 3 of 42 real runs is about 7 percent
+- [PASS] Idea 35: three models, three dials at four levels, ten repeats, two conditions and twelve tries make 8,640 model calls
 
-**TOTAL: 66 checks · 66 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 70 checks · 70 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -142,7 +147,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 34 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 35 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 > **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal that nobody has tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
@@ -486,6 +491,16 @@ Can you see a single photon? Decades on, the answer is still disputed. Be the de
 
 A 2016 experiment reported that people detect a single photon at the cornea more often than chance [Tinsley ’16], and a later correspondence is titled as finding still no evidence for it [Holmes ’18]. A 2023 feasibility study showed, in simulation only, that weak ordinary light pulses and at least 5,000 forced-choice trials are expected to recover how accurate one observer is at each small photon number [van der Reep ’23]. We conjecture that a single trained observer can run that experiment at home in two weeks and publish the first such curve. On two searches no human data from this method was found.
 
+### Idea 35 — The nasty bench: turn up real hardware faults until the AI experimenter breaks
+
+AI aces the simulated lab and flunks the real one. Build the bench that shows which fault does it.
+
+`16 of 20 · below the bar on upside · untested: claims I35-C, I35-N, I35-E · chapter idea-035.html`
+
+**The case in one paragraph, with sources**
+
+An open network of automated laboratories ran 4,303 real experiments proposed by nine language models and reports that optimisation success fell from 87 percent in simulation to 7 percent on hardware [AISLE ’26]. A teaching rig built from a microcontroller, LEDs and a light sensor closes the same kind of loop for under a hundred dollars [Baird ’23]. We conjecture that this rig, with real saturation, noise and drift dialled up step by step, is expected to locate the fault that breaks the models and to test whether telling them to characterise the instrument first repairs it. A nearby real-hardware comparison of agents and classical optimisers exists [colour testbed ’26]; this causal sweep was not found.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -689,3 +704,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Holmes ’18** — Holmes, Wang and Kwiat (2018). A correspondence on the 2016 experiment whose title states its conclusion: still no evidence for single-photon detection by humans. Only the title and the opening of the abstract were seen, in a search-engine excerpt; the argument itself was not read. *‘Correspondence: Still no evidence for single photon detection by humans’, arXiv:1707.09341*
 
 - **van der Reep ’23** — van der Reep, Molenaar, Löffler and Pinto (2023). A feasibility study, by computer simulation only, of measuring a person’s accuracy at each small photon number with weak ordinary light pulses at 500 nm, a two-interval forced choice and a Bayesian fit. It finds at least 5,000 trials, at least three intensity levels and mean photon numbers of 1 to 4 workable, and lists doubts about receptor independence, steadiness and fatigue. It reports no human data. *‘Quantum detector tomography applied to the human visual system: a feasibility study’, J. Opt. Soc. Am. A 40, 285–293; arXiv:2209.06693*
+
+- **AISLE ’26** — Zhang, Huang, He and 37 co-authors (2026). Introduces an open, distributed network of automated laboratories that runs experiments proposed by AI agents on real instruments. Nine language models, 4,303 real experiments: on comparable optimisation tasks success fell from 87 percent in simulation to 7 percent on hardware, which the authors attribute largely to saturation and measurement noise missing from the simulator. No noise-limited ceiling is reported, the prompts did not ask models to check the instrument, and a Bayesian optimisation baseline scored 59.5 in simulation and 0.0 on hardware. *‘AI Scientists’ Last Exam: Nature as the Last Verifier Towards Closed-Loop Discovery’, arXiv:2612.09490*
+
+- **Baird ’23** — Baird and Sparks (2023). A protocol for building a minimal self-driving laboratory that matches colours with LEDs and a light sensor under a small microcontroller, with Bayesian optimisation, for under 100 US dollars and less than an hour of setup by the authors’ account. Seen only as abstracts in search-engine excerpts. *‘Building a Hello World for self-driving labs: The Closed-loop Spectroscopy Lab Light-mixing demo’, STAR Protocols 4, 102329, doi:10.1016/j.xpro.2023.102329*
+
+- **colour testbed ’26** — Testbed authors (2026); author list not captured. A physical testbed built from a commercial laboratory robot that compares Bayesian and agentic optimisation on a closed-loop colour-formulation task; in one campaign the agent checked for drift and concluded it had reached the noise floor. Seen only as search-engine excerpts. *‘A Physical Testbed for Self-Driving Laboratories: Comparing Bayesian and Agentic Optimization in a Minimal Closed-Loop Color Formulation Task’, arXiv:2611.11690*
