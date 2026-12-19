@@ -37,6 +37,7 @@ An Open Dossier · **Ideas-001**
 | Idea 43 · Noise wanted | Every observatory keeps a list of what ruins its data. Each entry is a detection of something. Read the lists. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | larsonprofile, glanzer2023, mao2026sources |
 | Idea 44 · The radar knows | A wind farm shows on weather radar while its blades turn and fades when they stop. The archive goes back years. Nobody reads it that way. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | rocturbines, frech2026 |
 | Idea 45 · The bugs in the blanks | Wildlife cameras flash the night air millions of times a year. The insects in those frames get thrown away with the blanks. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | cameratrapmanual, swanson2015, insectreview2021 |
+| Idea 46 · Dim stars | A thousand meteor cameras measure how dim the stars are, every night. They file the answer under calibration. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | roman2025, gmnreport2025, gmnflux2022 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | A currency rule is a claim about how people will behave. People can be asked. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half | The literature records what worked. The corridor remembers what did not. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -164,8 +165,14 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 45: animals in 322,653 of about 1.2 million image sets leaves roughly 73 percent empty
 - [PASS] Idea 45: three-quarters of 7 million images is about 5 million blanks
 - [PASS] Idea 45: 500 hand labels are 2.5 percent of 20,000 frames
+- [PASS] Idea 46 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 46: a change of 0.1 in optical depth at an air mass of 1.5 dims a star by about 0.16 magnitudes
+- [PASS] Idea 46: the software’s sea-level aerosol term of 0.120 times the default scale of 0.6 is 0.072 magnitudes per unit air mass
+- [PASS] Idea 46: 0.072 magnitudes per unit air mass is an optical depth of about 0.066
+- [PASS] Idea 46: one magnitude of dimming is an optical depth of about 0.92 along the line of sight
+- [PASS] Idea 46: 1,365 cameras against about five star photometers is 273 to one
 
-**TOTAL: 104 checks · 104 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 110 checks · 110 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -191,7 +198,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 45 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 46 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 > **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal that nobody has tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
@@ -645,6 +652,16 @@ Wildlife cameras flash the night air millions of times a year. The insects in th
 
 A camera-trapping manual says insects may not trigger the heat sensor, so they ride along in frames set off by something else [camera-trap manual ’12]. One public survey logged about 1.2 million image sets from 225 cameras, roughly 73 percent of them empty [Swanson ’15]. Long-term data on insect abundance are scarce [insect monitoring review ’21]. We conjecture that counting the bright smears in night frames is expected to give an activity index for night-flying insects where no survey exists.
 
+### Idea 46 — Dim stars: a thousand meteor cameras as a night-time haze network
+
+A thousand meteor cameras measure how dim the stars are, every night. They file the answer under calibration.
+
+`16 of 20 · cleared the bar · untested: claims I46-C, I46-N, I46-E · chapter idea-046.html`
+
+**The case in one paragraph, with sources**
+
+Star photometers for night-time haze number about five worldwide, and a 2025 study showed that all-sky cameras can do the job from starlight to a precision of 0.03 to 0.04 in optical depth [Román ’25]. A volunteer meteor network had 1,365 cameras operational in 2025 [GMN report ’25], and its own flux paper says the star calibration offset can swing by a magnitude in a night as the sky changes [GMN flux ’22]. We conjecture that this by-product is expected to serve as a night-time haze record.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -910,3 +927,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Swanson ’15** — Swanson, Kosmala, Lintott, Simpson, Smith and Packer (2015). Describes a survey of 225 camera traps across 1,125 square kilometres of a national park from June 2010 to May 2013: about 1.2 million image sets, with animals in 322,653, so roughly 73 percent empty. Cameras trigger on heat and motion; early infrared-flash cameras gave poor night images and were replaced by incandescent-flash cameras that take one photo per night trigger. Insects are not mentioned. *‘Snapshot Serengeti, high-frequency annotated camera trap images of 40 mammalian species in an African savanna’, Scientific Data 2:150026 (2015)*
 
 - **insect monitoring review ’21** — Authors not captured (2021). A review of standards for monitoring insects, stating that researchers need more systematic and long-term monitoring of insect abundance and diversity and that few existing schemes are standardised. Seen only as search-engine excerpts. *‘Standards and Best Practices for Monitoring and Benchmarking Insects’, Front. Ecol. Evol. 8:579193 (2021)*
+
+- **Román ’25** — Román, González-Fernández, Antuña-Sánchez and colleagues (2025). Retrieves night-time aerosol optical depth from star photometry with eight all-sky cameras at nine sites, using 56 stars and images every two minutes. Against collocated moon photometers the camera values read about 0.02 high with a precision of 0.03 to 0.04. The paper counts about five star photometers in operation worldwide and notes that moon photometers cover only part of the night and of the lunar cycle. Meteor cameras are not mentioned in the part read. *‘Star photometry with all-sky cameras to retrieve aerosol optical depth at nighttime’, Atmospheric Measurement Techniques 18, 2847 (2025), doi:10.5194/amt-18-2847-2025*
+
+- **GMN report ’25** — Roggemans, Campbell-Burns, Kalina, McIntyre, Scott, Šegon and Vida (2026). The meteor network’s own annual report. It says the network began at the end of 2018 with six cameras, had 1,365 cameras operational in 2025, and that its results and data are publicly available and updated daily. No licence is stated in the part read. *‘Global Meteor Network report 2025’, eMetN Meteor Journal, February 2026*
+
+- **GMN flux ’22** — Authors not captured (2022); a Global Meteor Network paper. A method for computing meteor shower flux from the network’s video data. Its body says the photometric offset can change by up to one magnitude during a night as sky conditions change, derives the stellar limiting magnitude from that offset, and counts a period as clear when at least half the predicted catalogue stars are detected. *‘Computing optical meteor flux using Global Meteor Network data’, arXiv:2206.11365*

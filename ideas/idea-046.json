@@ -1,0 +1,323 @@
+{
+ "n": 46,
+ "name": "Dim stars: a thousand meteor cameras as a night-time haze network",
+ "field": "Atmospheric science; night-time aerosols from existing meteor cameras",
+ "slot": "Saturday 19 December 2026, 08:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 5,
+  "solo": 4
+ },
+ "thesis": "The bet, untested: a volunteer network of more than a thousand meteor cameras measures the brightness of known stars all night, every night, in order to calibrate meteors. Its software assumes the haze never changes and files any dimming as a calibration offset. We conjecture that this offset, compared with each camera’s own clean nights, is expected to track smoke and dust through the night, when professional aerosol instruments are few, and that thin cloud, dew and dirty windows are expected to be hard to tell apart from haze.",
+ "summary": "Star photometers for night-time haze number about five worldwide, and a 2025 study showed that all-sky cameras can do the job from starlight to a precision of 0.03 to 0.04 in optical depth [[roman2025]]. A volunteer meteor network had 1,365 cameras operational in 2025 [[gmnreport2025]], and its own flux paper says the star calibration offset can swing by a magnitude in a night as the sky changes [[gmnflux2022]]. We conjecture that this by-product is expected to serve as a night-time haze record.",
+ "pitch": [
+  "Haze is measured by how much it dims a light of known brightness. By day that light is the sun. At night the instruments that can do it are few.",
+  "A meteor camera makes the same measurement by accident. To give a meteor a brightness it must first measure the stars around it against a catalogue, again and again through the night.",
+  "The software treats haze as a constant. When smoke or dust drifts over and the stars fade, the fit absorbs the loss as a calibration offset and moves on. The offset is plotted for every camera and every night, and nobody reads it as weather.",
+  "The idea is to read it. Compare each camera’s offset with its own clean nights, turn the dimming into optical depth, and check it against the daytime stations on either side of the night."
+ ],
+ "pitch_punch": "A thousand meteor cameras measure how dim the stars are, every night. They file the answer under calibration.",
+ "why_now": [
+  "The method works on purpose-built cameras. In 2025 a group retrieved night-time aerosol optical depth from star photometry with eight all-sky cameras at nine sites; against moon photometers the result read about 0.02 high, with a precision of 0.03 to 0.04 [[roman2025]].",
+  "The gap is real. The same paper counts about five star photometers in operation worldwide, and notes that moon photometers cover only part of the night and part of the lunar cycle [[roman2025]].",
+  "The network exists and is large. By its own report it began at the end of 2018 and had 1,365 cameras operational in 2025 [[gmnreport2025]]. Each camera sees 88 by 48 degrees and stars to about magnitude 6 [[vida2021gmn]].",
+  "The signal is already in its papers, as a nuisance. The network’s flux method notes that the photometric offset can vary by up to one magnitude in a night as sky conditions change, and uses the offset to set the limiting magnitude [[gmnflux2022]]. One magnitude is an optical depth of about 0.92 along the line of sight, which is cloud, not haze; the haze signal is the small part.",
+  "The software assumes constant haze. Its extinction routine uses a fixed aerosol term set by station height alone, with one scale factor, and its nightly recalibration fits a photometric offset image by image and plots it against time [[rmscode]]. At sea level with the default scale the assumed aerosol loss is 0.072 magnitudes per unit air mass, an optical depth of about 0.066. Read from the code, not run.",
+  "The plots are public. One station-night page lists a photometry report and a photometry-variation plot as images, and no data files [[gmnweblog]].",
+  "No use of a meteor camera network for aerosol optical depth was found in three searches, one of them extended. A fireball network’s paper is reported to say its cameras could serve light-pollution studies [[fripon2020]], and a wide-field star-photometry method for aerosols dates from 2021 [[widefield2021]]; both seen as excerpts."
+ ],
+ "why_punch": "Professionals have about five star photometers. The meteor network had 1,365 cameras last year and has run since 2018.",
+ "experiment": [
+  "Days 1 to 2: choose three smoke or dust episodes from 2025 or 2026 that crossed a dense part of the network, using public daytime aerosol stations as the reference. For each, list about 30 cameras under the plume and 30 well outside it.",
+  "Days 3 to 6: fetch each camera’s public photometry-variation plot for the 30 nights around each episode and read the points off the image; the open code fixes the plot’s layout. Keep only the periods the network’s own star-count test would call clear.",
+  "Days 7 to 10: for each camera, take the nightly median offset against its own clean-night baseline and convert the dimming to a change in optical depth using the camera’s elevation. The test, fixed in advance: cameras under the plume are expected to dim on plume nights by an amount that follows the daytime stations, and cameras outside are expected to stay flat.",
+  "Days 11 to 14: publish the plot reader, the numbers and every failure. If the test passes, the next step is the per-star files that stations keep, which would allow a retrieval inside each frame; asking the network for them is the author’s decision."
+ ],
+ "exp_punch": "Pick three smoke or dust episodes, read the public offset plots of 30 cameras under each plume, and see whether the stars dimmed on cue.",
+ "breakthrough": [
+  "A night-time haze record from more than a thousand sites, where the dedicated instruments number about five.",
+  "Smoke and dust followed through the night, between the daytime measurements, with a back-record to 2018.",
+  "A second product for every meteor camera, from numbers it already computes."
+ ],
+ "risks": [
+  "Thin cloud does the same thing. Cirrus, mist and dew on the window all dim stars, and a camera with no colour filters cannot tell them from haze. Smoke nights are often cloudy nights.",
+  "Only changes can be measured. In a camera that never moves, each pixel looks at one elevation, so the lens fall-off and the atmosphere cannot be separated on a single night. Everything is relative to that camera’s cleanest nights, which may not be clean.",
+  "The signal may be too small. A change of 0.1 in optical depth is about 0.16 magnitudes at an air mass of 1.5, which we expect to be close to the scatter of a single image; only strong episodes may show.",
+  "The sensor is unfiltered. We expect its band to run into the near infrared, where water vapour absorbs, so humid nights could pass for hazy ones. Assumed from the camera type, not checked.",
+  "Public means pictures. The offsets are published as plots, and reading them back loses precision. Station pages dated August 2025 appeared in search results; how far back the public pages go was not checked.",
+  "Windows get dirty and cameras get swapped. Slow drifts and steps must be removed, which also removes any slow trend in haze.",
+  "The network may already be doing this, unpublished; three searches cannot exclude it."
+ ],
+ "open": "that the photometric offset already computed by a volunteer meteor camera network, compared with each camera’s own clean nights, is expected to track smoke and dust through the night closely enough to follow daytime aerosol stations, is a conjecture: nothing has been downloaded or run. It is claim <span class=\"mono\">I46-C</span> in the public ledger. That no meteor camera network has been used to measure aerosol optical depth is claim <span class=\"mono\">I46-N</span>, true only to our knowledge after one extended and two standard searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: thin cloud and dew dim the stars just as haze does, and the cameras cannot tell them apart.",
+ "rejected": [
+  "Six candidates were sketched this hour, three of them about making AI better at research; all three were already taken. The winner comes from atmospheric science. The others were dropped as follows.",
+  "Has the cricket thermometer drifted? Compare chirp rate against temperature in recordings from 1955 to 1994 with recordings made now, to look for a shift under warming. The second survivor. The old measurements exist as downloadable files of wing-stroke rate against temperature [[walkersongs]]. The expected shift is small, the old temperatures were taken unevenly, and the prize is modest. About 14 of 20.",
+  "Guess the year: grade an AI novelty checker by asking when an idea was first published. Taken: a benchmark of 15,000 paper pairs already tests whether models can tell the newer paper from the older [[schnovel2024]].",
+  "A random-scientist baseline: does an AI scientist beat random experiments on the same budget? Taken: recent benchmarks already include random-design and random-feedback controls [[unsatz2026]] [[wainrib2026]].",
+  "Old blind data challenges, with their sealed answers, as a league for AI analysts. Too close to an earlier idea in this sprint about live blind tests, and gravitational-wave tasks for agents already exist [[gwbench2026]].",
+  "Hobby hydrogen-line antennas as an all-sky watch for the next fast radio burst in our galaxy. Taken: a global array of low-cost receivers was proposed in 2017 [[lowcostfrb2017]], and a professional all-sky monitor is being built out [[grex2021]]."
+ ],
+ "score_note": "Upside 4: a night-time aerosol record from more than a thousand existing sites would be new data where dedicated instruments are few; it drops to 3 if only the strongest smoke and dust episodes show. Novelty 3: star photometry for aerosols is published, including with all-sky cameras; using a meteor network’s calibration by-product was not found. Data speed 5: plots are public for every camera and night, and the first comparison takes days. Solo fit 4: a laptop is enough; cloud screening and reading numbers off plots need care.",
+ "cost": "A laptop and public downloads. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 46: a change of 0.1 in optical depth at an air mass of 1.5 dims a star by about 0.16 magnitudes",
+   "expr": "1.0857 * 0.1 * 1.5",
+   "lo": 0.16,
+   "hi": 0.165
+  },
+  {
+   "label": "Idea 46: the software’s sea-level aerosol term of 0.120 times the default scale of 0.6 is 0.072 magnitudes per unit air mass",
+   "expr": "0.120 * 0.6",
+   "lo": 0.072,
+   "hi": 0.072
+  },
+  {
+   "label": "Idea 46: 0.072 magnitudes per unit air mass is an optical depth of about 0.066",
+   "expr": "0.120 * 0.6 / 1.0857",
+   "lo": 0.066,
+   "hi": 0.0665
+  },
+  {
+   "label": "Idea 46: one magnitude of dimming is an optical depth of about 0.92 along the line of sight",
+   "expr": "1 / 1.0857",
+   "lo": 0.92,
+   "hi": 0.925
+  },
+  {
+   "label": "Idea 46: 1,365 cameras against about five star photometers is 273 to one",
+   "expr": "1365 / 5",
+   "lo": 273,
+   "hi": 273
+  }
+ ],
+ "card_cites": [
+  "roman2025",
+  "gmnreport2025",
+  "gmnflux2022"
+ ],
+ "cites": {
+  "roman2025": {
+   "chip": "Román ’25",
+   "who": "Román, González-Fernández, Antuña-Sánchez and colleagues (2025)",
+   "what": "Retrieves night-time aerosol optical depth from star photometry with eight all-sky cameras at nine sites, using 56 stars and images every two minutes. Against collocated moon photometers the camera values read about 0.02 high with a precision of 0.03 to 0.04. The paper counts about five star photometers in operation worldwide and notes that moon photometers cover only part of the night and of the lunar cycle. Meteor cameras are not mentioned in the part read.",
+   "src": "‘Star photometry with all-sky cameras to retrieve aerosol optical depth at nighttime’, Atmospheric Measurement Techniques 18, 2847 (2025), doi:10.5194/amt-18-2847-2025",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "gmnreport2025": {
+   "chip": "GMN report ’25",
+   "who": "Roggemans, Campbell-Burns, Kalina, McIntyre, Scott, Šegon and Vida (2026)",
+   "what": "The meteor network’s own annual report. It says the network began at the end of 2018 with six cameras, had 1,365 cameras operational in 2025, and that its results and data are publicly available and updated daily. No licence is stated in the part read.",
+   "src": "‘Global Meteor Network report 2025’, eMetN Meteor Journal, February 2026",
+   "kind": "press",
+   "read": "page"
+  },
+  "gmnflux2022": {
+   "chip": "GMN flux ’22",
+   "who": "Authors not captured (2022); a Global Meteor Network paper",
+   "what": "A method for computing meteor shower flux from the network’s video data. Its body says the photometric offset can change by up to one magnitude during a night as sky conditions change, derives the stellar limiting magnitude from that offset, and counts a period as clear when at least half the predicted catalogue stars are detected.",
+   "src": "‘Computing optical meteor flux using Global Meteor Network data’, arXiv:2206.11365",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "vida2021gmn": {
+   "chip": "Vida ’21",
+   "who": "Vida and colleagues (2021)",
+   "what": "Describes the network: low-cost video cameras on small single-board computers running open-source software, more than 450 cameras in 30 countries at the time, a field of view of 88 by 48 degrees, a limiting stellar magnitude of 6.0 plus or minus 0.5 and 25 frames per second. The abstract does not discuss photometric calibration.",
+   "src": "‘The Global Meteor Network: Methodology and First Results’, arXiv:2107.12335",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "rmscode": {
+   "chip": "RMS code",
+   "who": "Contributors to the open-source meteor station software (2026)",
+   "what": "The station software’s source. Its extinction routine computes a loss per unit air mass from fixed Rayleigh, aerosol and ozone terms, the aerosol term depending on station height alone, multiplied by one scale factor whose default is 0.6. Its nightly recalibration fits a photometric offset for each image and saves a plot of the offset against time. The code was read, not run.",
+   "src": "RMS repository on GitHub, CroatianMeteorNetwork/RMS, commit 59b74fc (8 September 2026)",
+   "kind": "repo",
+   "read": "page"
+  },
+  "gmnweblog": {
+   "chip": "GMN weblog page",
+   "who": "The meteor network’s public site (2026)",
+   "what": "A public page for one camera and one night. It lists image files including a photometry report, a photometry-variation plot and an observing-periods plot, with a timelapse video. No data files are offered on the page. The images themselves were not opened.",
+   "src": "Global Meteor Network weblog, station US000G, night of 2 May 2026",
+   "kind": "press",
+   "read": "page"
+  },
+  "fripon2020": {
+   "chip": "FRIPON ’20",
+   "who": "Colas and colleagues (2020)",
+   "what": "Describes a fireball network of about 100 all-sky cameras. A search-engine excerpt says the infrastructure can also be used to conduct large-scale light-pollution studies. Seen only as a search-engine excerpt.",
+   "src": "‘FRIPON: a worldwide network to track incoming meteoroids’, Astronomy and Astrophysics 644, A53 (2020), arXiv:2012.00616",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "widefield2021": {
+   "chip": "wide-field aerosols ’21",
+   "who": "Authors not captured (2021)",
+   "what": "Presents a method to measure vertical aerosol optical depth on clear nights with a wide-field camera and photographic lens on a tracking mount, and stresses the calibration it needs. Seen only as a search-engine excerpt.",
+   "src": "‘A New Method for Aerosol Measurement using Wide-field Photometry’, arXiv:2101.03074",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "walkersongs": {
+   "chip": "song files page",
+   "who": "A society-hosted reference site on singing insects (page undated)",
+   "what": "Describes forty years of cricket and katydid recordings, 1955 to 1994, analysed by hand from spectrograms, and downloadable files that plot wing-cycling rate against temperature for individual recordings of 30 species in a first stage.",
+   "src": "Singing Insects of North America, ‘Spectrographic analyses of songs’",
+   "kind": "press",
+   "read": "page"
+  },
+  "schnovel2024": {
+   "chip": "SchNovel ’24",
+   "who": "Authors not captured (2024)",
+   "what": "A benchmark of 15,000 pairs of papers from six fields, published 2 to 10 years apart, that asks language models which paper of a pair is the more novel, taking the more recent one as the answer. Seen only as a search-engine excerpt.",
+   "src": "‘Evaluating and Enhancing Large Language Models for Novelty Assessment in Scholarly Publications’, arXiv:2409.16605",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "unsatz2026": {
+   "chip": "Unsatz ’26",
+   "who": "Authors not captured (2026)",
+   "what": "A discovery benchmark in which agents buy experiments in simulated worlds; its baselines include a random design that buys affordable experiments with uniformly drawn settings. Seen only as a search-engine excerpt.",
+   "src": "‘Unsatz: Evaluating Scientific Discovery Without a Given Ansatz’, arXiv:2611.03713",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "wainrib2026": {
+   "chip": "Wainrib ’26",
+   "who": "Wainrib, Bodinier, Dakhli, Monserrat and colleagues (2026)",
+   "what": "Tests whether an AI scientist agent learns from experimental feedback, with a random-selection baseline and a random-feedback control. Seen only as a search-engine excerpt.",
+   "src": "‘Can AI Scientist Agents Learn from Lab-in-the-Loop Feedback? Evidence from Iterative Perturbation Discovery’, arXiv:2603.26177",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "gwbench2026": {
+   "chip": "gwBenchmarks ’26",
+   "who": "Islam, Wadekar and Zhou (2026)",
+   "what": "Eight end-to-end gravitational-wave tasks for AI agents, scored by a separate evaluator; two of fifteen agent configurations failed integrity checks. Seen only as a search-engine excerpt.",
+   "src": "‘gwBenchmarks: Evaluating scientific agents in high-precision gravitational-wave astronomy’, arXiv:2605.11269",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "lowcostfrb2017": {
+   "chip": "low-cost burst array ’17",
+   "who": "Authors not captured (2017)",
+   "what": "Proposes searching for very bright radio bursts from our own galaxy with a global array of low-cost receivers, including phones through a citizen-science application and software-defined radios costing about ten dollars each. Seen only as a search-engine excerpt.",
+   "src": "‘Searching for giga-Jansky fast radio bursts from the Milky Way with a global array of low-cost radio receivers’, arXiv:1701.01475",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "grex2021": {
+   "chip": "GReX ’21",
+   "who": "Connor, Shila, Kulkarni, Flygare, Hallinan, Li and colleagues (2021)",
+   "what": "Presents an all-sky monitor for the brightest radio bursts, building on an earlier experiment, with clusters of antennas planned around the world. Seen only as a search-engine excerpt.",
+   "src": "‘Galactic Radio Explorer: an all-sky monitor for bright radio bursts’, arXiv:2101.09905",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I46-C",
+   "Idea 46 conjecture: the photometric offset already computed by a volunteer meteor camera network, compared with each camera's own clean nights, tracks smoke and dust through the night closely enough to follow daytime aerosol stations",
+   "EST",
+   "none; untested proposal drafted by AI; nothing has been downloaded or run",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I46-N",
+   "No use of a meteor camera network to measure aerosol optical depth was found",
+   "NOVEL",
+   "prior-art web search 2026-12-19 (AI, 1 extended query, 2 standard queries, 5 pages read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I46-E",
+   "Idea 46 scores: upside 4, novelty 3, data speed 5, solo fit 4; total 16, clears the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I46-X1",
+   "Assumptions that a typical camera looks through about 1.5 air masses, that the scatter of a single image is near 0.16 magnitudes, and that the unfiltered sensor responds into the near infrared",
+   "EST",
+   "none; the AI drafter's expectation, not checked against any camera or data",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I46-N1",
+   "Sums only: 1.0857 x 0.1 x 1.5 is 0.163; 0.120 x 0.6 is 0.072, and divided by 1.0857 is 0.066; 1 / 1.0857 is 0.92; 1,365 / 5 is 273 (1.0857 is 2.5 divided by the natural logarithm of 10, entered as a constant)",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I46-S1",
+   "Star photometry with eight all-sky cameras at nine sites gives night-time aerosol optical depth about 0.02 high with precision 0.03 to 0.04 against moon photometers; about five star photometers operate worldwide (Atmos. Meas. Tech. 18, 2847)",
+   "CITE",
+   "journal page fetched once by an automated reader (first 100,000 of 188,751 characters); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I46-S2",
+   "The meteor network's cameras see 88 by 48 degrees, reach stellar magnitude 6.0 plus or minus 0.5 and run at 25 frames per second; more than 450 cameras in 30 countries in 2021 (arXiv:2107.12335)",
+   "CITE",
+   "arXiv abstract page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I46-S3",
+   "The network's photometric offset can change by up to one magnitude in a night as sky conditions change, and sets the stellar limiting magnitude (arXiv:2206.11365)",
+   "CITE",
+   "arXiv page fetched once by an automated reader (stored copy with body text); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I46-S4",
+   "The network began at the end of 2018 and had 1,365 cameras operational in 2025; results and data publicly available (network's own report, eMetN, February 2026)",
+   "REPORTED",
+   "report page fetched in part once by an automated reader (stored copy); no person opened it",
+   "REPORTED"
+  ],
+  [
+   "I46-S5",
+   "A public station-night page lists a photometry report and a photometry-variation plot as images and offers no data files (network weblog, station US000G, 2 May 2026)",
+   "REPORTED",
+   "project page fetched once by an automated reader; the images were not opened",
+   "REPORTED"
+  ],
+  [
+   "I46-S6",
+   "The station software uses fixed Rayleigh, aerosol and ozone extinction terms with one scale factor, default 0.6, and plots a per-image photometric offset against time (RMS repository, commit 59b74fc)",
+   "REPORTED",
+   "source files read once by an automated reader from a clone of the public repository; code not run; no person opened it",
+   "REPORTED"
+  ],
+  [
+   "I46-S7",
+   "A fireball network's cameras could serve light-pollution studies (arXiv:2012.00616); a wide-field star-photometry method for aerosols (arXiv:2101.03074); station pages dated August 2025 exist",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I46-S8",
+   "Cricket and katydid recordings from 1955 to 1994 exist as downloadable files of wing-cycling rate against temperature (Singing Insects of North America)",
+   "REPORTED",
+   "society-hosted page fetched once by an automated reader; no person opened it",
+   "REPORTED"
+  ],
+  [
+   "I46-S9",
+   "Prior art for rejected candidates: 15,000 paper pairs for novelty (arXiv:2409.16605); random-design and random-feedback controls (arXiv:2611.03713, arXiv:2603.26177); gravitational-wave tasks for agents (arXiv:2605.11269); low-cost receiver array for bright radio bursts (arXiv:1701.01475); all-sky burst monitor (arXiv:2101.09905)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

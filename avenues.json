@@ -322,6 +322,18 @@
    ]
   },
   {
+   "name": "Idea 46 · Dim stars",
+   "thesis": "A thousand meteor cameras measure how dim the stars are, every night. They file the answer under calibration. Untested conjecture, scored 16 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "roman2025",
+    "gmnreport2025",
+    "gmnflux2022"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1150,6 +1162,42 @@
     "expr": "500 / 20000 * 100",
     "lo": 2.5,
     "hi": 2.5
+   },
+   {
+    "label": "Idea 46 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20",
+    "expr": "4 + 3 + 5 + 4",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 46: a change of 0.1 in optical depth at an air mass of 1.5 dims a star by about 0.16 magnitudes",
+    "expr": "1.0857 * 0.1 * 1.5",
+    "lo": 0.16,
+    "hi": 0.165
+   },
+   {
+    "label": "Idea 46: the software’s sea-level aerosol term of 0.120 times the default scale of 0.6 is 0.072 magnitudes per unit air mass",
+    "expr": "0.120 * 0.6",
+    "lo": 0.072,
+    "hi": 0.072
+   },
+   {
+    "label": "Idea 46: 0.072 magnitudes per unit air mass is an optical depth of about 0.066",
+    "expr": "0.120 * 0.6 / 1.0857",
+    "lo": 0.066,
+    "hi": 0.0665
+   },
+   {
+    "label": "Idea 46: one magnitude of dimming is an optical depth of about 0.92 along the line of sight",
+    "expr": "1 / 1.0857",
+    "lo": 0.92,
+    "hi": 0.925
+   },
+   {
+    "label": "Idea 46: 1,365 cameras against about five star photometers is 273 to one",
+    "expr": "1365 / 5",
+    "lo": 273,
+    "hi": 273
    }
   ]
  }
