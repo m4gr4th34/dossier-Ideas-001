@@ -1,0 +1,275 @@
+{
+ "n": 41,
+ "name": "The hum overhead: satellite radio leakage in open solar-radio archives",
+ "field": "Radio astronomy; spectrum monitoring with open data",
+ "slot": "Saturday 19 December 2026, 03:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 5,
+  "solo": 4
+ },
+ "thesis": "The bet, untested: the electronics of internet satellites leak radio noise that big telescopes have measured, and a worldwide network of cheap solar spectrometers has been recording the same band, in the open, for more than a decade. We conjecture that stacking those public recordings on thousands of predicted satellite passes is expected to pull the leak out of the noise, and that the same recordings from before the launches are expected to show nothing, which would turn an archive built for the Sun into a free, global, backdated monitor of satellite leakage.",
+ "summary": "Big radio telescopes have measured unintended radio leakage from internet satellites, as bright as 15 to 1,300 Jy between 56 and 66 MHz for the newer generation [[bassa2024]], with 1,806 different satellites caught in one survey [[grigg2025]]. A network of more than 150 cheap solar spectrometers records from 45 MHz upward every quarter second [[singh2019]]. We conjecture that stacking its public files on predicted satellite passes is expected to reveal the leak, and that files from before the launches are expected to show none.",
+ "pitch": [
+  "Satellites hum. Their on-board electronics leak broadband radio noise far below the frequencies they use to talk, and the largest low-frequency telescopes have caught it.",
+  "Those telescopes look now and then. A cheap worldwide network built to watch the Sun has been listening to the same band all day, every day, and keeps its recordings in a public archive.",
+  "One pass is invisible in such an instrument. By the drafter’s estimate the brightest satellite changes the reading by less than a tenth of a percent. But the orbits are public, so every pass can be predicted to the second, and thousands of faint passes can be added up.",
+  "The archive is also a time machine. The same stations were recording before the first of these satellites flew. The leak is expected to be absent then and to grow with the fleet, which is a control no new instrument can have."
+ ],
+ "pitch_punch": "Satellites hum. A network built to watch the Sun has been recording that hum for years, in the open. Nobody has stacked it.",
+ "why_now": [
+  "The leak is real and getting louder. The newer satellites emit broadband noise at 40 to 70 MHz and 110 to 188 MHz, measured at 15 to 1,300 Jy between 56 and 66 MHz, up to 32 times stronger than the first generation [[bassa2024]].",
+  "It is widespread. One survey of about 76 million all-sky images over 29 days logged 112,534 detections of 1,806 different satellites, including 76 percent of one newer model, and found a satellite in up to about 30 percent of images [[grigg2025]].",
+  "A second telescope agrees on the band. It reports broadband emission mostly between 54 and 66 MHz above 500 Jy; this was seen only as a search excerpt [[zhang2025nenufar]].",
+  "The listening network exists and is open. More than 150 spectrometers have been installed, about 52 uploading regularly when counted in 2019, most with a log-periodic antenna, built for 45 to 870 MHz, sampling 200 channels every 0.25 s [[singh2019]]. A public library lists and downloads the files; seen as an excerpt [[ecallistolib]].",
+  "The threat to these monitors has been named and not measured. A 2026 review of spectrum problems for space-weather instruments cites the satellite leak and discusses this network; seen as an excerpt [[swxspectrum2026]]. A stacked search of its files was not found in one extended and one standard search."
+ ],
+ "why_punch": "The leak is measured at up to 1,300 Jy, right where 150 open spectrometers have been listening since before the satellites flew.",
+ "experiment": [
+  "Days 1 to 2: choose three stations whose files cover 45 to 80 MHz and download one recent week. Take current orbital elements for the whole fleet from the public catalogue and compute, second by second, how much leak each station should see if every satellite leaked equally.",
+  "Days 3 to 5: remove bursts and slow drift, then fit the 56 to 66 MHz power to that prediction, one coefficient per satellite generation. Controls, fixed in advance: orbits shifted by random hours, and a band where no leak is reported.",
+  "Days 6 to 9: the time machine. Repeat on the same stations’ files from before the first launch and from two later years. Old orbital elements need a free account with the United States catalogue; opening one is the author’s decision.",
+  "Days 10 to 14: publish every stack and the code. A detection gives the leak per generation and its growth; a clean null gives an upper limit and says what a cheap spectrometer cannot see."
+ ],
+ "exp_punch": "Download a week of public spectrograms. Stack them on every predicted satellite pass. Then do it for a year before the launches.",
+ "breakthrough": [
+  "A backdated, global record of satellite radio leakage from the first launch to today, at no instrument cost.",
+  "A live monitor on stations in dozens of countries that reports each new satellite generation within weeks of launch.",
+  "A method that travels: any always-on recorder with public data and a predictable passer-by can be stacked the same way."
+ ],
+ "risks": [
+  "The margin is thin. On the drafter’s inputs, none of them checked, a 1,000 Jy satellite gives about one standard deviation per pass and a fleet averaging 100 Jy needs roughly 1,900 passes. A noisier receiver or a narrower antenna beam multiplies that.",
+  "The files may be too coarse. The drafter recalls that they store eight-bit readings from a logarithmic detector, so one step is far larger than the signal; recovery would rely on noise spreading the readings across steps. Unchecked, and it could end the idea on day one.",
+  "Local interference at these sites is strong and the instruments are uncalibrated, so a detection would come without a trustworthy flux scale.",
+  "Satellites also reflect ground transmitters. Reflected FM has been detected off these satellites [[grigg2025]], so a stacked signal is satellite-caused but not proven to be leakage.",
+  "Antennas track the Sun and stations choose their own frequency lists, so the usable set of stations and hours may be small.",
+  "Someone in the network may already have done this informally; two searches cannot exclude it."
+ ],
+ "open": "that stacking public solar-spectrometer files on predicted satellite passes is expected to reveal unintended radio leakage between 56 and 66 MHz, absent before the launches and growing with the fleet, is a conjecture: nothing has been downloaded or run. It is claim <span class=\"mono\">I41-C</span> in the public ledger. That no such stacked search of this archive has been published is claim <span class=\"mono\">I41-N</span>, true only to our knowledge after one extended and one standard search. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the public files store readings too coarsely for a signal a thousand times smaller than the noise to survive.",
+ "rejected": [
+  "Six candidates were sketched this hour, four of them about making AI better at research. All four were already taken or were audits, and the winner is one of the two from other fields. The others were dropped as follows.",
+  "Stars that faded for good in the new Gaia measurements, as a hunt for a star collapsing to a black hole without a supernova. The second survivor. One such disappearance in a neighbouring galaxy was found in thirteen years of infrared survey data [[de2024]]; by the drafter’s estimate the expected count in five and a half years of our own galaxy is far below one, and automated engines are already combing the new epoch photometry [[joulebeat2026]]. About 14 of 20.",
+  "Open up a weather-forecasting model with interpretability tools to find structure nobody has named. Taken: interpretable features have already been extracted from one such model’s activations [[macmillan2025]].",
+  "An AI agent that learns error-suppression pulse sequences from real feedback on free cloud quantum hardware. Taken [[aiqcontrol2026]].",
+  "An index of which instrument models produce which artefacts, built from methods sections. An audit; adjacent work already matches the microscope named in a paper against the one recorded in its images [[semmismatch2025]]. About 14 of 20.",
+  "Agents that write a working instrument driver from the manual and prove it on the device. Taken: control software for a source-measure unit was built this way in 2024 [[febba2024]]."
+ ],
+ "score_note": "Upside 4: a free, backdated, worldwide record of satellite radio leakage would be new evidence in a live policy dispute; it would not be new physics. Novelty 3: the leak is well measured by large telescopes; only this archive and this stacking were not found. Data speed 5: the files are public and the first stack takes days. Solo fit 4: a laptop is enough, but judging interference in uncalibrated spectrograms is specialist work and the margin is thin.",
+ "cost": "A laptop and public downloads. Old orbital elements need a free account, which is the author’s decision. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 41: an antenna with gain 4 at 5 m wavelength has an effective area of about 8 square metres",
+   "expr": "4 * 5**2 / (4 * pi)",
+   "lo": 7.798592,
+   "hi": 8.116902
+  },
+  {
+   "label": "Idea 41: 1,000 Jy on 8 square metres gives an antenna temperature of about 2.9 K",
+   "expr": "1e-23 * (4 * 5**2 / (4 * pi)) / (2 * 1.38e-23)",
+   "lo": 2.825577,
+   "hi": 2.940907
+  },
+  {
+   "label": "Idea 41: one sample of 300 kHz for 1 ms has a relative noise of about 0.058",
+   "expr": "1 / sqrt(3e5 * 1e-3)",
+   "lo": 0.05658,
+   "hi": 0.05889
+  },
+  {
+   "label": "Idea 41: a 1,000 Jy pass over a 5,000 K system, 33 channels and 400 spectra, is about 1.1 standard deviations",
+   "expr": "(1e-23 * (4 * 5**2 / (4 * pi)) / (2 * 1.38e-23) / 5000) / ((1 / sqrt(3e5 * 1e-3)) / sqrt(33 * 400))",
+   "lo": 1.124565,
+   "hi": 1.170466
+  },
+  {
+   "label": "Idea 41: a 100 Jy average needs roughly 1,900 passes for five standard deviations",
+   "expr": "(5 / (0.1 * (1e-23 * (4 * 5**2 / (4 * pi)) / (2 * 1.38e-23) / 5000) / ((1 / sqrt(3e5 * 1e-3)) / sqrt(33 * 400))))**2",
+   "lo": 1841.596402,
+   "hi": 1955.509582
+  }
+ ],
+ "card_cites": [
+  "bassa2024",
+  "grigg2025",
+  "singh2019"
+ ],
+ "cites": {
+  "bassa2024": {
+   "chip": "Bassa ’24",
+   "who": "Bassa, Di Vruno, Winkel, Jozsa, Brentjens and Zhang (2024)",
+   "what": "Reports unintended broadband radio emission from second-generation Starlink satellites with the LOFAR telescope at 40 to 70 MHz and 110 to 188 MHz: 15 to 1,300 Jy between 56 and 66 MHz and 2 to 100 Jy near 120 and 161 MHz, up to 32 times stronger than the first generation after correcting for distance, and above thresholds recommended to protect a radio-astronomy band.",
+   "src": "‘Bright unintended electromagnetic radiation from second-generation Starlink satellites’, arXiv:2409.11767 (A&A 689, L10)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "grigg2025": {
+   "chip": "Grigg ’25",
+   "who": "Grigg, Tingay and Sokolowski (2025)",
+   "what": "A survey of about 76 million all-sky images over about 29 days with a prototype low-frequency station: 112,534 detections of 1,806 different Starlink satellites, 76 and 71 percent of two newer models, a satellite in up to about 30 percent of images in the worst datasets, detections inside two protected bands, and reflections of terrestrial FM radio off the satellites.",
+   "src": "‘The Growing Impact of Unintended Starlink Broadband Emission on Radio Astronomy in the SKA-Low Frequency Range’, arXiv:2506.02831 (A&A 699, A307)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "zhang2025nenufar": {
+   "chip": "Zhang ’25, NenuFAR",
+   "who": "Zhang and 18 co-authors (2025)",
+   "what": "Reports broadband, highly polarised emission from Starlink satellites below 100 MHz, mostly between 54 and 66 MHz with flux densities above 500 Jy, matched to satellite orbits. Seen only as search-engine excerpts.",
+   "src": "‘Broadband Polarized Radio Emission Detected from Starlink Satellites Below 100 MHz with NenuFAR’, arXiv:2504.10032",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "singh2019": {
+   "chip": "Singh ’19",
+   "who": "Singh, Sasikumar Raja, Subramanian, Ramesh and Monstein (2019)",
+   "what": "A method for detecting solar radio bursts that also describes the e-CALLISTO network: more than 150 stations installed with about 52 uploading regularly, mostly log-periodic antennas, receivers built for 45 to 870 MHz with station-chosen windows, 200 channels per spectrum every 0.25 s, 1 ms integration and about 300 kHz bandwidth.",
+   "src": "‘Automated Detection of Solar Radio Bursts using a Statistical Method’, arXiv:1906.11780",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "ecallistolib": {
+   "chip": "ecallistolib",
+   "who": "A software package page (page not opened)",
+   "what": "A Python library that lists and downloads spectrogram files directly from the network’s data archive and reads them. Seen only as a search-engine excerpt.",
+   "src": "ecallistolib on the Python Package Index",
+   "kind": "repo",
+   "read": "excerpt"
+  },
+  "swxspectrum2026": {
+   "chip": "space-weather spectrum review ’26",
+   "who": "Authors not captured (2026)",
+   "what": "A review of regulatory and spectrum challenges for passive space-weather monitors that cites unintended Starlink emissions as an interference threat and discusses the e-CALLISTO network among the instruments at risk. Seen only as a search-engine excerpt.",
+   "src": "‘Regulatory and Spectrum Challenges for Passive Space Weather Monitoring’, Universe 12(3), 74",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "de2024": {
+   "chip": "De ’24",
+   "who": "De and 13 co-authors (date not on the page)",
+   "what": "Reports a supergiant in the Andromeda galaxy that brightened in the mid-infrared from 2014 and then faded until it was undetectable in optical light by 2023, found in a 2009 to 2022 infrared survey, and interprets it as a star collapsing to a black hole without a supernova.",
+   "src": "‘Disappearance of a massive star in the Andromeda Galaxy due to formation of a black hole’, arXiv:2410.14778",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "joulebeat2026": {
+   "chip": "JouleBeat ’26",
+   "who": "Authors not captured (December 2026)",
+   "what": "A search of sparse Gaia DR4 epoch photometry for minute-scale signals in white dwarfs, orchestrated by an autonomous discovery engine under human sign-off. Seen only as a search-engine excerpt.",
+   "src": "‘Surviving the Supernova Threshold: New Constraints on Massive White Dwarf Spin Evolution from Gaia DR4’, arXiv:2612.07689",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "macmillan2025": {
+   "chip": "MacMillan ’25",
+   "who": "MacMillan and Ouellette (2025)",
+   "what": "Applies sparse autoencoders to the internal activations of a data-driven weather model and reports interpretable physical features. Seen only as search-engine excerpts.",
+   "src": "‘Towards mechanistic understanding in a data-driven weather model: internal activations reveal interpretable physical features’, arXiv:2512.24440",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "aiqcontrol2026": {
+   "chip": "robust quantum control ’26",
+   "who": "Authors not captured (2026)",
+   "what": "Reports language-model agents searching for decoupling pulse sequences with experimental feedback. Seen only as a search-engine excerpt.",
+   "src": "‘AI Scientist Discovered Robust Quantum Control’, arXiv:2611.21765",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "semmismatch2025": {
+   "chip": "SEM mismatch ’25",
+   "who": "Authors not captured (2025)",
+   "what": "A semi-automated scan of published figures for electron-microscope metadata, checked against the instrument named in the text of each paper. Seen only as a search-engine excerpt.",
+   "src": "‘Widespread misidentification of scanning electron microscope instruments in the peer-reviewed materials science and engineering literature’, PMC12270153",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "febba2024": {
+   "chip": "Fébba ’24",
+   "who": "Fébba and three co-authors (2024)",
+   "what": "Demonstrates a Python control module for a source-measure unit built through interaction with a language model. Seen only as search-engine excerpts.",
+   "src": "‘From Text to Test: AI-Generated Control Software for Materials Science Instruments’, arXiv:2406.16224",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I41-C",
+   "Idea 41 conjecture: stacking public solar-spectrometer files on predicted satellite passes reveals unintended radio leakage between 56 and 66 MHz, absent before the launches and growing with the fleet",
+   "EST",
+   "none; untested proposal drafted by AI; nothing has been downloaded or run",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I41-N",
+   "No stacked search of the e-CALLISTO archive for satellite radio leakage was found",
+   "NOVEL",
+   "prior-art web search 2026-12-19 (AI, 1 extended query, 2 standard queries, 4 pages read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I41-E",
+   "Idea 41 scores: upside 4, novelty 3, data speed 5, solo fit 4; total 16, clears the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I41-X1",
+   "Inputs to the sensitivity estimate: antenna gain 4, system temperature 5,000 K, 33 usable channels, 100 s per pass; and the recollection that the files hold eight-bit readings from a logarithmic detector",
+   "EST",
+   "none; assumed or recalled by the AI drafter, not checked against any source",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I41-N1",
+   "Sums only, on the unchecked inputs of I41-X1: effective area about 8 square metres; 2.9 K for 1,000 Jy; sample noise 0.058; about 1.1 standard deviations per 1,000 Jy pass; roughly 1,900 passes for a 100 Jy average",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I41-S1",
+   "Second-generation Starlink satellites: broadband emission at 40 to 70 and 110 to 188 MHz; 15 to 1,300 Jy at 56 to 66 MHz; up to 32 times the first generation (arXiv:2409.11767)",
+   "CITE",
+   "arXiv abstract page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I41-S2",
+   "About 76 million images over about 29 days; 112,534 detections of 1,806 satellites; up to about 30 percent of images; FM reflections seen (arXiv:2506.02831)",
+   "CITE",
+   "arXiv abstract page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I41-S3",
+   "e-CALLISTO: more than 150 stations installed, about 52 uploading regularly in 2019; 45 to 870 MHz; 200 channels every 0.25 s; 1 ms; about 300 kHz (arXiv:1906.11780)",
+   "CITE",
+   "arXiv page fetched once by an automated reader; no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I41-S4",
+   "Emission mostly at 54 to 66 MHz above 500 Jy (arXiv:2504.10032); a review naming the leak as a threat to space-weather monitors (Universe 12(3), 74); a library that downloads the archive (Python Package Index)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I41-S5",
+   "A supergiant in Andromeda that faded from view, read as collapse to a black hole without a supernova (arXiv:2410.14778)",
+   "CITE",
+   "arXiv page fetched once by an automated reader (stored copy); no date on the page; no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I41-S6",
+   "Prior art for rejected candidates: a discovery engine on Gaia DR4 epoch photometry (arXiv:2612.07689); sparse autoencoders on a weather model (arXiv:2512.24440); agents finding quantum control sequences (arXiv:2611.21765); microscope metadata check (PMC12270153); AI-written instrument control (arXiv:2406.16224)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

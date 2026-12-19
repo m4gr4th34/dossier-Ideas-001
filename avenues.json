@@ -275,6 +275,18 @@
    ]
   },
   {
+   "name": "Idea 41 · The hum overhead",
+   "thesis": "Satellites hum. A network built to watch the Sun has been recording that hum for years, in the open. Nobody has stacked it. Untested conjecture, scored 16 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "bassa2024",
+    "grigg2025",
+    "singh2019"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -971,6 +983,42 @@
     "expr": "18 + 32",
     "lo": 50,
     "hi": 50
+   },
+   {
+    "label": "Idea 41 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20",
+    "expr": "4 + 3 + 5 + 4",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 41: an antenna with gain 4 at 5 m wavelength has an effective area of about 8 square metres",
+    "expr": "4 * 5**2 / (4 * pi)",
+    "lo": 7.798592,
+    "hi": 8.116902
+   },
+   {
+    "label": "Idea 41: 1,000 Jy on 8 square metres gives an antenna temperature of about 2.9 K",
+    "expr": "1e-23 * (4 * 5**2 / (4 * pi)) / (2 * 1.38e-23)",
+    "lo": 2.825577,
+    "hi": 2.940907
+   },
+   {
+    "label": "Idea 41: one sample of 300 kHz for 1 ms has a relative noise of about 0.058",
+    "expr": "1 / sqrt(3e5 * 1e-3)",
+    "lo": 0.05658,
+    "hi": 0.05889
+   },
+   {
+    "label": "Idea 41: a 1,000 Jy pass over a 5,000 K system, 33 channels and 400 spectra, is about 1.1 standard deviations",
+    "expr": "(1e-23 * (4 * 5**2 / (4 * pi)) / (2 * 1.38e-23) / 5000) / ((1 / sqrt(3e5 * 1e-3)) / sqrt(33 * 400))",
+    "lo": 1.124565,
+    "hi": 1.170466
+   },
+   {
+    "label": "Idea 41: a 100 Jy average needs roughly 1,900 passes for five standard deviations",
+    "expr": "(5 / (0.1 * (1e-23 * (4 * 5**2 / (4 * pi)) / (2 * 1.38e-23) / 5000) / ((1 / sqrt(3e5 * 1e-3)) / sqrt(33 * 400))))**2",
+    "lo": 1841.596402,
+    "hi": 1955.509582
    }
   ]
  }

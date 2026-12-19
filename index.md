@@ -33,6 +33,7 @@ An Open Dossier · **Ideas-001**
 | Idea 35 · The nasty bench | AI aces the simulated lab and flunks the real one. Build the bench that shows which fault does it. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | aisle2026, baird2023, testbed2026 |
 | Idea 38 · The next STEVE | The last new auroral forms were already sitting in amateurs’ photos. The next one probably is too. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | grandin2025, grandin2026, palmroth2020 |
 | Idea 40 · The blind analyst | Tell an AI analyst the expected answer and it drifts there. Physics has a cure for that: don’t let it see. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | allen2026, maccoun2017, cuccarese2026 |
+| Idea 41 · The hum overhead | Satellites hum. A network built to watch the Sun has been recording that hum for years, in the open. Nobody has stacked it. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | bassa2024, grigg2025, singh2019 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | A currency rule is a claim about how people will behave. People can be asked. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half | The literature records what worked. The corridor remembers what did not. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -139,8 +140,14 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 40 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
 - [PASS] Idea 40: 4 dataset families, 3 hints, 4 arms and 30 runs make 1,440 runs per model
 - [PASS] Idea 40: 18 treated and 32 control hospitals make 50
+- [PASS] Idea 41 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 41: an antenna with gain 4 at 5 m wavelength has an effective area of about 8 square metres
+- [PASS] Idea 41: 1,000 Jy on 8 square metres gives an antenna temperature of about 2.9 K
+- [PASS] Idea 41: one sample of 300 kHz for 1 ms has a relative noise of about 0.058
+- [PASS] Idea 41: a 1,000 Jy pass over a 5,000 K system, 33 channels and 400 spectra, is about 1.1 standard deviations
+- [PASS] Idea 41: a 100 Jy average needs roughly 1,900 passes for five standard deviations
 
-**TOTAL: 84 checks · 84 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 90 checks · 90 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -166,7 +173,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 40 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 41 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 > **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal that nobody has tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
@@ -570,6 +577,16 @@ Tell an AI analyst the expected answer and it drifts there. Physics has a cure f
 
 AI analysts move toward the answer they are asked for. In one study fourteen models’ estimates shifted when the prompt signalled a desired result, and no fix was tested [Allen ’26]. Physics blinds its human analysts for the same reason, by hiding the result behind a secret offset until the analysis is settled [MacCoun ’17]. We conjecture that a hidden transform is expected to remove the bend in AI analysts. The nearest published blinding for AI hides names and leaves the numbers untouched [Cuccarese ’26].
 
+### Idea 41 — The hum overhead: satellite radio leakage in open solar-radio archives
+
+Satellites hum. A network built to watch the Sun has been recording that hum for years, in the open. Nobody has stacked it.
+
+`16 of 20 · cleared the bar · untested: claims I41-C, I41-N, I41-E · chapter idea-041.html`
+
+**The case in one paragraph, with sources**
+
+Big radio telescopes have measured unintended radio leakage from internet satellites, as bright as 15 to 1,300 Jy between 56 and 66 MHz for the newer generation [Bassa ’24], with 1,806 different satellites caught in one survey [Grigg ’25]. A network of more than 150 cheap solar spectrometers records from 45 MHz upward every quarter second [Singh ’19]. We conjecture that stacking its public files on predicted satellite passes is expected to reveal the leak, and that files from before the launches are expected to show none.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -807,3 +824,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **MacCoun ’17** — MacCoun and Perlmutter (2017). A chapter on blind analysis as a correction for confirmation bias. It describes hidden offsets added to results until the analysis is settled, added noise, and scrambled labels; gives physics examples; and shows published estimates of several constants tracking the running average of earlier estimates more closely than their error bars imply. *‘Blind Analysis as a Correction for Confirmatory Bias in Physics and in Psychology’, in Psychological Science Under Scrutiny, Wiley, 2017, ch. 15*
 
 - **Cuccarese ’26** — Cuccarese (2026, by arXiv number; no date on the page). A protocol that replaces entity names such as gene symbols and stock tickers with anonymous codes before an AI analysis, keeping all numeric values, to audit how far the model leans on memorised knowledge. Blinding changed 16 percent of top-20 picks in one task and about 7 of 20 in another. *‘Epistemic Blinding: An Inference-Time Protocol for Auditing Prior Contamination in LLM-Assisted Analysis’, arXiv:2604.06013*
+
+- **Bassa ’24** — Bassa, Di Vruno, Winkel, Jozsa, Brentjens and Zhang (2024). Reports unintended broadband radio emission from second-generation Starlink satellites with the LOFAR telescope at 40 to 70 MHz and 110 to 188 MHz: 15 to 1,300 Jy between 56 and 66 MHz and 2 to 100 Jy near 120 and 161 MHz, up to 32 times stronger than the first generation after correcting for distance, and above thresholds recommended to protect a radio-astronomy band. *‘Bright unintended electromagnetic radiation from second-generation Starlink satellites’, arXiv:2409.11767 (A&A 689, L10)*
+
+- **Grigg ’25** — Grigg, Tingay and Sokolowski (2025). A survey of about 76 million all-sky images over about 29 days with a prototype low-frequency station: 112,534 detections of 1,806 different Starlink satellites, 76 and 71 percent of two newer models, a satellite in up to about 30 percent of images in the worst datasets, detections inside two protected bands, and reflections of terrestrial FM radio off the satellites. *‘The Growing Impact of Unintended Starlink Broadband Emission on Radio Astronomy in the SKA-Low Frequency Range’, arXiv:2506.02831 (A&A 699, A307)*
+
+- **Singh ’19** — Singh, Sasikumar Raja, Subramanian, Ramesh and Monstein (2019). A method for detecting solar radio bursts that also describes the e-CALLISTO network: more than 150 stations installed with about 52 uploading regularly, mostly log-periodic antennas, receivers built for 45 to 870 MHz with station-chosen windows, 200 channels per spectrum every 0.25 s, 1 ms integration and about 300 kHz bandwidth. *‘Automated Detection of Solar Radio Bursts using a Statistical Method’, arXiv:1906.11780*
