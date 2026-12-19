@@ -1,0 +1,281 @@
+<!--edition
+eyebrow: An Open Dossier · <b>Ideas-001</b> · Idea 37
+title: The tide test: does a fault grow sensitive to the tides before it breaks? Check every fault with public data
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<div class="kicker teal">IDEA 37 · SEISMOLOGY: TESTING A PROPOSED EARTHQUAKE PRECURSOR ON PUBLIC HIGH-RESOLUTION CATALOGUES</div>
+
+<p class="punch">One fault fell into step with the tides before it broke. Check every other fault we have the data for.</p>
+
+<p class="scores"><span class="mono"><b>14</b> of 20</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>4</b> data speed</span> <span class="mono"><b>3</b> solo fit</span> <span class="mono pill no">below the bar</span></p>
+
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> The authors asked for the test on other faults. The catalogues to run it are public.</p><p class="glance g-test"><b>First test</b> Reproduce one fault. Then run the identical test before every large earthquake in a 1.8-million-event catalogue, and before nothing.</p><p class="glance g-kill"><b>How it dies</b> The Ridgecrest result does not reproduce from its own public catalogue.</p></div>
+
+<p class="abstract"><b>The bet · untested.</b> One 2023 study found that small earthquakes near the Ridgecrest fault began to follow the tides about a year and a half before the magnitude 7.1 earthquake of 2019, and its authors offered the method for use on other faults. The catalogues needed to do that are public. We conjecture that running the same test, fixed in advance and with placebo regions, before every large earthquake covered by a public high-resolution catalogue is expected to show within two weeks whether the Ridgecrest signal is a property of faults or of one data set. Either answer is expected to be worth having; a null is the likelier one. <b>Nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author.</p>
+
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>The tides squeeze and release the crust twice a day by a tiny amount. Most of the time earthquakes ignore it. The idea that a fault close to failure stops ignoring it is decades old, attractive, and has a poor record.</p><p>In 2023 it got its best evidence. A catalogue forty-odd times richer than the standard one showed small earthquakes near the Ridgecrest fault falling into step with the tides before the 2019 mainshock. One fault, one earthquake, one catalogue. The authors said what should happen next: apply the same workflow to other faults.</p><p>The idea: do exactly that, as a physicist would run a blind test. Reproduce the Ridgecrest result from the public catalogue first. Then fix every choice in writing, run the identical test before every large earthquake in the public southern California template-matching catalogue, and run it again at matched places and times where no large earthquake followed. Count how often the signal appears before a mainshock and how often it appears before nothing.</p></div></details>
+
+<h2><span class="num">01</span>Why now</h2>
+
+<p class="fact"><b>The single case is published, with its data.</b> The Ridgecrest study built a ten-year catalogue of 191,569 earthquakes by machine learning and template matching, found modulation above the 98 percent confidence level after 2018, and released the catalogue <button class="cite" data-c="beauce2023">Beaucé ’23</button>.</p>
+
+<p class="fact"><b>The authors flag its fragility themselves.</b> A control study on the nearby Coso area found no enhancement, widening the analysis box to 10 km weakened the signal, and they write that the cause remains elusive <button class="cite" data-c="beauce2023">Beaucé ’23</button>. A supplementary analysis in the same paper, whose setting was not captured in the excerpt, reports no evidence of enhanced sensitivity <button class="cite" data-c="beauce2023supp">Beaucé ’23, supplement</button>.</p>
+
+<p class="fact"><b>The next catalogue is sitting there.</b> The southern California template-matching catalogue holds more than 1.81 million earthquakes for 2008 to 2017 <button class="cite" data-c="qtmpage">QTM catalogue page</button>, about 500 a day, and spans several earthquakes of magnitude 5 and above. Which of them have enough nearby small events is the first thing to count; we have not counted.</p>
+
+<p class="fact"><b>Deep-learning catalogues are making tides visible elsewhere.</b> A 2026 preprint with about 700,000 events at The Geysers reports tidal triggering at the few-percent level <button class="cite" data-c="geysers2026">Geysers preprint ’26</button>. In Oklahoma and Kansas, declustered catalogues of induced earthquakes show none, and the authors stress that clustering can fake the signal <button class="cite" data-c="glasgow2025">Glasgow ’25</button>.</p>
+
+<p class="fact nolead">The original group is extending its own case, to 2008 through 2024 on the same fault <button class="cite" data-c="beauce2024">Beaucé follow-up</button>. A many-mainshock test with placebos was not found on one extended search.</p>
+
+<div class="reported">
+<span class="tag">REPORTED</span><b>Non-independent source:</b> <b>A data centre’s own page and a self-published newsletter, both seen only as search-engine excerpts.</b> The size and years of the template-matching catalogue come from the data centre’s catalogue page <button class="cite" data-c="qtmpage">QTM catalogue page</button>. A seismology newsletter examined the Ridgecrest study under the title asking whether Earth tides warn of large earthquakes <button class="cite" data-c="eqinsights2024">seismology newsletter ’24</button>; its argument was not read. Ordinary explanation to keep in view: precursor claims in seismology have a long record of not surviving a second data set, and the Ridgecrest authors’ own controls already weaken theirs.
+</div>
+
+<h2><span class="num">02</span>The first two weeks</h2>
+
+<p class="note">A plan, not a record: none of this has been done, and each duration is an expectation.</p>
+
+<p class="step"><b>Days 1 to 3</b> Download the public Ridgecrest catalogue and the template-matching catalogue. Reproduce the Ridgecrest result with an existing solid-Earth-tide package before anything else; a reproduction is the entry ticket. Use the lunar half-day tide, which beats against the solar day every 14.8 days, so that human daytime noise cannot pass for a tide.</p>
+
+<p class="step"><b>Days 4 to 6</b> Write down and publish the rules: which mainshocks qualify, the box around each, the window lengths, the declustering, the statistic, and the placebos, which are the same analysis at matched places and times that no large earthquake followed.</p>
+
+<p class="step"><b>Days 7 to 11</b> Run it. For each mainshock, ask whether tidal modulation rose above what 95 percent of the placebos show.</p>
+
+<p class="step"><b>Days 12 to 14</b> Publish the count, every figure and the code, a null included. Sending it to the original authors is the author’s decision.</p>
+
+<h2><span class="num">03</span>If it works</h2>
+
+<p class="win"><b>If the signal shows up before most mainshocks and rarely before nothing, a proposed precursor has passed its first out-of-sample test.</b> That would be a rare thing in earthquake science.</p>
+
+<p class="win nolead">If it shows up as often before nothing, a hopeful result is put in its place early, by a test anyone can rerun.</p>
+
+<p class="win nolead">Either way, a fixed protocol with placebos becomes available for the next catalogue, and those are arriving quickly.</p>
+
+<h2><span class="num">04</span>How it dies</h2>
+
+<p class="kill"><b>The entry ticket may fail.</b> If the Ridgecrest result does not reproduce from the public catalogue, or vanishes with a slightly different box, the project ends on day three, and that is itself a finding.</p>
+
+<p class="kill"><b>Too few mainshocks.</b> A handful of qualifying earthquakes gives little statistical power, so a null would be weak.</p>
+
+<p class="kill"><b>The catalogue has its own rhythm.</b> Template matching detects more at night when human noise drops, and a daily cycle sits close to tidal periods.</p>
+
+<p class="kill"><b>Simplified tides.</b> Proper tidal stress needs the fault orientation and ocean loading; a first pass with tidal phase alone may miss a real effect.</p>
+
+<p class="kill"><b>A field with a graveyard.</b> Earthquake precursors have failed second tests for decades, and every analysis choice is a place to fool oneself; hence the written rules and placebos.</p>
+
+<p class="kill nolead">Not the author’s field, and the original group is working on it.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that the enhanced tidal sensitivity reported before the 2019 Ridgecrest earthquake is expected to be testable, with fixed rules and placebo regions, before every large earthquake covered by public high-resolution catalogues within two weeks, is a conjecture: nothing has been downloaded or run. It is claim <span class="mono">I37-C</span> in the public ledger. That no such many-mainshock test with placebos has been published is claim <span class="mono">I37-N</span>, true only to our knowledge after one extended search and one paper read. <b>The first person to confirm or refute either gets named credit in the next version.</b>
+</div>
+
+<h2><span class="num">05</span>What lost this hour</h2>
+
+<p class="note">Nothing cleared the sprint’s bar this hour, which is 16 of 20 with an upside of at least 4. This idea is published as the best of five candidates. Three of the five were about making AI better at research, all three turned out to be taken, and this is not one of them. The others were dropped as follows.</p>
+
+<p class="lost"><b>Does giving an AI research writer a vocabulary of honest labels cut its overclaiming?</b> The second survivor. Largely taken this month: a pre-registered ablation of a discipline framework for AI research agents reports overclaiming language in 7 of 64 runs against 17 of 64 at baseline <button class="cite" data-c="superpowers2026">prereg ablation ’26</button>.</p>
+
+<p class="lost"><b>An agent that finds the existing public dataset able to test a given idea.</b> Taken: dataset-discovery agents already have a benchmark <button class="cite" data-c="datasetresearch2025">DatasetResearch ’25</button>.</p>
+
+<p class="lost"><b>An agent that writes and runs placebo tests against a finding.</b> Taken: an agentic system that tests hypotheses by sequential falsification with error control was published in 2025 <button class="cite" data-c="popper2025">POPPER ’25</button>.</p>
+
+<p class="lost"><b>Does the speed of one person’s brain rhythm set the time resolution of their vision, tracked day by day at home?</b> Crowded and contested: a living meta-analysis already covers 27 experiments <button class="cite" data-c="samaharomei">Samaha & Romei</button>.</p>
+
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 37 of the 72-hour idea sprint, in seismology: testing a proposed earthquake precursor on public high-resolution catalogues, proposed Friday 18 December 2026, 23:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 4, novelty 3, data speed 4, solo fit 3; total 14 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I37-E</span> in the ledger, and the author has not signed them. Upside 4: an out-of-sample test of a proposed earthquake precursor, informative whichever way it falls; a positive result would be remarkable and is the less likely outcome. Novelty 3: the method and the single case are published; the many-mainshock test with placebos was not found. Data speed 4: the catalogues download today, and the tide calculation and the written rules take the first week. Solo fit 3: seismology is not the author’s field, and tidal stress has traps for outsiders.</p><p>A laptop. The catalogues and tide software are public. Not otherwise priced.</p></div></details>
+
+<p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
+<!--/slot:body-->
+<!--slot:head_extra-->
+
+  /* MODERN-LOOK:START (written by tools/build_ideas.py; edit MODERN_CSS there) */
+  :root{--paper:#f6f7f9;--ink:#0d1117;--ink2:#5b6472;--card:#ffffff;--line:rgba(13,17,23,.09);
+        --accent:#4f46e5;--accent-soft:#eef0ff;--teal:#4f46e5;--teal-soft:#eef0ff;--teal-glow:rgba(79,70,229,.28);
+        --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+        --serif:var(--display)}
+  body::after{display:none}
+  body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  header{background-color:#0d1117;color:#fff;border-bottom:none;padding:26px 0 46px;
+         background-image:radial-gradient(900px 380px at 88% -12%,rgba(99,102,241,.50),transparent 60%),radial-gradient(700px 340px at -5% 115%,rgba(20,184,166,.26),transparent 60%)}
+  .eyebrow{color:rgba(255,255,255,.60);letter-spacing:.12em;font-size:11.5px}
+  .eyebrow b{color:#a5b4fc}
+  h1{font-family:var(--display);font-weight:800;letter-spacing:-.032em;line-height:1.04;font-size:clamp(30px,5.6vw,54px);margin:.75em 0 .38em;color:#fff;text-wrap:balance}
+  .byline{font-family:var(--display);font-style:normal;color:rgba(255,255,255,.74);font-size:15px}
+  .byline-updated,.byline-status{color:rgba(255,255,255,.50)}
+  header .btn{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-family:var(--display);font-weight:600;font-size:13.5px;padding:8px 15px;box-shadow:none}
+  header .btn.primary,header .btn.primary:hover{background:#fff;color:#0d1117;border-color:#fff;box-shadow:none}
+  .provenance{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px}
+  .provenance .pv-item{color:#fff;border-right-color:rgba(255,255,255,.12)}
+  .provenance .pv-k{color:rgba(255,255,255,.52)}
+  .provenance a.pv-item .pv-v{color:#a5b4fc}
+  .provenance a.pv-item:hover{background:rgba(255,255,255,.07)}
+  .lineage-strip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
+  .lineage-strip b{color:#fff}.lineage-strip a{color:#a5b4fc}
+  h2{font-family:var(--display);font-weight:750;font-size:29px;letter-spacing:-.022em;line-height:1.15;margin:58px 0 8px}
+  h2 .num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 9px;margin-right:12px;vertical-align:6px}
+  h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.015em;line-height:1.25;margin:36px 0 4px}
+  .abstract{font-family:var(--display);font-size:17px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 34px rgba(13,17,23,.06);max-width:none}
+  .abstract b{color:var(--ink)}
+  .abstract b:first-child{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .kicker{letter-spacing:.1em}
+  .kicker.teal{color:var(--accent)}
+  .punch{font-family:var(--display);font-style:normal;font-weight:700;font-size:21px;line-height:1.3;letter-spacing:-.015em;border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0 22px;max-width:46ch}
+  .openclaim,.forecast,.reported{border-radius:14px;border-width:1px;border-left-width:4px}
+  .cite{border-radius:999px;border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+  .popcard{border-radius:12px;border-left-width:3px;box-shadow:0 6px 22px rgba(13,17,23,.06)}
+  .popcard.citecard{border-left-color:var(--accent)}
+  .howto{border:1px solid var(--line);border-radius:14px}
+  .av-card{border-radius:16px;border:1px solid var(--line);border-top:1px solid var(--line);box-shadow:0 6px 24px rgba(13,17,23,.05)}
+  .av-card.t-open,.av-card.t-est,.av-card.t-forecast,.av-card.t-reported{border-top-color:var(--line)}
+  .av-card .av-name{font-family:var(--display);font-weight:700;letter-spacing:-.012em}
+  .s-chip{border-radius:999px}
+  .console{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  button#run{border-radius:999px;background:var(--accent)}
+  .tally{border-top:1px solid var(--line)}
+  .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
+  .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
+  footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
+  /* MODERN-LOOK:END */
+
+  .kicker:first-child{margin-top:34px}
+  .kicker + .punch{font-size:clamp(28px,4.8vw,42px);font-weight:800;letter-spacing:-.032em;line-height:1.08;border-left:none;padding:0;margin:10px 0 18px;max-width:20ch;text-wrap:balance}
+  .scores{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 26px;max-width:none}
+  .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+  .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
+  .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
+  h2 + .punch{margin-top:12px}
+  @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
+<!--/slot:head_extra-->
+<!--slot:cites-->
+<!-- GENERATED by tools/build_ideas.py from ideas/idea-037.json. Edit the JSON, not this file. -->
+<script type="application/json" id="cites-data">
+{
+ "beauce2023": {
+  "who": "Beaucé, Poli, Waldhauser, Holtzman and Scholz (2023)",
+  "what": "Builds a catalogue of 191,569 earthquakes for the ten years before the 2019 magnitude 7.1 Ridgecrest earthquake, about 44 times the standard catalogue, and finds tidal modulation of seismicity along the fault becoming strong and significant about 1.5 years before the mainshock. A nearby control area showed no enhancement, a wider analysis box weakened the signal, and the cause is called elusive. No other sequence is tested; the workflow is offered for other fault systems, and the catalogue is public.",
+  "src": "‘Enhanced Tidal Sensitivity of Seismicity Before the 2019 Magnitude 7.1 Ridgecrest, California Earthquake’, Geophysical Research Letters 50, e2023GL104375, doi:10.1029/2023GL104375"
+ },
+ "beauce2023supp": {
+  "who": "Beaucé, Poli, Waldhauser, Holtzman and Scholz (2023)",
+  "what": "A sentence from the same paper, seen in a search-engine excerpt without its context: tidal modulation occurs throughout the study period but there is no evidence for enhanced tidal sensitivity before the mainshock, with a pointer to a supplementary figure. Which catalogue or region that analysis used was not captured.",
+  "src": "Geophysical Research Letters 50, e2023GL104375, sentence citing supplementary Figure S11"
+ },
+ "qtmpage": {
+  "who": "Southern California Earthquake Data Center catalogue page (undated)",
+  "what": "The data centre’s page for the template-matching seismicity catalogue of southern California: a superset of the standard catalogue for 2008 to 2017 with more than 1.81 million earthquakes, and a higher-confidence version of about 900,000. Seen only as a search-engine excerpt.",
+  "src": "scedc.caltech.edu, ‘The QTM Seismicity Catalog’; reference Ross, Trugman, Hauksson and Shearer (2019), Science"
+ },
+ "glasgow2025": {
+  "who": "Glasgow and co-authors (2025); author list not captured",
+  "what": "Finds no significant tidal triggering in declustered catalogues of induced earthquakes in Oklahoma and Kansas, and shows why clustered catalogues must be declustered before such tests. Seen only as search-engine excerpts.",
+  "src": "‘Induced Earthquakes Are Generally Not Tidally Triggered in Oklahoma and Kansas’, Journal of Geophysical Research: Solid Earth, doi:10.1029/2024JB030254"
+ },
+ "geysers2026": {
+  "who": "Authors not captured (2026)",
+  "what": "A preprint that builds a deep-learning catalogue of about 700,000 earthquakes at The Geysers geothermal field and reports statistically significant tidal modulation at the few-percent level. Seen only as a search-engine excerpt.",
+  "src": "‘In-situ fault properties and earthquake nucleation revealed by tidal modulation of seismicity’, Research Square preprint"
+ },
+ "beauce2024": {
+  "who": "Beaucé, Poli, Waldhauser, Scholz and co-authors (year not captured)",
+  "what": "A follow-up study of tidal modulation of seismicity in the Ridgecrest fault zone from 2008 to 2024, before and after the 2019 earthquake. Seen only as a listing in a search-engine excerpt.",
+  "src": "‘Shift and Increase in Tidal Modulation of Seismicity in the Ridgecrest Fault Zone Before and After the 2019 Magnitude 7.1 Earthquake’"
+ },
+ "eqinsights2024": {
+  "who": "A self-published seismology newsletter (2024)",
+  "what": "An article examining the Ridgecrest tidal study under the title asking whether Earth tides warn of impending large earthquakes. Seen only as a search-engine excerpt; its argument was not read.",
+  "src": "earthquakeinsights.substack.com, ‘Do Earth tides warn of impending large earthquakes?’"
+ },
+ "superpowers2026": {
+  "who": "Authors not captured (2026)",
+  "what": "A pre-registered ablation of a pre-registration workflow for AI research agents across four conditions: overclaiming language appeared in 7 of 64 runs under the full framework against 17 of 64 at baseline, and unverified claims in 7 against 13 with overlapping intervals. Seen only as search-engine excerpts.",
+  "src": "‘Science Superpowers, tested with itself: a pre-registered ablation of a pre-registration workflow for AI research agents’, arXiv:2612.15554"
+ },
+ "datasetresearch2025": {
+  "who": "Authors not captured (2025)",
+  "what": "A benchmark for agents that discover datasets on demand, with over 200 dataset demands and several kinds of search and research agents evaluated. Seen only as search-engine excerpts.",
+  "src": "‘DatasetResearch: Benchmarking Agent Systems for Demand-Driven Dataset Discovery’, arXiv:2508.06960"
+ },
+ "popper2025": {
+  "who": "Huang, Jin, Li, Li, Candès and Leskovec (2025)",
+  "what": "An agentic framework that validates free-form hypotheses by designing and running a sequence of falsification experiments with control of the false-positive rate, demonstrated in six domains. Seen only as search-engine excerpts.",
+  "src": "‘Automated Hypothesis Validation with Agentic Sequential Falsifications’, arXiv:2502.09858"
+ },
+ "samaharomei": {
+  "who": "Samaha and Romei (year not captured)",
+  "what": "A review and living meta-analysis of 27 experiments on whether the frequency of the brain’s alpha rhythm relates to temporal windows in perception, noting that non-significant effects have also been reported. Seen only as a search-engine excerpt.",
+  "src": "‘Alpha-Band Frequency and Temporal Windows in Perception: A Review and Living Meta-analysis of 27 Experiments (and Counting)’, Journal of Cognitive Neuroscience"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Idea 37 of Dossier Ideas-001, on its own page. It is a living page: it stays open, can be amended, and carries no DOI. The list of every idea, with the console that recomputes each score total, is <a href="index.html">the front page</a>, which is Chapter 1. How each source was read, and what has not been reviewed, is on the <a href="dossier.html">audit trail</a>. All chapters are listed <a href="lineage.html">here</a>.
+  <br><br><a href="idea-036.html">← Idea 36</a> &nbsp;·&nbsp; <a href="lineage.html">All ideas</a>
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. No idea here has been tried.</span>
+</footer>
+
+<!--/slot:foot-->

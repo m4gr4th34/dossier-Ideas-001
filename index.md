@@ -45,6 +45,7 @@ An Open Dossier · **Ideas-001**
 | Idea 32 · The butterfly test | A lake cannot be copied. An agent can. Kick one copy and watch. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | ord2025, jaca2026, zhao2026 |
 | Idea 36 · The unlabelled sentence | Label the shaky claims, and readers may quietly promote everything else to fact. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | pennycook2020, zhangpdi2026, dingtrust2025 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
+| Idea 37 · The tide test | One fault fell into step with the tides before it broke. Check every other fault we have the data for. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | beauce2023, qtmpage, glasgow2025 |
 | Idea 34 · The eye as a detector | Can you see a single photon? Decades on, the answer is still disputed. Be the detector. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | tinsley2016, holmes2018, vdreep2023 |
 
 ## Consistency checks
@@ -124,8 +125,11 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 36 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20
 - [PASS] Idea 36: detecting an effect of a quarter of a standard deviation with 80 percent power needs about 251 readers per version
 - [PASS] Idea 36: 753 readers at eight minutes each and twelve dollars an hour cost about 1,200 dollars
+- [PASS] Idea 37 total: upside 4 + novelty 3 + data speed 4 + solo fit 3 = 14 of 20
+- [PASS] Idea 37: the lunar half-day tide beats against the solar half-day every 14.8 days
+- [PASS] Idea 37: 1.81 million earthquakes in ten years is about 500 a day
 
-**TOTAL: 73 checks · 73 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 76 checks · 76 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -151,7 +155,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 36 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 37 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 > **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal that nobody has tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
@@ -515,6 +519,16 @@ Label the shaky claims, and readers may quietly promote everything else to fact.
 
 Warnings attached to some false headlines make the headlines without warnings look more accurate, the implied truth effect [Pennycook ’20]. A document-level provenance indicator on short academic-style summaries widened the gap readers saw between grounded and fabricated text, but claim-level labels were not put before readers and spillover onto unlabelled sentences was not studied [Zhang ’26, provenance]. We conjecture that inside one AI-drafted research page, labelling only the unverified claims is expected to inflate belief in the rest. Citations alone are already known to raise trust even when they are random [Ding ’25, trust].
 
+### Idea 37 — The tide test: does a fault grow sensitive to the tides before it breaks? Check every fault with public data
+
+One fault fell into step with the tides before it broke. Check every other fault we have the data for.
+
+`14 of 20 · below the bar · untested: claims I37-C, I37-N, I37-E · chapter idea-037.html`
+
+**The case in one paragraph, with sources**
+
+Seismicity along the Ridgecrest fault showed enhanced sensitivity to tidal stress from about 1.5 years before the 2019 magnitude 7.1 earthquake, in a purpose-built catalogue of 191,569 events that is public; the paper tested no other sequence and offers its workflow for other fault systems [Beaucé ’23]. A template-matching catalogue of more than 1.81 million southern California earthquakes from 2008 to 2017 is also public [QTM catalogue page]. We conjecture that the same pre-registered test with placebo regions, run before each large earthquake those catalogues cover, is expected to show whether the signal generalises. Tidal effects elsewhere are mixed: absent in one declustered catalogue of induced earthquakes [Glasgow ’25].
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -730,3 +744,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Zhang ’26, provenance** — Zhang, Huang, Lee, Starner and Rekimoto (2026). Shows 81 online readers short academic-style summaries under three interfaces. The gap between veracity ratings of true and fabricated text was -0.50 with no disclosure, 1.66 with a plain AI banner and 4.15 with a document-level provenance indicator. The indicator used idealised signals; claim-level labels were not tested with readers, and spillover of trust onto unlabelled content was not examined. *‘Beyond Made with AI: Visualizing Provenance Density to Mitigate the Transparency Penalty’, arXiv:2609.03460*
 
 - **Ding ’25, trust** — Ding, Facciani, Poudel, Joyce, Aguinaga, Veeramani, Bhattacharya and Weninger (2025). A live question-answering experiment in which trust in AI answers rose significantly when citations were present, even when the citations were random, and fell when participants checked them. Seen only as an abstract in search-engine excerpts. *‘Citations and Trust in LLM Generated Responses’, arXiv:2501.01303*
+
+- **Beaucé ’23** — Beaucé, Poli, Waldhauser, Holtzman and Scholz (2023). Builds a catalogue of 191,569 earthquakes for the ten years before the 2019 magnitude 7.1 Ridgecrest earthquake, about 44 times the standard catalogue, and finds tidal modulation of seismicity along the fault becoming strong and significant about 1.5 years before the mainshock. A nearby control area showed no enhancement, a wider analysis box weakened the signal, and the cause is called elusive. No other sequence is tested; the workflow is offered for other fault systems, and the catalogue is public. *‘Enhanced Tidal Sensitivity of Seismicity Before the 2019 Magnitude 7.1 Ridgecrest, California Earthquake’, Geophysical Research Letters 50, e2023GL104375, doi:10.1029/2023GL104375*
+
+- **QTM catalogue page** — Southern California Earthquake Data Center catalogue page (undated). The data centre’s page for the template-matching seismicity catalogue of southern California: a superset of the standard catalogue for 2008 to 2017 with more than 1.81 million earthquakes, and a higher-confidence version of about 900,000. Seen only as a search-engine excerpt. *scedc.caltech.edu, ‘The QTM Seismicity Catalog’; reference Ross, Trugman, Hauksson and Shearer (2019), Science*
+
+- **Glasgow ’25** — Glasgow and co-authors (2025); author list not captured. Finds no significant tidal triggering in declustered catalogues of induced earthquakes in Oklahoma and Kansas, and shows why clustered catalogues must be declustered before such tests. Seen only as search-engine excerpts. *‘Induced Earthquakes Are Generally Not Tidally Triggered in Oklahoma and Kansas’, Journal of Geophysical Research: Solid Earth, doi:10.1029/2024JB030254*

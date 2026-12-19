@@ -1,0 +1,234 @@
+{
+ "n": 37,
+ "name": "The tide test: does a fault grow sensitive to the tides before it breaks? Check every fault with public data",
+ "field": "Seismology: testing a proposed earthquake precursor on public high-resolution catalogues",
+ "slot": "Friday 18 December 2026, 23:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 4,
+  "solo": 3
+ },
+ "thesis": "The bet, untested: one 2023 study found that small earthquakes near the Ridgecrest fault began to follow the tides about a year and a half before the magnitude 7.1 earthquake of 2019, and its authors offered the method for use on other faults. The catalogues needed to do that are public. We conjecture that running the same test, fixed in advance and with placebo regions, before every large earthquake covered by a public high-resolution catalogue is expected to show within two weeks whether the Ridgecrest signal is a property of faults or of one data set. Either answer is expected to be worth having; a null is the likelier one.",
+ "summary": "Seismicity along the Ridgecrest fault showed enhanced sensitivity to tidal stress from about 1.5 years before the 2019 magnitude 7.1 earthquake, in a purpose-built catalogue of 191,569 events that is public; the paper tested no other sequence and offers its workflow for other fault systems [[beauce2023]]. A template-matching catalogue of more than 1.81 million southern California earthquakes from 2008 to 2017 is also public [[qtmpage]]. We conjecture that the same pre-registered test with placebo regions, run before each large earthquake those catalogues cover, is expected to show whether the signal generalises. Tidal effects elsewhere are mixed: absent in one declustered catalogue of induced earthquakes [[glasgow2025]].",
+ "pitch": [
+  "The tides squeeze and release the crust twice a day by a tiny amount. Most of the time earthquakes ignore it. The idea that a fault close to failure stops ignoring it is decades old, attractive, and has a poor record.",
+  "In 2023 it got its best evidence. A catalogue forty-odd times richer than the standard one showed small earthquakes near the Ridgecrest fault falling into step with the tides before the 2019 mainshock. One fault, one earthquake, one catalogue. The authors said what should happen next: apply the same workflow to other faults.",
+  "The idea: do exactly that, as a physicist would run a blind test. Reproduce the Ridgecrest result from the public catalogue first. Then fix every choice in writing, run the identical test before every large earthquake in the public southern California template-matching catalogue, and run it again at matched places and times where no large earthquake followed. Count how often the signal appears before a mainshock and how often it appears before nothing."
+ ],
+ "pitch_punch": "One fault fell into step with the tides before it broke. Check every other fault we have the data for.",
+ "why_now": [
+  "The single case is published, with its data. The Ridgecrest study built a ten-year catalogue of 191,569 earthquakes by machine learning and template matching, found modulation above the 98 percent confidence level after 2018, and released the catalogue [[beauce2023]].",
+  "The authors flag its fragility themselves. A control study on the nearby Coso area found no enhancement, widening the analysis box to 10 km weakened the signal, and they write that the cause remains elusive [[beauce2023]]. A supplementary analysis in the same paper, whose setting was not captured in the excerpt, reports no evidence of enhanced sensitivity [[beauce2023supp]].",
+  "The next catalogue is sitting there. The southern California template-matching catalogue holds more than 1.81 million earthquakes for 2008 to 2017 [[qtmpage]], about 500 a day, and spans several earthquakes of magnitude 5 and above. Which of them have enough nearby small events is the first thing to count; we have not counted.",
+  "Deep-learning catalogues are making tides visible elsewhere. A 2026 preprint with about 700,000 events at The Geysers reports tidal triggering at the few-percent level [[geysers2026]]. In Oklahoma and Kansas, declustered catalogues of induced earthquakes show none, and the authors stress that clustering can fake the signal [[glasgow2025]].",
+  "The original group is extending its own case, to 2008 through 2024 on the same fault [[beauce2024]]. A many-mainshock test with placebos was not found on one extended search."
+ ],
+ "reported": "<b>A data centre’s own page and a self-published newsletter, both seen only as search-engine excerpts.</b> The size and years of the template-matching catalogue come from the data centre’s catalogue page [[qtmpage]]. A seismology newsletter examined the Ridgecrest study under the title asking whether Earth tides warn of large earthquakes [[eqinsights2024]]; its argument was not read. Ordinary explanation to keep in view: precursor claims in seismology have a long record of not surviving a second data set, and the Ridgecrest authors’ own controls already weaken theirs.",
+ "why_punch": "The authors asked for the test on other faults. The catalogues to run it are public.",
+ "experiment": [
+  "Days 1 to 3: download the public Ridgecrest catalogue and the template-matching catalogue. Reproduce the Ridgecrest result with an existing solid-Earth-tide package before anything else; a reproduction is the entry ticket. Use the lunar half-day tide, which beats against the solar day every 14.8 days, so that human daytime noise cannot pass for a tide.",
+  "Days 4 to 6: write down and publish the rules: which mainshocks qualify, the box around each, the window lengths, the declustering, the statistic, and the placebos, which are the same analysis at matched places and times that no large earthquake followed.",
+  "Days 7 to 11: run it. For each mainshock, ask whether tidal modulation rose above what 95 percent of the placebos show.",
+  "Days 12 to 14: publish the count, every figure and the code, a null included. Sending it to the original authors is the author’s decision."
+ ],
+ "exp_punch": "Reproduce one fault. Then run the identical test before every large earthquake in a 1.8-million-event catalogue, and before nothing.",
+ "breakthrough": [
+  "If the signal shows up before most mainshocks and rarely before nothing, a proposed precursor has passed its first out-of-sample test. That would be a rare thing in earthquake science.",
+  "If it shows up as often before nothing, a hopeful result is put in its place early, by a test anyone can rerun.",
+  "Either way, a fixed protocol with placebos becomes available for the next catalogue, and those are arriving quickly."
+ ],
+ "risks": [
+  "The entry ticket may fail. If the Ridgecrest result does not reproduce from the public catalogue, or vanishes with a slightly different box, the project ends on day three, and that is itself a finding.",
+  "Too few mainshocks. A handful of qualifying earthquakes gives little statistical power, so a null would be weak.",
+  "The catalogue has its own rhythm. Template matching detects more at night when human noise drops, and a daily cycle sits close to tidal periods.",
+  "Simplified tides. Proper tidal stress needs the fault orientation and ocean loading; a first pass with tidal phase alone may miss a real effect.",
+  "A field with a graveyard. Earthquake precursors have failed second tests for decades, and every analysis choice is a place to fool oneself; hence the written rules and placebos.",
+  "Not the author’s field, and the original group is working on it."
+ ],
+ "open": "that the enhanced tidal sensitivity reported before the 2019 Ridgecrest earthquake is expected to be testable, with fixed rules and placebo regions, before every large earthquake covered by public high-resolution catalogues within two weeks, is a conjecture: nothing has been downloaded or run. It is claim <span class=\"mono\">I37-C</span> in the public ledger. That no such many-mainshock test with placebos has been published is claim <span class=\"mono\">I37-N</span>, true only to our knowledge after one extended search and one paper read. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the Ridgecrest result does not reproduce from its own public catalogue.",
+ "rejected": [
+  "Nothing cleared the sprint’s bar this hour, which is 16 of 20 with an upside of at least 4. This idea is published as the best of five candidates. Three of the five were about making AI better at research, all three turned out to be taken, and this is not one of them. The others were dropped as follows.",
+  "Does giving an AI research writer a vocabulary of honest labels cut its overclaiming? The second survivor. Largely taken this month: a pre-registered ablation of a discipline framework for AI research agents reports overclaiming language in 7 of 64 runs against 17 of 64 at baseline [[superpowers2026]].",
+  "An agent that finds the existing public dataset able to test a given idea. Taken: dataset-discovery agents already have a benchmark [[datasetresearch2025]].",
+  "An agent that writes and runs placebo tests against a finding. Taken: an agentic system that tests hypotheses by sequential falsification with error control was published in 2025 [[popper2025]].",
+  "Does the speed of one person’s brain rhythm set the time resolution of their vision, tracked day by day at home? Crowded and contested: a living meta-analysis already covers 27 experiments [[samaharomei]]."
+ ],
+ "score_note": "Upside 4: an out-of-sample test of a proposed earthquake precursor, informative whichever way it falls; a positive result would be remarkable and is the less likely outcome. Novelty 3: the method and the single case are published; the many-mainshock test with placebos was not found. Data speed 4: the catalogues download today, and the tide calculation and the written rules take the first week. Solo fit 3: seismology is not the author’s field, and tidal stress has traps for outsiders.",
+ "cost": "A laptop. The catalogues and tide software are public. Not otherwise priced.",
+ "numeric": [
+  {
+   "label": "Idea 37: the lunar half-day tide beats against the solar half-day every 14.8 days",
+   "expr": "12 * 12.4206 / (12.4206 - 12) / 24",
+   "lo": 14.6,
+   "hi": 14.9
+  },
+  {
+   "label": "Idea 37: 1.81 million earthquakes in ten years is about 500 a day",
+   "expr": "1810000 / (10 * 365.25)",
+   "lo": 490,
+   "hi": 500
+  }
+ ],
+ "card_cites": [
+  "beauce2023",
+  "qtmpage",
+  "glasgow2025"
+ ],
+ "cites": {
+  "beauce2023": {
+   "chip": "Beaucé ’23",
+   "who": "Beaucé, Poli, Waldhauser, Holtzman and Scholz (2023)",
+   "what": "Builds a catalogue of 191,569 earthquakes for the ten years before the 2019 magnitude 7.1 Ridgecrest earthquake, about 44 times the standard catalogue, and finds tidal modulation of seismicity along the fault becoming strong and significant about 1.5 years before the mainshock. A nearby control area showed no enhancement, a wider analysis box weakened the signal, and the cause is called elusive. No other sequence is tested; the workflow is offered for other fault systems, and the catalogue is public.",
+   "src": "‘Enhanced Tidal Sensitivity of Seismicity Before the 2019 Magnitude 7.1 Ridgecrest, California Earthquake’, Geophysical Research Letters 50, e2023GL104375, doi:10.1029/2023GL104375",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "beauce2023supp": {
+   "chip": "Beaucé ’23, supplement",
+   "who": "Beaucé, Poli, Waldhauser, Holtzman and Scholz (2023)",
+   "what": "A sentence from the same paper, seen in a search-engine excerpt without its context: tidal modulation occurs throughout the study period but there is no evidence for enhanced tidal sensitivity before the mainshock, with a pointer to a supplementary figure. Which catalogue or region that analysis used was not captured.",
+   "src": "Geophysical Research Letters 50, e2023GL104375, sentence citing supplementary Figure S11",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "qtmpage": {
+   "chip": "QTM catalogue page",
+   "who": "Southern California Earthquake Data Center catalogue page (undated)",
+   "what": "The data centre’s page for the template-matching seismicity catalogue of southern California: a superset of the standard catalogue for 2008 to 2017 with more than 1.81 million earthquakes, and a higher-confidence version of about 900,000. Seen only as a search-engine excerpt.",
+   "src": "scedc.caltech.edu, ‘The QTM Seismicity Catalog’; reference Ross, Trugman, Hauksson and Shearer (2019), Science",
+   "kind": "agency",
+   "read": "excerpt"
+  },
+  "glasgow2025": {
+   "chip": "Glasgow ’25",
+   "who": "Glasgow and co-authors (2025); author list not captured",
+   "what": "Finds no significant tidal triggering in declustered catalogues of induced earthquakes in Oklahoma and Kansas, and shows why clustered catalogues must be declustered before such tests. Seen only as search-engine excerpts.",
+   "src": "‘Induced Earthquakes Are Generally Not Tidally Triggered in Oklahoma and Kansas’, Journal of Geophysical Research: Solid Earth, doi:10.1029/2024JB030254",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "geysers2026": {
+   "chip": "Geysers preprint ’26",
+   "who": "Authors not captured (2026)",
+   "what": "A preprint that builds a deep-learning catalogue of about 700,000 earthquakes at The Geysers geothermal field and reports statistically significant tidal modulation at the few-percent level. Seen only as a search-engine excerpt.",
+   "src": "‘In-situ fault properties and earthquake nucleation revealed by tidal modulation of seismicity’, Research Square preprint",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "beauce2024": {
+   "chip": "Beaucé follow-up",
+   "who": "Beaucé, Poli, Waldhauser, Scholz and co-authors (year not captured)",
+   "what": "A follow-up study of tidal modulation of seismicity in the Ridgecrest fault zone from 2008 to 2024, before and after the 2019 earthquake. Seen only as a listing in a search-engine excerpt.",
+   "src": "‘Shift and Increase in Tidal Modulation of Seismicity in the Ridgecrest Fault Zone Before and After the 2019 Magnitude 7.1 Earthquake’",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "eqinsights2024": {
+   "chip": "seismology newsletter ’24",
+   "who": "A self-published seismology newsletter (2024)",
+   "what": "An article examining the Ridgecrest tidal study under the title asking whether Earth tides warn of impending large earthquakes. Seen only as a search-engine excerpt; its argument was not read.",
+   "src": "earthquakeinsights.substack.com, ‘Do Earth tides warn of impending large earthquakes?’",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "superpowers2026": {
+   "chip": "prereg ablation ’26",
+   "who": "Authors not captured (2026)",
+   "what": "A pre-registered ablation of a pre-registration workflow for AI research agents across four conditions: overclaiming language appeared in 7 of 64 runs under the full framework against 17 of 64 at baseline, and unverified claims in 7 against 13 with overlapping intervals. Seen only as search-engine excerpts.",
+   "src": "‘Science Superpowers, tested with itself: a pre-registered ablation of a pre-registration workflow for AI research agents’, arXiv:2612.15554",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "datasetresearch2025": {
+   "chip": "DatasetResearch ’25",
+   "who": "Authors not captured (2025)",
+   "what": "A benchmark for agents that discover datasets on demand, with over 200 dataset demands and several kinds of search and research agents evaluated. Seen only as search-engine excerpts.",
+   "src": "‘DatasetResearch: Benchmarking Agent Systems for Demand-Driven Dataset Discovery’, arXiv:2508.06960",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "popper2025": {
+   "chip": "POPPER ’25",
+   "who": "Huang, Jin, Li, Li, Candès and Leskovec (2025)",
+   "what": "An agentic framework that validates free-form hypotheses by designing and running a sequence of falsification experiments with control of the false-positive rate, demonstrated in six domains. Seen only as search-engine excerpts.",
+   "src": "‘Automated Hypothesis Validation with Agentic Sequential Falsifications’, arXiv:2502.09858",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "samaharomei": {
+   "chip": "Samaha & Romei",
+   "who": "Samaha and Romei (year not captured)",
+   "what": "A review and living meta-analysis of 27 experiments on whether the frequency of the brain’s alpha rhythm relates to temporal windows in perception, noting that non-significant effects have also been reported. Seen only as a search-engine excerpt.",
+   "src": "‘Alpha-Band Frequency and Temporal Windows in Perception: A Review and Living Meta-analysis of 27 Experiments (and Counting)’, Journal of Cognitive Neuroscience",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I37-C",
+   "Idea 37 conjecture: the enhanced tidal sensitivity reported before the 2019 Ridgecrest earthquake can be tested with fixed rules and placebo regions before every large earthquake covered by public high-resolution catalogues, within two weeks",
+   "EST",
+   "none; untested proposal drafted by AI; nothing has been downloaded or run",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I37-N",
+   "No many-mainshock test of precursory tidal sensitivity with placebo regions on public high-resolution catalogues was found",
+   "NOVEL",
+   "prior-art web search 2026-12-18 (AI, 2 extended queries, 1 further query, 1 paper read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I37-E",
+   "Idea 37 scores: upside 4, novelty 3, data speed 4, solo fit 3; total 14, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I37-N1",
+   "Sums only: the lunar and solar half-day tides beat every 14.8 days, from a recalled lunar period of 12.4206 hours; 1.81 million events in ten years is about 500 a day",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json); the lunar period is a recalled input, not checked",
+   "VERIFIED"
+  ],
+  [
+   "I37-S1",
+   "Ridgecrest study: catalogue of 191,569 events, about 44 times the standard catalogue, public; enhanced tidal modulation from about 1.5 years before the mainshock, above 98 percent confidence after 2018; no enhancement in the Coso control; weaker with a 10 km box; no other sequence tested; workflow offered for other faults (GRL 50, e2023GL104375)",
+   "CITE",
+   "paper PDF on an author's institutional page fetched once by an automated reader; no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I37-S2",
+   "A sentence from the same paper reporting no evidence of enhanced sensitivity in a supplementary analysis whose setting was not captured; a follow-up study covering 2008 to 2024; tidal triggering at The Geysers at the few-percent level (preprint); none in declustered induced-earthquake catalogues (JGR 2025)",
+   "CITE",
+   "search-engine excerpts only; pages not opened; author lists partly not captured",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I37-S3",
+   "The southern California template-matching catalogue holds more than 1.81 million earthquakes for 2008 to 2017 (data centre's catalogue page)",
+   "REPORTED",
+   "search-engine excerpt of the data centre's own page only",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I37-S4",
+   "A seismology newsletter examined the Ridgecrest tidal study (self-published)",
+   "REPORTED",
+   "search-engine excerpt of a self-published page only; its argument was not read",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I37-S5",
+   "Prior art for rejected candidates: ablation of a workflow for AI research agents, overclaiming 7 of 64 against 17 of 64 (arXiv:2612.15554); dataset-discovery benchmark (arXiv:2508.06960); agentic sequential falsification (arXiv:2502.09858); living meta-analysis of 27 alpha-rhythm experiments (J. Cogn. Neurosci.)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

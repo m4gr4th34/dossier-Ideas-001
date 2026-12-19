@@ -420,6 +420,18 @@
    ]
   },
   {
+   "name": "Idea 37 · The tide test",
+   "thesis": "One fault fell into step with the tides before it broke. Check every other fault we have the data for. Untested conjecture, scored 14 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "beauce2023",
+    "qtmpage",
+    "glasgow2025"
+   ]
+  },
+  {
    "name": "Idea 34 · The eye as a detector",
    "thesis": "Can you see a single photon? Decades on, the answer is still disputed. Be the detector. Untested conjecture, scored 13 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -858,6 +870,24 @@
     "expr": "753 * 8 / 60 * 12",
     "lo": 1200,
     "hi": 1210
+   },
+   {
+    "label": "Idea 37 total: upside 4 + novelty 3 + data speed 4 + solo fit 3 = 14 of 20",
+    "expr": "4 + 3 + 4 + 3",
+    "lo": 14,
+    "hi": 14
+   },
+   {
+    "label": "Idea 37: the lunar half-day tide beats against the solar half-day every 14.8 days",
+    "expr": "12 * 12.4206 / (12.4206 - 12) / 24",
+    "lo": 14.6,
+    "hi": 14.9
+   },
+   {
+    "label": "Idea 37: 1.81 million earthquakes in ten years is about 500 a day",
+    "expr": "1810000 / (10 * 365.25)",
+    "lo": 490,
+    "hi": 500
    }
   ]
  }
