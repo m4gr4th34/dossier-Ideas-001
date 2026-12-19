@@ -336,6 +336,19 @@
    ]
   },
   {
+   "name": "Idea 30 · The lithium flash: can a 3D-printed spectrograph watch falling rockets stain the sky?",
+   "thesis": "The bet, untested: at dusk, lithium atoms ninety kilometres up glow red in the last sunlight, and that glow was once tracked with simple twilight instruments. Lithium is now the signature metal of burning spacecraft. We conjecture that a 3D-printed amateur spectrograph and a hobby camera are expected to see the lithium line at twilight, and that a scatter of them could watch for the clouds that falling rockets leave. Scored 15 of 20 by the AI drafter, one point below the sprint’s bar.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "leedsproject",
+    "gerding2026",
+    "physicsworld2026",
+    "shelyakkit"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -678,6 +691,24 @@
     "expr": "3 + 3 + 4 + 5",
     "lo": 15,
     "hi": 15
+   },
+   {
+    "label": "Idea 30 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20",
+    "expr": "4 + 3 + 4 + 4",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 30: a lithium atom in full sunlight is expected to scatter about 15 photons a second at 670.8 nm, from the stated inputs",
+    "expr": "1.5 / (6.626 * 2.998 / 670.8 / 10**17) / 10**4 * (670.8**2 / 2.998 / 10**17) * 0.02654 * 0.747",
+    "lo": 14.5,
+    "hi": 15.5
+   },
+   {
+    "label": "Idea 30: a column of 5 million lithium atoms per square centimetre is expected to glow at about 75 rayleighs",
+    "expr": "1.5 / (6.626 * 2.998 / 670.8 / 10**17) / 10**4 * (670.8**2 / 2.998 / 10**17) * 0.02654 * 0.747 * 5 * 10**6 / 10**6",
+    "lo": 73,
+    "hi": 77
    }
   ]
  }

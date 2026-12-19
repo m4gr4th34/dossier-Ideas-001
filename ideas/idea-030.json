@@ -1,0 +1,313 @@
+{
+ "n": 30,
+ "name": "The lithium flash: can a 3D-printed spectrograph watch falling rockets stain the sky?",
+ "field": "Upper-atmosphere optics; space-debris pollution; low-cost instruments",
+ "slot": "Friday 18 December 2026, 16:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 4,
+  "solo": 4
+ },
+ "thesis": "The bet, untested: at dusk, lithium atoms ninety kilometres up glow red in the last sunlight, and that glow was once tracked with simple twilight instruments. Lithium is now the signature metal of burning spacecraft. We conjecture that a 3D-printed amateur spectrograph and a hobby camera are expected to see the lithium line at twilight, and that a scatter of them could watch for the clouds that falling rockets leave. Scored 15 of 20 by the AI drafter, one point below the sprint’s bar.",
+ "summary": "Ninety kilometres up there is a thin layer of lithium atoms. When the Sun has set on the ground but still lights that layer, the atoms glow red at 670.8 nanometres; the layer was first seen that way, with twilight photometers, in 1958 [[leedsproject]]. Lithium is scarce in meteors and common in spacecraft. In February 2025 a laser instrument in Germany caught a lithium cloud about ten times the usual density, traced to a rocket stage that was falling back at the time [[gerding2026]]. One such stage is reported to carry about 30 kilograms of lithium, against about 80 grams a day arriving naturally [[physicsworld2026]]. The optics for a 3D-printed spectrograph that resolves 0.03 nanometres are sold as a kit for about 400 euros [[shelyakkit]]. The question is whether that spectrograph and a hobby camera can see the lithium glow at dusk.",
+ "pitch": [
+  "Every satellite that comes down burns up, and the metal has to go somewhere. Some of it stays as vapour at the edge of space. Lithium is the cleanest marker: batteries and tank alloys are full of it, shooting stars carry almost none.",
+  "Right now the lithium layer is measured with a laser instrument at one site in Germany. It works, and it caught a rocket’s plume. But one site sees one patch of sky, on clear nights, when the laser is running.",
+  "There is an older, cheaper way. Sixty years ago people measured lithium by pointing a photometer at the twilight sky and waiting for the red line to flash as the Earth’s shadow climbed through the layer. They even saw the lithium that weapons tests and rocket releases put up there. Nobody needed a laser. Today an amateur can print a spectrograph far sharper than theirs.",
+  "So: the old measurement, with new amateur hardware, pointed at a new kind of pollution."
+ ],
+ "pitch_punch": "The sky has a lithium line. Rockets are adding to it. One laser is watching.",
+ "why_now": [
+  "The pollution is real and has just been caught. A lidar at Kühlungsborn measured lithium columns mostly between 1 and 5 million atoms per square centimetre from August 2024 to February 2025, and on 20 February 2025 a cloud about ten times denser than usual, traced back to air west of Ireland where a Falcon 9 upper stage was re-entering. Its authors say systematic observations of re-entry metal are still limited [[gerding2026]]. The full paper reports this as the first measurement of upper-atmosphere pollution from re-entering debris [[wing2026]].",
+  "The passive method has a track record. The twilight line at 6708 ångström was identified as lithium in the late 1950s [[kvifte1959]]. Twilight instruments followed a large rise in lithium in November 1962 [[nature1963]], and a year of twilight measurements showed sharp lithium enhancements put down to natural and man-made injections [[sullivan1964]]. A 2022 paper calls the twilight photometer seldom used today but still effective [[mane2022]].",
+  "The amateur instrument exists. The kit’s seller quotes 0.03 nanometres resolution at 650 nanometres for the assembled spectrograph [[shelyakkit]], and amateurs already report watching the sodium flash at twilight in their spectra [[arasforum]].",
+  "The signal is not hopeless on paper. With the drafter’s recalled inputs, each lithium atom in full sunlight is expected to scatter about 15 photons a second, so the measured columns are expected to glow at roughly 15 to 75 rayleighs. The script checks these sums, not the inputs. The season helps: winter columns were about five times the summer ones in an older study [[leedsproject]].",
+  "On three searches, no attempt to see the lithium twilight line with amateur equipment, and no passive network aimed at re-entry metal, was found. That is true only to our knowledge."
+ ],
+ "reported": "<b>Reported by a magazine, a seller and a project advertisement.</b> The 30 kilograms of lithium in a rocket stage and the 80 grams a day of natural input come from a magazine article about the lidar study; the paper itself could not be opened. The kit’s price and its 0.03 nanometre resolution are the seller’s figures. The history and variability of the natural layer are taken from a university project advertisement that cites the original studies, which were not opened. Ordinary explanation to keep in view: a resolution quoted for sunlight says nothing about how much faint sky light passes a slit ten micrometres wide, and a spectrograph built for the Sun may simply be too slow for this.",
+ "why_punch": "About 15 photons per atom per second. The layer is thin, but it is lit by the whole Sun.",
+ "experiment": [
+  "Days 1 to 4: order the optics kit, print the housing or have it printed, and get a monochrome hobby astronomy camera. No telescope: a small lens in front of the slit, pointed at the sky.",
+  "Days 5 to 7: daytime sky spectrum near 671 nanometres for focus, wavelength scale and a reference. Then the positive control at dusk: the sodium flash at 589 nanometres, hundreds of times brighter than lithium is expected to be. If sodium does not show, stop.",
+  "Days 8 to 13: every clear dusk and dawn, a run of exposures at 670.8 nanometres from sunset to full dark. Divide each by the daytime reference. The lithium line is expected to appear as a narrow bump that grows as the ground darkens and vanishes when the Earth’s shadow passes ninety kilometres. Frames at full night measure any lithium line from city lights.",
+  "Day 14: publish the spectra, the line’s brightness through twilight, and the code, next to the 15 to 75 rayleighs expected."
+ ],
+ "exp_punch": "A bump that switches off when the shadow reaches ninety kilometres: that is the layer, not the city.",
+ "breakthrough": [
+  "If the line is there, the lithium layer can be watched with equipment an astronomy club owns. Twenty sites would see twenty patches of sky, twice a day, with no laser. A re-entry plume drifting over any of them would show as a twilight that is several times too bright in lithium.",
+  "That would give a first cheap, spread-out record of what burning spacecraft leave in the upper air, at the time the number of re-entries is climbing. It would not replace the lidar, which measures height and absolute density. It would tell the lidar teams, and the modellers, where and when to look."
+ ],
+ "risks": [
+  "The twilight sky is bright while the layer is lit. How far the line stands above it was not computed from any source; that is the main unknown, and it may put the line out of reach of a small spectrograph.",
+  "The layer is restless on its own. Changes of more than a factor of four within a day are described for natural lithium [[leedsproject]]. One site cannot tell a rocket from the weather up there; that takes several sites, the re-entry record and a wind model.",
+  "City lights carry the same line. A lithium line from an impurity in sodium street lamps was recorded in the night sky over San Jose, California [[lick2001]]. Near a city it has to be measured at full night and subtracted.",
+  "Only atoms glow. Lithium locked in compounds is invisible to this method, so the line is a marker, not a budget.",
+  "Turning a bump into rayleighs needs a brightness standard. The first experiment only asks whether the line is seen.",
+  "December weather can take most of the fourteen dusks and dawns.",
+  "The professionals moved from twilight photometers to lidar for good reasons, and the group that caught the plume is building a better instrument. An amateur network is expected to add coverage, not precision.",
+  "The brightness estimate rests on inputs recalled by the drafter, not read from a source. Novelty rests on three searches."
+ ],
+ "open": "that a 3D-printed amateur spectrograph with a hobby camera can detect the twilight emission of mesospheric lithium at 670.8 nanometres is a conjecture: nothing has been built or pointed at the sky. It is claim <span class=\"mono\">I30-C</span> in the public ledger. That nobody has tried this with amateur equipment, or proposed a passive network for re-entry metal, is claim <span class=\"mono\">I30-N</span>, true only to our knowledge after three searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: sodium flashes, lithium never does.",
+ "rejected": [
+  "Nothing cleared the sprint’s bar this hour, which is 16 of 20 with an upside of at least 4. This idea has the upside but totals 15. It is published as the best of six candidates, four of them about making AI better at research; none of those four won. The others were dropped as follows.",
+  "The film as evidence: a program that re-measures a paper’s own supplementary videos and checks the numbers in its text against them. It survived the search: claim checking against figures and tables exists [[sciclaimeval2026]] and nothing was found for video. About 16, but it is an audit with an upside of 3, and a hostile referee would say most published videos lack the scale, frame rate and uncompressed pixels needed to measure anything.",
+  "A yearly exam for AI experimentalists built from the open problems of a school physics tournament, with predictions sealed before anyone measures. Dropped as too close to ideas already on this sprint’s list that seal predictions and then run kitchen experiments; benchmarks of agents doing whole physics projects also exist [[frontierphysics2026]].",
+  "An agent that runs its own experiments on the live internet through a public network of measurement probes. Taken: agent systems that plan and check internet measurements are published [[airavat2026]].",
+  "A test of whether AI planners can say how long an experiment will take. Weak data for laboratory work, and the nearby question is studied: models are reported unable to estimate the duration of their own tasks [[garikaparthi2026]].",
+  "A foresight exam from a space agency’s public lessons-learned records: given the project, predict the failure. Dropped because the models have read the records, and the archive has already been mined for patterns of failure [[llis2023]]."
+ ],
+ "score_note": "Upside 4: a cheap, spread-out monitor for a new kind of pollution, if the line can be seen. Novelty 3: the twilight method is sixty years old and the lithium tracer is the professionals’ idea; the amateur instrument and the network are what was not found. Data speed 4: a two-week build that needs clear twilights. Solo fit 4: the optics is the author’s trade, the upper-atmosphere interpretation is not.",
+ "cost": "An optics kit reported at about 409 euros, a hobby astronomy camera, printed parts and a small lens. The camera and printing were not priced here.",
+ "numeric": [
+  {
+   "label": "Idea 30: a lithium atom in full sunlight is expected to scatter about 15 photons a second at 670.8 nm, from the stated inputs",
+   "expr": "1.5 / (6.626 * 2.998 / 670.8 / 10**17) / 10**4 * (670.8**2 / 2.998 / 10**17) * 0.02654 * 0.747",
+   "lo": 14.5,
+   "hi": 15.5
+  },
+  {
+   "label": "Idea 30: a column of 5 million lithium atoms per square centimetre is expected to glow at about 75 rayleighs",
+   "expr": "1.5 / (6.626 * 2.998 / 670.8 / 10**17) / 10**4 * (670.8**2 / 2.998 / 10**17) * 0.02654 * 0.747 * 5 * 10**6 / 10**6",
+   "lo": 73,
+   "hi": 77
+  }
+ ],
+ "card_cites": [
+  "leedsproject",
+  "gerding2026",
+  "physicsworld2026",
+  "shelyakkit"
+ ],
+ "cites": {
+  "gerding2026": {
+   "chip": "Gerding ’26",
+   "who": "Gerding, Wing, Morfa, Yamazaki, Höffner, Froh, Baumgarten, Stolle, Feng and Plane (2026)",
+   "what": "A conference abstract. A lidar at Kühlungsborn, Germany, measured lithium atoms between about 80 and 100 kilometres from August 2024 to February 2025, with column abundances mostly between 1 and 5 million per square centimetre and natural seasonal change as the main driver. On 20 February 2025 it detected a lithium cloud about ten times denser than typical, about 30 atoms per cubic centimetre, traced by back-trajectories to air west of Ireland where a Falcon 9 upper stage was re-entering. The authors say systematic observations of re-entry ablation remain limited.",
+   "src": "‘Lithium Observations in the Mesosphere: Seasonal Variability and the Impact of a Falcon 9 Re-entry’, EGU General Assembly 2026, abstract EGU26-21595",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "wing2026": {
+   "chip": "Wing ’26",
+   "who": "Wing and co-authors (2026)",
+   "what": "The journal paper on the same event: it presents the detection of a lithium plume by ground-based lidar as the first measurement of upper-atmosphere pollution from the re-entry of space debris, using the lithium resonance line at 670.7926 nanometres in air. Seen only as search-engine excerpts; the page could not be opened.",
+   "src": "‘Measurement of a lithium plume from the uncontrolled re-entry of a Falcon 9 rocket’, Communications Earth and Environment (2026), doi:10.1038/s43247-025-03154-8",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "physicsworld2026": {
+   "chip": "Physics World ’26",
+   "who": "Physics World (magazine article, 2026)",
+   "what": "A magazine report on the lidar study: a Falcon 9 upper stage carries about 30 kilograms of lithium, natural lithium input from meteors is about 80 grams a day, and lithium is a sensitive tracer because spacecraft batteries and hull alloys contain it while it occurs naturally only in traces at these heights. It also says the team is building an improved system for lithium and sodium.",
+   "src": "‘Rocket re-entry pollutes the upper atmosphere’, Physics World, https://physicsworld.com/a/rocket-re-entry-pollutes-the-upper-atmosphere/",
+   "kind": "press",
+   "read": "page"
+  },
+  "leedsproject": {
+   "chip": "Leeds project page",
+   "who": "NERC Panorama Doctoral Training Partnership, University of Leeds (project advertisement, undated)",
+   "what": "An advertisement for a doctoral project on whether lithium can monitor debris ablation. It states that the natural lithium layer near 90 kilometres was first observed in 1958 by twilight emission photometry at 670.8 nanometres, that a 1980 lidar study at 44 degrees north found winter columns of 1.5 to 3 million atoms per square centimetre falling about fivefold in summer, and that column changes of more than a factor of four within a day have been measured. It plans lidar and modelling, not photometry.",
+   "src": "‘Using the Mesospheric Lithium Layer to Monitor the Atmospheric Impacts of Space Debris’, https://panorama-dtp.ac.uk/research/using-the-mesospheric-lithium-layer-to-monitor-the-atmospheric-impacts-of-space-debris/",
+   "kind": "agency",
+   "read": "page"
+  },
+  "kvifte1959": {
+   "chip": "Kvifte ’59",
+   "who": "Kvifte (1959)",
+   "what": "A letter discussing the newly reported emission line near 6708 ångström in the twilight sky, first reported from Antarctica and confirmed from New Zealand, and its proposed identification as the resonance line of lithium. Seen only as the abstract shown in a search-engine excerpt.",
+   "src": "‘The Twilight Radiation at 6708 A.’, Nature 183, 1384-1385 (1959), doi:10.1038/1831384a0",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "nature1963": {
+   "chip": "Nature ’63",
+   "who": "Authors not captured in the excerpt (1963)",
+   "what": "A letter reporting the fine and hyperfine structure of the lithium resonance line in the twilight glow, observed during a large increase in lithium abundance in November 1962. Seen only as a search-engine excerpt.",
+   "src": "‘Fine and Hyperfine Structure of Twilight Lithium Emission, November 1962’, Nature 198, 470 (1963)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "sullivan1964": {
+   "chip": "Sullivan ’64",
+   "who": "Authors and journal not captured in the excerpt; attributed elsewhere to Sullivan and Hunten (1964)",
+   "what": "Over a year of twilight measurements of sodium, potassium and lithium resonance emission, placing the sodium and lithium layers near 90 kilometres and reporting sharp lithium enhancements thought to come from natural and man-made injections. Seen only as a search-engine excerpt of an abstract on an indexing site.",
+   "src": "‘Twilight observations of upper atmospheric sodium, potassium, and lithium’ (abstract as indexed on ResearchGate)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "mane2022": {
+   "chip": "Mane ’22",
+   "who": "Mane and co-authors (2022)",
+   "what": "A study using a twilight photometer in India to separate airglow red lines by altitude, including the metal emissions of sodium and lithium from about 80 to 105 kilometres. It describes the twilight photometer as seldom used today but still an effective passive tool for long-term monitoring. Seen only as search-engine excerpts.",
+   "src": "‘Exploring Altitudinal Resolution of Twilight Airglow Red Lines Using Twilight Photometer’, Earth and Space Science (2022), doi:10.1029/2021EA001872",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "shelyakkit": {
+   "chip": "Shelyak kit page",
+   "who": "Shelyak Instruments (seller’s product page)",
+   "what": "The seller’s page for an optics kit for a 3D-printed spectrograph: a collimator of 80 millimetres focal length, an objective of 125 millimetres, a 2400 lines per millimetre holographic grating and a slit 7 or 10 micrometres wide, at 409.20 euros including tax. It quotes 0.03 nanometres resolution at 650 nanometres with the 10 micrometre slit and a range of 400 to 700 nanometres for the assembled instrument. Printed parts and camera are not included.",
+   "src": "‘Optical kit for Sol’Ex spectroheliograph’, https://www.shelyak.com/produit/optical-kit-for-solex-spectroheliograph/?lang=en",
+   "kind": "vendor",
+   "read": "page"
+  },
+  "arasforum": {
+   "chip": "ARAS forum",
+   "who": "Contributors to an amateur spectroscopy forum (2015)",
+   "what": "A forum thread in which amateurs describe the sodium doublet of the upper atmosphere showing clearly in spectra taken at twilight, with exposure times lengthened through the sodium flash. Self-published; seen only as a search-engine excerpt.",
+   "src": "‘Cosmic perspective during twilight time’, ARAS spectroscopy forum, http://www.spectro-aras.com/forum/viewtopic.php?t=1083",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "lick2001": {
+   "chip": "Lick abstract ’01",
+   "who": "Osterbrock, Stone and Misch (2001)",
+   "what": "A meeting abstract. Echelle spectra from Lick Observatory, pointed low over San Jose, at the zenith and low in the east, show a lithium line near 6708 ångström that arises in the city’s light pollution and is absent from spectra taken at Mauna Kea. The line is broadened to about 1 ångström and is attributed to an impurity in sodium street lamps.",
+   "src": "‘Li I, K I, Sc I, and Other Atomic Lines in the Light-Pollution Spectrum of San Jose, CA’, American Astronomical Society meeting 197, abstract 115.04 (2001)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "sciclaimeval2026": {
+   "chip": "SciClaimEval ’26",
+   "who": "Ho, Wu, Kumar, Xia, Boudin, Greiner-Petter and Aizawa (2026)",
+   "what": "A dataset of 1,664 expert-validated samples from 180 papers for checking claims in scientific papers against their figures and tables, with refuted cases made by altering the evidence. Figure-based checking is the hardest for all eleven models tested. Video is not among the evidence types.",
+   "src": "‘SciClaimEval: Cross-modal Claim Verification in Scientific Papers’, arXiv:2602.07621",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "frontierphysics2026": {
+   "chip": "FrontierPhysics ’26",
+   "who": "Authors not captured in the excerpt (2026)",
+   "what": "A benchmark of whether AI agents can carry out end-to-end research across theoretical, computational and experimental physics, producing a manuscript and numerical outputs that are checked. Seen only as a search-engine excerpt.",
+   "src": "‘FrontierPhysics: Evaluating Agents for End-to-End Physics Research’, arXiv:2611.06910",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "airavat2026": {
+   "chip": "Airavat ’26",
+   "who": "Ramanathan, Kang, Han and Abdu Jyothi (2026)",
+   "what": "An agent framework that turns internet-measurement questions into executable workflows and checks them against established methodology, shown on four case studies. Seen only as search-engine excerpts.",
+   "src": "‘Airavat: An Agentic Framework for Internet Measurement’, arXiv:2602.20924",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "garikaparthi2026": {
+   "chip": "Garikaparthi ’26",
+   "who": "Garikaparthi (2026)",
+   "what": "Four experiments across 68 tasks and four model families on whether language models can estimate how long their own tasks take; the reported answer is that they cannot. Seen only as search-engine excerpts.",
+   "src": "‘Can LLMs Perceive Time? An Empirical Investigation’, arXiv:2604.00010",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "llis2023": {
+   "chip": "LLIS patterns ’23",
+   "who": "Authors not captured in the excerpt (2023)",
+   "what": "A method for finding patterns of failure in a space agency’s public lessons-learned records, using an ontology and clustering. Seen only as search-engine excerpts.",
+   "src": "‘Detecting and Characterizing Patterns of Failure in Complex Engineered Systems: An Ontology Development and Clustering Approach’, Proceedings of the Design Society (2023); NASA Technical Reports Server 20230010119",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I30-C",
+   "Idea 30 conjecture: a 3D-printed amateur spectrograph with a hobby camera can detect the twilight emission of mesospheric lithium at 670.8 nm, and a network of them could register re-entry plumes",
+   "EST",
+   "none; untested proposal drafted by AI; nothing has been built or pointed at the sky",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I30-N",
+   "No amateur detection of the lithium twilight line and no passive network aimed at re-entry metal was found",
+   "NOVEL",
+   "prior-art web search 2026-12-18 (AI, 3 queries, two of them extended)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I30-E",
+   "Idea 30 scores: upside 4, novelty 3, data speed 4, solo fit 4; total 15, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I30-N1",
+   "Sums only: about 15 photons per lithium atom per second, and about 75 rayleighs for a column of 5 million atoms per cm2, follow from the stated inputs",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I30-S1",
+   "Lidar lithium columns mostly 1 to 5 million per cm2 (Aug 2024 to Feb 2025) and a cloud about ten times typical density on 20 Feb 2025 traced to a Falcon 9 re-entry (EGU26-21595)",
+   "CITE",
+   "conference abstract page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I30-S2",
+   "Journal paper: first measurement of upper-atmosphere pollution from space-debris re-entry (Communications Earth and Environment 2026)",
+   "CITE",
+   "search-engine excerpts only; the page returned an error when fetched",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I30-S3",
+   "A Falcon 9 upper stage carries about 30 kg of lithium; natural input is about 80 g a day (magazine report)",
+   "REPORTED",
+   "magazine page fetched once by an automated reader; a press account of the study, not the study",
+   "REPORTED"
+  ],
+  [
+   "I30-S4",
+   "Natural lithium layer: first seen 1958 by twilight photometry; winter columns 1.5 to 3 million per cm2, about fivefold lower in summer; changes above a factor of four in a day (university project advertisement citing older studies)",
+   "REPORTED",
+   "project advertisement page fetched once by an automated reader (stored copy); the studies it cites were not opened",
+   "REPORTED"
+  ],
+  [
+   "I30-S5",
+   "Twilight lithium history: identification near 6708 angstrom (Nature 1959); November 1962 increase (Nature 1963); a year of twilight data with man-made enhancements (1964); twilight photometer seldom used today (2022)",
+   "CITE",
+   "search-engine excerpts only; pages not opened; two author lists not captured",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I30-S6",
+   "Optics kit at 409.20 euros; assembled spectrograph resolves 0.03 nm at 650 nm (seller's page)",
+   "REPORTED",
+   "seller's page fetched once by an automated reader; the seller's own figures",
+   "REPORTED"
+  ],
+  [
+   "I30-S7",
+   "Amateurs report the sodium flash in twilight spectra (forum thread)",
+   "REPORTED",
+   "search-engine excerpt of a self-published forum thread only",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I30-S8",
+   "A lithium line from sodium street lamps appears in the night sky over San Jose (AAS meeting 197, abstract 115.04)",
+   "CITE",
+   "meeting abstract page fetched once by an automated reader; no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I30-S9",
+   "Inputs to the brightness estimate: solar irradiance about 1.5 W per m2 per nm near 671 nm; oscillator strength 0.747 for the lithium resonance doublet; 0.02654 cm2 Hz for the classical cross-section constant; the contrast against the twilight sky was not estimated",
+   "EST",
+   "none; recalled by the AI drafter, not read from any source",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I30-S10",
+   "Prior art for rejected candidates: claim checking against figures and tables (arXiv:2602.07621, abstract fetched); end-to-end physics agent benchmark (arXiv:2611.06910); internet-measurement agents (arXiv:2602.20924); models cannot estimate their own task durations (arXiv:2604.00010); failure patterns from lessons-learned records (2023)",
+   "CITE",
+   "one abstract page fetched by an automated reader; the other four seen as search-engine excerpts only",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

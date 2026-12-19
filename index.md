@@ -38,6 +38,7 @@ An Open Dossier · **Ideas-001**
 | Idea 21 · Beat the errata page: an outside agent audits a fresh data release and is scored as the official list of known issues grows | Conjecture: an AI agent that reads a new flagship data release against its own documentation is expected to find some of the faults that the mission will later list as known issues, and the official list, which grows after the agent’s findings are sealed, is a referee that no model can have read. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. | OPEN-UNVERIFIED | — | gaiadr3issues, gaiadr4page, doctests2026 |
 | Idea 23 · Enter the blind test: an AI agent in the contests where engineers predict an experiment before they are shown the result | Conjecture: the blind prediction challenges that engineers run on themselves are a ready-made exam for an AI agent that claims it can foresee an experiment. The packet given to entrants is documented, the truth is a measurement, and a field of human teams is there to be ranked against. We conjecture that an agent given the same packet and open simulation software is expected to produce a rankable entry within two weeks. Scored 15 of 20 by the AI drafter, below the sprint’s bar. | OPEN-UNVERIFIED | — | kramer2019, flemisch2023, tu2026 |
 | Idea 29 · Entanglement on a stargazer’s budget: can a hobby astronomy camera catch photon pairs arriving together? | The bet, untested: the paired photons that carry Einstein’s famous paradox have just been seen with an ordinary scientific camera, with no photon counting at all. Hobby astronomy cameras now have comparable sensors at a fraction of the price. We conjecture that one of them, a blue laser pointer’s worth of pump light and a small crystal are expected to show the same paired arrivals on a kitchen table. Scored 15 of 20 by the AI drafter, below the sprint’s bar. | OPEN-UNVERIFIED | — | mcfadden2025, camerareview, cameron2024 |
+| Idea 30 · The lithium flash: can a 3D-printed spectrograph watch falling rockets stain the sky? | The bet, untested: at dusk, lithium atoms ninety kilometres up glow red in the last sunlight, and that glow was once tracked with simple twilight instruments. Lithium is now the signature metal of burning spacecraft. We conjecture that a 3D-printed amateur spectrograph and a hobby camera are expected to see the lithium line at twilight, and that a scatter of them could watch for the clouds that falling rockets leave. Scored 15 of 20 by the AI drafter, one point below the sprint’s bar. | OPEN-UNVERIFIED | — | leedsproject, gerding2026, physicsworld2026, shelyakkit |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 
 ## Consistency checks
@@ -101,8 +102,11 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 27: 49 of 1,132 affected modules is about 4 percent
 - [PASS] Idea 28 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20
 - [PASS] Idea 29 total: upside 3 + novelty 3 + data speed 4 + solo fit 5 = 15 of 20
+- [PASS] Idea 30 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
+- [PASS] Idea 30: a lithium atom in full sunlight is expected to scatter about 15 photons a second at 670.8 nm, from the stated inputs
+- [PASS] Idea 30: a column of 5 million lithium atoms per square centimetre is expected to glow at about 75 rayleighs
 
-**TOTAL: 57 checks · 57 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 60 checks · 60 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -128,7 +132,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 29 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 30 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -362,6 +366,14 @@ Shine a laser through the right crystal and now and then one photon splits into 
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 29 is a proposal that nobody has tried. Its feasibility is claim `I29-C` in the public ledger, its novelty claim `I29-N` and its scores claim `I29-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
+### Idea 30 — The lithium flash: can a 3D-printed spectrograph watch falling rockets stain the sky?
+
+Ninety kilometres up there is a thin layer of lithium atoms. When the Sun has set on the ground but still lights that layer, the atoms glow red at 670.8 nanometres; the layer was first seen that way, with twilight photometers, in 1958 [Leeds project page]. Lithium is scarce in meteors and common in spacecraft. In February 2025 a laser instrument in Germany caught a lithium cloud about ten times the usual density, traced to a rocket stage that was falling back at the time [Gerding ’26]. One such stage is reported to carry about 30 kilograms of lithium, against about 80 grams a day arriving naturally [Physics World ’26]. The optics for a 3D-printed spectrograph that resolves 0.03 nanometres are sold as a kit for about 400 euros [Shelyak kit page]. The question is whether that spectrograph and a hobby camera can see the lithium glow at dusk.
+
+`Upper-atmosphere optics; space-debris pollution; low-cost instruments · proposed Friday 18 December 2026, 16:00 PT · scores: upside 4, novelty 3, data speed 4, solo fit 4; total 15 of 20 · full chapter: idea-030.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 30 is a proposal that nobody has tried. Its feasibility is claim `I30-C` in the public ledger, its novelty claim `I30-N` and its scores claim `I30-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 HOW FAR TO TRUST THIS
@@ -535,3 +547,11 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **camera review** — DIY Photography (product review, undated in the excerpt). A review of a cooled astronomy camera built on a consumer image sensor, giving prices of 599 dollars for the colour and 699 dollars for the monochrome version, a 12-bit converter, and read noise as low as 0.7 electrons in high-conversion-gain mode. The figures repeat the manufacturer’s specifications. Seen only as a search-engine excerpt. *‘ZWO ASI585MC/MM Pro: A Budget Cooled Astronomy Camera’, https://www.diyphotography.net/zwo-asi585mc-mm-pro-a-budget-cooled-astronomy-camera/*
 
 - **Cameron ’24** — Cameron and co-authors (2024). A quantum-imaging experiment whose source produces spatially entangled photon pairs centred at 810 nanometres with a collimated continuous 405 nanometre laser and a 0.5 millimetre crystal, the blue light being removed by a filter, and images them on a single-photon-sensitive camera. Seen only as a search-engine excerpt of a copy on a university page. *‘Adaptive optical imaging with entangled photons’, Science (2024)*
+
+- **Leeds project page** — NERC Panorama Doctoral Training Partnership, University of Leeds (project advertisement, undated). An advertisement for a doctoral project on whether lithium can monitor debris ablation. It states that the natural lithium layer near 90 kilometres was first observed in 1958 by twilight emission photometry at 670.8 nanometres, that a 1980 lidar study at 44 degrees north found winter columns of 1.5 to 3 million atoms per square centimetre falling about fivefold in summer, and that column changes of more than a factor of four within a day have been measured. It plans lidar and modelling, not photometry. *‘Using the Mesospheric Lithium Layer to Monitor the Atmospheric Impacts of Space Debris’, https://panorama-dtp.ac.uk/research/using-the-mesospheric-lithium-layer-to-monitor-the-atmospheric-impacts-of-space-debris/*
+
+- **Gerding ’26** — Gerding, Wing, Morfa, Yamazaki, Höffner, Froh, Baumgarten, Stolle, Feng and Plane (2026). A conference abstract. A lidar at Kühlungsborn, Germany, measured lithium atoms between about 80 and 100 kilometres from August 2024 to February 2025, with column abundances mostly between 1 and 5 million per square centimetre and natural seasonal change as the main driver. On 20 February 2025 it detected a lithium cloud about ten times denser than typical, about 30 atoms per cubic centimetre, traced by back-trajectories to air west of Ireland where a Falcon 9 upper stage was re-entering. The authors say systematic observations of re-entry ablation remain limited. *‘Lithium Observations in the Mesosphere: Seasonal Variability and the Impact of a Falcon 9 Re-entry’, EGU General Assembly 2026, abstract EGU26-21595*
+
+- **Physics World ’26** — Physics World (magazine article, 2026). A magazine report on the lidar study: a Falcon 9 upper stage carries about 30 kilograms of lithium, natural lithium input from meteors is about 80 grams a day, and lithium is a sensitive tracer because spacecraft batteries and hull alloys contain it while it occurs naturally only in traces at these heights. It also says the team is building an improved system for lithium and sodium. *‘Rocket re-entry pollutes the upper atmosphere’, Physics World, https://physicsworld.com/a/rocket-re-entry-pollutes-the-upper-atmosphere/*
+
+- **Shelyak kit page** — Shelyak Instruments (seller’s product page). The seller’s page for an optics kit for a 3D-printed spectrograph: a collimator of 80 millimetres focal length, an objective of 125 millimetres, a 2400 lines per millimetre holographic grating and a slit 7 or 10 micrometres wide, at 409.20 euros including tax. It quotes 0.03 nanometres resolution at 650 nanometres with the 10 micrometre slit and a range of 400 to 700 nanometres for the assembled instrument. Printed parts and camera are not included. *‘Optical kit for Sol’Ex spectroheliograph’, https://www.shelyak.com/produit/optical-kit-for-solex-spectroheliograph/?lang=en*
