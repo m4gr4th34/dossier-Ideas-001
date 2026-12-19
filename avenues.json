@@ -361,6 +361,18 @@
    ]
   },
   {
+   "name": "Idea 32 · The butterfly test: fork an AI agent mid-task, nudge one copy, and see if its jumpiness predicts its half-life",
+   "thesis": "The bet, untested: an AI agent that fails on long tasks behaves like something with a half-life, and a running agent can be copied mid-task in a way no living system can. Copy it, give one copy a nudge that changes nothing in meaning, and count how often the two copies end differently. We conjecture that this flip rate, measured in minutes on short tasks, is expected to track the agent’s failure rate on long ones and to rise in the steps before a failure. Scored 15 of 20 by the AI drafter, below the sprint’s bar.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "ord2025",
+    "jaca2026",
+    "zhao2026"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -727,6 +739,12 @@
     "expr": "4 + 3 + 5 + 4",
     "lo": 16,
     "hi": 16
+   },
+   {
+    "label": "Idea 32 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20",
+    "expr": "3 + 3 + 5 + 4",
+    "lo": 15,
+    "hi": 15
    }
   ]
  }

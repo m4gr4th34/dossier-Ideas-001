@@ -1,0 +1,173 @@
+<!--edition
+eyebrow: An Open Dossier · <b>Ideas-001</b> · Idea 32
+title: The butterfly test: fork an AI agent mid-task, nudge one copy, and see if its jumpiness predicts its half-life
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<p class="abstract"><b>Idea 32 of the 72-hour idea sprint — ai for research: reliability of long-running agents; dynamical-systems methods. Proposed Friday 18 December 2026, 18:00 PT. Working draft, produced by an AI system and not yet reviewed by the author.</b> The bet, untested: an AI agent that fails on long tasks behaves like something with a half-life, and a running agent can be copied mid-task in a way no living system can. Copy it, give one copy a nudge that changes nothing in meaning, and count how often the two copies end differently. We conjecture that this flip rate, measured in minutes on short tasks, is expected to track the agent’s failure rate on long ones and to rise in the steps before a failure. Scored 15 of 20 by the AI drafter, below the sprint’s bar. This page states the idea, why it may be timely, a first experiment expected to return real data within about two weeks, what would make it matter and what would kill it. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the drafter’s judgments, not measurements. No hostile review has been run on this page.</p>
+
+<div class="kicker teal">IDEA 32 · AI FOR RESEARCH: RELIABILITY OF LONG-RUNNING AGENTS; DYNAMICAL-SYSTEMS METHODS</div>
+
+<h2><span class="num">01</span>THE IDEA</h2>
+
+<p>Ecologists measure how close a lake is to collapse by disturbing it slightly and timing the recovery. They get one lake. An AI agent can be forked: same state, same history, two futures. That makes the cleanest sensitivity experiment in any science, and it costs a few cents.</p>
+
+<p>The agent world already knows two things. Success decays with task length, as if agents had a half-life. And the same agent run twice often goes two different ways. Nobody was found asking whether these are one fact: whether the jumpiness is the half-life.</p>
+
+<p>If it is, a long evaluation with human baselines could be previewed by a short one with a text editor. And a research agent in the middle of a sixty-hour run could be asked, cheaply, how fragile it is right now.</p>
+
+<p class="punch">A lake cannot be copied. An agent can. Kick one copy and watch.</p>
+
+<h2><span class="num">02</span>WHY NOW</h2>
+
+<p>The half-life picture is under active dispute. A constant failure rate per human-minute was proposed in 2025 <button class="cite" data-c="ord2025">Ord ’25</button>. A November 2026 paper argues that success-versus-length curves alone cannot settle how the failure rate changes inside a task, shows what repeated runs and checkpoint outcomes can identify, and recommends recording whether each run is still correct at checkpoints fixed in advance. It uses survival models and no perturbations <button class="cite" data-c="zhao2026">Zhao ’26</button>.</p>
+
+<p>The sensitivity is established, and unconnected. A July 2026 study perturbed a small reasoning model’s input by a tiny amount and found intermittent, jump-like divergence of nearby runs; its exponent fits were often poor, so it relied on the time of first divergence, and it did not test task outcomes or failure <button class="cite" data-c="jaca2026">Jaca ’26</button>. Sixty thousand runs of coding agents were reported to diverge within the first few percent of tokens <button class="cite" data-c="randomness2026">agentic-evals randomness ’26</button>, and a study of repeated agent runs suggests that monitoring consistency could catch errors early <button class="cite" data-c="mehta2026">Mehta ’26</button>.</p>
+
+<p>The competitor is strong. A trajectory-level uncertainty score flagged between 68 and 97 percent of failed tasks within the first fifth of the run on one benchmark, and its authors argue that failures come from brief decisive breakdowns, not a slow loss of stability <button class="cite" data-c="tracer2026">TRACER ’26</button>. That argues against any gradual warning sign, and this idea has to beat it or add to it.</p>
+
+<p>On two searches and three papers read, no experiment was found that forks an agent, perturbs one copy and relates the outcome flip rate to failure rate or task horizon. That is true only to our knowledge.</p>
+
+<div class="reported">
+<span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by the press, seen only as a search-engine excerpt, for a candidate that lost.</b> The statement that home power sensors tracked the May 2024 solar storm across the United States comes from a news graphic citing a sensor company. Ordinary explanation to keep in view: the distortions in a news graphic may be voltage disturbances of any kind, and the company’s data are not public.
+</div>
+
+<p class="punch">Two facts about agents, each well measured. Possibly the same fact.</p>
+
+<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>
+
+<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>
+
+<p>Days 1 to 3: choose a task family with exact step-by-step answers and adjustable length. Run two open-weight models with fixed seeds, on a local machine or a rented one, and confirm that a rerun is identical.</p>
+
+<p>Days 4 to 7: the baseline. Repeated runs at several task lengths, checked at fixed checkpoints, to get each model’s failure rate per step and its half-life.</p>
+
+<p>Days 8 to 11: the butterfly test. At checkpoints where a run is still correct, fork it. One copy continues untouched. The other gets a nudge that preserves meaning: changed spacing, a synonym, a reordered aside. Record whether the final answers differ and at which step the copies first part. About two thousand forks.</p>
+
+<p>Days 12 to 14: three predictions, written down before the runs. The flip rate tracks the failure rate across models and lengths. The flip rate rises in the steps before a failure. The flip rate on short tasks predicts the half-life on long ones. Publish all three results, including nulls.</p>
+
+<p class="punch">Three predictions, fixed in advance. Each can simply be wrong.</p>
+
+<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>
+
+<p>If the flip rate tracks the failure rate, agent reliability gets a quick test that needs no long tasks and no human baselines, and the half-life gets a mechanism: errors that a nudge can trigger are errors waiting to happen.</p>
+
+<p>If it also rises before failures, a long-running research agent can check its own footing: fork, nudge, compare, and stop for verification where the copies disagree. That is a rule for where to put checkpoints, which today is guesswork.</p>
+
+<p>It may be a tautology. A flip rate and a failure rate may be two readings of the same unreliability, in which case the result is true and teaches little.</p>
+
+<p>Failures may give no warning. If they come from brief decisive breakdowns, as the strongest existing predictor’s authors argue <button class="cite" data-c="tracer2026">TRACER ’26</button>, the second prediction fails.</p>
+
+<p>A neat exponent is unlikely. Fits of divergence rates were often poor in the one study that tried <button class="cite" data-c="jaca2026">Jaca ’26</button>; this design counts flipped outcomes for that reason.</p>
+
+<p>Toy tasks and small models. The link from steps on a synthetic task to human time on real work is flagged as open by the failure-rate paper itself, which also found that early steps were done worse when the whole task was longer <button class="cite" data-c="zhao2026">Zhao ’26</button>. That effect confounds any fork made inside a long task.</p>
+
+<p>The field moves weekly and a sibling result exists for committees of models <button class="cite" data-c="committee2026">multi-LLM chaos ’26</button>. Novelty rests on two searches.</p>
+
+<p>Compute and cost were not estimated.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that the rate at which a meaning-preserving nudge flips a forked agent’s final outcome tracks that agent’s failure rate per step, rises before failures, and predicts its half-life on longer tasks, is a conjecture: nothing has been run. It is claim <span class="mono">I32-C</span> in the public ledger. That no such fork-and-perturb experiment tied to failure rate or horizon exists is claim <span class="mono">I32-N</span>, true only to our knowledge after two searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>
+</div>
+
+<p class="punch">The cheapest way this dies: the flip rate is the failure rate under another name.</p>
+
+<h2><span class="num">05</span>WHAT WAS REJECTED ON THE WAY</h2>
+
+<p>Nothing cleared the sprint’s bar this hour, which is 16 of 20 with an upside of at least 4. This idea is published as the best of five candidates, three of them about making AI better at research; it is one of those three. The others were dropped as follows.</p>
+
+<p>An agent with a small budget that tests its hypotheses by ordering measurements from commercial mail-in laboratories. Crowded: language-model agents already drive automated experimental systems and test their own hypotheses <button class="cite" data-c="synagent2026">SynAgent ’26</button>; the mail-in route alone is not a new idea.</p>
+
+<p>A referee for whether a formal statement says what the paper meant, for physics proofs checked by machine. Taken: statement-level errors caught by human reviewers of a formal library have been collected and used to test models <button class="cite" data-c="reviewers2026">statement errors ’26</button>.</p>
+
+<p>Seeing geomagnetic storms in the even harmonics of a home wall socket. The physics holds at the substation, where even harmonics tracked storm currents <button class="cite" data-c="clilverd2020">Clilverd ’20</button>, but a commercial network of home sensors is reported to have tracked the May 2024 storm already <button class="cite" data-c="bloomberg2024">Bloomberg ’24</button>.</p>
+
+<p>Earth’s biosignatures in the Moon’s dark side with a 3D-printed spectrograph. A demonstration, not a discovery: oxygen, water and a variable vegetation signal were measured in earthshine in 2001 <button class="cite" data-c="earthshine2002">earthshine ’02</button>.</p>
+
+<p class="punch">The rejected ideas are kept on the page, because they explain the choice.</p>
+
+<h2><span class="num">06</span>THE SCORE, AND THE COST</h2>
+
+<p>The drafter scored this idea <b>upside 3, novelty 3, data speed 5, solo fit 4; total 15 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I32-E</span> in the ledger, and the author has not signed them. Upside 3: a quick reliability test and a rule for placing checkpoints, if it holds; a method result, not a breakthrough. Novelty 3: both halves are published, the join was not found. Data speed 5: runs take minutes and need no hardware beyond a computer. Solo fit 4: the dynamical-systems framing is a physicist’s, the agent tooling is not.</p>
+
+<p>A computer able to run small open-weight models, or rented time. Not estimated.</p>
+
+<p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
+<!--/slot:body-->
+<!--slot:cites-->
+<!-- GENERATED by tools/build_ideas.py from ideas/idea-032.json. Edit the JSON, not this file. -->
+<script type="application/json" id="cites-data">
+{
+ "ord2025": {
+  "who": "Ord (2025)",
+  "what": "Shows that, within one suite of research-engineering tasks, the performance of AI agents on longer tasks can be explained by a constant rate of failing during each minute a human would take, so that each agent has a half-life; whether this holds on other task suites is stated as unknown. Seen only as the abstract shown in search-engine excerpts.",
+  "src": "‘Is there a half-life for the success rates of AI agents?’, arXiv:2505.05115"
+ },
+ "jaca2026": {
+  "who": "Jaca, Török and Benedek (2026)",
+  "what": "Applies nonlinear dynamics to small chain-of-thought language models: random perturbations of fixed tiny norm on the prompt embedding produce intermittent, jump-like divergence of nearby trajectories. Exponents were fitted to distances between hidden-state and sentence-embedding trajectories, often with poor fits, so the authors rely mainly on a first-divergence time. The work does not test task outcomes, failure prediction or agent horizons.",
+  "src": "‘Chaos in reason: How chain-of-thought LLMs can look for an answer’, arXiv:2607.27805"
+ },
+ "zhao2026": {
+  "who": "Zhao (2026)",
+  "what": "Argues that declining success curves across tasks cannot by themselves show how failure hazard changes within a task; shows what repeated runs and checkpoint outcomes can identify; finds on a controlled task that the same early steps are done worse when the task is longer; and recommends recording correctness at checkpoints fixed in advance. It uses survival and frailty models and no perturbations, forking or divergence measures, and flags the link from steps to rated human time as open.",
+  "src": "‘Within-task hazards of AI agents: what time-horizon curves, repeated runs and step-level outcomes can identify’, arXiv:2611.32415"
+ },
+ "tracer2026": {
+  "who": "Tayebati, Kumar, Darabi, Ettori, Krishnan and Trivedi (2026)",
+  "what": "A trajectory-level uncertainty score for tool-using agents that combines token surprisal, repetition signals and tool-coherence gaps, weighted toward the worst moments. On one benchmark it flagged 68.0, 97.3 and 97.4 percent of failed tasks in three domains within the first fifth of the trajectory for one model. The authors argue that failures are driven by brief decisive breakdowns and not by uniformly high uncertainty.",
+  "src": "‘TRACER: Trajectory Risk Aggregation for Critical Episodes in Agentic Reasoning’, arXiv:2602.11409"
+ },
+ "randomness2026": {
+  "who": "Authors not captured in the excerpt (2026)",
+  "what": "Collects 60,000 runs of coding agents on one benchmark and reports that runs of the same agent on the same task diverge early, often within the first few percent of tokens, with the differences cascading into different solution strategies, and that single-run scores vary by several percentage points. Seen only as search-engine excerpts.",
+  "src": "‘On Randomness in Agentic Evals’, arXiv:2602.07150"
+ },
+ "mehta2026": {
+  "who": "Mehta (2026)",
+  "what": "Runs 100 tasks ten times each on three models and finds that the same agent on the same task often behaves differently, with two to four distinct action sequences per ten runs; suggests that monitoring behavioural consistency during execution could enable early error detection. Seen only as search-engine excerpts.",
+  "src": "‘When Agents Disagree With Themselves: Measuring Behavioral Consistency in LLM-Based Agents’, arXiv:2602.11619"
+ },
+ "committee2026": {
+  "who": "Authors not captured in the excerpt (2026)",
+  "what": "Models five-agent committees of language models as random dynamical systems and quantifies sensitivity between runs with an empirical divergence exponent. Seen only as search-engine excerpts.",
+  "src": "‘Chaotic Dynamics in Multi-LLM Deliberation’, arXiv:2603.09127"
+ },
+ "synagent2026": {
+  "who": "Authors not captured in the excerpt (2026)",
+  "what": "A multi-agent framework that connects language-model agents to an automated experimental system and runs materials-synthesis campaigns while writing its own analysis tools and testing its own hypotheses. Seen only as a search-engine excerpt.",
+  "src": "‘Hypothesis-Driven Autonomous Materials Synthesis with Multimodal LLM Agents’, arXiv:2609.18598"
+ },
+ "reviewers2026": {
+  "who": "Authors not captured in the excerpt (2026)",
+  "what": "Recovers 74 natural semantic errors among 360 changed statements from the review history of a formal library of open problems, and finds that models detect them far less well than synthetic errors. Seen only as a search-engine excerpt of a conference page.",
+  "src": "‘The Errors Reviewers Catch: Statement-Level Autoformalization Errors and What Frontier Models Miss’, NeurIPS 2026 (conference page)"
+ },
+ "clilverd2020": {
+  "who": "Clilverd, Rodger, Brundell, Dalzell, Martin, Mac Manus and Thomson (2020)",
+  "what": "Case studies at a New Zealand substation in which even harmonics of the mains, picked up by a radio receiver at the perimeter fence, tracked geomagnetically induced currents in a transformer with no measurable delay once the current exceeded about 7 to 15 amperes. No measurements at low voltage or away from the substation are reported, and access to the utility’s current data is restricted.",
+  "src": "‘Geomagnetically Induced Currents and Harmonic Distortion: High Time Resolution Case Studies’, Space Weather 18, e2020SW002594 (2020)"
+ },
+ "bloomberg2024": {
+  "who": "Bloomberg (news graphic, May 2024)",
+  "what": "A news graphic stating that the May 2024 geomagnetic storm was tracked in real time across the United States with smart-home sensors that monitor power quality, citing the sensor company, and that the disturbance reached the homes of more than 50 million people. Seen only as a search-engine excerpt.",
+  "src": "‘Dazzling Solar Storm Tested Power Grids. Data Suggests More Are Coming.’, Bloomberg, https://www.bloomberg.com/graphics/2024-aurora-forecast-solar-storms"
+ },
+ "earthshine2002": {
+  "who": "Authors not captured in the excerpt (2002)",
+  "what": "Spectra of earthshine from 400 to 800 nanometres taken in 2001 show the Earth’s blue colour, the signatures of oxygen, ozone and water vapour, and a variable signal of 4 to 10 percent near 700 nanometres interpreted as the vegetation red edge. Seen only as the abstract shown in a search-engine excerpt.",
+  "src": "‘A test for the search for life on extrasolar planets: Looking for the terrestrial vegetation signature in the Earthshine spectrum’, arXiv:astro-ph/0206314"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Idea 32 of Dossier Ideas-001, on its own page. It is a living page: it stays open, can be amended, and carries no DOI. The list of every idea, with the console that recomputes each score total, is <a href="index.html">the front page</a>, which is Chapter 1. How each source was read, and what has not been reviewed, is on the <a href="dossier.html">audit trail</a>. All chapters are listed <a href="lineage.html">here</a>.
+  <br><br><a href="idea-031.html">← Idea 31</a> &nbsp;·&nbsp; <a href="lineage.html">All ideas</a>
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. No idea here has been tried.</span>
+</footer>
+
+<!--/slot:foot-->

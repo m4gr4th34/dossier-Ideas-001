@@ -40,6 +40,7 @@ An Open Dossier · **Ideas-001**
 | Idea 23 · Enter the blind test: an AI agent in the contests where engineers predict an experiment before they are shown the result | Conjecture: the blind prediction challenges that engineers run on themselves are a ready-made exam for an AI agent that claims it can foresee an experiment. The packet given to entrants is documented, the truth is a measurement, and a field of human teams is there to be ranked against. We conjecture that an agent given the same packet and open simulation software is expected to produce a rankable entry within two weeks. Scored 15 of 20 by the AI drafter, below the sprint’s bar. | OPEN-UNVERIFIED | — | kramer2019, flemisch2023, tu2026 |
 | Idea 29 · Entanglement on a stargazer’s budget: can a hobby astronomy camera catch photon pairs arriving together? | The bet, untested: the paired photons that carry Einstein’s famous paradox have just been seen with an ordinary scientific camera, with no photon counting at all. Hobby astronomy cameras now have comparable sensors at a fraction of the price. We conjecture that one of them, a blue laser pointer’s worth of pump light and a small crystal are expected to show the same paired arrivals on a kitchen table. Scored 15 of 20 by the AI drafter, below the sprint’s bar. | OPEN-UNVERIFIED | — | mcfadden2025, camerareview, cameron2024 |
 | Idea 30 · The lithium flash: can a 3D-printed spectrograph watch falling rockets stain the sky? | The bet, untested: at dusk, lithium atoms ninety kilometres up glow red in the last sunlight, and that glow was once tracked with simple twilight instruments. Lithium is now the signature metal of burning spacecraft. We conjecture that a 3D-printed amateur spectrograph and a hobby camera are expected to see the lithium line at twilight, and that a scatter of them could watch for the clouds that falling rockets leave. Scored 15 of 20 by the AI drafter, one point below the sprint’s bar. | OPEN-UNVERIFIED | — | leedsproject, gerding2026, physicsworld2026, shelyakkit |
+| Idea 32 · The butterfly test: fork an AI agent mid-task, nudge one copy, and see if its jumpiness predicts its half-life | The bet, untested: an AI agent that fails on long tasks behaves like something with a half-life, and a running agent can be copied mid-task in a way no living system can. Copy it, give one copy a nudge that changes nothing in meaning, and count how often the two copies end differently. We conjecture that this flip rate, measured in minutes on short tasks, is expected to track the agent’s failure rate on long ones and to rise in the steps before a failure. Scored 15 of 20 by the AI drafter, below the sprint’s bar. | OPEN-UNVERIFIED | — | ord2025, jaca2026, zhao2026 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 
 ## Consistency checks
@@ -107,8 +108,9 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 30: a lithium atom in full sunlight is expected to scatter about 15 photons a second at 670.8 nm, from the stated inputs
 - [PASS] Idea 30: a column of 5 million lithium atoms per square centimetre is expected to glow at about 75 rayleighs
 - [PASS] Idea 31 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 32 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20
 
-**TOTAL: 61 checks · 61 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 62 checks · 62 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -134,7 +136,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 THE IDEAS SO FAR
 
-There are 31 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 32 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -384,6 +386,14 @@ A security proof for quantum cryptography is a long chain of theorems, checked b
 
 > **OPEN-UNVERIFIED** — **Honest label:** Idea 31 is a proposal that nobody has tried. Its feasibility is claim `I31-C` in the public ledger, its novelty claim `I31-N` and its scores claim `I31-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
 
+### Idea 32 — The butterfly test: fork an AI agent mid-task, nudge one copy, and see if its jumpiness predicts its half-life
+
+How long a task an AI agent can finish is now a headline measure of progress, and the fall-off of success with task length has been modelled as a constant chance of failing per minute, a half-life [Ord ’25]. Separately, a 2026 study has shown that a small language model’s reasoning is sensitive to tiny perturbations, with nearby runs jumping apart, but without tying that to whether the task succeeds [Jaca ’26]. A November 2026 analysis of agent failure rates uses repeated runs and checkpoints and no perturbations at all [Zhao ’26]. The two lines of work have not been joined on the searches made here. The question is whether one cheap number, how often a harmless nudge flips the outcome, predicts the expensive one.
+
+`AI for research: reliability of long-running agents; dynamical-systems methods · proposed Friday 18 December 2026, 18:00 PT · scores: upside 3, novelty 3, data speed 5, solo fit 4; total 15 of 20 · full chapter: idea-032.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** Idea 32 is a proposal that nobody has tried. Its feasibility is claim `I32-C` in the public ledger, its novelty claim `I32-N` and its scores claim `I32-E`. **The first person to confirm or refute one of them gets named credit in the next version.**
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 HOW FAR TO TRUST THIS
@@ -571,3 +581,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Deng ’26** — Deng, Ji, Zhang and Zhou (2026). A library in the Rocq proof assistant whose first result is a complete machine-checked proof of composable finite-key security for BB84 at a known tight bound, rebuilding the smooth-entropy framework, the entropic uncertainty relation and the quantum leftover hash lemma. The mechanisation exposed side conditions the published argument leaves unstated, one revealing a missing proof branch. Only BB84 is verified end to end; other protocols would need a new top layer. Generative AI tools were used under human direction for proof engineering. *‘FVQKD: A Formal Verification of Quantum Key Distribution Security in Rocq’, arXiv:2610.30645*
 
 - **Niu ’16** — Niu, Xu, Shapiro and Furrer (2016). A security proof for time-energy high-dimensional key distribution against general attacks in the finite-key regime, resting on an entropic uncertainty relation derived for time and conjugate-time measurements that use dispersive optics, with a decoy-state protocol in the parameter estimation. Before it, general-attack security was proven only asymptotically. Seen only as the abstract shown in search-engine excerpts. *‘Finite-key analysis for time-energy high-dimensional quantum key distribution’, Physical Review A 94, 052323 (2016), arXiv:1606.08394*
+
+- **Ord ’25** — Ord (2025). Shows that, within one suite of research-engineering tasks, the performance of AI agents on longer tasks can be explained by a constant rate of failing during each minute a human would take, so that each agent has a half-life; whether this holds on other task suites is stated as unknown. Seen only as the abstract shown in search-engine excerpts. *‘Is there a half-life for the success rates of AI agents?’, arXiv:2505.05115*
+
+- **Jaca ’26** — Jaca, Török and Benedek (2026). Applies nonlinear dynamics to small chain-of-thought language models: random perturbations of fixed tiny norm on the prompt embedding produce intermittent, jump-like divergence of nearby trajectories. Exponents were fitted to distances between hidden-state and sentence-embedding trajectories, often with poor fits, so the authors rely mainly on a first-divergence time. The work does not test task outcomes, failure prediction or agent horizons. *‘Chaos in reason: How chain-of-thought LLMs can look for an answer’, arXiv:2607.27805*
+
+- **Zhao ’26** — Zhao (2026). Argues that declining success curves across tasks cannot by themselves show how failure hazard changes within a task; shows what repeated runs and checkpoint outcomes can identify; finds on a controlled task that the same early steps are done worse when the task is longer; and recommends recording correctness at checkpoints fixed in advance. It uses survival and frailty models and no perturbations, forking or divergence measures, and flags the link from steps to rated human time as open. *‘Within-task hazards of AI agents: what time-horizon curves, repeated runs and step-level outcomes can identify’, arXiv:2611.32415*
