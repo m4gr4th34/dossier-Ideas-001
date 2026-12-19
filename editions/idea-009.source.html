@@ -9,9 +9,11 @@ active: lineage.html
 
 <p class="punch">These are ideas that already passed peer review. They are waiting only for someone to notice the price dropped.</p>
 
+<p class="scores"><span class="mono"><b>16</b> of 20 · cleared the bar</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>4</b> data speed</span> <span class="mono"><b>5</b> solo fit</span></p>
+
 <p class="abstract"><b>Idea 9 · 16 of 20 · cleared the bar.</b> Conjecture: among the experiments that physicists proposed in print between 1995 and 2015 and that nobody has reported performing, a few are now cheap enough for one person, because the equipment they needed can be rented by the shot or bought as commodity parts. A machine-built ledger of such proposals, checked against two answer keys, is expected to find at least one, and that one can then be run. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
 
-<h2><span class="num">01</span>THE BET</h2>
+<h2><span class="num">01</span>The bet</h2>
 
 <p>Every year physicists publish papers whose whole point is: here is an experiment someone should do. Some get done within months. Others wait decades. Many are never done, and the reason is often not that the physics was wrong but that the equipment was out of reach at the time.</p>
 
@@ -19,7 +21,7 @@ active: lineage.html
 
 <p>A language model can. For each proposal it reads the papers that cite it and sorts them: someone reports doing it; someone says it still has not been done; or nobody says anything. The proposals in the last two piles, priced at today’s costs, are a list of experiments whose physics a referee has already approved. The first experiment of this idea is to build that list for one subfield and then perform one entry.</p>
 
-<h2><span class="num">02</span>WHY NOW</h2>
+<h2><span class="num">02</span>Why now</h2>
 
 <p class="punch">A proposal can wait twenty years for the technology, and nobody tells it when the technology arrives.</p>
 
@@ -33,7 +35,7 @@ active: lineage.html
 <span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by sellers and providers, and seen only as search-engine excerpts.</b> The per-task and per-shot prices for rented quantum processors come from Amazon’s pricing page. The statement that citation links are open data with a free access key comes from OpenAlex’s own documentation. Neither page was opened in full this hour, prices change, and a free tier can be withdrawn. The ordinary reading, that the pages mean what they say today, is all this chapter relies on.
 </div>
 
-<h2><span class="num">03</span>THE FIRST TWO WEEKS</h2>
+<h2><span class="num">03</span>The first two weeks</h2>
 
 <p class="punch">Week one produces the ledger and its error rate. Week two produces a measurement.</p>
 
@@ -47,13 +49,13 @@ active: lineage.html
 
 <p>Days 10 to 14: price the surviving entries at today’s costs, choose one that can be done for a few hundred dollars on a rented processor or a tabletop, and run it. Publish the ledger, both validation scores, and the data.</p>
 
-<h2><span class="num">04</span>IF IT WORKS</h2>
+<h2><span class="num">04</span>If it works</h2>
 
 <p>The result that would matter is a refereed proposal, unperformed for a decade or more, carried out by one person in days for the price of a dinner. One clear case would show that the literature holds a reserve of vetted experiments made feasible by falling costs, and that a machine can find them.</p>
 
 <p>The ledger then becomes a standing source of ideas with a property this sprint’s own ideas lack: each entry’s physics was checked by people before the machine touched it. The error rate measured in week one says how far to trust the rest.</p>
 
-<h2><span class="num">05</span>HOW IT DIES</h2>
+<h2><span class="num">05</span>How it dies</h2>
 
 <p class="punch">The cheapest way this dies: the market was efficient, and nothing good was left on the table.</p>
 
@@ -71,7 +73,7 @@ active: lineage.html
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that a ledger of unperformed experimental proposals can be built from public data in about a week, that its filing can be validated to a useful error rate, and that at least one entry can be performed by one person within the second week, is a conjecture: nothing has been collected or run. It is claim <span class="mono">I9-C</span> in the public ledger. That no machine-built catalogue of unperformed experimental proposals exists is claim <span class="mono">I9-N</span>, true only to our knowledge after three searches over two hours. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<h2><span class="num">06</span>WHAT LOST THIS HOUR</h2>
+<h2><span class="num">06</span>What lost this hour</h2>
 
 <p>This idea was the runner-up of the previous hour, set aside then because it had no answer key. It returns with two. Four other candidates were sketched this hour and dropped as follows.</p>
 
@@ -83,7 +85,7 @@ active: lineage.html
 
 <p>A search for holes in the reference tables of optical constants, followed by measuring one. Honest and quick, since the main open database lists 3,135 records on 605 materials in a machine-readable form <button class="cite" data-c="polyanskiy2024">Polyanskiy ’24</button>, but a filled table entry is a small result. It lost on upside, at about 15 of 20.</p>
 
-<h2><span class="num">07</span>THE FINE PRINT</h2>
+<h2><span class="num">07</span>The fine print</h2>
 
 <p>Idea 9 of the 72-hour idea sprint, in ai for research, quantum physics, proposed Thursday 17 December 2026, 19:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
 
@@ -95,10 +97,64 @@ active: lineage.html
 <!--/slot:body-->
 <!--slot:head_extra-->
 
-  .kicker + .punch{font-style:normal;font-weight:600;font-size:27px;line-height:1.25;border-left-width:6px;padding:8px 0 8px 18px;margin:10px 0 30px;max-width:32ch}
-  .kicker:first-child{margin-top:26px}
-  h2 + .punch{margin-top:10px}
-  @media(max-width:560px){.kicker + .punch{font-size:22px}}
+  /* MODERN-LOOK:START (written by tools/build_ideas.py; edit MODERN_CSS there) */
+  :root{--paper:#f6f7f9;--ink:#0d1117;--ink2:#5b6472;--card:#ffffff;--line:rgba(13,17,23,.09);
+        --accent:#4f46e5;--accent-soft:#eef0ff;--teal:#4f46e5;--teal-soft:#eef0ff;--teal-glow:rgba(79,70,229,.28);
+        --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+        --serif:var(--display)}
+  body::after{display:none}
+  body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  header{background-color:#0d1117;color:#fff;border-bottom:none;padding:26px 0 46px;
+         background-image:radial-gradient(900px 380px at 88% -12%,rgba(99,102,241,.50),transparent 60%),radial-gradient(700px 340px at -5% 115%,rgba(20,184,166,.26),transparent 60%)}
+  .eyebrow{color:rgba(255,255,255,.60);letter-spacing:.12em;font-size:11.5px}
+  .eyebrow b{color:#a5b4fc}
+  h1{font-family:var(--display);font-weight:800;letter-spacing:-.032em;line-height:1.04;font-size:clamp(30px,5.6vw,54px);margin:.75em 0 .38em;color:#fff;text-wrap:balance}
+  .byline{font-family:var(--display);font-style:normal;color:rgba(255,255,255,.74);font-size:15px}
+  .byline-updated,.byline-status{color:rgba(255,255,255,.50)}
+  header .btn{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-family:var(--display);font-weight:600;font-size:13.5px;padding:8px 15px;box-shadow:none}
+  header .btn.primary,header .btn.primary:hover{background:#fff;color:#0d1117;border-color:#fff;box-shadow:none}
+  .provenance{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px}
+  .provenance .pv-item{color:#fff;border-right-color:rgba(255,255,255,.12)}
+  .provenance .pv-k{color:rgba(255,255,255,.52)}
+  .provenance a.pv-item .pv-v{color:#a5b4fc}
+  .provenance a.pv-item:hover{background:rgba(255,255,255,.07)}
+  .lineage-strip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
+  .lineage-strip b{color:#fff}.lineage-strip a{color:#a5b4fc}
+  h2{font-family:var(--display);font-weight:750;font-size:29px;letter-spacing:-.022em;line-height:1.15;margin:58px 0 8px}
+  h2 .num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 9px;margin-right:12px;vertical-align:6px}
+  h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.015em;line-height:1.25;margin:36px 0 4px}
+  .abstract{font-family:var(--display);font-size:17px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 34px rgba(13,17,23,.06);max-width:none}
+  .abstract b{color:var(--ink)}
+  .abstract b:first-child{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .kicker{letter-spacing:.1em}
+  .kicker.teal{color:var(--accent)}
+  .punch{font-family:var(--display);font-style:normal;font-weight:700;font-size:21px;line-height:1.3;letter-spacing:-.015em;border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0 22px;max-width:46ch}
+  .openclaim,.forecast,.reported{border-radius:14px;border-width:1px;border-left-width:4px}
+  .cite{border-radius:999px;border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+  .popcard{border-radius:12px;border-left-width:3px;box-shadow:0 6px 22px rgba(13,17,23,.06)}
+  .popcard.citecard{border-left-color:var(--accent)}
+  .howto{border:1px solid var(--line);border-radius:14px}
+  .av-card{border-radius:16px;border:1px solid var(--line);border-top:1px solid var(--line);box-shadow:0 6px 24px rgba(13,17,23,.05)}
+  .av-card.t-open,.av-card.t-est,.av-card.t-forecast,.av-card.t-reported{border-top-color:var(--line)}
+  .av-card .av-name{font-family:var(--display);font-weight:700;letter-spacing:-.012em}
+  .s-chip{border-radius:999px}
+  .console{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  button#run{border-radius:999px;background:var(--accent)}
+  .tally{border-top:1px solid var(--line)}
+  .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
+  .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
+  footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  /* MODERN-LOOK:END */
+
+  .kicker:first-child{margin-top:34px}
+  .kicker + .punch{font-size:clamp(28px,4.8vw,42px);font-weight:800;letter-spacing:-.032em;line-height:1.08;border-left:none;padding:0;margin:10px 0 18px;max-width:20ch;text-wrap:balance}
+  .scores{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 26px;max-width:none}
+  .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+  .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
+  .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  h2 + .punch{margin-top:12px}
+  @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
 <!--/slot:head_extra-->
 <!--slot:cites-->
 <!-- GENERATED by tools/build_ideas.py from ideas/idea-009.json. Edit the JSON, not this file. -->

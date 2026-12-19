@@ -328,10 +328,64 @@
   .row .nums{flex:0 0 auto;color:var(--ink2)}
   .tally{margin-top:10px;padding-top:10px;border-top:2px solid var(--ink);font-weight:600}
   @media(max-width:560px){.row{flex-wrap:wrap}.row .nums{width:100%;padding-left:46px}}
-  .kicker + .punch{font-style:normal;font-weight:600;font-size:27px;line-height:1.25;border-left-width:6px;padding:8px 0 8px 18px;margin:10px 0 30px;max-width:32ch}
-  .kicker:first-child{margin-top:26px}
-  h2 + .punch{margin-top:10px}
-  @media(max-width:560px){.kicker + .punch{font-size:22px}}
+  /* MODERN-LOOK:START (written by tools/build_ideas.py; edit MODERN_CSS there) */
+  :root{--paper:#f6f7f9;--ink:#0d1117;--ink2:#5b6472;--card:#ffffff;--line:rgba(13,17,23,.09);
+        --accent:#4f46e5;--accent-soft:#eef0ff;--teal:#4f46e5;--teal-soft:#eef0ff;--teal-glow:rgba(79,70,229,.28);
+        --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+        --serif:var(--display)}
+  body::after{display:none}
+  body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  header{background-color:#0d1117;color:#fff;border-bottom:none;padding:26px 0 46px;
+         background-image:radial-gradient(900px 380px at 88% -12%,rgba(99,102,241,.50),transparent 60%),radial-gradient(700px 340px at -5% 115%,rgba(20,184,166,.26),transparent 60%)}
+  .eyebrow{color:rgba(255,255,255,.60);letter-spacing:.12em;font-size:11.5px}
+  .eyebrow b{color:#a5b4fc}
+  h1{font-family:var(--display);font-weight:800;letter-spacing:-.032em;line-height:1.04;font-size:clamp(30px,5.6vw,54px);margin:.75em 0 .38em;color:#fff;text-wrap:balance}
+  .byline{font-family:var(--display);font-style:normal;color:rgba(255,255,255,.74);font-size:15px}
+  .byline-updated,.byline-status{color:rgba(255,255,255,.50)}
+  header .btn{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-family:var(--display);font-weight:600;font-size:13.5px;padding:8px 15px;box-shadow:none}
+  header .btn.primary,header .btn.primary:hover{background:#fff;color:#0d1117;border-color:#fff;box-shadow:none}
+  .provenance{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px}
+  .provenance .pv-item{color:#fff;border-right-color:rgba(255,255,255,.12)}
+  .provenance .pv-k{color:rgba(255,255,255,.52)}
+  .provenance a.pv-item .pv-v{color:#a5b4fc}
+  .provenance a.pv-item:hover{background:rgba(255,255,255,.07)}
+  .lineage-strip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
+  .lineage-strip b{color:#fff}.lineage-strip a{color:#a5b4fc}
+  h2{font-family:var(--display);font-weight:750;font-size:29px;letter-spacing:-.022em;line-height:1.15;margin:58px 0 8px}
+  h2 .num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 9px;margin-right:12px;vertical-align:6px}
+  h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.015em;line-height:1.25;margin:36px 0 4px}
+  .abstract{font-family:var(--display);font-size:17px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 34px rgba(13,17,23,.06);max-width:none}
+  .abstract b{color:var(--ink)}
+  .abstract b:first-child{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .kicker{letter-spacing:.1em}
+  .kicker.teal{color:var(--accent)}
+  .punch{font-family:var(--display);font-style:normal;font-weight:700;font-size:21px;line-height:1.3;letter-spacing:-.015em;border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0 22px;max-width:46ch}
+  .openclaim,.forecast,.reported{border-radius:14px;border-width:1px;border-left-width:4px}
+  .cite{border-radius:999px;border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+  .popcard{border-radius:12px;border-left-width:3px;box-shadow:0 6px 22px rgba(13,17,23,.06)}
+  .popcard.citecard{border-left-color:var(--accent)}
+  .howto{border:1px solid var(--line);border-radius:14px}
+  .av-card{border-radius:16px;border:1px solid var(--line);border-top:1px solid var(--line);box-shadow:0 6px 24px rgba(13,17,23,.05)}
+  .av-card.t-open,.av-card.t-est,.av-card.t-forecast,.av-card.t-reported{border-top-color:var(--line)}
+  .av-card .av-name{font-family:var(--display);font-weight:700;letter-spacing:-.012em}
+  .s-chip{border-radius:999px}
+  .console{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  button#run{border-radius:999px;background:var(--accent)}
+  .tally{border-top:1px solid var(--line)}
+  .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
+  .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
+  footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  /* MODERN-LOOK:END */
+
+  .kicker:first-child{margin-top:34px}
+  .kicker + .punch{font-size:clamp(28px,4.8vw,42px);font-weight:800;letter-spacing:-.032em;line-height:1.08;border-left:none;padding:0;margin:10px 0 18px;max-width:20ch;text-wrap:balance}
+  .scores{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 26px;max-width:none}
+  .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+  .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
+  .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  h2 + .punch{margin-top:12px}
+  @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
   /* Chrome width is UNIVERSAL and skin-owned: this rule is injected AFTER the head_extra slot so no
      edition's head_extra can widen the nav/provenance/eyebrow chrome (an edition may set its own
      .wrap body width, but the chrome stays identical on every page -> no cross-edition shift). */
@@ -364,9 +418,11 @@
 
 <p class="punch">Start from what can be measured this month, and let the ideas come from there.</p>
 
+<p class="scores"><span class="mono"><b>16</b> of 20 · below the bar on upside</span> <span class="mono"><b>3</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>5</b> solo fit</span></p>
+
 <p class="abstract"><b>Idea 11 · 16 of 20 · below the bar on upside.</b> Conjecture: an idea generator that is shown a dated list of the real instruments one person can rent by the hour, use for free, or build from a published parts list will propose first experiments that can actually be priced and started within two weeks more often than the same generator without the list. Scored 16 of 20 by the AI drafter, with an upside of 3: by this sprint’s own rule, which asks for an upside of at least 4, nothing cleared the bar this hour. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
 
-<h2><span class="num">01</span>THE BET</h2>
+<h2><span class="num">01</span>The bet</h2>
 
 <p>The hard rule of this sprint is that an idea must name an experiment one person can start within two weeks. The weakest part of every chapter is that claim. A language model wrote it, and nobody checked whether the instrument can be had, at what price, or by when.</p>
 
@@ -374,7 +430,7 @@
 
 <p>So build the list, and test it. Generate ideas twice, once with the atlas in view and once without. Then a person tries to price and schedule the first experiment of each. The share that can really be booked is a fact about the world, not an opinion about an idea.</p>
 
-<h2><span class="num">02</span>WHY NOW</h2>
+<h2><span class="num">02</span>Why now</h2>
 
 <p class="punch">The sprint keeps writing two weeks, solo budget. Nobody has ever looked up whether that is true.</p>
 
@@ -388,7 +444,7 @@
 <span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by sellers and providers.</b> The prices for rented quantum processors come from Amazon’s pricing page, seen only as search-engine excerpts. The description of the observatory logbook comes from one automated read of its own public feed. Prices and access terms change without notice, which is the reason the atlas has to carry a date on every entry. The ordinary reading, that these pages mean what they say on the day they were read, is all that is relied on.
 </div>
 
-<h2><span class="num">03</span>THE FIRST TWO WEEKS</h2>
+<h2><span class="num">03</span>The first two weeks</h2>
 
 <p class="punch">The answer is a count of experiments that can be booked.</p>
 
@@ -402,13 +458,13 @@
 
 <p>Days 13 to 14: publish the atlas, the forty ideas, and the two shares. If the atlas raises the bookable share but the ideas it produces are duller, say so.</p>
 
-<h2><span class="num">04</span>IF IT WORKS</h2>
+<h2><span class="num">04</span>If it works</h2>
 
 <p>There is no breakthrough on offer here, and the score says so. The best outcome is a clear, checked difference: ideas written with the atlas in view can be booked far more often, without becoming less interesting. That would give anyone generating ideas by machine a simple, copyable way to make them doable, and it would give this dossier a way to check its own rule.</p>
 
 <p>The atlas is useful even if the test shows nothing. It is the lookup table for the question the author started this sprint with: where can one person get real data quickly?</p>
 
-<h2><span class="num">05</span>HOW IT DIES</h2>
+<h2><span class="num">05</span>How it dies</h2>
 
 <p class="punch">The cheapest way this dies: the result is true and nobody is surprised.</p>
 
@@ -426,7 +482,7 @@
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that an atlas of about sixty dated entries can be assembled in four days, and that ideas generated with it in view are expected to have first experiments that can be priced and scheduled more often than ideas generated without it, is a conjecture: no atlas exists and nothing has been generated or checked. It is claim <span class="mono">I11-C</span> in the public ledger. That no dated atlas across kinds of instrument for a person working alone exists is claim <span class="mono">I11-N</span>, true only to our knowledge after two searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<h2><span class="num">06</span>WHAT LOST THIS HOUR</h2>
+<h2><span class="num">06</span>What lost this hour</h2>
 
 <p>Nothing this hour reached an upside of 4, so nothing cleared the bar the sprint set for itself; this idea had the highest total and is published with that said plainly. Five other candidates were sketched and dropped as follows.</p>
 
@@ -440,7 +496,7 @@
 
 <p>An AI running ionosphere experiments on public radio receivers. The science has been done by people: six receivers measuring the Doppler shift of a broadcast station detected travelling ionospheric disturbances <button class="cite" data-c="trop2025">Trop ’25</button>. As an AI project it is a sibling of this dossier’s first idea.</p>
 
-<h2><span class="num">07</span>THE FINE PRINT</h2>
+<h2><span class="num">07</span>The fine print</h2>
 
 <p>Idea 11 of the 72-hour idea sprint, in ai for research, experimental method, proposed Thursday 17 December 2026, 21:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
 

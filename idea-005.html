@@ -328,10 +328,64 @@
   .row .nums{flex:0 0 auto;color:var(--ink2)}
   .tally{margin-top:10px;padding-top:10px;border-top:2px solid var(--ink);font-weight:600}
   @media(max-width:560px){.row{flex-wrap:wrap}.row .nums{width:100%;padding-left:46px}}
-  .kicker + .punch{font-style:normal;font-weight:600;font-size:27px;line-height:1.25;border-left-width:6px;padding:8px 0 8px 18px;margin:10px 0 30px;max-width:32ch}
-  .kicker:first-child{margin-top:26px}
-  h2 + .punch{margin-top:10px}
-  @media(max-width:560px){.kicker + .punch{font-size:22px}}
+  /* MODERN-LOOK:START (written by tools/build_ideas.py; edit MODERN_CSS there) */
+  :root{--paper:#f6f7f9;--ink:#0d1117;--ink2:#5b6472;--card:#ffffff;--line:rgba(13,17,23,.09);
+        --accent:#4f46e5;--accent-soft:#eef0ff;--teal:#4f46e5;--teal-soft:#eef0ff;--teal-glow:rgba(79,70,229,.28);
+        --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+        --serif:var(--display)}
+  body::after{display:none}
+  body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  header{background-color:#0d1117;color:#fff;border-bottom:none;padding:26px 0 46px;
+         background-image:radial-gradient(900px 380px at 88% -12%,rgba(99,102,241,.50),transparent 60%),radial-gradient(700px 340px at -5% 115%,rgba(20,184,166,.26),transparent 60%)}
+  .eyebrow{color:rgba(255,255,255,.60);letter-spacing:.12em;font-size:11.5px}
+  .eyebrow b{color:#a5b4fc}
+  h1{font-family:var(--display);font-weight:800;letter-spacing:-.032em;line-height:1.04;font-size:clamp(30px,5.6vw,54px);margin:.75em 0 .38em;color:#fff;text-wrap:balance}
+  .byline{font-family:var(--display);font-style:normal;color:rgba(255,255,255,.74);font-size:15px}
+  .byline-updated,.byline-status{color:rgba(255,255,255,.50)}
+  header .btn{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-family:var(--display);font-weight:600;font-size:13.5px;padding:8px 15px;box-shadow:none}
+  header .btn.primary,header .btn.primary:hover{background:#fff;color:#0d1117;border-color:#fff;box-shadow:none}
+  .provenance{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px}
+  .provenance .pv-item{color:#fff;border-right-color:rgba(255,255,255,.12)}
+  .provenance .pv-k{color:rgba(255,255,255,.52)}
+  .provenance a.pv-item .pv-v{color:#a5b4fc}
+  .provenance a.pv-item:hover{background:rgba(255,255,255,.07)}
+  .lineage-strip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
+  .lineage-strip b{color:#fff}.lineage-strip a{color:#a5b4fc}
+  h2{font-family:var(--display);font-weight:750;font-size:29px;letter-spacing:-.022em;line-height:1.15;margin:58px 0 8px}
+  h2 .num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 9px;margin-right:12px;vertical-align:6px}
+  h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.015em;line-height:1.25;margin:36px 0 4px}
+  .abstract{font-family:var(--display);font-size:17px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 34px rgba(13,17,23,.06);max-width:none}
+  .abstract b{color:var(--ink)}
+  .abstract b:first-child{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .kicker{letter-spacing:.1em}
+  .kicker.teal{color:var(--accent)}
+  .punch{font-family:var(--display);font-style:normal;font-weight:700;font-size:21px;line-height:1.3;letter-spacing:-.015em;border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0 22px;max-width:46ch}
+  .openclaim,.forecast,.reported{border-radius:14px;border-width:1px;border-left-width:4px}
+  .cite{border-radius:999px;border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+  .popcard{border-radius:12px;border-left-width:3px;box-shadow:0 6px 22px rgba(13,17,23,.06)}
+  .popcard.citecard{border-left-color:var(--accent)}
+  .howto{border:1px solid var(--line);border-radius:14px}
+  .av-card{border-radius:16px;border:1px solid var(--line);border-top:1px solid var(--line);box-shadow:0 6px 24px rgba(13,17,23,.05)}
+  .av-card.t-open,.av-card.t-est,.av-card.t-forecast,.av-card.t-reported{border-top-color:var(--line)}
+  .av-card .av-name{font-family:var(--display);font-weight:700;letter-spacing:-.012em}
+  .s-chip{border-radius:999px}
+  .console{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  button#run{border-radius:999px;background:var(--accent)}
+  .tally{border-top:1px solid var(--line)}
+  .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
+  .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
+  footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  /* MODERN-LOOK:END */
+
+  .kicker:first-child{margin-top:34px}
+  .kicker + .punch{font-size:clamp(28px,4.8vw,42px);font-weight:800;letter-spacing:-.032em;line-height:1.08;border-left:none;padding:0;margin:10px 0 18px;max-width:20ch;text-wrap:balance}
+  .scores{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 26px;max-width:none}
+  .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+  .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
+  .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  h2 + .punch{margin-top:12px}
+  @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
   /* Chrome width is UNIVERSAL and skin-owned: this rule is injected AFTER the head_extra slot so no
      edition's head_extra can widen the nav/provenance/eyebrow chrome (an edition may set its own
      .wrap body width, but the chrome stays identical on every page -> no cross-edition shift). */
@@ -364,9 +418,11 @@
 
 <p class="punch">Ask the model what the sky will say, then ask the sky.</p>
 
+<p class="scores"><span class="mono"><b>16</b> of 20 · cleared the bar</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>4</b> solo fit</span></p>
+
 <p class="abstract"><b>Idea 5 · 16 of 20 · cleared the bar.</b> Conjecture: a large data release that postdates a model’s training can serve as a blind exam for its scientific judgment. The model writes falsifiable statements about the new data with a probability on each, a script tests them against the archive, and the result is a calibration curve graded by measurements instead of by papers or by other models. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
 
-<h2><span class="num">01</span>THE BET</h2>
+<h2><span class="num">01</span>The bet</h2>
 
 <p>Use a data release the model has never seen as an exam. A model whose training ended before the release writes falsifiable, quantitative statements about what the new data contains, and puts a probability on each. A script then tests every statement against the archive. Nothing is graded by a paper, a citation count or another model: the data says true or false.</p>
 
@@ -374,7 +430,7 @@
 
 <p>This is aimed at the question of how to make an AI system better at producing ideas. A system that cannot tell its good hypotheses from its bad ones cannot improve by producing more of them.</p>
 
-<h2><span class="num">02</span>WHY NOW</h2>
+<h2><span class="num">02</span>Why now</h2>
 
 <p class="punch">Models have been graded on what scientists wrote. Here the grade comes from what the instrument measured.</p>
 
@@ -386,7 +442,7 @@
 
 <p>The exam paper now exists. The fourth Gaia data release covers 2.8 billion sources from 66 months of observation, with time series for all of them <button class="cite" data-c="gaiadr4">Gaia DR4 ’26</button>, and the mission describes it as roughly 400 TB, forty times its predecessor <button class="cite" data-c="esadr4">ESA DR4 ’26</button>. It became public in December 2026, so a model whose training ended earlier has not seen it.</p>
 
-<h2><span class="num">03</span>THE FIRST TWO WEEKS</h2>
+<h2><span class="num">03</span>The first two weeks</h2>
 
 <p class="punch">Two hundred statements and their verdicts by the end of the first week.</p>
 
@@ -400,13 +456,13 @@
 
 <p>Days 11 to 14: publish the labelled set, the curves, and the short list of statements that held although the models rated them unlikely, for astronomers to pick over.</p>
 
-<h2><span class="num">04</span>IF IT WORKS</h2>
+<h2><span class="num">04</span>If it works</h2>
 
 <p>The result that would matter is a calibration curve for AI hypotheses that is graded by measurement, on data no model could have memorised, together with evidence that the labelled outcomes can be used to pick better hypotheses from a pool. If that works once, it works again at every large release, and each one is a new exam that cannot be studied for.</p>
 
 <p>A smaller result would still be worth having: a clean demonstration of how miscalibrated current models are about nature when no paper tells them the answer.</p>
 
-<h2><span class="num">05</span>HOW IT DIES</h2>
+<h2><span class="num">05</span>How it dies</h2>
 
 <p class="punch">The cheapest way it dies is on day six, if most statements turn out trivially true or untestable.</p>
 
@@ -424,7 +480,7 @@
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that statements about a new data release can be generated, tested automatically and scored into a meaningful calibration curve within two weeks is a conjecture: no harness has been built and no statement tested. It is claim <span class="mono">I5-C</span> in the public ledger. That nobody has graded model-written hypotheses against a post-training data release with stated probabilities is claim <span class="mono">I5-N</span>, true only to our knowledge after about a dozen web searches in a field that moves weekly. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<h2><span class="num">06</span>WHAT LOST THIS HOUR</h2>
+<h2><span class="num">06</span>What lost this hour</h2>
 
 <p>This idea was the winner of six candidates sketched in the hour, and the other five were dropped after a prior-art check. The check was unkind to the field: every candidate about making AI better at research turned out to be at least partly taken.</p>
 
@@ -442,7 +498,7 @@
 
 <p>Outside the AI theme, using cloud quantum processors as cosmic-ray detectors lost on upside: correlated errors from muons and gamma rays have been measured directly on dedicated chips with muon detectors beside them <button class="cite" data-c="li2024">Li ’24</button>, and a cloud user cannot add those detectors.</p>
 
-<h2><span class="num">07</span>THE FINE PRINT</h2>
+<h2><span class="num">07</span>The fine print</h2>
 
 <p>Idea 5 of the 72-hour idea sprint, in ai for research, astronomy data, proposed Thursday 17 December 2026, 15:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
 

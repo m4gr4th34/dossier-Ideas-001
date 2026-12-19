@@ -130,6 +130,71 @@ def cites_json(cites):
     return json.dumps(out, indent=1, ensure_ascii=False)
 
 
+# ---------------------------------------------------------------- the look (dossier-local)
+# One stylesheet for every page of this dossier, injected through each edition's head_extra slot
+# (the skin puts that slot inside its <style>, after its own rules, so these win). It changes the
+# look only: one sans family, a dark hero, soft rounded cards. No content and no label depends on it.
+MODERN_CSS = """
+  /* MODERN-LOOK:START (written by tools/build_ideas.py; edit MODERN_CSS there) */
+  :root{--paper:#f6f7f9;--ink:#0d1117;--ink2:#5b6472;--card:#ffffff;--line:rgba(13,17,23,.09);
+        --accent:#4f46e5;--accent-soft:#eef0ff;--teal:#4f46e5;--teal-soft:#eef0ff;--teal-glow:rgba(79,70,229,.28);
+        --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+        --serif:var(--display)}
+  body::after{display:none}
+  body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  header{background-color:#0d1117;color:#fff;border-bottom:none;padding:26px 0 46px;
+         background-image:radial-gradient(900px 380px at 88% -12%,rgba(99,102,241,.50),transparent 60%),radial-gradient(700px 340px at -5% 115%,rgba(20,184,166,.26),transparent 60%)}
+  .eyebrow{color:rgba(255,255,255,.60);letter-spacing:.12em;font-size:11.5px}
+  .eyebrow b{color:#a5b4fc}
+  h1{font-family:var(--display);font-weight:800;letter-spacing:-.032em;line-height:1.04;font-size:clamp(30px,5.6vw,54px);margin:.75em 0 .38em;color:#fff;text-wrap:balance}
+  .byline{font-family:var(--display);font-style:normal;color:rgba(255,255,255,.74);font-size:15px}
+  .byline-updated,.byline-status{color:rgba(255,255,255,.50)}
+  header .btn{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-family:var(--display);font-weight:600;font-size:13.5px;padding:8px 15px;box-shadow:none}
+  header .btn.primary,header .btn.primary:hover{background:#fff;color:#0d1117;border-color:#fff;box-shadow:none}
+  .provenance{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px}
+  .provenance .pv-item{color:#fff;border-right-color:rgba(255,255,255,.12)}
+  .provenance .pv-k{color:rgba(255,255,255,.52)}
+  .provenance a.pv-item .pv-v{color:#a5b4fc}
+  .provenance a.pv-item:hover{background:rgba(255,255,255,.07)}
+  .lineage-strip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
+  .lineage-strip b{color:#fff}.lineage-strip a{color:#a5b4fc}
+  h2{font-family:var(--display);font-weight:750;font-size:29px;letter-spacing:-.022em;line-height:1.15;margin:58px 0 8px}
+  h2 .num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 9px;margin-right:12px;vertical-align:6px}
+  h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.015em;line-height:1.25;margin:36px 0 4px}
+  .abstract{font-family:var(--display);font-size:17px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 34px rgba(13,17,23,.06);max-width:none}
+  .abstract b{color:var(--ink)}
+  .abstract b:first-child{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .kicker{letter-spacing:.1em}
+  .kicker.teal{color:var(--accent)}
+  .punch{font-family:var(--display);font-style:normal;font-weight:700;font-size:21px;line-height:1.3;letter-spacing:-.015em;border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0 22px;max-width:46ch}
+  .openclaim,.forecast,.reported{border-radius:14px;border-width:1px;border-left-width:4px}
+  .cite{border-radius:999px;border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+  .popcard{border-radius:12px;border-left-width:3px;box-shadow:0 6px 22px rgba(13,17,23,.06)}
+  .popcard.citecard{border-left-color:var(--accent)}
+  .howto{border:1px solid var(--line);border-radius:14px}
+  .av-card{border-radius:16px;border:1px solid var(--line);border-top:1px solid var(--line);box-shadow:0 6px 24px rgba(13,17,23,.05)}
+  .av-card.t-open,.av-card.t-est,.av-card.t-forecast,.av-card.t-reported{border-top-color:var(--line)}
+  .av-card .av-name{font-family:var(--display);font-weight:700;letter-spacing:-.012em}
+  .s-chip{border-radius:999px}
+  .console{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  button#run{border-radius:999px;background:var(--accent)}
+  .tally{border-top:1px solid var(--line)}
+  .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
+  .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
+  footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  /* MODERN-LOOK:END */
+"""
+
+
+def with_modern(text):
+    """Put MODERN_CSS at the end of the head_extra slot of a hand-kept edition source (idempotent)."""
+    text = re.sub(r"\n  /\* MODERN-LOOK:START.*?MODERN-LOOK:END \*/\n", "\n", text, flags=re.S)
+    if "<!--/slot:head_extra-->" not in text:
+        die("with_modern: no head_extra slot")
+    return text.replace("<!--/slot:head_extra-->", MODERN_CSS.strip("\n") + "\n<!--/slot:head_extra-->", 1)
+
+
 # ---------------------------------------------------------------- idea chapter pages
 def bar_word(d):
     """How the idea stands against the sprint's bar (16 of 20 with an upside of at least 4)."""
@@ -142,11 +207,15 @@ def bar_word(d):
 
 # Per-page CSS for idea chapters (the skin injects this slot inside its <style>): the hook under the
 # kicker is set large, and a section's one-line punch sits directly under its heading.
-IDEA_CSS = """
-  .kicker + .punch{font-style:normal;font-weight:600;font-size:27px;line-height:1.25;border-left-width:6px;padding:8px 0 8px 18px;margin:10px 0 30px;max-width:32ch}
-  .kicker:first-child{margin-top:26px}
-  h2 + .punch{margin-top:10px}
-  @media(max-width:560px){.kicker + .punch{font-size:22px}}
+IDEA_CSS = MODERN_CSS + """
+  .kicker:first-child{margin-top:34px}
+  .kicker + .punch{font-size:clamp(28px,4.8vw,42px);font-weight:800;letter-spacing:-.032em;line-height:1.08;border-left:none;padding:0;margin:10px 0 18px;max-width:20ch;text-wrap:balance}
+  .scores{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 26px;max-width:none}
+  .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+  .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
+  .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  h2 + .punch{margin-top:12px}
+  @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
 """
 
 
@@ -157,34 +226,39 @@ def idea_source(d, ideas):
     b = []
     b.append('<div class="kicker teal">IDEA %d · %s</div>' % (d["n"], d["field"].upper()))
     b.append(punch(d["pitch_punch"]))
+    sc = d["scores"]
+    b.append('<p class="scores"><span class="mono"><b>%d</b> of 20 · %s</span> <span class="mono"><b>%d</b> upside</span> '
+             '<span class="mono"><b>%d</b> novelty</span> <span class="mono"><b>%d</b> data speed</span> '
+             '<span class="mono"><b>%d</b> solo fit</span></p>'
+             % (d["total"], bar_word(d), sc["upside"], sc["novelty"], sc["data"], sc["solo"]))
     b.append('<p class="abstract"><b>Idea %d · %d of 20 · %s.</b> %s <b>Untested: nothing on this page has been tried.</b> '
              'Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>'
              % (d["n"], d["total"], bar_word(d),
                 d["thesis"].replace(" Scored %d of 20 by the AI drafter." % d["total"], "")))
-    b.append('<h2><span class="num">01</span>THE BET</h2>')
+    b.append('<h2><span class="num">01</span>The bet</h2>')
     b += [P(t) for t in d["pitch"]]
-    b.append('<h2><span class="num">02</span>WHY NOW</h2>')
+    b.append('<h2><span class="num">02</span>Why now</h2>')
     b.append(punch(d["why_punch"]))
     b += [P(t) for t in d["why_now"]]
     if d.get("reported"):
         b.append('<div class="reported">\n<span class="tag">REPORTED</span><b>Non-independent source:</b> '
                  + chips(d["reported"], c) + "\n</div>")
-    b.append('<h2><span class="num">03</span>THE FIRST TWO WEEKS</h2>')
+    b.append('<h2><span class="num">03</span>The first two weeks</h2>')
     b.append(punch(d["exp_punch"]))
     b.append("<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>")
     b += [P(t) for t in d["experiment"]]
-    b.append('<h2><span class="num">04</span>IF IT WORKS</h2>')
+    b.append('<h2><span class="num">04</span>If it works</h2>')
     b += [P(t) for t in d["breakthrough"]]
-    b.append('<h2><span class="num">05</span>HOW IT DIES</h2>')
+    b.append('<h2><span class="num">05</span>How it dies</h2>')
     b.append(punch(d["risk_punch"]))
     b += [P(t) for t in d["risks"]]
     b.append('<div class="openclaim">\n<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> ' + d["open"] + "\n</div>")
     n = 6
     if d.get("rejected"):
-        b.append('<h2><span class="num">%02d</span>WHAT LOST THIS HOUR</h2>' % n)
+        b.append('<h2><span class="num">%02d</span>What lost this hour</h2>' % n)
         b += [P(t) for t in d["rejected"]]
         n += 1
-    b.append('<h2><span class="num">%02d</span>THE FINE PRINT</h2>' % n)
+    b.append('<h2><span class="num">%02d</span>The fine print</h2>' % n)
     b.append("<p>Idea %d of the 72-hour idea sprint, in %s, proposed %s. This page is a working draft produced by an AI "
              "system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. "
              "What other people have published is cited; what only a seller or a press office says is marked REPORTED. "
@@ -228,7 +302,7 @@ def index_source(ideas):
              'not the inputs. <b>Don\'t trust this paper — run it.</b></p>' % SPRINT_START)
     b.append("<!--mount:howto-->\n\n<!--mount:landscape-->\n\n<!--mount:console-->")
     b.append('<div class="kicker teal">CHAPTER 1 · THE LIST</div>')
-    b.append('<h2><span class="num">01</span>WHY A SPRINT</h2>')
+    b.append('<h2><span class="num">01</span>Why a sprint</h2>')
     b.append("<p>The earlier dossiers in this series were desk research: surveys, error budgets and attempted blueprints, all "
              "assembled from what is public. They kept arriving at the same wall. Without measurements coming back, each further "
              "round was argument about argument. The author’s verdict was that research without a steady stream of experimental "
@@ -240,7 +314,7 @@ def index_source(ideas):
              "Nothing here has been tried, and most of it will not survive contact with a first experiment. The point of the "
              "list is to find the few ideas that deserve one.</p>")
     b.append('<p class="punch">An idea without a first measurement does not make the list.</p>')
-    b.append('<h2><span class="num">02</span>HOW AN IDEA IS BUILT AND SCORED</h2>')
+    b.append('<h2><span class="num">02</span>How an idea is built and scored</h2>')
     b.append("<p>Each hour the AI system searches the web, settles on one idea, checks whether someone has already done it, and "
              "writes it up in a fixed shape: the idea, why it may be timely, the first experiment, what would make it matter, and "
              "what would kill it. When the check finds the ground already taken, the idea is dropped or narrowed, and the "
@@ -254,7 +328,7 @@ def index_source(ideas):
              'author has not signed any of them. This is claim <span class="mono">G2</span> in the public ledger. The console '
              'checks only that each total is the sum of its four parts.\n</div>')
     b.append('<p class="punch">The scores are opinions. The labels are promises.</p>')
-    b.append('<h2><span class="num">03</span>THE IDEAS SO FAR</h2>')
+    b.append('<h2><span class="num">03</span>The ideas so far</h2>')
     b.append("<p>There are %d so far, in the order they were proposed. The cards at the top of the page show the same ideas "
              "ranked by total score. Each idea has its own chapter page with the full argument and its sources.</p>" % n)
     b.append('<div class="openclaim">\n<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> every idea below is a '
@@ -270,7 +344,7 @@ def index_source(ideas):
                  'data speed %d, solo fit %d · full chapter: %s</span></p>'
                  % (d["total"], bar_word(d), d["n"], d["n"], d["n"], sc["upside"], sc["novelty"], sc["data"], sc["solo"], page(d)))
     b.append('<p class="punch">Every entry above is a bet. The first experiment is how each one gets settled.</p>')
-    b.append('<h2><span class="num">04</span>HOW FAR TO TRUST THIS</h2>')
+    b.append('<h2><span class="num">04</span>How far to trust this</h2>')
     b.append("<p>Not far yet. Every idea was researched and written by an AI system inside one hour. Its sources were fetched "
              "by an automated reader, most of them once and many only as an abstract page; a few were seen only as search-engine "
              "excerpts, and the audit trail says which. No person has opened any of them.</p>")
@@ -296,10 +370,10 @@ def index_source(ideas):
     return ("<!--edition\neyebrow: An Open Dossier · <b>Ideas-001</b>\ntitle: The 72-Hour Idea Sprint\nbyline: %s\nactive: index.html\n-->\n"
             "<!--slot:landscape_kicker-->\nTHE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE\n<!--/slot:landscape_kicker-->\n"
             "<!--slot:landscape_lede-->\n%s\n<!--/slot:landscape_lede-->\n"
-            "<!--slot:body-->\n%s\n<!--/slot:body-->\n<!--slot:cites-->\n"
+            "<!--slot:body-->\n%s\n<!--/slot:body-->\n<!--slot:head_extra-->\n%s<!--/slot:head_extra-->\n<!--slot:cites-->\n"
             "<!-- GENERATED by tools/build_ideas.py from ideas/*.json. Edit the JSON or the script, not this file. -->\n"
             '<script type="application/json" id="cites-data">\n%s\n</script>\n<!--/slot:cites-->\n<!--slot:foot-->\n\n%s\n<!--/slot:foot-->\n'
-            % (BYLINE, lede, "\n\n".join(b), cites_json(allc), foot))
+            % (BYLINE, lede, "\n\n".join(b), MODERN_CSS, cites_json(allc), foot))
 
 
 # ---------------------------------------------------------------- avenues.json + ledger
@@ -378,6 +452,7 @@ def dossier_source(ideas):
     old = rd("editions/dossier.source.html")
     m = re.search(r"<!--slot:head_extra-->.*?<!--/slot:head_extra-->\n", old, re.S)
     head_extra = m.group(0) if m else die("dossier.source.html: no head_extra slot")
+    head_extra = with_modern(head_extra)
     m = re.search(r"<!--slot:foot-->.*?<!--/slot:foot-->\n", old, re.S)
     foot = m.group(0) if m else die("dossier.source.html: no foot slot")
     m = re.search(r"const lab = \{.*?</script>", old, re.S)
@@ -487,7 +562,7 @@ def main():
     new = re.sub(r"<main>.*?</main>", lambda m: lineage_main(ideas), lin, count=1, flags=re.S)
     if new == lin and "id=\"living\"" not in lin:
         die("lineage.source.html: <main> block not found")
-    wr("editions/lineage.source.html", new)
+    wr("editions/lineage.source.html", with_modern(new))
     wr("editions/dossier.source.html", dossier_source(ideas))
     readme = rd("README.md")
     if "<!-- IDEAS:START" not in readme:

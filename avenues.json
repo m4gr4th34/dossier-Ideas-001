@@ -49,6 +49,17 @@
    ]
   },
   {
+   "name": "Idea 33 · The optics netlist: turn the literature’s setup figures into machine-readable beam paths",
+   "thesis": "The bet, untested: every experimental optics paper carries a drawing of its apparatus, and nobody has turned those drawings into data. Electronics has done exactly this for circuit schematics. We conjecture that current vision models, given a setup figure and its caption, are expected to recover the parts list well and the beam path poorly, and that a few hundred hand-checked figures are enough to measure that gap and start closing it.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "uddin2025methods",
+    "omnisch2026"
+   ]
+  },
+  {
    "name": "Idea 1 · An AI physicist with real photons in the loop",
    "thesis": "Conjecture: an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor and revises its ideas from the measured counts could deliver the first AI-conceived photonic experiment verified on hardware with no human design step. Scored 16 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -745,6 +756,12 @@
     "expr": "3 + 3 + 5 + 4",
     "lo": 15,
     "hi": 15
+   },
+   {
+    "label": "Idea 33 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20",
+    "expr": "4 + 3 + 5 + 5",
+    "lo": 17,
+    "hi": 17
    }
   ]
  }

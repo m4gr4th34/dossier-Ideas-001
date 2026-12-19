@@ -14,6 +14,7 @@ An Open Dossier · **Ideas-001**
 | Idea 13 · The kitchen loop: does real experimental feedback teach a model what it does not know? | Conjecture: a language model that states sealed numerical predictions for simple tabletop experiments, and is then shown the measured results of thirty of them, is expected to become better calibrated about the next ones than the same model shown no results. The experiments are fluid and soft-matter measurements made with household materials and a phone camera, about three a day. Scored 17 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | sehwag2026, feng2025, qian2026 |
 | Idea 18 · Nature keeps running the experiment: re-testing published anomalies on the data that arrived after they were published | Conjecture: when a published anomaly was found in a public data stream that is still flowing, the cleanest experiment is to freeze the published test and run it only on the data that arrived afterwards. We conjecture that an AI agent can keep a register of such claims, each with the date on which enough new data will exist, and run each test when its date comes. The first target is a 2023 claim that cosmic-ray rates foreshadow earthquakes. Scored 17 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | homola2023, mclean2016, kohler2026 |
 | Idea 19 · The scorekeeper: a dated ledger of what theorists predicted before the measurement came in | Conjecture: theory papers publish numbers for quantities nobody has measured yet, the measurements arrive years later, and nobody keeps the score across methods and fields. We conjecture that an AI agent can build that ledger from dated preprints, that it is expected to show which kinds of prediction carry error bars worth believing, and that those track records are a better prior for judging a new idea than any model’s opinion. Scored 17 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | albright2006, dayabay2012, kronfeld2005 |
+| Idea 33 · The optics netlist: turn the literature’s setup figures into machine-readable beam paths | The bet, untested: every experimental optics paper carries a drawing of its apparatus, and nobody has turned those drawings into data. Electronics has done exactly this for circuit schematics. We conjecture that current vision models, given a setup figure and its caption, are expected to recover the parts list well and the beam path poorly, and that a few hundred hand-checked figures are enough to measure that gap and start closing it. | OPEN-UNVERIFIED | — | uddin2025methods, omnisch2026 |
 | Idea 1 · An AI physicist with real photons in the loop | Conjecture: an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor and revises its ideas from the measured counts could deliver the first AI-conceived photonic experiment verified on hardware with no human design step. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | arlt2025, quandela2026, dalyac2026 |
 | Idea 5 · Graded by the sky: a fresh data release as a blind exam for AI hypotheses | Conjecture: a large data release that postdates a model’s training can serve as a blind exam for its scientific judgment. The model writes falsifiable statements about the new data with a probability on each, a script tests them against the archive, and the result is a calibration curve graded by measurements instead of by papers or by other models. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | sehwag2026, agarwal2025, gaiadr4 |
 | Idea 6 · Problems with a referee built in: agents on open bounds in quantum communication | Conjecture: a physicist can write down open problems from his own subfield in a form a program can check, set in advance what improvement would matter, and let autonomous agents attack them, and some of the runs will return verified results that are new. A week-old benchmark reports this working on 30 of 41 open physics problems. The method is not new; the choice of problems and the expert’s bar are. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | chen2026, kanitschar2024 |
@@ -109,12 +110,13 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 30: a column of 5 million lithium atoms per square centimetre is expected to glow at about 75 rayleighs
 - [PASS] Idea 31 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
 - [PASS] Idea 32 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20
+- [PASS] Idea 33 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
 
-**TOTAL: 62 checks · 62 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 63 checks · 63 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
-## 01 WHY A SPRINT
+## 01 Why a sprint
 
 The earlier dossiers in this series were desk research: surveys, error budgets and attempted blueprints, all assembled from what is public. They kept arriving at the same wall. Without measurements coming back, each further round was argument about argument. The author’s verdict was that research without a steady stream of experimental feedback is close to philosophy.
 
@@ -124,7 +126,7 @@ The second rule is speed. One idea is proposed each hour and published as it is 
 
 *An idea without a first measurement does not make the list.*
 
-## 02 HOW AN IDEA IS BUILT AND SCORED
+## 02 How an idea is built and scored
 
 Each hour the AI system searches the web, settles on one idea, checks whether someone has already done it, and writes it up in a fixed shape: the idea, why it may be timely, the first experiment, what would make it matter, and what would kill it. When the check finds the ground already taken, the idea is dropped or narrowed, and the chapter says so.
 
@@ -134,9 +136,9 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 *The scores are opinions. The labels are promises.*
 
-## 03 THE IDEAS SO FAR
+## 03 The ideas so far
 
-There are 32 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 33 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 > **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal that nobody has tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
@@ -332,9 +334,15 @@ There are 32 so far, in the order they were proposed. The cards at the top of th
 
 `15 of 20 · below the bar · untested: claims I32-C, I32-N, I32-E · upside 3, novelty 3, data speed 5, solo fit 4 · full chapter: idea-032.html`
 
+### Idea 33 — The optics netlist: turn the literature’s setup figures into machine-readable beam paths
+
+**Every optics paper draws its experiment. No machine can read the drawing.** The best-known AI system that designs optical setups learned its trade from synthetic variants of four reference layouts, not from the literature [Uddin ’25, methods]. Electronics already has benchmarks that score models on turning schematic images into netlists [OmniSch ’26]. We conjecture that the same can be done for optics: a model reading a published setup figure and its caption is expected to return a graph of components and beam paths, and a hand-checked set of a few hundred such graphs is expected to show where today’s models fail. No such corpus for free-space optics was found on three searches.
+
+`17 of 20 · cleared the bar · untested: claims I33-C, I33-N, I33-E · upside 4, novelty 3, data speed 5, solo fit 5 · full chapter: idea-033.html`
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
-## 04 HOW FAR TO TRUST THIS
+## 04 How far to trust this
 
 Not far yet. Every idea was researched and written by an AI system inside one hour. Its sources were fetched by an automated reader, most of them once and many only as an abstract page; a few were seen only as search-engine excerpts, and the audit trail says which. No person has opened any of them.
 
@@ -525,3 +533,7 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Jaca ’26** — Jaca, Török and Benedek (2026). Applies nonlinear dynamics to small chain-of-thought language models: random perturbations of fixed tiny norm on the prompt embedding produce intermittent, jump-like divergence of nearby trajectories. Exponents were fitted to distances between hidden-state and sentence-embedding trajectories, often with poor fits, so the authors rely mainly on a first-divergence time. The work does not test task outcomes, failure prediction or agent horizons. *‘Chaos in reason: How chain-of-thought LLMs can look for an answer’, arXiv:2607.27805*
 
 - **Zhao ’26** — Zhao (2026). Argues that declining success curves across tasks cannot by themselves show how failure hazard changes within a task; shows what repeated runs and checkpoint outcomes can identify; finds on a controlled task that the same early steps are done worse when the task is longer; and recommends recording correctness at checkpoints fixed in advance. It uses survival and frailty models and no perturbations, forking or divergence measures, and flags the link from steps to rated human time as open. *‘Within-task hazards of AI agents: what time-horizon curves, repeated runs and step-level outcomes can identify’, arXiv:2611.32415*
+
+- **Uddin ’25, methods** — Uddin, Vaidya, Choudhary, Chen, Salib, Huang, Englund and Soljačić (2025). Presents a platform that turns a user’s goal into a free-space optical setup with a fine-tuned language model, assembles it with a robot arm, aligns it and runs measurements. The body states that the training layouts were synthetic: one reference layout each for Michelson, Mach–Zehnder, Hong–Ou–Mandel and 4f setups, varied by scaling, rotation, translation and reflection; the tuned model is reported above 80 percent accuracy before validation. *‘AI-Driven Robotics for Optics’, arXiv:2505.17985*
+
+- **OmniSch ’26** — OmniSch authors (2026); author list not captured. Introduces a benchmark of real circuit-board schematics that scores multimodal models on turning the image into a netlist graph with components, connections and geometry, and reports that current models struggle to combine precise grounding with consistent connectivity. Seen only as search-engine excerpts. *‘OmniSch: A Multimodal PCB Schematic Benchmark For Structured Diagram Visual Reasoning’, arXiv:2604.00270*
