@@ -39,6 +39,7 @@ An Open Dossier · **Ideas-001**
 | Idea 45 · The bugs in the blanks | Wildlife cameras flash the night air millions of times a year. The insects in those frames get thrown away with the blanks. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | cameratrapmanual, swanson2015, insectreview2021 |
 | Idea 46 · Dim stars | A thousand meteor cameras measure how dim the stars are, every night. They file the answer under calibration. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | roman2025, gmnreport2025, gmnflux2022 |
 | Idea 47 · Taken for granted | Every instrument’s code is full of numbers somebody typed in because they could not be measured. Each one is a sensor nobody named. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | rtklibcode, pyartcode, rmscode, bevis1992 |
+| Idea 48 · Every photo is a light reading | Every phone photo of a wild plant records how bright it was where the plant grew. Nobody reads that number. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | tichy2023, shadeindex, inatforum2022 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | A currency rule is a claim about how people will behave. People can be asked. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half | The literature records what worked. The corridor remembers what did not. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -175,8 +176,12 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 47 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
 - [PASS] Idea 47: four-thirds of an Earth radius of 6,371 km is about 8,495 km
 - [PASS] Idea 47: a hand-checked sample of 200 pins a proportion to within about 7 percentage points at worst
+- [PASS] Idea 48 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 48: 8,168 of 8,908 species in the table have a light value, about 92 percent
+- [PASS] Idea 48: 300 species at up to 100 photos each is up to 30,000 photos
+- [PASS] Idea 48: three steps on the exposure scale are a factor of eight
 
-**TOTAL: 113 checks · 113 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 117 checks · 117 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -202,7 +207,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 47 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 48 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 > **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal that nobody has tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
@@ -676,6 +681,16 @@ Every instrument’s code is full of numbers somebody typed in because they coul
 
 Three public pipelines read this hour each hard-code a quantity that varies: a positioning library fixes sea-level temperature at 15 degrees [RTKLIB code], a radar toolkit bends its beam through a standard atmosphere [Py-ART code], and a meteor-camera pipeline gives the haze a fixed value [RMS code]. The atmospheric delay in satellite positioning became a water-vapour measurement in 1992 [Bevis ’92]. We conjecture that an AI system reading code for such stand-ins is expected to find hidden sensors that nobody has named.
 
+### Idea 48 — Every photo is a light reading: exposure settings of citizen plant photos as a map of where species grow
+
+Every phone photo of a wild plant records how bright it was where the plant grew. Nobody reads that number.
+
+`16 of 20 · cleared the bar · untested: claims I48-C, I48-N, I48-E · chapter idea-048.html`
+
+**The case in one paragraph, with sources**
+
+Botanists score how much light a plant needs on a nine-step scale, and a harmonised table gives that score for 8,168 European species [Tichý ’23]. Elsewhere such values are thin: one North American index covers 347 understory species, seen as an excerpt [shade index, N. America]. On a large nature-photo site the exposure data are stripped from downloads but shown on each photo’s page [photo-site forum ’22]. We conjecture that those settings are expected to work as a light meter for where each species grows.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -955,3 +970,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **RMS code** — Contributors to the open-source meteor station software (2026). The station software’s source. Its extinction routine computes a loss per unit air mass from fixed Rayleigh, aerosol and ozone terms, the aerosol term depending on station height alone, multiplied by one scale factor whose default is 0.6. Its nightly recalibration fits a photometric offset for each image and saves a plot of the offset against time. The code was read, not run. *RMS repository on GitHub, CroatianMeteorNetwork/RMS, commit 59b74fc (8 September 2026)*
 
 - **Bevis ’92** — Bevis, Businger, Herring, Rocken, Anthes and Ware (1992). Presents an approach to sensing atmospheric water vapour with satellite positioning signals. The delay that water vapour adds is expressed as a time-varying zenith wet delay, retrieved by filtering the positioning data, and converted with surface temperature and pressure into the water vapour overhead. *‘GPS meteorology: remote sensing of atmospheric water vapor using the Global Positioning System’, Journal of Geophysical Research 97 (D14), 15787 (1992), doi:10.1029/92JD01517*
+
+- **Tichý ’23** — Tichý, Axmanová, Dengler, Guarino, Jansen, Midolo and colleagues (2023). A harmonised dataset of indicator values for 8,908 European vascular plant species, 8,168 of them with a light value on the original nine-degree scale, compiled from the original values and regional datasets and deposited openly. *‘Ellenberg-type indicator values for European vascular plant species’, Journal of Vegetation Science 34, e13168 (2023); data at doi:10.5281/zenodo.7427088*
+
+- **shade index, N. America** — Authors not captured (journal article, year not captured). Develops a shade-tolerance index from 1 to 9 for 347 common forest understory species of north-eastern North America, drawing on three sources including a survey of experts, and notes there was no North American equivalent of the European light values for understory plants. Seen only as a search-engine excerpt. *‘A shade tolerance index for common understory species of northeastern North America’, Ecological Indicators*
+
+- **photo-site forum ’22** — Users of a nature-photo site’s community forum (June 2022). A forum thread. A user reports that a downloaded photo has no exposure metadata while the photo’s information page shows it, and asks for it through the programming interface. Replies say reading the photo page is the only practical route for regular users and that adding it to the interface is unlikely. *iNaturalist Community Forum, ‘Can I, through the API, readout the stripped EXIF information of Photos?’, 25 June 2022*

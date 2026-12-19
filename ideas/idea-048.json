@@ -1,0 +1,248 @@
+{
+ "n": 48,
+ "name": "Every photo is a light reading: exposure settings of citizen plant photos as a map of where species grow",
+ "field": "Plant ecology; light niches from photo metadata",
+ "slot": "Saturday 19 December 2026, 10:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 5,
+  "solo": 4
+ },
+ "thesis": "The bet, untested: a camera on automatic sets its shutter, aperture and sensitivity by how bright the scene is, and writes all three into the photo. Millions of dated, located photos of identified wild plants therefore carry a light reading taken where the plant grew. We conjecture that the typical reading for a species, corrected for the height of the sun, is expected to rank species from deep shade to full sun in agreement with the light values botanists assign by hand, and that the habits of photographers are expected to blur it.",
+ "summary": "Botanists score how much light a plant needs on a nine-step scale, and a harmonised table gives that score for 8,168 European species [[tichy2023]]. Elsewhere such values are thin: one North American index covers 347 understory species, seen as an excerpt [[shadeindex]]. On a large nature-photo site the exposure data are stripped from downloads but shown on each photo’s page [[inatforum2022]]. We conjecture that those settings are expected to work as a light meter for where each species grows.",
+ "pitch": [
+  "A camera on automatic is a light meter. It picks a shutter time, an aperture and a sensitivity to suit the brightness in front of it, and writes all three into the file.",
+  "People have photographed wild plants many millions of times, with the species named, the place recorded and the minute stamped. Each of those photos holds a light reading taken at the plant.",
+  "How much light a species needs is one of the first things an ecologist wants to know about it. In Europe botanists have scored it by hand for thousands of species. For most of the world’s plants, we expect, nobody has.",
+  "The idea is to read the meter. Turn each photo’s settings into one brightness number, correct for how high the sun was, and take the typical value for each species: a shade-to-sun ranking from pictures that already exist."
+ ],
+ "pitch_punch": "Every phone photo of a wild plant records how bright it was where the plant grew. Nobody reads that number.",
+ "why_now": [
+  "There is an answer key. A 2023 harmonised table gives light values on the original nine-step scale for 8,168 of its 8,908 European plant species, about 92 percent, and it is openly deposited [[tichy2023]]. A method can be tested against it in days.",
+  "Outside Europe the values are thin. A shade-tolerance index for north-eastern North America covers 347 understory species and drew partly on a survey of experts; seen as an excerpt [[shadeindex]].",
+  "The readings are public, awkwardly. On a large nature-photo site a downloaded image carries no exposure data, but the information page of each photo shows it, and reading that page is the practical route for an ordinary user [[inatforum2022]].",
+  "The scale is standard. By a widely copied table, a typical sunlit scene sits at 15 on the exposure scale and heavy overcast or open shade at 12 [[evtable]]. Each step is a factor of two, so those three steps are a factor of eight. Seen as an excerpt.",
+  "Photos are already mined for plant traits, from the pixels: a 2021 study paired citizen plant photographs with a trait database to predict traits with a neural network, seen as an excerpt [[planttraits2021]]. No use of the exposure settings as a light reading for species was found in two searches, one of them extended."
+ ],
+ "why_punch": "8,168 European species already have a hand-scored light value to test against. Most of the world’s flora has none.",
+ "experiment": [
+  "Days 1 to 2: choose 300 European species that span the nine-step light scale. For each, collect the exposure settings, time and place of up to 100 photos from public photo pages, up to 30,000 in all, at a polite rate.",
+  "Days 3 to 5: turn each photo’s settings into one exposure value. Drop photos with flash, missing fields or manual modes. Compute the sun’s height for each from its time and place.",
+  "Days 6 to 9: the test, fixed in advance. Take each species’ median value after adjusting for sun height, month and device, and rank-correlate it with the published light values. The pass mark is a correlation of 0.5 across species; shuffled species labels are the control.",
+  "Days 10 to 14: ask what the photos add. Compare with tree cover at the same coordinates from a public map, then predict values for a flora that has few and check them against the North American index. Publish the table and every failure."
+ ],
+ "exp_punch": "Read the exposure settings of 30,000 photos of 300 European species and see whether typical brightness ranks the species the way botanists’ light values do.",
+ "breakthrough": [
+  "A light value for any plant species that has been photographed often enough, on any continent, from data that already exist.",
+  "The same reading for anything else people photograph where it lives: fungi, lichens, insects.",
+  "A measurement at the scale of the plant itself, under the shrub or in the gap, which a satellite pixel cannot see."
+ ],
+ "risks": [
+  "Photographers follow the light. People take pictures at midday, in good weather, along paths and at forest edges, and a shade plant gets photographed in the brightest spot it grows in. The ranking may survive; absolute values will not.",
+  "The meter reads the frame, not the habitat. A white flower in close-up, a dark background or a patch of sky can move the reading by a step or more, and phones now merge several frames into one.",
+  "The numbers are rounded and differ by device. One textbook says reported sensitivity and shutter values are rounded and not radiometrically exact [[compphoto]], and a patent says the brightness and sensitivity fields vary from camera to camera [[luxpatent]]. Both seen as excerpts.",
+  "The data are awkward to get. The site’s programming interface does not return exposure data, so pages must be read one at a time, and what share of photos keep the data is unknown. The site’s limits on automated reading were not checked.",
+  "A map may do as well. Tree cover at each photo’s coordinates could give the same ranking, in which case the photos add nothing. The last step tests this.",
+  "The answer key is opinion. Expert light values are judgments, so agreement with them has a ceiling.",
+  "An ecologist may already have tried this in a thesis; two searches cannot exclude it."
+ ],
+ "open": "that the exposure settings stored with citizen photographs of identified plants, reduced to a typical brightness per species and corrected for sun height, are expected to rank species in agreement with published expert light values, with a rank correlation of at least 0.5, is a conjecture: nothing has been downloaded or run. It is claim <span class=\"mono\">I48-C</span> in the public ledger. That exposure settings of citizen plant photographs have not been used as a light reading for species is claim <span class=\"mono\">I48-N</span>, true only to our knowledge after one extended and one standard search. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: people photograph plants where the light is good, and every species comes out looking the same.",
+ "rejected": [
+  "Five candidates were sketched this hour, three of them about making AI better at research; none of the three won. The winner comes from plant ecology. The others were dropped as follows.",
+  "The obviousness test: if many independent runs of a model propose the same idea, treat it as probably taken. The second survivor. That models repeat themselves when asked for many ideas is established [[si2024diversity]]; whether repetition predicts that an idea is already published was not found. It measures one model’s habits, not the literature, and it is a hygiene tool. About 15 of 20, upside 3.",
+  "An index of neglected archives: rank open datasets by how little they are used for their size. Taken in substance: a study of dataset citations already finds that the vast majority of datasets have no recorded citations [[datacitations2023]].",
+  "An audit of what an AI drafter writes from memory against what it later fetches. Taken: a benchmark of 931 papers already separates memory from search in AI-written citations [[citebench2026]].",
+  "Do reports of the low hum that some people hear track anything physical? Largely answered, by a press account of an audiology study: most hearers are said to have a low-frequency form of tinnitus and not an outside source [[humpress]]."
+ ],
+ "score_note": "Upside 4: light values for floras that have none, from photos that already exist, would be new data on a basic plant trait; it drops to 3 if tree cover at the coordinates does as well. Novelty 3: photos are already mined for traits, and a patent discusses photo metadata for light-meter applications; reading it as a light value for species was not found. Data speed 5: the pages are public and the test is one correlation against a published table, though each page must be read singly. Solo fit 4: a laptop is enough; the photographer biases need care.",
+ "cost": "A laptop and public pages. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 48: 8,168 of 8,908 species in the table have a light value, about 92 percent",
+   "expr": "8168 / 8908 * 100",
+   "lo": 91.5,
+   "hi": 92.5
+  },
+  {
+   "label": "Idea 48: 300 species at up to 100 photos each is up to 30,000 photos",
+   "expr": "300 * 100",
+   "lo": 30000,
+   "hi": 30000
+  },
+  {
+   "label": "Idea 48: three steps on the exposure scale are a factor of eight",
+   "expr": "2 ** (15 - 12)",
+   "lo": 8,
+   "hi": 8
+  }
+ ],
+ "card_cites": [
+  "tichy2023",
+  "shadeindex",
+  "inatforum2022"
+ ],
+ "cites": {
+  "tichy2023": {
+   "chip": "Tichý ’23",
+   "who": "Tichý, Axmanová, Dengler, Guarino, Jansen, Midolo and colleagues (2023)",
+   "what": "A harmonised dataset of indicator values for 8,908 European vascular plant species, 8,168 of them with a light value on the original nine-degree scale, compiled from the original values and regional datasets and deposited openly.",
+   "src": "‘Ellenberg-type indicator values for European vascular plant species’, Journal of Vegetation Science 34, e13168 (2023); data at doi:10.5281/zenodo.7427088",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "shadeindex": {
+   "chip": "shade index, N. America",
+   "who": "Authors not captured (journal article, year not captured)",
+   "what": "Develops a shade-tolerance index from 1 to 9 for 347 common forest understory species of north-eastern North America, drawing on three sources including a survey of experts, and notes there was no North American equivalent of the European light values for understory plants. Seen only as a search-engine excerpt.",
+   "src": "‘A shade tolerance index for common understory species of northeastern North America’, Ecological Indicators",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "inatforum2022": {
+   "chip": "photo-site forum ’22",
+   "who": "Users of a nature-photo site’s community forum (June 2022)",
+   "what": "A forum thread. A user reports that a downloaded photo has no exposure metadata while the photo’s information page shows it, and asks for it through the programming interface. Replies say reading the photo page is the only practical route for regular users and that adding it to the interface is unlikely.",
+   "src": "iNaturalist Community Forum, ‘Can I, through the API, readout the stripped EXIF information of Photos?’, 25 June 2022",
+   "kind": "press",
+   "read": "page"
+  },
+  "evtable": {
+   "chip": "exposure table",
+   "who": "An encyclopedia article (archived copy; page not opened)",
+   "what": "A table of exposure values at standard sensitivity for lighting conditions: 15 for a typical scene in full or slightly hazy sunlight, 12 for heavy overcast and for areas in open shade. Seen only as a search-engine excerpt.",
+   "src": "Wikipedia, ‘Exposure value’, Table 2 (archived copy)",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "planttraits2021": {
+   "chip": "plant traits from photos ’21",
+   "who": "Authors not captured (2021)",
+   "what": "Combines a worldwide record of citizen plant photographs with a plant trait database and trains a network to predict traits from the photographs. Seen only as a search-engine excerpt.",
+   "src": "‘Deep learning and citizen science enable automated plant trait predictions from photographs’, Scientific Reports (2021), doi:10.1038/s41598-021-95616-0",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "compphoto": {
+   "chip": "photography textbook",
+   "who": "An online computational-photography textbook (page not opened)",
+   "what": "An appendix on image metadata. It says the reported sensitivity and shutter speed are typically rounded to familiar photographic steps and are not radiometrically exact. Seen only as a search-engine excerpt.",
+   "src": "Computational photography book, appendix ‘EXIF and image metadata’, MIT CSAIL site",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "luxpatent": {
+   "chip": "light-meter patent",
+   "who": "A United States patent (inventors and year not captured)",
+   "what": "Says the exposure-time and aperture fields of photo metadata are well defined, while the brightness and sensitivity fields vary from camera to camera and are hard to use for a light-meter application. Seen only as a search-engine excerpt.",
+   "src": "‘Precision luxmeter methods for digital cameras to quantify colors in uncontrolled lighting environments’, US patent 10,948,352",
+   "kind": "vendor",
+   "read": "excerpt"
+  },
+  "si2024diversity": {
+   "chip": "Si ’24, repeats",
+   "who": "Si, Yang and Hashimoto (2024)",
+   "what": "A study with more than 100 researchers who wrote and blind-reviewed research ideas. Reviewers rated the model’s ideas as more novel than the experts’ and slightly less feasible; the paper also reports that when idea generation is scaled up the model keeps producing repeats.",
+   "src": "‘Can LLMs Generate Novel Research Ideas? A Large-Scale Human Study with 100+ NLP Researchers’, arXiv:2409.04109",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "datacitations2023": {
+   "chip": "dataset citations ’23",
+   "who": "Authors not captured (2023)",
+   "what": "A bibliometric analysis of dataset citations. It finds that the vast majority of datasets have no recorded citations and that most cited datasets have a single citation. Seen only as a search-engine excerpt.",
+   "src": "‘Who Re-Uses Data? A Bibliometric Analysis of Dataset Citations’, arXiv:2308.04379",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "citebench2026": {
+   "chip": "citation benchmark ’26",
+   "who": "Authors not captured (2026)",
+   "what": "A benchmark of 931 papers in four fields and three citation tiers, built to separate a model’s memory from its dependence on search; accuracy drops by 27.7 points from popular to recent papers. Seen only as a search-engine excerpt.",
+   "src": "arXiv:2604.03159 (title not captured)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "humpress": {
+   "chip": "hum press account",
+   "who": "A science news site (date not captured; page not opened)",
+   "what": "Reports an audiology study of people who hear a persistent low hum, concluding that most are experiencing a rare low-frequency form of tinnitus and not exceptional hearing or an outside noise source. A press account of a study, seen only as a search-engine excerpt.",
+   "src": "Neuroscience News, ‘People Who Hear ‘The Hum’ Are Facing Low-Frequency Tinnitus’",
+   "kind": "press",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I48-C",
+   "Idea 48 conjecture: exposure settings stored with citizen photographs of identified plants, reduced to a typical brightness per species and corrected for sun height, rank species in agreement with published expert light values at a rank correlation of at least 0.5",
+   "EST",
+   "none; untested proposal drafted by AI; nothing has been downloaded or run",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I48-N",
+   "No use of the exposure settings of citizen plant photographs as a light reading for species was found",
+   "NOVEL",
+   "prior-art web search 2026-12-19 (AI, 1 extended query, 1 standard query, 2 pages read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I48-E",
+   "Idea 48 scores: upside 4, novelty 3, data speed 5, solo fit 4; total 16, clears the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I48-X1",
+   "Assumptions that most citizen plant photographs are taken on automatic exposure and show their exposure data on the photo page, that most of the world's plant species have no hand-scored light value, and that sun height explains much of the variation that is not habitat",
+   "EST",
+   "none; the AI drafter's expectation, not checked against any photograph",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I48-N1",
+   "Sums only: 8,168 / 8,908 is 91.7 percent; 300 x 100 is 30,000; 2 to the power 3 is 8",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I48-S1",
+   "A harmonised table gives indicator values for 8,908 European vascular plant species, 8,168 with a light value on a nine-degree scale, deposited openly (J. Veg. Sci. 34, e13168)",
+   "CITE",
+   "repository copy of the paper fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I48-S2",
+   "Downloaded photos from a nature-photo site carry no exposure metadata; the photo information page shows it; the programming interface does not return it (community forum thread, June 2022)",
+   "REPORTED",
+   "forum page fetched once by an automated reader; no person opened it",
+   "REPORTED"
+  ],
+  [
+   "I48-S3",
+   "A language model asked for many research ideas keeps producing repeats (arXiv:2409.04109)",
+   "CITE",
+   "arXiv page fetched once by an automated reader (stored copy, first 100,000 characters); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I48-S4",
+   "A shade-tolerance index for 347 North American understory species (Ecological Indicators); exposure values of 15 for sunlit scenes and 12 for heavy overcast or open shade (encyclopedia table); plant traits predicted from citizen photographs (doi:10.1038/s41598-021-95616-0); reported sensitivity and shutter values are rounded (textbook); brightness and sensitivity fields vary by camera (US patent 10,948,352)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I48-S5",
+   "Prior art for rejected candidates: most datasets have no recorded citations (arXiv:2308.04379); a 931-paper benchmark separating memory from search (arXiv:2604.03159); a press account that most hearers of the hum have low-frequency tinnitus",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}
