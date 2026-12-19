@@ -310,6 +310,18 @@
    ]
   },
   {
+   "name": "Idea 45 · The bugs in the blanks",
+   "thesis": "Wildlife cameras flash the night air millions of times a year. The insects in those frames get thrown away with the blanks. Untested conjecture, scored 16 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "cameratrapmanual",
+    "swanson2015",
+    "insectreview2021"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1114,6 +1126,30 @@
     "expr": "50000**2 / (2 * (4/3) * 6371000)",
     "lo": 144.2,
     "hi": 150.1
+   },
+   {
+    "label": "Idea 45 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20",
+    "expr": "4 + 3 + 5 + 4",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 45: animals in 322,653 of about 1.2 million image sets leaves roughly 73 percent empty",
+    "expr": "(1.2e6 - 322653) / 1.2e6 * 100",
+    "lo": 72.6,
+    "hi": 73.6
+   },
+   {
+    "label": "Idea 45: three-quarters of 7 million images is about 5 million blanks",
+    "expr": "0.75 * 7e6",
+    "lo": 5200000.0,
+    "hi": 5300000.0
+   },
+   {
+    "label": "Idea 45: 500 hand labels are 2.5 percent of 20,000 frames",
+    "expr": "500 / 20000 * 100",
+    "lo": 2.5,
+    "hi": 2.5
    }
   ]
  }

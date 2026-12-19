@@ -1,0 +1,257 @@
+{
+ "n": 45,
+ "name": "The bugs in the blanks: night insects in the frames wildlife cameras throw away",
+ "field": "Ecology; insect monitoring from existing images",
+ "slot": "Saturday 19 December 2026, 07:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 5,
+  "solo": 4
+ },
+ "thesis": "The bet, untested: wildlife camera traps fire a flash into the night air millions of times a year, and flying insects near the lens show up in those frames as bright smears that everybody ignores. We conjecture that counting the smears across public camera-trap archives is expected to give an index of night-flying insect activity for places and years where no insect survey exists, and that the index is expected to be badly confounded by dust, rain and the animals that set the cameras off.",
+ "summary": "A camera-trapping manual says insects may not trigger the heat sensor, so they ride along in frames set off by something else [[cameratrapmanual]]. One public survey logged about 1.2 million image sets from 225 cameras, roughly 73 percent of them empty [[swanson2015]]. Long-term data on insect abundance are scarce [[insectreview2021]]. We conjecture that counting the bright smears in night frames is expected to give an activity index for night-flying insects where no survey exists.",
+ "pitch": [
+  "A camera trap is built to photograph mammals. At night it fires a flash, infrared or white, and anything small flying near the lens lights up as a bright blur.",
+  "Nobody wants those blurs. Frames without a mammal are called blanks and filtered out, by software written for the purpose.",
+  "Yet each night frame is a snapshot of the air in front of the lens, taken at a known place and minute. There are millions of them, from the same spots, year after year, on several continents.",
+  "Insect decline is argued over largely because long records are so few. The idea is to count the blurs: an index of night-flying insects from pictures that have already been taken, for places where nobody ever set an insect trap."
+ ],
+ "pitch_punch": "Wildlife cameras flash the night air millions of times a year. The insects in those frames get thrown away with the blanks.",
+ "why_now": [
+  "The nuisance is on record. A camera-trapping manual says insects may not trigger the heat sensor and recommends time-lapse for them [[cameratrapmanual]]; a search excerpt of the same manual adds that insects are often captured on images, incidentally or as the trigger.",
+  "The archive is huge, public and mostly blank. One survey ran 225 cameras over 1,125 square kilometres from 2010 to 2013 and logged about 1.2 million image sets, with animals in 322,653 of them [[swanson2015]]. Its dataset now exceeds 7 million images over 11 seasons [[longtail2022]], roughly 75 percent empty [[burst2020]], in an open repository alongside other camera-trap sets [[lilabc]]; these three seen as excerpts.",
+  "The data the insect debate lacks is exactly this kind. A review calls for more systematic, long-term monitoring of insect abundance [[insectreview2021]], and a journal news feature says entomologists lack clear, comprehensive data on abundances over time [[insectnews2021]]. Both seen as excerpts.",
+  "Purpose-built insect cameras exist and are recent. Twelve traps with ultraviolet lights recorded more than 3,000 nights over two years; seen as an excerpt [[bjerge2025]]. They cannot look backwards.",
+  "No use of mammal camera-trap frames as an insect index was found in two searches, one of them extended."
+ ],
+ "why_punch": "Five million blank frames in one public archive alone, and the insect debate is starved of long records.",
+ "experiment": [
+  "Days 1 to 2: draw 20,000 night frames from one long-running public archive, spread over stations and years. Label 500 by hand: insect, rain, dust, something on the lens, nothing.",
+  "Days 3 to 6: build a counter for bright blurs and measure how often it is right on held-out labels. If insects are too rare or cannot be told from dust, stop here.",
+  "Days 7 to 10: sanity tests fixed in advance. Counts are expected to rise on warm nights, follow the rains, fall in wind and change with the moon. Compare frames that contain an animal with frames that do not.",
+  "Days 11 to 14: year-to-year change within each station, with camera model as a covariate. Publish the index, the labels and every failure."
+ ],
+ "exp_punch": "Take 20,000 night frames, label 500 by hand, and see whether the blurs rise on warm nights and after rain.",
+ "breakthrough": [
+  "A backdated index of night-flying insects for savannas, forests and farms that have a decade of camera traps and no insect survey.",
+  "A reason for every camera-trap project to keep its blanks, and a free second product from cameras already in the field.",
+  "A counter that any project can run on its own archive."
+ ],
+ "risks": [
+  "The blurs may not be insects. Dust, mist, rain, seeds and spider silk on the lens all light up in a flash, and dry-season dust could swamp everything.",
+  "The sample is not random. Cameras fire when a warm animal passes, and large animals bring flies with them; frames set off by wind miss the still nights.",
+  "Hardware changes break trends. A new camera model has a different flash, exposure and lens, so only within-model comparisons are safe.",
+  "Night coverage is thinner than the totals suggest. In the largest survey the early infrared cameras gave poor night images and were replaced by white-flash cameras that take one photo per night trigger [[swanson2015]].",
+  "The volume of air sampled per frame is small and unknown, so the index has no units and cannot be turned into a density.",
+  "Archived copies may be too small or too compressed to show the blurs at all. Unchecked, and it would end the idea on the first day.",
+  "A thesis or a project report may already have tried this; two searches cannot exclude it."
+ ],
+ "open": "that counting bright blurs in the night frames of public wildlife camera-trap archives is expected to give a usable index of night-flying insect activity, one that passes sanity tests against temperature, rain, wind and moon, is a conjecture: nothing has been downloaded or run. It is claim <span class=\"mono\">I45-C</span> in the public ledger. That mammal camera-trap frames have not been used as an insect index is claim <span class=\"mono\">I45-N</span>, true only to our knowledge after one extended and one standard search. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the bright blurs in night frames turn out to be mostly dust.",
+ "rejected": [
+  "Six candidates were sketched this hour, three of them about making AI better at research; all three were taken or were audits, and the winner comes from ecology. The others were dropped as follows.",
+  "The grant blind spot: do machine novelty checks miss work that is funded and not yet published? The second survivor. A published checker draws only on one index of scholarly papers and uses no grant-award databases [[shahid2025novelty]]. A sibling of an earlier blind-spot idea with a modest prize. About 15 of 20.",
+  "Re-score the sprint’s own ideas with other AI judges to see whether the scores hold. Taken: a 2026 study of six AI judges found that small changes in set-up gave dramatically different novelty judgments of the same ideas [[noveltyjudges2026]].",
+  "A general tool that reads every monitoring network’s discarded frames for unlabelled classes. Too broad to test in two weeks; the winner is its sharpest instance.",
+  "Solar panels as a dust-deposition sensor network, from public output data. Taken: the effect of dust storms on a national solar fleet has been studied [[micheli2024]].",
+  "A space telescope’s cosmic-ray hits as a monitor of the radiation environment. Taken: the hit rate on one instrument has been tracked through three years of the solar cycle [[rauscher2025]]."
+ ],
+ "score_note": "Upside 4: a backdated, multi-continent index of night-flying insects would be new data in a debate that lacks long records; the index would be relative and confounded. Novelty 3: insects in camera-trap frames are a known nuisance and purpose-built insect cameras exist; counting the nuisance in existing archives was not found. Data speed 5: the archives are public and the first labels take days. Solo fit 4: a laptop and a vision model are enough; the ecological confounds need care.",
+ "cost": "A laptop and public downloads; paid access to a vision model is optional. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 45: animals in 322,653 of about 1.2 million image sets leaves roughly 73 percent empty",
+   "expr": "(1.2e6 - 322653) / 1.2e6 * 100",
+   "lo": 72.6,
+   "hi": 73.6
+  },
+  {
+   "label": "Idea 45: three-quarters of 7 million images is about 5 million blanks",
+   "expr": "0.75 * 7e6",
+   "lo": 5200000.0,
+   "hi": 5300000.0
+  },
+  {
+   "label": "Idea 45: 500 hand labels are 2.5 percent of 20,000 frames",
+   "expr": "500 / 20000 * 100",
+   "lo": 2.5,
+   "hi": 2.5
+  }
+ ],
+ "card_cites": [
+  "cameratrapmanual",
+  "swanson2015",
+  "insectreview2021"
+ ],
+ "cites": {
+  "cameratrapmanual": {
+   "chip": "camera-trap manual ’12",
+   "who": "Meek, Ballard and Fleming, Invasive Animals Cooperative Research Centre (2012)",
+   "what": "A camera-trapping manual. The part fetched says time-lapse cameras are useful for fauna such as insects that may not trigger a passive infrared sensor, and describes false triggers from warming vegetation. A search-engine excerpt of the same manual adds that insects are often captured on camera-trap images and that it is uncertain whether the insect was the trigger or incidental; that sentence was not reached in the part fetched.",
+   "src": "PestSmart Toolkit, camera trap manual (2012)",
+   "kind": "agency",
+   "read": "page"
+  },
+  "swanson2015": {
+   "chip": "Swanson ’15",
+   "who": "Swanson, Kosmala, Lintott, Simpson, Smith and Packer (2015)",
+   "what": "Describes a survey of 225 camera traps across 1,125 square kilometres of a national park from June 2010 to May 2013: about 1.2 million image sets, with animals in 322,653, so roughly 73 percent empty. Cameras trigger on heat and motion; early infrared-flash cameras gave poor night images and were replaced by incandescent-flash cameras that take one photo per night trigger. Insects are not mentioned.",
+   "src": "‘Snapshot Serengeti, high-frequency annotated camera trap images of 40 mammalian species in an African savanna’, Scientific Data 2:150026 (2015)",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "longtail2022": {
+   "chip": "camera-trap long-tail study ’22",
+   "who": "Authors not captured (2022)",
+   "what": "Describes the same survey’s dataset as more than 7 million images from 225 locations, divided into 11 seasons. Seen only as a search-engine excerpt.",
+   "src": "‘Bag of Tricks for Long-Tail Visual Recognition of Animal Species in Camera-Trap Images’, arXiv:2206.12458",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "burst2020": {
+   "chip": "burst classification ’20",
+   "who": "Authors not captured (2020)",
+   "what": "Notes that camera-trap images are frequently empty because of false triggers, and that the largest publicly available camera-trap dataset contains approximately 75 percent empty images. Seen only as a search-engine excerpt.",
+   "src": "‘Sequence Information Channel Concatenation for Improving Camera Trap Image Burst Classification’, arXiv:2005.00116",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "lilabc": {
+   "chip": "LILA BC page",
+   "who": "An open data repository’s page (page not opened)",
+   "what": "A repository of datasets for biology and conservation, including harmonised camera-trap datasets with detector results available for all of them. Seen only as a search-engine excerpt.",
+   "src": "LILA BC, Labeled Information Library of Alexandria: Biology and Conservation",
+   "kind": "repo",
+   "read": "excerpt"
+  },
+  "insectreview2021": {
+   "chip": "insect monitoring review ’21",
+   "who": "Authors not captured (2021)",
+   "what": "A review of standards for monitoring insects, stating that researchers need more systematic and long-term monitoring of insect abundance and diversity and that few existing schemes are standardised. Seen only as search-engine excerpts.",
+   "src": "‘Standards and Best Practices for Monitoring and Benchmarking Insects’, Front. Ecol. Evol. 8:579193 (2021)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "insectnews2021": {
+   "chip": "insect data news feature",
+   "who": "A journal news feature (page not opened)",
+   "what": "Reports that entomologists lack clear, comprehensive data on insect abundances over time, and that some studies find stable or increasing populations. Seen only as a search-engine excerpt.",
+   "src": "News feature on insect declines, PMC7812824",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "bjerge2025": {
+   "chip": "Bjerge ’25",
+   "who": "Bjerge and co-authors (2025)",
+   "what": "Applies a detection and tracking pipeline to images from 12 purpose-built insect camera traps fitted with ultraviolet light, covering more than 3,000 nights across two years. Seen only as search-engine excerpts.",
+   "src": "‘Towards edge processing of images from insect camera traps’, Remote Sensing in Ecology and Conservation (2025)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "shahid2025novelty": {
+   "chip": "Shahid ’25, novelty checker",
+   "who": "Shahid, Radensky, Fok, Siangliulue, Weld and Hope (2025)",
+   "what": "A retrieval-augmented pipeline that judges an idea’s novelty against the most relevant papers, all drawn from one scholarly index; no grant-award or patent databases are used as sources. Its best configuration reached 0.81 accuracy on a 32-idea test set.",
+   "src": "‘Literature-Grounded Novelty Assessment of Scientific Ideas’, arXiv:2506.22026",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "noveltyjudges2026": {
+   "chip": "novelty judges study ’26",
+   "who": "A research institute’s blog post (October 2026; page not opened)",
+   "what": "Announces a study of how reliably language models judge the novelty of research ideas: across six model judges, seemingly small changes to the evaluation set-up produced dramatically different judgments of the same ideas. Seen only as a search-engine excerpt.",
+   "src": "‘Can we trust LLMs to judge whether a research idea is novel?’, community article, 27 October 2026",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "micheli2024": {
+   "chip": "Micheli ’24",
+   "who": "Micheli and co-authors (2024)",
+   "what": "Studies the consequences of dust storms for a national photovoltaic sector and its grid, noting that deposited dust prolongs losses after a storm. Seen only as a search-engine excerpt.",
+   "src": "‘The impact of ...’ dust storms on photovoltaics, Sapienza repository copy (2024)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "rauscher2025": {
+   "chip": "Rauscher ’25",
+   "who": "Rauscher and Fixsen (2025)",
+   "what": "Characterises cosmic-ray hits in dark exposures of one space-telescope instrument: the shielded hit rate fell from about 4.3 to 2.3 ions per square centimetre per second over the first three years. Seen only as search-engine excerpts.",
+   "src": "‘JWST NIRSpec’s Cosmic Ray Experience at L2’, PASP 137, 095003 (arXiv:2602.02134)",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I45-C",
+   "Idea 45 conjecture: counting bright blurs in the night frames of public wildlife camera-trap archives gives a usable index of night-flying insect activity that passes sanity tests against temperature, rain, wind and moon",
+   "EST",
+   "none; untested proposal drafted by AI; nothing has been downloaded or run",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I45-N",
+   "No use of mammal camera-trap frames as an index of flying insects was found",
+   "NOVEL",
+   "prior-art web search 2026-12-19 (AI, 1 extended query, 1 standard query, 2 pages read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I45-E",
+   "Idea 45 scores: upside 4, novelty 3, data speed 5, solo fit 4; total 16, clears the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I45-X1",
+   "Assumption that insects near the lens appear as bright blurs in flash-lit night frames at the resolution of the archived copies",
+   "EST",
+   "none; the AI drafter's expectation, not checked on any image",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I45-N1",
+   "Sums only: 322,653 of 1.2 million leaves about 73 percent empty; 0.75 x 7 million is 5.25 million; 500 of 20,000 is 2.5 percent",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I45-S1",
+   "A survey of 225 cameras over 1,125 square kilometres, 2010 to 2013: about 1.2 million image sets, animals in 322,653; early infrared cameras replaced by white-flash cameras taking one photo per night trigger (Scientific Data 2:150026)",
+   "CITE",
+   "journal page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I45-S2",
+   "A camera-trap manual says insects may not trigger a passive infrared sensor and suggests time-lapse for them (PestSmart Toolkit, 2012)",
+   "REPORTED",
+   "manual PDF fetched in part once by an automated reader; no person opened it",
+   "REPORTED"
+  ],
+  [
+   "I45-S3",
+   "Insects often captured on camera-trap images (same manual, sentence not reached in the fetch); more than 7 million images, 11 seasons (arXiv:2206.12458); about 75 percent empty (arXiv:2005.00116); open repository (LILA BC); need for long-term insect monitoring (Front. Ecol. Evol. 8:579193; PMC7812824); purpose-built insect cameras (Remote Sens. Ecol. Conserv. 2025)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I45-S4",
+   "A novelty checker that retrieves from one scholarly index and uses no grant-award sources (arXiv:2506.22026)",
+   "CITE",
+   "arXiv page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I45-S5",
+   "Prior art for rejected candidates: six AI judges disagree on novelty (blog, October 2026); dust storms and a national solar fleet (2024); cosmic-ray rate on a space-telescope instrument (arXiv:2602.02134)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}
