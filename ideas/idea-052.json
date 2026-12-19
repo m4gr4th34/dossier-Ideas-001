@@ -9,8 +9,8 @@
   "data": 5,
   "solo": 5
  },
- "tried": "Two tests with five predictions written down first, and one exploratory look with no prediction, were run by the AI drafter; all five predictions were met and nobody has checked any of it. The first script was run a second time after a typo stopped its last print line; no number changed. The comparison with instruments has not been run.",
- "thesis": "The bet, partly tested: the Moon adds a known amount of light to the night sky, computable for any place, hour and direction. A person counting faint stars sees fewer of them under that light, and how fast the count falls depends on how bright their sky was to begin with. We conjecture that this turns old naked-eye reports into measurements of sky brightness in physical units, with no instrument and no calibration of any observer. In tests fixed in advance and run once by the AI drafter, unchecked, on 27 years of meteor observers’ reports, the limit fell with moonlight by the amount vision research predicts, and the response implied a moonless sky of 21.5 magnitudes per square arcsecond at the darkest sites and 20.25 at the brightest.",
+ "tried": "Two tests with five predictions written down first, and one exploratory look with no prediction, were run by the AI drafter; all five predictions were met. A comparison with a satellite-based model atlas was then run once, with three predictions written first: one was met and two were not. Nobody has checked any of it. The first script was run a second time after a typo stopped its last print line; no number changed. No instrument has been compared.",
+ "thesis": "The bet, partly tested: the Moon adds a known amount of light to the night sky, computable for any place, hour and direction. A person counting faint stars sees fewer of them under that light, and how fast the count falls depends on how bright their sky was to begin with. We conjecture that this turns old naked-eye reports into measurements of sky brightness in physical units, with no instrument and no calibration of any observer. In tests fixed in advance and run once by the AI drafter, unchecked, on 27 years of meteor observers’ reports, the limit fell with moonlight by the amount vision research predicts, and the response implied a moonless sky of 21.5 magnitudes per square arcsecond at the darkest sites and 20.25 at the brightest. A comparison with a satellite-based atlas an hour later was mixed: the Moon-inferred values agreed with it within 0.3 across the middle of the range and were off by about 1 at both ends.",
  "summary": "Meteor observers find the faintest star they can see by counting stars in set fields, several times a watch [[imolmtables]]. A published model gives the light the Moon adds to any patch of sky [[specsimks]]. An old software package ships 27 years of these reports [[metfnsdata]]. In tests fixed in advance, run once and unchecked, the reported limit fell by 0.40 magnitudes for each magnitude per square arcsecond of predicted moonlight, and the response put the darkest sites 1.25 magnitudes per square arcsecond darker than the brightest. We conjecture that the method is expected to give sky brightness histories in physical units back to 1984.",
  "pitch": [
   "Nobody measured the brightness of the night sky at most places before about 2005. But for forty years, meteor watchers have written down the faintest star they could see, every half hour, with the date, the time and the place.",
@@ -25,24 +25,25 @@
   "The size is right. Against the brightening predicted by a published moonlight model, as coded in an open spectrograph simulator [[specsimks]], the limit fell 0.40 magnitudes per magnitude per square arcsecond (0.38 to 0.42) if the moonless sky is taken as 21.0. Published relations between sky brightness and the naked-eye limit have slopes of 0.38 and 0.43; those two formulas were seen only as search excerpts [[crumey2014]] [[nsbmethods2018]]. The measured slope moves from 0.32 to 0.49 as the assumed dark sky goes from 21.5 to 20.5.",
   "Second test, also fixed first, run once and unchecked. With the slope fixed at the published values, the response curve gives the brightness of the moonless sky: 20.95 for all sites together. Sites whose observers report faint limits when the Moon is down came out at 21.50 (21.30 to 21.70), sites with bright limits at 20.25 (20.10 to 20.45). The difference, 1.25 (1.00 to 1.55), had to be at least 0.5 to pass.",
   "One exploratory look, with no prediction. At 57 sites watched in both halves of the record, the Moon-inferred sky was 0.20 magnitudes per square arcsecond darker in 1998 to 2011 than in 1984 to 1997, with an interval from 0.05 brighter to 0.45 darker. That is no sign of brightening at these sites.",
+  "A first check against a satellite-based atlas, run an hour later with three predictions written first, was mixed. Sites were grouped by the atlas value for 2016. In the three middle groups the Moon-inferred brightness was within 0.3 magnitudes per square arcsecond of the atlas. At the darkest sites it read 0.9 too bright and at the brightest 1.0 too dark, and it did not rise step by step. One prediction of three was met. The atlas is itself a model, and the reports give places only to a tenth of a degree.",
   "The question is live. By a research centre’s account of a 2023 study, naked-eye reports from 2011 to 2022 implied a sky brightening by about 9.6 percent a year [[kybapress]]. That rate multiplies sky brightness by 2.5 in a decade. The reports used here end in 2011 and come from sites that meteor observers chose, so they do not test that claim directly; the complete files, through 2025, would.",
   "No use of moonlight to calibrate naked-eye star-count reports was found in one search."
  ],
  "why_punch": "Run this hour on 184,580 naked-eye reports: the limit falls 0.40 magnitudes per magnitude of moonlight, as vision research predicts, and dark sites come out 1.25 magnitudes darker than bright ones.",
  "experiment": [
-  "Day 0: done this hour, unchecked. Two tests with five predictions written first, all met, and one exploratory look. Scripts and printed output are published with this page.",
-  "Days 1 to 4: check it against instruments. Compare the Moon-inferred brightness at each well-observed site with a published satellite-based atlas of sky brightness and with sky-meter readings where they exist. This is the test that can kill it.",
+  "Day 0: done, unchecked. Two tests with five predictions written first, all met; one exploratory look; and a first comparison with a model atlas, where one prediction of three was met. Scripts and printed output are published with this page.",
+  "Days 1 to 4: check it against instruments. Repeat the atlas comparison with exact site coordinates, and compare with sky-meter readings where they exist. This is the test that can kill it.",
   "Days 5 to 9: get the complete observer files through 2025 and rerun both tests unchanged. Then fit each well-observed site in five-year blocks.",
   "Days 10 to 14: publish a table of sky brightness by site and period, with intervals, and try the method on a second naked-eye archive that includes moonlit nights."
  ],
- "exp_punch": "Already run: five predictions met, unchecked. Next, compare the Moon-inferred sky brightness with instruments at the same sites.",
+ "exp_punch": "Already run: five predictions met, then a first atlas comparison that met one of three. Next, exact site coordinates and sky-meter readings.",
  "breakthrough": [
   "Sky brightness in physical units at thousands of sites back to 1984, from records that already exist.",
   "A way to calibrate any naked-eye archive without calibrating a single observer.",
   "A direct test, on the complete files, of whether dark sites have brightened as fast as naked-eye reports from towns suggest."
  ],
  "risks": [
-  "No instrument has been compared. The inferred values are plausible, not confirmed.",
+  "A first comparison with a model atlas was mixed: agreement within 0.3 across the middle of the range, off by about 1 at both ends. No instrument has been compared.",
   "Observers know when the Moon is up, and expectation could shape what they write. The one blind control, the solar cycle, gave only a weak response.",
   "The slope is borrowed. The inferred brightness moves by 0.2 magnitudes per square arcsecond between the two published slopes, and the true response of these observers may differ from both.",
   "The Moon model is one 1991 model with one assumed haze level, and the zenith is assumed where no viewing direction was recorded, which is 38 percent of periods.",
@@ -52,7 +53,7 @@
   "One search cannot show that nobody has done this.",
   "Everything was run by the AI drafter, in one session, and checked by nobody."
  ],
- "open": "that the fall of a naked-eye limit under computed moonlight gives the brightness of the moonless sky in physical units is a conjecture. Two tests were run once by the AI drafter and are unchecked: claims <span class=\"mono\">I52-D1</span> and <span class=\"mono\">I52-D2</span> in the public ledger, with an exploratory look as <span class=\"mono\">I52-D3</span>. No instrument has been compared. The conjecture is claim <span class=\"mono\">I52-C</span>. That nobody has used moonlight this way is claim <span class=\"mono\">I52-N</span>, true only to our knowledge after one search. <b>The first person to confirm or refute any of these gets named credit in the next version.</b>",
+ "open": "that the fall of a naked-eye limit under computed moonlight gives the brightness of the moonless sky in physical units is a conjecture. Two tests were run once by the AI drafter and are unchecked: claims <span class=\"mono\">I52-D1</span> and <span class=\"mono\">I52-D2</span> in the public ledger, with an exploratory look as <span class=\"mono\">I52-D3</span>. A comparison with a model atlas, claim <span class=\"mono\">I52-D4</span>, met one prediction of three. No instrument has been compared. The conjecture is claim <span class=\"mono\">I52-C</span>. That nobody has used moonlight this way is claim <span class=\"mono\">I52-N</span>, true only to our knowledge after one search. <b>The first person to confirm or refute any of these gets named credit in the next version.</b>",
  "risk_punch": "The cheapest way this dies: the Moon-inferred brightness does not match a sky meter at the same site.",
  "rejected": [
   "Five candidates were sketched this hour, three of them about making AI better at research. This one, from astronomy, won on merit: its tests could be run within the hour and every prediction was met. The others were dropped as follows.",
@@ -227,6 +228,13 @@
    "Exploratory look with no prediction: at 57 sites with at least 20 Moon-up periods in each era, Moon-inferred dark-sky brightness 20.80 for 1984 to 1997 and 21.00 for 1998 to 2011 (slope 0.426); later minus earlier +0.20 mag/arcsec2 (-0.05 to +0.45), positive meaning darker",
    "EST",
    "computed once by the AI drafter's script (ideas/first-looks/idea-052-two-era-look.py, printed output beside it); exploratory, no prediction written; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I52-D4",
+   "Comparison with a model atlas for 2016, sites grouped by atlas brightness (medians 21.89, 21.60, 21.25, 20.58, 19.44 mag/arcsec2): Moon-inferred dark-sky brightness 21.00, 21.30, 21.30, 20.75, 20.45; step-by-step fall not met; darkest minus brightest group +0.55 (95 percent interval +0.20 to +1.00), pass mark +0.5 met; agreement within 0.5 in every group not met (differences -0.89, -0.30, +0.05, +0.17, +1.01)",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-053-atlas-comparison.py, printed output beside it), with the predictions written in the script before it was run; not re-run or checked by any person",
    "OPEN-UNVERIFIED"
   ],
   [

@@ -1,0 +1,12 @@
+count periods with place and time 185406
+Sun below -12 deg at mid-period: 99.6% of periods; below 0 deg: 100.0%
+places 2517 with an atlas value 2516 tiles read 304 tiles missing 0
+atlas value over places: min 16.97, median 21.09, max 22.00
+atlas bin >= 21.8: median atlas 21.89 | Moon-inferred 21.00 (95% 20.75 to 21.33) | Moon-down median limit 6.25 | periods 14505, Moon-up 2843, observers 691, places 328
+atlas bin 21.5-21.8: median atlas 21.60 | Moon-inferred 21.30 (95% 21.15 to 21.45) | Moon-down median limit 6.14 | periods 27664, Moon-up 5866, observers 1349, places 416
+atlas bin 21.0-21.5: median atlas 21.25 | Moon-inferred 21.30 (95% 21.15 to 21.45) | Moon-down median limit 6.10 | periods 53901, Moon-up 14099, observers 2147, places 615
+atlas bin 20.0-21.0: median atlas 20.58 | Moon-inferred 20.75 (95% 20.60 to 20.90) | Moon-down median limit 6.00 | periods 51698, Moon-up 13250, observers 2123, places 636
+atlas bin < 20.0: median atlas 19.44 | Moon-inferred 20.45 (95% 20.20 to 20.70) | Moon-down median limit 5.70 | periods 26083, Moon-up 7446, observers 1395, places 521
+P6 step-by-step fall across five bins: NOT MET [np.float64(21.0), np.float64(21.3), np.float64(21.3), np.float64(20.75), np.float64(20.45)]
+P7 darkest minus brightest bin: +0.55 (95% +0.20 to +1.00): MET
+P8 Moon-inferred minus atlas, by bin: -0.89 -0.30 +0.05 +0.17 +1.01 : NOT MET

@@ -4,7 +4,7 @@ An Open Dossier · **Ideas-001**
 
 *Irfan Ali-Khan — Independent Researcher*
 
-**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51 and 52 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
+**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52 and 53 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
 
 ## Avenues
 
@@ -59,6 +59,7 @@ An Open Dossier · **Ideas-001**
 | Idea 39 · The reject bin | Errors are lonely. Real storms have neighbours. Some of the weather record’s rejects were real. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | durre2008, durre2010 |
 | Idea 42 · The launch dent | Every launch eats a hole in the ionosphere. Nobody has checked what that does to radio since 1979. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | chou2018, sarrazin1982, wsprposter2024 |
 | Idea 51 · Reach first | In 48 hours this sprint tested nothing. Then it started from data it could reach and ran three analyses in three hours. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | autodiscovery2025, rdatasetsindex, metfnsdata |
+| Idea 53 · The sky atlas against five thousand pairs of eyes: checking a satellite-based map of sky brightness with Moon-calibrated star counts | The light-pollution maps are models. Five thousand stargazers under the Moon give a second opinion. They agree in the middle and part ways at both ends. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | lorenzatlas, metfnsdata, kyba2013 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 | Idea 37 · The tide test | One fault fell into step with the tides before it broke. Check every other fault we have the data for. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | beauce2023, qtmpage, glasgow2025 |
 | Idea 34 · The eye as a detector | Can you see a single photon? Decades on, the answer is still disputed. Be the detector. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | tinsley2016, holmes2018, vdreep2023 |
@@ -199,8 +200,12 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 52: 9.6 percent a year for ten years multiplies sky brightness by about 2.5
 - [PASS] Idea 52: 70,448 of 184,580 night periods, about 38 percent, have no usable viewing direction
 - [PASS] Idea 52: dark sites at 21.50 less bright sites at 20.25 is 1.25 magnitudes per square arcsecond
+- [PASS] Idea 53 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
+- [PASS] Idea 53: darkest group at 21.00 less brightest group at 20.45 is 0.55 magnitudes per square arcsecond
+- [PASS] Idea 53: at the darkest sites the atlas median 21.89 less the Moon-inferred 21.00 is 0.89
+- [PASS] Idea 53: across the three middle groups the Moon-inferred range is about half the atlas range
 
-**TOTAL: 132 checks · 132 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 136 checks · 136 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -210,7 +215,7 @@ The earlier dossiers in this series were desk research: surveys, error budgets a
 
 So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.
 
-The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51 and 52 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
+The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52 and 53 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
 
 *An idea without a first measurement does not make the list.*
 
@@ -226,9 +231,9 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 52 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 53 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
-> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51 and 52 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
+> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52 and 53 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -750,6 +755,16 @@ The Moon is a lamp of known brightness. Watch how a stargazer’s limit falls un
 
 Meteor observers find the faintest star they can see by counting stars in set fields, several times a watch [IMO star-count tables]. A published model gives the light the Moon adds to any patch of sky [moonlight model code]. An old software package ships 27 years of these reports [MetFns tables]. In tests fixed in advance, run once and unchecked, the reported limit fell by 0.40 magnitudes for each magnitude per square arcsecond of predicted moonlight, and the response put the darkest sites 1.25 magnitudes per square arcsecond darker than the brightest. We conjecture that the method is expected to give sky brightness histories in physical units back to 1984.
 
+### Idea 53 — The sky atlas against five thousand pairs of eyes: checking a satellite-based map of sky brightness with Moon-calibrated star counts
+
+The light-pollution maps are models. Five thousand stargazers under the Moon give a second opinion. They agree in the middle and part ways at both ends.
+
+`15 of 20 · below the bar · untested: claims I53-C, I53-N, I53-E · chapter idea-053.html`
+
+**The case in one paragraph, with sources**
+
+A widely used atlas of night-sky brightness is, by its author’s account, not based on direct measurements but computed from satellite images of ground lights [Lorenz atlas]. An old software package ships 27 years of meteor observers’ star counts, with places given to a tenth of a degree [MetFns tables]. An earlier check of the first such atlas used naked-eye reports made after the Moon had set [Kyba ’13]. In a test fixed in advance, run once and unchecked, Moon-inferred sky brightness agreed with the atlas within 0.3 magnitudes per square arcsecond in the middle of the range and missed by about 1 at both ends. We conjecture that exact coordinates are expected to narrow the gap.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -1051,3 +1066,7 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **IMO star-count tables** — An international organisation of meteor observers (document undated). Instructions and tables for finding the limiting magnitude. Observers count the stars inside set fields and convert the count with a table, at the start of a watch and every 30 to 45 minutes, using at least two fields above 40 degrees elevation. The document says the value is specific to each observer and tells each person to record only their own. It does not mention the Moon. *International Meteor Organization, ‘Determination of the limiting magnitude’, file LM_Tables.pdf*
 
 - **moonlight model code** — Developers of an open simulator for a spectrograph survey (repository, read 19 December 2026). A function that codes the 1991 model of scattered moonlight by Krisciunas and Schaefer: the brightness the Moon adds to a patch of sky, from the Moon’s phase, its height, the height of the patch, the angle between them and the atmospheric extinction. The AI drafter read the function and used the same formula. *desihub/specsim, file specsim/atmosphere.py, function krisciunas_schaefer, GitHub*
+
+- **Lorenz atlas** — The author of a public light pollution atlas (pages and data read 19 December 2026). A world atlas of artificial night-sky brightness at the zenith, described by its author as a re-calculation of an earlier atlas with recent satellite data: not based on direct measurements, but estimated with a model of light transfer, extinction and scattering from satellite images of ground lights, at a resolution of 1/120 degree. Data tiles for 2016 to 2025 sit in the author’s repository; the AI drafter decoded the 2016 tiles with the formula in the page’s own code. *D. Lorenz, Light Pollution Atlas, GitHub repository djlorenz/djlorenz.github.io, commit afb94a2*
+
+- **Kyba ’13** — Kyba, Wagner, Kuechly and colleagues (2013). Tests naked-eye citizen reports of star visibility from 2009 to 2012 against a satellite map and the 2001 world atlas. A single report has a standard deviation of 1.2 magnitudes; the atlas overestimates sky brightness in the very centre of large cities, and observed skies were somewhat darker than it predicted. Reports were limited to times when the Moon had set. *‘Citizen Science Provides Valuable Data for Monitoring Global Night Sky Luminance’, Scientific Reports 3, 1835 (2013), doi:10.1038/srep01835*

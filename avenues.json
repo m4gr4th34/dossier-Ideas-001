@@ -587,6 +587,18 @@
    ]
   },
   {
+   "name": "Idea 53 · The sky atlas against five thousand pairs of eyes: checking a satellite-based map of sky brightness with Moon-calibrated star counts",
+   "thesis": "The light-pollution maps are models. Five thousand stargazers under the Moon give a second opinion. They agree in the middle and part ways at both ends. Untested conjecture, scored 15 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "lorenzatlas",
+    "metfnsdata",
+    "kyba2013"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1403,6 +1415,30 @@
     "expr": "21.50 - 20.25",
     "lo": 1.25,
     "hi": 1.25
+   },
+   {
+    "label": "Idea 53 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
+    "expr": "3 + 2 + 5 + 5",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 53: darkest group at 21.00 less brightest group at 20.45 is 0.55 magnitudes per square arcsecond",
+    "expr": "(2100 - 2045) / 100",
+    "lo": 0.55,
+    "hi": 0.55
+   },
+   {
+    "label": "Idea 53: at the darkest sites the atlas median 21.89 less the Moon-inferred 21.00 is 0.89",
+    "expr": "(2189 - 2100) / 100",
+    "lo": 0.89,
+    "hi": 0.89
+   },
+   {
+    "label": "Idea 53: across the three middle groups the Moon-inferred range is about half the atlas range",
+    "expr": "(21.30 - 20.75) / (21.60 - 20.58)",
+    "lo": 0.5,
+    "hi": 0.58
    }
   ]
  }
