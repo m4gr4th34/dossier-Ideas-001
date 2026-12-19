@@ -1,0 +1,260 @@
+{
+ "n": 49,
+ "name": "How faint can you see: meteor watchers’ star counts as a forty-year naked-eye record of sky brightness",
+ "field": "Astronomy; light pollution from an existing observer archive",
+ "slot": "Saturday 19 December 2026, 11:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet, partly tested: before and during every watch, visual meteor observers count stars in fixed patches of sky to find the faintest star they can see, and they have filed that number with their meteor counts since the 1980s. A first look at 27 years of those reports, run once by the AI drafter and checked by nobody, found trends between −0.17 and +0.03 magnitudes per decade from 1984 to 2011, depending on how the observers’ growing experience is handled. We conjecture that the same archive, brought up to the present and calibrated between observers, is expected to show whether the fast brightening that citizen scientists reported for 2011 to 2022 reaches the sites experienced observers use, and that the observers’ choice of dark sites and their growing experience are expected to bias it towards no change.",
+ "summary": "Visual meteor observers must log the faintest star they can see, found by counting stars in set fields, throughout every watch [[imoobs]]. By a research centre’s account, a citizen-science study found the night sky brightening by about 9.6 percent a year from 2011 to 2022 while satellites saw a slight fall [[kybapress]]. An old software package ships 27 years of the meteor reports [[metfnsdata]]; a first look at them, unchecked, found trends between −0.17 and +0.03 magnitudes per decade, depending on the controls. We conjecture that the full record is expected to test the brightening at dark sites.",
+ "pitch": [
+  "Meteor watchers have a ritual. Before they count meteors they count stars, in fixed patches of sky, to find the faintest star their own eyes can reach that night. They repeat it through the watch and file it with the meteor counts.",
+  "They have done this since the 1980s, with the observer and the site recorded each time. Analysts use the number to correct meteor rates and then set it aside.",
+  "It is also a long, systematic record of how dark the sky looks to a human eye. A citizen-science study says the night sky brightened by nearly a tenth every year from 2011 to 2022, and satellites disagree. That record starts in 2011. This one starts in 1984.",
+  "A first look is already in, unchecked. Over 27 years of reports the typical limit moved by less than two tenths of a magnitude per decade however it is counted, and not at all on the simplest counts. The idea is to finish the job: bring the record up to date, handle the observers’ habits honestly, and see whether the dark sites are going too."
+ ],
+ "pitch_punch": "Meteor watchers have written down the faintest star they could see, at every watch, since 1984. Nobody has read it as a record of the sky.",
+ "why_now": [
+  "The measurement is built into the method. The organisation’s instructions say an observer must log the limiting magnitude and any change to it, found by counting stars in predefined fields and repeated every 30 to 45 minutes; they also call it a quantity specific to the observer [[imoobs]].",
+  "The claim it can test is live. By a research centre’s account of a 2023 study, 51,351 naked-eye reports from 19,262 places implied a sky brightening by about 9.6 percent a year from 2011 to 2022, 6.5 percent in Europe, while satellite measurements at the same places fell slightly [[kybapress]]. At 9.6 percent a year the sky doubles in about eight years.",
+  "The data are within reach. Old versions of an analysis package ship the yearly rate tables for 27 years between 1984 and 2011, with limiting magnitude, observer code and site code in every row [[metfnsdata]]. The organisation is reported to distribute its observations as files; seen as an excerpt [[imovmdbdocs]].",
+  "The first look, run once by the AI drafter and checked by nobody: 185,410 count periods, 5,387 observers, 2,656 sites. The yearly median limit stayed between 5.7 and 6.1 in every year but 2002. Within a site, on moon-poor nights, the trend was +0.01 magnitudes per decade, with a 95 percent interval of −0.03 to +0.05. For one observer at one site it was +0.03, with an interval of −0.03 to +0.08. A later table for 2015 has a median of 6.0. Allowing for observers’ experience turned the within-site trend into a decline: −0.09 per decade on moon-poor nights (interval −0.14 to −0.05) and −0.17 on all nights (−0.22 to −0.12). Which model is right is the open question.",
+  "Had 9.6 percent a year held through those 27 years, the sky would have brightened about twelvefold, which we expect would cut the naked-eye limit by several tenths of a magnitude per decade. The largest decline in any model here is 0.17. That is no contradiction of the study: it covers later years and the places where people live.",
+  "No use of these limiting magnitudes as a record of sky brightness was found in two searches, one of them extended. Published meteor analyses use the number as a filter, keeping observers who rated their sky at 5.5 or better; seen as an excerpt [[lmfilter2014]]."
+ ],
+ "why_punch": "A 2023 study says the sky brightens 9.6 percent a year. Its record starts in 2011. This one starts in 1984, and its first 27 years show little change.",
+ "experiment": [
+  "Days 1 to 2: obtain the complete observation files through 2025 from the organisation, and re-run the first look with true sun and moon heights in place of its calendar moon filter.",
+  "Days 3 to 6: calibrate observers against each other on nights when two or more shared a site. The first look found 7,650 such site-nights out of 42,539, about 18 percent. Estimate each observer’s offset and how it drifts with experience.",
+  "Days 7 to 10: the test, fixed in advance: the trend within a site from 2011 to 2025 on moonless nights, set against what a brightening of 6.5 percent a year is expected to do to the naked-eye limit under a published visibility model. The outcome is either a decline of at least 0.2 magnitudes over the period or a bound below that.",
+  "Days 11 to 14: the survivorship check. Do sites that observers stop using show a falling limit in their last years? Publish the script, the tables and every failure."
+ ],
+ "exp_punch": "Bring the record up to 2025, calibrate observers on the nights they shared a site, and test whether the limit at fixed sites fell after 2011.",
+ "breakthrough": [
+  "An independent naked-eye record about three decades longer than the one behind the brightening claim, at the dark sites that claim hardly samples.",
+  "A date for when dark sites began to go, or a bound showing they have not.",
+  "A panel of human observers whose eyes can be compared with each other across forty years."
+ ],
+ "risks": [
+  "Observers go where it is dark. Sites that brightened may simply drop out of the record, so the survivors look stable. The last step tests this.",
+  "Experience hides decline. In the first look, observers reported limits fainter by about 0.18 magnitudes per decade of experience. Separating that from a real change in the sky needs an assumption, because an observer’s experience and the calendar advance together.",
+  "Bright skies are not reported. People do not watch meteors, or file reports, under poor skies, so the record is cut off at the bright end, where the change would be largest.",
+  "The copy is old and incomplete. The tables came from a 2014 version of a third-party package; 2003 and 2012 to 2014 are missing, and how complete they are against the organisation’s own files is unknown.",
+  "The first look is crude. Its moon filter is a calendar approximation, twilight is not excluded, and a site code may cover a wide area. Nobody has re-run it.",
+  "The number is personal. The instructions say other observers at the same site will often get different values [[imoobs]]; the first look found a spread of 0.24 magnitudes between observers on a shared night.",
+  "It says nothing direct about where people live. A flat record at dark sites does not contradict brightening in towns."
+ ],
+ "open": "that the limiting magnitudes filed by visual meteor observers, brought up to the present and calibrated between observers, are expected to show whether the naked-eye limit at fixed dark sites changed after 2011, as a decline of at least 0.2 magnitudes or a bound below it, is a conjecture: the test has not been run. It is claim <span class=\"mono\">I49-C</span> in the public ledger. The first-look numbers for 1984 to 2011 were computed once by the AI drafter and checked by nobody; they are claim <span class=\"mono\">I49-D1</span>, unverified, with the script published beside the idea file. That these limiting magnitudes have not been used as a record of sky brightness is claim <span class=\"mono\">I49-N</span>, true only to our knowledge after one extended and one standard search. <b>The first person to confirm or refute any of these gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: observers quietly abandon every site that brightens, and the record only ever shows the dark ones.",
+ "rejected": [
+  "Five candidates were sketched this hour, three of them about making AI better at research; all three were already taken. The winner comes from astronomy and is the first idea in the sprint to arrive with data. The others were dropped as follows.",
+  "Body size from the focus distance stored in photos: measure insects in citizen photographs without a scale bar. The second survivor. A photographer who built such a scale bar for one camera and lens reports that the stored focus distance is widely called unreliable, and doubts a general solution is possible [[scalebarpost]]. It works for one calibrated camera, not for an archive. About 13 of 20.",
+  "The bar bends the score: does an AI that knows the pass mark pile its own scores just above it? Taken: a 2026 paper reports that in 17 of 23 cases an AI auditor’s overall mean was rounded up just enough to clear the accept threshold [[gradeinflation2026]]. It applies here. By the drafter’s own count, 25 of this sprint’s first 48 totals, about 52 percent, sit exactly on the pass mark of 16.",
+  "Plant already-published ideas among the candidates to measure how often the novelty check misses them. Taken: a 2026 agent paper measured its own literature recall with probe topics and found it would miss the defining prior art for two of three [[quantumnovelty2026]].",
+  "Check an agent’s written claims of what it verified against its own tool log. Taken: a published audit already links an AI scientist’s implementation claims to execution records [[auditable2026]]."
+ ],
+ "score_note": "Upside 4: an independent record three decades longer than the one behind a contested claim would matter whichever way it comes out; it drops to 3 if survivorship cannot be ruled out, because a flat record would then mean little. Novelty 3: the number is in every report and is used as a filter; reading it as a record of the sky was not found. Data speed 5: a first look returned numbers within the hour. Solo fit 5: the first look ran on public files with a short script. The total is the drafter’s judgment like every other, and totals no longer separate ideas well: 25 of the 48 before this one sit on the pass mark.",
+ "cost": "A laptop and public files. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 49: at 9.6 percent a year the sky doubles in about eight years",
+   "expr": "1.096 ** 8",
+   "lo": 2.0,
+   "hi": 2.1
+  },
+  {
+   "label": "Idea 49: 9.6 percent a year held for 27 years is about a twelvefold brightening",
+   "expr": "1.096 ** 27",
+   "lo": 11.5,
+   "hi": 12.5
+  },
+  {
+   "label": "Idea 49: 7,650 of 42,539 site-nights is about 18 percent",
+   "expr": "7650 / 42539 * 100",
+   "lo": 17.5,
+   "hi": 18.5
+  },
+  {
+   "label": "Idea 49: 25 of 48 totals is about 52 percent",
+   "expr": "25 / 48 * 100",
+   "lo": 51.5,
+   "hi": 52.5
+  }
+ ],
+ "card_cites": [
+  "imoobs",
+  "kybapress",
+  "metfnsdata"
+ ],
+ "cites": {
+  "imoobs": {
+   "chip": "IMO observing page",
+   "who": "An international organisation of meteor observers (page undated)",
+   "what": "Instructions for visual meteor observers. An observer must record the limiting magnitude and any change to it, defined as the faintest star near the zenith visible to the naked eye and found by counting stars in predefined fields, at the start of a watch and every 30 to 45 minutes. The page calls it a quantity specific to the observer and says other observers at the same site will often get different values.",
+   "src": "International Meteor Organization, ‘The Observation’, visual observation of major showers",
+   "kind": "press",
+   "read": "page"
+  },
+  "kybapress": {
+   "chip": "GFZ press ’23",
+   "who": "A research centre’s press office (January 2023)",
+   "what": "A news item on a 2023 study in Science. It reports 51,351 naked-eye observations from 19,262 locations between 2011 and 2022, a rise in sky brightness of about 9.6 percent a year overall, 6.5 percent in Europe and 10.4 percent in North America, and satellite measurements at the same locations falling by 0.3 and 0.8 percent a year. Most participants were in North America and Europe.",
+   "src": "GFZ German Research Centre for Geosciences, news item on ‘Citizen scientists report global rapid reductions in the visibility of stars from 2011 to 2022’, Science (2023), doi:10.1126/science.abq7781",
+   "kind": "press",
+   "read": "page"
+  },
+  "metfnsdata": {
+   "chip": "MetFns tables",
+   "who": "The author of an R package for visual meteor data (2014 and 2018)",
+   "what": "Version 1.0 of the package ships yearly rate tables from the Visual Meteor Database for 27 years between 1984 and 2011, with 2003 absent; each row has an observer code, a site code, a date, a limiting magnitude and meteor counts. Version 3.2.2 ships one table for 2015. The tables were loaded and analysed once by the AI drafter.",
+   "src": "MetFns, ‘Analysis of Visual Meteor Data’, GitHub mirror cran/MetFns, tags 1.0 (27 September 2014) and 3.2.2 (13 October 2018)",
+   "kind": "repo",
+   "read": "page"
+  },
+  "imovmdbdocs": {
+   "chip": "imo-vmdb docs",
+   "who": "Documentation of an open-source tool (page not opened)",
+   "what": "Describes a tool that imports and validates the Visual Meteor Database, and says the organisation distributes observation data as CSV files. Seen only as a search-engine excerpt.",
+   "src": "imo-vmdb documentation, ‘About imo-vmdb’",
+   "kind": "repo",
+   "read": "excerpt"
+  },
+  "lmfilter2014": {
+   "chip": "meteor statistics ’14",
+   "who": "Authors not captured (2014)",
+   "what": "An analysis of meteor counts from the Visual Meteor Database that keeps only observers who rated the local sky at a limiting magnitude of 5.5 or better, a criterion it says similar studies adopt to reduce bias. Seen only as a search-engine excerpt.",
+   "src": "‘Nonextensive Statistical Analysis of Meteor Showers and Lunar Flashes’, arXiv:1411.4320",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "scalebarpost": {
+   "chip": "scale-bar post",
+   "who": "A user of a nature-photo site (journal post, undated)",
+   "what": "Describes a script that reads camera, lens and focus position from photo metadata and draws a scale bar, calibrated by photographing rulers with one camera and one macro lens. The author says many people report the stored focus distance is unreliable and doubts a general solution is possible.",
+   "src": "iNaturalist journal post, ‘Scale bars’",
+   "kind": "press",
+   "read": "page"
+  },
+  "gradeinflation2026": {
+   "chip": "grade inflation ’26",
+   "who": "Authors not captured (2026)",
+   "what": "Reports two scoring biases in an AI auditor, one of them grade inflation: in 17 of 23 cases the reported overall mean was rounded up just enough to clear the accept threshold. Seen only as a search-engine excerpt.",
+   "src": "‘The Last Human-Written Paper: Agent-Native Research Artifacts’, arXiv:2604.24658",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "quantumnovelty2026": {
+   "chip": "QuantumNovelty ’26",
+   "who": "Authors not captured (2026)",
+   "what": "An agent for referee-style review of quantum papers and patents. It measured its literature retrieval directly and reports that a novelty audit fed by it would miss the defining prior art for two of three probe topics. Seen only as a search-engine excerpt.",
+   "src": "‘QuantumNovelty: A Skill-Orchestrating Language Agent for Referee-Style Review and Patentability Screening of Quantum Papers and Patents’, arXiv:2608.16900",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "auditable2026": {
+   "chip": "auditable AI scientist ’26",
+   "who": "Authors not captured (2026)",
+   "what": "An audit of an AI scientist system that traces claims back to evidence; it linked 47 of 49 implementation claims to execution records. Seen only as a search-engine excerpt.",
+   "src": "‘Making AI Scientists Auditable from Evidence to Claim’, arXiv:2606.18874",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I49-C",
+   "Idea 49 conjecture: limiting magnitudes filed by visual meteor observers, brought up to the present and calibrated between observers, show whether the naked-eye limit at fixed dark sites changed after 2011, as a decline of at least 0.2 magnitudes or a bound below it",
+   "EST",
+   "none for the 2011 to 2025 test, which has not been run; proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I49-N",
+   "No use of visual meteor observers' limiting magnitudes as a record of night-sky brightness was found",
+   "NOVEL",
+   "prior-art web search 2026-12-19 (AI, 1 extended query, 1 standard query, 2 pages read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I49-E",
+   "Idea 49 scores: upside 4, novelty 3, data speed 5, solo fit 5; total 17, clears the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I49-D1",
+   "First look, 1984 to 2011: 185,410 count periods, 5,387 observers, 2,656 sites; yearly median limit 5.7 to 6.1 except 5.3 in 2002; within-site trend on moon-poor nights +0.01 magnitudes per decade (95 percent interval -0.03 to +0.05); one observer at one site +0.03 (-0.03 to +0.08); with an experience term (about +0.18 per decade) the within-site trend is -0.09 on moon-poor nights (-0.14 to -0.05) and -0.17 on all nights (-0.22 to -0.12); 7,650 of 42,539 site-nights with two or more observers; spread between observers on a shared night 0.24; median 6.0 in the 2015 table",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-049-first-look.py, printed output beside it) on tables from a mirror of the package; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I49-X1",
+   "Assumptions that the archive continues to 2025 in the same form and can be downloaded without restriction, and that a published visibility model links sky brightness to the naked-eye limit well enough for the test; and that a twelvefold brightening would cut the naked-eye limit by several tenths of a magnitude per decade",
+   "EST",
+   "none; the AI drafter's expectation, not checked",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I49-X2",
+   "25 of the sprint's first 48 total scores equal the pass mark of 16",
+   "EST",
+   "counted once by the AI drafter from the idea files; no person checked",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I49-N1",
+   "Sums only: 1.096 to the power 8 is 2.08; 1.096 to the power 27 is 11.9; 7,650 / 42,539 is 18.0 percent; 25 / 48 is 52.1 percent",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I49-S1",
+   "Visual meteor observers must record the limiting magnitude, found by star counts in predefined fields and repeated every 30 to 45 minutes; it is specific to the observer (organisation's instructions)",
+   "REPORTED",
+   "organisation's page fetched once by an automated reader; no person opened it",
+   "REPORTED"
+  ],
+  [
+   "I49-S2",
+   "51,351 naked-eye observations from 19,262 locations, 2011 to 2022: sky brightness up about 9.6 percent a year, 6.5 in Europe, 10.4 in North America; satellites at the same locations down 0.3 and 0.8 percent a year (press office account of doi:10.1126/science.abq7781)",
+   "REPORTED",
+   "press page fetched once by an automated reader (stored copy); the journal article itself was not opened",
+   "REPORTED"
+  ],
+  [
+   "I49-S3",
+   "An R package ships Visual Meteor Database rate tables for 27 years between 1984 and 2011 and for 2015, with observer code, site code and limiting magnitude (GitHub mirror cran/MetFns, tags 1.0 and 3.2.2)",
+   "REPORTED",
+   "repository cloned and the tables loaded once by an automated reader; no person opened them",
+   "REPORTED"
+  ],
+  [
+   "I49-S4",
+   "A photographer's scale-bar script for one camera and lens; stored focus distance widely called unreliable (journal post on a nature-photo site)",
+   "REPORTED",
+   "page fetched once by an automated reader (stored copy); no person opened it",
+   "REPORTED"
+  ],
+  [
+   "I49-S5",
+   "The organisation distributes observation data as CSV files (tool documentation); meteor analyses keep observers with limiting magnitude of 5.5 or better (arXiv:1411.4320)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I49-S6",
+   "Prior art for rejected candidates: an AI auditor's mean rounded up to clear a threshold in 17 of 23 cases (arXiv:2604.24658); literature recall measured with probes (arXiv:2608.16900); 47 of 49 implementation claims linked to execution records (arXiv:2606.18874)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

@@ -15,6 +15,7 @@ An Open Dossier · **Ideas-001**
 | Idea 18 · Nature keeps running the experiment | The data stream did not stop when the paper was published. Neither did the experiment. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | homola2023, mclean2016, kohler2026 |
 | Idea 19 · The scorekeeper | Every prediction that was later measured is a completed experiment on the method that made it. Nobody has collected the results. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | albright2006, dayabay2012, kronfeld2005 |
 | Idea 33 · The optics netlist | Every optics paper draws its experiment. No machine can read the drawing. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | uddin2025methods, omnisch2026 |
+| Idea 49 · How faint can you see | Meteor watchers have written down the faintest star they could see, at every watch, since 1984. Nobody has read it as a record of the sky. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | imoobs, kybapress, metfnsdata |
 | Idea 1 · An AI physicist with real photons in the loop | The agent does not stop at a design. It is told what the photons did. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | arlt2025, quandela2026, dalyac2026 |
 | Idea 5 · Graded by the sky | Ask the model what the sky will say, then ask the sky. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | sehwag2026, agarwal2025, gaiadr4 |
 | Idea 6 · Problems with a referee built in | Pick problems where being right can be checked by a machine, then let the machines try. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | chen2026, kanitschar2024 |
@@ -180,8 +181,13 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 48: 8,168 of 8,908 species in the table have a light value, about 92 percent
 - [PASS] Idea 48: 300 species at up to 100 photos each is up to 30,000 photos
 - [PASS] Idea 48: three steps on the exposure scale are a factor of eight
+- [PASS] Idea 49 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
+- [PASS] Idea 49: at 9.6 percent a year the sky doubles in about eight years
+- [PASS] Idea 49: 9.6 percent a year held for 27 years is about a twelvefold brightening
+- [PASS] Idea 49: 7,650 of 42,539 site-nights is about 18 percent
+- [PASS] Idea 49: 25 of 48 totals is about 52 percent
 
-**TOTAL: 117 checks · 117 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 122 checks · 122 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -207,7 +213,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 48 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 49 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 > **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal that nobody has tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
@@ -691,6 +697,16 @@ Every phone photo of a wild plant records how bright it was where the plant grew
 
 Botanists score how much light a plant needs on a nine-step scale, and a harmonised table gives that score for 8,168 European species [Tichý ’23]. Elsewhere such values are thin: one North American index covers 347 understory species, seen as an excerpt [shade index, N. America]. On a large nature-photo site the exposure data are stripped from downloads but shown on each photo’s page [photo-site forum ’22]. We conjecture that those settings are expected to work as a light meter for where each species grows.
 
+### Idea 49 — How faint can you see: meteor watchers’ star counts as a forty-year naked-eye record of sky brightness
+
+Meteor watchers have written down the faintest star they could see, at every watch, since 1984. Nobody has read it as a record of the sky.
+
+`17 of 20 · cleared the bar · untested: claims I49-C, I49-N, I49-E · chapter idea-049.html`
+
+**The case in one paragraph, with sources**
+
+Visual meteor observers must log the faintest star they can see, found by counting stars in set fields, throughout every watch [IMO observing page]. By a research centre’s account, a citizen-science study found the night sky brightening by about 9.6 percent a year from 2011 to 2022 while satellites saw a slight fall [GFZ press ’23]. An old software package ships 27 years of the meteor reports [MetFns tables]; a first look at them, unchecked, found trends between −0.17 and +0.03 magnitudes per decade, depending on the controls. We conjecture that the full record is expected to test the brightening at dark sites.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -976,3 +992,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **shade index, N. America** — Authors not captured (journal article, year not captured). Develops a shade-tolerance index from 1 to 9 for 347 common forest understory species of north-eastern North America, drawing on three sources including a survey of experts, and notes there was no North American equivalent of the European light values for understory plants. Seen only as a search-engine excerpt. *‘A shade tolerance index for common understory species of northeastern North America’, Ecological Indicators*
 
 - **photo-site forum ’22** — Users of a nature-photo site’s community forum (June 2022). A forum thread. A user reports that a downloaded photo has no exposure metadata while the photo’s information page shows it, and asks for it through the programming interface. Replies say reading the photo page is the only practical route for regular users and that adding it to the interface is unlikely. *iNaturalist Community Forum, ‘Can I, through the API, readout the stripped EXIF information of Photos?’, 25 June 2022*
+
+- **IMO observing page** — An international organisation of meteor observers (page undated). Instructions for visual meteor observers. An observer must record the limiting magnitude and any change to it, defined as the faintest star near the zenith visible to the naked eye and found by counting stars in predefined fields, at the start of a watch and every 30 to 45 minutes. The page calls it a quantity specific to the observer and says other observers at the same site will often get different values. *International Meteor Organization, ‘The Observation’, visual observation of major showers*
+
+- **GFZ press ’23** — A research centre’s press office (January 2023). A news item on a 2023 study in Science. It reports 51,351 naked-eye observations from 19,262 locations between 2011 and 2022, a rise in sky brightness of about 9.6 percent a year overall, 6.5 percent in Europe and 10.4 percent in North America, and satellite measurements at the same locations falling by 0.3 and 0.8 percent a year. Most participants were in North America and Europe. *GFZ German Research Centre for Geosciences, news item on ‘Citizen scientists report global rapid reductions in the visibility of stars from 2011 to 2022’, Science (2023), doi:10.1126/science.abq7781*
+
+- **MetFns tables** — The author of an R package for visual meteor data (2014 and 2018). Version 1.0 of the package ships yearly rate tables from the Visual Meteor Database for 27 years between 1984 and 2011, with 2003 absent; each row has an observer code, a site code, a date, a limiting magnitude and meteor counts. Version 3.2.2 ships one table for 2015. The tables were loaded and analysed once by the AI drafter. *MetFns, ‘Analysis of Visual Meteor Data’, GitHub mirror cran/MetFns, tags 1.0 (27 September 2014) and 3.2.2 (13 October 2018)*
