@@ -8,7 +8,7 @@ active: index.html
 THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 <!--/slot:landscape_kicker-->
 <!--slot:landscape_lede-->
-33 ideas so far, ranked by total score. Every card is this dossier’s own conjecture and wears the same label, OPEN-UNVERIFIED: nobody has tried any of them. The score in each card is the AI drafter’s judgment. <span class="mono">The console below recomputes each total from its four parts.</span>
+34 ideas so far, ranked by total score. Every card is this dossier’s own conjecture and wears the same label, OPEN-UNVERIFIED: nobody has tried any of them. The score in each card is the AI drafter’s judgment. <span class="mono">The console below recomputes each total from its four parts.</span>
 <!--/slot:landscape_lede-->
 <!--slot:body-->
 <p class="abstract"><b>One idea an hour, for 72 hours. All of them untested.</b> Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture that nobody has tried, labelled OPEN-UNVERIFIED. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. <b>Don't trust this paper — run it.</b></p>
@@ -45,7 +45,7 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 
 <h2><span class="num">03</span>The ideas so far</h2>
 
-<p>There are 33 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.</p>
+<p>There are 34 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.</p>
 
 <div class="openclaim">
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> every idea below is a proposal that nobody has tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: <span class="mono">C</span> for feasibility, <span class="mono">N</span> for novelty, <span class="mono">E</span> for the scores. <b>The first person to confirm or refute one of them gets named credit in the next version.</b>
@@ -314,6 +314,14 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 <p class="meta"><span class="mono">17 of 20 · cleared the bar · untested: claims I33-C, I33-N, I33-E · chapter idea-033.html</span></p>
 
 <details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">The best-known AI system that designs optical setups learned its trade from synthetic variants of four reference layouts, not from the literature <button class="cite" data-c="uddin2025methods">Uddin ’25, methods</button>. Electronics already has benchmarks that score models on turning schematic images into netlists <button class="cite" data-c="omnisch2026">OmniSch ’26</button>. We conjecture that the same can be done for optics: a model reading a published setup figure and its caption is expected to return a graph of components and beam paths, and a hand-checked set of a few hundred such graphs is expected to show where today’s models fail. No such corpus for free-space optics was found on three searches.</div></details>
+
+<h3 class="entry">Idea 34 — The eye as a detector: one observer’s few-photon accuracy curve, measured at home</h3>
+
+<p class="hook">Can you see a single photon? Decades on, the answer is still disputed. Be the detector.</p>
+
+<p class="meta"><span class="mono">13 of 20 · below the bar · untested: claims I34-C, I34-N, I34-E · chapter idea-034.html</span></p>
+
+<details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">A 2016 experiment reported that people detect a single photon at the cornea more often than chance <button class="cite" data-c="tinsley2016">Tinsley ’16</button>, and a later correspondence is titled as finding still no evidence for it <button class="cite" data-c="holmes2018">Holmes ’18</button>. A 2023 feasibility study showed, in simulation only, that weak ordinary light pulses and at least 5,000 forced-choice trials are expected to recover how accurate one observer is at each small photon number <button class="cite" data-c="vdreep2023">van der Reep ’23</button>. We conjecture that a single trained observer can run that experiment at home in two weeks and publish the first such curve. On two searches no human data from this method was found.</div></details>
 
 <p class="punch">Every entry above is a bet. The first experiment is how each one gets settled.</p>
 
@@ -866,6 +874,21 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
   "who": "OmniSch authors (2026); author list not captured",
   "what": "Introduces a benchmark of real circuit-board schematics that scores multimodal models on turning the image into a netlist graph with components, connections and geometry, and reports that current models struggle to combine precise grounding with consistent connectivity. Seen only as search-engine excerpts.",
   "src": "‘OmniSch: A Multimodal PCB Schematic Benchmark For Structured Diagram Visual Reasoning’, arXiv:2604.00270"
+ },
+ "tinsley2016": {
+  "who": "Tinsley, Molodtsov, Prevedel, Wartmann, Espigulé-Pons, Lauwers and Vaziri (2016)",
+  "what": "Reports that people can detect a single photon arriving at the cornea with a probability significantly above chance, using a quantum light source that produces single-photon states and a forced-choice procedure. Seen only as the abstract shown in search-engine excerpts.",
+  "src": "‘Direct detection of a single photon by humans’, Nature Communications 7, 12172, doi:10.1038/ncomms12172"
+ },
+ "holmes2018": {
+  "who": "Holmes, Wang and Kwiat (2018)",
+  "what": "A correspondence on the 2016 experiment whose title states its conclusion: still no evidence for single-photon detection by humans. Only the title and the opening of the abstract were seen, in a search-engine excerpt; the argument itself was not read.",
+  "src": "‘Correspondence: Still no evidence for single photon detection by humans’, arXiv:1707.09341"
+ },
+ "vdreep2023": {
+  "who": "van der Reep, Molenaar, Löffler and Pinto (2023)",
+  "what": "A feasibility study, by computer simulation only, of measuring a person’s accuracy at each small photon number with weak ordinary light pulses at 500 nm, a two-interval forced choice and a Bayesian fit. It finds at least 5,000 trials, at least three intensity levels and mean photon numbers of 1 to 4 workable, and lists doubts about receptor independence, steadiness and fatigue. It reports no human data.",
+  "src": "‘Quantum detector tomography applied to the human visual system: a feasibility study’, J. Opt. Soc. Am. A 40, 285–293; arXiv:2209.06693"
  }
 }
 </script>
@@ -881,7 +904,7 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 </div>
 
 <footer>
-  <b>About this edition:</b> this page is Chapter 1 of the dossier, the list, in self-explaining form — the idea <a href="#landscape">landscape</a> and the consistency console up top, the narrative below. Each idea is a chapter on its own page: <a href="idea-001.html">Idea 1</a> &nbsp;·&nbsp; <a href="idea-002.html">Idea 2</a> &nbsp;·&nbsp; <a href="idea-003.html">Idea 3</a> &nbsp;·&nbsp; <a href="idea-004.html">Idea 4</a> &nbsp;·&nbsp; <a href="idea-005.html">Idea 5</a> &nbsp;·&nbsp; <a href="idea-006.html">Idea 6</a> &nbsp;·&nbsp; <a href="idea-007.html">Idea 7</a> &nbsp;·&nbsp; <a href="idea-008.html">Idea 8</a> &nbsp;·&nbsp; <a href="idea-009.html">Idea 9</a> &nbsp;·&nbsp; <a href="idea-010.html">Idea 10</a> &nbsp;·&nbsp; <a href="idea-011.html">Idea 11</a> &nbsp;·&nbsp; <a href="idea-012.html">Idea 12</a> &nbsp;·&nbsp; <a href="idea-013.html">Idea 13</a> &nbsp;·&nbsp; <a href="idea-014.html">Idea 14</a> &nbsp;·&nbsp; <a href="idea-015.html">Idea 15</a> &nbsp;·&nbsp; <a href="idea-016.html">Idea 16</a> &nbsp;·&nbsp; <a href="idea-017.html">Idea 17</a> &nbsp;·&nbsp; <a href="idea-018.html">Idea 18</a> &nbsp;·&nbsp; <a href="idea-019.html">Idea 19</a> &nbsp;·&nbsp; <a href="idea-020.html">Idea 20</a> &nbsp;·&nbsp; <a href="idea-021.html">Idea 21</a> &nbsp;·&nbsp; <a href="idea-022.html">Idea 22</a> &nbsp;·&nbsp; <a href="idea-023.html">Idea 23</a> &nbsp;·&nbsp; <a href="idea-024.html">Idea 24</a> &nbsp;·&nbsp; <a href="idea-025.html">Idea 25</a> &nbsp;·&nbsp; <a href="idea-026.html">Idea 26</a> &nbsp;·&nbsp; <a href="idea-027.html">Idea 27</a> &nbsp;·&nbsp; <a href="idea-028.html">Idea 28</a> &nbsp;·&nbsp; <a href="idea-029.html">Idea 29</a> &nbsp;·&nbsp; <a href="idea-030.html">Idea 30</a> &nbsp;·&nbsp; <a href="idea-031.html">Idea 31</a> &nbsp;·&nbsp; <a href="idea-032.html">Idea 32</a> &nbsp;·&nbsp; <a href="idea-033.html">Idea 33</a>. All chapters are listed <a href="lineage.html">here</a>. The <a href="dossier.html">audit trail</a> says how each source was read and what has not been reviewed. The pages are living: none is sealed and none carries a DOI.
+  <b>About this edition:</b> this page is Chapter 1 of the dossier, the list, in self-explaining form — the idea <a href="#landscape">landscape</a> and the consistency console up top, the narrative below. Each idea is a chapter on its own page: <a href="idea-001.html">Idea 1</a> &nbsp;·&nbsp; <a href="idea-002.html">Idea 2</a> &nbsp;·&nbsp; <a href="idea-003.html">Idea 3</a> &nbsp;·&nbsp; <a href="idea-004.html">Idea 4</a> &nbsp;·&nbsp; <a href="idea-005.html">Idea 5</a> &nbsp;·&nbsp; <a href="idea-006.html">Idea 6</a> &nbsp;·&nbsp; <a href="idea-007.html">Idea 7</a> &nbsp;·&nbsp; <a href="idea-008.html">Idea 8</a> &nbsp;·&nbsp; <a href="idea-009.html">Idea 9</a> &nbsp;·&nbsp; <a href="idea-010.html">Idea 10</a> &nbsp;·&nbsp; <a href="idea-011.html">Idea 11</a> &nbsp;·&nbsp; <a href="idea-012.html">Idea 12</a> &nbsp;·&nbsp; <a href="idea-013.html">Idea 13</a> &nbsp;·&nbsp; <a href="idea-014.html">Idea 14</a> &nbsp;·&nbsp; <a href="idea-015.html">Idea 15</a> &nbsp;·&nbsp; <a href="idea-016.html">Idea 16</a> &nbsp;·&nbsp; <a href="idea-017.html">Idea 17</a> &nbsp;·&nbsp; <a href="idea-018.html">Idea 18</a> &nbsp;·&nbsp; <a href="idea-019.html">Idea 19</a> &nbsp;·&nbsp; <a href="idea-020.html">Idea 20</a> &nbsp;·&nbsp; <a href="idea-021.html">Idea 21</a> &nbsp;·&nbsp; <a href="idea-022.html">Idea 22</a> &nbsp;·&nbsp; <a href="idea-023.html">Idea 23</a> &nbsp;·&nbsp; <a href="idea-024.html">Idea 24</a> &nbsp;·&nbsp; <a href="idea-025.html">Idea 25</a> &nbsp;·&nbsp; <a href="idea-026.html">Idea 26</a> &nbsp;·&nbsp; <a href="idea-027.html">Idea 27</a> &nbsp;·&nbsp; <a href="idea-028.html">Idea 28</a> &nbsp;·&nbsp; <a href="idea-029.html">Idea 29</a> &nbsp;·&nbsp; <a href="idea-030.html">Idea 30</a> &nbsp;·&nbsp; <a href="idea-031.html">Idea 31</a> &nbsp;·&nbsp; <a href="idea-032.html">Idea 32</a> &nbsp;·&nbsp; <a href="idea-033.html">Idea 33</a> &nbsp;·&nbsp; <a href="idea-034.html">Idea 34</a>. All chapters are listed <a href="lineage.html">here</a>. The <a href="dossier.html">audit trail</a> says how each source was read and what has not been reviewed. The pages are living: none is sealed and none carries a DOI.
   <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. No idea here has been tried. · every verification label is true</span>
 </footer>
 <script>

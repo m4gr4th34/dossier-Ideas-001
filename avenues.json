@@ -394,6 +394,18 @@
     "vantilburg2018",
     "chen2023"
    ]
+  },
+  {
+   "name": "Idea 34 · The eye as a detector",
+   "thesis": "Can you see a single photon? Decades on, the answer is still disputed. Be the detector. Untested conjecture, scored 13 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "tinsley2016",
+    "holmes2018",
+    "vdreep2023"
+   ]
   }
  ],
  "checks": {
@@ -762,6 +774,24 @@
     "expr": "4 + 3 + 5 + 5",
     "lo": 17,
     "hi": 17
+   },
+   {
+    "label": "Idea 34 total: upside 4 + novelty 2 + data speed 3 + solo fit 4 = 13 of 20",
+    "expr": "4 + 2 + 3 + 4",
+    "lo": 13,
+    "hi": 13
+   },
+   {
+    "label": "Idea 34: one 500 nm photon carries about 4 × 10^-19 joules (value in units of 10^-19 J)",
+    "expr": "6.626 * 2.998 / 5",
+    "lo": 3.9,
+    "hi": 4.1
+   },
+   {
+    "label": "Idea 34: 5,000 trials at one every three seconds take a little over four hours",
+    "expr": "5000 * 3 / 3600",
+    "lo": 4.0,
+    "hi": 4.4
    }
   ]
  }

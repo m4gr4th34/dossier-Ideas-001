@@ -1,0 +1,272 @@
+{
+ "n": 34,
+ "name": "The eye as a detector: one observer’s few-photon accuracy curve, measured at home",
+ "field": "Vision science and quantum optics: measuring the human eye as a photon detector",
+ "slot": "Friday 18 December 2026, 20:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 2,
+  "data": 3,
+  "solo": 4
+ },
+ "thesis": "The bet, untested: whether a person can see a single photon has been argued for decades, and the best modern claim, about 51.6 percent correct against 50 percent by chance, is disputed. A 2023 paper showed by simulation that ordinary dim flashes and about 5,000 forced-choice trials are expected to recover one person’s accuracy at one, two and three photons. We conjecture that one physicist with a pulsed LED, calibrated filters and a dark room is expected to produce that curve for himself in two weeks. The single-photon point itself is expected to stay inconclusive at that size.",
+ "summary": "A 2016 experiment reported that people detect a single photon at the cornea more often than chance [[tinsley2016]], and a later correspondence is titled as finding still no evidence for it [[holmes2018]]. A 2023 feasibility study showed, in simulation only, that weak ordinary light pulses and at least 5,000 forced-choice trials are expected to recover how accurate one observer is at each small photon number [[vdreep2023]]. We conjecture that a single trained observer can run that experiment at home in two weeks and publish the first such curve. On two searches no human data from this method was found.",
+ "pitch": [
+  "Rod cells answer to single photons. Whether the rest of the visual system lets one photon through to a decision is the open part, and it has been open since the 1940s.",
+  "The modern attempts use a quantum light source that announces each single photon. They are expensive, slow and contested. There is a cheaper route on paper: send ordinary dim flashes whose photon number varies at random with a known average, ask the observer which of two intervals held the flash, and let the statistics separate how well he does at one photon, at two, at three. Physicists calibrate photon detectors this way. Here the detector is a person.",
+  "The idea: build that rig from a pulsed LED and filters, sit in the dark, and be the detector. Two weeks is expected to give a real accuracy curve for one human at a few photons. It is not expected to settle the single-photon question, and the page says so."
+ ],
+ "pitch_punch": "Can you see a single photon? Decades on, the answer is still disputed. Be the detector.",
+ "why_now": [
+  "The claim is contested. The 2016 experiment used a heralded source and a forced choice between two intervals, and reported detection above chance [[tinsley2016]]. A correspondence from a group building its own source answers in its title that there is still no evidence [[holmes2018]].",
+  "The cheap recipe is published. The 2023 study specifies weak pulses at 500 nm delivered in Maxwellian view to rod-rich retina, a two-interval forced choice, mean photon numbers between 1 and 4, at least three intensity levels and at least 5,000 trials, with a Bayesian fit. It is a computer simulation and reports no human data [[vdreep2023]].",
+  "The proposers are still preparing. Their laboratory page lists a 2025 paper on measuring darkness with a photon counter and a 2025 preprint on aligning the eye for few-photon experiments [[loefflerlab]] [[vdreep2025]]. A second group showed a heralded source at 505 nm aimed at a trained observer in a 2024 conference poster [[illinois2024]]. We found no published human data from the flash-statistics method; that is true only to our knowledge.",
+  "The numbers are small enough for one person. One 500 nm photon carries about 4 × 10^-19 joules. Five thousand trials at one every three seconds take a little over four hours, and the proposers allow sessions of about two hours at up to one trial a second [[vdreep2023]].",
+  "The parts are ordinary: a pulsed LED, neutral filters, a lens, a microcontroller, and a low-noise camera or calibrated photodiode to count photons. This list is the drafter’s estimate and has not been priced."
+ ],
+ "reported": "<b>Reported by newsletters and news sites, seen only as search-engine excerpts, for a candidate that lost.</b> An integrity company is reported to have scanned the deposited source data of more than a million papers this month and to have listed 500 whose numbers match random-number generators [[auditpress2026]]. Ordinary explanation to keep in view: the company is an interested party, the reports are secondhand, and such matches can come from declared simulations, plotting jitter or imputation. The reports themselves say the company filtered those cases out; nothing here was checked.",
+ "why_punch": "The recipe was published in 2023. We could find no one who has run it on a person.",
+ "experiment": [
+  "Days 1 to 4: build the rig. A pulsed LED near 500 nm, a pinhole, a stack of neutral filters and a lens for Maxwellian view; a dim red fixation point placed so the flash lands on rod-rich retina; a chin rest; a light-tight room. Software presents two intervals, puts the flash in one at random and records the forced choice.",
+  "Days 5 to 7: calibrate the photons per pulse at the eye position. Measure at high power, measure each filter separately, and cross-check by counting photons on a low-noise camera. The target is ten percent. Write down the analysis and the stopping rule before the first trial.",
+  "Days 8 to 13: five sessions. Forty minutes of dark adaptation, then about a thousand trials at three intensity levels with averages between 1 and 4 photons at the cornea, plus blank trials as a check on guessing.",
+  "Day 14: fit the accuracy at one, two and three photons with its intervals, and publish the raw trials, the calibration and the result, whatever it shows."
+ ],
+ "exp_punch": "Five thousand flashes, one dark room, one curve: how often you are right at one, two and three photons.",
+ "breakthrough": [
+  "A measured few-photon accuracy curve for a human observer. To our knowledge it would be the first from this method, for one person.",
+  "If the single-photon point later clears chance with more trials, that is independent evidence on a decades-old question by a method that shares nothing with the heralded-source experiments. Reaching that is expected to take months, not two weeks.",
+  "A rig cheap enough to copy. Many observers could then repeat it, which is what a disputed claim needs. Anyone other than the builder taking part makes it research on people, which needs ethics review; that step is the author’s decision."
+ ],
+ "risks": [
+  "Calibration decides everything. If the photon number at the cornea cannot be pinned to about ten percent, the fit means nothing. The proposers require source noise below 5 percent of the mean [[vdreep2023]].",
+  "Alignment is hard. The proposing group needed a separate paper on aligning the eye [[vdreep2025]]; a home rig may drift between sessions.",
+  "It is underpowered for the headline question. In the proposers’ own simulation, 5,000 trials give an interval of 0.020 around a single-photon accuracy of 0.516, with a p-value of 0.0545 [[vdreep2023]]; that figure was seen in a search excerpt of the preprint, not on the page that was read. Two weeks is expected to leave the single-photon point undecided.",
+  "The model may be wrong. It assumes each photon is caught independently and that the observer is steady; the proposers doubt both, and name fatigue and attention [[vdreep2023]].",
+  "One observer who built the rig. The forced choice is scored by the computer, so bias in reporting is controlled, but one trained eye says little about people in general.",
+  "Funded groups are ahead and may publish first."
+ ],
+ "open": "that one trained observer with a pulsed LED, calibrated filters and a dark room is expected to obtain his own accuracy at one, two and three photons from about 5,000 forced-choice trials in two weeks, with the single-photon point left undecided, is a conjecture: nothing has been built or run. It is claim <span class=\"mono\">I34-C</span> in the public ledger. That no human data from this flash-statistics method has been published is claim <span class=\"mono\">I34-N</span>, true only to our knowledge after two searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the photon count at the cornea cannot be pinned to within ten percent.",
+ "rejected": [
+  "Nothing cleared the sprint’s bar this hour, which is 16 of 20 with an upside of at least 4. This idea is published as the best of six candidates. Four of the six were about making AI better at research, and this is not one of them. The others were dropped as follows.",
+  "Counting the errors nobody found in AI-drafted research, from the overlap between independent checkers. The second survivor. The method is from software inspection, where it has estimated undetected faults since the 1990s [[eick1992]]; an October 2026 test with language-model judges on benchmark labels found it well calibrated but too imprecise to be useful, and found planted errors much easier to catch than real ones [[kansal2026]]. A hand-checked random sample gives the error rate more directly. Upside 3; about 15 of 20.",
+  "Checking published figures against the data deposited with them. Crowded and moving fast. A 2026 benchmark met 8 figures that disagreed with their own source data while verifying 1,205 candidates and suggested the check [[plotground2026]], and audits of deposited data at very large scale are reported this month [[auditpress2026]].",
+  "A camera as a universal driver for old laboratory instruments. Reading instruments from pictures is already benchmarked, and the strongest models still struggle with it [[measurebench2025]]. Upside 3.",
+  "An agent that orders new satellite pictures to test its own hypotheses. Agents on archived imagery exist and do poorly: one benchmark reports 33 percent accuracy because the code often fails to run [[univearth2025]]. Ordering new pictures looked too slow and costly for one person; that is the drafter’s estimate.",
+  "A thermodynamic computer on a breadboard. An eight-cell printed-circuit version sampled Gaussians and inverted matrices in 2023 [[melanson2023]]; a home copy is a cost-down."
+ ],
+ "score_note": "Upside 4: a first measured few-photon accuracy curve for a person, on a famous open question; two weeks is not expected to settle the single-photon point, which is what would make it a 5. Novelty 2: the experiment is another group’s published proposal; only doing it would be new. Data speed 3: about a week to build and calibrate before the first trial. Solo fit 4: the optics and photon counting are the author’s trade, the psychophysics is not.",
+ "cost": "A pulsed LED, filters, optics, a microcontroller and a way to count photons for calibration; the camera or calibrated photodiode is the main cost. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 34: one 500 nm photon carries about 4 × 10^-19 joules (value in units of 10^-19 J)",
+   "expr": "6.626 * 2.998 / 5",
+   "lo": 3.9,
+   "hi": 4.1
+  },
+  {
+   "label": "Idea 34: 5,000 trials at one every three seconds take a little over four hours",
+   "expr": "5000 * 3 / 3600",
+   "lo": 4.0,
+   "hi": 4.4
+  }
+ ],
+ "card_cites": [
+  "tinsley2016",
+  "holmes2018",
+  "vdreep2023"
+ ],
+ "cites": {
+  "tinsley2016": {
+   "chip": "Tinsley ’16",
+   "who": "Tinsley, Molodtsov, Prevedel, Wartmann, Espigulé-Pons, Lauwers and Vaziri (2016)",
+   "what": "Reports that people can detect a single photon arriving at the cornea with a probability significantly above chance, using a quantum light source that produces single-photon states and a forced-choice procedure. Seen only as the abstract shown in search-engine excerpts.",
+   "src": "‘Direct detection of a single photon by humans’, Nature Communications 7, 12172, doi:10.1038/ncomms12172",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "holmes2018": {
+   "chip": "Holmes ’18",
+   "who": "Holmes, Wang and Kwiat (2018)",
+   "what": "A correspondence on the 2016 experiment whose title states its conclusion: still no evidence for single-photon detection by humans. Only the title and the opening of the abstract were seen, in a search-engine excerpt; the argument itself was not read.",
+   "src": "‘Correspondence: Still no evidence for single photon detection by humans’, arXiv:1707.09341",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "vdreep2023": {
+   "chip": "van der Reep ’23",
+   "who": "van der Reep, Molenaar, Löffler and Pinto (2023)",
+   "what": "A feasibility study, by computer simulation only, of measuring a person’s accuracy at each small photon number with weak ordinary light pulses at 500 nm, a two-interval forced choice and a Bayesian fit. It finds at least 5,000 trials, at least three intensity levels and mean photon numbers of 1 to 4 workable, and lists doubts about receptor independence, steadiness and fatigue. It reports no human data.",
+   "src": "‘Quantum detector tomography applied to the human visual system: a feasibility study’, J. Opt. Soc. Am. A 40, 285–293; arXiv:2209.06693",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "vdreep2025": {
+   "chip": "van der Reep ’25",
+   "who": "van der Reep and Löffler (2025)",
+   "what": "A preprint on the alignment conditions of the human eye for few-photon vision experiments. Only its title and reference list were seen, in a search-engine excerpt.",
+   "src": "‘Alignment conditions of the human eye for few-photon vision experiments’, arXiv:2510.09186",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "loefflerlab": {
+   "chip": "Löffler lab page",
+   "who": "Löffler laboratory project page (undated)",
+   "what": "The research group’s own page for its single-photon human vision project, listing a 2025 paper on measuring darkness with a photon counter, a 2025 preprint on eye alignment and the 2023 feasibility study. Self-published; seen only as a search-engine excerpt.",
+   "src": "quphotonics.org, page ‘Single photon human vision’",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "illinois2024": {
+   "chip": "APS poster ’24",
+   "who": "Conference poster, American Physical Society March Meeting (2024); authors not captured",
+   "what": "A poster abstract describing a heralded single-photon source at 505 nm directed at a trained observer in a two-alternative forced-choice test. Seen only as a search-engine excerpt; no result was in the excerpt.",
+   "src": "‘Single Photon Vision: A Quantum Optics Lens on the Human Eye’, APS March Meeting 2024",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "eick1992": {
+   "chip": "Eick ’92",
+   "who": "Eick and co-authors (1992); author list not captured",
+   "what": "Estimates the number of undiscovered faults left in a software document from how many faults independent reviewers find in common, without planting artificial faults; across 13 review sessions about a fifth of faults were estimated to go undetected. Seen only as an abstract in a search-engine excerpt.",
+   "src": "IEEE conference paper on estimating software fault content before coding, document 753490",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "kansal2026": {
+   "chip": "Kansal ’26",
+   "who": "Kansal (2026)",
+   "what": "A self-published, pre-registered negative result: treating language-model judges and a statistical detector as repeated surveys of a benchmark with 181 confirmed label errors, the capture-recapture estimate was well calibrated but too imprecise to be useful, and planted errors proved much easier to find than real ones.",
+   "src": "GitHub repository ‘label-error-capture-recapture’",
+   "kind": "repo",
+   "read": "page"
+  },
+  "plotground2026": {
+   "chip": "PlotGround ’26",
+   "who": "Zhang, Li, Duan, Miao, Wang, Du, Li, Liu, Wu and Zou (2026)",
+   "what": "Builds a plot-reading benchmark of 1,119 questions from 1,066 preprints and the source data deposited with them. While verifying 1,205 candidates the authors met 8 figures whose plotted values disagreed with the deposited data, excluded them, and suggest the same steps could flag such inconsistencies for human review.",
+   "src": "‘PlotGround: Grounding Plot Digitization in Real Scientific Figures and Their Source Data’, arXiv:2610.06825",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "auditpress2026": {
+   "chip": "audit reports ’26",
+   "who": "Newsletters and news sites reporting on an integrity company’s audit (December 2026)",
+   "what": "Secondhand reports that a company scanned the deposited source data of more than a million papers and listed 500 whose numbers match the output of random-number generators, after filtering out declared simulations, plotting jitter and imputation. Seen only as search-engine excerpts; the company’s own report was not opened.",
+   "src": "Several newsletter and news pages dated 10 to 17 December 2026",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "measurebench2025": {
+   "chip": "MeasureBench ’25",
+   "who": "Lin and nine co-authors (2025)",
+   "what": "A benchmark of reading values from pictures of measuring instruments, real and synthetic; even the strongest vision-language models struggle, often misplacing the pointer while reading the digits correctly. Seen only as search-engine excerpts.",
+   "src": "‘Do Vision-Language Models Measure Up? Benchmarking Visual Measurement Reading with MeasureBench’, arXiv:2510.26865",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "univearth2025": {
+   "chip": "UnivEARTH ’25",
+   "who": "Kao and ten co-authors (2025)",
+   "what": "A benchmark of 140 yes-or-no questions drawn from space-agency articles about satellite observations; language-model agents using an imagery service reach 33 percent accuracy because their code fails to run more than half the time. Seen only as search-engine excerpts.",
+   "src": "‘Towards LLM Agents for Earth Observation’, arXiv:2504.12110",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "melanson2023": {
+   "chip": "Melanson ’23",
+   "who": "Melanson and nine co-authors (2023)",
+   "what": "Presents a small thermodynamic computer built on a printed circuit board from eight coupled resonant circuits, and demonstrates Gaussian sampling and matrix inversion on it. Seen only as search-engine excerpts.",
+   "src": "‘Thermodynamic Computing System for AI Applications’, arXiv:2312.04836",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I34-C",
+   "Idea 34 conjecture: one trained observer with a pulsed LED, calibrated filters and a dark room obtains his own accuracy at one, two and three photons from about 5,000 forced-choice trials in two weeks; the single-photon point stays undecided",
+   "EST",
+   "none; untested proposal drafted by AI; nothing has been built or run",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I34-N",
+   "No published human data from the weak-pulse detector-tomography method of measuring few-photon visual accuracy was found",
+   "NOVEL",
+   "prior-art web search 2026-12-18 (AI, 1 extended query, 2 further queries, 1 paper page read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I34-E",
+   "Idea 34 scores: upside 4, novelty 2, data speed 3, solo fit 4; total 13, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I34-N1",
+   "Sums only: one 500 nm photon carries about 4e-19 J, and 5,000 trials at one every three seconds take a little over four hours",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I34-S1",
+   "A 2023 simulation study: weak 500 nm pulses in Maxwellian view, two-interval forced choice, at least 5,000 trials and three intensity levels, mean photon number 1 to 4, source noise below 5 percent; no human data (J. Opt. Soc. Am. A 40, 285; arXiv:2209.06693)",
+   "CITE",
+   "repository copy of the paper fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I34-S1b",
+   "The same study's simulated result at 5,000 trials: an interval of 0.020 around a single-photon accuracy of 0.516, p = 0.0545 (arXiv:2209.06693)",
+   "CITE",
+   "search-engine excerpt of the preprint only; not on the page that was read",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I34-S2",
+   "A 2016 experiment reports single-photon detection by humans above chance (Nat. Commun. 7, 12172); a correspondence is titled still no evidence (arXiv:1707.09341); a 2025 eye-alignment preprint (arXiv:2510.09186); a 2024 conference poster on a heralded 505 nm source",
+   "CITE",
+   "search-engine excerpts only; pages not opened; the correspondence's argument was not read",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I34-S3",
+   "The proposing group's project page lists 2025 preparatory work and no human data (laboratory's own page)",
+   "REPORTED",
+   "search-engine excerpt of a self-published laboratory page only",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I34-S4",
+   "Prior art for a rejected candidate: 8 figure-data disagreements met among 1,205 verified candidates in a plot-reading benchmark (arXiv:2610.06825)",
+   "CITE",
+   "preprint page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I34-S4b",
+   "Prior art for a rejected candidate: capture-recapture with language-model judges on benchmark labels was calibrated but too imprecise; planted errors easier to find than real ones (self-published repository)",
+   "REPORTED",
+   "repository page fetched once by an automated reader (stored copy); self-published, not peer reviewed",
+   "REPORTED"
+  ],
+  [
+   "I34-S5",
+   "Prior art for rejected candidates: undetected software faults estimated from reviewer overlap (IEEE 753490); instrument-reading benchmark (arXiv:2510.26865); Earth-observation agents at 33 percent (arXiv:2504.12110); eight-cell thermodynamic computer (arXiv:2312.04836)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I34-S6",
+   "An integrity company is reported to have scanned source data of more than a million papers and listed 500 matching random-number generators (newsletters and news sites)",
+   "REPORTED",
+   "search-engine excerpts of secondhand press pages only; the company's report was not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

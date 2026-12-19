@@ -43,6 +43,7 @@ An Open Dossier · **Ideas-001**
 | Idea 30 · The lithium flash | The sky has a lithium line. Rockets are adding to it. One laser is watching. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | leedsproject, gerding2026, physicsworld2026, shelyakkit |
 | Idea 32 · The butterfly test | A lake cannot be copied. An agent can. Kick one copy and watch. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | ord2025, jaca2026, zhao2026 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
+| Idea 34 · The eye as a detector | Can you see a single photon? Decades on, the answer is still disputed. Be the detector. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | tinsley2016, holmes2018, vdreep2023 |
 
 ## Consistency checks
 
@@ -111,8 +112,11 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 31 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
 - [PASS] Idea 32 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20
 - [PASS] Idea 33 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
+- [PASS] Idea 34 total: upside 4 + novelty 2 + data speed 3 + solo fit 4 = 13 of 20
+- [PASS] Idea 34: one 500 nm photon carries about 4 × 10^-19 joules (value in units of 10^-19 J)
+- [PASS] Idea 34: 5,000 trials at one every three seconds take a little over four hours
 
-**TOTAL: 63 checks · 63 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 66 checks · 66 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -138,7 +142,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 33 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 34 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 > **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal that nobody has tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
@@ -472,6 +476,16 @@ Every optics paper draws its experiment. No machine can read the drawing.
 
 The best-known AI system that designs optical setups learned its trade from synthetic variants of four reference layouts, not from the literature [Uddin ’25, methods]. Electronics already has benchmarks that score models on turning schematic images into netlists [OmniSch ’26]. We conjecture that the same can be done for optics: a model reading a published setup figure and its caption is expected to return a graph of components and beam paths, and a hand-checked set of a few hundred such graphs is expected to show where today’s models fail. No such corpus for free-space optics was found on three searches.
 
+### Idea 34 — The eye as a detector: one observer’s few-photon accuracy curve, measured at home
+
+Can you see a single photon? Decades on, the answer is still disputed. Be the detector.
+
+`13 of 20 · below the bar · untested: claims I34-C, I34-N, I34-E · chapter idea-034.html`
+
+**The case in one paragraph, with sources**
+
+A 2016 experiment reported that people detect a single photon at the cornea more often than chance [Tinsley ’16], and a later correspondence is titled as finding still no evidence for it [Holmes ’18]. A 2023 feasibility study showed, in simulation only, that weak ordinary light pulses and at least 5,000 forced-choice trials are expected to recover how accurate one observer is at each small photon number [van der Reep ’23]. We conjecture that a single trained observer can run that experiment at home in two weeks and publish the first such curve. On two searches no human data from this method was found.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -669,3 +683,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Uddin ’25, methods** — Uddin, Vaidya, Choudhary, Chen, Salib, Huang, Englund and Soljačić (2025). Presents a platform that turns a user’s goal into a free-space optical setup with a fine-tuned language model, assembles it with a robot arm, aligns it and runs measurements. The body states that the training layouts were synthetic: one reference layout each for Michelson, Mach–Zehnder, Hong–Ou–Mandel and 4f setups, varied by scaling, rotation, translation and reflection; the tuned model is reported above 80 percent accuracy before validation. *‘AI-Driven Robotics for Optics’, arXiv:2505.17985*
 
 - **OmniSch ’26** — OmniSch authors (2026); author list not captured. Introduces a benchmark of real circuit-board schematics that scores multimodal models on turning the image into a netlist graph with components, connections and geometry, and reports that current models struggle to combine precise grounding with consistent connectivity. Seen only as search-engine excerpts. *‘OmniSch: A Multimodal PCB Schematic Benchmark For Structured Diagram Visual Reasoning’, arXiv:2604.00270*
+
+- **Tinsley ’16** — Tinsley, Molodtsov, Prevedel, Wartmann, Espigulé-Pons, Lauwers and Vaziri (2016). Reports that people can detect a single photon arriving at the cornea with a probability significantly above chance, using a quantum light source that produces single-photon states and a forced-choice procedure. Seen only as the abstract shown in search-engine excerpts. *‘Direct detection of a single photon by humans’, Nature Communications 7, 12172, doi:10.1038/ncomms12172*
+
+- **Holmes ’18** — Holmes, Wang and Kwiat (2018). A correspondence on the 2016 experiment whose title states its conclusion: still no evidence for single-photon detection by humans. Only the title and the opening of the abstract were seen, in a search-engine excerpt; the argument itself was not read. *‘Correspondence: Still no evidence for single photon detection by humans’, arXiv:1707.09341*
+
+- **van der Reep ’23** — van der Reep, Molenaar, Löffler and Pinto (2023). A feasibility study, by computer simulation only, of measuring a person’s accuracy at each small photon number with weak ordinary light pulses at 500 nm, a two-interval forced choice and a Bayesian fit. It finds at least 5,000 trials, at least three intensity levels and mean photon numbers of 1 to 4 workable, and lists doubts about receptor independence, steadiness and fatigue. It reports no human data. *‘Quantum detector tomography applied to the human visual system: a feasibility study’, J. Opt. Soc. Am. A 40, 285–293; arXiv:2209.06693*

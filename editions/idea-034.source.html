@@ -1,0 +1,293 @@
+<!--edition
+eyebrow: An Open Dossier · <b>Ideas-001</b> · Idea 34
+title: The eye as a detector: one observer’s few-photon accuracy curve, measured at home
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<div class="kicker teal">IDEA 34 · VISION SCIENCE AND QUANTUM OPTICS: MEASURING THE HUMAN EYE AS A PHOTON DETECTOR</div>
+
+<p class="punch">Can you see a single photon? Decades on, the answer is still disputed. Be the detector.</p>
+
+<p class="scores"><span class="mono"><b>13</b> of 20</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>2</b> novelty</span> <span class="mono"><b>3</b> data speed</span> <span class="mono"><b>4</b> solo fit</span> <span class="mono pill no">below the bar</span></p>
+
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> The recipe was published in 2023. We could find no one who has run it on a person.</p><p class="glance g-test"><b>First test</b> Five thousand flashes, one dark room, one curve: how often you are right at one, two and three photons.</p><p class="glance g-kill"><b>How it dies</b> The photon count at the cornea cannot be pinned to within ten percent.</p></div>
+
+<p class="abstract"><b>The bet · untested.</b> Whether a person can see a single photon has been argued for decades, and the best modern claim, about 51.6 percent correct against 50 percent by chance, is disputed. A 2023 paper showed by simulation that ordinary dim flashes and about 5,000 forced-choice trials are expected to recover one person’s accuracy at one, two and three photons. We conjecture that one physicist with a pulsed LED, calibrated filters and a dark room is expected to produce that curve for himself in two weeks. The single-photon point itself is expected to stay inconclusive at that size. <b>Nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author.</p>
+
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>Rod cells answer to single photons. Whether the rest of the visual system lets one photon through to a decision is the open part, and it has been open since the 1940s.</p><p>The modern attempts use a quantum light source that announces each single photon. They are expensive, slow and contested. There is a cheaper route on paper: send ordinary dim flashes whose photon number varies at random with a known average, ask the observer which of two intervals held the flash, and let the statistics separate how well he does at one photon, at two, at three. Physicists calibrate photon detectors this way. Here the detector is a person.</p><p>The idea: build that rig from a pulsed LED and filters, sit in the dark, and be the detector. Two weeks is expected to give a real accuracy curve for one human at a few photons. It is not expected to settle the single-photon question, and the page says so.</p></div></details>
+
+<h2><span class="num">01</span>Why now</h2>
+
+<p class="fact"><b>The claim is contested.</b> The 2016 experiment used a heralded source and a forced choice between two intervals, and reported detection above chance <button class="cite" data-c="tinsley2016">Tinsley ’16</button>. A correspondence from a group building its own source answers in its title that there is still no evidence <button class="cite" data-c="holmes2018">Holmes ’18</button>.</p>
+
+<p class="fact"><b>The cheap recipe is published.</b> The 2023 study specifies weak pulses at 500 nm delivered in Maxwellian view to rod-rich retina, a two-interval forced choice, mean photon numbers between 1 and 4, at least three intensity levels and at least 5,000 trials, with a Bayesian fit. It is a computer simulation and reports no human data <button class="cite" data-c="vdreep2023">van der Reep ’23</button>.</p>
+
+<p class="fact"><b>The proposers are still preparing.</b> Their laboratory page lists a 2025 paper on measuring darkness with a photon counter and a 2025 preprint on aligning the eye for few-photon experiments <button class="cite" data-c="loefflerlab">Löffler lab page</button> <button class="cite" data-c="vdreep2025">van der Reep ’25</button>. A second group showed a heralded source at 505 nm aimed at a trained observer in a 2024 conference poster <button class="cite" data-c="illinois2024">APS poster ’24</button>. We found no published human data from the flash-statistics method; that is true only to our knowledge.</p>
+
+<p class="fact"><b>The numbers are small enough for one person.</b> One 500 nm photon carries about 4 × 10^-19 joules. Five thousand trials at one every three seconds take a little over four hours, and the proposers allow sessions of about two hours at up to one trial a second <button class="cite" data-c="vdreep2023">van der Reep ’23</button>.</p>
+
+<p class="fact"><b>The parts are ordinary: a pulsed LED, neutral filters, a lens, a microcontroller, and a low-noise camera or calibrated photodiode to count photons.</b> This list is the drafter’s estimate and has not been priced.</p>
+
+<div class="reported">
+<span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by newsletters and news sites, seen only as search-engine excerpts, for a candidate that lost.</b> An integrity company is reported to have scanned the deposited source data of more than a million papers this month and to have listed 500 whose numbers match random-number generators <button class="cite" data-c="auditpress2026">audit reports ’26</button>. Ordinary explanation to keep in view: the company is an interested party, the reports are secondhand, and such matches can come from declared simulations, plotting jitter or imputation. The reports themselves say the company filtered those cases out; nothing here was checked.
+</div>
+
+<h2><span class="num">02</span>The first two weeks</h2>
+
+<p class="note">A plan, not a record: none of this has been done, and each duration is an expectation.</p>
+
+<p class="step"><b>Days 1 to 4</b> Build the rig. A pulsed LED near 500 nm, a pinhole, a stack of neutral filters and a lens for Maxwellian view; a dim red fixation point placed so the flash lands on rod-rich retina; a chin rest; a light-tight room. Software presents two intervals, puts the flash in one at random and records the forced choice.</p>
+
+<p class="step"><b>Days 5 to 7</b> Calibrate the photons per pulse at the eye position. Measure at high power, measure each filter separately, and cross-check by counting photons on a low-noise camera. The target is ten percent. Write down the analysis and the stopping rule before the first trial.</p>
+
+<p class="step"><b>Days 8 to 13</b> Five sessions. Forty minutes of dark adaptation, then about a thousand trials at three intensity levels with averages between 1 and 4 photons at the cornea, plus blank trials as a check on guessing.</p>
+
+<p class="step"><b>Day 14</b> Fit the accuracy at one, two and three photons with its intervals, and publish the raw trials, the calibration and the result, whatever it shows.</p>
+
+<h2><span class="num">03</span>If it works</h2>
+
+<p class="win"><b>A measured few-photon accuracy curve for a human observer.</b> To our knowledge it would be the first from this method, for one person.</p>
+
+<p class="win nolead">If the single-photon point later clears chance with more trials, that is independent evidence on a decades-old question by a method that shares nothing with the heralded-source experiments. Reaching that is expected to take months, not two weeks.</p>
+
+<p class="win"><b>A rig cheap enough to copy.</b> Many observers could then repeat it, which is what a disputed claim needs. Anyone other than the builder taking part makes it research on people, which needs ethics review; that step is the author’s decision.</p>
+
+<h2><span class="num">04</span>How it dies</h2>
+
+<p class="kill"><b>Calibration decides everything.</b> If the photon number at the cornea cannot be pinned to about ten percent, the fit means nothing. The proposers require source noise below 5 percent of the mean <button class="cite" data-c="vdreep2023">van der Reep ’23</button>.</p>
+
+<p class="kill"><b>Alignment is hard.</b> The proposing group needed a separate paper on aligning the eye <button class="cite" data-c="vdreep2025">van der Reep ’25</button>; a home rig may drift between sessions.</p>
+
+<p class="kill"><b>It is underpowered for the headline question.</b> In the proposers’ own simulation, 5,000 trials give an interval of 0.020 around a single-photon accuracy of 0.516, with a p-value of 0.0545 <button class="cite" data-c="vdreep2023">van der Reep ’23</button>; that figure was seen in a search excerpt of the preprint, not on the page that was read. Two weeks is expected to leave the single-photon point undecided.</p>
+
+<p class="kill"><b>The model may be wrong.</b> It assumes each photon is caught independently and that the observer is steady; the proposers doubt both, and name fatigue and attention <button class="cite" data-c="vdreep2023">van der Reep ’23</button>.</p>
+
+<p class="kill"><b>One observer who built the rig.</b> The forced choice is scored by the computer, so bias in reporting is controlled, but one trained eye says little about people in general.</p>
+
+<p class="kill nolead">Funded groups are ahead and may publish first.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that one trained observer with a pulsed LED, calibrated filters and a dark room is expected to obtain his own accuracy at one, two and three photons from about 5,000 forced-choice trials in two weeks, with the single-photon point left undecided, is a conjecture: nothing has been built or run. It is claim <span class="mono">I34-C</span> in the public ledger. That no human data from this flash-statistics method has been published is claim <span class="mono">I34-N</span>, true only to our knowledge after two searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>
+</div>
+
+<h2><span class="num">05</span>What lost this hour</h2>
+
+<p class="note">Nothing cleared the sprint’s bar this hour, which is 16 of 20 with an upside of at least 4. This idea is published as the best of six candidates. Four of the six were about making AI better at research, and this is not one of them. The others were dropped as follows.</p>
+
+<p class="lost"><b>Counting the errors nobody found in AI-drafted research, from the overlap between independent checkers.</b> The second survivor. The method is from software inspection, where it has estimated undetected faults since the 1990s <button class="cite" data-c="eick1992">Eick ’92</button>; an October 2026 test with language-model judges on benchmark labels found it well calibrated but too imprecise to be useful, and found planted errors much easier to catch than real ones <button class="cite" data-c="kansal2026">Kansal ’26</button>. A hand-checked random sample gives the error rate more directly. Upside 3; about 15 of 20.</p>
+
+<p class="lost"><b>Checking published figures against the data deposited with them.</b> Crowded and moving fast. A 2026 benchmark met 8 figures that disagreed with their own source data while verifying 1,205 candidates and suggested the check <button class="cite" data-c="plotground2026">PlotGround ’26</button>, and audits of deposited data at very large scale are reported this month <button class="cite" data-c="auditpress2026">audit reports ’26</button>.</p>
+
+<p class="lost"><b>A camera as a universal driver for old laboratory instruments.</b> Reading instruments from pictures is already benchmarked, and the strongest models still struggle with it <button class="cite" data-c="measurebench2025">MeasureBench ’25</button>. Upside 3.</p>
+
+<p class="lost"><b>An agent that orders new satellite pictures to test its own hypotheses.</b> Agents on archived imagery exist and do poorly: one benchmark reports 33 percent accuracy because the code often fails to run <button class="cite" data-c="univearth2025">UnivEARTH ’25</button>. Ordering new pictures looked too slow and costly for one person; that is the drafter’s estimate.</p>
+
+<p class="lost"><b>A thermodynamic computer on a breadboard.</b> An eight-cell printed-circuit version sampled Gaussians and inverted matrices in 2023 <button class="cite" data-c="melanson2023">Melanson ’23</button>; a home copy is a cost-down.</p>
+
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 34 of the 72-hour idea sprint, in vision science and quantum optics: measuring the human eye as a photon detector, proposed Friday 18 December 2026, 20:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 4, novelty 2, data speed 3, solo fit 4; total 13 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I34-E</span> in the ledger, and the author has not signed them. Upside 4: a first measured few-photon accuracy curve for a person, on a famous open question; two weeks is not expected to settle the single-photon point, which is what would make it a 5. Novelty 2: the experiment is another group’s published proposal; only doing it would be new. Data speed 3: about a week to build and calibrate before the first trial. Solo fit 4: the optics and photon counting are the author’s trade, the psychophysics is not.</p><p>A pulsed LED, filters, optics, a microcontroller and a way to count photons for calibration; the camera or calibrated photodiode is the main cost. Not priced.</p></div></details>
+
+<p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
+<!--/slot:body-->
+<!--slot:head_extra-->
+
+  /* MODERN-LOOK:START (written by tools/build_ideas.py; edit MODERN_CSS there) */
+  :root{--paper:#f6f7f9;--ink:#0d1117;--ink2:#5b6472;--card:#ffffff;--line:rgba(13,17,23,.09);
+        --accent:#4f46e5;--accent-soft:#eef0ff;--teal:#4f46e5;--teal-soft:#eef0ff;--teal-glow:rgba(79,70,229,.28);
+        --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+        --serif:var(--display)}
+  body::after{display:none}
+  body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  header{background-color:#0d1117;color:#fff;border-bottom:none;padding:26px 0 46px;
+         background-image:radial-gradient(900px 380px at 88% -12%,rgba(99,102,241,.50),transparent 60%),radial-gradient(700px 340px at -5% 115%,rgba(20,184,166,.26),transparent 60%)}
+  .eyebrow{color:rgba(255,255,255,.60);letter-spacing:.12em;font-size:11.5px}
+  .eyebrow b{color:#a5b4fc}
+  h1{font-family:var(--display);font-weight:800;letter-spacing:-.032em;line-height:1.04;font-size:clamp(30px,5.6vw,54px);margin:.75em 0 .38em;color:#fff;text-wrap:balance}
+  .byline{font-family:var(--display);font-style:normal;color:rgba(255,255,255,.74);font-size:15px}
+  .byline-updated,.byline-status{color:rgba(255,255,255,.50)}
+  header .btn{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-family:var(--display);font-weight:600;font-size:13.5px;padding:8px 15px;box-shadow:none}
+  header .btn.primary,header .btn.primary:hover{background:#fff;color:#0d1117;border-color:#fff;box-shadow:none}
+  .provenance{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px}
+  .provenance .pv-item{color:#fff;border-right-color:rgba(255,255,255,.12)}
+  .provenance .pv-k{color:rgba(255,255,255,.52)}
+  .provenance a.pv-item .pv-v{color:#a5b4fc}
+  .provenance a.pv-item:hover{background:rgba(255,255,255,.07)}
+  .lineage-strip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
+  .lineage-strip b{color:#fff}.lineage-strip a{color:#a5b4fc}
+  h2{font-family:var(--display);font-weight:750;font-size:29px;letter-spacing:-.022em;line-height:1.15;margin:58px 0 8px}
+  h2 .num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 9px;margin-right:12px;vertical-align:6px}
+  h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.015em;line-height:1.25;margin:36px 0 4px}
+  .abstract{font-family:var(--display);font-size:17px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 34px rgba(13,17,23,.06);max-width:none}
+  .abstract b{color:var(--ink)}
+  .abstract b:first-child{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .kicker{letter-spacing:.1em}
+  .kicker.teal{color:var(--accent)}
+  .punch{font-family:var(--display);font-style:normal;font-weight:700;font-size:21px;line-height:1.3;letter-spacing:-.015em;border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0 22px;max-width:46ch}
+  .openclaim,.forecast,.reported{border-radius:14px;border-width:1px;border-left-width:4px}
+  .cite{border-radius:999px;border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+  .popcard{border-radius:12px;border-left-width:3px;box-shadow:0 6px 22px rgba(13,17,23,.06)}
+  .popcard.citecard{border-left-color:var(--accent)}
+  .howto{border:1px solid var(--line);border-radius:14px}
+  .av-card{border-radius:16px;border:1px solid var(--line);border-top:1px solid var(--line);box-shadow:0 6px 24px rgba(13,17,23,.05)}
+  .av-card.t-open,.av-card.t-est,.av-card.t-forecast,.av-card.t-reported{border-top-color:var(--line)}
+  .av-card .av-name{font-family:var(--display);font-weight:700;letter-spacing:-.012em}
+  .s-chip{border-radius:999px}
+  .console{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  button#run{border-radius:999px;background:var(--accent)}
+  .tally{border-top:1px solid var(--line)}
+  .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
+  .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
+  footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
+  /* MODERN-LOOK:END */
+
+  .kicker:first-child{margin-top:34px}
+  .kicker + .punch{font-size:clamp(28px,4.8vw,42px);font-weight:800;letter-spacing:-.032em;line-height:1.08;border-left:none;padding:0;margin:10px 0 18px;max-width:20ch;text-wrap:balance}
+  .scores{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 26px;max-width:none}
+  .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+  .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
+  .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
+  h2 + .punch{margin-top:12px}
+  @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
+<!--/slot:head_extra-->
+<!--slot:cites-->
+<!-- GENERATED by tools/build_ideas.py from ideas/idea-034.json. Edit the JSON, not this file. -->
+<script type="application/json" id="cites-data">
+{
+ "tinsley2016": {
+  "who": "Tinsley, Molodtsov, Prevedel, Wartmann, Espigulé-Pons, Lauwers and Vaziri (2016)",
+  "what": "Reports that people can detect a single photon arriving at the cornea with a probability significantly above chance, using a quantum light source that produces single-photon states and a forced-choice procedure. Seen only as the abstract shown in search-engine excerpts.",
+  "src": "‘Direct detection of a single photon by humans’, Nature Communications 7, 12172, doi:10.1038/ncomms12172"
+ },
+ "holmes2018": {
+  "who": "Holmes, Wang and Kwiat (2018)",
+  "what": "A correspondence on the 2016 experiment whose title states its conclusion: still no evidence for single-photon detection by humans. Only the title and the opening of the abstract were seen, in a search-engine excerpt; the argument itself was not read.",
+  "src": "‘Correspondence: Still no evidence for single photon detection by humans’, arXiv:1707.09341"
+ },
+ "vdreep2023": {
+  "who": "van der Reep, Molenaar, Löffler and Pinto (2023)",
+  "what": "A feasibility study, by computer simulation only, of measuring a person’s accuracy at each small photon number with weak ordinary light pulses at 500 nm, a two-interval forced choice and a Bayesian fit. It finds at least 5,000 trials, at least three intensity levels and mean photon numbers of 1 to 4 workable, and lists doubts about receptor independence, steadiness and fatigue. It reports no human data.",
+  "src": "‘Quantum detector tomography applied to the human visual system: a feasibility study’, J. Opt. Soc. Am. A 40, 285–293; arXiv:2209.06693"
+ },
+ "vdreep2025": {
+  "who": "van der Reep and Löffler (2025)",
+  "what": "A preprint on the alignment conditions of the human eye for few-photon vision experiments. Only its title and reference list were seen, in a search-engine excerpt.",
+  "src": "‘Alignment conditions of the human eye for few-photon vision experiments’, arXiv:2510.09186"
+ },
+ "loefflerlab": {
+  "who": "Löffler laboratory project page (undated)",
+  "what": "The research group’s own page for its single-photon human vision project, listing a 2025 paper on measuring darkness with a photon counter, a 2025 preprint on eye alignment and the 2023 feasibility study. Self-published; seen only as a search-engine excerpt.",
+  "src": "quphotonics.org, page ‘Single photon human vision’"
+ },
+ "illinois2024": {
+  "who": "Conference poster, American Physical Society March Meeting (2024); authors not captured",
+  "what": "A poster abstract describing a heralded single-photon source at 505 nm directed at a trained observer in a two-alternative forced-choice test. Seen only as a search-engine excerpt; no result was in the excerpt.",
+  "src": "‘Single Photon Vision: A Quantum Optics Lens on the Human Eye’, APS March Meeting 2024"
+ },
+ "eick1992": {
+  "who": "Eick and co-authors (1992); author list not captured",
+  "what": "Estimates the number of undiscovered faults left in a software document from how many faults independent reviewers find in common, without planting artificial faults; across 13 review sessions about a fifth of faults were estimated to go undetected. Seen only as an abstract in a search-engine excerpt.",
+  "src": "IEEE conference paper on estimating software fault content before coding, document 753490"
+ },
+ "kansal2026": {
+  "who": "Kansal (2026)",
+  "what": "A self-published, pre-registered negative result: treating language-model judges and a statistical detector as repeated surveys of a benchmark with 181 confirmed label errors, the capture-recapture estimate was well calibrated but too imprecise to be useful, and planted errors proved much easier to find than real ones.",
+  "src": "GitHub repository ‘label-error-capture-recapture’"
+ },
+ "plotground2026": {
+  "who": "Zhang, Li, Duan, Miao, Wang, Du, Li, Liu, Wu and Zou (2026)",
+  "what": "Builds a plot-reading benchmark of 1,119 questions from 1,066 preprints and the source data deposited with them. While verifying 1,205 candidates the authors met 8 figures whose plotted values disagreed with the deposited data, excluded them, and suggest the same steps could flag such inconsistencies for human review.",
+  "src": "‘PlotGround: Grounding Plot Digitization in Real Scientific Figures and Their Source Data’, arXiv:2610.06825"
+ },
+ "auditpress2026": {
+  "who": "Newsletters and news sites reporting on an integrity company’s audit (December 2026)",
+  "what": "Secondhand reports that a company scanned the deposited source data of more than a million papers and listed 500 whose numbers match the output of random-number generators, after filtering out declared simulations, plotting jitter and imputation. Seen only as search-engine excerpts; the company’s own report was not opened.",
+  "src": "Several newsletter and news pages dated 10 to 17 December 2026"
+ },
+ "measurebench2025": {
+  "who": "Lin and nine co-authors (2025)",
+  "what": "A benchmark of reading values from pictures of measuring instruments, real and synthetic; even the strongest vision-language models struggle, often misplacing the pointer while reading the digits correctly. Seen only as search-engine excerpts.",
+  "src": "‘Do Vision-Language Models Measure Up? Benchmarking Visual Measurement Reading with MeasureBench’, arXiv:2510.26865"
+ },
+ "univearth2025": {
+  "who": "Kao and ten co-authors (2025)",
+  "what": "A benchmark of 140 yes-or-no questions drawn from space-agency articles about satellite observations; language-model agents using an imagery service reach 33 percent accuracy because their code fails to run more than half the time. Seen only as search-engine excerpts.",
+  "src": "‘Towards LLM Agents for Earth Observation’, arXiv:2504.12110"
+ },
+ "melanson2023": {
+  "who": "Melanson and nine co-authors (2023)",
+  "what": "Presents a small thermodynamic computer built on a printed circuit board from eight coupled resonant circuits, and demonstrates Gaussian sampling and matrix inversion on it. Seen only as search-engine excerpts.",
+  "src": "‘Thermodynamic Computing System for AI Applications’, arXiv:2312.04836"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Idea 34 of Dossier Ideas-001, on its own page. It is a living page: it stays open, can be amended, and carries no DOI. The list of every idea, with the console that recomputes each score total, is <a href="index.html">the front page</a>, which is Chapter 1. How each source was read, and what has not been reviewed, is on the <a href="dossier.html">audit trail</a>. All chapters are listed <a href="lineage.html">here</a>.
+  <br><br><a href="idea-033.html">← Idea 33</a> &nbsp;·&nbsp; <a href="lineage.html">All ideas</a>
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. No idea here has been tried.</span>
+</footer>
+
+<!--/slot:foot-->
