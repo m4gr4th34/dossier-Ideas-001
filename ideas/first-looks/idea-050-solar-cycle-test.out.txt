@@ -1,0 +1,4 @@
+ALL pairs spanning 5+ years, moon-poor: periods=59914 observers=480 pairs=742 coef=-0.024 mag per 100 sfu (95% -0.053 to +0.005); year term +0.022 mag/decade; F range 68-240
+DARK pairs (mean limit >= 6.3): periods=11843 observers=69 pairs=121 coef=-0.034 mag per 100 sfu (95% -0.092 to +0.011); year term +0.043 mag/decade; F range 68-238
+MIDDLE pairs (5.8 to 6.3): periods=31057 observers=249 pairs=319 coef=-0.004 mag per 100 sfu (95% -0.039 to +0.039); year term +0.052 mag/decade; F range 68-240
+BRIGHT pairs (mean limit < 5.8): periods=17014 observers=247 pairs=302 coef=-0.046 mag per 100 sfu (95% -0.108 to +0.013); year term -0.039 mag/decade; F range 68-239

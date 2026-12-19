@@ -12,6 +12,9 @@ One file per idea: `ideas/idea-NNN.json`. Everything a reader sees is generated 
    - Every key in `card_cites` must be cited in `summary`.
    - `ledger`: rows `[id, claim, type, verifier, status]`. Ids are `I<n>-C`, `I<n>-N`, `I<n>-E`, `I<n>-S1`...
    - Optional: `reported` (text of a REPORTED box), `rejected` (paragraphs), `numeric` (extra `{label, expr, lo, hi}` checks).
+   - Optional: `tried` (one sentence saying exactly what first look was run, by whom and that it is unchecked). When present,
+     the idea page, the list, the lineage and the audit trail stop saying that nothing has been tried. Put the script and its
+     printed output under `ideas/first-looks/`.
 2. Labels must be true. The idea, its feasibility and its scores are OPEN-UNVERIFIED and written as conjecture
    ("is expected to", "we conjecture"). Seller, press, agency and self-published pages are REPORTED. A source seen only
    as a search-engine excerpt has `read: excerpt` and its ledger row is OPEN-UNVERIFIED. State what was not verified.

@@ -40,6 +40,7 @@
   "A panel of human observers whose eyes can be compared with each other across forty years."
  ],
  "risks": [
+  "A positive control did not pass. The natural night sky is known to brighten when the sun is active, so a test fixed in advance asked whether these observers’ limits fall as the 81-day mean solar radio flux rises. Run once by the AI drafter and unchecked, it gave −0.024 magnitudes per 100 flux units, with a 95 percent interval of −0.053 to +0.005, and no more at dark sites than at bright ones. The record may be too insensitive to register a real change in the sky.",
   "Observers go where it is dark. Sites that brightened may simply drop out of the record, so the survivors look stable. The last step tests this.",
   "Experience hides decline. In the first look, observers reported limits fainter by about 0.18 magnitudes per decade of experience. Separating that from a real change in the sky needs an assumption, because an observer’s experience and the calendar advance together.",
   "Bright skies are not reported. People do not watch meteors, or file reports, under poor skies, so the record is cut off at the bright end, where the change would be largest.",
@@ -48,7 +49,7 @@
   "The number is personal. The instructions say other observers at the same site will often get different values [[imoobs]]; the first look found a spread of 0.24 magnitudes between observers on a shared night.",
   "It says nothing direct about where people live. A flat record at dark sites does not contradict brightening in towns."
  ],
- "open": "that the limiting magnitudes filed by visual meteor observers, brought up to the present and calibrated between observers, are expected to show whether the naked-eye limit at fixed dark sites changed after 2011, as a decline of at least 0.2 magnitudes or a bound below it, is a conjecture: the test has not been run. It is claim <span class=\"mono\">I49-C</span> in the public ledger. The first-look numbers for 1984 to 2011 were computed once by the AI drafter and checked by nobody; they are claim <span class=\"mono\">I49-D1</span>, unverified, with the script published beside the idea file. That these limiting magnitudes have not been used as a record of sky brightness is claim <span class=\"mono\">I49-N</span>, true only to our knowledge after one extended and one standard search. <b>The first person to confirm or refute any of these gets named credit in the next version.</b>",
+ "open": "that the limiting magnitudes filed by visual meteor observers, brought up to the present and calibrated between observers, are expected to show whether the naked-eye limit at fixed dark sites changed after 2011, as a decline of at least 0.2 magnitudes or a bound below it, is a conjecture: the test has not been run. It is claim <span class=\"mono\">I49-C</span> in the public ledger. The first-look numbers for 1984 to 2011 were computed once by the AI drafter and checked by nobody; they are claim <span class=\"mono\">I49-D1</span>, unverified, with the script published beside the idea file. A positive control run an hour later, claim <span class=\"mono\">I49-D2</span>, did not pass and is equally unchecked. That these limiting magnitudes have not been used as a record of sky brightness is claim <span class=\"mono\">I49-N</span>, true only to our knowledge after one extended and one standard search. <b>The first person to confirm or refute any of these gets named credit in the next version.</b>",
  "risk_punch": "The cheapest way this dies: observers quietly abandon every site that brightens, and the record only ever shows the dark ones.",
  "rejected": [
   "Five candidates were sketched this hour, three of them about making AI better at research; all three were already taken. The winner comes from astronomy and is the first idea in the sprint to arrive with data. The others were dropped as follows.",
@@ -57,7 +58,7 @@
   "Plant already-published ideas among the candidates to measure how often the novelty check misses them. Taken: a 2026 agent paper measured its own literature recall with probe topics and found it would miss the defining prior art for two of three [[quantumnovelty2026]].",
   "Check an agent’s written claims of what it verified against its own tool log. Taken: a published audit already links an AI scientist’s implementation claims to execution records [[auditable2026]]."
  ],
- "score_note": "Upside 4: an independent record three decades longer than the one behind a contested claim would matter whichever way it comes out; it drops to 3 if survivorship cannot be ruled out, because a flat record would then mean little. Novelty 3: the number is in every report and is used as a filter; reading it as a record of the sky was not found. Data speed 5: a first look returned numbers within the hour. Solo fit 5: the first look ran on public files with a short script. The total is the drafter’s judgment like every other, and totals no longer separate ideas well: 25 of the 48 before this one sit on the pass mark.",
+ "score_note": "Upside 4: an independent record three decades longer than the one behind a contested claim would matter whichever way it comes out; it drops to 3 if survivorship cannot be ruled out, because a flat record would then mean little. Novelty 3: the number is in every report and is used as a filter; reading it as a record of the sky was not found. Data speed 5: a first look returned numbers within the hour. Solo fit 5: the first look ran on public files with a short script. The total is the drafter’s judgment like every other, and totals no longer separate ideas well: 25 of the 48 before this one sit on the pass mark. Added one hour later: a positive control did not pass, which lowers the chance that this works. The scores are left as first given.",
  "cost": "A laptop and public files. Not priced.",
  "numeric": [
   {
@@ -194,6 +195,13 @@
    "OPEN-UNVERIFIED"
   ],
   [
+   "I49-D2",
+   "Positive control, 1984 to 2011: for one observer at one site on moon-poor nights, the limiting magnitude changes by -0.024 per 100 units of 81-day mean solar radio flux (95 percent interval -0.053 to +0.005; 59,914 count periods, 480 observers); dark pairs -0.034 (-0.092 to +0.011), bright pairs -0.046 (-0.108 to +0.013); the pre-set pass mark was not met",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-050-solar-cycle-test.py, printed output beside it); prediction written in the script before it was run; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
    "I49-X1",
    "Assumptions that the archive continues to 2025 in the same form and can be downloaded without restriction, and that a published visibility model links sky brightness to the naked-eye limit well enough for the test; and that a twelvefold brightening would cut the naked-eye limit by several tenths of a magnitude per decade",
    "EST",
@@ -256,5 +264,6 @@
    "search-engine excerpts only; pages not opened",
    "OPEN-UNVERIFIED"
   ]
- ]
+ ],
+ "tried": "One first look at the 1984 to 2011 tables and one positive-control test have been run, each once, by the AI drafter; nobody has checked either. The test of the years after 2011 has not been run."
 }

@@ -1,0 +1,243 @@
+{
+ "n": 50,
+ "name": "The solar cycle, seen by eye: a positive control for the naked-eye sky record, run and not passed",
+ "field": "Astronomy; airglow and human observers",
+ "slot": "Saturday 19 December 2026, 12:00 PT",
+ "scores": {
+  "upside": 3,
+  "novelty": 3,
+  "data": 5,
+  "solo": 5
+ },
+ "tried": "The test described here was run once by the AI drafter, with its prediction written down first; nobody has checked it. Nothing else on this page has been done.",
+ "thesis": "The bet, tested once: the night sky has a glow of its own that brightens when the sun is active; above one mountain observatory the yearly average sky brightness ranged over 0.6 magnitudes per square arcsecond across a sunspot cycle. We conjectured that the faintest star meteor observers report seeing would fall and rise with that cycle, which would show that their long record can register real changes in the sky. The prediction and its pass mark were written down first. The test, run once and checked by nobody, did not pass: the limit moved by −0.02 magnitudes per 100 units of solar radio flux, with a 95 percent interval of −0.05 to +0.01, and no more at dark sites than at bright ones.",
+ "summary": "Above a mountain observatory the yearly average night-sky brightness ranged over 0.6 magnitudes per square arcsecond across one sunspot cycle, the airglow part changing 4.5-fold [[krisciunas1997]]. Meteor observers log the faintest star they can see at every watch [[imoobs]], and 27 years of those logs ship with an old software package [[metfnsdata]]. We conjectured that the logs would show the cycle. A test fixed in advance, run once and unchecked, did not pass.",
+ "pitch": [
+  "The night sky has a glow of its own, made high in the atmosphere, and it brightens when the sun is active. Over one sunspot cycle the sky above a mountain observatory changed by more than half a magnitude.",
+  "Meteor observers have logged the faintest star they can see, at fixed sites, through two and a half of those cycles. If their numbers register the sky at all, they should breathe with the sun.",
+  "That makes a clean test of the record itself: a known change, of known timing, at a size that can be estimated. So the prediction was written down before any result was seen: fainter limits at solar minimum, brighter limits at maximum, most of all at the darkest sites.",
+  "It was run within the hour. The answer was no, or not clearly. The effect has the predicted sign and a size that cannot be told from zero, and the darkest sites show no more of it than the brightest."
+ ],
+ "pitch_punch": "The sky’s own glow follows the sunspot cycle. If meteor watchers’ star counts can see the sky change, they should see that. Tested within the hour: they barely do.",
+ "why_now": [
+  "The signal is published. At Mauna Kea from 1985 to 1996 the yearly average sky brightness in visual light ranged from 21.287 to 21.906 magnitudes per square arcsecond, a span of 0.6, and the airglow part varied by a factor of about 4.5 over the cycle [[krisciunas1997]].",
+  "The record was in hand: rate tables for 27 years between 1984 and 2011, with limiting magnitude, observer and site in every row [[metfnsdata]], and the daily solar radio flux bundled in a small software package [[spaceweatherpkg]]. The observers’ instructions require the limit to be found by star counts and logged through each watch [[imoobs]].",
+  "The test was fixed in advance. For one observer at one site, on moon-poor nights, regress the limit on the 81-day mean solar flux with a linear year term. Pass if the coefficient is negative with a 95 percent interval that excludes zero, and more negative at dark sites than at bright ones.",
+  "The result, run once by the AI drafter and checked by nobody: 59,914 count periods, 480 observers, 742 observer-site pairs. The coefficient was −0.024 magnitudes per 100 flux units, with an interval of −0.053 to +0.005. Dark pairs gave −0.034 (−0.092 to +0.011) and bright pairs −0.046 (−0.108 to +0.013). The pass mark was not met.",
+  "What that bounds: the solar flux ranged from 68 to 240 units across these observations. The largest effect the interval allows is about 0.09 magnitudes in the naked-eye limit between solar minimum and maximum.",
+  "No test of the solar cycle in naked-eye limiting magnitudes was found in one search. A model that maps naked-eye star visibility is reported to include a solar-activity term in the natural sky brightness [[visibilitymaps2000]], and later photometry is reported to find changes in the natural sky that do not follow the solar flux [[grauer2021]]. Both seen as excerpts."
+ ],
+ "why_punch": "A known 0.6-magnitude swing in the sky, 27 years of human eyes, and a test written down first. Result: an effect of the right sign that cannot be told from zero.",
+ "experiment": [
+  "Day 0: done. The pre-set test on the 1984 to 2011 tables was run once and did not pass.",
+  "Days 1 to 3: repeat it on the organisation’s complete files through 2025, which add one more solar cycle and the rise of the next, with true moon and sun heights.",
+  "Days 4 to 7: find out why. Count the share of reports at round values such as 6.0 and 6.5, which would point to habit. Check whether the star-count method stops responding at the faint end. Take the best-documented dark sites alone.",
+  "Days 8 to 14: if the record still does not show the cycle, publish that as a limit on what such records can show. If it does, turn the size of the effect into a sensitivity and use it to scale any trend in light pollution."
+ ],
+ "exp_punch": "Already run once: not passed. Next, repeat on the complete files through 2025 and check whether observers simply write down the value they expect.",
+ "breakthrough": [
+  "A measured sensitivity for the longest naked-eye record of the night sky: how much a human limit moves when the sky is known to have changed.",
+  "A reason to trust, or to discount, any light-pollution trend read from that record.",
+  "A first look at airglow’s solar cycle through thousands of human eyes."
+ ],
+ "risks": [
+  "The cheapest death has already happened once. The record did not show a change the sky is known to make.",
+  "The control may be wrong, not the record. The 0.6-magnitude swing was measured on a mountain in mid-ocean. At the inland, partly light-polluted sites meteor observers use, airglow is expected to be a smaller share of the sky and the swing smaller.",
+  "The eye may not follow the sky closely. How far the naked-eye limit moves for each magnitude of sky brightness is the drafter’s unchecked expectation of a few tenths; if it is nearer one tenth, the test had little power.",
+  "Habit. An observer may write the value expected for a familiar site. The test did not look for this.",
+  "The tables are an old and incomplete copy, the moon filter is a calendar approximation, and nobody has re-run the script.",
+  "One test, run once. The dark-site group has 69 observers, and its interval is wide enough to hide a real effect of 0.09 magnitudes.",
+  "It is a control for another idea in this sprint and not a discovery. Its value lies in what it says about whether the naked-eye record can register real changes in the sky."
+ ],
+ "open": "that the naked-eye limiting magnitudes reported by visual meteor observers fall and rise with the solar cycle is a conjecture that one pre-set test did not support: the coefficient had the predicted sign and an interval that includes zero. It is claim <span class=\"mono\">I50-C</span> in the public ledger. The test numbers were computed once by the AI drafter and checked by nobody; they are claim <span class=\"mono\">I50-D1</span>, unverified, with the script and its output published beside the idea file. That nobody has tested the solar cycle in naked-eye limiting magnitudes is claim <span class=\"mono\">I50-N</span>, true only to our knowledge after one search. <b>The first person to confirm or refute any of these gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: it already has, once. The record did not show a change the sky is known to make.",
+ "rejected": [
+  "Five candidates were sketched this hour, three of them about making AI better at research. None reached an upside of 4, so nothing cleared the bar. The winner was chosen because its first test could be run at once. The others were dropped as follows.",
+  "Time of day in open brain-imaging archives: do the behavioural logs of hundreds of shared experiments show people slower or less accurate at certain hours? The second survivor. One archive shared about 604 datasets from 20,989 participants in 2021 [[openneuro2021]]. Whether scan times survive anonymisation was not checked, and the tasks differ too much to pool easily. About 14 of 20.",
+  "An atlas of real research data that a sandboxed AI agent can reach through package registries alone. This hour’s test ran that way. It is infrastructure, upside 3, and published benchmarks go the other way: one disables networking so that solved problems do not become retrieval exercises [[postdocbench2026]].",
+  "Predict which research ideas survive being carried out, from released before-and-after review scores. Taken: the drop in scores after execution has been measured and is larger for AI-written ideas than for experts’ [[si2025gap]].",
+  "Compare frozen copies of living scientific databases with today’s versions to catch silent revisions. Taken in pieces: one 2026 study compares an archived 2019 copy of a fireball catalogue with the current one, field by field [[cneos2026]]."
+ ],
+ "score_note": "Upside 3: a control and a calibration, not a discovery. Novelty 3: the solar cycle in sky brightness is textbook; looking for it in naked-eye limits was not found. Data speed 5: the test ran within the hour. Solo fit 5: public files and a short script. The total reaches 16 but upside is below 4, so the idea is below the bar. The first test did not pass; no score in this rubric records that.",
+ "cost": "A laptop and public files. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 50: yearly average sky brightness from 21.287 to 21.906 is a span of about 0.6 magnitudes",
+   "expr": "21.906 - 21.287",
+   "lo": 0.55,
+   "hi": 0.65
+  },
+  {
+   "label": "Idea 50: an upper bound of 0.053 per 100 flux units over a range of 68 to 240 units is about 0.09 magnitudes",
+   "expr": "0.053 * (240 - 68) / 100",
+   "lo": 0.085,
+   "hi": 0.095
+  }
+ ],
+ "card_cites": [
+  "krisciunas1997",
+  "imoobs",
+  "metfnsdata"
+ ],
+ "cites": {
+  "krisciunas1997": {
+   "chip": "Krisciunas ’97",
+   "who": "Krisciunas (1997)",
+   "what": "Night-sky brightness measured at Mauna Kea from September 1985 to August 1996, spread over a whole sunspot cycle. Yearly averages in the visual band ranged from 21.287 to 21.906 magnitudes per square arcsecond, and after correction to the zenith the airglow component varied by a factor of about 4.5 over the cycle.",
+   "src": "‘Optical Night-Sky Brightness at Mauna Kea over the Course of a Complete Sunspot Cycle’, arXiv:astro-ph/9706111",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "imoobs": {
+   "chip": "IMO observing page",
+   "who": "An international organisation of meteor observers (page undated)",
+   "what": "Instructions for visual meteor observers. An observer must record the limiting magnitude and any change to it, defined as the faintest star near the zenith visible to the naked eye and found by counting stars in predefined fields, at the start of a watch and every 30 to 45 minutes. The page calls it a quantity specific to the observer and says other observers at the same site will often get different values.",
+   "src": "International Meteor Organization, ‘The Observation’, visual observation of major showers",
+   "kind": "press",
+   "read": "page"
+  },
+  "metfnsdata": {
+   "chip": "MetFns tables",
+   "who": "The author of an R package for visual meteor data (2014 and 2018)",
+   "what": "Version 1.0 of the package ships yearly rate tables from the Visual Meteor Database for 27 years between 1984 and 2011, with 2003 absent; each row has an observer code, a site code, a date, a limiting magnitude and meteor counts. Version 3.2.2 ships one table for 2015. The tables were loaded and analysed once by the AI drafter.",
+   "src": "MetFns, ‘Analysis of Visual Meteor Data’, GitHub mirror cran/MetFns, tags 1.0 (27 September 2014) and 3.2.2 (13 October 2018)",
+   "kind": "repo",
+   "read": "page"
+  },
+  "spaceweatherpkg": {
+   "chip": "spaceweather package",
+   "who": "The author of a Python package of space-weather indices (version 0.4.2)",
+   "what": "A package that bundles daily geomagnetic and solar indices from 1957, including the observed 10.7 cm solar radio flux and its 81-day mean. The bundled file was loaded once by the AI drafter without a network update; its yearly means ran from 69 to 213 flux units between 1984 and 2011.",
+   "src": "spaceweather 0.4.2, Python Package Index",
+   "kind": "repo",
+   "read": "page"
+  },
+  "visibilitymaps2000": {
+   "chip": "visibility maps ’00",
+   "who": "Authors not captured (2000)",
+   "what": "Maps naked-eye star visibility and limiting magnitude from satellite data. Its model of the natural sky brightness includes a term that follows the solar cycle, citing a good correlation between sky brightness and the 10.7 cm solar radio flux. Seen only as a search-engine excerpt.",
+   "src": "‘Naked eye star visibility and limiting magnitude mapped from DMSP-OLS satellite data’, arXiv:astro-ph/0011310",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "grauer2021": {
+   "chip": "Grauer ’21",
+   "who": "Grauer and Grauer (2021)",
+   "what": "Time-series photometry of broadband night-sky brightness at five sites during a deep solar minimum. It reports significant brightness variations that do not involve corresponding changes in the 10.7 cm solar flux. Seen only as a search-engine excerpt.",
+   "src": "‘Linking solar minimum, space weather, and night sky brightness’, Scientific Reports 11, 23893 (2021), doi:10.1038/s41598-021-02365-1",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "openneuro2021": {
+   "chip": "OpenNeuro ’21",
+   "who": "Authors not captured (2021)",
+   "what": "Describes an open archive of brain-imaging data organised under a common standard and released by default into the public domain. As of 9 October 2021 it held about 604 datasets from 20,989 participants. The part read does not say whether acquisition times are removed or shifted.",
+   "src": "eLife 10, e71774 (2021), PubMed Central PMC8550750 (title not captured)",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "postdocbench2026": {
+   "chip": "postdoc-level benchmark ’26",
+   "who": "Authors not captured (2026)",
+   "what": "A benchmark of natural-science problems for AI agents. Its runs use containers with networking disabled and every package pre-installed, on the grounds that internet access would turn problems with published solutions into retrieval exercises. Seen only as a search-engine excerpt.",
+   "src": "‘Benchmarking LLM abilities on postdoc-level natural science problems’, arXiv:2611.24321",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "si2025gap": {
+   "chip": "Si ’25, execution gap",
+   "who": "Si, Hashimoto and Yang (2025)",
+   "what": "Experts carried out research ideas written by a language model and by other experts, and the finished projects were reviewed blind. Review scores of the model’s ideas fell significantly more after execution than those of the experts’ ideas, on every metric. Seen only as a search-engine excerpt.",
+   "src": "‘The Ideation-Execution Gap: Execution Outcomes of LLM-Generated versus Human Research Ideas’, arXiv:2506.20803",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "cneos2026": {
+   "chip": "fireball catalogue ’26",
+   "who": "Authors not captured (2026)",
+   "what": "Compares the current output of a fireball catalogue with an independently archived copy covering 1988 to October 2019, field by field for 691 matched events, to measure how values were revised. Seen only as a search-engine excerpt.",
+   "src": "‘Calibration of CNEOS Fireball Velocities and the Robustness of Nominally Hyperbolic Events’, arXiv:2609.06745",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I50-C",
+   "Idea 50 conjecture: naked-eye limiting magnitudes reported by visual meteor observers fall and rise with the solar cycle",
+   "EST",
+   "one pre-set test, run once by the AI drafter, did not support it; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I50-N",
+   "No test of the solar cycle in naked-eye limiting magnitudes was found",
+   "NOVEL",
+   "prior-art web search 2026-12-19 (AI, 1 standard query, 1 page read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I50-E",
+   "Idea 50 scores: upside 3, novelty 3, data speed 5, solo fit 5; total 16, below the sprint's bar because upside is under 4",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I50-D1",
+   "Positive-control test, 1984 to 2011, moon-poor nights, one observer at one site: 59,914 count periods, 480 observers, 742 pairs; coefficient -0.024 magnitudes per 100 units of 81-day mean solar radio flux (95 percent interval -0.053 to +0.005); dark pairs -0.034 (-0.092 to +0.011); bright pairs -0.046 (-0.108 to +0.013); flux range 68 to 240; pre-set pass mark not met",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-050-solar-cycle-test.py, printed output beside it), with the prediction written in the script before it was run; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I50-X1",
+   "Assumptions that the naked-eye limit moves by a few tenths of a magnitude per magnitude of sky brightness, and that airglow is a smaller share of the sky at meteor observers' sites than at a mid-ocean mountain",
+   "EST",
+   "none; the AI drafter's expectation, not checked",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I50-N1",
+   "Sums only: 21.906 - 21.287 is 0.619; 0.053 x 172 / 100 is 0.091",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I50-S1",
+   "Yearly average visual sky brightness at Mauna Kea ranged from 21.287 to 21.906 magnitudes per square arcsecond over 1985 to 1996; the airglow component varied about 4.5-fold (arXiv:astro-ph/9706111)",
+   "CITE",
+   "arXiv abstract page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I50-S2",
+   "Visual meteor observers must record a limiting magnitude found by star counts (organisation's instructions); 27 years of rate tables ship with an R package (GitHub mirror cran/MetFns); a Python package bundles the daily solar radio flux from 1957 (spaceweather 0.4.2)",
+   "REPORTED",
+   "one page fetched and two packages loaded once by an automated reader; no person opened them",
+   "REPORTED"
+  ],
+  [
+   "I50-S3",
+   "An open brain-imaging archive held about 604 datasets from 20,989 participants in October 2021 (eLife 10, e71774)",
+   "CITE",
+   "PubMed Central page fetched once by an automated reader (stored copy, first 100,000 characters); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I50-S4",
+   "A naked-eye visibility model with a solar-cycle term (arXiv:astro-ph/0011310); natural sky variations not tied to solar flux (doi:10.1038/s41598-021-02365-1)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I50-S5",
+   "Prior art for rejected candidates: a benchmark with networking disabled (arXiv:2611.24321); scores of AI-written ideas fall more after execution (arXiv:2506.20803); an archived catalogue copy compared with the current one (arXiv:2609.06745)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

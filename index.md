@@ -4,7 +4,7 @@ An Open Dossier · **Ideas-001**
 
 *Irfan Ali-Khan — Independent Researcher*
 
-**One idea an hour, for 72 hours. All of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture that nobody has tried, labelled OPEN-UNVERIFIED. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
+**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49 and 50 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
 
 ## Avenues
 
@@ -41,6 +41,7 @@ An Open Dossier · **Ideas-001**
 | Idea 46 · Dim stars | A thousand meteor cameras measure how dim the stars are, every night. They file the answer under calibration. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | roman2025, gmnreport2025, gmnflux2022 |
 | Idea 47 · Taken for granted | Every instrument’s code is full of numbers somebody typed in because they could not be measured. Each one is a sensor nobody named. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | rtklibcode, pyartcode, rmscode, bevis1992 |
 | Idea 48 · Every photo is a light reading | Every phone photo of a wild plant records how bright it was where the plant grew. Nobody reads that number. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | tichy2023, shadeindex, inatforum2022 |
+| Idea 50 · The solar cycle, seen by eye | The sky’s own glow follows the sunspot cycle. If meteor watchers’ star counts can see the sky change, they should see that. Tested within the hour: they barely do. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | krisciunas1997, imoobs, metfnsdata |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | A currency rule is a claim about how people will behave. People can be asked. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half | The literature records what worked. The corridor remembers what did not. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -186,8 +187,11 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 49: 9.6 percent a year held for 27 years is about a twelvefold brightening
 - [PASS] Idea 49: 7,650 of 42,539 site-nights is about 18 percent
 - [PASS] Idea 49: 25 of 48 totals is about 52 percent
+- [PASS] Idea 50 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 50: yearly average sky brightness from 21.287 to 21.906 is a span of about 0.6 magnitudes
+- [PASS] Idea 50: an upper bound of 0.053 per 100 flux units over a range of 68 to 240 units is about 0.09 magnitudes
 
-**TOTAL: 122 checks · 122 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 125 checks · 125 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -197,7 +201,7 @@ The earlier dossiers in this series were desk research: surveys, error budgets a
 
 So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.
 
-The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Nothing here has been tried, and most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
+The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49 and 50 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
 
 *An idea without a first measurement does not make the list.*
 
@@ -213,9 +217,9 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 49 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 50 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
-> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal that nobody has tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
+> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49 and 50 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -707,6 +711,16 @@ Meteor watchers have written down the faintest star they could see, at every wat
 
 Visual meteor observers must log the faintest star they can see, found by counting stars in set fields, throughout every watch [IMO observing page]. By a research centre’s account, a citizen-science study found the night sky brightening by about 9.6 percent a year from 2011 to 2022 while satellites saw a slight fall [GFZ press ’23]. An old software package ships 27 years of the meteor reports [MetFns tables]; a first look at them, unchecked, found trends between −0.17 and +0.03 magnitudes per decade, depending on the controls. We conjecture that the full record is expected to test the brightening at dark sites.
 
+### Idea 50 — The solar cycle, seen by eye: a positive control for the naked-eye sky record, run and not passed
+
+The sky’s own glow follows the sunspot cycle. If meteor watchers’ star counts can see the sky change, they should see that. Tested within the hour: they barely do.
+
+`16 of 20 · below the bar on upside · untested: claims I50-C, I50-N, I50-E · chapter idea-050.html`
+
+**The case in one paragraph, with sources**
+
+Above a mountain observatory the yearly average night-sky brightness ranged over 0.6 magnitudes per square arcsecond across one sunspot cycle, the airglow part changing 4.5-fold [Krisciunas ’97]. Meteor observers log the faintest star they can see at every watch [IMO observing page], and 27 years of those logs ship with an old software package [MetFns tables]. We conjectured that the logs would show the cycle. A test fixed in advance, run once and unchecked, did not pass.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -998,3 +1012,5 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **GFZ press ’23** — A research centre’s press office (January 2023). A news item on a 2023 study in Science. It reports 51,351 naked-eye observations from 19,262 locations between 2011 and 2022, a rise in sky brightness of about 9.6 percent a year overall, 6.5 percent in Europe and 10.4 percent in North America, and satellite measurements at the same locations falling by 0.3 and 0.8 percent a year. Most participants were in North America and Europe. *GFZ German Research Centre for Geosciences, news item on ‘Citizen scientists report global rapid reductions in the visibility of stars from 2011 to 2022’, Science (2023), doi:10.1126/science.abq7781*
 
 - **MetFns tables** — The author of an R package for visual meteor data (2014 and 2018). Version 1.0 of the package ships yearly rate tables from the Visual Meteor Database for 27 years between 1984 and 2011, with 2003 absent; each row has an observer code, a site code, a date, a limiting magnitude and meteor counts. Version 3.2.2 ships one table for 2015. The tables were loaded and analysed once by the AI drafter. *MetFns, ‘Analysis of Visual Meteor Data’, GitHub mirror cran/MetFns, tags 1.0 (27 September 2014) and 3.2.2 (13 October 2018)*
+
+- **Krisciunas ’97** — Krisciunas (1997). Night-sky brightness measured at Mauna Kea from September 1985 to August 1996, spread over a whole sunspot cycle. Yearly averages in the visual band ranged from 21.287 to 21.906 magnitudes per square arcsecond, and after correction to the zenith the airglow component varied by a factor of about 4.5 over the cycle. *‘Optical Night-Sky Brightness at Mauna Kea over the Course of a Complete Sunspot Cycle’, arXiv:astro-ph/9706111*

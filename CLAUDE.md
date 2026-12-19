@@ -143,7 +143,7 @@ verification script, and its claim ledger all live here.
   Never hand-edit those outputs; edit the JSON or the script. `render_edition.js` discovers idea editions by file name.
   Read `tools/README.md` before adding an idea.
 - **Open claims.** Every idea is the dossier's own conjecture: `I<n>-C` (feasibility) and `I<n>-E` (scores) are
-  OPEN-UNVERIFIED, `I<n>-N` (novelty) is TO-OUR-KNOWLEDGE. `G2` (all scores are AI judgments) and `G3` (nothing tried,
+  OPEN-UNVERIFIED, `I<n>-N` (novelty) is TO-OUR-KNOWLEDGE. `G2` (all scores are AI judgments) and `G3` (only the ideas with a `tried` field have had a first look, run once by the AI drafter and unchecked; nothing else tried,
   no referee pass) are OPEN-UNVERIFIED. Source rows `I<n>-S*` say exactly how each source was read.
 - **Labels in this dossier.** Preprints whose abstract page an automated reader fetched are CITE/VERIFIED with that
   verifier text. Seller, press-office, agency and self-published pages are REPORTED. Anything seen only as a

@@ -371,6 +371,18 @@
    ]
   },
   {
+   "name": "Idea 50 · The solar cycle, seen by eye",
+   "thesis": "The sky’s own glow follows the sunspot cycle. If meteor watchers’ star counts can see the sky change, they should see that. Tested within the hour: they barely do. Untested conjecture, scored 16 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "krisciunas1997",
+    "imoobs",
+    "metfnsdata"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1307,6 +1319,24 @@
     "expr": "25 / 48 * 100",
     "lo": 51.5,
     "hi": 52.5
+   },
+   {
+    "label": "Idea 50 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20",
+    "expr": "3 + 3 + 5 + 5",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 50: yearly average sky brightness from 21.287 to 21.906 is a span of about 0.6 magnitudes",
+    "expr": "21.906 - 21.287",
+    "lo": 0.55,
+    "hi": 0.65
+   },
+   {
+    "label": "Idea 50: an upper bound of 0.053 per 100 flux units over a range of 68 to 240 units is about 0.09 magnitudes",
+    "expr": "0.053 * (240 - 68) / 100",
+    "lo": 0.085,
+    "hi": 0.095
    }
   ]
  }
