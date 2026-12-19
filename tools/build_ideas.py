@@ -131,46 +131,64 @@ def cites_json(cites):
 
 
 # ---------------------------------------------------------------- idea chapter pages
+def bar_word(d):
+    """How the idea stands against the sprint's bar (16 of 20 with an upside of at least 4)."""
+    if d["total"] >= 16 and d["scores"]["upside"] >= 4:
+        return "cleared the bar"
+    if d["total"] >= 16:
+        return "below the bar on upside"
+    return "below the bar"
+
+
+# Per-page CSS for idea chapters (the skin injects this slot inside its <style>): the hook under the
+# kicker is set large, and a section's one-line punch sits directly under its heading.
+IDEA_CSS = """
+  .kicker + .punch{font-style:normal;font-weight:600;font-size:27px;line-height:1.25;border-left-width:6px;padding:8px 0 8px 18px;margin:10px 0 30px;max-width:32ch}
+  .kicker:first-child{margin-top:26px}
+  h2 + .punch{margin-top:10px}
+  @media(max-width:560px){.kicker + .punch{font-size:22px}}
+"""
+
+
 def idea_source(d, ideas):
     c = d["cites"]
     P = lambda t: "<p>" + chips(t, c) + "</p>"
     punch = lambda t: '<p class="punch">' + t + "</p>"
     b = []
-    b.append('<p class="abstract"><b>Idea %d of the 72-hour idea sprint — %s. Proposed %s. Working draft, produced by an '
-             'AI system and not yet reviewed by the author.</b> %s This page states the idea, why it may be timely, a first '
-             'experiment expected to return real data within about two weeks, what would make it matter and what would kill it. '
-             'The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have '
-             'published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the '
-             'drafter’s judgments, not measurements. No hostile review has been run on this page.</p>'
-             % (d["n"], d["field"].lower(), d["slot"], d["thesis"].replace(" Scored %d of 20 by the AI drafter." % d["total"], "")))
     b.append('<div class="kicker teal">IDEA %d · %s</div>' % (d["n"], d["field"].upper()))
-    b.append('<h2><span class="num">01</span>THE IDEA</h2>')
-    b += [P(t) for t in d["pitch"]]
     b.append(punch(d["pitch_punch"]))
+    b.append('<p class="abstract"><b>Idea %d · %d of 20 · %s.</b> %s <b>Untested: nothing on this page has been tried.</b> '
+             'Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>'
+             % (d["n"], d["total"], bar_word(d),
+                d["thesis"].replace(" Scored %d of 20 by the AI drafter." % d["total"], "")))
+    b.append('<h2><span class="num">01</span>THE BET</h2>')
+    b += [P(t) for t in d["pitch"]]
     b.append('<h2><span class="num">02</span>WHY NOW</h2>')
+    b.append(punch(d["why_punch"]))
     b += [P(t) for t in d["why_now"]]
     if d.get("reported"):
         b.append('<div class="reported">\n<span class="tag">REPORTED</span><b>Non-independent source:</b> '
                  + chips(d["reported"], c) + "\n</div>")
-    b.append(punch(d["why_punch"]))
-    b.append('<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>')
-    b.append("<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>")
-    b += [P(t) for t in d["experiment"]]
+    b.append('<h2><span class="num">03</span>THE FIRST TWO WEEKS</h2>')
     b.append(punch(d["exp_punch"]))
-    b.append('<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>')
+    b.append("<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>")
+    b += [P(t) for t in d["experiment"]]
+    b.append('<h2><span class="num">04</span>IF IT WORKS</h2>')
     b += [P(t) for t in d["breakthrough"]]
+    b.append('<h2><span class="num">05</span>HOW IT DIES</h2>')
+    b.append(punch(d["risk_punch"]))
     b += [P(t) for t in d["risks"]]
     b.append('<div class="openclaim">\n<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> ' + d["open"] + "\n</div>")
-    b.append(punch(d["risk_punch"]))
-    n = 5
+    n = 6
     if d.get("rejected"):
-        b.append('<h2><span class="num">%02d</span>WHAT WAS REJECTED ON THE WAY</h2>' % n)
+        b.append('<h2><span class="num">%02d</span>WHAT LOST THIS HOUR</h2>' % n)
         b += [P(t) for t in d["rejected"]]
-        b.append(punch("The rejected ideas are kept on the page, because they explain the choice."
-                       if len(d["rejected"]) > 1 else
-                       "The rejected idea is kept on the page, because it explains the choice."))
         n += 1
-    b.append('<h2><span class="num">%02d</span>THE SCORE, AND THE COST</h2>' % n)
+    b.append('<h2><span class="num">%02d</span>THE FINE PRINT</h2>' % n)
+    b.append("<p>Idea %d of the 72-hour idea sprint, in %s, proposed %s. This page is a working draft produced by an AI "
+             "system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. "
+             "What other people have published is cited; what only a seller or a press office says is marked REPORTED. "
+             "No hostile review has been run on this page.</p>" % (d["n"], d["field"].lower(), d["slot"]))
     b.append("<p>The drafter scored this idea <b>%s</b>. These are judgments by the AI system that wrote the page, claim "
              '<span class="mono">I%d-E</span> in the ledger, and the author has not signed them. %s</p>'
              % (score_line(d), d["n"], d["score_note"]))
@@ -186,10 +204,10 @@ def idea_source(d, ideas):
             '\n  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · %s</span>\n</footer>\n'
             % (d["n"], prev_l, next_l, AI_NOTE))
     return ("<!--edition\neyebrow: An Open Dossier · <b>Ideas-001</b> · Idea %d\ntitle: %s\nbyline: %s\nactive: lineage.html\n-->\n"
-            "<!--slot:body-->\n%s\n<!--/slot:body-->\n<!--slot:cites-->\n"
+            "<!--slot:body-->\n%s\n<!--/slot:body-->\n<!--slot:head_extra-->\n%s<!--/slot:head_extra-->\n<!--slot:cites-->\n"
             "<!-- GENERATED by tools/build_ideas.py from ideas/idea-%03d.json. Edit the JSON, not this file. -->\n"
             '<script type="application/json" id="cites-data">\n%s\n</script>\n<!--/slot:cites-->\n<!--slot:foot-->\n\n%s\n<!--/slot:foot-->\n'
-            % (d["n"], d["name"], BYLINE, "\n\n".join(b), d["n"], cites_json(c), foot))
+            % (d["n"], d["name"], BYLINE, "\n\n".join(b), IDEA_CSS, d["n"], cites_json(c), foot))
 
 
 # ---------------------------------------------------------------- Chapter 1: the list
@@ -239,16 +257,18 @@ def index_source(ideas):
     b.append('<h2><span class="num">03</span>THE IDEAS SO FAR</h2>')
     b.append("<p>There are %d so far, in the order they were proposed. The cards at the top of the page show the same ideas "
              "ranked by total score. Each idea has its own chapter page with the full argument and its sources.</p>" % n)
+    b.append('<div class="openclaim">\n<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> every idea below is a '
+             'proposal that nobody has tried. For each one, feasibility, novelty and scores are separate claims in the public '
+             'ledger, named on the idea’s own line: <span class="mono">C</span> for feasibility, <span class="mono">N</span> '
+             'for novelty, <span class="mono">E</span> for the scores. <b>The first person to confirm or refute one of them '
+             'gets named credit in the next version.</b>\n</div>')
     for d in ideas:
         b.append("<h3>Idea %d — %s</h3>" % (d["n"], d["name"]))
-        b.append("<p>" + chips(d["summary"], allc) + "</p>")
-        b.append('<p><span class="mono">%s · proposed %s · scores: %s · full chapter: %s</span></p>'
-                 % (d["field"], d["slot"], score_line(d), page(d)))
-        b.append('<div class="openclaim">\n<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> Idea %d is a proposal '
-                 'that nobody has tried. Its feasibility is claim <span class="mono">I%d-C</span> in the public ledger, its '
-                 'novelty claim <span class="mono">I%d-N</span> and its scores claim <span class="mono">I%d-E</span>. <b>The '
-                 'first person to confirm or refute one of them gets named credit in the next version.</b>\n</div>'
-                 % (d["n"], d["n"], d["n"], d["n"]))
+        b.append("<p><b>" + d["pitch_punch"] + "</b> " + chips(d["summary"], allc) + "</p>")
+        sc = d["scores"]
+        b.append('<p><span class="mono">%d of 20 · %s · untested: claims I%d-C, I%d-N, I%d-E · upside %d, novelty %d, '
+                 'data speed %d, solo fit %d · full chapter: %s</span></p>'
+                 % (d["total"], bar_word(d), d["n"], d["n"], d["n"], sc["upside"], sc["novelty"], sc["data"], sc["solo"], page(d)))
     b.append('<p class="punch">Every entry above is a bet. The first experiment is how each one gets settled.</p>')
     b.append('<h2><span class="num">04</span>HOW FAR TO TRUST THIS</h2>')
     b.append("<p>Not far yet. Every idea was researched and written by an AI system inside one hour. Its sources were fetched "

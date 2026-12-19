@@ -328,6 +328,10 @@
   .row .nums{flex:0 0 auto;color:var(--ink2)}
   .tally{margin-top:10px;padding-top:10px;border-top:2px solid var(--ink);font-weight:600}
   @media(max-width:560px){.row{flex-wrap:wrap}.row .nums{width:100%;padding-left:46px}}
+  .kicker + .punch{font-style:normal;font-weight:600;font-size:27px;line-height:1.25;border-left-width:6px;padding:8px 0 8px 18px;margin:10px 0 30px;max-width:32ch}
+  .kicker:first-child{margin-top:26px}
+  h2 + .punch{margin-top:10px}
+  @media(max-width:560px){.kicker + .punch{font-size:22px}}
   /* Chrome width is UNIVERSAL and skin-owned: this rule is injected AFTER the head_extra slot so no
      edition's head_extra can widen the nav/provenance/eyebrow chrome (an edition may set its own
      .wrap body width, but the chrome stays identical on every page -> no cross-edition shift). */
@@ -356,11 +360,13 @@
   </div>
 </header>
 <div class="wrap">
-  <p class="abstract"><b>Idea 9 of the 72-hour idea sprint — ai for research, quantum physics. Proposed Thursday 17 December 2026, 19:00 PT. Working draft, produced by an AI system and not yet reviewed by the author.</b> Conjecture: among the experiments that physicists proposed in print between 1995 and 2015 and that nobody has reported performing, a few are now cheap enough for one person, because the equipment they needed can be rented by the shot or bought as commodity parts. A machine-built ledger of such proposals, checked against two answer keys, is expected to find at least one, and that one can then be run. This page states the idea, why it may be timely, a first experiment expected to return real data within about two weeks, what would make it matter and what would kill it. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the drafter’s judgments, not measurements. No hostile review has been run on this page.</p>
+  <div class="kicker teal">IDEA 9 · AI FOR RESEARCH, QUANTUM PHYSICS</div>
 
-<div class="kicker teal">IDEA 9 · AI FOR RESEARCH, QUANTUM PHYSICS</div>
+<p class="punch">These are ideas that already passed peer review. They are waiting only for someone to notice the price dropped.</p>
 
-<h2><span class="num">01</span>THE IDEA</h2>
+<p class="abstract"><b>Idea 9 · 16 of 20 · cleared the bar.</b> Conjecture: among the experiments that physicists proposed in print between 1995 and 2015 and that nobody has reported performing, a few are now cheap enough for one person, because the equipment they needed can be rented by the shot or bought as commodity parts. A machine-built ledger of such proposals, checked against two answer keys, is expected to find at least one, and that one can then be run. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+
+<h2><span class="num">01</span>THE BET</h2>
 
 <p>Every year physicists publish papers whose whole point is: here is an experiment someone should do. Some get done within months. Others wait decades. Many are never done, and the reason is often not that the physics was wrong but that the equipment was out of reach at the time.</p>
 
@@ -368,9 +374,9 @@
 
 <p>A language model can. For each proposal it reads the papers that cite it and sorts them: someone reports doing it; someone says it still has not been done; or nobody says anything. The proposals in the last two piles, priced at today’s costs, are a list of experiments whose physics a referee has already approved. The first experiment of this idea is to build that list for one subfield and then perform one entry.</p>
 
-<p class="punch">These are ideas that already passed peer review. They are waiting only for someone to notice the price dropped.</p>
-
 <h2><span class="num">02</span>WHY NOW</h2>
+
+<p class="punch">A proposal can wait twenty years for the technology, and nobody tells it when the technology arrives.</p>
 
 <p>Idea generation by machine has a quality problem, and this sprint has it too: its own scores are uncalibrated guesses. Proposals mined from the literature come with something a fresh machine-made idea lacks, which is that a physicist thought the experiment worth proposing and a referee agreed. Mining what already exists has been done at scale for open problems in mathematics: one system was run on about 3,800 open problems drawn from papers and solved about 200 <button class="cite" data-c="zamecnik2026">Zámečník ’26</button>, and a collection of 12,151 open-problem records has been assembled <button class="cite" data-c="yao2026">Yao ’26</button>. For experiments, the nearest things found were an agent that forms new quantum-optics ideas and designs for them, with no laboratory run reported <button class="cite" data-c="arlt2025">Arlt ’25</button>, and a hand-made list of unverified theoretical hypotheses from 2011 <button class="cite" data-c="dzhunushaliev2011">Dzhunushaliev ’11</button>.</p>
 
@@ -382,11 +388,11 @@
 <span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by sellers and providers, and seen only as search-engine excerpts.</b> The per-task and per-shot prices for rented quantum processors come from Amazon’s pricing page. The statement that citation links are open data with a free access key comes from OpenAlex’s own documentation. Neither page was opened in full this hour, prices change, and a free tier can be withdrawn. The ordinary reading, that the pages mean what they say today, is all this chapter relies on.
 </div>
 
-<p class="punch">A proposal can wait twenty years for the technology, and nobody tells it when the technology arrives.</p>
+<h2><span class="num">03</span>THE FIRST TWO WEEKS</h2>
 
-<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>
+<p class="punch">Week one produces the ledger and its error rate. Week two produces a measurement.</p>
 
-<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>
+<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
 <p>Days 1 to 3: collect quantum-physics preprints from 1995 to 2015 whose abstracts propose an experiment. How many there are is not known; counting them is the first result.</p>
 
@@ -396,13 +402,15 @@
 
 <p>Days 10 to 14: price the surviving entries at today’s costs, choose one that can be done for a few hundred dollars on a rented processor or a tabletop, and run it. Publish the ledger, both validation scores, and the data.</p>
 
-<p class="punch">Week one produces the ledger and its error rate. Week two produces a measurement.</p>
-
-<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>
+<h2><span class="num">04</span>IF IT WORKS</h2>
 
 <p>The result that would matter is a refereed proposal, unperformed for a decade or more, carried out by one person in days for the price of a dinner. One clear case would show that the literature holds a reserve of vetted experiments made feasible by falling costs, and that a machine can find them.</p>
 
 <p>The ledger then becomes a standing source of ideas with a property this sprint’s own ideas lack: each entry’s physics was checked by people before the machine touched it. The error rate measured in week one says how far to trust the rest.</p>
+
+<h2><span class="num">05</span>HOW IT DIES</h2>
+
+<p class="punch">The cheapest way this dies: the market was efficient, and nothing good was left on the table.</p>
 
 <p>The obvious objection may simply be right: anything both cheap and interesting has been done, and what remains unperformed is dull, superseded or still impossible. The thirty-item hand check is where this shows up.</p>
 
@@ -418,9 +426,7 @@
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that a ledger of unperformed experimental proposals can be built from public data in about a week, that its filing can be validated to a useful error rate, and that at least one entry can be performed by one person within the second week, is a conjecture: nothing has been collected or run. It is claim <span class="mono">I9-C</span> in the public ledger. That no machine-built catalogue of unperformed experimental proposals exists is claim <span class="mono">I9-N</span>, true only to our knowledge after three searches over two hours. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<p class="punch">The cheapest way this dies: the market was efficient, and nothing good was left on the table.</p>
-
-<h2><span class="num">05</span>WHAT WAS REJECTED ON THE WAY</h2>
+<h2><span class="num">06</span>WHAT LOST THIS HOUR</h2>
 
 <p>This idea was the runner-up of the previous hour, set aside then because it had no answer key. It returns with two. Four other candidates were sketched this hour and dropped as follows.</p>
 
@@ -432,9 +438,9 @@
 
 <p>A search for holes in the reference tables of optical constants, followed by measuring one. Honest and quick, since the main open database lists 3,135 records on 605 materials in a machine-readable form <button class="cite" data-c="polyanskiy2024">Polyanskiy ’24</button>, but a filled table entry is a small result. It lost on upside, at about 15 of 20.</p>
 
-<p class="punch">The rejected ideas are kept on the page, because they explain the choice.</p>
+<h2><span class="num">07</span>THE FINE PRINT</h2>
 
-<h2><span class="num">06</span>THE SCORE, AND THE COST</h2>
+<p>Idea 9 of the 72-hour idea sprint, in ai for research, quantum physics, proposed Thursday 17 December 2026, 19:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
 
 <p>The drafter scored this idea <b>upside 4, novelty 3, data speed 4, solo fit 5; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I9-E</span> in the ledger, and the author has not signed them. Upside 4: one clear case would open a reserve of human-vetted experiments, and the ledger would keep producing. Novelty 3: mining the literature for open problems is established in mathematics; the experimental version was not found on three searches, and language-model novelty judgments are unreliable. Data speed 4: the ledger and its error rate arrive in a week, the measurement depends on what the ledger holds. Solo fit 5: open data, a laptop, model usage, and at most a few hundred dollars of rented hardware.</p>
 

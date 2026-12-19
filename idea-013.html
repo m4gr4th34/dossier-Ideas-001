@@ -328,6 +328,10 @@
   .row .nums{flex:0 0 auto;color:var(--ink2)}
   .tally{margin-top:10px;padding-top:10px;border-top:2px solid var(--ink);font-weight:600}
   @media(max-width:560px){.row{flex-wrap:wrap}.row .nums{width:100%;padding-left:46px}}
+  .kicker + .punch{font-style:normal;font-weight:600;font-size:27px;line-height:1.25;border-left-width:6px;padding:8px 0 8px 18px;margin:10px 0 30px;max-width:32ch}
+  .kicker:first-child{margin-top:26px}
+  h2 + .punch{margin-top:10px}
+  @media(max-width:560px){.kicker + .punch{font-size:22px}}
   /* Chrome width is UNIVERSAL and skin-owned: this rule is injected AFTER the head_extra slot so no
      edition's head_extra can widen the nav/provenance/eyebrow chrome (an edition may set its own
      .wrap body width, but the chrome stays identical on every page -> no cross-edition shift). */
@@ -356,11 +360,13 @@
   </div>
 </header>
 <div class="wrap">
-  <p class="abstract"><b>Idea 13 of the 72-hour idea sprint — ai for research, tabletop physics. Proposed Thursday 17 December 2026, 23:00 PT. Working draft, produced by an AI system and not yet reviewed by the author.</b> Conjecture: a language model that states sealed numerical predictions for simple tabletop experiments, and is then shown the measured results of thirty of them, is expected to become better calibrated about the next ones than the same model shown no results. The experiments are fluid and soft-matter measurements made with household materials and a phone camera, about three a day. This page states the idea, why it may be timely, a first experiment expected to return real data within about two weeks, what would make it matter and what would kill it. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the drafter’s judgments, not measurements. No hostile review has been run on this page.</p>
+  <div class="kicker teal">IDEA 13 · AI FOR RESEARCH, TABLETOP PHYSICS</div>
 
-<div class="kicker teal">IDEA 13 · AI FOR RESEARCH, TABLETOP PHYSICS</div>
+<p class="punch">Ten real experiments a week, each one a lesson the model cannot have memorised.</p>
 
-<h2><span class="num">01</span>THE IDEA</h2>
+<p class="abstract"><b>Idea 13 · 17 of 20 · cleared the bar.</b> Conjecture: a language model that states sealed numerical predictions for simple tabletop experiments, and is then shown the measured results of thirty of them, is expected to become better calibrated about the next ones than the same model shown no results. The experiments are fluid and soft-matter measurements made with household materials and a phone camera, about three a day. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+
+<h2><span class="num">01</span>THE BET</h2>
 
 <p>A good experimentalist knows roughly how an experiment will come out and, more usefully, knows how sure to be. Language models have the first skill in part and, on the evidence so far, almost none of the second.</p>
 
@@ -368,9 +374,9 @@
 
 <p>Thirty rounds in ten days. At the end there is a plain answer to a plain question: does a model shown real results get better at saying how sure it is, compared with the same model kept in the dark?</p>
 
-<p class="punch">Ten real experiments a week, each one a lesson the model cannot have memorised.</p>
-
 <h2><span class="num">02</span>WHY NOW</h2>
+
+<p class="punch">The benchmarks say models do not know what they do not know. Nobody found has checked whether experience fixes it.</p>
 
 <p>The weakness is measured. On 405 prediction tasks drawn from recent experiments in physics, biology and chemistry, models scored 14 to 26 percent and human experts about 20; the difference was in calibration, where the experts’ accuracy rose with their confidence and the models’ did not <button class="cite" data-c="sehwag2026">Sehwag ’26</button>. That benchmark looks backwards at published results. It cannot say whether a model improves when it is given feedback.</p>
 
@@ -378,11 +384,11 @@
 
 <p>The gap between them is small and cheap to fill: predictions sealed before the run, real outcomes, feedback, and a score for calibration. Soft-matter physics is a good place to do it because the apparatus is a kitchen, the instrument is a phone, and the outcomes are not easy to guess from first principles. A search this hour found no test of whether real experimental feedback improves a model’s calibration; that is true only to our knowledge.</p>
 
-<p class="punch">The benchmarks say models do not know what they do not know. Nobody found has checked whether experience fixes it.</p>
+<h2><span class="num">03</span>THE FIRST TWO WEEKS</h2>
 
-<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>
+<p class="punch">The first measurement is possible on the afternoon the protocol is written.</p>
 
-<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>
+<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
 <p>Days 1 to 2: choose one family of experiments and write the protocol that turns a phone video into numbers. Check the protocol on two cases with known answers.</p>
 
@@ -392,13 +398,15 @@
 
 <p>Days 13 to 14: compare the two: how often the truth fell inside the stated range, and how wide the ranges were. Then five experiments from a second family, to see whether anything carried over. Publish the videos, the numbers and the sealed predictions.</p>
 
-<p class="punch">The first measurement is possible on the afternoon the protocol is written.</p>
-
-<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>
+<h2><span class="num">04</span>IF IT WORKS</h2>
 
 <p>The result that would matter is a model whose stated ranges come to hold about as often as it says they will, after thirty real results, without those ranges simply ballooning, and with some of the gain carrying to a second family of experiments. That would be evidence that the missing experimental sense can be taught by cheap, real feedback, and a recipe anyone could repeat in another corner of physics.</p>
 
 <p>The opposite result is worth as much. If thirty real outcomes do not improve the model’s sense of its own reliability, the problem is not a shortage of feedback, and loops of this kind will not fix it. Either way the author ends with what he said was missing: a stream of experimental data, in his own hands.</p>
+
+<h2><span class="num">05</span>HOW IT DIES</h2>
+
+<p class="punch">The cheapest way this dies: the model just learns to say I am not sure about everything.</p>
 
 <p>The model may already be well calibrated on physics this simple, leaving nothing to improve. The first few sealed predictions will show this within days.</p>
 
@@ -416,9 +424,7 @@
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that a model’s calibration on tabletop fluid and soft-matter experiments is expected to improve after it is shown about thirty real results, compared with the same model shown none, is a conjecture: no experiment has been run. It is claim <span class="mono">I13-C</span> in the public ledger. That no test of whether real experimental feedback improves a model’s calibration exists is claim <span class="mono">I13-N</span>, true only to our knowledge after two searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<p class="punch">The cheapest way this dies: the model just learns to say I am not sure about everything.</p>
-
-<h2><span class="num">05</span>WHAT WAS REJECTED ON THE WAY</h2>
+<h2><span class="num">06</span>WHAT LOST THIS HOUR</h2>
 
 <p>Five candidates were sketched this hour. The other four were dropped as follows.</p>
 
@@ -430,9 +436,9 @@
 
 <p>Measuring rainfall at home from the fading of a satellite downlink. Taken: estimating rain rate from the attenuation of satellite signals is an established technique with its own survey literature <button class="cite" data-c="giannetti2021">Giannetti ’21</button>.</p>
 
-<p class="punch">The rejected ideas are kept on the page, because they explain the choice.</p>
+<h2><span class="num">07</span>THE FINE PRINT</h2>
 
-<h2><span class="num">06</span>THE SCORE, AND THE COST</h2>
+<p>Idea 13 of the 72-hour idea sprint, in ai for research, tabletop physics, proposed Thursday 17 December 2026, 23:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
 
 <p>The drafter scored this idea <b>upside 4, novelty 3, data speed 5, solo fit 5; total 17 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I13-E</span> in the ledger, and the author has not signed them. Upside 4: a clean answer to whether experience can teach a model experimental judgment, with a recipe others could repeat. Novelty 3: retrospective prediction benchmarks and a robotic fluid loop exist; sealed predictions with feedback and a calibration score were not found, on two searches. Language-model novelty judgments are unreliable. Data speed 5: the first result is a matter of days. Solo fit 5: a kitchen, a phone, and an author who is an experimental physicist.</p>
 

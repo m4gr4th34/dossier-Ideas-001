@@ -328,6 +328,10 @@
   .row .nums{flex:0 0 auto;color:var(--ink2)}
   .tally{margin-top:10px;padding-top:10px;border-top:2px solid var(--ink);font-weight:600}
   @media(max-width:560px){.row{flex-wrap:wrap}.row .nums{width:100%;padding-left:46px}}
+  .kicker + .punch{font-style:normal;font-weight:600;font-size:27px;line-height:1.25;border-left-width:6px;padding:8px 0 8px 18px;margin:10px 0 30px;max-width:32ch}
+  .kicker:first-child{margin-top:26px}
+  h2 + .punch{margin-top:10px}
+  @media(max-width:560px){.kicker + .punch{font-size:22px}}
   /* Chrome width is UNIVERSAL and skin-owned: this rule is injected AFTER the head_extra slot so no
      edition's head_extra can widen the nav/provenance/eyebrow chrome (an edition may set its own
      .wrap body width, but the chrome stays identical on every page -> no cross-edition shift). */
@@ -356,11 +360,13 @@
   </div>
 </header>
 <div class="wrap">
-  <p class="abstract"><b>Idea 27 of the 72-hour idea sprint — ai for research, automated checking of research code. Proposed Friday 18 December 2026, 13:00 PT. Working draft, produced by an AI system and not yet reviewed by the author.</b> Conjecture: the numerical libraries that science runs on keep a public record of every bug they fix, including the ones that silently returned wrong numbers. Nothing tells the researchers whose published analysis called the faulty function. We conjecture that an AI agent can read those fixes, find the public research code that was exposed, and, where the code still runs, re-run it with the old and the corrected library to see whether a published number moves. This page states the idea, why it may be timely, a first experiment expected to return real data within about two weeks, what would make it matter and what would kill it. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the drafter’s judgments, not measurements. No hostile review has been run on this page.</p>
+  <div class="kicker teal">IDEA 27 · AI FOR RESEARCH, AUTOMATED CHECKING OF RESEARCH CODE</div>
 
-<div class="kicker teal">IDEA 27 · AI FOR RESEARCH, AUTOMATED CHECKING OF RESEARCH CODE</div>
+<p class="punch">The bug is public, the fix is public and the research code is public. Only the letter to the authors is missing.</p>
 
-<h2><span class="num">01</span>THE IDEA</h2>
+<p class="abstract"><b>Idea 27 · 16 of 20 · cleared the bar.</b> Conjecture: the numerical libraries that science runs on keep a public record of every bug they fix, including the ones that silently returned wrong numbers. Nothing tells the researchers whose published analysis called the faulty function. We conjecture that an AI agent can read those fixes, find the public research code that was exposed, and, where the code still runs, re-run it with the old and the corrected library to see whether a published number moves. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+
+<h2><span class="num">01</span>THE BET</h2>
 
 <p>Scientific code stands on shared libraries for linear algebra, statistics, fitting and coordinates. Those libraries are maintained in the open. When a maintainer fixes a function that was quietly returning a wrong number, the fix is recorded, with the versions affected and often the exact input that triggers it.</p>
 
@@ -368,9 +374,9 @@
 
 <p>An agent can close the gap. Read the fix. Work out which calls trigger the fault. Search public research code for those calls. Where a project still runs, execute it twice, with the faulty library and the corrected one, and compare the outputs. If a published figure moves, that is a recall notice with evidence attached.</p>
 
-<p class="punch">The bug is public, the fix is public and the research code is public. Only the letter to the authors is missing.</p>
-
 <h2><span class="num">02</span>WHY NOW</h2>
+
+<p class="punch">Of 1,132 affected modules, 49 had been told. That was the software. Nobody has counted the papers.</p>
 
 <p>The raw material is catalogued. A study of five numerical libraries, among them the two most used in scientific Python, identified and examined 269 numerical bugs <button class="cite" data-c="numbugs2017">numerical bug study ’17</button>. A survey of astronomy alone lists 3,432 public software packages tied to the research literature <button class="cite" data-c="astrosoftware2025">astronomy software survey ’25</button>.</p>
 
@@ -378,11 +384,11 @@
 
 <p>The last step is the hard one and is done by hand today. In the best-known case, two researchers went through ten papers said to be affected by a faulty script and found that six were not, while four could be, depending on which operating system the authors had used. They note that no auditing process exists to check whether a paper’s findings depend on something since found invalid <button class="cite" data-c="fuschneider2020">Fu, Schneider ’20</button>. On two searches, nothing was found that carries known library bugs through to re-run published results. That is true only to our knowledge.</p>
 
-<p class="punch">Of 1,132 affected modules, 49 had been told. That was the software. Nobody has counted the papers.</p>
+<h2><span class="num">03</span>THE FIRST TWO WEEKS</h2>
 
-<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>
+<p class="punch">Twenty known bugs, a few thousand research projects, ten double runs: does any published number move?</p>
 
-<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>
+<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
 <p>Days 1 to 3: from the public change records of two or three numerical libraries, pick 20 fixed bugs that silently returned wrong numbers. For each, write down the affected versions and the smallest input that triggers it.</p>
 
@@ -392,13 +398,15 @@
 
 <p>Days 13 to 14: publish the method and the counts. Publish a project’s name only where a difference was reproduced, and only after its authors have been told; telling them is the author’s decision.</p>
 
-<p class="punch">Twenty known bugs, a few thousand research projects, ten double runs: does any published number move?</p>
-
-<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>
+<h2><span class="num">04</span>IF IT WORKS</h2>
 
 <p>If re-runs show published numbers that change when a known bug is removed, this is expected to be the first standing mechanism for telling scientists that a result of theirs rests on a fault the library has already admitted. A count of how often that happens would be new.</p>
 
 <p>For AI it is a source of something scarce: real, maintainer-confirmed cases of silently wrong scientific code, with the trigger and the size of the effect. That is expected to be better training and test material for an AI code reviewer than invented bugs.</p>
+
+<h2><span class="num">05</span>HOW IT DIES</h2>
+
+<p class="punch">The cheapest way this dies: every exposed project either no longer runs or gives the same answer to ten digits.</p>
 
 <p>Exposure is not effect. Calling a function that had a bug does not mean hitting the faulty path. In the one case studied by hand, six of ten papers turned out not to be affected <button class="cite" data-c="fuschneider2020">Fu, Schneider ’20</button>.</p>
 
@@ -416,9 +424,7 @@
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that an AI agent can trace maintainer-confirmed wrong-answer bugs in numerical libraries to public research code and reproduce a change in a published result is a conjecture: nothing has been run. It is claim <span class="mono">I27-C</span> in the public ledger. That nobody has carried such bugs through to re-run published results is claim <span class="mono">I27-N</span>, true only to our knowledge after two searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<p class="punch">The cheapest way this dies: every exposed project either no longer runs or gives the same answer to ten digits.</p>
-
-<h2><span class="num">05</span>WHAT WAS REJECTED ON THE WAY</h2>
+<h2><span class="num">06</span>WHAT LOST THIS HOUR</h2>
 
 <p>Eight candidates were sketched this hour, five of them about making AI better at research. This one cleared the sprint’s bar, with the lowest total that does. The others were dropped as follows.</p>
 
@@ -436,9 +442,9 @@
 
 <p>Reading local wildlife from the DNA caught in a home air filter. Taken or crowded: a national survey has used airborne DNA from an air-quality network <button class="cite" data-c="tournayre">Tournayre et al.</button>, and home ventilation filters have been studied as samplers <button class="cite" data-c="hvacthesis">HVAC filter thesis</button>.</p>
 
-<p class="punch">The rejected ideas are kept on the page, because they explain the choice.</p>
+<h2><span class="num">07</span>THE FINE PRINT</h2>
 
-<h2><span class="num">06</span>THE SCORE, AND THE COST</h2>
+<p>Idea 27 of the 72-hour idea sprint, in ai for research, automated checking of research code, proposed Friday 18 December 2026, 13:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
 
 <p>The drafter scored this idea <b>upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I27-E</span> in the ledger, and the author has not signed them. Upside 4: reproduced changes in published numbers, traced to bugs the libraries have already admitted, and a standing way to notify authors. Novelty 3: tracing bugs to downstream software has been done; carrying it to re-run published results was not found on two searches. Data speed 5: bug records and research code are public and a double run takes hours. Solo fit 4: a laptop job, but getting other people’s research code to run is slow work, and any notice to authors needs care.</p>
 

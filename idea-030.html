@@ -328,6 +328,10 @@
   .row .nums{flex:0 0 auto;color:var(--ink2)}
   .tally{margin-top:10px;padding-top:10px;border-top:2px solid var(--ink);font-weight:600}
   @media(max-width:560px){.row{flex-wrap:wrap}.row .nums{width:100%;padding-left:46px}}
+  .kicker + .punch{font-style:normal;font-weight:600;font-size:27px;line-height:1.25;border-left-width:6px;padding:8px 0 8px 18px;margin:10px 0 30px;max-width:32ch}
+  .kicker:first-child{margin-top:26px}
+  h2 + .punch{margin-top:10px}
+  @media(max-width:560px){.kicker + .punch{font-size:22px}}
   /* Chrome width is UNIVERSAL and skin-owned: this rule is injected AFTER the head_extra slot so no
      edition's head_extra can widen the nav/provenance/eyebrow chrome (an edition may set its own
      .wrap body width, but the chrome stays identical on every page -> no cross-edition shift). */
@@ -356,11 +360,13 @@
   </div>
 </header>
 <div class="wrap">
-  <p class="abstract"><b>Idea 30 of the 72-hour idea sprint — upper-atmosphere optics; space-debris pollution; low-cost instruments. Proposed Friday 18 December 2026, 16:00 PT. Working draft, produced by an AI system and not yet reviewed by the author.</b> The bet, untested: at dusk, lithium atoms ninety kilometres up glow red in the last sunlight, and that glow was once tracked with simple twilight instruments. Lithium is now the signature metal of burning spacecraft. We conjecture that a 3D-printed amateur spectrograph and a hobby camera are expected to see the lithium line at twilight, and that a scatter of them could watch for the clouds that falling rockets leave. Scored 15 of 20 by the AI drafter, one point below the sprint’s bar. This page states the idea, why it may be timely, a first experiment expected to return real data within about two weeks, what would make it matter and what would kill it. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the drafter’s judgments, not measurements. No hostile review has been run on this page.</p>
+  <div class="kicker teal">IDEA 30 · UPPER-ATMOSPHERE OPTICS; SPACE-DEBRIS POLLUTION; LOW-COST INSTRUMENTS</div>
 
-<div class="kicker teal">IDEA 30 · UPPER-ATMOSPHERE OPTICS; SPACE-DEBRIS POLLUTION; LOW-COST INSTRUMENTS</div>
+<p class="punch">The sky has a lithium line. Rockets are adding to it. One laser is watching.</p>
 
-<h2><span class="num">01</span>THE IDEA</h2>
+<p class="abstract"><b>Idea 30 · 15 of 20 · below the bar.</b> The bet, untested: at dusk, lithium atoms ninety kilometres up glow red in the last sunlight, and that glow was once tracked with simple twilight instruments. Lithium is now the signature metal of burning spacecraft. We conjecture that a 3D-printed amateur spectrograph and a hobby camera are expected to see the lithium line at twilight, and that a scatter of them could watch for the clouds that falling rockets leave. Scored 15 of 20 by the AI drafter, one point below the sprint’s bar. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+
+<h2><span class="num">01</span>THE BET</h2>
 
 <p>Every satellite that comes down burns up, and the metal has to go somewhere. Some of it stays as vapour at the edge of space. Lithium is the cleanest marker: batteries and tank alloys are full of it, shooting stars carry almost none.</p>
 
@@ -370,9 +376,9 @@
 
 <p>So: the old measurement, with new amateur hardware, pointed at a new kind of pollution.</p>
 
-<p class="punch">The sky has a lithium line. Rockets are adding to it. One laser is watching.</p>
-
 <h2><span class="num">02</span>WHY NOW</h2>
+
+<p class="punch">About 15 photons per atom per second. The layer is thin, but it is lit by the whole Sun.</p>
 
 <p>The pollution is real and has just been caught. A lidar at Kühlungsborn measured lithium columns mostly between 1 and 5 million atoms per square centimetre from August 2024 to February 2025, and on 20 February 2025 a cloud about ten times denser than usual, traced back to air west of Ireland where a Falcon 9 upper stage was re-entering. Its authors say systematic observations of re-entry metal are still limited <button class="cite" data-c="gerding2026">Gerding ’26</button>. The full paper reports this as the first measurement of upper-atmosphere pollution from re-entering debris <button class="cite" data-c="wing2026">Wing ’26</button>.</p>
 
@@ -388,11 +394,11 @@
 <span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by a magazine, a seller and a project advertisement.</b> The 30 kilograms of lithium in a rocket stage and the 80 grams a day of natural input come from a magazine article about the lidar study; the paper itself could not be opened. The kit’s price and its 0.03 nanometre resolution are the seller’s figures. The history and variability of the natural layer are taken from a university project advertisement that cites the original studies, which were not opened. Ordinary explanation to keep in view: a resolution quoted for sunlight says nothing about how much faint sky light passes a slit ten micrometres wide, and a spectrograph built for the Sun may simply be too slow for this.
 </div>
 
-<p class="punch">About 15 photons per atom per second. The layer is thin, but it is lit by the whole Sun.</p>
+<h2><span class="num">03</span>THE FIRST TWO WEEKS</h2>
 
-<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>
+<p class="punch">A bump that switches off when the shadow reaches ninety kilometres: that is the layer, not the city.</p>
 
-<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>
+<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
 <p>Days 1 to 4: order the optics kit, print the housing or have it printed, and get a monochrome hobby astronomy camera. No telescope: a small lens in front of the slit, pointed at the sky.</p>
 
@@ -402,13 +408,15 @@
 
 <p>Day 14: publish the spectra, the line’s brightness through twilight, and the code, next to the 15 to 75 rayleighs expected.</p>
 
-<p class="punch">A bump that switches off when the shadow reaches ninety kilometres: that is the layer, not the city.</p>
-
-<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>
+<h2><span class="num">04</span>IF IT WORKS</h2>
 
 <p>If the line is there, the lithium layer can be watched with equipment an astronomy club owns. Twenty sites would see twenty patches of sky, twice a day, with no laser. A re-entry plume drifting over any of them would show as a twilight that is several times too bright in lithium.</p>
 
 <p>That would give a first cheap, spread-out record of what burning spacecraft leave in the upper air, at the time the number of re-entries is climbing. It would not replace the lidar, which measures height and absolute density. It would tell the lidar teams, and the modellers, where and when to look.</p>
+
+<h2><span class="num">05</span>HOW IT DIES</h2>
+
+<p class="punch">The cheapest way this dies: sodium flashes, lithium never does.</p>
 
 <p>The twilight sky is bright while the layer is lit. How far the line stands above it was not computed from any source; that is the main unknown, and it may put the line out of reach of a small spectrograph.</p>
 
@@ -430,9 +438,7 @@
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that a 3D-printed amateur spectrograph with a hobby camera can detect the twilight emission of mesospheric lithium at 670.8 nanometres is a conjecture: nothing has been built or pointed at the sky. It is claim <span class="mono">I30-C</span> in the public ledger. That nobody has tried this with amateur equipment, or proposed a passive network for re-entry metal, is claim <span class="mono">I30-N</span>, true only to our knowledge after three searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<p class="punch">The cheapest way this dies: sodium flashes, lithium never does.</p>
-
-<h2><span class="num">05</span>WHAT WAS REJECTED ON THE WAY</h2>
+<h2><span class="num">06</span>WHAT LOST THIS HOUR</h2>
 
 <p>Nothing cleared the sprint’s bar this hour, which is 16 of 20 with an upside of at least 4. This idea has the upside but totals 15. It is published as the best of six candidates, four of them about making AI better at research; none of those four won. The others were dropped as follows.</p>
 
@@ -446,9 +452,9 @@
 
 <p>A foresight exam from a space agency’s public lessons-learned records: given the project, predict the failure. Dropped because the models have read the records, and the archive has already been mined for patterns of failure <button class="cite" data-c="llis2023">LLIS patterns ’23</button>.</p>
 
-<p class="punch">The rejected ideas are kept on the page, because they explain the choice.</p>
+<h2><span class="num">07</span>THE FINE PRINT</h2>
 
-<h2><span class="num">06</span>THE SCORE, AND THE COST</h2>
+<p>Idea 30 of the 72-hour idea sprint, in upper-atmosphere optics; space-debris pollution; low-cost instruments, proposed Friday 18 December 2026, 16:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
 
 <p>The drafter scored this idea <b>upside 4, novelty 3, data speed 4, solo fit 4; total 15 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I30-E</span> in the ledger, and the author has not signed them. Upside 4: a cheap, spread-out monitor for a new kind of pollution, if the line can be seen. Novelty 3: the twilight method is sixty years old and the lithium tracer is the professionals’ idea; the amateur instrument and the network are what was not found. Data speed 4: a two-week build that needs clear twilights. Solo fit 4: the optics is the author’s trade, the upper-atmosphere interpretation is not.</p>
 

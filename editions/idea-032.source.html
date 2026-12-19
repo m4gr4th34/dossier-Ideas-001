@@ -5,11 +5,13 @@ byline: Irfan Ali-Khan — Independent Researcher
 active: lineage.html
 -->
 <!--slot:body-->
-<p class="abstract"><b>Idea 32 of the 72-hour idea sprint — ai for research: reliability of long-running agents; dynamical-systems methods. Proposed Friday 18 December 2026, 18:00 PT. Working draft, produced by an AI system and not yet reviewed by the author.</b> The bet, untested: an AI agent that fails on long tasks behaves like something with a half-life, and a running agent can be copied mid-task in a way no living system can. Copy it, give one copy a nudge that changes nothing in meaning, and count how often the two copies end differently. We conjecture that this flip rate, measured in minutes on short tasks, is expected to track the agent’s failure rate on long ones and to rise in the steps before a failure. Scored 15 of 20 by the AI drafter, below the sprint’s bar. This page states the idea, why it may be timely, a first experiment expected to return real data within about two weeks, what would make it matter and what would kill it. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the drafter’s judgments, not measurements. No hostile review has been run on this page.</p>
-
 <div class="kicker teal">IDEA 32 · AI FOR RESEARCH: RELIABILITY OF LONG-RUNNING AGENTS; DYNAMICAL-SYSTEMS METHODS</div>
 
-<h2><span class="num">01</span>THE IDEA</h2>
+<p class="punch">A lake cannot be copied. An agent can. Kick one copy and watch.</p>
+
+<p class="abstract"><b>Idea 32 · 15 of 20 · below the bar.</b> The bet, untested: an AI agent that fails on long tasks behaves like something with a half-life, and a running agent can be copied mid-task in a way no living system can. Copy it, give one copy a nudge that changes nothing in meaning, and count how often the two copies end differently. We conjecture that this flip rate, measured in minutes on short tasks, is expected to track the agent’s failure rate on long ones and to rise in the steps before a failure. Scored 15 of 20 by the AI drafter, below the sprint’s bar. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+
+<h2><span class="num">01</span>THE BET</h2>
 
 <p>Ecologists measure how close a lake is to collapse by disturbing it slightly and timing the recovery. They get one lake. An AI agent can be forked: same state, same history, two futures. That makes the cleanest sensitivity experiment in any science, and it costs a few cents.</p>
 
@@ -17,9 +19,9 @@ active: lineage.html
 
 <p>If it is, a long evaluation with human baselines could be previewed by a short one with a text editor. And a research agent in the middle of a sixty-hour run could be asked, cheaply, how fragile it is right now.</p>
 
-<p class="punch">A lake cannot be copied. An agent can. Kick one copy and watch.</p>
-
 <h2><span class="num">02</span>WHY NOW</h2>
+
+<p class="punch">Two facts about agents, each well measured. Possibly the same fact.</p>
 
 <p>The half-life picture is under active dispute. A constant failure rate per human-minute was proposed in 2025 <button class="cite" data-c="ord2025">Ord ’25</button>. A November 2026 paper argues that success-versus-length curves alone cannot settle how the failure rate changes inside a task, shows what repeated runs and checkpoint outcomes can identify, and recommends recording whether each run is still correct at checkpoints fixed in advance. It uses survival models and no perturbations <button class="cite" data-c="zhao2026">Zhao ’26</button>.</p>
 
@@ -33,11 +35,11 @@ active: lineage.html
 <span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by the press, seen only as a search-engine excerpt, for a candidate that lost.</b> The statement that home power sensors tracked the May 2024 solar storm across the United States comes from a news graphic citing a sensor company. Ordinary explanation to keep in view: the distortions in a news graphic may be voltage disturbances of any kind, and the company’s data are not public.
 </div>
 
-<p class="punch">Two facts about agents, each well measured. Possibly the same fact.</p>
+<h2><span class="num">03</span>THE FIRST TWO WEEKS</h2>
 
-<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>
+<p class="punch">Three predictions, fixed in advance. Each can simply be wrong.</p>
 
-<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>
+<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
 <p>Days 1 to 3: choose a task family with exact step-by-step answers and adjustable length. Run two open-weight models with fixed seeds, on a local machine or a rented one, and confirm that a rerun is identical.</p>
 
@@ -47,13 +49,15 @@ active: lineage.html
 
 <p>Days 12 to 14: three predictions, written down before the runs. The flip rate tracks the failure rate across models and lengths. The flip rate rises in the steps before a failure. The flip rate on short tasks predicts the half-life on long ones. Publish all three results, including nulls.</p>
 
-<p class="punch">Three predictions, fixed in advance. Each can simply be wrong.</p>
-
-<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>
+<h2><span class="num">04</span>IF IT WORKS</h2>
 
 <p>If the flip rate tracks the failure rate, agent reliability gets a quick test that needs no long tasks and no human baselines, and the half-life gets a mechanism: errors that a nudge can trigger are errors waiting to happen.</p>
 
 <p>If it also rises before failures, a long-running research agent can check its own footing: fork, nudge, compare, and stop for verification where the copies disagree. That is a rule for where to put checkpoints, which today is guesswork.</p>
+
+<h2><span class="num">05</span>HOW IT DIES</h2>
+
+<p class="punch">The cheapest way this dies: the flip rate is the failure rate under another name.</p>
 
 <p>It may be a tautology. A flip rate and a failure rate may be two readings of the same unreliability, in which case the result is true and teaches little.</p>
 
@@ -71,9 +75,7 @@ active: lineage.html
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that the rate at which a meaning-preserving nudge flips a forked agent’s final outcome tracks that agent’s failure rate per step, rises before failures, and predicts its half-life on longer tasks, is a conjecture: nothing has been run. It is claim <span class="mono">I32-C</span> in the public ledger. That no such fork-and-perturb experiment tied to failure rate or horizon exists is claim <span class="mono">I32-N</span>, true only to our knowledge after two searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<p class="punch">The cheapest way this dies: the flip rate is the failure rate under another name.</p>
-
-<h2><span class="num">05</span>WHAT WAS REJECTED ON THE WAY</h2>
+<h2><span class="num">06</span>WHAT LOST THIS HOUR</h2>
 
 <p>Nothing cleared the sprint’s bar this hour, which is 16 of 20 with an upside of at least 4. This idea is published as the best of five candidates, three of them about making AI better at research; it is one of those three. The others were dropped as follows.</p>
 
@@ -85,9 +87,9 @@ active: lineage.html
 
 <p>Earth’s biosignatures in the Moon’s dark side with a 3D-printed spectrograph. A demonstration, not a discovery: oxygen, water and a variable vegetation signal were measured in earthshine in 2001 <button class="cite" data-c="earthshine2002">earthshine ’02</button>.</p>
 
-<p class="punch">The rejected ideas are kept on the page, because they explain the choice.</p>
+<h2><span class="num">07</span>THE FINE PRINT</h2>
 
-<h2><span class="num">06</span>THE SCORE, AND THE COST</h2>
+<p>Idea 32 of the 72-hour idea sprint, in ai for research: reliability of long-running agents; dynamical-systems methods, proposed Friday 18 December 2026, 18:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
 
 <p>The drafter scored this idea <b>upside 3, novelty 3, data speed 5, solo fit 4; total 15 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I32-E</span> in the ledger, and the author has not signed them. Upside 3: a quick reliability test and a rule for placing checkpoints, if it holds; a method result, not a breakthrough. Novelty 3: both halves are published, the join was not found. Data speed 5: runs take minutes and need no hardware beyond a computer. Solo fit 4: the dynamical-systems framing is a physicist’s, the agent tooling is not.</p>
 
@@ -95,6 +97,13 @@ active: lineage.html
 
 <p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
 <!--/slot:body-->
+<!--slot:head_extra-->
+
+  .kicker + .punch{font-style:normal;font-weight:600;font-size:27px;line-height:1.25;border-left-width:6px;padding:8px 0 8px 18px;margin:10px 0 30px;max-width:32ch}
+  .kicker:first-child{margin-top:26px}
+  h2 + .punch{margin-top:10px}
+  @media(max-width:560px){.kicker + .punch{font-size:22px}}
+<!--/slot:head_extra-->
 <!--slot:cites-->
 <!-- GENERATED by tools/build_ideas.py from ideas/idea-032.json. Edit the JSON, not this file. -->
 <script type="application/json" id="cites-data">

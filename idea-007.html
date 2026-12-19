@@ -328,6 +328,10 @@
   .row .nums{flex:0 0 auto;color:var(--ink2)}
   .tally{margin-top:10px;padding-top:10px;border-top:2px solid var(--ink);font-weight:600}
   @media(max-width:560px){.row{flex-wrap:wrap}.row .nums{width:100%;padding-left:46px}}
+  .kicker + .punch{font-style:normal;font-weight:600;font-size:27px;line-height:1.25;border-left-width:6px;padding:8px 0 8px 18px;margin:10px 0 30px;max-width:32ch}
+  .kicker:first-child{margin-top:26px}
+  h2 + .punch{margin-top:10px}
+  @media(max-width:560px){.kicker + .punch{font-size:22px}}
   /* Chrome width is UNIVERSAL and skin-owned: this rule is injected AFTER the head_extra slot so no
      edition's head_extra can widen the nav/provenance/eyebrow chrome (an edition may set its own
      .wrap body width, but the chrome stays identical on every page -> no cross-edition shift). */
@@ -356,11 +360,13 @@
   </div>
 </header>
 <div class="wrap">
-  <p class="abstract"><b>Idea 7 of the 72-hour idea sprint — ai for research, experimental physics. Proposed Thursday 17 December 2026, 17:00 PT. Working draft, produced by an AI system and not yet reviewed by the author.</b> Conjecture: a few hours of structured interviews with experimental physicists about what failed and what nobody writes down, run by an AI interviewer and published with consent, will measurably improve a model’s answers to practical questions in that subfield, tested on an expert whose interview was held out. Scored 15 of 20 by the AI drafter, below the bar this sprint set for itself. This page states the idea, why it may be timely, a first experiment expected to return real data within about two weeks, what would make it matter and what would kill it. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the drafter’s judgments, not measurements. No hostile review has been run on this page.</p>
+  <div class="kicker teal">IDEA 7 · AI FOR RESEARCH, EXPERIMENTAL PHYSICS</div>
 
-<div class="kicker teal">IDEA 7 · AI FOR RESEARCH, EXPERIMENTAL PHYSICS</div>
+<p class="punch">The literature records what worked. The corridor remembers what did not.</p>
 
-<h2><span class="num">01</span>THE IDEA</h2>
+<p class="abstract"><b>Idea 7 · 15 of 20 · below the bar.</b> Conjecture: a few hours of structured interviews with experimental physicists about what failed and what nobody writes down, run by an AI interviewer and published with consent, will measurably improve a model’s answers to practical questions in that subfield, tested on an expert whose interview was held out. Scored 15 of 20 by the AI drafter, below the bar this sprint set for itself. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+
+<h2><span class="num">01</span>THE BET</h2>
 
 <p>Collect what experimentalists know and never publish. An AI interviewer talks for about 45 minutes with each of a handful of working physicists in one subfield, here experimental quantum optics. It asks what they tried that did not work and why, what every newcomer gets wrong, which published recipes do not work as written, and what they check first when a setup misbehaves. Each interviewee edits and approves the transcript, and the approved parts become an open corpus.</p>
 
@@ -368,9 +374,9 @@
 
 <p>This goes at the supply side of better AI ideas. A model that has read every paper still does not know why the obvious experiment was never published.</p>
 
-<p class="punch">The literature records what worked. The corridor remembers what did not.</p>
-
 <h2><span class="num">02</span>WHY NOW</h2>
+
+<p class="punch">Everyone agrees the knowledge is missing. Nobody found has measured what a little of it is worth.</p>
 
 <p>The gap has been named. A position paper on AI scientists lists, among four structural problems, that the models are trained on a corpus that omits the tacit procedural and failure knowledge of laboratory practice, and treats this as a problem of design, not of scale <button class="cite" data-c="bisht2026">Bisht ’26</button>. A separate essay argues that the bias against publishing negative results now matters more because language models inherit it from their training literature <button class="cite" data-c="lee2026">Lee ’26</button>. Both are arguments. Neither reports a measurement.</p>
 
@@ -378,11 +384,11 @@
 
 <p>What was not found is the piece in between: an open corpus of failure and know-how gathered from human experimentalists across laboratories, with a measured effect on a model’s answers.</p>
 
-<p class="punch">Everyone agrees the knowledge is missing. Nobody found has measured what a little of it is worth.</p>
+<h2><span class="num">03</span>THE FIRST TWO WEEKS</h2>
 
-<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>
+<p class="punch">The first transcript exists on day two, and the first score on day twelve.</p>
 
-<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>
+<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
 <p>Days 1 to 2: write the interview guide and the consent text. The author is the first interviewee, which tests the guide and yields the first transcript.</p>
 
@@ -392,13 +398,15 @@
 
 <p>Days 13 to 14: publish the approved corpus, the questions and the two scores.</p>
 
-<p class="punch">The first transcript exists on day two, and the first score on day twelve.</p>
-
-<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>
+<h2><span class="num">04</span>IF IT WORKS</h2>
 
 <p>The result that would matter is a clear, held-out improvement from a few hours of interviews: evidence that unwritten laboratory knowledge is both collectable and useful to a model, with a recipe any subfield could repeat. A clear null would also be informative, since it would mean either that models already have this knowledge or that it does not transfer between laboratories.</p>
 
 <p>There is a practical by-product. The corpus could serve as a feasibility check on the optics ideas this sprint itself proposes.</p>
+
+<h2><span class="num">05</span>HOW IT DIES</h2>
+
+<p class="punch">The likeliest failure is polite: everyone agrees it matters and nobody has time this month.</p>
 
 <p>Experts may not want their failures on the record. Editing rights and anonymity help; some will still decline, and those who agree may tell only the comfortable stories.</p>
 
@@ -414,9 +422,7 @@
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that interviews with a handful of experimentalists can be collected, approved and turned into a held-out test within two weeks, and that the test will show an improvement, is a conjecture: no interview has been held. It is claim <span class="mono">I7-C</span> in the public ledger. That no open, cross-laboratory corpus of human experimental failure knowledge with a measured effect exists is claim <span class="mono">I7-N</span>, true only to our knowledge after a short search. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<p class="punch">The likeliest failure is polite: everyone agrees it matters and nobody has time this month.</p>
-
-<h2><span class="num">05</span>WHAT WAS REJECTED ON THE WAY</h2>
+<h2><span class="num">06</span>WHAT LOST THIS HOUR</h2>
 
 <p>This hour nothing cleared the bar the sprint set for itself, 16 of 20 with an upside of at least 4. Seven candidates were sketched; this one scored highest at 15 and is published with that said plainly. The others were dropped as follows.</p>
 
@@ -432,9 +438,9 @@
 
 <p>A network of amateur telescopes measuring star sizes by photon correlations. The single-pair version is done: two 0.25 m backyard telescopes measured Sirius at about 7 sigma, after 13.55 hours of integration <button class="cite" data-c="mozdzen2025">Mozdzen ’25</button>. A network would be slow and costly to assemble. It lost on data speed.</p>
 
-<p class="punch">The rejected ideas are kept on the page, because they explain the choice.</p>
+<h2><span class="num">07</span>THE FINE PRINT</h2>
 
-<h2><span class="num">06</span>THE SCORE, AND THE COST</h2>
+<p>Idea 7 of the 72-hour idea sprint, in ai for research, experimental physics, proposed Thursday 17 December 2026, 17:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
 
 <p>The drafter scored this idea <b>upside 4, novelty 3, data speed 4, solo fit 4; total 15 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I7-E</span> in the ledger, and the author has not signed them. Upside 4: a measured recipe for collecting knowledge that models lack would generalise to any experimental field. Novelty 3: the need is widely stated and capture tools exist; the open cross-laboratory corpus with a held-out test was not found. Data speed 4: the first transcript is immediate, the rest wait on people. Solo fit 4: the author is himself an experimentalist in the subfield and knows others; nothing needs buying.</p>
 

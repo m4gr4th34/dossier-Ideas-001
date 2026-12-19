@@ -328,6 +328,10 @@
   .row .nums{flex:0 0 auto;color:var(--ink2)}
   .tally{margin-top:10px;padding-top:10px;border-top:2px solid var(--ink);font-weight:600}
   @media(max-width:560px){.row{flex-wrap:wrap}.row .nums{width:100%;padding-left:46px}}
+  .kicker + .punch{font-style:normal;font-weight:600;font-size:27px;line-height:1.25;border-left-width:6px;padding:8px 0 8px 18px;margin:10px 0 30px;max-width:32ch}
+  .kicker:first-child{margin-top:26px}
+  h2 + .punch{margin-top:10px}
+  @media(max-width:560px){.kicker + .punch{font-size:22px}}
   /* Chrome width is UNIVERSAL and skin-owned: this rule is injected AFTER the head_extra slot so no
      edition's head_extra can widen the nav/provenance/eyebrow chrome (an edition may set its own
      .wrap body width, but the chrome stays identical on every page -> no cross-edition shift). */
@@ -356,11 +360,13 @@
   </div>
 </header>
 <div class="wrap">
-  <p class="abstract"><b>Idea 5 of the 72-hour idea sprint — ai for research, astronomy data. Proposed Thursday 17 December 2026, 15:00 PT. Working draft, produced by an AI system and not yet reviewed by the author.</b> Conjecture: a large data release that postdates a model’s training can serve as a blind exam for its scientific judgment. The model writes falsifiable statements about the new data with a probability on each, a script tests them against the archive, and the result is a calibration curve graded by measurements instead of by papers or by other models. This page states the idea, why it may be timely, a first experiment expected to return real data within about two weeks, what would make it matter and what would kill it. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the drafter’s judgments, not measurements. No hostile review has been run on this page.</p>
+  <div class="kicker teal">IDEA 5 · AI FOR RESEARCH, ASTRONOMY DATA</div>
 
-<div class="kicker teal">IDEA 5 · AI FOR RESEARCH, ASTRONOMY DATA</div>
+<p class="punch">Ask the model what the sky will say, then ask the sky.</p>
 
-<h2><span class="num">01</span>THE IDEA</h2>
+<p class="abstract"><b>Idea 5 · 16 of 20 · cleared the bar.</b> Conjecture: a large data release that postdates a model’s training can serve as a blind exam for its scientific judgment. The model writes falsifiable statements about the new data with a probability on each, a script tests them against the archive, and the result is a calibration curve graded by measurements instead of by papers or by other models. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+
+<h2><span class="num">01</span>THE BET</h2>
 
 <p>Use a data release the model has never seen as an exam. A model whose training ended before the release writes falsifiable, quantitative statements about what the new data contains, and puts a probability on each. A script then tests every statement against the archive. Nothing is graded by a paper, a citation count or another model: the data says true or false.</p>
 
@@ -368,9 +374,9 @@
 
 <p>This is aimed at the question of how to make an AI system better at producing ideas. A system that cannot tell its good hypotheses from its bad ones cannot improve by producing more of them.</p>
 
-<p class="punch">Ask the model what the sky will say, then ask the sky.</p>
-
 <h2><span class="num">02</span>WHY NOW</h2>
+
+<p class="punch">Models have been graded on what scientists wrote. Here the grade comes from what the instrument measured.</p>
 
 <p>The weakness is documented. On a benchmark of 405 outcome-prediction tasks drawn from recent studies in physics, biology and chemistry, models scored 14 to 26% and human experts about 20%. The telling result is about confidence: model accuracy stayed near 20% whatever confidence the model stated, while the human experts’ accuracy rose from about 5% to about 80% as their own confidence rose <button class="cite" data-c="sehwag2026">Sehwag ’26</button>. That benchmark grades against results reported in papers, which are the results that authors chose to publish.</p>
 
@@ -380,11 +386,11 @@
 
 <p>The exam paper now exists. The fourth Gaia data release covers 2.8 billion sources from 66 months of observation, with time series for all of them <button class="cite" data-c="gaiadr4">Gaia DR4 ’26</button>, and the mission describes it as roughly 400 TB, forty times its predecessor <button class="cite" data-c="esadr4">ESA DR4 ’26</button>. It became public in December 2026, so a model whose training ended earlier has not seen it.</p>
 
-<p class="punch">Models have been graded on what scientists wrote. Here the grade comes from what the instrument measured.</p>
+<h2><span class="num">03</span>THE FIRST TWO WEEKS</h2>
 
-<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>
+<p class="punch">Two hundred statements and their verdicts by the end of the first week.</p>
 
-<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>
+<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
 <p>Days 1 to 3: build the harness. A model with no web access, whose training ended before the release, writes 200 falsifiable statements about quantities that exist only in the new release, each with a probability and with the archive query that would test it. Fifty of the queries are checked by hand.</p>
 
@@ -394,13 +400,15 @@
 
 <p>Days 11 to 14: publish the labelled set, the curves, and the short list of statements that held although the models rated them unlikely, for astronomers to pick over.</p>
 
-<p class="punch">Two hundred statements and their verdicts by the end of the first week.</p>
-
-<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>
+<h2><span class="num">04</span>IF IT WORKS</h2>
 
 <p>The result that would matter is a calibration curve for AI hypotheses that is graded by measurement, on data no model could have memorised, together with evidence that the labelled outcomes can be used to pick better hypotheses from a pool. If that works once, it works again at every large release, and each one is a new exam that cannot be studied for.</p>
 
 <p>A smaller result would still be worth having: a clean demonstration of how miscalibrated current models are about nature when no paper tells them the answer.</p>
+
+<h2><span class="num">05</span>HOW IT DIES</h2>
+
+<p class="punch">The cheapest way it dies is on day six, if most statements turn out trivially true or untestable.</p>
 
 <p>Leakage from the previous release. Much of the new catalogue restates what the earlier one showed, so a statement can be true because the model remembers the old data. The exam is expected to be informative only for quantities that are new in this release, and only when scored against a baseline that extrapolates from the old one.</p>
 
@@ -416,9 +424,7 @@
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that statements about a new data release can be generated, tested automatically and scored into a meaningful calibration curve within two weeks is a conjecture: no harness has been built and no statement tested. It is claim <span class="mono">I5-C</span> in the public ledger. That nobody has graded model-written hypotheses against a post-training data release with stated probabilities is claim <span class="mono">I5-N</span>, true only to our knowledge after about a dozen web searches in a field that moves weekly. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<p class="punch">The cheapest way it dies is on day six, if most statements turn out trivially true or untestable.</p>
-
-<h2><span class="num">05</span>WHAT WAS REJECTED ON THE WAY</h2>
+<h2><span class="num">06</span>WHAT LOST THIS HOUR</h2>
 
 <p>This idea was the winner of six candidates sketched in the hour, and the other five were dropped after a prior-art check. The check was unkind to the field: every candidate about making AI better at research turned out to be at least partly taken.</p>
 
@@ -436,9 +442,9 @@
 
 <p>Outside the AI theme, using cloud quantum processors as cosmic-ray detectors lost on upside: correlated errors from muons and gamma rays have been measured directly on dedicated chips with muon detectors beside them <button class="cite" data-c="li2024">Li ’24</button>, and a cloud user cannot add those detectors.</p>
 
-<p class="punch">The rejected ideas are kept on the page, because they explain the choice.</p>
+<h2><span class="num">07</span>THE FINE PRINT</h2>
 
-<h2><span class="num">06</span>THE SCORE, AND THE COST</h2>
+<p>Idea 5 of the 72-hour idea sprint, in ai for research, astronomy data, proposed Thursday 17 December 2026, 15:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
 
 <p>The drafter scored this idea <b>upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I5-E</span> in the ledger, and the author has not signed them. Upside 4: a way to grade and then train scientific judgment against measurement would be a tool, and it repeats at every large data release; this is the drafter’s most uncertain score. Novelty 3: a combination of published parts, and the drafter may be overrating it. Data speed 5: the data is public and the test is a query. Solo fit 4: no hardware, but it needs care with archive queries and selection effects from someone who is not an astronomer.</p>
 

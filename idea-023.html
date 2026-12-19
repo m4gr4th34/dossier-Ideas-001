@@ -328,6 +328,10 @@
   .row .nums{flex:0 0 auto;color:var(--ink2)}
   .tally{margin-top:10px;padding-top:10px;border-top:2px solid var(--ink);font-weight:600}
   @media(max-width:560px){.row{flex-wrap:wrap}.row .nums{width:100%;padding-left:46px}}
+  .kicker + .punch{font-style:normal;font-weight:600;font-size:27px;line-height:1.25;border-left-width:6px;padding:8px 0 8px 18px;margin:10px 0 30px;max-width:32ch}
+  .kicker:first-child{margin-top:26px}
+  h2 + .punch{margin-top:10px}
+  @media(max-width:560px){.kicker + .punch{font-size:22px}}
   /* Chrome width is UNIVERSAL and skin-owned: this rule is injected AFTER the head_extra slot so no
      edition's head_extra can widen the nav/provenance/eyebrow chrome (an edition may set its own
      .wrap body width, but the chrome stays identical on every page -> no cross-edition shift). */
@@ -356,11 +360,13 @@
   </div>
 </header>
 <div class="wrap">
-  <p class="abstract"><b>Idea 23 of the 72-hour idea sprint — ai for research, predicting experiments; computational mechanics. Proposed Friday 18 December 2026, 09:00 PT. Working draft, produced by an AI system and not yet reviewed by the author.</b> Conjecture: the blind prediction challenges that engineers run on themselves are a ready-made exam for an AI agent that claims it can foresee an experiment. The packet given to entrants is documented, the truth is a measurement, and a field of human teams is there to be ranked against. We conjecture that an agent given the same packet and open simulation software is expected to produce a rankable entry within two weeks. Scored 15 of 20 by the AI drafter, below the sprint’s bar. This page states the idea, why it may be timely, a first experiment expected to return real data within about two weeks, what would make it matter and what would kill it. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the drafter’s judgments, not measurements. No hostile review has been run on this page.</p>
+  <div class="kicker teal">IDEA 23 · AI FOR RESEARCH, PREDICTING EXPERIMENTS; COMPUTATIONAL MECHANICS</div>
 
-<div class="kicker teal">IDEA 23 · AI FOR RESEARCH, PREDICTING EXPERIMENTS; COMPUTATIONAL MECHANICS</div>
+<p class="punch">Engineers already built the exam and already sat it. The agent only has to turn up.</p>
 
-<h2><span class="num">01</span>THE IDEA</h2>
+<p class="abstract"><b>Idea 23 · 15 of 20 · below the bar.</b> Conjecture: the blind prediction challenges that engineers run on themselves are a ready-made exam for an AI agent that claims it can foresee an experiment. The packet given to entrants is documented, the truth is a measurement, and a field of human teams is there to be ranked against. We conjecture that an agent given the same packet and open simulation software is expected to produce a rankable entry within two weeks. Scored 15 of 20 by the AI drafter, below the sprint’s bar. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+
+<h2><span class="num">01</span>THE BET</h2>
 
 <p>Some corners of engineering keep a humbling ritual. Someone builds a test piece and invites the world’s modelling groups to say what it will do under load. The entrants do not see the result. Then every prediction is laid next to the measurement, in public.</p>
 
@@ -368,9 +374,9 @@
 
 <p>The idea is to hand an agent the same packet the human teams got, give it open simulation software and the same deadline, and seal its answer before it can see the result. Past contests serve as rehearsal. A live one is the real test.</p>
 
-<p class="punch">Engineers already built the exam and already sat it. The agent only has to turn up.</p>
-
 <h2><span class="num">02</span>WHY NOW</h2>
+
+<p class="punch">Few of the human teams gave error bars. An agent that does, and is right, would already stand out.</p>
 
 <p>The contests exist and are well documented. In the third round of one fracture challenge, entrants received tension tests, scans and measurements of the part, and 21 teams sent predictions made with a wide range of methods. Every blind prediction found the right crack path, and teams did better on overall deformation and failure than in earlier rounds <button class="cite" data-c="kramer2019">Kramer ’19</button>.</p>
 
@@ -382,11 +388,11 @@
 <span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by the organisers, not independently checked.</b> The counts of teams per round, the remark that only two teams landed inside the experimental bounds in one comparison, and the plan for further blind challenges come from a conference paper by the laboratory that ran the challenges. Ordinary explanation to keep in view: an organiser’s summary selects its examples, and a search-engine excerpt of a second slide deck from the same laboratory appears to give a different team count for the first round. The plan for further challenges is from 2018; whether any is open now was not checked.
 </div>
 
-<p class="punch">Few of the human teams gave error bars. An agent that does, and is right, would already stand out.</p>
+<h2><span class="num">03</span>THE FIRST TWO WEEKS</h2>
 
-<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>
+<p class="punch">One packet, one sealed answer, one rank in a field of professionals.</p>
 
-<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>
+<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
 <p>Days 1 to 3: a person, not the agent, assembles a clean packet for the first fracture challenge from its published description: the geometry, the material test data and the questions asked. Nothing from the results. Whether the published description is enough to rebuild the packet has not been checked.</p>
 
@@ -396,13 +402,15 @@
 
 <p>Days 11 to 14: score it against the published measurements and rank it among the human teams. Publish the rank, the probe and every file. Then look for a live challenge to enter; entering one is the author’s decision.</p>
 
-<p class="punch">One packet, one sealed answer, one rank in a field of professionals.</p>
-
-<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>
+<h2><span class="num">04</span>IF IT WORKS</h2>
 
 <p>If an agent placed in the top third of a live contest, it would be the first sealed, human-refereed evidence that an AI can foresee a physical experiment it has never seen. That is the skill needed to screen experiment ideas before anyone pays for them.</p>
 
 <p>If it fails, the failure is expected to be itemised. The organisers recorded where human teams went wrong, in calibration, in boundary conditions and in misread questions, so the agent’s errors can be compared with theirs type by type.</p>
+
+<h2><span class="num">05</span>HOW IT DIES</h2>
+
+<p class="punch">The cheapest way this dies: the model already remembers how the steel broke.</p>
 
 <p>Memory. The results of past challenges have been in print for years. The model may know them, and a probe that finds nothing does not prove ignorance. Only a live contest is clean, which is why this scores 4 and not 5 on data speed.</p>
 
@@ -420,9 +428,7 @@
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that an AI agent given the entrants’ packet and open simulation software can produce a rankable entry in an engineering blind prediction challenge is a conjecture: nothing has been run. It is claim <span class="mono">I23-C</span> in the public ledger. That no agent has been entered in such a challenge is claim <span class="mono">I23-N</span>, true only to our knowledge after two searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<p class="punch">The cheapest way this dies: the model already remembers how the steel broke.</p>
-
-<h2><span class="num">05</span>WHAT WAS REJECTED ON THE WAY</h2>
+<h2><span class="num">06</span>WHAT LOST THIS HOUR</h2>
 
 <p>Nothing cleared the sprint’s bar this hour, which is 16 of 20 with an upside of at least 4. This idea is published as the best of eight candidates, seven of them about making AI better at research. The others were dropped as follows.</p>
 
@@ -440,9 +446,9 @@
 
 <p>Measuring how hard AI data centres are really running from free satellite heat images. Taken or crowded: one database already builds independent estimates of data-centre power from satellite imagery and permits <button class="cite" data-c="epoch2026">Epoch AI hub</button>.</p>
 
-<p class="punch">The rejected ideas are kept on the page, because they explain the choice.</p>
+<h2><span class="num">07</span>THE FINE PRINT</h2>
 
-<h2><span class="num">06</span>THE SCORE, AND THE COST</h2>
+<p>Idea 23 of the 72-hour idea sprint, in ai for research, predicting experiments; computational mechanics, proposed Friday 18 December 2026, 09:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
 
 <p>The drafter scored this idea <b>upside 4, novelty 3, data speed 4, solo fit 4; total 15 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I23-E</span> in the ledger, and the author has not signed them. Upside 4: a top-third finish in a live, human-run contest would be the first sealed evidence that an agent can foresee a physical experiment; a rehearsal on a past contest is worth less. Novelty 3: agents that run simulations and benchmarks that score outcome prediction both exist; entering the engineers’ own contests was not found on two searches. Data speed 4: a rank comes back within two weeks, but on a contest whose results are in print, so it is a rehearsal. Solo fit 4: free software and a laptop, but someone must rebuild the packet with care, and fracture simulation is a craft.</p>
 

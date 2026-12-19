@@ -328,6 +328,10 @@
   .row .nums{flex:0 0 auto;color:var(--ink2)}
   .tally{margin-top:10px;padding-top:10px;border-top:2px solid var(--ink);font-weight:600}
   @media(max-width:560px){.row{flex-wrap:wrap}.row .nums{width:100%;padding-left:46px}}
+  .kicker + .punch{font-style:normal;font-weight:600;font-size:27px;line-height:1.25;border-left-width:6px;padding:8px 0 8px 18px;margin:10px 0 30px;max-width:32ch}
+  .kicker:first-child{margin-top:26px}
+  h2 + .punch{margin-top:10px}
+  @media(max-width:560px){.kicker + .punch{font-size:22px}}
   /* Chrome width is UNIVERSAL and skin-owned: this rule is injected AFTER the head_extra slot so no
      edition's head_extra can widen the nav/provenance/eyebrow chrome (an edition may set its own
      .wrap body width, but the chrome stays identical on every page -> no cross-edition shift). */
@@ -356,11 +360,13 @@
   </div>
 </header>
 <div class="wrap">
-  <p class="abstract"><b>Idea 17 of the 72-hour idea sprint — fluid physics, experiment-running agent. Proposed Friday 18 December 2026, 03:00 PT. Working draft, produced by an AI system and not yet reviewed by the author.</b> Conjecture: a dish of oil on a bass shaker, driven by a sound file with seven frequencies and tuned in a closed loop against a camera, is expected to reach wave patterns that tuning by hand has not reached, and we conjecture that the fourteen-fold quasipattern, predicted by theory and found in computer models, is the right first target. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. This page states the idea, why it may be timely, a first experiment expected to return real data within about two weeks, what would make it matter and what would kill it. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the drafter’s judgments, not measurements. No hostile review has been run on this page.</p>
+  <div class="kicker teal">IDEA 17 · FLUID PHYSICS, EXPERIMENT-RUNNING AGENT</div>
 
-<div class="kicker teal">IDEA 17 · FLUID PHYSICS, EXPERIMENT-RUNNING AGENT</div>
+<p class="punch">The drive is a sound file. The detector is a webcam. The search is thirteen settings wide, which is too many for a hand and few enough for a program.</p>
 
-<h2><span class="num">01</span>THE IDEA</h2>
+<p class="abstract"><b>Idea 17 · 15 of 20 · below the bar.</b> Conjecture: a dish of oil on a bass shaker, driven by a sound file with seven frequencies and tuned in a closed loop against a camera, is expected to reach wave patterns that tuning by hand has not reached, and we conjecture that the fourteen-fold quasipattern, predicted by theory and found in computer models, is the right first target. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+
+<h2><span class="num">01</span>THE BET</h2>
 
 <p>A layer of oil on a vibrating plate is one of the oldest experiments in physics and one of the richest. Above a threshold the flat surface gives way to a pattern, and which pattern appears depends on what the vibration is made of. One frequency gives stripes, squares or hexagons. Two frequencies gave experimenters twelve-fold quasipatterns, ordered like a quasicrystal, in the 1990s.</p>
 
@@ -368,9 +374,9 @@
 
 <p>That is a search problem, and a cheap one to automate. A sound file can hold any seven-frequency drive. A camera above the dish and a Fourier transform of each picture give a score for how close the surface is to fourteen-fold order. A program proposes a drive, waits, looks, scores, and proposes again, through the night, with every picture kept.</p>
 
-<p class="punch">The drive is a sound file. The detector is a webcam. The search is thirteen settings wide, which is too many for a hand and few enough for a program.</p>
-
 <h2><span class="num">02</span>WHY NOW</h2>
+
+<p class="punch">The recipe has been in print for twenty years. What it lacked was something patient enough to tune it.</p>
 
 <p>The target is written down. A 2004 paper showed that the pattern can be steered through the harmonic content of the drive <button class="cite" data-c="topaz2004">Topaz ’04</button>; in excerpts of its full text, which were not opened, it conjectures a seven-frequency drive that should favour a fourteen-fold quasipattern and says that none had been observed in experiments at that time. A 2007 paper reported twelve-fold and fourteen-fold quasipatterns in a partial differential equation that imitates the experiment <button class="cite" data-c="rucklidge2007">Rucklidge ’07</button>. A 2009 paper designed drives that give twelve-, fourteen- and twenty-fold approximate quasipatterns in such a model, and found good agreement between prediction and model only very close to threshold <button class="cite" data-c="rucklidge2009">Rucklidge ’09</button>.</p>
 
@@ -382,11 +388,11 @@
 <span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by a seller and the press, seen only as search-engine excerpts.</b> Two of the rejected candidates below rest on such pages: the count of remote laboratories comes from the seller’s own site, and the account of a marketplace where software agents hire people comes from a trade publication. Neither page was opened. Ordinary explanation to keep in view: a seller counts its own catalogue generously, and press accounts of a new marketplace repeat the founders’ numbers.
 </div>
 
-<p class="punch">The recipe has been in print for twenty years. What it lacked was something patient enough to tune it.</p>
+<h2><span class="num">03</span>THE FIRST TWO WEEKS</h2>
 
-<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>
+<p class="punch">Two weeks buys a calibrated rig, a threshold curve, and an honest answer to whether a program can rediscover the 1990s on a kitchen table.</p>
 
-<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>
+<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
 <p>Days 1 to 3: build. A bass shaker of the kind used in the published teaching rig, a small audio amplifier, a computer’s audio output as the signal source, a dish 15 to 20 centimetres across, silicone oil, a camera and ring light above, and a small accelerometer fixed to the dish.</p>
 
@@ -396,13 +402,15 @@
 
 <p>Days 11 to 14: start from the published seven-frequency recipe and let the program tune the thirteen settings for fourteen-fold order just above threshold. Publish every setting and every picture, whatever the surface does.</p>
 
-<p class="punch">Two weeks buys a calibrated rig, a threshold curve, and an honest answer to whether a program can rediscover the 1990s on a kitchen table.</p>
-
-<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>
+<h2><span class="num">04</span>IF IT WORKS</h2>
 
 <p>If the rig shows a clean fourteen-fold quasipattern, that would be a first laboratory sighting of a state that theory predicted and models produced, provided nobody has reported one since the papers read here. That is a result in pattern formation in its own right, found by a program on audio hardware.</p>
 
 <p>The lasting gain may be the rig. It is a physical system with a large space of settings, an inexpensive detector and a literature full of predictions, and it returns data every night. That is the thing this sprint was started for.</p>
+
+<h2><span class="num">05</span>HOW IT DIES</h2>
+
+<p class="punch">The cheapest way this dies: the oil warms by a degree and the window the pattern lives in has moved.</p>
 
 <p>Precision. In an excerpt of a professional study, which was not opened, the drive is held by accelerometer feedback and the cell is kept at constant temperature to a few thousandths of a degree <button class="cite" data-c="forcing2005">forcing-control study ’05</button>. Oil thickens and thins with temperature, so the threshold moves, and the pattern is expected only very close to threshold <button class="cite" data-c="rucklidge2009">Rucklidge ’09</button>. A rig on a table may never sit still enough.</p>
 
@@ -420,9 +428,7 @@
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that a closed-loop rig built from audio parts is expected to reach pattern states that hand-tuning has not, and that the fourteen-fold quasipattern is within its reach, is a conjecture: nothing has been built. It is claim <span class="mono">I17-C</span> in the public ledger. That no closed-loop search of the multi-frequency shaken-fluid experiment exists, and that no laboratory has reported a fourteen-fold quasipattern, is claim <span class="mono">I17-N</span>, true only to our knowledge after three searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<p class="punch">The cheapest way this dies: the oil warms by a degree and the window the pattern lives in has moved.</p>
-
-<h2><span class="num">05</span>WHAT WAS REJECTED ON THE WAY</h2>
+<h2><span class="num">06</span>WHAT LOST THIS HOUR</h2>
 
 <p>Nothing this hour cleared the bar the sprint set for itself, 16 of 20 with an upside of at least 4. Seven candidates were sketched, four of them about making AI better at research. This one had the highest upside and is published at 15 with that said plainly. The others were dropped as follows.</p>
 
@@ -438,9 +444,9 @@
 
 <p>A language model that predicts how accepted values of particle properties will drift. Dropped without a search for rivals: today’s models already know today’s values, so any test on the past would leak.</p>
 
-<p class="punch">The rejected ideas are kept on the page, because they explain the choice.</p>
+<h2><span class="num">07</span>THE FINE PRINT</h2>
 
-<h2><span class="num">06</span>THE SCORE, AND THE COST</h2>
+<p>Idea 17 of the 72-hour idea sprint, in fluid physics, experiment-running agent, proposed Friday 18 December 2026, 03:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
 
 <p>The drafter scored this idea <b>upside 4, novelty 3, data speed 4, solo fit 4; total 15 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I17-E</span> in the ledger, and the author has not signed them. Upside 4: a first laboratory fourteen-fold quasipattern would be a real result, and the rig remains as a nightly source of data. Novelty 3: the target and the recipe are twenty years old and in print; what was not found is a closed-loop search for it or a report that it has been seen. Data speed 4: parts and a build come first, with threshold data expected in the first week. Solo fit 4: a few hundred dollars and bench work, without the temperature and drive control of a professional cell.</p>
 

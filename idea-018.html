@@ -328,6 +328,10 @@
   .row .nums{flex:0 0 auto;color:var(--ink2)}
   .tally{margin-top:10px;padding-top:10px;border-top:2px solid var(--ink);font-weight:600}
   @media(max-width:560px){.row{flex-wrap:wrap}.row .nums{width:100%;padding-left:46px}}
+  .kicker + .punch{font-style:normal;font-weight:600;font-size:27px;line-height:1.25;border-left-width:6px;padding:8px 0 8px 18px;margin:10px 0 30px;max-width:32ch}
+  .kicker:first-child{margin-top:26px}
+  h2 + .punch{margin-top:10px}
+  @media(max-width:560px){.kicker + .punch{font-size:22px}}
   /* Chrome width is UNIVERSAL and skin-owned: this rule is injected AFTER the head_extra slot so no
      edition's head_extra can widen the nav/provenance/eyebrow chrome (an edition may set its own
      .wrap body width, but the chrome stays identical on every page -> no cross-edition shift). */
@@ -356,11 +360,13 @@
   </div>
 </header>
 <div class="wrap">
-  <p class="abstract"><b>Idea 18 of the 72-hour idea sprint — ai for research, replication; geophysics. Proposed Friday 18 December 2026, 04:00 PT. Working draft, produced by an AI system and not yet reviewed by the author.</b> Conjecture: when a published anomaly was found in a public data stream that is still flowing, the cleanest experiment is to freeze the published test and run it only on the data that arrived afterwards. We conjecture that an AI agent can keep a register of such claims, each with the date on which enough new data will exist, and run each test when its date comes. The first target is a 2023 claim that cosmic-ray rates foreshadow earthquakes. This page states the idea, why it may be timely, a first experiment expected to return real data within about two weeks, what would make it matter and what would kill it. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the drafter’s judgments, not measurements. No hostile review has been run on this page.</p>
+  <div class="kicker teal">IDEA 18 · AI FOR RESEARCH, REPLICATION; GEOPHYSICS</div>
 
-<div class="kicker teal">IDEA 18 · AI FOR RESEARCH, REPLICATION; GEOPHYSICS</div>
+<p class="punch">The data stream did not stop when the paper was published. Neither did the experiment.</p>
 
-<h2><span class="num">01</span>THE IDEA</h2>
+<p class="abstract"><b>Idea 18 · 17 of 20 · cleared the bar.</b> Conjecture: when a published anomaly was found in a public data stream that is still flowing, the cleanest experiment is to freeze the published test and run it only on the data that arrived afterwards. We conjecture that an AI agent can keep a register of such claims, each with the date on which enough new data will exist, and run each test when its date comes. The first target is a 2023 claim that cosmic-ray rates foreshadow earthquakes. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+
+<h2><span class="num">01</span>THE BET</h2>
 
 <p>Take a published claim of a statistical pattern in a public, continuing record. Rebuild the authors’ analysis and show that it returns their numbers on their data. Then freeze it, change nothing, and run it only on what the record has added since. No new instrument is needed. The experiment was done by the Earth and the Sun while nobody was looking.</p>
 
@@ -368,9 +374,9 @@
 
 <p>This is work for an agent. Each re-test means reading a paper, rebuilding its pipeline, proving the rebuild against the published figures, freezing it and waiting. A person does this once. A program can keep a register of hundreds of claims, each with its frozen test and the day it comes due.</p>
 
-<p class="punch">The data stream did not stop when the paper was published. Neither did the experiment.</p>
-
 <h2><span class="num">02</span>WHY NOW</h2>
+
+<p class="punch">A six-sigma claim about earthquakes has sat for three years beside a public record that could test it.</p>
 
 <p>The first target is specific and its data are public. The paper compares, in five-day steps, the change in cosmic-ray rate with the summed magnitude of all earthquakes of magnitude 4 and above, taken 15 days later, and counts how often the two move together. It reports more than six standard deviations at the best window and about three and a half at a second station with the settings held fixed <button class="cite" data-c="homola2023">Homola ’23</button>. Its authors say that the settings were tuned, that sensitivity to shifting the steps is not understood, and that solar activity links the monitors to each other; they state that all data are in public databases and say nothing about code. The institute’s press release adds that the correlation does not appear when single locations are analysed <button class="cite" data-c="ifj2023">IFJ PAN press ’23</button>. The neutron-monitor records are, by the database’s own front page, free for non-commercial use <button class="cite" data-c="nmdb2026">NMDB ’26</button>.</p>
 
@@ -382,11 +388,11 @@
 <span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by a data provider and a press office, seen only as search-engine excerpts.</b> That the cosmic-ray monitor records are free for non-commercial use comes from the database’s own front page. That the correlation does not appear in location-specific analyses comes from the institute’s press release. Ordinary explanation to keep in view for the claim itself: with several settings tuned on the same records, and with the Sun driving every cosmic-ray monitor at once, a large apparent significance can arise with no link between cosmic rays and earthquakes. The paper’s authors raise both points themselves.
 </div>
 
-<p class="punch">A six-sigma claim about earthquakes has sat for three years beside a public record that could test it.</p>
+<h2><span class="num">03</span>THE FIRST TWO WEEKS</h2>
 
-<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>
+<p class="punch">In two weeks: one frozen test of one famous claim, and a list of the next twenty with their due dates.</p>
 
-<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>
+<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
 <p>Days 1 to 4: rebuild the published analysis from the public records and recover the paper’s own figures for its own window. If the rebuild cannot reproduce them, stop and publish that.</p>
 
@@ -396,13 +402,15 @@
 
 <p>Days 9 to 14: have the agent start the register. Twenty more published claims that meet the same conditions, each with its data source, whether the method is stated well enough to freeze, and the date its test comes due. Run a second claim if one is already due.</p>
 
-<p class="punch">In two weeks: one frozen test of one famous claim, and a list of the next twenty with their due dates.</p>
-
-<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>
+<h2><span class="num">04</span>IF IT WORKS</h2>
 
 <p>If the correlation appears in the new window at anything like the reported strength, a claim that most seismologists would dismiss has passed a test it could have failed, and that would deserve immediate attention. If it does not, a widely reported discovery has had its first independent test with nothing tuned. Both are real results from real data.</p>
 
 <p>The larger prize is the register. In finance, later data mix two things: the original effect may have been luck, or traders may have removed it. For earthquakes and cosmic rays there are no traders, so the fraction of published anomalies that survive on later data is expected to be a clean measure of how far to trust the next one. And the register returns results on a calendar, with no hardware at all.</p>
+
+<h2><span class="num">05</span>HOW IT DIES</h2>
+
+<p class="punch">The cheapest way this dies: the published numbers cannot be reproduced from the published description.</p>
 
 <p>The rebuild may fail. There is no statement that code is available, the settings were tuned, and the authors say that shifting the five-day steps changes the result in a way they do not understand <button class="cite" data-c="homola2023">Homola ’23</button>. If the original numbers cannot be recovered, there is nothing to extend.</p>
 
@@ -420,9 +428,7 @@
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that an AI agent can rebuild, freeze and re-run published anomaly tests on later data, and that the survival rate is expected to be informative, is a conjecture: nothing has been rebuilt. It is claim <span class="mono">I18-C</span> in the public ledger. That no independent re-test of the cosmic-ray and earthquake claim on later data exists, and no standing programme of such re-tests for the natural sciences, is claim <span class="mono">I18-N</span>, true only to our knowledge after three searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<p class="punch">The cheapest way this dies: the published numbers cannot be reproduced from the published description.</p>
-
-<h2><span class="num">05</span>WHAT WAS REJECTED ON THE WAY</h2>
+<h2><span class="num">06</span>WHAT LOST THIS HOUR</h2>
 
 <p>Six candidates were sketched this hour, four of them about making AI better at research. This one cleared the sprint’s bar. The others were dropped as follows.</p>
 
@@ -436,9 +442,9 @@
 
 <p>A home rig that automates thousands of contacts to map how static charging depends on contact history. A professional group has shown that contact history orders identical samples into a series <button class="cite" data-c="sobarzo2025">Sobarzo ’25</button>. About 15, as a hardware build.</p>
 
-<p class="punch">The rejected ideas are kept on the page, because they explain the choice.</p>
+<h2><span class="num">07</span>THE FINE PRINT</h2>
 
-<h2><span class="num">06</span>THE SCORE, AND THE COST</h2>
+<p>Idea 18 of the 72-hour idea sprint, in ai for research, replication; geophysics, proposed Friday 18 December 2026, 04:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
 
 <p>The drafter scored this idea <b>upside 4, novelty 3, data speed 5, solo fit 5; total 17 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I18-E</span> in the ledger, and the author has not signed them. Upside 4: either a six-sigma earthquake claim survives a test it could fail, or the first clean survival rate for published natural-science anomalies begins to accumulate. Novelty 3: later-data tests are old in finance and reproduction agents are common; the combination with due dates for natural-science records was not found on three searches. Data speed 5: every record is public and the first frozen test is expected within a week. Solo fit 5: a laptop and no purchases.</p>
 

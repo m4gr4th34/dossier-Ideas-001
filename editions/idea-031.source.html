@@ -5,11 +5,13 @@ byline: Irfan Ali-Khan — Independent Researcher
 active: lineage.html
 -->
 <!--slot:body-->
-<p class="abstract"><b>Idea 31 of the 72-hour idea sprint — quantum cryptography; ai for checking research (formal proof). Proposed Friday 18 December 2026, 17:00 PT. Working draft, produced by an AI system and not yet reviewed by the author.</b> The bet, untested: in the last ten weeks, three groups have had a computer check the security proof of a quantum key distribution protocol line by line, one of them written largely by AI agents, and the checks turned up assumptions the published proofs never stated. None of the three is a large-alphabet protocol, the kind that packs many bits into one photon’s arrival time. We conjecture that a physicist who knows that protocol family, working with AI coding agents and a proof assistant, is expected to get a first machine-checked piece of its security proof within two weeks, and a list of what the paper proof left unsaid. This page states the idea, why it may be timely, a first experiment expected to return real data within about two weeks, what would make it matter and what would kill it. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the drafter’s judgments, not measurements. No hostile review has been run on this page.</p>
-
 <div class="kicker teal">IDEA 31 · QUANTUM CRYPTOGRAPHY; AI FOR CHECKING RESEARCH (FORMAL PROOF)</div>
 
-<h2><span class="num">01</span>THE IDEA</h2>
+<p class="punch">Three proofs checked by machine in ten weeks. Each one coughed up an assumption nobody had written down.</p>
+
+<p class="abstract"><b>Idea 31 · 16 of 20 · cleared the bar.</b> The bet, untested: in the last ten weeks, three groups have had a computer check the security proof of a quantum key distribution protocol line by line, one of them written largely by AI agents, and the checks turned up assumptions the published proofs never stated. None of the three is a large-alphabet protocol, the kind that packs many bits into one photon’s arrival time. We conjecture that a physicist who knows that protocol family, working with AI coding agents and a proof assistant, is expected to get a first machine-checked piece of its security proof within two weeks, and a list of what the paper proof left unsaid. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+
+<h2><span class="num">01</span>THE BET</h2>
 
 <p>A proof assistant is a referee that cannot be argued with. Every step compiles or it does not. For a field where the product is a guarantee, that is the right referee.</p>
 
@@ -19,9 +21,9 @@ active: lineage.html
 
 <p>Large-alphabet protocols are the gap. They use the arrival time of a photon to carry several bits, they live in an awkward space between discrete and continuous mathematics, and their strongest proof is ten years old and has never been through a machine. So: take that proof, take the agents, and see which line fails to compile first.</p>
 
-<p class="punch">Three proofs checked by machine in ten weeks. Each one coughed up an assumption nobody had written down.</p>
-
 <h2><span class="num">02</span>WHY NOW</h2>
+
+<p class="punch">The compiler checks the proof. A physicist has to check the statement.</p>
 
 <p>The method has just been shown to work, and to find things. The Lean proof of the textbook protocol was produced by agents built on commercial language models, translating statements from papers under compiler feedback, with people reviewing the statements. Formalising it exposed a hidden condition in a cited postselection theorem and another in a continuity bound, and the pipeline then cut a variance bound from about 5.39 to about 1.6168 bits squared, which reduces the finite-size penalty on the key rate <button class="cite" data-c="benshahar2026">Ben-Shahar ’26</button>.</p>
 
@@ -37,11 +39,11 @@ active: lineage.html
 <span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by a code repository, seen only through another paper’s reference list.</b> A public Lean library for quantum information is named in a search excerpt of a benchmark paper’s references; its page was not opened. The library released with the October proof is named in that paper, but no address for it was found on one search. Ordinary explanation to keep in view: that a library exists says nothing about whether it covers the continuous time and frequency variables this proof needs, and the working code of the three teams may not be reusable by an outsider.
 </div>
 
-<p class="punch">The compiler checks the proof. A physicist has to check the statement.</p>
+<h2><span class="num">03</span>THE FIRST TWO WEEKS</h2>
 
-<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>
+<p class="punch">The data is a number: how many lines compile. It cannot be talked up.</p>
 
-<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>
+<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
 <p>Days 1 to 2: install Lean and its mathematics library. Find what quantum-information code is public <button class="cite" data-c="leanqi">Lean-QuantumInfo</button>. Set up a coding agent that edits, compiles and retries on its own.</p>
 
@@ -51,13 +53,15 @@ active: lineage.html
 
 <p>Days 13 to 14: publish the count: statements written, lemmas that compile, lemmas left open, hidden hypotheses found, hours and cost.</p>
 
-<p class="punch">The data is a number: how many lines compile. It cannot be talked up.</p>
-
-<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>
+<h2><span class="num">04</span>IF IT WORKS</h2>
 
 <p>If the central lemma compiles, a large-alphabet security proof has its first machine-checked piece, and the rest is a known road: the earlier teams have shown the surrounding machinery can be done. If a forced hypothesis turns out to be a real gap, that is a finding about a published security proof, of the kind the two BB84 checks produced.</p>
 
 <p>Either way the pipeline stays. The October team reused theirs to hunt for tighter bounds and found one. A tighter finite-data bound for a large-alphabet protocol would be a new result with a certificate attached, and a compiler that says yes or no is a steady stream of feedback that needs no laboratory.</p>
+
+<h2><span class="num">05</span>HOW IT DIES</h2>
+
+<p class="punch">The cheapest way this dies: the continuous mathematics is missing, and two weeks buy only definitions.</p>
 
 <p>Someone better placed gets there first. One author of the October Lean proof is also an author of the collective-attack proof for this protocol family. They have the pipeline, the library and the motive.</p>
 
@@ -75,9 +79,7 @@ active: lineage.html
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that one physicist with AI coding agents can get a machine-checked proof of the central lemma of a large-alphabet (time-energy) key distribution security proof within two weeks, and a list of hypotheses the paper proof left unstated, is a conjecture: nothing has been installed or compiled. It is claim <span class="mono">I31-C</span> in the public ledger. That no machine-checked security proof of such a protocol exists is claim <span class="mono">I31-N</span>, true only to our knowledge after one extended search. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<p class="punch">The cheapest way this dies: the continuous mathematics is missing, and two weeks buy only definitions.</p>
-
-<h2><span class="num">05</span>WHAT WAS REJECTED ON THE WAY</h2>
+<h2><span class="num">06</span>WHAT LOST THIS HOUR</h2>
 
 <p>This idea clears the sprint’s bar of 16 of 20 with an upside of at least 4, by the drafter’s own scoring. It was the best of five candidates, three of them about making AI better at research. The others were dropped as follows.</p>
 
@@ -89,9 +91,9 @@ active: lineage.html
 
 <p>Hearing AI training from a wall socket, through the slow power oscillations that large training runs put on the grid. The oscillations are real and under study with utility instruments <button class="cite" data-c="pnnl2026">PNNL report ’26</button>; from a home outlet nothing could say which data centre caused what.</p>
 
-<p class="punch">The rejected ideas are kept on the page, because they explain the choice.</p>
+<h2><span class="num">07</span>THE FINE PRINT</h2>
 
-<h2><span class="num">06</span>THE SCORE, AND THE COST</h2>
+<p>Idea 31 of the 72-hour idea sprint, in quantum cryptography; ai for checking research (formal proof), proposed Friday 18 December 2026, 17:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
 
 <p>The drafter scored this idea <b>upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I31-E</span> in the ledger, and the author has not signed them. Upside 4: a first machine-checked security result for a protocol family, or a documented gap in a published proof, and a reusable pipeline for hunting tighter bounds. Novelty 3: the method is three papers old; only the protocol family is new. Data speed 5: the compiler answers in minutes and there is no hardware; the data are counts of what compiles, not laboratory measurements. Solo fit 4: the protocol family is the author’s own, the proof assistant is not.</p>
 
@@ -99,6 +101,13 @@ active: lineage.html
 
 <p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
 <!--/slot:body-->
+<!--slot:head_extra-->
+
+  .kicker + .punch{font-style:normal;font-weight:600;font-size:27px;line-height:1.25;border-left-width:6px;padding:8px 0 8px 18px;margin:10px 0 30px;max-width:32ch}
+  .kicker:first-child{margin-top:26px}
+  h2 + .punch{margin-top:10px}
+  @media(max-width:560px){.kicker + .punch{font-size:22px}}
+<!--/slot:head_extra-->
 <!--slot:cites-->
 <!-- GENERATED by tools/build_ideas.py from ideas/idea-031.json. Edit the JSON, not this file. -->
 <script type="application/json" id="cites-data">

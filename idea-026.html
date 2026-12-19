@@ -328,6 +328,10 @@
   .row .nums{flex:0 0 auto;color:var(--ink2)}
   .tally{margin-top:10px;padding-top:10px;border-top:2px solid var(--ink);font-weight:600}
   @media(max-width:560px){.row{flex-wrap:wrap}.row .nums{width:100%;padding-left:46px}}
+  .kicker + .punch{font-style:normal;font-weight:600;font-size:27px;line-height:1.25;border-left-width:6px;padding:8px 0 8px 18px;margin:10px 0 30px;max-width:32ch}
+  .kicker:first-child{margin-top:26px}
+  h2 + .punch{margin-top:10px}
+  @media(max-width:560px){.kicker + .punch{font-size:22px}}
   /* Chrome width is UNIVERSAL and skin-owned: this rule is injected AFTER the head_extra slot so no
      edition's head_extra can widen the nav/provenance/eyebrow chrome (an edition may set its own
      .wrap body width, but the chrome stays identical on every page -> no cross-edition shift). */
@@ -356,11 +360,13 @@
   </div>
 </header>
 <div class="wrap">
-  <p class="abstract"><b>Idea 26 of the 72-hour idea sprint — ai for research, learning from experimental feedback; peer review records. Proposed Friday 18 December 2026, 12:00 PT. Working draft, produced by an AI system and not yet reviewed by the author.</b> Conjecture: one journal grades the strength of evidence in every paper it reviews on a fixed six-word scale, publishes the reviews, and grades the paper again after the authors revise. We conjecture that the cases where the grade went up are a record of which added work experts accepted as strengthening a claim, and that this record is expected to teach and test an AI on the question that matters most when planning research: which experiment next. This page states the idea, why it may be timely, a first experiment expected to return real data within about two weeks, what would make it matter and what would kill it. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the drafter’s judgments, not measurements. No hostile review has been run on this page.</p>
+  <div class="kicker teal">IDEA 26 · AI FOR RESEARCH, LEARNING FROM EXPERIMENTAL FEEDBACK; PEER REVIEW RECORDS</div>
 
-<div class="kicker teal">IDEA 26 · AI FOR RESEARCH, LEARNING FROM EXPERIMENTAL FEEDBACK; PEER REVIEW RECORDS</div>
+<p class="punch">A grade, a list of requests, a reply, a new grade. That is one worked example of how evidence gets stronger, and there are hundreds.</p>
 
-<h2><span class="num">01</span>THE IDEA</h2>
+<p class="abstract"><b>Idea 26 · 16 of 20 · cleared the bar.</b> Conjecture: one journal grades the strength of evidence in every paper it reviews on a fixed six-word scale, publishes the reviews, and grades the paper again after the authors revise. We conjecture that the cases where the grade went up are a record of which added work experts accepted as strengthening a claim, and that this record is expected to teach and test an AI on the question that matters most when planning research: which experiment next. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+
+<h2><span class="num">01</span>THE BET</h2>
 
 <p>An AI that plans research needs to know which next experiment would make a shaky claim solid. There is almost no data on that. Published papers show the finished case, not the gap that was closed.</p>
 
@@ -368,9 +374,9 @@
 
 <p>So for hundreds of papers there is a before, a list of what experts asked for, an account of what the authors did, and an after. The proposal is to sort the upgrades by cause, whether a new experiment, a new analysis or a narrower claim, and then to use them as an exam: given the first version and its reviews, can a model say which addition will move the grade?</p>
 
-<p class="punch">A grade, a list of requests, a reply, a new grade. That is one worked example of how evidence gets stronger, and there are hundreds.</p>
-
 <h2><span class="num">02</span>WHY NOW</h2>
+
+<p class="punch">The journal counted how often the grade went up. Nobody was found to have asked what made it go up.</p>
 
 <p>The numbers are large enough. The journal’s own analysis covers 2,051 articles first posted by the end of 2024. The grade for strength of evidence improved in 43.8 percent of them, stayed the same in 53.7 percent and fell in 2.4 percent. Of papers first graded incomplete, 76.6 percent improved, which is 364 papers <button class="cite" data-c="adamson2026">Adamson ’26</button>. The journal states that each reviewed paper is published with its assessment, its public reviews and the authors’ response <button class="cite" data-c="elifeeditorial2022">eLife editorial ’22</button>.</p>
 
@@ -382,11 +388,11 @@
 <span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by the journal, not independently checked.</b> The counts of articles and the shares whose grade improved come from an analysis written by a member of the journal’s staff and published on its own site. Ordinary explanation to keep in view: a journal has an interest in showing that its process improves papers, the analysis left out 351 articles that carried more than one grade, and a higher grade after revision can reflect a narrower claim or a more lenient second look as well as stronger evidence.
 </div>
 
-<p class="punch">The journal counted how often the grade went up. Nobody was found to have asked what made it go up.</p>
+<h2><span class="num">03</span>THE FIRST TWO WEEKS</h2>
 
-<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>
+<p class="punch">Two hundred upgrades sorted by cause, and one question put to a model: what would have made this convincing?</p>
 
-<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>
+<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
 <p>Days 1 to 3: collect 200 articles first graded incomplete or solid whose grade later rose, with both assessments, the public reviews and the authors’ response. These are expected to be retrievable from the journal’s open site; that was not checked.</p>
 
@@ -396,13 +402,15 @@
 
 <p>Days 13 to 14: publish the breakdown of causes, the exam score and the labelled set.</p>
 
-<p class="punch">Two hundred upgrades sorted by cause, and one question put to a model: what would have made this convincing?</p>
-
-<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>
+<h2><span class="num">04</span>IF IT WORKS</h2>
 
 <p>If the upgrades are mostly new experiments, this is expected to be the first sizeable record of experts judging that a specific piece of added work strengthened a specific claim. A model that learns from it could look at an unfinished argument and name the experiment that closes it, which is the skill an AI needs to plan research and the one this sprint’s own scores cannot measure.</p>
 
 <p>If the upgrades turn out to be mostly narrower claims, that is a finding about peer review in its own right, and still a lesson for an AI: sometimes the honest way to make evidence match a claim is to shrink the claim.</p>
+
+<h2><span class="num">05</span>HOW IT DIES</h2>
+
+<p class="punch">The cheapest way this dies: most upgrades are a softer second look, not a harder experiment.</p>
 
 <p>The upgrade may not be about evidence. A grade can rise because the authors narrowed the claim, or because the second look was kinder. The first step measures how often.</p>
 
@@ -420,9 +428,7 @@
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that the cases where an expert grade for strength of evidence rose after revision can be sorted by cause and used to teach or test an AI on which added work strengthens a claim is a conjecture: no article has been read. It is claim <span class="mono">I26-C</span> in the public ledger. That nobody has done this is claim <span class="mono">I26-N</span>, true only to our knowledge after two searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<p class="punch">The cheapest way this dies: most upgrades are a softer second look, not a harder experiment.</p>
-
-<h2><span class="num">05</span>WHAT WAS REJECTED ON THE WAY</h2>
+<h2><span class="num">06</span>WHAT LOST THIS HOUR</h2>
 
 <p>Five candidates were sketched this hour, three of them about making AI better at research. This one cleared the sprint’s bar, with the lowest total that does. The others were dropped as follows.</p>
 
@@ -434,9 +440,9 @@
 
 <p>A kitchen-table test of the entanglement of the two photons from positron annihilation. Taken: it is already described as an undergraduate laboratory experiment <button class="cite" data-c="knights2018">Knights ’18</button>.</p>
 
-<p class="punch">The rejected ideas are kept on the page, because they explain the choice.</p>
+<h2><span class="num">07</span>THE FINE PRINT</h2>
 
-<h2><span class="num">06</span>THE SCORE, AND THE COST</h2>
+<p>Idea 26 of the 72-hour idea sprint, in ai for research, learning from experimental feedback; peer review records, proposed Friday 18 December 2026, 12:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
 
 <p>The drafter scored this idea <b>upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I26-E</span> in the ledger, and the author has not signed them. Upside 4: a record of expert-graded evidence before and after specific added work, which is expected to teach an AI which next experiment strengthens a claim. Novelty 3: the grade changes have been counted by the journal; sorting them by cause and using them for AI was not found on two searches. Data speed 5: everything is published and a first breakdown is expected within days. Solo fit 4: a laptop job, but the papers are life science, outside the author’s field, and the labels need hand checking.</p>
 

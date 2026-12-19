@@ -328,6 +328,10 @@
   .row .nums{flex:0 0 auto;color:var(--ink2)}
   .tally{margin-top:10px;padding-top:10px;border-top:2px solid var(--ink);font-weight:600}
   @media(max-width:560px){.row{flex-wrap:wrap}.row .nums{width:100%;padding-left:46px}}
+  .kicker + .punch{font-style:normal;font-weight:600;font-size:27px;line-height:1.25;border-left-width:6px;padding:8px 0 8px 18px;margin:10px 0 30px;max-width:32ch}
+  .kicker:first-child{margin-top:26px}
+  h2 + .punch{margin-top:10px}
+  @media(max-width:560px){.kicker + .punch{font-size:22px}}
   /* Chrome width is UNIVERSAL and skin-owned: this rule is injected AFTER the head_extra slot so no
      edition's head_extra can widen the nav/provenance/eyebrow chrome (an edition may set its own
      .wrap body width, but the chrome stays identical on every page -> no cross-edition shift). */
@@ -356,19 +360,21 @@
   </div>
 </header>
 <div class="wrap">
-  <p class="abstract"><b>Idea 2 of the 72-hour idea sprint — astrophysics, dark matter. Proposed Thursday 17 December 2026, 12:00 PT. Working draft, produced by an AI system and not yet reviewed by the author.</b> Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. This page states the idea, why it may be timely, a first experiment expected to return real data within about two weeks, what would make it matter and what would kill it. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the drafter’s judgments, not measurements. No hostile review has been run on this page.</p>
+  <div class="kicker teal">IDEA 2 · ASTROPHYSICS, DARK MATTER</div>
 
-<div class="kicker teal">IDEA 2 · ASTROPHYSICS, DARK MATTER</div>
+<p class="punch">The experiment has already been run. The data arrived this month.</p>
 
-<h2><span class="num">01</span>THE IDEA</h2>
+<p class="abstract"><b>Idea 2 · 14 of 20 · below the bar.</b> Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+
+<h2><span class="num">01</span>THE BET</h2>
 
 <p>Search the newly public Gaia star-position time series for blips: brief bends in a star’s apparent path caused by an unseen massive object passing in front of it. One confirmed blip would be an isolated dark object, possibly a black hole. A clean null result would limit how much of the dark matter can be made of compact objects.</p>
 
 <p>Nothing has to be built or bought. The measurements were taken by a space telescope over five and a half years and were published two weeks before this page was written.</p>
 
-<p class="punch">The experiment has already been run. The data arrived this month.</p>
-
 <h2><span class="num">02</span>WHY NOW</h2>
+
+<p class="punch">The method is eight years old. The data it needs is two weeks old.</p>
 
 <p>Gaia’s fourth data release covers 2.8 billion sources from the first 66 months of the survey, with all astrometric, photometric and spectroscopic time series <button class="cite" data-c="gaia2026">Gaia Collab. ’26</button>. The mission’s pages put it at roughly 400 TB, including an epoch-astrometry table of about 129.6 billion individual position measurements <button class="cite" data-c="esa2026">ESA ’26</button>. The release paper describes these as positions resolved at the level of single detector observations. A blip search cannot be done without them, and no earlier release had them for all sources.</p>
 
@@ -376,11 +382,11 @@
 
 <p>In the search made for this idea, fifteen days after the release, no blip search on the real data had been posted.</p>
 
-<p class="punch">The method is eight years old. The data it needs is two weeks old.</p>
+<h2><span class="num">03</span>THE FIRST TWO WEEKS</h2>
 
-<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>
+<p class="punch">Fake signals first, real ones second, and both published.</p>
 
-<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>
+<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
 <p>Days 1 to 3: download the time series for about 100,000 bright stars in one dense field through the archive’s per-source service, and fit each with the standard single-star path.</p>
 
@@ -388,11 +394,13 @@
 
 <p>Days 9 to 14: run the search on the untouched tracks and publish the candidate list beside the recovery curve.</p>
 
-<p class="punch">Fake signals first, real ones second, and both published.</p>
-
-<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>
+<h2><span class="num">04</span>IF IT WORKS</h2>
 
 <p>The result that would matter is a blip that survives the binary-star checks and can be followed up by other telescopes. Short of that, the first published limit on compact dark objects drawn from real blip data would still be new, if the pipeline’s authors have not posted theirs first.</p>
+
+<h2><span class="num">05</span>HOW IT DIES</h2>
+
+<p class="punch">The likeliest failure is not a wrong answer. It is arriving second.</p>
 
 <p>The authors of the 2023 pipeline are years ahead and are the natural first movers. Novelty is the weak score here.</p>
 
@@ -404,15 +412,13 @@
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that a one-person search of one field can recover injected blips at a useful rate, and that it reaches any real sensitivity, is a conjecture: no download, fit or injection has been done. It is claim <span class="mono">I2-C</span> in the public ledger. That no blip search on the real release had been posted by 17 December 2026 is claim <span class="mono">I2-N</span>, true only to our knowledge after a short web search. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<p class="punch">The likeliest failure is not a wrong answer. It is arriving second.</p>
-
-<h2><span class="num">05</span>WHAT WAS REJECTED ON THE WAY</h2>
+<h2><span class="num">06</span>WHAT LOST THIS HOUR</h2>
 
 <p>The obvious project with this release was a different one: testing gravity with wide binary stars. It was considered first and dropped. A blinded, pre-registered analysis with unblinded results was already public within days of the release <button class="cite" data-c="kupferberg2026">Kupferberg ’26</button>, and several other solo preprints had appeared. That repository is cited only to show the ground was taken; it is self-published and unreviewed, and this page adopts none of its results.</p>
 
-<p class="punch">The rejected idea is kept on the page, because it explains the choice.</p>
+<h2><span class="num">07</span>THE FINE PRINT</h2>
 
-<h2><span class="num">06</span>THE SCORE, AND THE COST</h2>
+<p>Idea 2 of the 72-hour idea sprint, in astrophysics, dark matter, proposed Thursday 17 December 2026, 12:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
 
 <p>The drafter scored this idea <b>upside 4, novelty 2, data speed 5, solo fit 3; total 14 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I2-E</span> in the ledger, and the author has not signed them. Upside 4: an isolated dark object, or a real limit on compact dark matter, is a physics result. Novelty 2: the method and a pipeline for exactly this release are published. Data speed 5: the data is public now. Solo fit 3: free, but the volume and the false-positive problem are heavy for one person.</p>
 

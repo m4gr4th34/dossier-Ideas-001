@@ -328,6 +328,10 @@
   .row .nums{flex:0 0 auto;color:var(--ink2)}
   .tally{margin-top:10px;padding-top:10px;border-top:2px solid var(--ink);font-weight:600}
   @media(max-width:560px){.row{flex-wrap:wrap}.row .nums{width:100%;padding-left:46px}}
+  .kicker + .punch{font-style:normal;font-weight:600;font-size:27px;line-height:1.25;border-left-width:6px;padding:8px 0 8px 18px;margin:10px 0 30px;max-width:32ch}
+  .kicker:first-child{margin-top:26px}
+  h2 + .punch{margin-top:10px}
+  @media(max-width:560px){.kicker + .punch{font-size:22px}}
   /* Chrome width is UNIVERSAL and skin-owned: this rule is injected AFTER the head_extra slot so no
      edition's head_extra can widen the nav/provenance/eyebrow chrome (an edition may set its own
      .wrap body width, but the chrome stays identical on every page -> no cross-edition shift). */
@@ -356,11 +360,13 @@
   </div>
 </header>
 <div class="wrap">
-  <p class="abstract"><b>Idea 12 of the 72-hour idea sprint — ai for research, retrieval. Proposed Thursday 17 December 2026, 22:00 PT. Working draft, produced by an AI system and not yet reviewed by the author.</b> Conjecture: the novelty checks that idea-generating systems rely on, this dossier’s included, miss prior work published only in languages other than English more often than they miss comparable work in English, and searching in the source language is expected to recover much of the difference. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. This page states the idea, why it may be timely, a first experiment expected to return real data within about two weeks, what would make it matter and what would kill it. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the drafter’s judgments, not measurements. No hostile review has been run on this page.</p>
+  <div class="kicker teal">IDEA 12 · AI FOR RESEARCH, RETRIEVAL</div>
 
-<div class="kicker teal">IDEA 12 · AI FOR RESEARCH, RETRIEVAL</div>
+<p class="punch">New to our knowledge has so far meant new in English.</p>
 
-<h2><span class="num">01</span>THE IDEA</h2>
+<p class="abstract"><b>Idea 12 · 15 of 20 · below the bar.</b> Conjecture: the novelty checks that idea-generating systems rely on, this dossier’s included, miss prior work published only in languages other than English more often than they miss comparable work in English, and searching in the source language is expected to recover much of the difference. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+
+<h2><span class="num">01</span>THE BET</h2>
 
 <p>A machine that proposes research ideas has to ask of each one: has this been done? It answers by searching. The search is in English, over indexes that are mostly English, and nobody has measured what that costs.</p>
 
@@ -368,9 +374,9 @@
 
 <p>The difference between the two counts is the blind spot. The gain from translated queries is the fix. And the last step turns the same tool on this dossier: its ideas, searched for again in four more languages.</p>
 
-<p class="punch">New to our knowledge has so far meant new in English.</p>
-
 <h2><span class="num">02</span>WHY NOW</h2>
+
+<p class="punch">Either the gap is small and this dossier’s novelty claims are safer than feared, or it is large and nobody’s are.</p>
 
 <p>Machine novelty checking is now a field of its own, with its own benchmarks. One study tests checks on 1,060 proposals and reports a module that catches 97 percent of disguised copies of published papers <button class="cite" data-c="liuzhao2026">Liu, Zhao ’26</button>; another builds a retrieve-and-rerank checker that agrees better with experts than earlier ones <button class="cite" data-c="shahid2025">Shahid ’25</button>. In what was read of either, language is not mentioned. The disguised-copy method is exactly what is needed here; it has only been pointed at English sources.</p>
 
@@ -378,11 +384,11 @@
 
 <p>There is a reason to expect the blind spot to be small, and it should be said as loudly. The same article reports that in this century under 5 percent of papers a year in one major citation index are in languages other than English <button class="cite" data-c="robakiewicz2026">Robakiewicz ’26</button>. But an index of that kind is itself selected towards English, so the figure may describe the index more than the literature. Which of the two readings is right is what the experiment would show.</p>
 
-<p class="punch">Either the gap is small and this dossier’s novelty claims are safer than feared, or it is large and nobody’s are.</p>
+<h2><span class="num">03</span>THE FIRST TWO WEEKS</h2>
 
-<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>
+<p class="punch">The last two days are spent trying to kill this dossier’s own ideas in four more languages.</p>
 
-<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>
+<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
 <p>Days 1 to 3: collect one hundred recent physics and optics papers whose full text exists only in Chinese, and one hundred English-language papers matched by year and topic. Note for each whether an English abstract exists, since that is the obvious way a Chinese paper becomes findable.</p>
 
@@ -394,13 +400,15 @@
 
 <p>Days 13 to 14: search again for prior work on each idea in this dossier, with queries in Chinese, Japanese, Russian and German. Publish whatever turns up, including anything that shows an idea is taken.</p>
 
-<p class="punch">The last two days are spent trying to kill this dossier’s own ideas in four more languages.</p>
-
-<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>
+<h2><span class="num">04</span>IF IT WORKS</h2>
 
 <p>This is a measurement, not a discovery, and it is scored that way. The outcome that would matter most is a large gap: if a novelty check misses a third of what exists only in Chinese, then every machine-generated idea called novel carries an unknown chance of being a rediscovery, and every system of this kind needs searches in more than one language.</p>
 
 <p>A small gap would be worth knowing too. It would mean English abstracts and indexing already do the work, and it would make this dossier’s own claims of novelty somewhat more believable.</p>
+
+<h2><span class="num">05</span>HOW IT DIES</h2>
+
+<p class="punch">The cheapest way this dies: English abstracts already close the gap.</p>
 
 <p>The gap may be small for a dull reason: most journals in other languages publish English abstracts and are indexed, so their papers are found anyway. The experiment separates the two cases, but a small gap ends the story.</p>
 
@@ -416,9 +424,7 @@
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that novelty checks run in English miss prior work published only in another language more often than comparable work in English, and that translated queries are expected to recover much of the difference, is a conjecture: nothing has been collected or run. It is claim <span class="mono">I12-C</span> in the public ledger. That no measurement of this kind for machine novelty checks exists is claim <span class="mono">I12-N</span>, true only to our knowledge after one search, itself in English. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<p class="punch">The cheapest way this dies: English abstracts already close the gap.</p>
-
-<h2><span class="num">05</span>WHAT WAS REJECTED ON THE WAY</h2>
+<h2><span class="num">06</span>WHAT LOST THIS HOUR</h2>
 
 <p>Nothing this hour cleared the bar the sprint set for itself, 16 of 20 with an upside of at least 4. Five candidates were sketched; this one and one other scored 15, and this one was chosen because it tests a step every chapter here depends on. The others were dropped as follows.</p>
 
@@ -430,9 +436,9 @@
 
 <p>An independent replication of the reported human brain response to rotations of an Earth-strength magnetic field. High upside and, on one search, no independent replication found; but the original used a shielded cage with coils about two metres across and 64-channel recording on dozens of participants <button class="cite" data-c="wang2019">Wang ’19</button>. It lost on solo fit, at about 12 of 20.</p>
 
-<p class="punch">The rejected ideas are kept on the page, because they explain the choice.</p>
+<h2><span class="num">07</span>THE FINE PRINT</h2>
 
-<h2><span class="num">06</span>THE SCORE, AND THE COST</h2>
+<p>Idea 12 of the 72-hour idea sprint, in ai for research, retrieval, proposed Thursday 17 December 2026, 22:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
 
 <p>The drafter scored this idea <b>upside 3, novelty 3, data speed 5, solo fit 4; total 15 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I12-E</span> in the ledger, and the author has not signed them. Upside 3: a measurement that would change how novelty checks are run, not a discovery. Novelty 3: the disguised-copy method is published and the worry about non-English literature has been voiced; applying one to the other was not found, on one search run in English. Data speed 5: all sources are public and the first counts need no hardware. Solo fit 4: the author does not read Chinese and depends on machine translation for the hand check.</p>
 

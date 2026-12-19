@@ -5,11 +5,13 @@ byline: Irfan Ali-Khan — Independent Researcher
 active: lineage.html
 -->
 <!--slot:body-->
-<p class="abstract"><b>Idea 10 of the 72-hour idea sprint — ai for research, experimental physics. Proposed Thursday 17 December 2026, 20:00 PT. Working draft, produced by an AI system and not yet reviewed by the author.</b> Conjecture: the public electronic logbook of a gravitational-wave observatory, where staff record every fault, test and fix, can be turned into an exam in experimental troubleshooting that renews itself daily. A model shown a fault report and the log before it is expected to predict the diagnosis the staff later reached for a measurable fraction of cases, and reading the log’s history is expected to raise that fraction. This page states the idea, why it may be timely, a first experiment expected to return real data within about two weeks, what would make it matter and what would kill it. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the drafter’s judgments, not measurements. No hostile review has been run on this page.</p>
-
 <div class="kicker teal">IDEA 10 · AI FOR RESEARCH, EXPERIMENTAL PHYSICS</div>
 
-<h2><span class="num">01</span>THE IDEA</h2>
+<p class="punch">Some of the best experimentalists in the world set a new problem every day and post the answer a few days later.</p>
+
+<p class="abstract"><b>Idea 10 · 16 of 20 · cleared the bar.</b> Conjecture: the public electronic logbook of a gravitational-wave observatory, where staff record every fault, test and fix, can be turned into an exam in experimental troubleshooting that renews itself daily. A model shown a fault report and the log before it is expected to predict the diagnosis the staff later reached for a measurable fraction of cases, and reading the log’s history is expected to raise that fraction. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+
+<h2><span class="num">01</span>THE BET</h2>
 
 <p>A gravitational-wave detector is among the most delicate instruments ever built, and the people who run it write down everything: the lock was lost at this time, this is what we suspected, this is what we tried, this is what it turned out to be. One of the two American observatories publishes that logbook on the open web, and has for years.</p>
 
@@ -17,9 +19,9 @@ active: lineage.html
 
 <p>Tomorrow there will be new entries that no model has seen. And the exam has a second question built in: does a model do better when it is also given the weeks of log before the fault? If it does, it is learning from an experimental record.</p>
 
-<p class="punch">Some of the best experimentalists in the world set a new problem every day and post the answer a few days later.</p>
-
 <h2><span class="num">02</span>WHY NOW</h2>
+
+<p class="punch">The logbook has been treated as a library. It could be an examination hall.</p>
 
 <p>The missing ingredient in machine-made science is experimental judgment, and there is little real data to test it on. A position paper names the gap: models are trained on a literature that omits the tacit and failure knowledge of laboratory practice <button class="cite" data-c="bisht2026">Bisht ’26</button>. A benchmark published this month tests models on running optics experiments, but in a simulator, and even there the best model passes about half the tasks and scores zero on the hardest assembly <button class="cite" data-c="qian2026">Qian ’26</button>.</p>
 
@@ -31,11 +33,11 @@ active: lineage.html
 <span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by the observatory’s own page, fetched once.</b> That the logbook is readable without logging in, that its newest entry was dated the evening of 17 December 2026, and that report numbers had passed 93,000, all come from one automated read of the first half of the logbook’s public feed. No licence or terms of use appeared in the part that was read. The ordinary explanation holds: this is a working logbook published for the convenience of a collaboration, not a dataset offered for reuse. Readable is not the same as free to redistribute, and the entries carry their authors’ names.
 </div>
 
-<p class="punch">The logbook has been treated as a library. It could be an examination hall.</p>
+<h2><span class="num">03</span>THE FIRST TWO WEEKS</h2>
 
-<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>
+<p class="punch">The data is already on the web and tomorrow’s questions have not been written yet.</p>
 
-<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>
+<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
 <p>Days 1 to 3: collect six months of entries through the public feed and pages, slowly and politely, keeping report numbers and text and dropping authors’ names. Write to the LIGO Laboratory to say what is being done and ask whether results may be published.</p>
 
@@ -45,13 +47,15 @@ active: lineage.html
 
 <p>Days 12 to 14: publish report numbers, protocol and scores: agreement with the staff’s diagnosis, the gain from reading the history, and the gap between old and new episodes. No logbook text is republished.</p>
 
-<p class="punch">The data is already on the web and tomorrow’s questions have not been written yet.</p>
-
-<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>
+<h2><span class="num">04</span>IF IT WORKS</h2>
 
 <p>The result that would matter is a model that, given a fresh fault report and the recent log, names the cause the staff later found, clearly more often than it does without the log. That would be evidence, on a real instrument and on events it cannot have memorised, that a model can use an experimental record the way a new member of the team does.</p>
 
 <p>A clear failure would be worth as much to know. If models cannot do this even with the history in front of them, the limit on machine experimentalists is judgment and not hands, and no robot bench will fix it. Either way the exam keeps running, because the observatory keeps writing.</p>
+
+<h2><span class="num">05</span>HOW IT DIES</h2>
+
+<p class="punch">The cheapest way this dies: the answers were never written down.</p>
 
 <p>Episodes may not come apart cleanly. Diagnoses are spread over informal comments, shift summaries and conversations that never reach the log. If fewer than a few dozen clean episodes survive the hand check, there is no exam.</p>
 
@@ -69,9 +73,7 @@ active: lineage.html
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that clean fault-and-diagnosis episodes can be extracted from the public logbook within days, that a model’s agreement with the staff’s diagnosis can be measured, and that reading the preceding log is expected to raise it, is a conjecture: nothing has been collected or run. It is claim <span class="mono">I10-C</span> in the public ledger. That no predictive test built on an observatory or accelerator logbook exists is claim <span class="mono">I10-N</span>, true only to our knowledge after two searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<p class="punch">The cheapest way this dies: the answers were never written down.</p>
-
-<h2><span class="num">05</span>WHAT WAS REJECTED ON THE WAY</h2>
+<h2><span class="num">06</span>WHAT LOST THIS HOUR</h2>
 
 <p>Six other candidates were sketched this hour. Four ideas about AI for research turned out to be taken; two from other fields scored lower.</p>
 
@@ -85,9 +87,9 @@ active: lineage.html
 
 <p>Small cash bounties for the first person to show that one of this dossier’s ideas is taken or fatally flawed. Borrowed from an existing programme that pays reviewers to find errors in published papers <button class="cite" data-c="elson2024">Elson ’24</button>; useful, but a service and not a discovery. About 14 of 20.</p>
 
-<p class="punch">The rejected ideas are kept on the page, because they explain the choice.</p>
+<h2><span class="num">07</span>THE FINE PRINT</h2>
 
-<h2><span class="num">06</span>THE SCORE, AND THE COST</h2>
+<p>Idea 10 of the 72-hour idea sprint, in ai for research, experimental physics, proposed Thursday 17 December 2026, 20:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
 
 <p>The drafter scored this idea <b>upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I10-E</span> in the ledger, and the author has not signed them. Upside 4: a daily, real-world exam of experimental judgment, and a direct test of whether a model can learn from an experimental record. Novelty 3: assistants that search these logbooks exist; the predictive exam was not found on two searches, and language-model novelty judgments are unreliable. Data speed 5: the log is public and live. Solo fit 4: no hardware, but the author must learn an observatory’s vocabulary well enough to check the episodes.</p>
 
@@ -95,6 +97,13 @@ active: lineage.html
 
 <p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
 <!--/slot:body-->
+<!--slot:head_extra-->
+
+  .kicker + .punch{font-style:normal;font-weight:600;font-size:27px;line-height:1.25;border-left-width:6px;padding:8px 0 8px 18px;margin:10px 0 30px;max-width:32ch}
+  .kicker:first-child{margin-top:26px}
+  h2 + .punch{margin-top:10px}
+  @media(max-width:560px){.kicker + .punch{font-size:22px}}
+<!--/slot:head_extra-->
 <!--slot:cites-->
 <!-- GENERATED by tools/build_ideas.py from ideas/idea-010.json. Edit the JSON, not this file. -->
 <script type="application/json" id="cites-data">

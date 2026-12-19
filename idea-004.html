@@ -328,6 +328,10 @@
   .row .nums{flex:0 0 auto;color:var(--ink2)}
   .tally{margin-top:10px;padding-top:10px;border-top:2px solid var(--ink);font-weight:600}
   @media(max-width:560px){.row{flex-wrap:wrap}.row .nums{width:100%;padding-left:46px}}
+  .kicker + .punch{font-style:normal;font-weight:600;font-size:27px;line-height:1.25;border-left-width:6px;padding:8px 0 8px 18px;margin:10px 0 30px;max-width:32ch}
+  .kicker:first-child{margin-top:26px}
+  h2 + .punch{margin-top:10px}
+  @media(max-width:560px){.kicker + .punch{font-size:22px}}
   /* Chrome width is UNIVERSAL and skin-owned: this rule is injected AFTER the head_extra slot so no
      edition's head_extra can widen the nav/provenance/eyebrow chrome (an edition may set its own
      .wrap body width, but the chrome stays identical on every page -> no cross-edition shift). */
@@ -356,19 +360,21 @@
   </div>
 </header>
 <div class="wrap">
-  <p class="abstract"><b>Idea 4 of the 72-hour idea sprint — experimental economics, mechanism design. Proposed Thursday 17 December 2026, 14:00 PT. Working draft, produced by an AI system and not yet reviewed by the author.</b> Conjecture: the rules of a currency that pays everyone a basic income can be tested as a real-money online game with about 100 paid participants in two weeks, and the same run can test whether LLM-simulated players predict human behaviour in an interactive economy. This page states the idea, why it may be timely, a first experiment expected to return real data within about two weeks, what would make it matter and what would kill it. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. The four scores are the drafter’s judgments, not measurements. No hostile review has been run on this page.</p>
+  <div class="kicker teal">IDEA 4 · EXPERIMENTAL ECONOMICS, MECHANISM DESIGN</div>
 
-<div class="kicker teal">IDEA 4 · EXPERIMENTAL ECONOMICS, MECHANISM DESIGN</div>
+<p class="punch">A currency rule is a claim about how people will behave. People can be asked.</p>
 
-<h2><span class="num">01</span>THE IDEA</h2>
+<p class="abstract"><b>Idea 4 · 15 of 20 · below the bar.</b> Conjecture: the rules of a currency that pays everyone a basic income can be tested as a real-money online game with about 100 paid participants in two weeks, and the same run can test whether LLM-simulated players predict human behaviour in an interactive economy. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+
+<h2><span class="num">01</span>THE BET</h2>
 
 <p>Take the rules of a currency that pays every holder a basic income, and run them as a real-money online game. About 100 paid participants trade in small economies under different versions of the rules. Before any human plays, the predictions of theory and of LLM-simulated players are written down and time-stamped.</p>
 
 <p>Mechanism design for money is usually argued on paper. This is a way to get behaviour instead of argument, in days and for the price of a laptop. It answers two questions in one run: does the rule keep the token circulating, and can simulated players stand in for real ones in an interactive economy.</p>
 
-<p class="punch">A currency rule is a claim about how people will behave. People can be asked.</p>
-
 <h2><span class="num">02</span>WHY NOW</h2>
+
+<p class="punch">Theory has already lost once in the lab on exactly this kind of token.</p>
 
 <p>Laboratory economies are an established method, and they have already embarrassed theory. In one set of experiments, tokens that paid a small reward were hoarded, tokens that carried a small penalty were refused by sellers, and in both cases trade through the token collapsed, although theory predicted that such tokens should help <button class="cite" data-c="camera2020">Camera ’20</button>. A basic income paid in a token, or a fee on idle balances that funds it, is a rule of the same family. Its behaviour in human hands is expected to be just as hard to predict from theory.</p>
 
@@ -380,11 +386,11 @@
 <span class="tag">REPORTED</span><b>Non-independent source:</b> the cost estimate rests on the panel’s own price list, seen only as search-engine excerpts. Prolific’s help pages state a platform fee of 42.8% on participant rewards for corporate customers and 33.3% for academic and non-profit ones, a minimum reward of $8 an hour and a recommended $12 <button class="cite" data-c="prolific2026">Prolific ’26</button>. Whether the fee also applies to bonuses, and whether an independent researcher counts as corporate, was not checked. The ordinary expectation is that the real bill runs higher than a first estimate, because of pilots, dropouts and repeated sessions.
 </div>
 
-<p class="punch">Theory has already lost once in the lab on exactly this kind of token.</p>
+<h2><span class="num">03</span>THE FIRST TWO WEEKS</h2>
 
-<h2><span class="num">03</span>THE FIRST EXPERIMENT</h2>
+<p class="punch">The predictions are published before the people play.</p>
 
-<p>The plan below is a proposal. None of it has been done, and each duration is an expectation.</p>
+<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
 <p>Days 1 to 4: build the game in an open-source experiment toolkit. Three versions are proposed: a plain token, a token with a basic income funded by new issuance, and a token with a basic income funded by a fee on idle balances. Write the preregistration, and run LLM-simulated sessions of all three to produce the predictions.</p>
 
@@ -394,11 +400,13 @@
 
 <p>Days 13 to 14: publish the human results beside the theory and the simulated predictions, whichever way they fall.</p>
 
-<p class="punch">The predictions are published before the people play.</p>
-
-<h2><span class="num">04</span>WHAT WOULD MAKE IT MATTER, AND WHAT WOULD KILL IT</h2>
+<h2><span class="num">04</span>IF IT WORKS</h2>
 
 <p>The result that would matter is a clear, replicable difference between the versions: a basic-income rule that visibly keeps a token circulating, or one that visibly kills it. Either would be evidence where the field has opinions. A second result, that simulated players did or did not predict the human outcome, has value whichever way it falls.</p>
+
+<h2><span class="num">05</span>HOW IT DIES</h2>
+
+<p class="punch">A null result from a small sample would settle nothing, and the page would have to say so.</p>
 
 <p>About 100 participants make only a handful of independent economies per version. The experiment is expected to be underpowered for anything but a large effect; no power calculation has been done.</p>
 
@@ -412,9 +420,9 @@
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that this game can be built, piloted and run by one person in two weeks, and that about 100 participants can show a difference between the rules, is a conjecture: no game has been built and no power calculation done. It is claim <span class="mono">I4-C</span> in the public ledger. That no laboratory test of a token combining a basic income with a holding fee exists is claim <span class="mono">I4-N</span>, true only to our knowledge after a short web search. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<p class="punch">A null result from a small sample would settle nothing, and the page would have to say so.</p>
+<h2><span class="num">06</span>THE FINE PRINT</h2>
 
-<h2><span class="num">05</span>THE SCORE, AND THE COST</h2>
+<p>Idea 4 of the 72-hour idea sprint, in experimental economics, mechanism design, proposed Thursday 17 December 2026, 14:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
 
 <p>The drafter scored this idea <b>upside 3, novelty 3, data speed 5, solo fit 4; total 15 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I4-E</span> in the ledger, and the author has not signed them. Upside 3: evidence on one mechanism and one data point on simulated players, not a discovery. Novelty 3: the method is standard; this particular rule and the pre-registered simulated prediction are, to our knowledge, not done. Data speed 5: online panels return data within hours of launch. Solo fit 4: no hardware, but it needs careful experimental design and has no ethics board behind it.</p>
 
