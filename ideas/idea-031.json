@@ -1,0 +1,227 @@
+{
+ "n": 31,
+ "name": "Proof on trial: can AI provers machine-check the security of large-alphabet quantum key distribution?",
+ "field": "Quantum cryptography; AI for checking research (formal proof)",
+ "slot": "Friday 18 December 2026, 17:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 5,
+  "solo": 4
+ },
+ "thesis": "The bet, untested: in the last ten weeks, three groups have had a computer check the security proof of a quantum key distribution protocol line by line, one of them written largely by AI agents, and the checks turned up assumptions the published proofs never stated. None of the three is a large-alphabet protocol, the kind that packs many bits into one photon’s arrival time. We conjecture that a physicist who knows that protocol family, working with AI coding agents and a proof assistant, is expected to get a first machine-checked piece of its security proof within two weeks, and a list of what the paper proof left unsaid. Scored 16 of 20 by the AI drafter.",
+ "summary": "A security proof for quantum cryptography is a long chain of theorems, checked by tired humans. In October 2026 a team had AI agents translate the proof for the textbook protocol into the Lean proof assistant, where a small trusted program checks every step; the exercise exposed hidden assumptions in the cited literature, and the same pipeline then found a tighter bound that improves the key rate [[benshahar2026]]. A second team did the same protocol in another proof assistant and found a missing branch in the published argument [[deng2026]]. Large-alphabet protocols based on photon timing have a rigorous paper proof for general attacks with finite data [[niu2016]], and no machine-checked one was found. The question is whether the same method, pointed at that proof by one person, gets anywhere.",
+ "pitch": [
+  "A proof assistant is a referee that cannot be argued with. Every step compiles or it does not. For a field where the product is a guarantee, that is the right referee.",
+  "Until this autumn nobody had pushed a full quantum cryptography proof through one. Then it happened three times in ten weeks, for the textbook protocol twice and for a continuous-variable protocol once. Each was the work of a team. In one, AI agents wrote most of the formal proof while people checked that the formal statements meant what the papers meant; in another, AI tools were used under human direction.",
+  "That last job is a physicist’s job, not a programmer’s. The compiler checks the proof. Someone who knows the protocol has to check the statement.",
+  "Large-alphabet protocols are the gap. They use the arrival time of a photon to carry several bits, they live in an awkward space between discrete and continuous mathematics, and their strongest proof is ten years old and has never been through a machine. So: take that proof, take the agents, and see which line fails to compile first."
+ ],
+ "pitch_punch": "Three proofs checked by machine in ten weeks. Each one coughed up an assumption nobody had written down.",
+ "why_now": [
+  "The method has just been shown to work, and to find things. The Lean proof of the textbook protocol was produced by agents built on commercial language models, translating statements from papers under compiler feedback, with people reviewing the statements. Formalising it exposed a hidden condition in a cited postselection theorem and another in a continuity bound, and the pipeline then cut a variance bound from about 5.39 to about 1.6168 bits squared, which reduces the finite-size penalty on the key rate [[benshahar2026]].",
+  "A second, independent check agrees that paper proofs leak. The Rocq proof of the same protocol reports side conditions the published argument leaves unstated, one of which reveals a missing proof branch. Only that one protocol is verified end to end there [[deng2026]].",
+  "Continuous variables are no longer out of reach. A December 2026 preprint states that its finite-key security proof for a continuous-variable protocol is formalised in Lean, including continuous measurement records [[cvqkd2026]].",
+  "The target exists on paper. A 2016 proof gives finite-key security against general attacks for time-energy high-dimensional key distribution, resting on an entropic uncertainty relation for time and conjugate-time measurements [[niu2016]]; an earlier proof covers collective attacks using interferometer visibilities [[zhang2014]]. The protocol family goes back to a 2007 experiment that drew more than ten bits per photon pair from energy-time entangled photons, with large noise [[alikhan2007]], and its first author is the author of this dossier.",
+  "On one extended search and three abstracts, no machine-checked security proof of a high-dimensional or time-energy protocol was found. That is true only to our knowledge."
+ ],
+ "reported": "<b>Reported by a code repository, seen only through another paper’s reference list.</b> A public Lean library for quantum information is named in a search excerpt of a benchmark paper’s references; its page was not opened. The library released with the October proof is named in that paper, but no address for it was found on one search. Ordinary explanation to keep in view: that a library exists says nothing about whether it covers the continuous time and frequency variables this proof needs, and the working code of the three teams may not be reusable by an outsider.",
+ "why_punch": "The compiler checks the proof. A physicist has to check the statement.",
+ "experiment": [
+  "Days 1 to 2: install Lean and its mathematics library. Find what quantum-information code is public [[leanqi]]. Set up a coding agent that edits, compiles and retries on its own.",
+  "Days 3 to 6: write the targets in Lean: the protocol, what secure means, and the central lemma of the 2016 proof, the uncertainty relation between time and conjugate-time measurements. The author reads every statement against the paper. Nothing is proved yet.",
+  "Days 7 to 12: turn the agents loose on the lemma and what it depends on. Log every extra hypothesis the compiler forces them to add. Those are the candidates for things the paper did not say.",
+  "Days 13 to 14: publish the count: statements written, lemmas that compile, lemmas left open, hidden hypotheses found, hours and cost."
+ ],
+ "exp_punch": "The data is a number: how many lines compile. It cannot be talked up.",
+ "breakthrough": [
+  "If the central lemma compiles, a large-alphabet security proof has its first machine-checked piece, and the rest is a known road: the earlier teams have shown the surrounding machinery can be done. If a forced hypothesis turns out to be a real gap, that is a finding about a published security proof, of the kind the two BB84 checks produced.",
+  "Either way the pipeline stays. The October team reused theirs to hunt for tighter bounds and found one. A tighter finite-data bound for a large-alphabet protocol would be a new result with a certificate attached, and a compiler that says yes or no is a steady stream of feedback that needs no laboratory."
+ ],
+ "risks": [
+  "Someone better placed gets there first. One author of the October Lean proof is also an author of the collective-attack proof for this protocol family. They have the pipeline, the library and the motive.",
+  "The mathematics may not be in any library. Arrival times and their dispersed conjugates are continuous variables, and the security argument uses entropies of infinite-dimensional systems. Two weeks may yield definitions and nothing that compiles.",
+  "A wrong statement compiles as happily as a right one. The proof assistant’s kernel checks proofs, not whether a formal statement matches the intended claim [[benshahar2026]]. The reviewer here is new to Lean.",
+  "Each of the earlier proofs was a team effort, and none of the pages read gave the hours or the cost. One person may be an order of magnitude short.",
+  "A forced hypothesis is usually a harmless side condition. A real gap is not promised.",
+  "It is the fourth protocol, not the first. The novelty is the protocol family and nothing else, and it rests on one search."
+ ],
+ "open": "that one physicist with AI coding agents can get a machine-checked proof of the central lemma of a large-alphabet (time-energy) key distribution security proof within two weeks, and a list of hypotheses the paper proof left unstated, is a conjecture: nothing has been installed or compiled. It is claim <span class=\"mono\">I31-C</span> in the public ledger. That no machine-checked security proof of such a protocol exists is claim <span class=\"mono\">I31-N</span>, true only to our knowledge after one extended search. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the continuous mathematics is missing, and two weeks buy only definitions.",
+ "rejected": [
+  "This idea clears the sprint’s bar of 16 of 20 with an upside of at least 4, by the drafter’s own scoring. It was the best of five candidates, three of them about making AI better at research. The others were dropped as follows.",
+  "Weighing the swarm by its glow: measure the faint, even brightening of the night sky caused by sunlight scattered off satellites and debris, using the way it should switch off as the Earth’s shadow rises. It survived the search: two debris models disagree about this glow by a factor of about 25, and the paper comparing them reports no direct measurement [[wallner2026]]. It lost on feasibility: a few percent of the natural sky has to be pulled out from under airglow that changes more than that from night to night.",
+  "A replay laboratory: record a dense grid of real measurements once, then let AI agents run experiments against the recording. Taken: a benchmark built on the records of real laboratories already answers agents’ experimental requests [[twinlab2026]].",
+  "An exam for AI lab assistants from forum threads where an instrument fault was diagnosed and the fix confirmed. Crowded: troubleshooting benchmarks for laboratory instruments exist [[troublerag2025]].",
+  "Hearing AI training from a wall socket, through the slow power oscillations that large training runs put on the grid. The oscillations are real and under study with utility instruments [[pnnl2026]]; from a home outlet nothing could say which data centre caused what."
+ ],
+ "score_note": "Upside 4: a first machine-checked security result for a protocol family, or a documented gap in a published proof, and a reusable pipeline for hunting tighter bounds. Novelty 3: the method is three papers old; only the protocol family is new. Data speed 5: the compiler answers in minutes and there is no hardware; the data are counts of what compiles, not laboratory measurements. Solo fit 4: the protocol family is the author’s own, the proof assistant is not.",
+ "cost": "Free software and a coding-agent subscription. The compute the earlier teams used was not stated in the pages read.",
+ "card_cites": [
+  "benshahar2026",
+  "deng2026",
+  "niu2016"
+ ],
+ "cites": {
+  "benshahar2026": {
+   "chip": "Ben-Shahar ’26",
+   "who": "Ben-Shahar, Morag, Englund and Sulimany (2026)",
+   "what": "An end-to-end composable finite-key security theorem for entanglement-based qubit BB84 against coherent attacks, formalised in the Lean proof assistant on its three standard axioms. Agents based on commercial language models translated statements from papers into Lean under compiler feedback, while people reviewed statements and definitions because the kernel checks proofs and not whether a statement matches the intended claim. Formalisation exposed hidden assumptions in cited literature, and the same pipeline found a tighter conditional-entropy variance bound, about 1.6168 against about 5.39 bits squared, reducing the finite-size penalty. The library is described as open source; no address is given on the page read.",
+   "src": "‘Quantum Cryptography and Autoformalization in Lean’, arXiv:2610.17286",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "deng2026": {
+   "chip": "Deng ’26",
+   "who": "Deng, Ji, Zhang and Zhou (2026)",
+   "what": "A library in the Rocq proof assistant whose first result is a complete machine-checked proof of composable finite-key security for BB84 at a known tight bound, rebuilding the smooth-entropy framework, the entropic uncertainty relation and the quantum leftover hash lemma. The mechanisation exposed side conditions the published argument leaves unstated, one revealing a missing proof branch. Only BB84 is verified end to end; other protocols would need a new top layer. Generative AI tools were used under human direction for proof engineering.",
+   "src": "‘FVQKD: A Formal Verification of Quantum Key Distribution Security in Rocq’, arXiv:2610.30645",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "cvqkd2026": {
+   "chip": "CVQKD in Lean ’26",
+   "who": "Authors not captured in the excerpt (preprint dated 11 December 2026)",
+   "what": "A finite-key composable security proof against general attacks for Gaussian-modulated continuous-variable key distribution with heterodyne detection, stated to be formalised in Lean, with the formal proof including continuous measurement records and the adversary’s quantum systems. Seen only as search-engine excerpts; two attempts to open the page were turned away by the fetch service’s rate limit.",
+   "src": "‘Finite-key security of Gaussian-modulated CVQKD without active symmetrisation’, arXiv:2612.19372",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "niu2016": {
+   "chip": "Niu ’16",
+   "who": "Niu, Xu, Shapiro and Furrer (2016)",
+   "what": "A security proof for time-energy high-dimensional key distribution against general attacks in the finite-key regime, resting on an entropic uncertainty relation derived for time and conjugate-time measurements that use dispersive optics, with a decoy-state protocol in the parameter estimation. Before it, general-attack security was proven only asymptotically. Seen only as the abstract shown in search-engine excerpts.",
+   "src": "‘Finite-key analysis for time-energy high-dimensional quantum key distribution’, Physical Review A 94, 052323 (2016), arXiv:1606.08394",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "zhang2014": {
+   "chip": "Zhang ’14",
+   "who": "Zhang, Mower, Englund, Wong and Shapiro (2014)",
+   "what": "Shows that high-dimensional key distribution based on time-energy entangled photon pairs is secure against collective attacks, with security resting on visibility data from Franson and conjugate-Franson interferometers that bound the eavesdropper’s information. Seen only as search-engine excerpts.",
+   "src": "‘Unconditional Security of Time-Energy Entanglement Quantum Key Distribution Using Dual-Basis Interferometry’, Physical Review Letters 112 (2014), arXiv:1311.0825",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "alikhan2007": {
+   "chip": "Ali-Khan ’07",
+   "who": "Ali-Khan, Broadbent and Howell (2007)",
+   "what": "A protocol and experiment for large-alphabet key distribution using energy-time entangled photon pairs: binned high-resolution timing measurements generate a key with over ten bits per photon pair, with large noise, and the protocol generalises to larger alphabets. Seen only as abstracts on indexing pages in search-engine excerpts.",
+   "src": "‘Large-alphabet quantum key distribution using energy-time entangled bipartite states’, Physical Review Letters 98, 060503 (2007), doi:10.1103/PhysRevLett.98.060503",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "leanqi": {
+   "chip": "Lean-QuantumInfo",
+   "who": "Maintainers of a public code repository (2025)",
+   "what": "A Lean library for quantum information, named with its address in the reference list of a benchmark paper on formal proofs in quantum mechanics. Seen only in a search-engine excerpt of that reference list; the repository was not opened and its coverage is unknown.",
+   "src": "Lean-QuantumInfo, https://github.com/Timeroot/Lean-QuantumInfo (as cited in arXiv:2609.05157)",
+   "kind": "repo",
+   "read": "excerpt"
+  },
+  "wallner2026": {
+   "chip": "Wallner ’26",
+   "who": "Wallner, Kocifaj and Silha (2026)",
+   "what": "Compares two debris population models for the diffuse night-sky brightness caused by small space debris. For the zenith in 2024 the predictions differ by 3.5 magnitudes, about a factor of 25, and the debris is put at 3 to 20 percent of the natural sky depending on the model. The paper reports no direct measurement and calls for in-situ measurements, laboratory fragmentation experiments or better tracking.",
+   "src": "‘Space debris contributions to night sky brightness’, Astronomy and Astrophysics 708, L10 (2026), doi:10.1051/0004-6361/202557485",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "twinlab2026": {
+   "chip": "TwinLab-Bench ’26",
+   "who": "Authors not captured in the excerpt (2026)",
+   "what": "A public benchmark that tests whether an agent can design its own experiments, built on the records of real laboratories, in which an environment answers the agent’s experimental requests. Seen only as a search-engine excerpt.",
+   "src": "‘TwinLab-Bench: Evaluating AI Scientists in Agentic Twins of Real Labs’, arXiv:2611.26248",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "troublerag2025": {
+   "chip": "TroubleRAG ’25",
+   "who": "Authors not captured in the excerpt (2025)",
+   "what": "A dataset of 113 troubleshooting scenarios for laboratory instruments such as chromatography and mass spectrometry, used to evaluate retrieval pipelines on open-ended troubleshooting questions. Seen only as search-engine excerpts of a conference page.",
+   "src": "‘TroubleRAG: Evaluating Retrieval Pipelines for Real-World Chemistry Troubleshooting’, NeurIPS 2025 (conference page)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "pnnl2026": {
+   "chip": "PNNL report ’26",
+   "who": "Pacific Northwest National Laboratory (report, April 2026)",
+   "what": "A laboratory report stating that AI training data centres with periodic load profiles can induce sustained grid oscillations across a wide frequency range, and assessing how well utility measurement systems can monitor them. An agency’s own report; seen only as search-engine excerpts.",
+   "src": "‘Measurement Adequacy for Monitoring Data Center Oscillations’, PNNL-39191 (2026)",
+   "kind": "agency",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I31-C",
+   "Idea 31 conjecture: one physicist with AI coding agents can machine-check the central lemma of a large-alphabet (time-energy) key distribution security proof within two weeks and list hypotheses the paper proof left unstated",
+   "EST",
+   "none; untested proposal drafted by AI; nothing has been installed or compiled",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I31-N",
+   "No machine-checked security proof of a high-dimensional or time-energy key distribution protocol was found",
+   "NOVEL",
+   "prior-art web search 2026-12-18 (AI, 1 extended query, 2 further queries, 2 preprint pages read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I31-E",
+   "Idea 31 scores: upside 4, novelty 3, data speed 5, solo fit 4; total 16",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I31-S1",
+   "Lean proof of finite-key BB84 produced with language-model agents; hidden assumptions exposed in cited literature; variance bound cut from about 5.39 to about 1.6168 bits squared (arXiv:2610.17286)",
+   "CITE",
+   "preprint page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I31-S2",
+   "Rocq proof of finite-key BB84; unstated side conditions and a missing proof branch found; only BB84 verified end to end (arXiv:2610.30645)",
+   "CITE",
+   "preprint page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I31-S3",
+   "A continuous-variable finite-key security proof is stated to be formalised in Lean (arXiv:2612.19372)",
+   "CITE",
+   "search-engine excerpts only; two fetches refused by the fetch service's rate limit",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I31-S4",
+   "Paper proofs for the protocol family: general attacks, finite key (Phys. Rev. A 94, 052323, 2016); collective attacks (Phys. Rev. Lett. 112, 2014); the 2007 large-alphabet experiment (Phys. Rev. Lett. 98, 060503)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I31-S5",
+   "A public Lean quantum-information library exists (repository named in another paper's reference list)",
+   "REPORTED",
+   "search-engine excerpt of a reference list only; repository not opened; coverage unknown",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I31-S6",
+   "Scoop risk: one author is common to the October 2026 Lean proof and the 2014 collective-attack proof for this protocol family",
+   "CITE",
+   "author lists compared by the AI drafter: one from a fetched preprint page, one from a search-engine excerpt",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I31-S7",
+   "Prior art for rejected candidates: debris sky-glow models differ about 25-fold with no direct measurement (A and A 708, L10, page fetched); benchmark on records of real laboratories (arXiv:2611.26248); instrument troubleshooting dataset (NeurIPS 2025); data-centre grid oscillations (PNNL-39191)",
+   "CITE",
+   "one journal page fetched by an automated reader; the other three seen as search-engine excerpts only",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

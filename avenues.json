@@ -216,6 +216,18 @@
    ]
   },
   {
+   "name": "Idea 31 · Proof on trial: can AI provers machine-check the security of large-alphabet quantum key distribution?",
+   "thesis": "The bet, untested: in the last ten weeks, three groups have had a computer check the security proof of a quantum key distribution protocol line by line, one of them written largely by AI agents, and the checks turned up assumptions the published proofs never stated. None of the three is a large-alphabet protocol, the kind that packs many bits into one photon’s arrival time. We conjecture that a physicist who knows that protocol family, working with AI coding agents and a proof assistant, is expected to get a first machine-checked piece of its security proof within two weeks, and a list of what the paper proof left unsaid. Scored 16 of 20 by the AI drafter.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "benshahar2026",
+    "deng2026",
+    "niu2016"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter.",
    "status": "OPEN-UNVERIFIED",
@@ -709,6 +721,12 @@
     "expr": "1.5 / (6.626 * 2.998 / 670.8 / 10**17) / 10**4 * (670.8**2 / 2.998 / 10**17) * 0.02654 * 0.747 * 5 * 10**6 / 10**6",
     "lo": 73,
     "hi": 77
+   },
+   {
+    "label": "Idea 31 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20",
+    "expr": "4 + 3 + 5 + 4",
+    "lo": 16,
+    "hi": 16
    }
   ]
  }
