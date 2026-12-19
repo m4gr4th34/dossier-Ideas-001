@@ -563,6 +563,18 @@
    ]
   },
   {
+   "name": "Idea 51 · Reach first",
+   "thesis": "In 48 hours this sprint tested nothing. Then it started from data it could reach and ran three analyses in three hours. Untested conjecture, scored 15 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "autodiscovery2025",
+    "rdatasetsindex",
+    "metfnsdata"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1337,6 +1349,24 @@
     "expr": "0.053 * (240 - 68) / 100",
     "lo": 0.085,
     "hi": 0.095
+   },
+   {
+    "label": "Idea 51 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
+    "expr": "3 + 2 + 5 + 5",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 51: 813 of 3,648 indexed datasets have at least 1,000 rows, about 22 percent",
+    "expr": "813 / 3648 * 100",
+    "lo": 21.5,
+    "hi": 22.5
+   },
+   {
+    "label": "Idea 51: one first look and two pre-specified analyses make three analyses in hours 49 to 51",
+    "expr": "1 + 2",
+    "lo": 3,
+    "hi": 3
    }
   ]
  }

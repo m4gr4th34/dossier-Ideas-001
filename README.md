@@ -62,9 +62,10 @@
 | 45 | Idea 36 — The unlabelled sentence: do honest labels on some claims make readers over-trust the rest? | AI for research: how people read AI-drafted science; experimental psychology | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-036.html) |
 | 46 | Idea 39 — The reject bin: how many real extremes did quality control throw away? | Climate data stewardship; AI for checking research data | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-039.html) |
 | 47 | Idea 42 — The launch dent: do weekly rockets knock out shortwave radio? | Ionosphere; citizen radio data | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-042.html) |
-| 48 | Idea 2 — A hunt for dark compact objects in Gaia’s star tracks | Astrophysics, dark matter | 14 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-002.html) |
-| 49 | Idea 37 — The tide test: does a fault grow sensitive to the tides before it breaks? Check every fault with public data | Seismology: testing a proposed earthquake precursor on public high-resolution catalogues | 14 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-037.html) |
-| 50 | Idea 34 — The eye as a detector: one observer’s few-photon accuracy curve, measured at home | Vision science and quantum optics: measuring the human eye as a photon detector | 13 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-034.html) |
+| 48 | Idea 51 — Reach first: let the idea generator start from the data it can touch within the hour | AI for research; experiment-running agents | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-051.html) |
+| 49 | Idea 2 — A hunt for dark compact objects in Gaia’s star tracks | Astrophysics, dark matter | 14 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-002.html) |
+| 50 | Idea 37 — The tide test: does a fault grow sensitive to the tides before it breaks? Check every fault with public data | Seismology: testing a proposed earthquake precursor on public high-resolution catalogues | 14 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-037.html) |
+| 51 | Idea 34 — The eye as a detector: one observer’s few-photon accuracy curve, measured at home | Vision science and quantum optics: measuring the human eye as a photon detector | 13 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-034.html) |
 <!-- IDEAS:END -->
 
 **Chapters are separate, living pages (author's direction, 2026-12-17).** Chapter 1, the list, is `index.html`. Each idea is its own chapter, `idea-NNN.html`, generated from `ideas/idea-NNN.json` by `tools/build_ideas.py` (see `tools/README.md`).

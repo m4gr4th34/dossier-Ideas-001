@@ -1,0 +1,11 @@
+share of all count periods by class: {'T': 0.441, 'C': 0.347, 'R': 0.212} n 185410
+cls               C      R      T
+year                             
+(1983, 1989]  0.129  0.298  0.574
+(1989, 1994]  0.274  0.234  0.492
+(1994, 1999]  0.383  0.193  0.424
+(1999, 2004]  0.344  0.218  0.438
+(2004, 2011]  0.444  0.179  0.377
+C counted (two-decimal): periods=18563 observers=236 pairs=342 coef=-0.032 per 100 sfu (95% -0.075 to -0.001); year term +0.055/decade; within-pair SD of limit 0.264
+T tenths: periods=26050 observers=345 pairs=492 coef=-0.014 per 100 sfu (95% -0.052 to +0.026); year term +0.013/decade; within-pair SD of limit 0.297
+R round (x.0, x.5): periods=8961 observers=253 pairs=325 coef=-0.062 per 100 sfu (95% -0.123 to -0.003); year term -0.058/decade; within-pair SD of limit 0.360

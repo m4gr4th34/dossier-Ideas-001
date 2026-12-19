@@ -1,0 +1,6 @@
+datasets 3648 packages 104
+rows >= 1000 813
+rows >= 10000 187
+rows >= 100000 24
+median rows 150
+MetFns listed: False

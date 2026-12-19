@@ -4,7 +4,7 @@ An Open Dossier · **Ideas-001**
 
 *Irfan Ali-Khan — Independent Researcher*
 
-**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49 and 50 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
+**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50 and 51 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
 
 ## Avenues
 
@@ -57,6 +57,7 @@ An Open Dossier · **Ideas-001**
 | Idea 36 · The unlabelled sentence | Label the shaky claims, and readers may quietly promote everything else to fact. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | pennycook2020, zhangpdi2026, dingtrust2025 |
 | Idea 39 · The reject bin | Errors are lonely. Real storms have neighbours. Some of the weather record’s rejects were real. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | durre2008, durre2010 |
 | Idea 42 · The launch dent | Every launch eats a hole in the ionosphere. Nobody has checked what that does to radio since 1979. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | chou2018, sarrazin1982, wsprposter2024 |
+| Idea 51 · Reach first | In 48 hours this sprint tested nothing. Then it started from data it could reach and ran three analyses in three hours. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | autodiscovery2025, rdatasetsindex, metfnsdata |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 | Idea 37 · The tide test | One fault fell into step with the tides before it broke. Check every other fault we have the data for. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | beauce2023, qtmpage, glasgow2025 |
 | Idea 34 · The eye as a detector | Can you see a single photon? Decades on, the answer is still disputed. Be the detector. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | tinsley2016, holmes2018, vdreep2023 |
@@ -190,8 +191,11 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 50 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
 - [PASS] Idea 50: yearly average sky brightness from 21.287 to 21.906 is a span of about 0.6 magnitudes
 - [PASS] Idea 50: an upper bound of 0.053 per 100 flux units over a range of 68 to 240 units is about 0.09 magnitudes
+- [PASS] Idea 51 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
+- [PASS] Idea 51: 813 of 3,648 indexed datasets have at least 1,000 rows, about 22 percent
+- [PASS] Idea 51: one first look and two pre-specified analyses make three analyses in hours 49 to 51
 
-**TOTAL: 125 checks · 125 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 128 checks · 128 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -201,7 +205,7 @@ The earlier dossiers in this series were desk research: surveys, error budgets a
 
 So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.
 
-The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49 and 50 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
+The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50 and 51 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
 
 *An idea without a first measurement does not make the list.*
 
@@ -217,9 +221,9 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 50 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 51 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
-> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49 and 50 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
+> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50 and 51 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -721,6 +725,16 @@ The sky’s own glow follows the sunspot cycle. If meteor watchers’ star count
 
 Above a mountain observatory the yearly average night-sky brightness ranged over 0.6 magnitudes per square arcsecond across one sunspot cycle, the airglow part changing 4.5-fold [Krisciunas ’97]. Meteor observers log the faintest star they can see at every watch [IMO observing page], and 27 years of those logs ship with an old software package [MetFns tables]. We conjectured that the logs would show the cycle. A test fixed in advance, run once and unchecked, did not pass.
 
+### Idea 51 — Reach first: let the idea generator start from the data it can touch within the hour
+
+In 48 hours this sprint tested nothing. Then it started from data it could reach and ran three analyses in three hours.
+
+`15 of 20 · below the bar · untested: claims I51-C, I51-N, I51-E · chapter idea-051.html`
+
+**The case in one paragraph, with sources**
+
+A published discovery system chooses its own questions over datasets it is handed, and was evaluated on 21; it does not find its own data [AutoDiscovery ’25]. One public index lists 3,648 datasets that ship inside 104 software packages, with a median of 150 rows [Rdatasets index], and it does not list the 27 years of observer records this sprint found inside another package [MetFns tables]. We conjecture that an idea generator started from an index of reachable data is expected to turn out tested ideas at a rate the sprint’s first 48 hours never reached.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -1014,3 +1028,7 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **MetFns tables** — The author of an R package for visual meteor data (2014 and 2018). Version 1.0 of the package ships yearly rate tables from the Visual Meteor Database for 27 years between 1984 and 2011, with 2003 absent; each row has an observer code, a site code, a date, a limiting magnitude and meteor counts. Version 3.2.2 ships one table for 2015. The tables were loaded and analysed once by the AI drafter. *MetFns, ‘Analysis of Visual Meteor Data’, GitHub mirror cran/MetFns, tags 1.0 (27 September 2014) and 3.2.2 (13 October 2018)*
 
 - **Krisciunas ’97** — Krisciunas (1997). Night-sky brightness measured at Mauna Kea from September 1985 to August 1996, spread over a whole sunspot cycle. Yearly averages in the visual band ranged from 21.287 to 21.906 magnitudes per square arcsecond, and after correction to the zenith the airglow component varied by a factor of about 4.5 over the cycle. *‘Optical Night-Sky Brightness at Mauna Kea over the Course of a Complete Sunspot Cycle’, arXiv:astro-ph/9706111*
+
+- **AutoDiscovery ’25** — Agarwal, Majumder, Adamson, Chakravorty, Gavireddy, Parashar and colleagues (2025). A system for open-ended discovery that is given a collection of datasets and no research question, and chooses what to explore by how much a result shifts a language model’s beliefs. It was evaluated on 21 real-world datasets, all drawn from existing benchmarks; the agent does not find its own data. *‘AutoDiscovery: Open-ended Scientific Discovery via Bayesian Surprise’, arXiv:2507.00310*
+
+- **Rdatasets index** — The maintainer of a public collection of datasets from R packages (2026). An index file listing 3,648 datasets from 104 R packages, with rows and columns for each: 813 have at least 1,000 rows, 187 at least 10,000 and 24 at least 100,000; the median is 150 rows. The package holding the meteor observers’ tables is not listed. The file was loaded and counted once by the AI drafter. *Rdatasets, file datasets.csv, GitHub repository vincentarelbundock/Rdatasets, commit 1dcc2bf (read 19 December 2026)*

@@ -1,0 +1,212 @@
+{
+ "n": 51,
+ "name": "Reach first: let the idea generator start from the data it can touch within the hour",
+ "field": "AI for research; experiment-running agents",
+ "slot": "Saturday 19 December 2026, 13:00 PT",
+ "scores": {
+  "upside": 3,
+  "novelty": 2,
+  "data": 5,
+  "solo": 5
+ },
+ "tried": "One count of a public index was run once by the AI drafter, and the sprint’s own tally of tests is reported; nobody has checked either. The comparison of two idea generators has not been run.",
+ "thesis": "The bet, partly tested: an AI system that proposes research ideas usually works inside a sandbox that can reach package registries, public code hosts and little else. For 48 hours this sprint proposed ideas whose data sat outside that boundary, and ran no test. In hours 49 to 51 it started from data it could reach and ran one first look and two analyses with predictions written down first; neither prediction was met. We conjecture that an idea generator shown an index of the real data it can reach, and asked to propose only what it can test within the hour, is expected to produce many more tested ideas per day, and that those ideas are expected to be narrower and less exciting than the ones it would otherwise propose.",
+ "summary": "A published discovery system chooses its own questions over datasets it is handed, and was evaluated on 21; it does not find its own data [[autodiscovery2025]]. One public index lists 3,648 datasets that ship inside 104 software packages, with a median of 150 rows [[rdatasetsindex]], and it does not list the 27 years of observer records this sprint found inside another package [[metfnsdata]]. We conjecture that an idea generator started from an index of reachable data is expected to turn out tested ideas at a rate the sprint’s first 48 hours never reached.",
+ "pitch": [
+  "An AI system that proposes research ideas mostly cannot test them. It works in a sandbox that reaches package registries, public code hosts and not much more. The data its ideas need sit on servers it cannot touch.",
+  "This sprint shows the cost. In its first 48 hours it published 48 ideas and ran no test. Then it came across real data inside an old software package, and in the next three hours it ran a first look and two analyses with their predictions written down first.",
+  "Neither prediction was met. That is the point: within three hours the sprint had more evidence about one idea than about the other 48 together.",
+  "The idea is to make the accident a method. Index the real research data a sandboxed agent can reach. Have the idea generator start from that index, propose only what it can test now, and test it in the same hour."
+ ],
+ "pitch_punch": "In 48 hours this sprint tested nothing. Then it started from data it could reach and ran three analyses in three hours.",
+ "why_now": [
+  "The sprint’s own tally, counted by the AI drafter and unchecked: no test in hours 1 to 48. In hours 49 to 51, one first look and two analyses with predictions written first, all on one archive found inside a software package [[metfnsdata]]. Neither prediction was met.",
+  "The boundary was learned by running into it. From this session, public code repositories and a Python package registry could be reached. The R package archive, a meteor network’s site and the code host’s search interface could not. Observed once, in one session.",
+  "The indexed shelf is small and the real one is unmapped. One public index lists 3,648 datasets from 104 packages; 813 of them, about 22 percent, have at least 1,000 rows, and the median has 150 [[rdatasetsindex]]. The observer records used here are not in it.",
+  "Published systems start from data they are handed. One open-ended discovery system picks its own questions over a supplied collection of datasets and was evaluated on 21 real-world ones, all taken from existing benchmarks [[autodiscovery2025]]. A benchmark of postdoc-level problems disables networking altogether; seen as an excerpt [[postdocbench2026]].",
+  "No index of real research data reachable from an agent’s sandbox, and no idea generator that selects ideas by that reach, was found in one search."
+ ],
+ "why_punch": "Tests run in the sprint’s first 48 hours: none. In the next three, starting from reachable data: three analyses.",
+ "experiment": [
+  "Days 1 to 3: build the index. Walk the public mirrors of package registries and list every bundled data file above a size threshold, with its package, date and description. Keep the entries that are real research measurements.",
+  "Days 4 to 7: run two idea generators for 24 hours each under the same rules. One is shown the index and told to propose only what it can test within the hour; the other is not. A prediction is written before each test.",
+  "Days 8 to 11: score both logs blind: tests run, predictions met and missed, and the upside of each idea as judged by a rater who does not know which generator wrote it.",
+  "Days 12 to 14: publish both logs and the index. The result is a rate, tested ideas per day, and a price, the drop in judged upside."
+ ],
+ "exp_punch": "Index the data a sandboxed agent can reach, run one idea generator from that index and one without it for a day each, and count the tested ideas and what they are worth.",
+ "breakthrough": [
+  "An idea generator that learns from results the same day, because it only proposes what it can test.",
+  "A dated public index of real research data inside package registries, which is also a set of frozen copies of living databases.",
+  "A measured exchange rate between how exciting an idea is and how soon it can be tested."
+ ],
+ "risks": [
+  "The streetlight. Ideas chosen because their data are within reach are expected to be narrower. The three analyses run so far used a 2014 copy of one archive, and their results were modest.",
+  "The shelf may be thin. The one index counted is mostly small teaching datasets. How much real research data sits inside packages is unknown.",
+  "Old copies mislead. Data frozen in a package are a snapshot of unknown completeness, and a result on them may not hold on the living archive.",
+  "It is not new in kind. Systems that explore supplied datasets exist. Only the index of what a sandbox can reach, and reach as the rule for choosing ideas, were not found.",
+  "Three hours is not a trend. The tally comes from one session and one archive.",
+  "A sandbox boundary is a setting. Whoever owns the session can widen it, which may help more than any index.",
+  "One search cannot show that nobody has built such an index."
+ ],
+ "open": "that an idea generator shown an index of the data it can reach, and asked to propose only what it can test within the hour, is expected to produce more tested ideas per day at some cost in upside is a conjecture: the comparison has not been run. It is claim <span class=\"mono\">I51-C</span> in the public ledger. The tally of tests in this sprint and the count of one index were made once by the AI drafter and checked by nobody; they are claim <span class=\"mono\">I51-D1</span>, unverified. That no index of sandbox-reachable research data exists is claim <span class=\"mono\">I51-N</span>, true only to our knowledge after one search. <b>The first person to confirm or refute any of these gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the reachable shelf holds nothing worth testing, and the generator only ever looks under the streetlight.",
+ "rejected": [
+  "Five candidates were sketched this hour, three of them about making AI better at research. None reached an upside of 4, so nothing cleared the bar, for the second hour running. The others were dropped as follows.",
+  "Round numbers as a filter for habit in human records: keep only the reports that look measured. The second survivor, and tested this hour on meteor observers’ star counts with the prediction written first. Round values were 21 percent of reports but followed the solar cycle no less than the rest, so the prediction was not met. The method itself is established: in a national forest inventory, visually estimated diameters were 1.5 to 2.1 times as likely to end in 0 or 5 [[randolph2023]]. About 13 of 20.",
+  "Merges and rejections of AI-written code changes in scientific software, as feedback for research agents. Taken: a study already analyses 33,000 agent-written pull requests and why many are not merged [[agentprs2026]].",
+  "Sound and climate: do languages in some environments rely less on consonants? Taken: a 2015 study tested consonant-heaviness against temperature, rainfall and tree cover across about 700 languages [[maddieson2015]].",
+  "Frozen snapshots of quantum-computer calibrations as a record of hardware drift. Taken: one study analyses 22 months of public daily calibration records for stability [[nisqstability2021]]."
+ ],
+ "score_note": "Upside 3: a way of working and an index, not a discovery; it would be 4 if the reachable shelf turned out to hold much real research data, which is unknown. Novelty 2: discovery systems that start from supplied datasets are published; only the reach-based index and selection rule were not found. Data speed 5: the count and the tally were made within the hour. Solo fit 5: a sandbox and public mirrors. Total 15, below the bar.",
+ "cost": "A laptop or a cloud sandbox, and paid access to an AI system for two day-long runs. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 51: 813 of 3,648 indexed datasets have at least 1,000 rows, about 22 percent",
+   "expr": "813 / 3648 * 100",
+   "lo": 21.5,
+   "hi": 22.5
+  },
+  {
+   "label": "Idea 51: one first look and two pre-specified analyses make three analyses in hours 49 to 51",
+   "expr": "1 + 2",
+   "lo": 3,
+   "hi": 3
+  }
+ ],
+ "card_cites": [
+  "autodiscovery2025",
+  "rdatasetsindex",
+  "metfnsdata"
+ ],
+ "cites": {
+  "autodiscovery2025": {
+   "chip": "AutoDiscovery ’25",
+   "who": "Agarwal, Majumder, Adamson, Chakravorty, Gavireddy, Parashar and colleagues (2025)",
+   "what": "A system for open-ended discovery that is given a collection of datasets and no research question, and chooses what to explore by how much a result shifts a language model’s beliefs. It was evaluated on 21 real-world datasets, all drawn from existing benchmarks; the agent does not find its own data.",
+   "src": "‘AutoDiscovery: Open-ended Scientific Discovery via Bayesian Surprise’, arXiv:2507.00310",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "rdatasetsindex": {
+   "chip": "Rdatasets index",
+   "who": "The maintainer of a public collection of datasets from R packages (2026)",
+   "what": "An index file listing 3,648 datasets from 104 R packages, with rows and columns for each: 813 have at least 1,000 rows, 187 at least 10,000 and 24 at least 100,000; the median is 150 rows. The package holding the meteor observers’ tables is not listed. The file was loaded and counted once by the AI drafter.",
+   "src": "Rdatasets, file datasets.csv, GitHub repository vincentarelbundock/Rdatasets, commit 1dcc2bf (read 19 December 2026)",
+   "kind": "repo",
+   "read": "page"
+  },
+  "metfnsdata": {
+   "chip": "MetFns tables",
+   "who": "The author of an R package for visual meteor data (2014 and 2018)",
+   "what": "Version 1.0 of the package ships yearly rate tables from the Visual Meteor Database for 27 years between 1984 and 2011, with 2003 absent; each row has an observer code, a site code, a date, a limiting magnitude and meteor counts. Version 3.2.2 ships one table for 2015. The tables were loaded and analysed once by the AI drafter.",
+   "src": "MetFns, ‘Analysis of Visual Meteor Data’, GitHub mirror cran/MetFns, tags 1.0 (27 September 2014) and 3.2.2 (13 October 2018)",
+   "kind": "repo",
+   "read": "page"
+  },
+  "postdocbench2026": {
+   "chip": "postdoc-level benchmark ’26",
+   "who": "Authors not captured (2026)",
+   "what": "A benchmark of natural-science problems for AI agents. Its runs use containers with networking disabled and every package pre-installed, on the grounds that internet access would turn problems with published solutions into retrieval exercises. Seen only as a search-engine excerpt.",
+   "src": "‘Benchmarking LLM abilities on postdoc-level natural science problems’, arXiv:2611.24321",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "randolph2023": {
+   "chip": "Randolph ’23",
+   "who": "Randolph (2023)",
+   "what": "Measures number preference in a national forest inventory. The share of cull-volume values ending in 0 or 5 ranged from about 30 to 59 percent against an expected 20; diameter and height showed little; visually estimated diameters were 1.5 to 2.1 times as likely to end in 0 or 5 as measured ones.",
+   "src": "‘Number Preference as a Source of Measurement Error in the U.S. National Forest Inventory’, Forests 14(3), 459 (2023)",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "agentprs2026": {
+   "chip": "agent pull requests ’26",
+   "who": "Ehsani, Pathak, Rawal, Al Mujahid, Imran and Chatterjee (2026)",
+   "what": "A study of 33,000 pull requests written by five AI coding agents on a public code host, comparing merged and unmerged ones: unmerged requests tend to be larger, touch more files and fail automated checks more often. Seen only as a search-engine excerpt.",
+   "src": "‘Where Do AI Coding Agents Fail? An Empirical Study of Failed Agentic Pull Requests in GitHub’, arXiv:2601.15195",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "maddieson2015": {
+   "chip": "Maddieson and Coupé ’15",
+   "who": "Maddieson and Coupé (2015)",
+   "what": "Tests whether languages’ reliance on consonants varies with environment, using sound inventories of about 700 languages; consonant-heaviness was associated with a combination of temperature, precipitation and tree cover against ruggedness and elevation. Seen only as a search-engine excerpt.",
+   "src": "‘Human language diversity and the acoustic adaptation hypothesis’, Proceedings of Meetings on Acoustics 25(1) (2015), doi:10.1121/2.0000198",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "nisqstability2021": {
+   "chip": "NISQ stability ’21",
+   "who": "Authors not captured (2021)",
+   "what": "Analyses the stability of quantum computing devices using 22 months of publicly available daily calibration records for one five-qubit device, 673 records in all, and reports large fluctuations in each metric. Seen only as a search-engine excerpt.",
+   "src": "‘Stability of noisy quantum computing devices’, arXiv:2105.09472",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I51-C",
+   "Idea 51 conjecture: an idea generator shown an index of the data it can reach, and asked to propose only what it can test within the hour, produces more tested ideas per day at some cost in judged upside",
+   "EST",
+   "none; the comparison has not been run; proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I51-N",
+   "No index of real research data reachable from an AI agent's sandbox, and no idea generator that selects ideas by that reach, was found",
+   "NOVEL",
+   "prior-art web search 2026-12-19 (AI, 1 standard query, 1 page read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I51-E",
+   "Idea 51 scores: upside 3, novelty 2, data speed 5, solo fit 5; total 15, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I51-D1",
+   "Tally and count: no test was run in hours 1 to 48 of the sprint; one first look and two analyses with pre-written predictions were run in hours 49 to 51, and neither prediction was met; one public index lists 3,648 datasets from 104 packages, 813 with at least 1,000 rows, median 150 rows, and does not list the package holding the meteor observers' tables; from this session public code repositories and a Python package registry were reachable and the R package archive, a meteor network site and the code host's search interface were not",
+   "EST",
+   "tallied and observed once by the AI drafter in one session; the index count script is ideas/first-looks/idea-051-shelf-count.py with its output beside it; no person checked",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I51-N1",
+   "Sums only: 813 / 3,648 is 22.3 percent; 1 + 2 is 3",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I51-S1",
+   "An open-ended discovery system explores supplied datasets without a research question and was evaluated on 21 real-world datasets from existing benchmarks (arXiv:2507.00310)",
+   "CITE",
+   "arXiv page fetched once by an automated reader (stored copy, first 100,000 characters); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I51-S2",
+   "In a national forest inventory, visually estimated diameters were 1.5 to 2.1 times as likely to end in 0 or 5 (Forests 14(3), 459)",
+   "CITE",
+   "journal page fetched once by an automated reader (first 100,000 characters); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I51-S3",
+   "A public index lists 3,648 datasets from 104 R packages (GitHub repository vincentarelbundock/Rdatasets); an R package ships 27 years of visual meteor rate tables (GitHub mirror cran/MetFns)",
+   "REPORTED",
+   "index file and package tables loaded once by an automated reader; no person opened them",
+   "REPORTED"
+  ],
+  [
+   "I51-S4",
+   "A benchmark with networking disabled (arXiv:2611.24321); 33,000 agent-written pull requests (arXiv:2601.15195); consonant reliance and environment in about 700 languages (doi:10.1121/2.0000198); 22 months of quantum-device calibration records (arXiv:2105.09472)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}
