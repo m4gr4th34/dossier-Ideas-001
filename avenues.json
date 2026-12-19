@@ -420,6 +420,17 @@
    ]
   },
   {
+   "name": "Idea 39 · The reject bin",
+   "thesis": "Errors are lonely. Real storms have neighbours. Some of the weather record’s rejects were real. Untested conjecture, scored 15 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "durre2008",
+    "durre2010"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -906,6 +917,30 @@
     "expr": "4 + 3 + 5 + 4",
     "lo": 16,
     "hi": 16
+   },
+   {
+    "label": "Idea 39 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20",
+    "expr": "3 + 3 + 5 + 4",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 39: 3.6 million flagged values out of 1.5 billion is 0.24 percent",
+    "expr": "3.6 / 1500 * 100",
+    "lo": 0.23,
+    "hi": 0.25
+   },
+   {
+    "label": "Idea 39: one percent of 3.6 million flagged values is 36,000",
+    "expr": "3600000 * 0.01",
+    "lo": 36000,
+    "hi": 36000
+   },
+   {
+    "label": "Idea 39: two percent of 3.6 million flagged values is 72,000",
+    "expr": "3600000 * 0.02",
+    "lo": 72000,
+    "hi": 72000
    }
   ]
  }

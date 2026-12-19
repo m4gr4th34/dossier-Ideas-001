@@ -1,0 +1,199 @@
+{
+ "n": 39,
+ "name": "The reject bin: how many real extremes did quality control throw away?",
+ "field": "Climate data stewardship; AI for checking research data",
+ "slot": "Saturday 19 December 2026, 01:00 PT",
+ "scores": {
+  "upside": 3,
+  "novelty": 3,
+  "data": 5,
+  "solo": 4
+ },
+ "thesis": "The bet, untested: every large archive runs automated checks that flag implausible values, and a real extreme looks implausible. The keepers of the main daily weather archive estimated their own false alarms by judging small samples by hand. We conjecture that an AI system, checking every flagged extreme against independent evidence of the same event, is expected to recover a catalogue of real observations sitting in the reject bin, and that two weeks is expected to show whether there are enough of them to move any statistic that people build on.",
+ "summary": "Quality checks have rejected real events before: unusually warm sea temperatures during the 1982/83 El Niño, and a 488 mm rainfall total that coincided with a hurricane and was corroborated by nearby stations [[durre2008]]. The daily weather archive flags 0.24 percent of its observations, about 3.6 million values [[durre2010]]. We conjecture that checking each flagged extreme against neighbours, storm records and radar, with an AI system reading the reports for the ambiguous ones, is expected to yield a list of rejected values that were real. The keepers’ own estimate, from manual samples, is that few are [[durre2008]].",
+ "pitch": [
+  "A quality check asks whether a number is believable. A record-breaking flood is, by definition, hard to believe. So the checks that keep typing errors out of the record also lean against the events the record exists to capture.",
+  "The people who built the checks know this and measured it carefully, by pulling ten flagged values from each bin and judging each one against neighbouring stations, the observer’s paper form, cyclone tracks and newspapers. That is slow, so it was done for samples. The whole pile was never adjudicated.",
+  "The idea: adjudicate the pile. An error is lonely: one bad keystroke at one station. A real storm has neighbours, a track, a radar echo, a news report. For every flagged extreme since radar coverage began, ask whether anything else saw it, and let an AI system do the reading that the checkers did by hand."
+ ],
+ "pitch_punch": "Errors are lonely. Real storms have neighbours. Some of the weather record’s rejects were real.",
+ "why_now": [
+  "It has happened, and the keepers say so. A sea-temperature archive’s checks rejected a significant share of unusually warm readings in the central tropical Pacific during the 1982/83 El Niño, and a 488 mm daily rainfall at a Texas station in 1971 was flagged although Hurricane Fern and nearby stations corroborated it [[durre2008]].",
+  "The pile is large. The daily archive’s checks flag 0.24 percent of observations, 3.6 million of more than 1.5 billion values [[durre2010]].",
+  "The false-alarm rate is small and stated two ways. A conference abstract and a later paper give 1 to 2 percent [[durre2010]] [[gulfcoast]]; one excerpt of the journal abstract prints 1 to 22 percent, which looks like a typographical variant and was not resolved [[durre2010]]. At 1 to 2 percent, the reject bin would hold 36,000 to 72,000 valid values.",
+  "The evaluation was by hand. Ten flagged values per bin were judged against neighbouring stations, scanned observer forms, cyclone tracks, newspapers and weather offices; for the rainfall check, false alarms ran from about 3 percent at the strictest threshold to about 50 percent at the loosest [[durre2008]].",
+  "Clustering was used the other way round. The same paper mapped clusters of flags to find a systematic error, snowfall entered in the wrong field, and notes that clustering can also reveal over-flagging of real conditions [[durre2008]]. No adjudication of every flagged extreme against independent evidence was found on one extended search."
+ ],
+ "why_punch": "The checkers judged ten samples per bin by hand. A machine can now judge every one.",
+ "experiment": [
+  "Days 1 to 3: download the public daily archive for the United States and pull every value that failed a check since the mid-1990s, when radar coverage was national. Count them by check and by year, and count how many would have been an all-time record for their station.",
+  "Days 4 to 6: the lonely test, with the rules written down first. For each flagged extreme, look for independent evidence of the same event: unflagged extremes at neighbours on the same or adjacent day, the storm-event record, cyclone tracks, radar rainfall.",
+  "Days 7 to 10: for the ambiguous cases, have an AI system read what reports exist for that place and date and return a verdict with its sources. Hand-check a random hundred verdicts to measure how often the system is wrong.",
+  "Days 11 to 14: publish the catalogue of probably-real rejects, and recompute two simple things with and without them: the count of station records, and a long-return-period rainfall at the affected stations. Telling the archive’s keepers is the author’s decision."
+ ],
+ "exp_punch": "Take every flagged extreme since radar coverage began and ask one question: did anything else see it?",
+ "breakthrough": [
+  "A rescued set of real extremes, each with its evidence, for the events that matter most to engineering and insurance statistics.",
+  "A measured answer to whether the keepers’ sample-based estimate holds for the whole pile.",
+  "A method that travels. Any archive with quality flags has a reject bin, and the lonely test needs only a second source of evidence."
+ ],
+ "risks": [
+  "The keepers may simply be right. At 1 to 2 percent, the rescued values may be too few to move any statistic, and the project confirms a good system.",
+  "The evidence may not be independent. Neighbouring stations passed the same checks, and radar rainfall products are themselves adjusted with gauges.",
+  "The AI adjudicator will make errors of its own, and a wrong rescue is worse than a wrong reject; hence the hand-checked sample.",
+  "Specialists already hand-review extremes when they build design-rainfall statistics, so the practical bias may already be handled where it matters.",
+  "One country, one archive, the radar era only. Older and sparser records are where the problem is likely worse and the evidence thinner."
+ ],
+ "open": "that checking every flagged extreme in a public daily weather archive against independent evidence, with an AI system adjudicating the ambiguous cases, is expected to recover a catalogue of real observations large enough to test whether any downstream statistic moves, is a conjecture: nothing has been downloaded or run. It is claim <span class=\"mono\">I39-C</span> in the public ledger. That no such adjudication of all flagged extremes has been published is claim <span class=\"mono\">I39-N</span>, true only to our knowledge after one extended search and one paper read. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the keepers’ one-to-two-percent estimate holds, and the rescued values change no statistic.",
+ "rejected": [
+  "Nothing cleared the sprint’s bar this hour, which is 16 of 20 with an upside of at least 4. This idea is published as the best of five candidates, three of them about making AI better at research; it is one of those three, in the sense that it uses an AI system to check data at a scale people could not. The others were dropped as follows.",
+  "A benchmark that rewinds archives to ask whether a method would have found famous accidental discoveries before people did. The second survivor. Done case by case already: one study used a notorious anomalous star as ground truth for outlier detection in a space telescope’s light curves [[giles2019]], and another re-found the first fast radio burst in its original data [[lorimerumap]]. A collection across fields was not found, but it would be a benchmark. About 14 of 20.",
+  "Can vision models say that they do not know what they are looking at, on phenomena newer than their training? Taken: a dynamic benchmark for species discovery already reports models over-committing on unknowns [[terraincognita2025]].",
+  "Unknown animals in open deep-sea video. Crowded: an anomaly-detection benchmark for underwater video exists [[aura2025]].",
+  "Unidentified sounds in open ocean recordings. Crowded: an open global collection built for exactly this, with unknown events marked, was released in 2025 [[oceans2025]]."
+ ],
+ "score_note": "Upside 3: better data for the extremes that matter and a reusable check; a stewardship result, and the keepers’ own estimate says the effect is small. Novelty 3: the problem and the manual evaluation are published; adjudicating the whole pile with an AI system was not found. Data speed 5: the archive is a public download and the first counts take a day. Solo fit 4: a laptop and paid model access suffice; judging meteorological evidence is not the author’s trade.",
+ "cost": "A laptop and paid access to an AI system for a few thousand adjudications. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 39: 3.6 million flagged values out of 1.5 billion is 0.24 percent",
+   "expr": "3.6 / 1500 * 100",
+   "lo": 0.23,
+   "hi": 0.25
+  },
+  {
+   "label": "Idea 39: one percent of 3.6 million flagged values is 36,000",
+   "expr": "3600000 * 0.01",
+   "lo": 36000,
+   "hi": 36000
+  },
+  {
+   "label": "Idea 39: two percent of 3.6 million flagged values is 72,000",
+   "expr": "3600000 * 0.02",
+   "lo": 72000,
+   "hi": 72000
+  }
+ ],
+ "card_cites": [
+  "durre2008",
+  "durre2010"
+ ],
+ "cites": {
+  "durre2008": {
+   "chip": "Durre ’08",
+   "who": "Durre, Menne and Vose (2008)",
+   "what": "Sets out how to evaluate quality-assurance checks on weather data. It records real events rejected by checks, including unusually warm tropical Pacific sea temperatures during the 1982/83 El Niño and a 488 mm rainfall total coinciding with a 1971 hurricane; estimates false alarms for a rainfall check at about 3 to 50 percent depending on threshold; judges samples of ten flagged values per bin by hand against neighbours, observer forms, cyclone tracks and newspapers; and uses clusters of flags to diagnose a systematic error.",
+   "src": "‘Strategies for Evaluating Quality Assurance Procedures’, Journal of Applied Meteorology and Climatology 47, June 2008",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "durre2010": {
+   "chip": "Durre ’10",
+   "who": "Durre and co-authors (2010); author list not captured",
+   "what": "Describes the automated quality-assurance system of the main daily weather archive: 19 checks that flag 0.24 percent of observations, 3.6 million of more than 1.5 billion values, with thresholds set from manual review of samples. The false-positive rate appears as 1 to 2 percent in a conference abstract and as 1 to 22 percent in one excerpt of the journal abstract. Seen only as search-engine excerpts.",
+   "src": "‘Comprehensive Automated Quality Assurance of Daily Surface Observations’, Journal of Applied Meteorology and Climatology 49(8), 2010",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "gulfcoast": {
+   "chip": "Gulf coast rainfall study",
+   "who": "Authors and year not captured",
+   "what": "A study of extreme rainfall along the United States Gulf and southeastern coasts that states, citing the archive’s description paper, that only 1 to 2 percent of values flagged in the daily archive are valid observations flagged in error. Seen only as a search-engine excerpt.",
+   "src": "‘Nonstationarity in Extreme Precipitation Return Values along the U.S. Gulf and Southeastern Coasts’, NOAA repository copy",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "giles2019": {
+   "chip": "Giles ’19",
+   "who": "Giles and Walkowicz (2019)",
+   "what": "Tests unsupervised outlier detection on a space telescope’s light curves, using a famous anomalous star first noticed by citizen scientists as a rare ground truth, and flags under 4 percent of each quarter’s data as outlying. Seen only as search-engine excerpts.",
+   "src": "‘Systematic serendipity: a test of unsupervised machine learning as a method for anomaly detection’, MNRAS 484, 834",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "lorimerumap": {
+   "chip": "radio anomalies ’24",
+   "who": "Authors not captured (2024)",
+   "what": "Searches radio survey data for short-timescale anomalies with a dimensionality-reduction method and, as a test, re-finds the first known fast radio burst in the file that contains it. Seen only as search-engine excerpts.",
+   "src": "‘Searching for short-timescale radio anomalies using nonlinear dimensionality reduction techniques’, arXiv:2406.18148",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "terraincognita2025": {
+   "chip": "TerraIncognita ’25",
+   "who": "Authors not captured (2025)",
+   "what": "A dynamic benchmark for species discovery with frontier vision-language models, reporting that some models over-commit on unknown species while others abstain more but lose specificity. Seen only as search-engine excerpts.",
+   "src": "‘TerraIncognita: A Dynamic Benchmark for Species Discovery Using Frontier Models’, arXiv:2506.03182",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "aura2025": {
+   "chip": "AURA ’25",
+   "who": "Weihl, Bengtson, Novak and Pedersen (2025)",
+   "what": "Introduces a multi-annotator benchmark for visual anomaly detection in underwater video and evaluates four models on two marine scenes. Seen only as search-engine excerpts.",
+   "src": "‘Uncovering Anomalous Events for Marine Environmental Monitoring via Visual Anomaly Detection’, arXiv:2510.10750",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "oceans2025": {
+   "chip": "OCEANS ’25",
+   "who": "Authors not captured (2025)",
+   "what": "An open global collection of raw underwater soundscapes built for open-world discovery, with long recordings and explicit markers for unknown events. Seen only as a search-engine excerpt.",
+   "src": "‘OCEANS: A Global Underwater Bioacoustics Dataset’, NeurIPS 2025",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I39-C",
+   "Idea 39 conjecture: checking every flagged extreme in a public daily weather archive against independent evidence, with an AI system adjudicating the ambiguous cases, recovers a catalogue of real observations large enough to test whether a downstream statistic moves",
+   "EST",
+   "none; untested proposal drafted by AI; nothing has been downloaded or run",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I39-N",
+   "No adjudication of all flagged extremes in a daily weather archive against independent evidence was found",
+   "NOVEL",
+   "prior-art web search 2026-12-19 (AI, 1 extended query, 1 further query, 1 paper read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I39-E",
+   "Idea 39 scores: upside 3, novelty 3, data speed 5, solo fit 4; total 15, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I39-N1",
+   "Sums only: 3.6 million of 1.5 billion is 0.24 percent; one and two percent of 3.6 million are 36,000 and 72,000",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I39-S1",
+   "Real events rejected by checks (El Niño sea temperatures 1982/83; 488 mm hurricane rainfall, 1971); rainfall-check false alarms about 3 to 50 percent by threshold; ten samples per bin judged by hand; flag clusters used to find a systematic error (J. Appl. Meteor. Climatol. 47, 2008)",
+   "CITE",
+   "paper PDF on the archive keeper's site fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I39-S2",
+   "The daily archive's checks flag 0.24 percent, 3.6 million of more than 1.5 billion values; false-positive rate given as 1 to 2 percent in one place and 1 to 22 percent in another, not resolved (J. Appl. Meteor. Climatol. 49(8), 2010, and a conference abstract); 1 to 2 percent repeated by a later rainfall study",
+   "CITE",
+   "search-engine excerpts only; pages not opened; the two stated rates disagree",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I39-S3",
+   "Prior art for rejected candidates: outlier detection tested on a known anomalous star (MNRAS 484, 834); re-finding the first fast radio burst (arXiv:2406.18148); species-discovery benchmark (arXiv:2506.03182); underwater video anomaly benchmark (arXiv:2510.10750); open ocean soundscape collection (NeurIPS 2025)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}
