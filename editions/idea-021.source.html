@@ -9,93 +9,77 @@ active: lineage.html
 
 <p class="punch">The answer key has not been written yet, and the people who will write it are not taking part.</p>
 
-<p class="scores"><span class="mono"><b>15</b> of 20 · below the bar</span> <span class="mono"><b>3</b> upside</span> <span class="mono"><b>2</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>5</b> solo fit</span></p>
+<p class="scores"><span class="mono"><b>15</b> of 20</span> <span class="mono"><b>3</b> upside</span> <span class="mono"><b>2</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>5</b> solo fit</span> <span class="mono pill no">below the bar</span></p>
 
-<p class="abstract"><b>Idea 21 · 15 of 20 · below the bar.</b> Conjecture: an AI agent that reads a new flagship data release against its own documentation is expected to find some of the faults that the mission will later list as known issues, and the official list, which grows after the agent’s findings are sealed, is a referee that no model can have read. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> Five of the last release’s fourteen listed faults appeared in its first month. The first month of this one is now.</p><p class="glance g-test"><b>First test</b> The sealed list exists within nine days, and the marking continues for as long as the page is updated.</p><p class="glance g-kill"><b>How it dies</b> The page gains three entries this winter, and none of them could have been seen from outside.</p></div>
 
-<h2><span class="num">01</span>The bet</h2>
+<p class="abstract"><b>The bet · untested.</b> Conjecture: an AI agent that reads a new flagship data release against its own documentation is expected to find some of the faults that the mission will later list as known issues, and the official list, which grows after the agent’s findings are sealed, is a referee that no model can have read. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. <b>Nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author.</p>
 
-<p>A data release comes with thousands of pages that say what each column means, what units it is in and what values it can take. Sometimes the data and the pages disagree. A flux is in the wrong units. A flag is set on values outside its stated range. A table is missing rows. The mission finds these, or users do, and each one is added to a public list.</p>
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>A data release comes with thousands of pages that say what each column means, what units it is in and what values it can take. Sometimes the data and the pages disagree. A flux is in the wrong units. A flag is set on values outside its stated range. A table is missing rows. The mission finds these, or users do, and each one is added to a public list.</p><p>That list is an unusual kind of answer key. It does not exist yet for the newest release, it will be written by people with no interest in the test, and every entry has a date. An agent can audit the release now, the findings can be sealed with a timestamp, and the page will mark them over the following months.</p><p>The audit itself is plain work. For every documented column, ask the archive for summary statistics and compare them with what the documentation promises. Check tables against each other. Keep what does not fit, check the survivors by hand, and write them down before looking at anything the mission says.</p></div></details>
 
-<p>That list is an unusual kind of answer key. It does not exist yet for the newest release, it will be written by people with no interest in the test, and every entry has a date. An agent can audit the release now, the findings can be sealed with a timestamp, and the page will mark them over the following months.</p>
+<h2><span class="num">01</span>Why now</h2>
 
-<p>The audit itself is plain work. For every documented column, ask the archive for summary statistics and compare them with what the documentation promises. Check tables against each other. Keep what does not fit, check the survivors by hand, and write them down before looking at anything the mission says.</p>
+<p class="fact"><b>The new release is out and the clock has started.</b> The mission’s page says the data are now available from its archive, about 400 terabytes covering some 2.8 billion sources, queried through a public interface, and that a list of issues will be kept on a separate page, with a request that users who find a problem contact the helpdesk <button class="cite" data-c="gaiadr4page">DR4 contents page</button>.</p>
 
-<h2><span class="num">02</span>Why now</h2>
+<p class="fact"><b>The last release shows what the answer key looks like.</b> Its page lists 14 issues: missing values for subsets of sources, wrong values for a handful of objects, wrong units in two sets of flux fields, a table replaced for serious errors, and two typographical errors in the documentation. Five were posted within thirty days of the release and the most recent in November 2025 <button class="cite" data-c="gaiadr3issues">DR3 issues page</button>.</p>
 
-<p class="punch">Five of the last release’s fourteen listed faults appeared in its first month. The first month of this one is now.</p>
-
-<p>The new release is out and the clock has started. The mission’s page says the data are now available from its archive, about 400 terabytes covering some 2.8 billion sources, queried through a public interface, and that a list of issues will be kept on a separate page, with a request that users who find a problem contact the helpdesk <button class="cite" data-c="gaiadr4page">DR4 contents page</button>.</p>
-
-<p>The last release shows what the answer key looks like. Its page lists 14 issues: missing values for subsets of sources, wrong values for a handful of objects, wrong units in two sets of flux fields, a table replaced for serious errors, and two typographical errors in the documentation. Five were posted within thirty days of the release and the most recent in November 2025 <button class="cite" data-c="gaiadr3issues">DR3 issues page</button>.</p>
-
-<p>The method exists. A paper published this month, seen as an excerpt, describes agents that turn a dataset’s documentation into executable tests and report where the data no longer support a statement, including checks of units from summary statistics <button class="cite" data-c="doctests2026">doc-tests paper ’26</button>. What was not found is its use on a flagship scientific release with the mission’s own later errata as the scoreboard. That is true only to our knowledge, on one search.</p>
+<p class="fact"><b>The method exists.</b> A paper published this month, seen as an excerpt, describes agents that turn a dataset’s documentation into executable tests and report where the data no longer support a statement, including checks of units from summary statistics <button class="cite" data-c="doctests2026">doc-tests paper ’26</button>. What was not found is its use on a flagship scientific release with the mission’s own later errata as the scoreboard. That is true only to our knowledge, on one search.</p>
 
 <div class="reported">
 <span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by the mission’s own pages.</b> The count, dates and kinds of past known issues, and the status and size of the new release, come from the space agency’s pages, each fetched once by an automated reader; the sorting of the 14 issues into kinds was done by that reader and not checked by a person. Ordinary explanation to keep in view: a known-issues page lists what a consortium chose to publish, not every fault that exists, so a finding that never appears there is not thereby wrong.
 </div>
 
-<h2><span class="num">03</span>The first two weeks</h2>
+<h2><span class="num">02</span>The first two weeks</h2>
 
-<p class="punch">The sealed list exists within nine days, and the marking continues for as long as the page is updated.</p>
+<p class="note">A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
-<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
+<p class="step"><b>Days 1 to 3</b> Collect the documentation and the description of every table and column of the new release. Have the agent turn each statement about units, ranges and missing values into a test.</p>
 
-<p>Days 1 to 3: collect the documentation and the description of every table and column of the new release. Have the agent turn each statement about units, ranges and missing values into a test.</p>
+<p class="step"><b>Days 4 to 8</b> Run the tests through the public archive on samples of each table. Keep the mismatches, and check every survivor by hand.</p>
 
-<p>Days 4 to 8: run the tests through the public archive on samples of each table. Keep the mismatches, and check every survivor by hand.</p>
+<p class="step"><b>Day 9</b> Seal the list with a timestamp, before reading the official page or any paper about the release.</p>
 
-<p>Day 9: seal the list with a timestamp, before reading the official page or any paper about the release.</p>
+<p class="step"><b>Days 10 to 14</b> Compare with whatever the official page and the first papers have reported by then. Send only the hand-checked findings to the helpdesk, if the author decides to, and record its answers. Keep scoring as the page grows.</p>
 
-<p>Days 10 to 14: compare with whatever the official page and the first papers have reported by then. Send only the hand-checked findings to the helpdesk, if the author decides to, and record its answers. Keep scoring as the page grows.</p>
+<h2><span class="num">03</span>If it works</h2>
 
-<h2><span class="num">04</span>If it works</h2>
+<p class="win"><b>No breakthrough is claimed.</b> The best outcome is one real fault in a flagship release, found from outside within weeks and confirmed by the mission, and a method that can be pointed at every large public dataset on the day it appears.</p>
 
-<p>No breakthrough is claimed. The best outcome is one real fault in a flagship release, found from outside within weeks and confirmed by the mission, and a method that can be pointed at every large public dataset on the day it appears.</p>
+<p class="win"><b>The more durable gain is the test.</b> Checking data against documentation is a skill a research agent needs, and here is a way to measure it that renews itself with every release and cannot be studied for.</p>
 
-<p>The more durable gain is the test. Checking data against documentation is a skill a research agent needs, and here is a way to measure it that renews itself with every release and cannot be studied for.</p>
+<h2><span class="num">04</span>How it dies</h2>
 
-<h2><span class="num">05</span>How it dies</h2>
+<p class="kill"><b>The answer key is small.</b> Fourteen entries in three and a half years, five in the first month <button class="cite" data-c="gaiadr3issues">DR3 issues page</button>: any recall figure from one release will be a handful over a handful.</p>
 
-<p class="punch">The cheapest way this dies: the page gains three entries this winter, and none of them could have been seen from outside.</p>
+<p class="kill"><b>The interesting faults may be invisible from outside.</b> Several of the last release’s issues concern a few sources among billions or errors inside the processing; samples and summary statistics will not show them.</p>
 
-<p>The answer key is small. Fourteen entries in three and a half years, five in the first month <button class="cite" data-c="gaiadr3issues">DR3 issues page</button>: any recall figure from one release will be a handful over a handful.</p>
+<p class="kill"><b>The scoring is lopsided.</b> A real fault that the mission never lists counts as a false alarm, and there is no one to say otherwise except the helpdesk.</p>
 
-<p>The interesting faults may be invisible from outside. Several of the last release’s issues concern a few sources among billions or errors inside the processing; samples and summary statistics will not show them.</p>
+<p class="kill"><b>Other people’s time.</b> A helpdesk that receives machine-made reports of non-problems is worse off. Nothing should be sent that a person has not checked.</p>
 
-<p>The scoring is lopsided. A real fault that the mission never lists counts as a false alarm, and there is no one to say otherwise except the helpdesk.</p>
+<p class="kill"><b>The mission validates its own data at length before release.</b> The easy mismatches may already be gone.</p>
 
-<p>Other people’s time. A helpdesk that receives machine-made reports of non-problems is worse off. Nothing should be sent that a person has not checked.</p>
-
-<p>The mission validates its own data at length before release. The easy mismatches may already be gone.</p>
-
-<p>The novelty is thin. The method was published this month; what is added is the target and the scoreboard.</p>
+<p class="kill"><b>The novelty is thin.</b> The method was published this month; what is added is the target and the scoreboard.</p>
 
 <div class="openclaim">
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that an outside agent is expected to find, ahead of time, some of the faults a mission later lists for a new data release is a conjecture: no audit has been run. It is claim <span class="mono">I21-C</span> in the public ledger. That no such audit has been scored against a mission’s own later errata is claim <span class="mono">I21-N</span>, true only to our knowledge after one search. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<h2><span class="num">06</span>What lost this hour</h2>
+<h2><span class="num">05</span>What lost this hour</h2>
 
-<p>Nothing this hour cleared the bar the sprint set for itself, 16 of 20 with an upside of at least 4. Six candidates were sketched, four of them about making AI better at research. This one had the best total, at 15 with an upside of 3, and is published with that said plainly. The others were dropped as follows.</p>
+<p class="note">Nothing this hour cleared the bar the sprint set for itself, 16 of 20 with an upside of at least 4. Six candidates were sketched, four of them about making AI better at research. This one had the best total, at 15 with an upside of 3, and is published with that said plainly. The others were dropped as follows.</p>
 
-<p>An agent that traces a widely used number back through the chain of citations to the original measurement, looking for copying errors. Taken in spirit: a news report this year describes AI agents checking the literature and finding that trusted boiling points in a reference database had been wrong for decades <button class="cite" data-c="naturenews2026">Nature news ’26</button>.</p>
+<p class="lost"><b>An agent that traces a widely used number back through the chain of citations to the original measurement, looking for copying errors.</b> Taken in spirit: a news report this year describes AI agents checking the literature and finding that trusted boiling points in a reference database had been wrong for decades <button class="cite" data-c="naturenews2026">Nature news ’26</button>.</p>
 
-<p>An exam in choosing the next experiment, built from the laboratory diary of a great nineteenth-century experimenter. About 13. Records of failed attempts are what such work needs, and a workshop proposal says public datasets of them remain scarce <button class="cite" data-c="magas2026">Magas ’26</button>; but the diary’s 3,500 pages were found only as a commercial reprint <button class="cite" data-c="faradayreprint">Faraday reprint</button>, with no free text.</p>
+<p class="lost"><b>An exam in choosing the next experiment, built from the laboratory diary of a great nineteenth-century experimenter.</b> About 13. Records of failed attempts are what such work needs, and a workshop proposal says public datasets of them remain scarce <button class="cite" data-c="magas2026">Magas ’26</button>; but the diary’s 3,500 pages were found only as a commercial reprint <button class="cite" data-c="faradayreprint">Faraday reprint</button>, with no free text.</p>
 
-<p>A dataset of the control experiments that referees demanded and what they showed, from journals that publish their review files. Largely taken: one study has already turned eight years of one journal’s review correspondence into structured exchanges <button class="cite" data-c="reviewrecords2026">review-records study ’26</button>. Only papers that survived review are in it.</p>
+<p class="lost"><b>A dataset of the control experiments that referees demanded and what they showed, from journals that publish their review files.</b> Largely taken: one study has already turned eight years of one journal’s review correspondence into structured exchanges <button class="cite" data-c="reviewrecords2026">review-records study ’26</button>. Only papers that survived review are in it.</p>
 
-<p>A hunt for unmapped slow landslides in open radar maps of ground motion. Taken: one radar inventory found 617 slow-moving landslides on the United States west coast, fewer than one in twenty of them in the existing national database <button class="cite" data-c="landslides2021">landslide inventory ’21</button>.</p>
+<p class="lost"><b>A hunt for unmapped slow landslides in open radar maps of ground motion.</b> Taken: one radar inventory found 617 slow-moving landslides on the United States west coast, fewer than one in twenty of them in the existing national database <button class="cite" data-c="landslides2021">landslide inventory ’21</button>.</p>
 
-<p>A census of the times people reported shaking and no earthquake was found. The survey describes how it recognises a sonic boom <button class="cite" data-c="usgsbooms">USGS sonic booms</button>, but it was not established that such reports are public.</p>
+<p class="lost"><b>A census of the times people reported shaking and no earthquake was found.</b> The survey describes how it recognises a sonic boom <button class="cite" data-c="usgsbooms">USGS sonic booms</button>, but it was not established that such reports are public.</p>
 
-<h2><span class="num">07</span>The fine print</h2>
-
-<p>Idea 21 of the 72-hour idea sprint, in ai for research, checking; astronomy data, proposed Friday 18 December 2026, 07:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
-
-<p>The drafter scored this idea <b>upside 3, novelty 2, data speed 5, solo fit 5; total 15 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I21-E</span> in the ledger, and the author has not signed them. Upside 3: one confirmed fault and a renewable test, not a discovery. Novelty 2: the method of testing data against documentation with agents was published this month; only the target and the scoreboard are added. Data speed 5: the release is public and a sealed list is expected in nine days. Solo fit 5: a laptop and the public archive.</p>
-
-<p>Nothing is bought. Model usage and the author’s time; the archive is public.</p>
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 21 of the 72-hour idea sprint, in ai for research, checking; astronomy data, proposed Friday 18 December 2026, 07:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 3, novelty 2, data speed 5, solo fit 5; total 15 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I21-E</span> in the ledger, and the author has not signed them. Upside 3: one confirmed fault and a renewable test, not a discovery. Novelty 2: the method of testing data against documentation with agents was published this month; only the target and the scoreboard are added. Data speed 5: the release is public and a sealed list is expected in nine days. Solo fit 5: a laptop and the public archive.</p><p>Nothing is bought. Model usage and the author’s time; the archive is public.</p></div></details>
 
 <p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
 <!--/slot:body-->
@@ -149,6 +133,27 @@ active: lineage.html
   .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
   .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
   footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
   /* MODERN-LOOK:END */
 
   .kicker:first-child{margin-top:34px}
@@ -157,6 +162,45 @@ active: lineage.html
   .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
   .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
   .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
   h2 + .punch{margin-top:12px}
   @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
 <!--/slot:head_extra-->

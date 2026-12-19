@@ -183,6 +183,27 @@ MODERN_CSS = """
   .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
   .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
   footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
   /* MODERN-LOOK:END */
 """
 
@@ -214,59 +235,129 @@ IDEA_CSS = MODERN_CSS + """
   .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
   .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
   .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
   h2 + .punch{margin-top:12px}
   @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
 """
 
 
+def lead(t, c):
+    """Bold the opening of a paragraph (first short sentence, else a short clause before a colon) so the
+    eye gets the point first. Returns (html, found)."""
+    m = re.match(r"(.{12,150}?[.?!])\s+(?=[A-Z‘“(])(.+)$", t, re.S)
+    if m and "[[" not in m.group(1) and "<" not in m.group(1):
+        return "<b>%s</b> %s" % (m.group(1), chips(m.group(2), c)), True
+    m = re.match(r"([^:.\[<]{12,90}):\s+(.+)$", t, re.S)
+    if m:
+        rest = m.group(2)
+        return "<b>%s.</b> %s" % (m.group(1), chips(rest[0].upper() + rest[1:], c)), True
+    return chips(t, c), False
+
+
+def cap(t):
+    return t[:1].upper() + t[1:]
+
+
+def drawer(summary, paras):
+    return ('<details class="deeper"><summary>%s</summary><div class="body">%s</div></details>'
+            % (summary, "".join("<p>%s</p>" % t for t in paras)))
+
+
 def idea_source(d, ideas):
     c = d["cites"]
     P = lambda t: "<p>" + chips(t, c) + "</p>"
+    def L(cls, t):
+        html, found = lead(t, c)
+        return '<p class="%s%s">%s</p>' % (cls, "" if found else " nolead", html)
     punch = lambda t: '<p class="punch">' + t + "</p>"
     b = []
     b.append('<div class="kicker teal">IDEA %d · %s</div>' % (d["n"], d["field"].upper()))
     b.append(punch(d["pitch_punch"]))
     sc = d["scores"]
-    b.append('<p class="scores"><span class="mono"><b>%d</b> of 20 · %s</span> <span class="mono"><b>%d</b> upside</span> '
+    b.append('<p class="scores"><span class="mono"><b>%d</b> of 20</span> <span class="mono"><b>%d</b> upside</span> '
              '<span class="mono"><b>%d</b> novelty</span> <span class="mono"><b>%d</b> data speed</span> '
-             '<span class="mono"><b>%d</b> solo fit</span></p>'
-             % (d["total"], bar_word(d), sc["upside"], sc["novelty"], sc["data"], sc["solo"]))
-    b.append('<p class="abstract"><b>Idea %d · %d of 20 · %s.</b> %s <b>Untested: nothing on this page has been tried.</b> '
-             'Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>'
-             % (d["n"], d["total"], bar_word(d),
-                d["thesis"].replace(" Scored %d of 20 by the AI drafter." % d["total"], "")))
-    b.append('<h2><span class="num">01</span>The bet</h2>')
-    b += [P(t) for t in d["pitch"]]
-    b.append('<h2><span class="num">02</span>Why now</h2>')
-    b.append(punch(d["why_punch"]))
-    b += [P(t) for t in d["why_now"]]
+             '<span class="mono"><b>%d</b> solo fit</span> <span class="mono pill %s">%s</span></p>'
+             % (d["total"], sc["upside"], sc["novelty"], sc["data"], sc["solo"],
+                "ok" if bar_word(d) == "cleared the bar" else "no", bar_word(d)))
+    kill = d["risk_punch"]
+    if kill.startswith("The cheapest way this dies: "):
+        kill = kill[len("The cheapest way this dies: "):]
+        kill = kill[0].upper() + kill[1:]
+    # Idea pages are not projected to markdown, so a plain grid wrapper is safe here.
+    b.append('<div class="glance-row"><p class="glance g-why"><b>Why now</b> %s</p>'
+             '<p class="glance g-test"><b>First test</b> %s</p>'
+             '<p class="glance g-kill"><b>How it dies</b> %s</p></div>' % (d["why_punch"], d["exp_punch"], kill))
+    b.append('<p class="abstract"><b>The bet · untested.</b> %s <b>Nothing on this page has been tried.</b> '
+             'Drafted by an AI system and not yet reviewed by the author.</p>'
+             % cap(d["thesis"].replace(" Scored %d of 20 by the AI drafter." % d["total"], "").replace("The bet, untested: ", "", 1)))
+    b.append(drawer("The full pitch", [chips(t, c) for t in d["pitch"]]))
+    b.append('<h2><span class="num">01</span>Why now</h2>')
+    b += [L("fact", t) for t in d["why_now"]]
     if d.get("reported"):
         b.append('<div class="reported">\n<span class="tag">REPORTED</span><b>Non-independent source:</b> '
                  + chips(d["reported"], c) + "\n</div>")
-    b.append('<h2><span class="num">03</span>The first two weeks</h2>')
-    b.append(punch(d["exp_punch"]))
-    b.append("<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>")
-    b += [P(t) for t in d["experiment"]]
-    b.append('<h2><span class="num">04</span>If it works</h2>')
-    b += [P(t) for t in d["breakthrough"]]
-    b.append('<h2><span class="num">05</span>How it dies</h2>')
-    b.append(punch(d["risk_punch"]))
-    b += [P(t) for t in d["risks"]]
+    b.append('<h2><span class="num">02</span>The first two weeks</h2>')
+    b.append('<p class="note">A plan, not a record: none of this has been done, and each duration is an expectation.</p>')
+    for t in d["experiment"]:
+        m = re.match(r"^([^:<\[]{3,45}):\s+(.+)$", t, re.S)
+        b.append('<p class="step"><b>%s</b> %s</p>' % (m.group(1), chips(m.group(2)[0].upper() + m.group(2)[1:], c))
+                 if m else L("step", t))
+    b.append('<h2><span class="num">03</span>If it works</h2>')
+    b += [L("win", t) for t in d["breakthrough"]]
+    b.append('<h2><span class="num">04</span>How it dies</h2>')
+    b += [L("kill", t) for t in d["risks"]]
     b.append('<div class="openclaim">\n<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> ' + d["open"] + "\n</div>")
-    n = 6
     if d.get("rejected"):
-        b.append('<h2><span class="num">%02d</span>What lost this hour</h2>' % n)
-        b += [P(t) for t in d["rejected"]]
-        n += 1
-    b.append('<h2><span class="num">%02d</span>The fine print</h2>' % n)
-    b.append("<p>Idea %d of the 72-hour idea sprint, in %s, proposed %s. This page is a working draft produced by an AI "
-             "system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. "
-             "What other people have published is cited; what only a seller or a press office says is marked REPORTED. "
-             "No hostile review has been run on this page.</p>" % (d["n"], d["field"].lower(), d["slot"]))
-    b.append("<p>The drafter scored this idea <b>%s</b>. These are judgments by the AI system that wrote the page, claim "
-             '<span class="mono">I%d-E</span> in the ledger, and the author has not signed them. %s</p>'
-             % (score_line(d), d["n"], d["score_note"]))
-    b.append(P(d["cost"]))
+        b.append('<h2><span class="num">05</span>What lost this hour</h2>')
+        b.append('<p class="note">%s</p>' % chips(d["rejected"][0], c))
+        b += [L("lost", t) for t in d["rejected"][1:]]
+    b.append(drawer("The fine print: labels, scores and cost", [
+        "Idea %d of the 72-hour idea sprint, in %s, proposed %s. This page is a working draft produced by an AI "
+        "system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. "
+        "What other people have published is cited; what only a seller or a press office says is marked REPORTED. "
+        "No hostile review has been run on this page." % (d["n"], d["field"].lower(), d["slot"]),
+        "The drafter scored this idea <b>%s</b>. These are judgments by the AI system that wrote the page, claim "
+        '<span class="mono">I%d-E</span> in the ledger, and the author has not signed them. %s'
+        % (score_line(d), d["n"], d["score_note"]),
+        chips(d["cost"], c)]))
     b.append(punch("High or low, the score is an opinion until the first experiment is run."))
     prev_l = ('<a href="%s">← Idea %d</a> &nbsp;·&nbsp; ' % (page(ideas[d["n"] - 2]), d["n"] - 1)) if d["n"] > 1 else ""
     next_l = (' &nbsp;·&nbsp; <a href="%s">Idea %d →</a>' % (page(ideas[d["n"]]), d["n"] + 1)) if d["n"] < len(ideas) else ""
@@ -292,15 +383,13 @@ def index_source(ideas):
             allc[k] = d["cites"][k]
     n = len(ideas)
     b = []
-    b.append('<p class="abstract"><b>Chapter 1 — the list. Working draft, produced by an AI system and not yet reviewed by the '
-             'author.</b> For 72 hours, starting on %s, an AI system proposes one research idea an hour: an experiment, a theory '
-             'project or a product, from any discipline. Each idea has to name a first experiment that is expected to return real '
-             'data within about two weeks on what one person can afford. This chapter is the list, and every idea also has a '
-             'chapter of its own. Each idea is a conjecture that nobody has tried, and is labelled OPEN-UNVERIFIED. What other '
-             'people have published is cited. What only a seller or a press office says is marked REPORTED. The scores are the '
-             'drafter’s judgments. A script recomputes the arithmetic on this page each time it changes; it checks the sums, '
-             'not the inputs. <b>Don\'t trust this paper — run it.</b></p>' % SPRINT_START)
-    b.append("<!--mount:howto-->\n\n<!--mount:landscape-->\n\n<!--mount:console-->")
+    b.append('<p class="abstract"><b>One idea an hour, for 72 hours. All of them untested.</b> Since %s an AI system has '
+             'proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to '
+             'return real data within about two weeks on what one person can afford. Every idea is a conjecture that nobody has '
+             'tried, labelled OPEN-UNVERIFIED. The scores are the AI drafter’s judgments, and the author has not reviewed the '
+             'list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. '
+             '<b>Don\'t trust this paper — run it.</b></p>' % SPRINT_START)
+    b.append("<!--mount:landscape-->\n\n<!--mount:console-->\n\n<!--mount:howto-->")
     b.append('<div class="kicker teal">CHAPTER 1 · THE LIST</div>')
     b.append('<h2><span class="num">01</span>Why a sprint</h2>')
     b.append("<p>The earlier dossiers in this series were desk research: surveys, error budgets and attempted blueprints, all "
@@ -337,12 +426,13 @@ def index_source(ideas):
              'for novelty, <span class="mono">E</span> for the scores. <b>The first person to confirm or refute one of them '
              'gets named credit in the next version.</b>\n</div>')
     for d in ideas:
-        b.append("<h3>Idea %d — %s</h3>" % (d["n"], d["name"]))
-        b.append("<p><b>" + d["pitch_punch"] + "</b> " + chips(d["summary"], allc) + "</p>")
+        b.append('<h3 class="entry">Idea %d — %s</h3>' % (d["n"], d["name"]))
+        b.append('<p class="hook">' + d["pitch_punch"] + "</p>")
         sc = d["scores"]
-        b.append('<p><span class="mono">%d of 20 · %s · untested: claims I%d-C, I%d-N, I%d-E · upside %d, novelty %d, '
-                 'data speed %d, solo fit %d · full chapter: %s</span></p>'
-                 % (d["total"], bar_word(d), d["n"], d["n"], d["n"], sc["upside"], sc["novelty"], sc["data"], sc["solo"], page(d)))
+        b.append('<p class="meta"><span class="mono">%d of 20 · %s · untested: claims I%d-C, I%d-N, I%d-E · chapter %s</span></p>'
+                 % (d["total"], bar_word(d), d["n"], d["n"], d["n"], page(d)))
+        b.append('<details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">'
+                 + chips(d["summary"], allc) + "</div></details>")
     b.append('<p class="punch">Every entry above is a bet. The first experiment is how each one gets settled.</p>')
     b.append('<h2><span class="num">04</span>How far to trust this</h2>')
     b.append("<p>Not far yet. Every idea was researched and written by an AI system inside one hour. Its sources were fetched "
@@ -364,6 +454,17 @@ def index_source(ideas):
             'how each source was read and what has not been reviewed. The pages are living: none is sealed and none carries a DOI.'
             '\n  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · %s · every verification label is true</span>\n</footer>\n'
             % (links, AI_NOTE))
+    foot += ("<script>\n// Enhancement only: make each idea card and list heading open its chapter. The footer links work without it.\n"
+             "(function(){function u(n){return 'idea-'+('00'+n).slice(-3)+'.html';}\n"
+             "document.querySelectorAll('.av-card').forEach(function(c){var n=c.querySelector('.av-name');"
+             "var m=n&&n.textContent.match(/^Idea (\\d+)/);if(!m)return;c.classList.add('go');"
+             "n.innerHTML='<a href=\"'+u(m[1])+'\">'+n.innerHTML+'</a>';"
+             "var t=c.querySelector('.av-thesis'),k=t&&t.textContent.match(/^(.*) Untested conjecture, scored (\\d+) of 20\\.$/);"
+             "if(k){t.textContent=k[1];var g=document.createElement('div');g.className='av-score';"
+             "g.innerHTML='<b>'+k[2]+'</b><span>of 20 · untested</span>';c.insertBefore(g,c.firstChild);}"
+             "c.addEventListener('click',function(e){if(e.target.closest('a,button'))return;location.href=u(m[1]);});});\n"
+             "document.querySelectorAll('h3.entry').forEach(function(h){var m=h.textContent.match(/^Idea (\\d+)/);if(!m)return;"
+             "h.innerHTML='<a href=\"'+u(m[1])+'\">'+h.innerHTML+' →</a>';});})();\n</script>\n")
     lede = ("%d ideas so far, ranked by total score. Every card is this dossier’s own conjecture and wears the same label, "
             "OPEN-UNVERIFIED: nobody has tried any of them. The score in each card is the AI drafter’s judgment. "
             '<span class="mono">The console below recomputes each total from its four parts.</span>' % n)
@@ -377,9 +478,16 @@ def index_source(ideas):
 
 
 # ---------------------------------------------------------------- avenues.json + ledger
+def short_name(d):
+    """The part of an idea's name before its colon, when that is a short title; else the whole name."""
+    head = d["name"].split(":", 1)[0]
+    return head if ":" in d["name"] and len(head) <= 40 else d["name"]
+
+
 def avenues(ideas):
     ranked = sorted(ideas, key=lambda d: (-d["total"], d["n"]))
-    av = [{"name": "Idea %d · %s" % (d["n"], d["name"]), "thesis": d["thesis"], "status": "OPEN-UNVERIFIED",
+    av = [{"name": "Idea %d · %s" % (d["n"], short_name(d)),
+           "thesis": "%s Untested conjecture, scored %d of 20." % (d["pitch_punch"], d["total"]), "status": "OPEN-UNVERIFIED",
            "forecast": None, "signpost": None, "cites": d["card_cites"]} for d in ranked]
     numeric = []
     for d in ideas:

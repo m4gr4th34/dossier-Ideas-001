@@ -376,6 +376,27 @@
   .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
   .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
   footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
   /* MODERN-LOOK:END */
 
   .kicker:first-child{margin-top:34px}
@@ -384,6 +405,45 @@
   .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
   .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
   .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
   h2 + .punch{margin-top:12px}
   @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
   /* Chrome width is UNIVERSAL and skin-owned: this rule is injected AFTER the head_extra slot so no
@@ -418,93 +478,77 @@
 
 <p class="punch">Ask the model what the sky will say, then ask the sky.</p>
 
-<p class="scores"><span class="mono"><b>16</b> of 20 · cleared the bar</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>4</b> solo fit</span></p>
+<p class="scores"><span class="mono"><b>16</b> of 20</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>4</b> solo fit</span> <span class="mono pill ok">cleared the bar</span></p>
 
-<p class="abstract"><b>Idea 5 · 16 of 20 · cleared the bar.</b> Conjecture: a large data release that postdates a model’s training can serve as a blind exam for its scientific judgment. The model writes falsifiable statements about the new data with a probability on each, a script tests them against the archive, and the result is a calibration curve graded by measurements instead of by papers or by other models. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> Models have been graded on what scientists wrote. Here the grade comes from what the instrument measured.</p><p class="glance g-test"><b>First test</b> Two hundred statements and their verdicts by the end of the first week.</p><p class="glance g-kill"><b>How it dies</b> The cheapest way it dies is on day six, if most statements turn out trivially true or untestable.</p></div>
 
-<h2><span class="num">01</span>The bet</h2>
+<p class="abstract"><b>The bet · untested.</b> Conjecture: a large data release that postdates a model’s training can serve as a blind exam for its scientific judgment. The model writes falsifiable statements about the new data with a probability on each, a script tests them against the archive, and the result is a calibration curve graded by measurements instead of by papers or by other models. <b>Nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author.</p>
 
-<p>Use a data release the model has never seen as an exam. A model whose training ended before the release writes falsifiable, quantitative statements about what the new data contains, and puts a probability on each. A script then tests every statement against the archive. Nothing is graded by a paper, a citation count or another model: the data says true or false.</p>
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>Use a data release the model has never seen as an exam. A model whose training ended before the release writes falsifiable, quantitative statements about what the new data contains, and puts a probability on each. A script then tests every statement against the archive. Nothing is graded by a paper, a citation count or another model: the data says true or false.</p><p>Three things come out. The first is a calibration curve: of the statements the model called 90% likely, how many held. The second is a list of statements that were true although the model, and a panel of other models, thought them unlikely; those are leads. The third is a labelled set of hypotheses, stated beliefs and outcomes, which is the raw material for teaching a system which of its own ideas to trust.</p><p>This is aimed at the question of how to make an AI system better at producing ideas. A system that cannot tell its good hypotheses from its bad ones cannot improve by producing more of them.</p></div></details>
 
-<p>Three things come out. The first is a calibration curve: of the statements the model called 90% likely, how many held. The second is a list of statements that were true although the model, and a panel of other models, thought them unlikely; those are leads. The third is a labelled set of hypotheses, stated beliefs and outcomes, which is the raw material for teaching a system which of its own ideas to trust.</p>
+<h2><span class="num">01</span>Why now</h2>
 
-<p>This is aimed at the question of how to make an AI system better at producing ideas. A system that cannot tell its good hypotheses from its bad ones cannot improve by producing more of them.</p>
+<p class="fact"><b>The weakness is documented.</b> On a benchmark of 405 outcome-prediction tasks drawn from recent studies in physics, biology and chemistry, models scored 14 to 26% and human experts about 20%. The telling result is about confidence: model accuracy stayed near 20% whatever confidence the model stated, while the human experts’ accuracy rose from about 5% to about 80% as their own confidence rose <button class="cite" data-c="sehwag2026">Sehwag ’26</button>. That benchmark grades against results reported in papers, which are the results that authors chose to publish.</p>
 
-<h2><span class="num">02</span>Why now</h2>
+<p class="fact"><b>The generate-and-test loop exists, but it grades itself.</b> A system that proposes hypotheses about datasets, tests them by running code and hunts for surprising ones reports its surprise as a shift in the LLM’s own belief; its abstract says nothing about whether the data postdate the model’s training or whether the model’s prior beliefs match reality <button class="cite" data-c="agarwal2025">Agarwal ’25</button>. A recent study does score hypotheses against exact truth and against a calibrated panel of other models, and finds that selecting from a large pool raises the share of true, unexpected claims; its truth comes from two tabulated machine-learning benchmarks <button class="cite" data-c="yang2026">Yang ’26</button>.</p>
 
-<p class="punch">Models have been graded on what scientists wrote. Here the grade comes from what the instrument measured.</p>
+<p class="fact"><b>Attempts to grade ideas against the future grade against papers.</b> One protocol freezes AI-written research questions and scores them against later astronomy literature; it found that an LLM prompted alone showed relevance that looked memorised, and that two human annotators agreed poorly on the grades <button class="cite" data-c="mao2026">Mao ’26</button>.</p>
 
-<p>The weakness is documented. On a benchmark of 405 outcome-prediction tasks drawn from recent studies in physics, biology and chemistry, models scored 14 to 26% and human experts about 20%. The telling result is about confidence: model accuracy stayed near 20% whatever confidence the model stated, while the human experts’ accuracy rose from about 5% to about 80% as their own confidence rose <button class="cite" data-c="sehwag2026">Sehwag ’26</button>. That benchmark grades against results reported in papers, which are the results that authors chose to publish.</p>
+<p class="fact"><b>The exam paper now exists.</b> The fourth Gaia data release covers 2.8 billion sources from 66 months of observation, with time series for all of them <button class="cite" data-c="gaiadr4">Gaia DR4 ’26</button>, and the mission describes it as roughly 400 TB, forty times its predecessor <button class="cite" data-c="esadr4">ESA DR4 ’26</button>. It became public in December 2026, so a model whose training ended earlier has not seen it.</p>
 
-<p>The generate-and-test loop exists, but it grades itself. A system that proposes hypotheses about datasets, tests them by running code and hunts for surprising ones reports its surprise as a shift in the LLM’s own belief; its abstract says nothing about whether the data postdate the model’s training or whether the model’s prior beliefs match reality <button class="cite" data-c="agarwal2025">Agarwal ’25</button>. A recent study does score hypotheses against exact truth and against a calibrated panel of other models, and finds that selecting from a large pool raises the share of true, unexpected claims; its truth comes from two tabulated machine-learning benchmarks <button class="cite" data-c="yang2026">Yang ’26</button>.</p>
+<h2><span class="num">02</span>The first two weeks</h2>
 
-<p>Attempts to grade ideas against the future grade against papers. One protocol freezes AI-written research questions and scores them against later astronomy literature; it found that an LLM prompted alone showed relevance that looked memorised, and that two human annotators agreed poorly on the grades <button class="cite" data-c="mao2026">Mao ’26</button>.</p>
+<p class="note">A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
-<p>The exam paper now exists. The fourth Gaia data release covers 2.8 billion sources from 66 months of observation, with time series for all of them <button class="cite" data-c="gaiadr4">Gaia DR4 ’26</button>, and the mission describes it as roughly 400 TB, forty times its predecessor <button class="cite" data-c="esadr4">ESA DR4 ’26</button>. It became public in December 2026, so a model whose training ended earlier has not seen it.</p>
+<p class="step"><b>Days 1 to 3</b> Build the harness. A model with no web access, whose training ended before the release, writes 200 falsifiable statements about quantities that exist only in the new release, each with a probability and with the archive query that would test it. Fifty of the queries are checked by hand.</p>
 
-<h2><span class="num">03</span>The first two weeks</h2>
+<p class="step"><b>Days 4 to 6</b> Run the queries and record true or false. This is the first data, and it answers the cheapest question first: what share of the statements turn out to be trivially true, or not testable by a query at all.</p>
 
-<p class="punch">Two hundred statements and their verdicts by the end of the first week.</p>
+<p class="step"><b>Days 7 to 10</b> Scale to about 2,000 statements from several models. Compute the calibration curves, and score each model against a baseline that only extrapolates from the previous release.</p>
 
-<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
+<p class="step"><b>Days 11 to 14</b> Publish the labelled set, the curves, and the short list of statements that held although the models rated them unlikely, for astronomers to pick over.</p>
 
-<p>Days 1 to 3: build the harness. A model with no web access, whose training ended before the release, writes 200 falsifiable statements about quantities that exist only in the new release, each with a probability and with the archive query that would test it. Fifty of the queries are checked by hand.</p>
+<h2><span class="num">03</span>If it works</h2>
 
-<p>Days 4 to 6: run the queries and record true or false. This is the first data, and it answers the cheapest question first: what share of the statements turn out to be trivially true, or not testable by a query at all.</p>
+<p class="win nolead">The result that would matter is a calibration curve for AI hypotheses that is graded by measurement, on data no model could have memorised, together with evidence that the labelled outcomes can be used to pick better hypotheses from a pool. If that works once, it works again at every large release, and each one is a new exam that cannot be studied for.</p>
 
-<p>Days 7 to 10: scale to about 2,000 statements from several models. Compute the calibration curves, and score each model against a baseline that only extrapolates from the previous release.</p>
+<p class="win"><b>A smaller result would still be worth having.</b> A clean demonstration of how miscalibrated current models are about nature when no paper tells them the answer.</p>
 
-<p>Days 11 to 14: publish the labelled set, the curves, and the short list of statements that held although the models rated them unlikely, for astronomers to pick over.</p>
+<h2><span class="num">04</span>How it dies</h2>
 
-<h2><span class="num">04</span>If it works</h2>
+<p class="kill"><b>Leakage from the previous release.</b> Much of the new catalogue restates what the earlier one showed, so a statement can be true because the model remembers the old data. The exam is expected to be informative only for quantities that are new in this release, and only when scored against a baseline that extrapolates from the old one.</p>
 
-<p>The result that would matter is a calibration curve for AI hypotheses that is graded by measurement, on data no model could have memorised, together with evidence that the labelled outcomes can be used to pick better hypotheses from a pool. If that works once, it works again at every large release, and each one is a new exam that cannot be studied for.</p>
+<p class="kill"><b>The catalogue is not nature.</b> Counts and distributions in an archive are shaped by how the instrument selects and processes sources. A statement can be true of the catalogue and false of the sky. The statements have to be written as claims about the catalogue, which narrows what the exam can say about physics.</p>
 
-<p>A smaller result would still be worth having: a clean demonstration of how miscalibrated current models are about nature when no paper tells them the answer.</p>
+<p class="kill"><b>Machine-written tests can be wrong.</b> If the query does not test what the statement says, the verdict is noise. The hand-check of fifty queries is there to measure that error rate; it does not remove it.</p>
 
-<h2><span class="num">05</span>How it dies</h2>
+<p class="kill"><b>The exam expires.</b> Any model trained after the release has seen papers about it. The approach depends on a continuing supply of large releases.</p>
 
-<p class="punch">The cheapest way it dies is on day six, if most statements turn out trivially true or untestable.</p>
-
-<p>Leakage from the previous release. Much of the new catalogue restates what the earlier one showed, so a statement can be true because the model remembers the old data. The exam is expected to be informative only for quantities that are new in this release, and only when scored against a baseline that extrapolates from the old one.</p>
-
-<p>The catalogue is not nature. Counts and distributions in an archive are shaped by how the instrument selects and processes sources. A statement can be true of the catalogue and false of the sky. The statements have to be written as claims about the catalogue, which narrows what the exam can say about physics.</p>
-
-<p>Machine-written tests can be wrong. If the query does not test what the statement says, the verdict is noise. The hand-check of fifty queries is there to measure that error rate; it does not remove it.</p>
-
-<p>The exam expires. Any model trained after the release has seen papers about it. The approach depends on a continuing supply of large releases.</p>
-
-<p>The novelty is thin. The loop, the surprise score and the truth-table scoring are all published; what is proposed is their combination on post-training measurements. A hostile referee would call it an existing method run on a new dataset. And the novelty score on this page comes from an AI system, a kind of judge that one study found to favour ideas that sound new over ideas that pan out <button class="cite" data-c="jiang2026">Jiang ’26</button>.</p>
+<p class="kill"><b>The novelty is thin.</b> The loop, the surprise score and the truth-table scoring are all published; what is proposed is their combination on post-training measurements. A hostile referee would call it an existing method run on a new dataset. And the novelty score on this page comes from an AI system, a kind of judge that one study found to favour ideas that sound new over ideas that pan out <button class="cite" data-c="jiang2026">Jiang ’26</button>.</p>
 
 <div class="openclaim">
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that statements about a new data release can be generated, tested automatically and scored into a meaningful calibration curve within two weeks is a conjecture: no harness has been built and no statement tested. It is claim <span class="mono">I5-C</span> in the public ledger. That nobody has graded model-written hypotheses against a post-training data release with stated probabilities is claim <span class="mono">I5-N</span>, true only to our knowledge after about a dozen web searches in a field that moves weekly. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<h2><span class="num">06</span>What lost this hour</h2>
+<h2><span class="num">05</span>What lost this hour</h2>
 
-<p>This idea was the winner of six candidates sketched in the hour, and the other five were dropped after a prior-art check. The check was unkind to the field: every candidate about making AI better at research turned out to be at least partly taken.</p>
+<p class="note">This idea was the winner of six candidates sketched in the hour, and the other five were dropped after a prior-art check. The check was unkind to the field: every candidate about making AI better at research turned out to be at least partly taken.</p>
 
-<p>Backtesting idea generators against the future. Taken: one framework already grades AI-generated ideas by matching them to papers published in the 30 months after a cutoff <button class="cite" data-c="jiang2026">Jiang ’26</button>, and a benchmark of 624 episodes across 52 topics asks whether models can forecast what researchers study next <button class="cite" data-c="li2026">Li ’26</button>.</p>
+<p class="lost"><b>Backtesting idea generators against the future.</b> Taken: one framework already grades AI-generated ideas by matching them to papers published in the 30 months after a cutoff <button class="cite" data-c="jiang2026">Jiang ’26</button>, and a benchmark of 624 episodes across 52 topics asks whether models can forecast what researchers study next <button class="cite" data-c="li2026">Li ’26</button>.</p>
 
-<p>Using corrected and retracted papers as ground truth for an AI referee. Taken: a benchmark of 83 published papers with 91 errors that led to errata or retraction already exists, and the best model in it found 21.1% of the errors <button class="cite" data-c="son2025">Son ’25</button>.</p>
+<p class="lost"><b>Using corrected and retracted papers as ground truth for an AI referee.</b> Taken: a benchmark of 83 published papers with 91 errors that led to errata or retraction already exists, and the best model in it found 21.1% of the errors <button class="cite" data-c="son2025">Son ’25</button>.</p>
 
-<p>Measuring how often an AI novelty check is wrong. Taken: a benchmark of 1,381 research ideas judged by human experts finds that model novelty judgments often diverge from the human ones <button class="cite" data-c="schopf2026">Schopf ’26</button>.</p>
+<p class="lost"><b>Measuring how often an AI novelty check is wrong.</b> Taken: a benchmark of 1,381 research ideas judged by human experts finds that model novelty judgments often diverge from the human ones <button class="cite" data-c="schopf2026">Schopf ’26</button>.</p>
 
-<p>Training a selector on outcomes to pick better ideas from a pool. Taken: a reward model trained on 19,670 preference pairs is reported to beat much larger models at judging research ideas and to improve best-of-N selection <button class="cite" data-c="xin2026">Xin ’26</button>.</p>
+<p class="lost"><b>Training a selector on outcomes to pick better ideas from a pool.</b> Taken: a reward model trained on 19,670 preference pairs is reported to beat much larger models at judging research ideas and to improve best-of-N selection <button class="cite" data-c="xin2026">Xin ’26</button>.</p>
 
-<p>An engine that finds the same mathematical problem solved in two fields that do not cite each other. Taken: a method that strips papers down to a field-free description of their mechanism already retrieves such cross-field pairs <button class="cite" data-c="kulikowski2026">Kulikowski ’26</button>.</p>
+<p class="lost"><b>An engine that finds the same mathematical problem solved in two fields that do not cite each other.</b> Taken: a method that strips papers down to a field-free description of their mechanism already retrieves such cross-field pairs <button class="cite" data-c="kulikowski2026">Kulikowski ’26</button>.</p>
 
-<p>A surprise meter for the literature, flagging new papers whose results a model fails to predict. Largely taken: across more than two million papers, a language model’s perplexity on a paper predicts more divided reviews and longer editorial delays <button class="cite" data-c="zhang2025">Zhang ’25</button>, and outcome prediction itself is weak <button class="cite" data-c="sehwag2026">Sehwag ’26</button>, so surprise would mostly measure the model’s own errors.</p>
+<p class="lost"><b>A surprise meter for the literature, flagging new papers whose results a model fails to predict.</b> Largely taken: across more than two million papers, a language model’s perplexity on a paper predicts more divided reviews and longer editorial delays <button class="cite" data-c="zhang2025">Zhang ’25</button>, and outcome prediction itself is weak <button class="cite" data-c="sehwag2026">Sehwag ’26</button>, so surprise would mostly measure the model’s own errors.</p>
 
-<p>Outside the AI theme, using cloud quantum processors as cosmic-ray detectors lost on upside: correlated errors from muons and gamma rays have been measured directly on dedicated chips with muon detectors beside them <button class="cite" data-c="li2024">Li ’24</button>, and a cloud user cannot add those detectors.</p>
+<p class="lost nolead">Outside the AI theme, using cloud quantum processors as cosmic-ray detectors lost on upside: correlated errors from muons and gamma rays have been measured directly on dedicated chips with muon detectors beside them <button class="cite" data-c="li2024">Li ’24</button>, and a cloud user cannot add those detectors.</p>
 
-<h2><span class="num">07</span>The fine print</h2>
-
-<p>Idea 5 of the 72-hour idea sprint, in ai for research, astronomy data, proposed Thursday 17 December 2026, 15:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
-
-<p>The drafter scored this idea <b>upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I5-E</span> in the ledger, and the author has not signed them. Upside 4: a way to grade and then train scientific judgment against measurement would be a tool, and it repeats at every large data release; this is the drafter’s most uncertain score. Novelty 3: a combination of published parts, and the drafter may be overrating it. Data speed 5: the data is public and the test is a query. Solo fit 4: no hardware, but it needs care with archive queries and selection effects from someone who is not an astronomer.</p>
-
-<p>The archive is free. Model calls for a few thousand statements are expected to cost tens of dollars; this has not been priced. A laptop is enough.</p>
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 5 of the 72-hour idea sprint, in ai for research, astronomy data, proposed Thursday 17 December 2026, 15:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I5-E</span> in the ledger, and the author has not signed them. Upside 4: a way to grade and then train scientific judgment against measurement would be a tool, and it repeats at every large data release; this is the drafter’s most uncertain score. Novelty 3: a combination of published parts, and the drafter may be overrating it. Data speed 5: the data is public and the test is a query. Solo fit 4: no hardware, but it needs care with archive queries and selection effects from someone who is not an astronomer.</p><p>The archive is free. Model calls for a few thousand statements are expected to cost tens of dollars; this has not been priced. A laptop is enough.</p></div></details>
 
 <p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
 

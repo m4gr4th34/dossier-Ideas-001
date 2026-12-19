@@ -9,93 +9,77 @@ active: lineage.html
 
 <p class="punch">The laboratory proved the physics. The phone industry built the detector. Nobody has introduced them.</p>
 
-<p class="scores"><span class="mono"><b>16</b> of 20 · cleared the bar</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>4</b> data speed</span> <span class="mono"><b>5</b> solo fit</span></p>
+<p class="scores"><span class="mono"><b>16</b> of 20</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>4</b> data speed</span> <span class="mono"><b>5</b> solo fit</span> <span class="mono pill ok">cleared the bar</span></p>
 
-<p class="abstract"><b>Idea 28 · 16 of 20 · cleared the bar.</b> Conjecture: a laboratory method reads the density and grain size of snow from how long laser light lingers inside it, using photon-counting equipment that fills a bench. The proximity sensors sold for phones are photon counters too, and one of them retails for about ten dollars. We conjecture that such a chip, held just above the snow, is expected to resolve enough of the lingering light to estimate density, and possibly grain size. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> Hours per sample on a laboratory bench; a phone part that does the same kind of counting for ten dollars.</p><p class="glance g-test"><b>First test</b> One chip, a freezer, a kitchen scale: does the tail of the histogram follow the density?</p><p class="glance g-kill"><b>How it dies</b> The surface flash drowns the glow, and the chip cannot tell snow from a white card.</p></div>
 
-<h2><span class="num">01</span>The bet</h2>
+<p class="abstract"><b>The bet · untested.</b> Conjecture: a laboratory method reads the density and grain size of snow from how long laser light lingers inside it, using photon-counting equipment that fills a bench. The proximity sensors sold for phones are photon counters too, and one of them retails for about ten dollars. We conjecture that such a chip, held just above the snow, is expected to resolve enough of the lingering light to estimate density, and possibly grain size. <b>Nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author.</p>
 
-<p>Snow is not white the way paint is white. Light goes in, bounces between ice grains thousands of times, and comes back out late. How late depends on how tightly the snow is packed and how big the grains are.</p>
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>Snow is not white the way paint is white. Light goes in, bounces between ice grains thousands of times, and comes back out late. How late depends on how tightly the snow is packed and how big the grains are.</p><p>Those two numbers matter. Density turns a snow depth into an amount of water. Grain size governs how much sunlight the snow absorbs, and how it bonds. Today they are measured by digging a pit and weighing samples, or with instruments that cost as much as a car.</p><p>The lidar chip that helps a phone focus its camera fires a brief laser pulse and times individual returning photons. That is the same measurement, in a part smaller than a fingernail. The proposal is to hold one just above the snow, read out its raw timing data, and see how much of the delayed glow it can resolve.</p></div></details>
 
-<p>Those two numbers matter. Density turns a snow depth into an amount of water. Grain size governs how much sunlight the snow absorbs, and how it bonds. Today they are measured by digging a pit and weighing samples, or with instruments that cost as much as a car.</p>
+<h2><span class="num">01</span>Why now</h2>
 
-<p>The lidar chip that helps a phone focus its camera fires a brief laser pulse and times individual returning photons. That is the same measurement, in a part smaller than a fingernail. The proposal is to hold one just above the snow, read out its raw timing data, and see how much of the delayed glow it can resolve.</p>
+<p class="fact"><b>The physics is demonstrated.</b> A model predicts the time-dependent reflectance of dry snow from its density, grain radius and soot content, and a lidar built from laboratory photon-counting parts recovered them from measurements at two wavelengths. Density came out nearly linear against ground truth, though biased low; grain size roughly one to one with an outlier. Integration took from about 40 minutes to several hours per sample <button class="cite" data-c="henley2024">Henley ’24</button>. An earlier field study had measured the scattering and absorption of glacier ice separately with a photon-counting lidar <button class="cite" data-c="allgaier2022">Allgaier ’22</button>.</p>
 
-<h2><span class="num">02</span>Why now</h2>
+<p class="fact"><b>The authors name the next step themselves.</b> A rugged, portable instrument, with the remark that components like those in a recent phone could make it feasible, and a detector placed closer to the surface for faster collection <button class="cite" data-c="henley2024">Henley ’24</button>.</p>
 
-<p class="punch">Hours per sample on a laboratory bench; a phone part that does the same kind of counting for ten dollars.</p>
-
-<p>The physics is demonstrated. A model predicts the time-dependent reflectance of dry snow from its density, grain radius and soot content, and a lidar built from laboratory photon-counting parts recovered them from measurements at two wavelengths. Density came out nearly linear against ground truth, though biased low; grain size roughly one to one with an outlier. Integration took from about 40 minutes to several hours per sample <button class="cite" data-c="henley2024">Henley ’24</button>. An earlier field study had measured the scattering and absorption of glacier ice separately with a photon-counting lidar <button class="cite" data-c="allgaier2022">Allgaier ’22</button>.</p>
-
-<p>The authors name the next step themselves: a rugged, portable instrument, with the remark that components like those in a recent phone could make it feasible, and a detector placed closer to the surface for faster collection <button class="cite" data-c="henley2024">Henley ’24</button>.</p>
-
-<p>The cheap detector is ready. One proximity sensor used in research retails for ten dollars, pools 216 single-photon detectors into nine zones, returns a timing histogram for each, and records the shape of its own laser pulse with every measurement <button class="cite" data-c="mu2024">Mu ’24</button>. Its maker describes the family as built on single-photon detectors with histogram output and a 940 nanometre laser <button class="cite" data-c="amspage">ams product page</button>. Such chips have already been used to classify materials by subsurface scattering <button class="cite" data-c="plastics2023">plastics study ’23</button> <button class="cite" data-c="callenberg2021">Callenberg ’21</button>. On two searches, no use of one on snow was found. That is true only to our knowledge.</p>
+<p class="fact"><b>The cheap detector is ready.</b> One proximity sensor used in research retails for ten dollars, pools 216 single-photon detectors into nine zones, returns a timing histogram for each, and records the shape of its own laser pulse with every measurement <button class="cite" data-c="mu2024">Mu ’24</button>. Its maker describes the family as built on single-photon detectors with histogram output and a 940 nanometre laser <button class="cite" data-c="amspage">ams product page</button>. Such chips have already been used to classify materials by subsurface scattering <button class="cite" data-c="plastics2023">plastics study ’23</button> <button class="cite" data-c="callenberg2021">Callenberg ’21</button>. On two searches, no use of one on snow was found. That is true only to our knowledge.</p>
 
 <div class="reported">
 <span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by the seller, seen only as a search-engine excerpt.</b> The description of the sensor family, its laser wavelength and its histogram output comes from the manufacturer’s product page. Ordinary explanation to keep in view: a product page describes a part built for measuring distance, and nothing on it speaks to timing light inside a scattering material; the timing resolution that matters here was not read from any source.
 </div>
 
-<h2><span class="num">03</span>The first two weeks</h2>
+<h2><span class="num">02</span>The first two weeks</h2>
 
-<p class="punch">One chip, a freezer, a kitchen scale: does the tail of the histogram follow the density?</p>
+<p class="note">A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
-<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
+<p class="step"><b>Days 1 to 3</b> Buy the sensor on a breakout board and a microcontroller. Read out the raw and reference histograms. Point it at a black card and a white card to learn the shape of its own pulse and its internal stray light.</p>
 
-<p>Days 1 to 3: buy the sensor on a breakout board and a microcontroller. Read out the raw and reference histograms. Point it at a black card and a white card to learn the shape of its own pulse and its internal stray light.</p>
+<p class="step"><b>Days 4 to 7</b> Make test snow at home: shaved ice, crushed ice sieved to different grain sizes, each packed to several densities and weighed in a known volume. Hold the sensor a centimetre or two above the surface in the dark, with a small baffle between laser and detector, and record the histograms.</p>
 
-<p>Days 4 to 7: make test snow at home: shaved ice, crushed ice sieved to different grain sizes, each packed to several densities and weighed in a known volume. Hold the sensor a centimetre or two above the surface in the dark, with a small baffle between laser and detector, and record the histograms.</p>
+<p class="step"><b>Days 8 to 11</b> Fit the tail of each histogram. Plot the decay of the late light against the weighed density, and the early shape against grain size measured from close-up photographs.</p>
 
-<p>Days 8 to 11: fit the tail of each histogram. Plot the decay of the late light against the weighed density, and the early shape against grain size measured from close-up photographs.</p>
+<p class="step"><b>Days 12 to 14</b> If there is real snow within reach, repeat on it, with a density sample weighed on the spot. Publish the data, the code and the baffle design either way.</p>
 
-<p>Days 12 to 14: if there is real snow within reach, repeat on it, with a density sample weighed on the spot. Publish the data, the code and the baffle design either way.</p>
+<h2><span class="num">03</span>If it works</h2>
 
-<h2><span class="num">04</span>If it works</h2>
+<p class="win nolead">If the tail tracks density, one ten-dollar part mounted over a snowfield is expected to give both depth, which is what it was built to measure, and density. Depth times density is the amount of water in the snowpack, the figure that water managers and avalanche forecasters want, from a part cheap enough to scatter by the hundred.</p>
 
-<p>If the tail tracks density, one ten-dollar part mounted over a snowfield is expected to give both depth, which is what it was built to measure, and density. Depth times density is the amount of water in the snowpack, the figure that water managers and avalanche forecasters want, from a part cheap enough to scatter by the hundred.</p>
+<p class="win nolead">Grain size would be a second prize, and the same trick is expected to carry to other pale, grainy materials: powders, foams, paper, soil crusts.</p>
 
-<p>Grain size would be a second prize, and the same trick is expected to carry to other pale, grainy materials: powders, foams, paper, soil crusts.</p>
+<h2><span class="num">04</span>How it dies</h2>
 
-<h2><span class="num">05</span>How it dies</h2>
+<p class="kill nolead">Timing. The laboratory system used 16 picosecond bins and laser pulses under 90 picoseconds <button class="cite" data-c="henley2024">Henley ’24</button>. The chip’s pulse and bins are expected to be many times coarser; its exact figures were not read. The whole signal may fit in a few bins.</p>
 
-<p class="punch">The cheapest way this dies: the surface flash drowns the glow, and the chip cannot tell snow from a white card.</p>
+<p class="kill nolead">Geometry. The laboratory put the laser spot and the detector’s view 4 to 10 centimetres apart <button class="cite" data-c="henley2024">Henley ’24</button>. On the chip they are millimetres apart, so the prompt reflection from the surface is expected to swamp the delayed light, and the chip’s built-in correction for detector saturation cannot be switched off <button class="cite" data-c="mu2024">Mu ’24</button>.</p>
 
-<p>Timing. The laboratory system used 16 picosecond bins and laser pulses under 90 picoseconds <button class="cite" data-c="henley2024">Henley ’24</button>. The chip’s pulse and bins are expected to be many times coarser; its exact figures were not read. The whole signal may fit in a few bins.</p>
+<p class="kill"><b>One colour. With a single wavelength, soot cannot be measured, and density and grain size may not separate.</b> A density reading alone is the realistic first goal.</p>
 
-<p>Geometry. The laboratory put the laser spot and the detector’s view 4 to 10 centimetres apart <button class="cite" data-c="henley2024">Henley ’24</button>. On the chip they are millimetres apart, so the prompt reflection from the surface is expected to swamp the delayed light, and the chip’s built-in correction for detector saturation cannot be switched off <button class="cite" data-c="mu2024">Mu ’24</button>.</p>
+<p class="kill nolead">Wet snow. The model assumes dry, deep, uniform snow <button class="cite" data-c="henley2024">Henley ’24</button>. Snow near melting, common in mild winters, is outside it.</p>
 
-<p>One colour. With a single wavelength, soot cannot be measured, and density and grain size may not separate. A density reading alone is the realistic first goal.</p>
+<p class="kill"><b>Home-made snow is not snow.</b> Shaved ice has odd grain shapes, and a kitchen scale and close-up photographs are crude ground truth.</p>
 
-<p>Wet snow. The model assumes dry, deep, uniform snow <button class="cite" data-c="henley2024">Henley ’24</button>. Snow near melting, common in mild winters, is outside it.</p>
-
-<p>Home-made snow is not snow. Shaved ice has odd grain shapes, and a kitchen scale and close-up photographs are crude ground truth.</p>
-
-<p>The next step was named in print in 2024. Someone may have taken it; novelty rests on two searches.</p>
+<p class="kill"><b>The next step was named in print in 2024.</b> Someone may have taken it; novelty rests on two searches.</p>
 
 <div class="openclaim">
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that a ten-dollar photon-counting proximity sensor can resolve enough of the delayed light from snow to estimate its density is a conjecture: nothing has been built or measured. It is claim <span class="mono">I28-C</span> in the public ledger. That no such chip has been used on snow is claim <span class="mono">I28-N</span>, true only to our knowledge after two searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<h2><span class="num">06</span>What lost this hour</h2>
+<h2><span class="num">05</span>What lost this hour</h2>
 
-<p>Six candidates were sketched this hour, three of them about making AI better at research. None of those three won: two were taken and one had too little upside. The winner is a physics experiment that cleared the sprint’s bar with the lowest total that does. The others were dropped as follows.</p>
+<p class="note">Six candidates were sketched this hour, three of them about making AI better at research. None of those three won: two were taken and one had too little upside. The winner is a physics experiment that cleared the sprint’s bar with the lowest total that does. The others were dropped as follows.</p>
 
-<p>The same chip pointed at living tissue, as a cheap blood-oxygen or muscle monitor. Dropped: the drafter’s own rough estimate, not checked against a source, is that water absorbs the chip’s wavelength strongly enough to cut the delayed light too short to time, and a pulse oximeter built on photon-timing histograms has been described <button class="cite" data-c="tofoximeter2021">ToF pulse oximeter ’21</button>.</p>
+<p class="lost"><b>The same chip pointed at living tissue, as a cheap blood-oxygen or muscle monitor.</b> Dropped: the drafter’s own rough estimate, not checked against a source, is that water absorbs the chip’s wavelength strongly enough to cut the delayed light too short to time, and a pulse oximeter built on photon-timing histograms has been described <button class="cite" data-c="tofoximeter2021">ToF pulse oximeter ’21</button>.</p>
 
-<p>Confirmed errors in free textbooks as an exam for AI error-finders. About 16, but with an upside of 3. One publisher’s reader-reported corrections are reviewed by subject experts <button class="cite" data-c="openstaxhelp">OpenStax help page</button>, and the nearest benchmark uses errors inserted by a model <button class="cite" data-c="flaws2025">FLAWS ’25</button>. It lost on upside: the errors are in introductory material.</p>
+<p class="lost"><b>Confirmed errors in free textbooks as an exam for AI error-finders.</b> About 16, but with an upside of 3. One publisher’s reader-reported corrections are reviewed by subject experts <button class="cite" data-c="openstaxhelp">OpenStax help page</button>, and the nearest benchmark uses errors inserted by a model <button class="cite" data-c="flaws2025">FLAWS ’25</button>. It lost on upside: the errors are in introductory material.</p>
 
-<p>Open referee reports in physics, including those on rejected papers, as an exam for AI referees. Taken: a dataset already gathers more than 36,000 papers and 89,000 reviews from two open-review sites, one of them a physics publisher <button class="cite" data-c="orb2023">ORB ’23</button>, and another covers multi-round review at a multidisciplinary journal <button class="cite" data-c="firstpass2026">FIRSTPASS ’26</button>.</p>
+<p class="lost"><b>Open referee reports in physics, including those on rejected papers, as an exam for AI referees.</b> Taken: a dataset already gathers more than 36,000 papers and 89,000 reviews from two open-review sites, one of them a physics publisher <button class="cite" data-c="orb2023">ORB ’23</button>, and another covers multi-round review at a multidisciplinary journal <button class="cite" data-c="firstpass2026">FIRSTPASS ’26</button>.</p>
 
-<p>Research directions that were set aside for a stated reason, checked for whether the reason still holds. Taken or close: a preprint mines articles for statements that part of the work was not done and the obstacle named <button class="cite" data-c="parked2026">parked-questions preprint ’26</button>.</p>
+<p class="lost"><b>Research directions that were set aside for a stated reason, checked for whether the reason still holds.</b> Taken or close: a preprint mines articles for statements that part of the work was not done and the obstacle named <button class="cite" data-c="parked2026">parked-questions preprint ’26</button>.</p>
 
-<p>A home-built nuclear magnetic resonance set in the Earth’s field for water in leaves, wood or snow. Taken: leaf water has been tracked by proton relaxometry at fields below the Earth’s <button class="cite" data-c="fabricant2024">Fabricant ’24</button>.</p>
+<p class="lost"><b>A home-built nuclear magnetic resonance set in the Earth’s field for water in leaves, wood or snow.</b> Taken: leaf water has been tracked by proton relaxometry at fields below the Earth’s <button class="cite" data-c="fabricant2024">Fabricant ’24</button>.</p>
 
-<h2><span class="num">07</span>The fine print</h2>
-
-<p>Idea 28 of the 72-hour idea sprint, in optics and snow physics; low-cost photon counting, proposed Friday 18 December 2026, 14:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
-
-<p>The drafter scored this idea <b>upside 4, novelty 3, data speed 4, solo fit 5; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I28-E</span> in the ledger, and the author has not signed them. Upside 4: depth and density from one cheap part would give the water content of a snowpack at a cost that allows dense networks. Novelty 3: the method is published and its authors pointed at phone-class parts; doing it with one was not found on two searches. Data speed 4: parts arrive in days and a freezer supplies samples, but it is a build, and real snow depends on the weather. Solo fit 5: the author’s own trade is photon timing, and the parts cost tens of dollars.</p>
-
-<p>A sensor breakout board, a microcontroller and a kitchen scale: tens of dollars. The ten-dollar figure is for the bare chip as reported in a research paper; board prices were not checked.</p>
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 28 of the 72-hour idea sprint, in optics and snow physics; low-cost photon counting, proposed Friday 18 December 2026, 14:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 4, novelty 3, data speed 4, solo fit 5; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I28-E</span> in the ledger, and the author has not signed them. Upside 4: depth and density from one cheap part would give the water content of a snowpack at a cost that allows dense networks. Novelty 3: the method is published and its authors pointed at phone-class parts; doing it with one was not found on two searches. Data speed 4: parts arrive in days and a freezer supplies samples, but it is a build, and real snow depends on the weather. Solo fit 5: the author’s own trade is photon timing, and the parts cost tens of dollars.</p><p>A sensor breakout board, a microcontroller and a kitchen scale: tens of dollars. The ten-dollar figure is for the bare chip as reported in a research paper; board prices were not checked.</p></div></details>
 
 <p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
 <!--/slot:body-->
@@ -149,6 +133,27 @@ active: lineage.html
   .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
   .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
   footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
   /* MODERN-LOOK:END */
 
   .kicker:first-child{margin-top:34px}
@@ -157,6 +162,45 @@ active: lineage.html
   .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
   .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
   .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
   h2 + .punch{margin-top:12px}
   @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
 <!--/slot:head_extra-->

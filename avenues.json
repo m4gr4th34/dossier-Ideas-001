@@ -1,8 +1,8 @@
 {
  "avenues": [
   {
-   "name": "Idea 8 · Comment and Reply: published physics disputes as an exam for AI referees",
-   "thesis": "Conjecture: the Comments that physicists publish against specific papers, and the authors’ Replies, form an expert-written exam for AI referees that renews itself every month. A model shown only the criticised paper is expected to recover the published objection for a measurable fraction of Comments, and that fraction is expected to differ between Comments written before and after the model’s training cutoff. Scored 17 of 20 by the AI drafter.",
+   "name": "Idea 8 · Comment and Reply",
+   "thesis": "Experts have been writing the answer key for decades, one dispute at a time. Untested conjecture, scored 17 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -13,8 +13,8 @@
    ]
   },
   {
-   "name": "Idea 13 · The kitchen loop: does real experimental feedback teach a model what it does not know?",
-   "thesis": "Conjecture: a language model that states sealed numerical predictions for simple tabletop experiments, and is then shown the measured results of thirty of them, is expected to become better calibrated about the next ones than the same model shown no results. The experiments are fluid and soft-matter measurements made with household materials and a phone camera, about three a day. Scored 17 of 20 by the AI drafter.",
+   "name": "Idea 13 · The kitchen loop",
+   "thesis": "Ten real experiments a week, each one a lesson the model cannot have memorised. Untested conjecture, scored 17 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -25,8 +25,8 @@
    ]
   },
   {
-   "name": "Idea 18 · Nature keeps running the experiment: re-testing published anomalies on the data that arrived after they were published",
-   "thesis": "Conjecture: when a published anomaly was found in a public data stream that is still flowing, the cleanest experiment is to freeze the published test and run it only on the data that arrived afterwards. We conjecture that an AI agent can keep a register of such claims, each with the date on which enough new data will exist, and run each test when its date comes. The first target is a 2023 claim that cosmic-ray rates foreshadow earthquakes. Scored 17 of 20 by the AI drafter.",
+   "name": "Idea 18 · Nature keeps running the experiment",
+   "thesis": "The data stream did not stop when the paper was published. Neither did the experiment. Untested conjecture, scored 17 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -37,8 +37,8 @@
    ]
   },
   {
-   "name": "Idea 19 · The scorekeeper: a dated ledger of what theorists predicted before the measurement came in",
-   "thesis": "Conjecture: theory papers publish numbers for quantities nobody has measured yet, the measurements arrive years later, and nobody keeps the score across methods and fields. We conjecture that an AI agent can build that ledger from dated preprints, that it is expected to show which kinds of prediction carry error bars worth believing, and that those track records are a better prior for judging a new idea than any model’s opinion. Scored 17 of 20 by the AI drafter.",
+   "name": "Idea 19 · The scorekeeper",
+   "thesis": "Every prediction that was later measured is a completed experiment on the method that made it. Nobody has collected the results. Untested conjecture, scored 17 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -49,8 +49,8 @@
    ]
   },
   {
-   "name": "Idea 33 · The optics netlist: turn the literature’s setup figures into machine-readable beam paths",
-   "thesis": "The bet, untested: every experimental optics paper carries a drawing of its apparatus, and nobody has turned those drawings into data. Electronics has done exactly this for circuit schematics. We conjecture that current vision models, given a setup figure and its caption, are expected to recover the parts list well and the beam path poorly, and that a few hundred hand-checked figures are enough to measure that gap and start closing it.",
+   "name": "Idea 33 · The optics netlist",
+   "thesis": "Every optics paper draws its experiment. No machine can read the drawing. Untested conjecture, scored 17 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -61,7 +61,7 @@
   },
   {
    "name": "Idea 1 · An AI physicist with real photons in the loop",
-   "thesis": "Conjecture: an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor and revises its ideas from the measured counts could deliver the first AI-conceived photonic experiment verified on hardware with no human design step. Scored 16 of 20 by the AI drafter.",
+   "thesis": "The agent does not stop at a design. It is told what the photons did. Untested conjecture, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -72,8 +72,8 @@
    ]
   },
   {
-   "name": "Idea 5 · Graded by the sky: a fresh data release as a blind exam for AI hypotheses",
-   "thesis": "Conjecture: a large data release that postdates a model’s training can serve as a blind exam for its scientific judgment. The model writes falsifiable statements about the new data with a probability on each, a script tests them against the archive, and the result is a calibration curve graded by measurements instead of by papers or by other models. Scored 16 of 20 by the AI drafter.",
+   "name": "Idea 5 · Graded by the sky",
+   "thesis": "Ask the model what the sky will say, then ask the sky. Untested conjecture, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -84,8 +84,8 @@
    ]
   },
   {
-   "name": "Idea 6 · Problems with a referee built in: agents on open bounds in quantum communication",
-   "thesis": "Conjecture: a physicist can write down open problems from his own subfield in a form a program can check, set in advance what improvement would matter, and let autonomous agents attack them, and some of the runs will return verified results that are new. A week-old benchmark reports this working on 30 of 41 open physics problems. The method is not new; the choice of problems and the expert’s bar are. Scored 16 of 20 by the AI drafter.",
+   "name": "Idea 6 · Problems with a referee built in",
+   "thesis": "Pick problems where being right can be checked by a machine, then let the machines try. Untested conjecture, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -95,8 +95,8 @@
    ]
   },
   {
-   "name": "Idea 9 · The unperformed-experiments ledger: old proposals that have become cheap",
-   "thesis": "Conjecture: among the experiments that physicists proposed in print between 1995 and 2015 and that nobody has reported performing, a few are now cheap enough for one person, because the equipment they needed can be rented by the shot or bought as commodity parts. A machine-built ledger of such proposals, checked against two answer keys, is expected to find at least one, and that one can then be run. Scored 16 of 20 by the AI drafter.",
+   "name": "Idea 9 · The unperformed-experiments ledger",
+   "thesis": "These are ideas that already passed peer review. They are waiting only for someone to notice the price dropped. Untested conjecture, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -107,8 +107,8 @@
    ]
   },
   {
-   "name": "Idea 10 · The logbook exam: a working observatory’s public log as a daily test of experimental judgment",
-   "thesis": "Conjecture: the public electronic logbook of a gravitational-wave observatory, where staff record every fault, test and fix, can be turned into an exam in experimental troubleshooting that renews itself daily. A model shown a fault report and the log before it is expected to predict the diagnosis the staff later reached for a measurable fraction of cases, and reading the log’s history is expected to raise that fraction. Scored 16 of 20 by the AI drafter.",
+   "name": "Idea 10 · The logbook exam",
+   "thesis": "Some of the best experimentalists in the world set a new problem every day and post the answer a few days later. Untested conjecture, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -119,8 +119,8 @@
    ]
   },
   {
-   "name": "Idea 11 · Instrument-first ideas: an atlas of what one person can rent, borrow or build, and a test of whether it helps",
-   "thesis": "Conjecture: an idea generator that is shown a dated list of the real instruments one person can rent by the hour, use for free, or build from a published parts list will propose first experiments that can actually be priced and started within two weeks more often than the same generator without the list. Scored 16 of 20 by the AI drafter, with an upside of 3: by this sprint’s own rule, which asks for an upside of at least 4, nothing cleared the bar this hour.",
+   "name": "Idea 11 · Instrument-first ideas",
+   "thesis": "Start from what can be measured this month, and let the ideas come from there. Untested conjecture, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -131,8 +131,8 @@
    ]
   },
   {
-   "name": "Idea 14 · Every laptop is a laboratory: a real-hardware exam for experimental agents, with a speaker and a microphone",
-   "thesis": "Conjecture: the speaker and microphone of an ordinary laptop are enough to give an AI agent real, noisy, physical experiments that it can run by itself, hundreds a day, with answers a ruler can check. A set of such measurement tasks is expected to separate agents that can handle real instruments from agents that can only describe how. Scored 16 of 20 by the AI drafter.",
+   "name": "Idea 14 · Every laptop is a laboratory",
+   "thesis": "Real waves, real noise, a ruler for an answer key, and no laboratory. Untested conjecture, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -143,8 +143,8 @@
    ]
   },
   {
-   "name": "Idea 20 · The lost-and-found office: oddities that citizen-science volunteers flagged and nobody followed up",
-   "thesis": "Conjecture: the public discussion boards of citizen-science projects hold volunteer reports of strange objects that no scientist ever followed up, and we conjecture that an AI agent reading every thread, resolving each report to an object, and checking it against the literature is expected to recover a list of them worth a second look. Scored 16 of 20 by the AI drafter.",
+   "name": "Idea 20 · The lost-and-found office",
+   "thesis": "The discoveries are already written down, by the people who made them, in threads nobody was assigned to read. Untested conjecture, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -155,8 +155,8 @@
    ]
   },
   {
-   "name": "Idea 22 · Finish the abandoned experiment: telescope programmes that won their time, took their data and never published",
-   "thesis": "Conjecture: observatory archives hold thousands of programmes whose question was judged worth telescope time, whose data were taken and are now public, and whose answer was never published. We conjecture that an AI agent that reads each such programme’s stated aim and runs that test on the archived data is expected to recover real results, many of them null, at almost no cost. Scored 16 of 20 by the AI drafter.",
+   "name": "Idea 22 · Finish the abandoned experiment",
+   "thesis": "The idea passed review, the telescope did its part, and the data are public. Only the answer is missing. Untested conjecture, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -167,8 +167,8 @@
    ]
   },
   {
-   "name": "Idea 24 · Try again: experiments that failed at the synchrotron for a reason that has since been removed",
-   "thesis": "Conjecture: one large X-ray facility requires a two-page report after every publicly funded session, saying what was measured and how well it went, and makes the reports public after three years. We conjecture that an AI reader of these reports is expected to produce a usable table of why real experiments fail, and a shortlist of experiments that failed for want of beam quality before the machine was rebuilt in 2020 and are expected to be worth trying again. Scored 16 of 20 by the AI drafter.",
+   "name": "Idea 24 · Try again",
+   "thesis": "A failed experiment with a dated reason is a proposal waiting for the reason to expire. Untested conjecture, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -179,8 +179,8 @@
    ]
   },
   {
-   "name": "Idea 25 · Experiments that never happened: how often AI research agents report a patent’s made-up example as a measured result",
-   "thesis": "Conjecture: patents are allowed to contain experiments that were never run, written with invented numbers, and people who cite them almost always take them for real. We conjecture that AI research agents, which read patents as a technical source, are expected to make the same mistake at a rate that can be measured in two weeks and cut with a simple filter. Scored 16 of 20 by the AI drafter, but with an upside of 3, so it does not clear the sprint’s bar.",
+   "name": "Idea 25 · Experiments that never happened",
+   "thesis": "One experiment in six in these patents was never run. The question is how many of them an AI will vouch for. Untested conjecture, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -191,8 +191,8 @@
    ]
   },
   {
-   "name": "Idea 26 · What made it convincing: the revisions that moved expert-graded evidence up a notch, as a school for AI experiment planners",
-   "thesis": "Conjecture: one journal grades the strength of evidence in every paper it reviews on a fixed six-word scale, publishes the reviews, and grades the paper again after the authors revise. We conjecture that the cases where the grade went up are a record of which added work experts accepted as strengthening a claim, and that this record is expected to teach and test an AI on the question that matters most when planning research: which experiment next. Scored 16 of 20 by the AI drafter.",
+   "name": "Idea 26 · What made it convincing",
+   "thesis": "A grade, a list of requests, a reply, a new grade. That is one worked example of how evidence gets stronger, and there are hundreds. Untested conjecture, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -203,8 +203,8 @@
    ]
   },
   {
-   "name": "Idea 27 · Recall notices for science: when a numerical library fixes a wrong-answer bug, find the published results that were exposed",
-   "thesis": "Conjecture: the numerical libraries that science runs on keep a public record of every bug they fix, including the ones that silently returned wrong numbers. Nothing tells the researchers whose published analysis called the faulty function. We conjecture that an AI agent can read those fixes, find the public research code that was exposed, and, where the code still runs, re-run it with the old and the corrected library to see whether a published number moves. Scored 16 of 20 by the AI drafter.",
+   "name": "Idea 27 · Recall notices for science",
+   "thesis": "The bug is public, the fix is public and the research code is public. Only the letter to the authors is missing. Untested conjecture, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -215,8 +215,8 @@
    ]
   },
   {
-   "name": "Idea 28 · Snow, timed: a ten-dollar lidar chip as a probe of snow density and grain size",
-   "thesis": "Conjecture: a laboratory method reads the density and grain size of snow from how long laser light lingers inside it, using photon-counting equipment that fills a bench. The proximity sensors sold for phones are photon counters too, and one of them retails for about ten dollars. We conjecture that such a chip, held just above the snow, is expected to resolve enough of the lingering light to estimate density, and possibly grain size. Scored 16 of 20 by the AI drafter.",
+   "name": "Idea 28 · Snow, timed",
+   "thesis": "The laboratory proved the physics. The phone industry built the detector. Nobody has introduced them. Untested conjecture, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -227,8 +227,8 @@
    ]
   },
   {
-   "name": "Idea 31 · Proof on trial: can AI provers machine-check the security of large-alphabet quantum key distribution?",
-   "thesis": "The bet, untested: in the last ten weeks, three groups have had a computer check the security proof of a quantum key distribution protocol line by line, one of them written largely by AI agents, and the checks turned up assumptions the published proofs never stated. None of the three is a large-alphabet protocol, the kind that packs many bits into one photon’s arrival time. We conjecture that a physicist who knows that protocol family, working with AI coding agents and a proof assistant, is expected to get a first machine-checked piece of its security proof within two weeks, and a list of what the paper proof left unsaid. Scored 16 of 20 by the AI drafter.",
+   "name": "Idea 31 · Proof on trial",
+   "thesis": "Three proofs checked by machine in ten weeks. Each one coughed up an assumption nobody had written down. Untested conjecture, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -240,7 +240,7 @@
   },
   {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
-   "thesis": "Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter.",
+   "thesis": "The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -252,7 +252,7 @@
   },
   {
    "name": "Idea 4 · A lab economy for a basic-income currency",
-   "thesis": "Conjecture: the rules of a currency that pays everyone a basic income can be tested as a real-money online game with about 100 paid participants in two weeks, and the same run can test whether LLM-simulated players predict human behaviour in an interactive economy. Scored 15 of 20 by the AI drafter.",
+   "thesis": "A currency rule is a claim about how people will behave. People can be asked. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -263,8 +263,8 @@
    ]
   },
   {
-   "name": "Idea 7 · The unwritten half: a failure-and-know-how corpus for one experimental subfield",
-   "thesis": "Conjecture: a few hours of structured interviews with experimental physicists about what failed and what nobody writes down, run by an AI interviewer and published with consent, will measurably improve a model’s answers to practical questions in that subfield, tested on an expert whose interview was held out. Scored 15 of 20 by the AI drafter, below the bar this sprint set for itself.",
+   "name": "Idea 7 · The unwritten half",
+   "thesis": "The literature records what worked. The corridor remembers what did not. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -275,8 +275,8 @@
    ]
   },
   {
-   "name": "Idea 12 · The language blind spot: are machine novelty checks only reading English?",
-   "thesis": "Conjecture: the novelty checks that idea-generating systems rely on, this dossier’s included, miss prior work published only in languages other than English more often than they miss comparable work in English, and searching in the source language is expected to recover much of the difference. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour.",
+   "name": "Idea 12 · The language blind spot",
+   "thesis": "New to our knowledge has so far meant new in English. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -287,8 +287,8 @@
    ]
   },
   {
-   "name": "Idea 15 · Listening for falling satellites: a census of re-entry sonic booms in public seismic and citizen-sensor data",
-   "thesis": "Conjecture: the sonic booms of spacecraft and rocket stages falling back through the atmosphere can be found, for many re-entries and not only one, in seismic and infrasound recordings that are already public, including those of inexpensive citizen stations. A first census is expected to show how often a falling object is heard and where the method fails. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour.",
+   "name": "Idea 15 · Listening for falling satellites",
+   "thesis": "The method was proved on one falling spacecraft. Nobody has yet counted the rest. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -299,8 +299,8 @@
    ]
   },
   {
-   "name": "Idea 16 · Scores you can lose: sealed, independently timestamped predictions in place of an AI drafter’s opinion scores",
-   "thesis": "Conjecture: an AI drafter that must attach to each idea a few numerical predictions about the idea’s own first experiment, sealed with a timestamp that a third party can verify, will turn out to be measurably miscalibrated, and the record of how its predictions resolve is expected to be a better guide to its ideas than the scores it gives them. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour.",
+   "name": "Idea 16 · Scores you can lose",
+   "thesis": "A score is an opinion. A sealed prediction is a bet the drafter can lose in public. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -311,8 +311,8 @@
    ]
   },
   {
-   "name": "Idea 17 · The pattern nobody has shaken: a self-tuning rig built from audio parts hunts a fourteen-fold quasipattern",
-   "thesis": "Conjecture: a dish of oil on a bass shaker, driven by a sound file with seven frequencies and tuned in a closed loop against a camera, is expected to reach wave patterns that tuning by hand has not reached, and we conjecture that the fourteen-fold quasipattern, predicted by theory and found in computer models, is the right first target. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour.",
+   "name": "Idea 17 · The pattern nobody has shaken",
+   "thesis": "The drive is a sound file. The detector is a webcam. The search is thirteen settings wide, which is too many for a hand and few enough for a program. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -323,8 +323,8 @@
    ]
   },
   {
-   "name": "Idea 21 · Beat the errata page: an outside agent audits a fresh data release and is scored as the official list of known issues grows",
-   "thesis": "Conjecture: an AI agent that reads a new flagship data release against its own documentation is expected to find some of the faults that the mission will later list as known issues, and the official list, which grows after the agent’s findings are sealed, is a referee that no model can have read. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour.",
+   "name": "Idea 21 · Beat the errata page",
+   "thesis": "The answer key has not been written yet, and the people who will write it are not taking part. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -335,8 +335,8 @@
    ]
   },
   {
-   "name": "Idea 23 · Enter the blind test: an AI agent in the contests where engineers predict an experiment before they are shown the result",
-   "thesis": "Conjecture: the blind prediction challenges that engineers run on themselves are a ready-made exam for an AI agent that claims it can foresee an experiment. The packet given to entrants is documented, the truth is a measurement, and a field of human teams is there to be ranked against. We conjecture that an agent given the same packet and open simulation software is expected to produce a rankable entry within two weeks. Scored 15 of 20 by the AI drafter, below the sprint’s bar.",
+   "name": "Idea 23 · Enter the blind test",
+   "thesis": "Engineers already built the exam and already sat it. The agent only has to turn up. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -347,8 +347,8 @@
    ]
   },
   {
-   "name": "Idea 29 · Entanglement on a stargazer’s budget: can a hobby astronomy camera catch photon pairs arriving together?",
-   "thesis": "The bet, untested: the paired photons that carry Einstein’s famous paradox have just been seen with an ordinary scientific camera, with no photon counting at all. Hobby astronomy cameras now have comparable sensors at a fraction of the price. We conjecture that one of them, a blue laser pointer’s worth of pump light and a small crystal are expected to show the same paired arrivals on a kitchen table. Scored 15 of 20 by the AI drafter, below the sprint’s bar.",
+   "name": "Idea 29 · Entanglement on a stargazer’s budget",
+   "thesis": "The paradox has been photographed with a lab camera. Nobody was found to have tried the one from the telescope shop. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -359,8 +359,8 @@
    ]
   },
   {
-   "name": "Idea 30 · The lithium flash: can a 3D-printed spectrograph watch falling rockets stain the sky?",
-   "thesis": "The bet, untested: at dusk, lithium atoms ninety kilometres up glow red in the last sunlight, and that glow was once tracked with simple twilight instruments. Lithium is now the signature metal of burning spacecraft. We conjecture that a 3D-printed amateur spectrograph and a hobby camera are expected to see the lithium line at twilight, and that a scatter of them could watch for the clouds that falling rockets leave. Scored 15 of 20 by the AI drafter, one point below the sprint’s bar.",
+   "name": "Idea 30 · The lithium flash",
+   "thesis": "The sky has a lithium line. Rockets are adding to it. One laser is watching. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -372,8 +372,8 @@
    ]
   },
   {
-   "name": "Idea 32 · The butterfly test: fork an AI agent mid-task, nudge one copy, and see if its jumpiness predicts its half-life",
-   "thesis": "The bet, untested: an AI agent that fails on long tasks behaves like something with a half-life, and a running agent can be copied mid-task in a way no living system can. Copy it, give one copy a nudge that changes nothing in meaning, and count how often the two copies end differently. We conjecture that this flip rate, measured in minutes on short tasks, is expected to track the agent’s failure rate on long ones and to rise in the steps before a failure. Scored 15 of 20 by the AI drafter, below the sprint’s bar.",
+   "name": "Idea 32 · The butterfly test",
+   "thesis": "A lake cannot be copied. An agent can. Kick one copy and watch. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -385,7 +385,7 @@
   },
   {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
-   "thesis": "Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter.",
+   "thesis": "The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,

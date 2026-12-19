@@ -9,87 +9,71 @@ active: lineage.html
 
 <p class="punch">Pick problems where being right can be checked by a machine, then let the machines try.</p>
 
-<p class="scores"><span class="mono"><b>16</b> of 20 · cleared the bar</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>2</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>5</b> solo fit</span></p>
+<p class="scores"><span class="mono"><b>16</b> of 20</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>2</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>5</b> solo fit</span> <span class="mono pill ok">cleared the bar</span></p>
 
-<p class="abstract"><b>Idea 6 · 16 of 20 · cleared the bar.</b> Conjecture: a physicist can write down open problems from his own subfield in a form a program can check, set in advance what improvement would matter, and let autonomous agents attack them, and some of the runs will return verified results that are new. A week-old benchmark reports this working on 30 of 41 open physics problems. The method is not new; the choice of problems and the expert’s bar are. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> The evidence that this works is seven days old, and one of its examples is from this subfield.</p><p class="glance g-test"><b>First test</b> The first verdicts arrive on day six, from a program, not from a referee.</p><p class="glance g-kill"><b>How it dies</b> The likeliest disappointment is a pile of verified results that nobody needed.</p></div>
 
-<h2><span class="num">01</span>The bet</h2>
+<p class="abstract"><b>The bet · untested.</b> Conjecture: a physicist can write down open problems from his own subfield in a form a program can check, set in advance what improvement would matter, and let autonomous agents attack them, and some of the runs will return verified results that are new. A week-old benchmark reports this working on 30 of 41 open physics problems. The method is not new; the choice of problems and the expert’s bar are. <b>Nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author.</p>
 
-<p>Take open problems from one’s own subfield and write each as a task card: the best published value, a program that checks whether a submission beats it, and a target, fixed in advance by the expert, that would count as mattering. Then let autonomous agents work on each card for hours at a time and keep every run, failures included.</p>
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>Take open problems from one’s own subfield and write each as a task card: the best published value, a program that checks whether a submission beats it, and a target, fixed in advance by the expert, that would count as mattering. Then let autonomous agents work on each card for hours at a time and keep every run, failures included.</p><p>The verifier is the experiment. A submission either passes the check or it does not, so there is data within hours and no argument about whether a result is real. What stays open is whether it is important, and that is why the target is set before any run.</p><p>This is not a new method. It is a decision about where to point one: at problems chosen by someone who knows which bounds the field cares about, in a subfield, high-dimensional quantum communication, where results are stated as bounds that a certificate can prove.</p></div></details>
 
-<p>The verifier is the experiment. A submission either passes the check or it does not, so there is data within hours and no argument about whether a result is real. What stays open is whether it is important, and that is why the target is set before any run.</p>
+<h2><span class="num">01</span>Why now</h2>
 
-<p>This is not a new method. It is a decision about where to point one: at problems chosen by someone who knows which bounds the field cares about, in a subfield, high-dimensional quantum communication, where results are stated as bounds that a certificate can prove.</p>
+<p class="fact"><b>A benchmark posted on 11 December 2026 measures exactly this.</b> It has 50 research tasks in seven areas of physics, 41 of them open problems, each with a reference from the literature and a programmatic verifier that measures progress beyond it. Across 1,200 autonomous runs with a six-hour budget per task, agents went beyond the reference on 30 of the 41 open problems, about 73%, and 35 new results were identified by independent verification and comparison with the literature <button class="cite" data-c="chen2026">Chen ’26</button>. The paper is a week old and has not been through peer review.</p>
 
-<h2><span class="num">02</span>Why now</h2>
+<p class="fact"><b>Two details matter for the choice of problems.</b> The benchmark’s examples of new results include optimal distances for seven entries in the tables of quantum error-correcting codes, which is quantum information. And its authors report that agents were better at advancing existing results through rigorous proofs and certified computations than through new constructions or optimisation <button class="cite" data-c="chen2026">Chen ’26</button>. That says where to aim: at bounds that can be tightened and certified, more than at designs that have to be invented.</p>
 
-<p class="punch">The evidence that this works is seven days old, and one of its examples is from this subfield.</p>
+<p class="fact"><b>High-dimensional quantum key distribution fits that description.</b> A published framework computes its secret-key rates from the dual of a semidefinite program, with further techniques to tighten the bounds, for time-bin and frequency-bin entangled photons; its abstract leaves open how tight the bounds are and how far the method scales <button class="cite" data-c="kanitschar2024">Kanitschar ’24</button>. A feasible point of a dual problem is a certificate: a program can check it, and it proves a bound whoever found it.</p>
 
-<p>A benchmark posted on 11 December 2026 measures exactly this. It has 50 research tasks in seven areas of physics, 41 of them open problems, each with a reference from the literature and a programmatic verifier that measures progress beyond it. Across 1,200 autonomous runs with a six-hour budget per task, agents went beyond the reference on 30 of the 41 open problems, about 73%, and 35 new results were identified by independent verification and comparison with the literature <button class="cite" data-c="chen2026">Chen ’26</button>. The paper is a week old and has not been through peer review.</p>
+<h2><span class="num">02</span>The first two weeks</h2>
 
-<p>Two details matter for the choice of problems. The benchmark’s examples of new results include optimal distances for seven entries in the tables of quantum error-correcting codes, which is quantum information. And its authors report that agents were better at advancing existing results through rigorous proofs and certified computations than through new constructions or optimisation <button class="cite" data-c="chen2026">Chen ’26</button>. That says where to aim: at bounds that can be tightened and certified, more than at designs that have to be invented.</p>
+<p class="note">A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
-<p>High-dimensional quantum key distribution fits that description. A published framework computes its secret-key rates from the dual of a semidefinite program, with further techniques to tighten the bounds, for time-bin and frequency-bin entangled photons; its abstract leaves open how tight the bounds are and how far the method scales <button class="cite" data-c="kanitschar2024">Kanitschar ’24</button>. A feasible point of a dual problem is a certificate: a program can check it, and it proves a bound whoever found it.</p>
+<p class="step"><b>Days 1 to 3</b> Write ten task cards in high-dimensional quantum communication. Each has a reference value from a named paper, a verifier, and a target set in advance. Candidate families are key-rate lower bounds for practical time-bin measurements at fixed dimension and noise, and their finite-size versions. Whether each candidate is really open has not been checked; that check is the first job. Two cards reproduce known results, to test the harness.</p>
 
-<h2><span class="num">03</span>The first two weeks</h2>
+<p class="step"><b>Days 4 to 5</b> Attack the verifiers before the agents do. Feed each one wrong answers that look right, and fix every leak.</p>
 
-<p class="punch">The first verdicts arrive on day six, from a program, not from a referee.</p>
+<p class="step"><b>Days 6 to 12</b> Run agents on every card, several six-hour runs each. The two reproduction cards say within a day whether the harness works at all.</p>
 
-<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
+<p class="step"><b>Days 13 to 14</b> Re-verify any advance independently, compare it with the literature, and publish every run with its transcript.</p>
 
-<p>Days 1 to 3: write ten task cards in high-dimensional quantum communication. Each has a reference value from a named paper, a verifier, and a target set in advance. Candidate families are key-rate lower bounds for practical time-bin measurements at fixed dimension and noise, and their finite-size versions. Whether each candidate is really open has not been checked; that check is the first job. Two cards reproduce known results, to test the harness.</p>
+<h2><span class="num">03</span>If it works</h2>
 
-<p>Days 4 to 5: attack the verifiers before the agents do. Feed each one wrong answers that look right, and fix every leak.</p>
+<p class="win nolead">The result that would matter is a verified bound in quantum communication that beats the published one by the margin the expert set in advance, found by an agent and checked by a program. Several such results would be a paper. A working personal pipeline for producing them is worth more than any one of them, because it turns the complaint behind this sprint around: the feedback is no longer missing, it is built into the problem.</p>
 
-<p>Days 6 to 12: run agents on every card, several six-hour runs each. The two reproduction cards say within a day whether the harness works at all.</p>
+<h2><span class="num">04</span>How it dies</h2>
 
-<p>Days 13 to 14: re-verify any advance independently, compare it with the literature, and publish every run with its transcript.</p>
+<p class="kill"><b>Significance.</b> A bound improved by one percent is new and may be worthless. The benchmark’s open tasks may also have been chosen for being tractable. Setting the target before the runs is the only defence, and it works only if the expert is honest about what the field would care about.</p>
 
-<h2><span class="num">04</span>If it works</h2>
+<p class="kill"><b>Verifier exploits.</b> An agent optimises for what the program accepts, and a leaky verifier will be satisfied by a wrong answer. The benchmark’s authors tested theirs adversarially; a hand-written verifier for a new problem starts with no such history.</p>
 
-<p>The result that would matter is a verified bound in quantum communication that beats the published one by the margin the expert set in advance, found by an agent and checked by a program. Several such results would be a paper. A working personal pipeline for producing them is worth more than any one of them, because it turns the complaint behind this sprint around: the feedback is no longer missing, it is built into the problem.</p>
+<p class="kill"><b>Overlap. The benchmark’s task list is gated and was not read.</b> Some of the candidate problems may already be in it, and solved.</p>
 
-<h2><span class="num">05</span>How it dies</h2>
+<p class="kill"><b>Cost. Dozens of six-hour agent runs use a great deal of model time.</b> The cost has not been priced and may exceed what a personal subscription allows.</p>
 
-<p class="punch">The likeliest disappointment is a pile of verified results that nobody needed.</p>
-
-<p>Significance. A bound improved by one percent is new and may be worthless. The benchmark’s open tasks may also have been chosen for being tractable. Setting the target before the runs is the only defence, and it works only if the expert is honest about what the field would care about.</p>
-
-<p>Verifier exploits. An agent optimises for what the program accepts, and a leaky verifier will be satisfied by a wrong answer. The benchmark’s authors tested theirs adversarially; a hand-written verifier for a new problem starts with no such history.</p>
-
-<p>Overlap. The benchmark’s task list is gated and was not read. Some of the candidate problems may already be in it, and solved.</p>
-
-<p>Cost. Dozens of six-hour agent runs use a great deal of model time. The cost has not been priced and may exceed what a personal subscription allows.</p>
-
-<p>The novelty is low and scored that way. Anyone can do this, and after a result like the benchmark’s many will. The edge is the choice of problems, which lasts only as long as others do not make the same choice.</p>
+<p class="kill"><b>The novelty is low and scored that way.</b> Anyone can do this, and after a result like the benchmark’s many will. The edge is the choice of problems, which lasts only as long as others do not make the same choice.</p>
 
 <div class="openclaim">
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that an expert-written list of ten problems in high-dimensional quantum communication will yield a verified new bound in two weeks is a conjecture: no task card has been written, no candidate has been confirmed open, and no agent has been run. It is claim <span class="mono">I6-C</span> in the public ledger. That no one has pointed such agents at this particular family of problems is claim <span class="mono">I6-N</span>, true only to our knowledge and unlikely to stay true for long. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<h2><span class="num">06</span>What lost this hour</h2>
+<h2><span class="num">05</span>What lost this hour</h2>
 
-<p>This idea won a funnel of seven candidates. Its closest rival scored 15, and the rest were dropped after a prior-art check.</p>
+<p class="note">This idea won a funnel of seven candidates. Its closest rival scored 15, and the rest were dropped after a prior-art check.</p>
 
-<p>The runner-up was an atlas of tensions: mine the literature for the same physical quantity measured by different groups and rank the disagreements. The extraction half exists for astronomy: a rules-based system pulled 298 measurements of the Hubble constant from 208,541 papers and recovered the known 3.5 sigma disagreement <button class="cite" data-c="crossland2019">Crossland ’19</button>, and a follow-up extracted over 231,000 measurements from the abstracts of about 248,000 papers <button class="cite" data-c="crossland2021">Crossland ’21</button>. A full-text version across physics appears open, but most of what it flags is expected to be extraction errors and mismatched definitions. It lost on upside.</p>
+<p class="lost"><b>The runner-up was an atlas of tensions: mine the literature for the same physical quantity measured by different groups and rank the disagreements.</b> The extraction half exists for astronomy: a rules-based system pulled 298 measurements of the Hubble constant from 208,541 papers and recovered the known 3.5 sigma disagreement <button class="cite" data-c="crossland2019">Crossland ’19</button>, and a follow-up extracted over 231,000 measurements from the abstracts of about 248,000 papers <button class="cite" data-c="crossland2021">Crossland ’21</button>. A full-text version across physics appears open, but most of what it flags is expected to be extraction errors and mismatched definitions. It lost on upside.</p>
 
-<p>A language-model-guided search for record-breaking quantum codes. Taken: the same kind of search has already found seven record-breaking binary linear codes and improved 22 table entries <button class="cite" data-c="seddas2026">Seddas ’26</button>, and the benchmark above reports optimal distances for seven quantum code-table entries <button class="cite" data-c="chen2026">Chen ’26</button>.</p>
+<p class="lost"><b>A language-model-guided search for record-breaking quantum codes.</b> Taken: the same kind of search has already found seven record-breaking binary linear codes and improved 22 table entries <button class="cite" data-c="seddas2026">Seddas ’26</button>, and the benchmark above reports optimal distances for seven quantum code-table entries <button class="cite" data-c="chen2026">Chen ’26</button>.</p>
 
-<p>A gym of public record tables on which agents are scored by records broken. Taken: a platform of open problems with verifiers and leaderboards reports 12 new state-of-the-art results found by agents <button class="cite" data-c="bianchi2026">Bianchi ’26</button>.</p>
+<p class="lost"><b>A gym of public record tables on which agents are scored by records broken.</b> Taken: a platform of open problems with verifiers and leaderboards reports 12 new state-of-the-art results found by agents <button class="cite" data-c="bianchi2026">Bianchi ’26</button>.</p>
 
-<p>A checker that recomputes every number in a paper. Taken: a checker built on a language model found objective mistakes in published AI papers, with human experts confirming 263 of 316 flagged issues <button class="cite" data-c="bianchi2025">Bianchi ’25</button>.</p>
+<p class="lost"><b>A checker that recomputes every number in a paper.</b> Taken: a checker built on a language model found objective mistakes in published AI papers, with human experts confirming 263 of 316 flagged issues <button class="cite" data-c="bianchi2025">Bianchi ’25</button>.</p>
 
-<p>A memory of failed directions, mined from the literature, to stop an idea generator repeating them. Not clearly taken, but no way was found to measure its effect within two weeks. It lost on data speed.</p>
+<p class="lost"><b>A memory of failed directions, mined from the literature, to stop an idea generator repeating them.</b> Not clearly taken, but no way was found to measure its effect within two weeks. It lost on data speed.</p>
 
-<p>A test of the Born rule on a cloud photonic chip. A dedicated five-path interferometer already bounds higher-order interference at more than four orders of magnitude below the ordinary kind <button class="cite" data-c="kauten2015">Kauten ’15</button>; a shared cloud chip is not expected to come close.</p>
+<p class="lost"><b>A test of the Born rule on a cloud photonic chip.</b> A dedicated five-path interferometer already bounds higher-order interference at more than four orders of magnitude below the ordinary kind <button class="cite" data-c="kauten2015">Kauten ’15</button>; a shared cloud chip is not expected to come close.</p>
 
-<h2><span class="num">07</span>The fine print</h2>
-
-<p>Idea 6 of the 72-hour idea sprint, in ai for research, quantum information, proposed Thursday 17 December 2026, 16:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
-
-<p>The drafter scored this idea <b>upside 4, novelty 2, data speed 5, solo fit 5; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I6-E</span> in the ledger, and the author has not signed them. Upside 4: verified new bounds in a live subfield, and a reusable way of getting more. Novelty 2: the method was published a week ago and the idea is to use it well. Data speed 5: a verifier answers in seconds and a run in hours. Solo fit 5: the problems are in the author’s own field and need no hardware.</p>
-
-<p>No hardware. The benchmark’s code is reported to be public; the repository page could not be opened to confirm it. The cost of the agent runs is the main unknown and has not been priced.</p>
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 6 of the 72-hour idea sprint, in ai for research, quantum information, proposed Thursday 17 December 2026, 16:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 4, novelty 2, data speed 5, solo fit 5; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I6-E</span> in the ledger, and the author has not signed them. Upside 4: verified new bounds in a live subfield, and a reusable way of getting more. Novelty 2: the method was published a week ago and the idea is to use it well. Data speed 5: a verifier answers in seconds and a run in hours. Solo fit 5: the problems are in the author’s own field and need no hardware.</p><p>No hardware. The benchmark’s code is reported to be public; the repository page could not be opened to confirm it. The cost of the agent runs is the main unknown and has not been priced.</p></div></details>
 
 <p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
 <!--/slot:body-->
@@ -143,6 +127,27 @@ active: lineage.html
   .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
   .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
   footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
   /* MODERN-LOOK:END */
 
   .kicker:first-child{margin-top:34px}
@@ -151,6 +156,45 @@ active: lineage.html
   .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
   .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
   .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
   h2 + .punch{margin-top:12px}
   @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
 <!--/slot:head_extra-->

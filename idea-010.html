@@ -376,6 +376,27 @@
   .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
   .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
   footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
   /* MODERN-LOOK:END */
 
   .kicker:first-child{margin-top:34px}
@@ -384,6 +405,45 @@
   .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
   .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
   .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
   h2 + .punch{margin-top:12px}
   @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
   /* Chrome width is UNIVERSAL and skin-owned: this rule is injected AFTER the head_extra slot so no
@@ -418,93 +478,77 @@
 
 <p class="punch">Some of the best experimentalists in the world set a new problem every day and post the answer a few days later.</p>
 
-<p class="scores"><span class="mono"><b>16</b> of 20 · cleared the bar</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>4</b> solo fit</span></p>
+<p class="scores"><span class="mono"><b>16</b> of 20</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>4</b> solo fit</span> <span class="mono pill ok">cleared the bar</span></p>
 
-<p class="abstract"><b>Idea 10 · 16 of 20 · cleared the bar.</b> Conjecture: the public electronic logbook of a gravitational-wave observatory, where staff record every fault, test and fix, can be turned into an exam in experimental troubleshooting that renews itself daily. A model shown a fault report and the log before it is expected to predict the diagnosis the staff later reached for a measurable fraction of cases, and reading the log’s history is expected to raise that fraction. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> The logbook has been treated as a library. It could be an examination hall.</p><p class="glance g-test"><b>First test</b> The data is already on the web and tomorrow’s questions have not been written yet.</p><p class="glance g-kill"><b>How it dies</b> The answers were never written down.</p></div>
 
-<h2><span class="num">01</span>The bet</h2>
+<p class="abstract"><b>The bet · untested.</b> Conjecture: the public electronic logbook of a gravitational-wave observatory, where staff record every fault, test and fix, can be turned into an exam in experimental troubleshooting that renews itself daily. A model shown a fault report and the log before it is expected to predict the diagnosis the staff later reached for a measurable fraction of cases, and reading the log’s history is expected to raise that fraction. <b>Nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author.</p>
 
-<p>A gravitational-wave detector is among the most delicate instruments ever built, and the people who run it write down everything: the lock was lost at this time, this is what we suspected, this is what we tried, this is what it turned out to be. One of the two American observatories publishes that logbook on the open web, and has for years.</p>
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>A gravitational-wave detector is among the most delicate instruments ever built, and the people who run it write down everything: the lock was lost at this time, this is what we suspected, this is what we tried, this is what it turned out to be. One of the two American observatories publishes that logbook on the open web, and has for years.</p><p>That is a record of expert experimental judgment, written in real time, with the outcome a few entries later. Take a fault report. Give a model that report and nothing after it, ask what the cause will turn out to be and what it would check first, then compare with what the staff went on to write.</p><p>Tomorrow there will be new entries that no model has seen. And the exam has a second question built in: does a model do better when it is also given the weeks of log before the fault? If it does, it is learning from an experimental record.</p></div></details>
 
-<p>That is a record of expert experimental judgment, written in real time, with the outcome a few entries later. Take a fault report. Give a model that report and nothing after it, ask what the cause will turn out to be and what it would check first, then compare with what the staff went on to write.</p>
+<h2><span class="num">01</span>Why now</h2>
 
-<p>Tomorrow there will be new entries that no model has seen. And the exam has a second question built in: does a model do better when it is also given the weeks of log before the fault? If it does, it is learning from an experimental record.</p>
+<p class="fact"><b>The missing ingredient in machine-made science is experimental judgment, and there is little real data to test it on.</b> A position paper names the gap: models are trained on a literature that omits the tacit and failure knowledge of laboratory practice <button class="cite" data-c="bisht2026">Bisht ’26</button>. A benchmark published this month tests models on running optics experiments, but in a simulator, and even there the best model passes about half the tasks and scores zero on the hardest assembly <button class="cite" data-c="qian2026">Qian ’26</button>.</p>
 
-<h2><span class="num">02</span>Why now</h2>
+<p class="fact"><b>The logbooks have been used, but as something to search.</b> A retrieval system for the logbooks of three observatories dates from 2017 <button class="cite" data-c="mukund2017">Mukund ’17</button>; a 2026 question-answering framework indexes detector logbooks alongside papers and theses, and was evaluated on surrogate datasets because benchmarking on private data was not possible <button class="cite" data-c="mukund2026">Mukund ’26</button>. Accelerator laboratories have built similar assistants over their own logbooks <button class="cite" data-c="sulc2024">Sulc ’24</button>. All of these help a person find an old entry. None found asks a model to predict the next one.</p>
 
-<p class="punch">The logbook has been treated as a library. It could be an examination hall.</p>
-
-<p>The missing ingredient in machine-made science is experimental judgment, and there is little real data to test it on. A position paper names the gap: models are trained on a literature that omits the tacit and failure knowledge of laboratory practice <button class="cite" data-c="bisht2026">Bisht ’26</button>. A benchmark published this month tests models on running optics experiments, but in a simulator, and even there the best model passes about half the tasks and scores zero on the hardest assembly <button class="cite" data-c="qian2026">Qian ’26</button>.</p>
-
-<p>The logbooks have been used, but as something to search. A retrieval system for the logbooks of three observatories dates from 2017 <button class="cite" data-c="mukund2017">Mukund ’17</button>; a 2026 question-answering framework indexes detector logbooks alongside papers and theses, and was evaluated on surrogate datasets because benchmarking on private data was not possible <button class="cite" data-c="mukund2026">Mukund ’26</button>. Accelerator laboratories have built similar assistants over their own logbooks <button class="cite" data-c="sulc2024">Sulc ’24</button>. All of these help a person find an old entry. None found asks a model to predict the next one.</p>
-
-<p>The source is open and live, by its own evidence <button class="cite" data-c="ligoalog">LIGO aLOG ’26</button>. A search this hour found no predictive test built on an observatory or accelerator logbook; that is true only to our knowledge.</p>
+<p class="fact nolead">The source is open and live, by its own evidence <button class="cite" data-c="ligoalog">LIGO aLOG ’26</button>. A search this hour found no predictive test built on an observatory or accelerator logbook; that is true only to our knowledge.</p>
 
 <div class="reported">
 <span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by the observatory’s own page, fetched once.</b> That the logbook is readable without logging in, that its newest entry was dated the evening of 17 December 2026, and that report numbers had passed 93,000, all come from one automated read of the first half of the logbook’s public feed. No licence or terms of use appeared in the part that was read. The ordinary explanation holds: this is a working logbook published for the convenience of a collaboration, not a dataset offered for reuse. Readable is not the same as free to redistribute, and the entries carry their authors’ names.
 </div>
 
-<h2><span class="num">03</span>The first two weeks</h2>
+<h2><span class="num">02</span>The first two weeks</h2>
 
-<p class="punch">The data is already on the web and tomorrow’s questions have not been written yet.</p>
+<p class="note">A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
-<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
+<p class="step"><b>Days 1 to 3</b> Collect six months of entries through the public feed and pages, slowly and politely, keeping report numbers and text and dropping authors’ names. Write to the LIGO Laboratory to say what is being done and ask whether results may be published.</p>
 
-<p>Days 1 to 3: collect six months of entries through the public feed and pages, slowly and politely, keeping report numbers and text and dropping authors’ names. Write to the LIGO Laboratory to say what is being done and ask whether results may be published.</p>
+<p class="step"><b>Days 4 to 6</b> Build the exam. A model reads the log and marks episodes: a fault report, and the later entries in which staff record what they found. The author checks fifty episodes by hand and discards the unclear ones. The protocol is frozen before any model is tested.</p>
 
-<p>Days 4 to 6: build the exam. A model reads the log and marks episodes: a fault report, and the later entries in which staff record what they found. The author checks fifty episodes by hand and discards the unclear ones. The protocol is frozen before any model is tested.</p>
+<p class="step"><b>Days 7 to 11</b> Test two or three current models in two conditions: the fault report alone, and the fault report with the preceding weeks of log. Each model names the likely cause and the first check it would make. A second model judges agreement with what the staff wrote; the author checks thirty judgments by hand. Episodes are split by whether they fall before or after each model’s training cutoff.</p>
 
-<p>Days 7 to 11: test two or three current models in two conditions: the fault report alone, and the fault report with the preceding weeks of log. Each model names the likely cause and the first check it would make. A second model judges agreement with what the staff wrote; the author checks thirty judgments by hand. Episodes are split by whether they fall before or after each model’s training cutoff.</p>
+<p class="step"><b>Days 12 to 14</b> Publish report numbers, protocol and scores: agreement with the staff’s diagnosis, the gain from reading the history, and the gap between old and new episodes. No logbook text is republished.</p>
 
-<p>Days 12 to 14: publish report numbers, protocol and scores: agreement with the staff’s diagnosis, the gain from reading the history, and the gap between old and new episodes. No logbook text is republished.</p>
+<h2><span class="num">03</span>If it works</h2>
 
-<h2><span class="num">04</span>If it works</h2>
+<p class="win nolead">The result that would matter is a model that, given a fresh fault report and the recent log, names the cause the staff later found, clearly more often than it does without the log. That would be evidence, on a real instrument and on events it cannot have memorised, that a model can use an experimental record the way a new member of the team does.</p>
 
-<p>The result that would matter is a model that, given a fresh fault report and the recent log, names the cause the staff later found, clearly more often than it does without the log. That would be evidence, on a real instrument and on events it cannot have memorised, that a model can use an experimental record the way a new member of the team does.</p>
+<p class="win"><b>A clear failure would be worth as much to know.</b> If models cannot do this even with the history in front of them, the limit on machine experimentalists is judgment and not hands, and no robot bench will fix it. Either way the exam keeps running, because the observatory keeps writing.</p>
 
-<p>A clear failure would be worth as much to know. If models cannot do this even with the history in front of them, the limit on machine experimentalists is judgment and not hands, and no robot bench will fix it. Either way the exam keeps running, because the observatory keeps writing.</p>
+<h2><span class="num">04</span>How it dies</h2>
 
-<h2><span class="num">05</span>How it dies</h2>
+<p class="kill"><b>Episodes may not come apart cleanly.</b> Diagnoses are spread over informal comments, shift summaries and conversations that never reach the log. If fewer than a few dozen clean episodes survive the hand check, there is no exam.</p>
 
-<p class="punch">The cheapest way this dies: the answers were never written down.</p>
+<p class="kill"><b>The log is not the instrument.</b> Staff see live signals, plots and one another; the model sees text and whatever figures were attached. A low score may measure missing information and not missing judgment.</p>
 
-<p>Episodes may not come apart cleanly. Diagnoses are spread over informal comments, shift summaries and conversations that never reach the log. If fewer than a few dozen clean episodes survive the hand check, there is no exam.</p>
+<p class="kill"><b>What the staff concluded is not always right, and the first diagnosis is sometimes revised weeks later.</b> The score measures agreement with experts, not truth.</p>
 
-<p>The log is not the instrument. Staff see live signals, plots and one another; the model sees text and whatever figures were attached. A low score may measure missing information and not missing judgment.</p>
+<p class="kill"><b>Permission is unsettled.</b> The logbook is public to read, but no licence was seen, and the entries name the people who wrote them. The plan publishes only report numbers and scores and asks the Laboratory first; a refusal would end the public version.</p>
 
-<p>What the staff concluded is not always right, and the first diagnosis is sometimes revised weeks later. The score measures agreement with experts, not truth.</p>
+<p class="kill"><b>The language is dense with local names for channels and subsystems.</b> A judge model may not be able to tell whether two diagnoses are the same, and the hand check on thirty items only bounds that error.</p>
 
-<p>Permission is unsettled. The logbook is public to read, but no licence was seen, and the entries name the people who wrote them. The plan publishes only report numbers and scores and asks the Laboratory first; a refusal would end the public version.</p>
-
-<p>The language is dense with local names for channels and subsystems. A judge model may not be able to tell whether two diagnoses are the same, and the hand check on thirty items only bounds that error.</p>
-
-<p>One observatory is one instrument and one culture. Skill measured there may not carry to a different laboratory.</p>
+<p class="kill"><b>One observatory is one instrument and one culture.</b> Skill measured there may not carry to a different laboratory.</p>
 
 <div class="openclaim">
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that clean fault-and-diagnosis episodes can be extracted from the public logbook within days, that a model’s agreement with the staff’s diagnosis can be measured, and that reading the preceding log is expected to raise it, is a conjecture: nothing has been collected or run. It is claim <span class="mono">I10-C</span> in the public ledger. That no predictive test built on an observatory or accelerator logbook exists is claim <span class="mono">I10-N</span>, true only to our knowledge after two searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<h2><span class="num">06</span>What lost this hour</h2>
+<h2><span class="num">05</span>What lost this hour</h2>
 
-<p>Six other candidates were sketched this hour. Four ideas about AI for research turned out to be taken; two from other fields scored lower.</p>
+<p class="note">Six other candidates were sketched this hour. Four ideas about AI for research turned out to be taken; two from other fields scored lower.</p>
 
-<p>A search for laser emission lines in the epoch spectra of the new Gaia release. The runner-up. The release provides nearly seven billion epoch spectra for the first time, most with a signal-to-noise ratio below one <button class="cite" data-c="blomme2026">Blomme ’26</button>; earlier archival searches covered 2,821 stars <button class="cite" data-c="fields2025">Fields ’25</button> and 388 stars <button class="cite" data-c="zuckerman2023">Zuckerman ’23</button>, and no search of the new spectra was found. It lost on solo fit: the instrument has no slit, so overlapping spectra are expected to produce false lines that only a specialist could rule out. About 15 of 20.</p>
+<p class="lost"><b>A search for laser emission lines in the epoch spectra of the new Gaia release.</b> The runner-up. The release provides nearly seven billion epoch spectra for the first time, most with a signal-to-noise ratio below one <button class="cite" data-c="blomme2026">Blomme ’26</button>; earlier archival searches covered 2,821 stars <button class="cite" data-c="fields2025">Fields ’25</button> and 388 stars <button class="cite" data-c="zuckerman2023">Zuckerman ’23</button>, and no search of the new spectra was found. It lost on solo fit: the instrument has no slit, so overlapping spectra are expected to produce false lines that only a specialist could rule out. About 15 of 20.</p>
 
-<p>A test of whether a novelty checker finds the prior work that authors themselves missed, using the notes that papers add when they learn of it. Taken in essence: one study already tests novelty checks on 1,060 proposals including disguised copies of published papers, with a module that catches 97 percent of them <button class="cite" data-c="liuzhao2026">Liu, Zhao ’26</button>, and another trains on nearly 80,000 peer reviews annotated for novelty <button class="cite" data-c="mostafa2026">Mostafa ’26</button>.</p>
+<p class="lost"><b>A test of whether a novelty checker finds the prior work that authors themselves missed, using the notes that papers add when they learn of it.</b> Taken in essence: one study already tests novelty checks on 1,060 proposals including disguised copies of published papers, with a module that catches 97 percent of them <button class="cite" data-c="liuzhao2026">Liu, Zhao ’26</button>, and another trains on nearly 80,000 peer reviews annotated for novelty <button class="cite" data-c="mostafa2026">Mostafa ’26</button>.</p>
 
-<p>Disguised known results slipped into an idea stream to calibrate the judge. Taken: this is the disguised-copy test of the same study <button class="cite" data-c="liuzhao2026">Liu, Zhao ’26</button>.</p>
+<p class="lost"><b>Disguised known results slipped into an idea stream to calibrate the judge.</b> Taken: this is the disguised-copy test of the same study <button class="cite" data-c="liuzhao2026">Liu, Zhao ’26</button>.</p>
 
-<p>Record charts for experimental physics, built by extracting the best reported value of each quantity year by year. The method is established for machine-learning leaderboards, where models find the task and metric but struggle to extract the values <button class="cite" data-c="sahinuc2024">Şahinuç ’24</button>; a physics version is an application. About 14 of 20.</p>
+<p class="lost"><b>Record charts for experimental physics, built by extracting the best reported value of each quantity year by year.</b> The method is established for machine-learning leaderboards, where models find the task and metric but struggle to extract the values <button class="cite" data-c="sahinuc2024">Şahinuç ’24</button>; a physics version is an application. About 14 of 20.</p>
 
-<p>Small cash bounties for the first person to show that one of this dossier’s ideas is taken or fatally flawed. Borrowed from an existing programme that pays reviewers to find errors in published papers <button class="cite" data-c="elson2024">Elson ’24</button>; useful, but a service and not a discovery. About 14 of 20.</p>
+<p class="lost"><b>Small cash bounties for the first person to show that one of this dossier’s ideas is taken or fatally flawed.</b> Borrowed from an existing programme that pays reviewers to find errors in published papers <button class="cite" data-c="elson2024">Elson ’24</button>; useful, but a service and not a discovery. About 14 of 20.</p>
 
-<h2><span class="num">07</span>The fine print</h2>
-
-<p>Idea 10 of the 72-hour idea sprint, in ai for research, experimental physics, proposed Thursday 17 December 2026, 20:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
-
-<p>The drafter scored this idea <b>upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I10-E</span> in the ledger, and the author has not signed them. Upside 4: a daily, real-world exam of experimental judgment, and a direct test of whether a model can learn from an experimental record. Novelty 3: assistants that search these logbooks exist; the predictive exam was not found on two searches, and language-model novelty judgments are unreliable. Data speed 5: the log is public and live. Solo fit 4: no hardware, but the author must learn an observatory’s vocabulary well enough to check the episodes.</p>
-
-<p>Model usage for reading six months of entries and running a few hundred episodes in two conditions. Not priced; expected to be in the hundreds of dollars.</p>
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 10 of the 72-hour idea sprint, in ai for research, experimental physics, proposed Thursday 17 December 2026, 20:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I10-E</span> in the ledger, and the author has not signed them. Upside 4: a daily, real-world exam of experimental judgment, and a direct test of whether a model can learn from an experimental record. Novelty 3: assistants that search these logbooks exist; the predictive exam was not found on two searches, and language-model novelty judgments are unreliable. Data speed 5: the log is public and live. Solo fit 4: no hardware, but the author must learn an observatory’s vocabulary well enough to check the episodes.</p><p>Model usage for reading six months of entries and running a few hundred episodes in two conditions. Not priced; expected to be in the hundreds of dollars.</p></div></details>
 
 <p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
 

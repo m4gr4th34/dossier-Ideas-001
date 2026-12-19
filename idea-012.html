@@ -376,6 +376,27 @@
   .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
   .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
   footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
   /* MODERN-LOOK:END */
 
   .kicker:first-child{margin-top:34px}
@@ -384,6 +405,45 @@
   .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
   .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
   .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
   h2 + .punch{margin-top:12px}
   @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
   /* Chrome width is UNIVERSAL and skin-owned: this rule is injected AFTER the head_extra slot so no
@@ -418,87 +478,71 @@
 
 <p class="punch">New to our knowledge has so far meant new in English.</p>
 
-<p class="scores"><span class="mono"><b>15</b> of 20 · below the bar</span> <span class="mono"><b>3</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>4</b> solo fit</span></p>
+<p class="scores"><span class="mono"><b>15</b> of 20</span> <span class="mono"><b>3</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>4</b> solo fit</span> <span class="mono pill no">below the bar</span></p>
 
-<p class="abstract"><b>Idea 12 · 15 of 20 · below the bar.</b> Conjecture: the novelty checks that idea-generating systems rely on, this dossier’s included, miss prior work published only in languages other than English more often than they miss comparable work in English, and searching in the source language is expected to recover much of the difference. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> Either the gap is small and this dossier’s novelty claims are safer than feared, or it is large and nobody’s are.</p><p class="glance g-test"><b>First test</b> The last two days are spent trying to kill this dossier’s own ideas in four more languages.</p><p class="glance g-kill"><b>How it dies</b> English abstracts already close the gap.</p></div>
 
-<h2><span class="num">01</span>The bet</h2>
+<p class="abstract"><b>The bet · untested.</b> Conjecture: the novelty checks that idea-generating systems rely on, this dossier’s included, miss prior work published only in languages other than English more often than they miss comparable work in English, and searching in the source language is expected to recover much of the difference. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. <b>Nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author.</p>
 
-<p>A machine that proposes research ideas has to ask of each one: has this been done? It answers by searching. The search is in English, over indexes that are mostly English, and nobody has measured what that costs.</p>
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>A machine that proposes research ideas has to ask of each one: has this been done? It answers by searching. The search is in English, over indexes that are mostly English, and nobody has measured what that costs.</p><p>The measurement is simple. Take a hundred recent papers published only in Chinese-language journals, and a hundred like them published in English. Rewrite the central idea of each as a fresh proposal in English. Hand all two hundred to a novelty check and count how often it finds the paper the proposal came from. Then run the search again with the queries translated into the source language, and count again.</p><p>The difference between the two counts is the blind spot. The gain from translated queries is the fix. And the last step turns the same tool on this dossier: its ideas, searched for again in four more languages.</p></div></details>
 
-<p>The measurement is simple. Take a hundred recent papers published only in Chinese-language journals, and a hundred like them published in English. Rewrite the central idea of each as a fresh proposal in English. Hand all two hundred to a novelty check and count how often it finds the paper the proposal came from. Then run the search again with the queries translated into the source language, and count again.</p>
+<h2><span class="num">01</span>Why now</h2>
 
-<p>The difference between the two counts is the blind spot. The gain from translated queries is the fix. And the last step turns the same tool on this dossier: its ideas, searched for again in four more languages.</p>
+<p class="fact"><b>Machine novelty checking is now a field of its own, with its own benchmarks.</b> One study tests checks on 1,060 proposals and reports a module that catches 97 percent of disguised copies of published papers <button class="cite" data-c="liuzhao2026">Liu, Zhao ’26</button>; another builds a retrieve-and-rerank checker that agrees better with experts than earlier ones <button class="cite" data-c="shahid2025">Shahid ’25</button>. In what was read of either, language is not mentioned. The disguised-copy method is exactly what is needed here; it has only been pointed at English sources.</p>
 
-<h2><span class="num">02</span>Why now</h2>
+<p class="fact"><b>The concern is being voiced from inside the sciences.</b> An article in a geoscience society’s journal this year argues that work in other languages is being overlooked, gives a Russian paper describing a buried gorge beneath Lake Nasser and a Chinese tectonic concept as examples, and proposes machine translation with human checking as the remedy <button class="cite" data-c="robakiewicz2026">Robakiewicz ’26</button>.</p>
 
-<p class="punch">Either the gap is small and this dossier’s novelty claims are safer than feared, or it is large and nobody’s are.</p>
+<p class="fact"><b>There is a reason to expect the blind spot to be small, and it should be said as loudly.</b> The same article reports that in this century under 5 percent of papers a year in one major citation index are in languages other than English <button class="cite" data-c="robakiewicz2026">Robakiewicz ’26</button>. But an index of that kind is itself selected towards English, so the figure may describe the index more than the literature. Which of the two readings is right is what the experiment would show.</p>
 
-<p>Machine novelty checking is now a field of its own, with its own benchmarks. One study tests checks on 1,060 proposals and reports a module that catches 97 percent of disguised copies of published papers <button class="cite" data-c="liuzhao2026">Liu, Zhao ’26</button>; another builds a retrieve-and-rerank checker that agrees better with experts than earlier ones <button class="cite" data-c="shahid2025">Shahid ’25</button>. In what was read of either, language is not mentioned. The disguised-copy method is exactly what is needed here; it has only been pointed at English sources.</p>
+<h2><span class="num">02</span>The first two weeks</h2>
 
-<p>The concern is being voiced from inside the sciences. An article in a geoscience society’s journal this year argues that work in other languages is being overlooked, gives a Russian paper describing a buried gorge beneath Lake Nasser and a Chinese tectonic concept as examples, and proposes machine translation with human checking as the remedy <button class="cite" data-c="robakiewicz2026">Robakiewicz ’26</button>.</p>
+<p class="note">A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
-<p>There is a reason to expect the blind spot to be small, and it should be said as loudly. The same article reports that in this century under 5 percent of papers a year in one major citation index are in languages other than English <button class="cite" data-c="robakiewicz2026">Robakiewicz ’26</button>. But an index of that kind is itself selected towards English, so the figure may describe the index more than the literature. Which of the two readings is right is what the experiment would show.</p>
+<p class="step"><b>Days 1 to 3</b> Collect one hundred recent physics and optics papers whose full text exists only in Chinese, and one hundred English-language papers matched by year and topic. Note for each whether an English abstract exists, since that is the obvious way a Chinese paper becomes findable.</p>
 
-<h2><span class="num">03</span>The first two weeks</h2>
+<p class="step"><b>Days 4 to 5</b> A model rewrites the central idea of each paper as a short research proposal in English, with titles, names and distinctive phrases removed.</p>
 
-<p class="punch">The last two days are spent trying to kill this dossier’s own ideas in four more languages.</p>
+<p class="step"><b>Days 6 to 9</b> Run each proposal through three checks: a plain web search of the kind this sprint uses, a search of an open scholarly index, and both again with the queries translated into the source language. Record whether the source paper is found.</p>
 
-<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
+<p class="step"><b>Days 10 to 12</b> Check thirty outcomes by hand. Report the miss rate for English sources, for Chinese sources with an English abstract, and for Chinese sources without one, and how much translated queries recover.</p>
 
-<p>Days 1 to 3: collect one hundred recent physics and optics papers whose full text exists only in Chinese, and one hundred English-language papers matched by year and topic. Note for each whether an English abstract exists, since that is the obvious way a Chinese paper becomes findable.</p>
+<p class="step"><b>Days 13 to 14</b> Search again for prior work on each idea in this dossier, with queries in Chinese, Japanese, Russian and German. Publish whatever turns up, including anything that shows an idea is taken.</p>
 
-<p>Days 4 to 5: a model rewrites the central idea of each paper as a short research proposal in English, with titles, names and distinctive phrases removed.</p>
+<h2><span class="num">03</span>If it works</h2>
 
-<p>Days 6 to 9: run each proposal through three checks: a plain web search of the kind this sprint uses, a search of an open scholarly index, and both again with the queries translated into the source language. Record whether the source paper is found.</p>
+<p class="win"><b>This is a measurement, not a discovery, and it is scored that way.</b> The outcome that would matter most is a large gap: if a novelty check misses a third of what exists only in Chinese, then every machine-generated idea called novel carries an unknown chance of being a rediscovery, and every system of this kind needs searches in more than one language.</p>
 
-<p>Days 10 to 12: check thirty outcomes by hand. Report the miss rate for English sources, for Chinese sources with an English abstract, and for Chinese sources without one, and how much translated queries recover.</p>
+<p class="win"><b>A small gap would be worth knowing too.</b> It would mean English abstracts and indexing already do the work, and it would make this dossier’s own claims of novelty somewhat more believable.</p>
 
-<p>Days 13 to 14: search again for prior work on each idea in this dossier, with queries in Chinese, Japanese, Russian and German. Publish whatever turns up, including anything that shows an idea is taken.</p>
+<h2><span class="num">04</span>How it dies</h2>
 
-<h2><span class="num">04</span>If it works</h2>
+<p class="kill"><b>The gap may be small for a dull reason: most journals in other languages publish English abstracts and are indexed, so their papers are found anyway.</b> The experiment separates the two cases, but a small gap ends the story.</p>
 
-<p>This is a measurement, not a discovery, and it is scored that way. The outcome that would matter most is a large gap: if a novelty check misses a third of what exists only in Chinese, then every machine-generated idea called novel carries an unknown chance of being a rediscovery, and every system of this kind needs searches in more than one language.</p>
+<p class="kill nolead">Papers that exist only in Chinese are hard to identify from outside, and the sample will be whatever a model and an author who does not read Chinese can assemble. Selection could bias the result in either direction.</p>
 
-<p>A small gap would be worth knowing too. It would mean English abstracts and indexing already do the work, and it would make this dossier’s own claims of novelty somewhat more believable.</p>
+<p class="kill"><b>A disguised copy is an artificial test.</b> A real idea resembles prior work less exactly than a reworded one does, so real misses are likely to be more frequent than the measured rate.</p>
 
-<h2><span class="num">05</span>How it dies</h2>
+<p class="kill"><b>The cause may be indexing and not language.</b> A paper missed because its journal is not in any open index would be missed in English too. The matched English sample is meant to control for this and will do so imperfectly.</p>
 
-<p class="punch">The cheapest way this dies: English abstracts already close the gap.</p>
-
-<p>The gap may be small for a dull reason: most journals in other languages publish English abstracts and are indexed, so their papers are found anyway. The experiment separates the two cases, but a small gap ends the story.</p>
-
-<p>Papers that exist only in Chinese are hard to identify from outside, and the sample will be whatever a model and an author who does not read Chinese can assemble. Selection could bias the result in either direction.</p>
-
-<p>A disguised copy is an artificial test. A real idea resembles prior work less exactly than a reworded one does, so real misses are likely to be more frequent than the measured rate.</p>
-
-<p>The cause may be indexing and not language. A paper missed because its journal is not in any open index would be missed in English too. The matched English sample is meant to control for this and will do so imperfectly.</p>
-
-<p>The author depends on machine translation to judge whether a found paper is really the source. The hand check on thirty items is the only guard.</p>
+<p class="kill"><b>The author depends on machine translation to judge whether a found paper is really the source.</b> The hand check on thirty items is the only guard.</p>
 
 <div class="openclaim">
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that novelty checks run in English miss prior work published only in another language more often than comparable work in English, and that translated queries are expected to recover much of the difference, is a conjecture: nothing has been collected or run. It is claim <span class="mono">I12-C</span> in the public ledger. That no measurement of this kind for machine novelty checks exists is claim <span class="mono">I12-N</span>, true only to our knowledge after one search, itself in English. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<h2><span class="num">06</span>What lost this hour</h2>
+<h2><span class="num">05</span>What lost this hour</h2>
 
-<p>Nothing this hour cleared the bar the sprint set for itself, 16 of 20 with an upside of at least 4. Five candidates were sketched; this one and one other scored 15, and this one was chosen because it tests a step every chapter here depends on. The others were dropped as follows.</p>
+<p class="note">Nothing this hour cleared the bar the sprint set for itself, 16 of 20 with an upside of at least 4. Five candidates were sketched; this one and one other scored 15, and this one was chosen because it tests a step every chapter here depends on. The others were dropped as follows.</p>
 
-<p>A census in which an AI agent reruns published experiments from quantum-computing papers on today’s rented machines. Taken: one group has posted an automated pipeline that reran quantitative claims from six papers on four backends <button class="cite" data-c="lomas2026">Lomas ’26</button>, and another turned 59 published quantum-science papers into reproduction tasks for agents <button class="cite" data-c="du2026">Du ’26</button>.</p>
+<p class="lost"><b>A census in which an AI agent reruns published experiments from quantum-computing papers on today’s rented machines.</b> Taken: one group has posted an automated pipeline that reran quantitative claims from six papers on four backends <button class="cite" data-c="lomas2026">Lomas ’26</button>, and another turned 59 published quantum-science papers into reproduction tasks for agents <button class="cite" data-c="du2026">Du ’26</button>.</p>
 
-<p>An exam made from recorded physics seminars: given the talk, predict the questions the audience asked. The other 15. The nearest work found collects the questions that popular talks evoke in crowd workers <button class="cite" data-c="westera2020">Westera ’20</button>, not the questions experts ask. It lost because audience questions mix requests for clarification with real objections, a weaker answer key than the published Comments of an earlier chapter.</p>
+<p class="lost"><b>An exam made from recorded physics seminars: given the talk, predict the questions the audience asked.</b> The other 15. The nearest work found collects the questions that popular talks evoke in crowd workers <button class="cite" data-c="westera2020">Westera ’20</button>, not the questions experts ask. It lost because audience questions mix requests for clarification with real objections, a weaker answer key than the published Comments of an earlier chapter.</p>
 
-<p>Predicting from an approved observing proposal whether it will lead to a publication. Taken in essence at a neutron source, where language models rank beamtime proposals about as well as reviewers at identifying those with high publication potential <button class="cite" data-c="ding2025">Ding ’25</button>.</p>
+<p class="lost"><b>Predicting from an approved observing proposal whether it will lead to a publication.</b> Taken in essence at a neutron source, where language models rank beamtime proposals about as well as reviewers at identifying those with high publication potential <button class="cite" data-c="ding2025">Ding ’25</button>.</p>
 
-<p>An independent replication of the reported human brain response to rotations of an Earth-strength magnetic field. High upside and, on one search, no independent replication found; but the original used a shielded cage with coils about two metres across and 64-channel recording on dozens of participants <button class="cite" data-c="wang2019">Wang ’19</button>. It lost on solo fit, at about 12 of 20.</p>
+<p class="lost"><b>An independent replication of the reported human brain response to rotations of an Earth-strength magnetic field.</b> High upside and, on one search, no independent replication found; but the original used a shielded cage with coils about two metres across and 64-channel recording on dozens of participants <button class="cite" data-c="wang2019">Wang ’19</button>. It lost on solo fit, at about 12 of 20.</p>
 
-<h2><span class="num">07</span>The fine print</h2>
-
-<p>Idea 12 of the 72-hour idea sprint, in ai for research, retrieval, proposed Thursday 17 December 2026, 22:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
-
-<p>The drafter scored this idea <b>upside 3, novelty 3, data speed 5, solo fit 4; total 15 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I12-E</span> in the ledger, and the author has not signed them. Upside 3: a measurement that would change how novelty checks are run, not a discovery. Novelty 3: the disguised-copy method is published and the worry about non-English literature has been voiced; applying one to the other was not found, on one search run in English. Data speed 5: all sources are public and the first counts need no hardware. Solo fit 4: the author does not read Chinese and depends on machine translation for the hand check.</p>
-
-<p>Model usage for rewriting two hundred papers and running a few hundred searches. Not priced; expected to be small.</p>
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 12 of the 72-hour idea sprint, in ai for research, retrieval, proposed Thursday 17 December 2026, 22:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 3, novelty 3, data speed 5, solo fit 4; total 15 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I12-E</span> in the ledger, and the author has not signed them. Upside 3: a measurement that would change how novelty checks are run, not a discovery. Novelty 3: the disguised-copy method is published and the worry about non-English literature has been voiced; applying one to the other was not found, on one search run in English. Data speed 5: all sources are public and the first counts need no hardware. Solo fit 4: the author does not read Chinese and depends on machine translation for the hand check.</p><p>Model usage for rewriting two hundred papers and running a few hundred searches. Not priced; expected to be small.</p></div></details>
 
 <p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
 

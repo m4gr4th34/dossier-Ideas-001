@@ -9,67 +9,53 @@ active: lineage.html
 
 <p class="punch">The experiment has already been run. The data arrived this month.</p>
 
-<p class="scores"><span class="mono"><b>14</b> of 20 · below the bar</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>2</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>3</b> solo fit</span></p>
+<p class="scores"><span class="mono"><b>14</b> of 20</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>2</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>3</b> solo fit</span> <span class="mono pill no">below the bar</span></p>
 
-<p class="abstract"><b>Idea 2 · 14 of 20 · below the bar.</b> Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> The method is eight years old. The data it needs is two weeks old.</p><p class="glance g-test"><b>First test</b> Fake signals first, real ones second, and both published.</p><p class="glance g-kill"><b>How it dies</b> The likeliest failure is not a wrong answer. It is arriving second.</p></div>
 
-<h2><span class="num">01</span>The bet</h2>
+<p class="abstract"><b>The bet · untested.</b> Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. <b>Nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author.</p>
 
-<p>Search the newly public Gaia star-position time series for blips: brief bends in a star’s apparent path caused by an unseen massive object passing in front of it. One confirmed blip would be an isolated dark object, possibly a black hole. A clean null result would limit how much of the dark matter can be made of compact objects.</p>
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>Search the newly public Gaia star-position time series for blips: brief bends in a star’s apparent path caused by an unseen massive object passing in front of it. One confirmed blip would be an isolated dark object, possibly a black hole. A clean null result would limit how much of the dark matter can be made of compact objects.</p><p>Nothing has to be built or bought. The measurements were taken by a space telescope over five and a half years and were published two weeks before this page was written.</p></div></details>
 
-<p>Nothing has to be built or bought. The measurements were taken by a space telescope over five and a half years and were published two weeks before this page was written.</p>
+<h2><span class="num">01</span>Why now</h2>
 
-<h2><span class="num">02</span>Why now</h2>
+<p class="fact nolead">Gaia’s fourth data release covers 2.8 billion sources from the first 66 months of the survey, with all astrometric, photometric and spectroscopic time series <button class="cite" data-c="gaia2026">Gaia Collab. ’26</button>. The mission’s pages put it at roughly 400 TB, including an epoch-astrometry table of about 129.6 billion individual position measurements <button class="cite" data-c="esa2026">ESA ’26</button>. The release paper describes these as positions resolved at the level of single detector observations. A blip search cannot be done without them, and no earlier release had them for all sources.</p>
 
-<p class="punch">The method is eight years old. The data it needs is two weeks old.</p>
+<p class="fact"><b>The method is published.</b> The 2018 paper that proposed looking for dark objects in astrometric data calls single-star signals, which it names outliers and mono-blips, best suited to point-like lenses <button class="cite" data-c="vantilburg2018">Van Tilburg ’18</button>. A 2023 paper built a search pipeline for this release, tested it on mock catalogues, and projected about 4 detectable black-hole events and limits on compact dark matter down to about 1% for masses of 1 to 1000 Suns <button class="cite" data-c="chen2023">Chen ’23</button>.</p>
 
-<p>Gaia’s fourth data release covers 2.8 billion sources from the first 66 months of the survey, with all astrometric, photometric and spectroscopic time series <button class="cite" data-c="gaia2026">Gaia Collab. ’26</button>. The mission’s pages put it at roughly 400 TB, including an epoch-astrometry table of about 129.6 billion individual position measurements <button class="cite" data-c="esa2026">ESA ’26</button>. The release paper describes these as positions resolved at the level of single detector observations. A blip search cannot be done without them, and no earlier release had them for all sources.</p>
+<p class="fact nolead">In the search made for this idea, fifteen days after the release, no blip search on the real data had been posted.</p>
 
-<p>The method is published. The 2018 paper that proposed looking for dark objects in astrometric data calls single-star signals, which it names outliers and mono-blips, best suited to point-like lenses <button class="cite" data-c="vantilburg2018">Van Tilburg ’18</button>. A 2023 paper built a search pipeline for this release, tested it on mock catalogues, and projected about 4 detectable black-hole events and limits on compact dark matter down to about 1% for masses of 1 to 1000 Suns <button class="cite" data-c="chen2023">Chen ’23</button>.</p>
+<h2><span class="num">02</span>The first two weeks</h2>
 
-<p>In the search made for this idea, fifteen days after the release, no blip search on the real data had been posted.</p>
+<p class="note">A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
-<h2><span class="num">03</span>The first two weeks</h2>
+<p class="step"><b>Days 1 to 3</b> Download the time series for about 100,000 bright stars in one dense field through the archive’s per-source service, and fit each with the standard single-star path.</p>
 
-<p class="punch">Fake signals first, real ones second, and both published.</p>
+<p class="step"><b>Days 4 to 8</b> Inject synthetic blips into the real tracks, then measure how many are recovered and how often a binary star imitates one. This is the step that says whether the search can see anything.</p>
 
-<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
+<p class="step"><b>Days 9 to 14</b> Run the search on the untouched tracks and publish the candidate list beside the recovery curve.</p>
 
-<p>Days 1 to 3: download the time series for about 100,000 bright stars in one dense field through the archive’s per-source service, and fit each with the standard single-star path.</p>
+<h2><span class="num">03</span>If it works</h2>
 
-<p>Days 4 to 8: inject synthetic blips into the real tracks, then measure how many are recovered and how often a binary star imitates one. This is the step that says whether the search can see anything.</p>
+<p class="win"><b>The result that would matter is a blip that survives the binary-star checks and can be followed up by other telescopes.</b> Short of that, the first published limit on compact dark objects drawn from real blip data would still be new, if the pipeline’s authors have not posted theirs first.</p>
 
-<p>Days 9 to 14: run the search on the untouched tracks and publish the candidate list beside the recovery curve.</p>
+<h2><span class="num">04</span>How it dies</h2>
 
-<h2><span class="num">04</span>If it works</h2>
+<p class="kill"><b>The authors of the 2023 pipeline are years ahead and are the natural first movers.</b> Novelty is the weak score here.</p>
 
-<p>The result that would matter is a blip that survives the binary-star checks and can be followed up by other telescopes. Short of that, the first published limit on compact dark objects drawn from real blip data would still be new, if the pipeline’s authors have not posted theirs first.</p>
+<p class="kill"><b>The data is rough.</b> One early user reports discarding 255 of 1196 epoch measurements in its sample, about 21%, as outliers <button class="cite" data-c="handley2026">Handley ’26</button>. Bad measurements and unseen companions are expected to produce false blips, possibly more than real ones.</p>
 
-<h2><span class="num">05</span>How it dies</h2>
-
-<p class="punch">The likeliest failure is not a wrong answer. It is arriving second.</p>
-
-<p>The authors of the 2023 pipeline are years ahead and are the natural first movers. Novelty is the weak score here.</p>
-
-<p>The data is rough. One early user reports discarding 255 of 1196 epoch measurements in its sample, about 21%, as outliers <button class="cite" data-c="handley2026">Handley ’26</button>. Bad measurements and unseen companions are expected to produce false blips, possibly more than real ones.</p>
-
-<p>The time series is tens of terabytes, so one person can search only a small slice of sky. Whether a slice has enough sensitivity to matter has not been worked out.</p>
+<p class="kill"><b>The time series is tens of terabytes, so one person can search only a small slice of sky.</b> Whether a slice has enough sensitivity to matter has not been worked out.</p>
 
 <div class="openclaim">
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that a one-person search of one field can recover injected blips at a useful rate, and that it reaches any real sensitivity, is a conjecture: no download, fit or injection has been done. It is claim <span class="mono">I2-C</span> in the public ledger. That no blip search on the real release had been posted by 17 December 2026 is claim <span class="mono">I2-N</span>, true only to our knowledge after a short web search. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<h2><span class="num">06</span>What lost this hour</h2>
+<h2><span class="num">05</span>What lost this hour</h2>
 
-<p>The obvious project with this release was a different one: testing gravity with wide binary stars. It was considered first and dropped. A blinded, pre-registered analysis with unblinded results was already public within days of the release <button class="cite" data-c="kupferberg2026">Kupferberg ’26</button>, and several other solo preprints had appeared. That repository is cited only to show the ground was taken; it is self-published and unreviewed, and this page adopts none of its results.</p>
+<p class="note">The obvious project with this release was a different one: testing gravity with wide binary stars. It was considered first and dropped. A blinded, pre-registered analysis with unblinded results was already public within days of the release <button class="cite" data-c="kupferberg2026">Kupferberg ’26</button>, and several other solo preprints had appeared. That repository is cited only to show the ground was taken; it is self-published and unreviewed, and this page adopts none of its results.</p>
 
-<h2><span class="num">07</span>The fine print</h2>
-
-<p>Idea 2 of the 72-hour idea sprint, in astrophysics, dark matter, proposed Thursday 17 December 2026, 12:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
-
-<p>The drafter scored this idea <b>upside 4, novelty 2, data speed 5, solo fit 3; total 14 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I2-E</span> in the ledger, and the author has not signed them. Upside 4: an isolated dark object, or a real limit on compact dark matter, is a physics result. Novelty 2: the method and a pipeline for exactly this release are published. Data speed 5: the data is public now. Solo fit 3: free, but the volume and the false-positive problem are heavy for one person.</p>
-
-<p>The data is free. A laptop and a few hundred gigabytes of disk are expected to be enough for a first slice; this has not been tested.</p>
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 2 of the 72-hour idea sprint, in astrophysics, dark matter, proposed Thursday 17 December 2026, 12:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 4, novelty 2, data speed 5, solo fit 3; total 14 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I2-E</span> in the ledger, and the author has not signed them. Upside 4: an isolated dark object, or a real limit on compact dark matter, is a physics result. Novelty 2: the method and a pipeline for exactly this release are published. Data speed 5: the data is public now. Solo fit 3: free, but the volume and the false-positive problem are heavy for one person.</p><p>The data is free. A laptop and a few hundred gigabytes of disk are expected to be enough for a first slice; this has not been tested.</p></div></details>
 
 <p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
 <!--/slot:body-->
@@ -123,6 +109,27 @@ active: lineage.html
   .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
   .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
   footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
   /* MODERN-LOOK:END */
 
   .kicker:first-child{margin-top:34px}
@@ -131,6 +138,45 @@ active: lineage.html
   .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
   .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
   .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
   h2 + .punch{margin-top:12px}
   @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
 <!--/slot:head_extra-->

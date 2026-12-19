@@ -9,65 +9,51 @@ active: lineage.html
 
 <p class="punch">The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone.</p>
 
-<p class="scores"><span class="mono"><b>15</b> of 20 · below the bar</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>4</b> data speed</span> <span class="mono"><b>4</b> solo fit</span></p>
+<p class="scores"><span class="mono"><b>15</b> of 20</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>4</b> data speed</span> <span class="mono"><b>4</b> solo fit</span> <span class="mono pill no">below the bar</span></p>
 
-<p class="abstract"><b>Idea 3 · 15 of 20 · below the bar.</b> Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> The proof exists on a research robot. The question is how much of it survives on a toy.</p><p class="glance g-test"><b>First test</b> The first measurement is of the robot, not of the light.</p><p class="glance g-kill"><b>How it dies</b> If the arm cannot put a mirror down in the same place twice, the idea ends on day nine, cheaply.</p></div>
 
-<h2><span class="num">01</span>The bet</h2>
+<p class="abstract"><b>The bet · untested.</b> Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. <b>Nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author.</p>
 
-<p>Rebuild a robotic optics laboratory as an open kit around a hobby robot arm that is reported to cost a few hundred dollars. The arm places optics on magnetic bases, and motorised mirror mounts finish the alignment from camera and photodiode feedback.</p>
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>Rebuild a robotic optics laboratory as an open kit around a hobby robot arm that is reported to cost a few hundred dollars. The arm places optics on magnetic bases, and motorised mirror mounts finish the alignment from camera and photodiode feedback.</p><p>If it works, the result is a bench at home that can produce optical measurements around the clock, and a kit other people can copy. It would also give an experiment-proposing agent a bench of its own.</p></div></details>
 
-<p>If it works, the result is a bench at home that can produce optical measurements around the clock, and a kit other people can copy. It would also give an experiment-proposing agent a bench of its own.</p>
+<h2><span class="num">01</span>Why now</h2>
 
-<h2><span class="num">02</span>Why now</h2>
+<p class="fact"><b>The expensive version works.</b> A group at MIT reports a robotic system that built a tabletop laser cavity from randomly placed components, aligned it, and recovered by itself when knocked out of alignment <button class="cite" data-c="choi2026">Choi ’26</button>. Their earlier platform turned a user’s goal into an optical layout, assembled it with a robot arm and computer vision, and aligned it to micrometre precision with a tool the robot carries <button class="cite" data-c="uddin2025">Uddin ’25</button>.</p>
 
-<p class="punch">The proof exists on a research robot. The question is how much of it survives on a toy.</p>
-
-<p>The expensive version works. A group at MIT reports a robotic system that built a tabletop laser cavity from randomly placed components, aligned it, and recovered by itself when knocked out of alignment <button class="cite" data-c="choi2026">Choi ’26</button>. Their earlier platform turned a user’s goal into an optical layout, assembled it with a robot arm and computer vision, and aligned it to micrometre precision with a tool the robot carries <button class="cite" data-c="uddin2025">Uddin ’25</button>.</p>
-
-<p>Fine alignment does not need a fine arm. Reinforcement-learning agents trained directly on a real bench reached 90% efficiency coupling laser light into an optical fibre using motorised mirrors, matching a human expert and working faster <button class="cite" data-c="richtmann2024">Richtmann ’24</button>. That suggests a division of labour: the arm does placement to within a millimetre or so, and cheap motors with feedback do the rest.</p>
+<p class="fact"><b>Fine alignment does not need a fine arm.</b> Reinforcement-learning agents trained directly on a real bench reached 90% efficiency coupling laser light into an optical fibre using motorised mirrors, matching a human expert and working faster <button class="cite" data-c="richtmann2024">Richtmann ’24</button>. That suggests a division of labour: the arm does placement to within a millimetre or so, and cheap motors with feedback do the rest.</p>
 
 <div class="reported">
 <span class="tag">REPORTED</span><b>Non-independent source:</b> what is known here about the hardware on both sides comes from press. An MIT press-office article describes the laboratory as built around an arm with seven joints, with components in coded housings on magnetic bases <button class="cite" data-c="mit2026">MIT News ’26</button>; it was read only as a search-engine excerpt and no price was seen. TechCrunch reports the open SO-101 arm sold by Hugging Face at a base price of $100, and $100 to about $500 depending on supplier and assembly <button class="cite" data-c="wiggers2025">TechCrunch ’25</button>. No measurement of the cheap arm’s placement repeatability was found. The ordinary expectation is that a hobby arm with toy-grade servos is far less repeatable than a research arm, and that is the first thing this idea has to measure.
 </div>
 
-<h2><span class="num">03</span>The first two weeks</h2>
+<h2><span class="num">02</span>The first two weeks</h2>
 
-<p class="punch">The first measurement is of the robot, not of the light.</p>
+<p class="note">A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
-<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
+<p class="step"><b>Days 1 to 4</b> Order the arm, a visible laser module below one milliwatt, two motorised mirror mounts and a webcam, and print housings with magnetic bases.</p>
 
-<p>Days 1 to 4: order the arm, a visible laser module below one milliwatt, two motorised mirror mounts and a webcam, and print housings with magnetic bases.</p>
+<p class="step"><b>Days 5 to 9</b> Measure the arm’s placement repeatability with the laser itself, as the position of the spot on the camera over 50 pick-and-place cycles. This first dataset decides the design: it says how much correction the motorised mounts must supply.</p>
 
-<p>Days 5 to 9: measure the arm’s placement repeatability with the laser itself, as the position of the spot on the camera over 50 pick-and-place cycles. This first dataset decides the design: it says how much correction the motorised mounts must supply.</p>
+<p class="step"><b>Days 10 to 14</b> Have the arm build a Michelson interferometer and align it until fringes appear. Log the success rate, the time taken and the fringe visibility.</p>
 
-<p>Days 10 to 14: have the arm build a Michelson interferometer and align it until fringes appear. Log the success rate, the time taken and the fringe visibility.</p>
+<h2><span class="num">03</span>If it works</h2>
 
-<h2><span class="num">04</span>If it works</h2>
+<p class="win nolead">The result that would matter is an optics experiment assembled and aligned from start to finish by hardware that any laboratory or hobbyist can afford, with the design published. It would turn a demonstration from one well-funded group into something that can be copied.</p>
 
-<p>The result that would matter is an optics experiment assembled and aligned from start to finish by hardware that any laboratory or hobbyist can afford, with the design published. It would turn a demonstration from one well-funded group into something that can be copied.</p>
+<h2><span class="num">04</span>How it dies</h2>
 
-<h2><span class="num">05</span>How it dies</h2>
+<p class="kill"><b>Hobby servos may be too imprecise even for coarse placement.</b> The arm’s repeatability is not known, which is why it is measured first.</p>
 
-<p class="punch">If the arm cannot put a mirror down in the same place twice, the idea ends on day nine, cheaply.</p>
+<p class="kill nolead">The MIT group could release a low-cost version themselves.</p>
 
-<p>Hobby servos may be too imprecise even for coarse placement. The arm’s repeatability is not known, which is why it is measured first.</p>
-
-<p>The MIT group could release a low-cost version themselves.</p>
-
-<p>Motorised mirror mounts may cost more than the arm. The full bill of materials has not been priced.</p>
+<p class="kill"><b>Motorised mirror mounts may cost more than the arm.</b> The full bill of materials has not been priced.</p>
 
 <div class="openclaim">
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that a hobby arm plus motorised mounts can assemble and align an interferometer at all is a conjecture: nothing has been bought or measured. It is claim <span class="mono">I3-C</span> in the public ledger. That no low-cost open version of a robotic optics bench exists is claim <span class="mono">I3-N</span>, true only to our knowledge after a short web search. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<h2><span class="num">06</span>The fine print</h2>
-
-<p>Idea 3 of the 72-hour idea sprint, in robotics, optics, proposed Thursday 17 December 2026, 13:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
-
-<p>The drafter scored this idea <b>upside 4, novelty 3, data speed 4, solo fit 4; total 15 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I3-E</span> in the ledger, and the author has not signed them. Upside 4: a copyable self-driving optics bench is a tool and a product. Novelty 3: the concept is demonstrated; the low-cost open version is, to our knowledge, not. Data speed 4: parts take days to arrive, then data is immediate. Solo fit 4: it needs optics experience and a bench, not a laboratory.</p>
-
-<p>The target is under $1,500 for everything, which is a guess until the parts are priced. A visible laser below one milliwatt keeps the bench eye-safe.</p>
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 3 of the 72-hour idea sprint, in robotics, optics, proposed Thursday 17 December 2026, 13:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 4, novelty 3, data speed 4, solo fit 4; total 15 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I3-E</span> in the ledger, and the author has not signed them. Upside 4: a copyable self-driving optics bench is a tool and a product. Novelty 3: the concept is demonstrated; the low-cost open version is, to our knowledge, not. Data speed 4: parts take days to arrive, then data is immediate. Solo fit 4: it needs optics experience and a bench, not a laboratory.</p><p>The target is under $1,500 for everything, which is a guess until the parts are priced. A visible laser below one milliwatt keeps the bench eye-safe.</p></div></details>
 
 <p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
 <!--/slot:body-->
@@ -121,6 +107,27 @@ active: lineage.html
   .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
   .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
   footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
   /* MODERN-LOOK:END */
 
   .kicker:first-child{margin-top:34px}
@@ -129,6 +136,45 @@ active: lineage.html
   .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
   .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
   .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
   h2 + .punch{margin-top:12px}
   @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
 <!--/slot:head_extra-->

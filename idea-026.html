@@ -376,6 +376,27 @@
   .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
   .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
   footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
   /* MODERN-LOOK:END */
 
   .kicker:first-child{margin-top:34px}
@@ -384,6 +405,45 @@
   .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
   .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
   .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
   h2 + .punch{margin-top:12px}
   @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
   /* Chrome width is UNIVERSAL and skin-owned: this rule is injected AFTER the head_extra slot so no
@@ -418,91 +478,75 @@
 
 <p class="punch">A grade, a list of requests, a reply, a new grade. That is one worked example of how evidence gets stronger, and there are hundreds.</p>
 
-<p class="scores"><span class="mono"><b>16</b> of 20 · cleared the bar</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>4</b> solo fit</span></p>
+<p class="scores"><span class="mono"><b>16</b> of 20</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>4</b> solo fit</span> <span class="mono pill ok">cleared the bar</span></p>
 
-<p class="abstract"><b>Idea 26 · 16 of 20 · cleared the bar.</b> Conjecture: one journal grades the strength of evidence in every paper it reviews on a fixed six-word scale, publishes the reviews, and grades the paper again after the authors revise. We conjecture that the cases where the grade went up are a record of which added work experts accepted as strengthening a claim, and that this record is expected to teach and test an AI on the question that matters most when planning research: which experiment next. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> The journal counted how often the grade went up. Nobody was found to have asked what made it go up.</p><p class="glance g-test"><b>First test</b> Two hundred upgrades sorted by cause, and one question put to a model: what would have made this convincing?</p><p class="glance g-kill"><b>How it dies</b> Most upgrades are a softer second look, not a harder experiment.</p></div>
 
-<h2><span class="num">01</span>The bet</h2>
+<p class="abstract"><b>The bet · untested.</b> Conjecture: one journal grades the strength of evidence in every paper it reviews on a fixed six-word scale, publishes the reviews, and grades the paper again after the authors revise. We conjecture that the cases where the grade went up are a record of which added work experts accepted as strengthening a claim, and that this record is expected to teach and test an AI on the question that matters most when planning research: which experiment next. <b>Nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author.</p>
 
-<p>An AI that plans research needs to know which next experiment would make a shaky claim solid. There is almost no data on that. Published papers show the finished case, not the gap that was closed.</p>
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>An AI that plans research needs to know which next experiment would make a shaky claim solid. There is almost no data on that. Published papers show the finished case, not the gap that was closed.</p><p>One journal has been recording the gap. Every paper it reviews gets a public grade for strength of evidence, in one of six fixed words. The reviewers’ requests are public. The authors’ reply is public. And after revision the paper is graded again.</p><p>So for hundreds of papers there is a before, a list of what experts asked for, an account of what the authors did, and an after. The proposal is to sort the upgrades by cause, whether a new experiment, a new analysis or a narrower claim, and then to use them as an exam: given the first version and its reviews, can a model say which addition will move the grade?</p></div></details>
 
-<p>One journal has been recording the gap. Every paper it reviews gets a public grade for strength of evidence, in one of six fixed words. The reviewers’ requests are public. The authors’ reply is public. And after revision the paper is graded again.</p>
+<h2><span class="num">01</span>Why now</h2>
 
-<p>So for hundreds of papers there is a before, a list of what experts asked for, an account of what the authors did, and an after. The proposal is to sort the upgrades by cause, whether a new experiment, a new analysis or a narrower claim, and then to use them as an exam: given the first version and its reviews, can a model say which addition will move the grade?</p>
+<p class="fact"><b>The numbers are large enough.</b> The journal’s own analysis covers 2,051 articles first posted by the end of 2024. The grade for strength of evidence improved in 43.8 percent of them, stayed the same in 53.7 percent and fell in 2.4 percent. Of papers first graded incomplete, 76.6 percent improved, which is 364 papers <button class="cite" data-c="adamson2026">Adamson ’26</button>. The journal states that each reviewed paper is published with its assessment, its public reviews and the authors’ response <button class="cite" data-c="elifeeditorial2022">eLife editorial ’22</button>.</p>
 
-<h2><span class="num">02</span>Why now</h2>
+<p class="fact"><b>The grades are not perfect instruments.</b> In a study of 301 people with graduate degrees, only 15 percent ranked the journal’s strength-of-support phrases in the intended order, and the middle of the scale, around solid and convincing, was misranked most often <button class="cite" data-c="hardwicke2024">Hardwicke ’24</button>. That study tested readers, not the editors who assign the words.</p>
 
-<p class="punch">The journal counted how often the grade went up. Nobody was found to have asked what made it go up.</p>
-
-<p>The numbers are large enough. The journal’s own analysis covers 2,051 articles first posted by the end of 2024. The grade for strength of evidence improved in 43.8 percent of them, stayed the same in 53.7 percent and fell in 2.4 percent. Of papers first graded incomplete, 76.6 percent improved, which is 364 papers <button class="cite" data-c="adamson2026">Adamson ’26</button>. The journal states that each reviewed paper is published with its assessment, its public reviews and the authors’ response <button class="cite" data-c="elifeeditorial2022">eLife editorial ’22</button>.</p>
-
-<p>The grades are not perfect instruments. In a study of 301 people with graduate degrees, only 15 percent ranked the journal’s strength-of-support phrases in the intended order, and the middle of the scale, around solid and convincing, was misranked most often <button class="cite" data-c="hardwicke2024">Hardwicke ’24</button>. That study tested readers, not the editors who assign the words.</p>
-
-<p>AI reviewers are already being compared with human ones on published papers <button class="cite" data-c="peerreviewbench2026">PeerReview Bench ’26</button>. On two searches, nothing was found that uses the before-and-after grades to study which revisions raise the grade, or to train or test a model on it. That is true only to our knowledge.</p>
+<p class="fact nolead">AI reviewers are already being compared with human ones on published papers <button class="cite" data-c="peerreviewbench2026">PeerReview Bench ’26</button>. On two searches, nothing was found that uses the before-and-after grades to study which revisions raise the grade, or to train or test a model on it. That is true only to our knowledge.</p>
 
 <div class="reported">
 <span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by the journal, not independently checked.</b> The counts of articles and the shares whose grade improved come from an analysis written by a member of the journal’s staff and published on its own site. Ordinary explanation to keep in view: a journal has an interest in showing that its process improves papers, the analysis left out 351 articles that carried more than one grade, and a higher grade after revision can reflect a narrower claim or a more lenient second look as well as stronger evidence.
 </div>
 
-<h2><span class="num">03</span>The first two weeks</h2>
+<h2><span class="num">02</span>The first two weeks</h2>
 
-<p class="punch">Two hundred upgrades sorted by cause, and one question put to a model: what would have made this convincing?</p>
+<p class="note">A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
-<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
+<p class="step"><b>Days 1 to 3</b> Collect 200 articles first graded incomplete or solid whose grade later rose, with both assessments, the public reviews and the authors’ response. These are expected to be retrievable from the journal’s open site; that was not checked.</p>
 
-<p>Days 1 to 3: collect 200 articles first graded incomplete or solid whose grade later rose, with both assessments, the public reviews and the authors’ response. These are expected to be retrievable from the journal’s open site; that was not checked.</p>
+<p class="step"><b>Days 4 to 8</b> For each, have a model read the reply and label what was done: a new experiment, a new analysis of existing data, a narrowed or reworded claim, or something else. A person checks 50 labels.</p>
 
-<p>Days 4 to 8: for each, have a model read the reply and label what was done: a new experiment, a new analysis of existing data, a narrowed or reworded claim, or something else. A person checks 50 labels.</p>
+<p class="step"><b>Days 9 to 12</b> The exam. Give a model only the first version’s assessment and reviews and ask which requested addition, if carried out, is expected to raise the grade. Score it against what happened, on articles posted after the model’s training cut-off.</p>
 
-<p>Days 9 to 12: the exam. Give a model only the first version’s assessment and reviews and ask which requested addition, if carried out, is expected to raise the grade. Score it against what happened, on articles posted after the model’s training cut-off.</p>
+<p class="step"><b>Days 13 to 14</b> Publish the breakdown of causes, the exam score and the labelled set.</p>
 
-<p>Days 13 to 14: publish the breakdown of causes, the exam score and the labelled set.</p>
+<h2><span class="num">03</span>If it works</h2>
 
-<h2><span class="num">04</span>If it works</h2>
+<p class="win nolead">If the upgrades are mostly new experiments, this is expected to be the first sizeable record of experts judging that a specific piece of added work strengthened a specific claim. A model that learns from it could look at an unfinished argument and name the experiment that closes it, which is the skill an AI needs to plan research and the one this sprint’s own scores cannot measure.</p>
 
-<p>If the upgrades are mostly new experiments, this is expected to be the first sizeable record of experts judging that a specific piece of added work strengthened a specific claim. A model that learns from it could look at an unfinished argument and name the experiment that closes it, which is the skill an AI needs to plan research and the one this sprint’s own scores cannot measure.</p>
+<p class="win nolead">If the upgrades turn out to be mostly narrower claims, that is a finding about peer review in its own right, and still a lesson for an AI: sometimes the honest way to make evidence match a claim is to shrink the claim.</p>
 
-<p>If the upgrades turn out to be mostly narrower claims, that is a finding about peer review in its own right, and still a lesson for an AI: sometimes the honest way to make evidence match a claim is to shrink the claim.</p>
+<h2><span class="num">04</span>How it dies</h2>
 
-<h2><span class="num">05</span>How it dies</h2>
+<p class="kill"><b>The upgrade may not be about evidence.</b> A grade can rise because the authors narrowed the claim, or because the second look was kinder. The first step measures how often.</p>
 
-<p class="punch">The cheapest way this dies: most upgrades are a softer second look, not a harder experiment.</p>
+<p class="kill"><b>The words are blunt.</b> Readers misorder them <button class="cite" data-c="hardwicke2024">Hardwicke ’24</button>, editors may be inconsistent too, and 351 articles were left out of the journal’s analysis for carrying more than one grade <button class="cite" data-c="adamson2026">Adamson ’26</button>.</p>
 
-<p>The upgrade may not be about evidence. A grade can rise because the authors narrowed the claim, or because the second look was kinder. The first step measures how often.</p>
+<p class="kill"><b>Memory. The journal’s pages are public, so a model may have seen the final grades.</b> The exam has to use recent articles.</p>
 
-<p>The words are blunt. Readers misorder them <button class="cite" data-c="hardwicke2024">Hardwicke ’24</button>, editors may be inconsistent too, and 351 articles were left out of the journal’s analysis for carrying more than one grade <button class="cite" data-c="adamson2026">Adamson ’26</button>.</p>
+<p class="kill"><b>The field is life science only.</b> Whether a sense of what strengthens evidence carries over to physics is unknown.</p>
 
-<p>Memory. The journal’s pages are public, so a model may have seen the final grades. The exam has to use recent articles.</p>
+<p class="kill"><b>Access was not checked.</b> The reviews and replies are public by the journal’s account, but bulk collection may be slow.</p>
 
-<p>The field is life science only. Whether a sense of what strengthens evidence carries over to physics is unknown.</p>
-
-<p>Access was not checked. The reviews and replies are public by the journal’s account, but bulk collection may be slow.</p>
-
-<p>Novelty rests on two searches.</p>
+<p class="kill nolead">Novelty rests on two searches.</p>
 
 <div class="openclaim">
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that the cases where an expert grade for strength of evidence rose after revision can be sorted by cause and used to teach or test an AI on which added work strengthens a claim is a conjecture: no article has been read. It is claim <span class="mono">I26-C</span> in the public ledger. That nobody has done this is claim <span class="mono">I26-N</span>, true only to our knowledge after two searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<h2><span class="num">06</span>What lost this hour</h2>
+<h2><span class="num">05</span>What lost this hour</h2>
 
-<p>Five candidates were sketched this hour, three of them about making AI better at research. This one cleared the sprint’s bar, with the lowest total that does. The others were dropped as follows.</p>
+<p class="note">Five candidates were sketched this hour, three of them about making AI better at research. This one cleared the sprint’s bar, with the lowest total that does. The others were dropped as follows.</p>
 
-<p>A census of wrong or inconsistent physical constants typed into research code. About 16, but with an upside of 3. No such scan was found on two searches, and a survey lists 3,432 public astronomy software packages to start from <button class="cite" data-c="astrosoftware2025">astronomy software survey ’25</button>; a tool for other kinds of scientific code bugs exists <button class="cite" data-c="scicodelint2026">scicode-lint ’26</button>. It lost on upside: most differences are expected to be harmless.</p>
+<p class="lost"><b>A census of wrong or inconsistent physical constants typed into research code.</b> About 16, but with an upside of 3. No such scan was found on two searches, and a survey lists 3,432 public astronomy software packages to start from <button class="cite" data-c="astrosoftware2025">astronomy software survey ’25</button>; a tool for other kinds of scientific code bugs exists <button class="cite" data-c="scicodelint2026">scicode-lint ’26</button>. It lost on upside: most differences are expected to be harmless.</p>
 
-<p>Scoring an idea by how long it survives automated attack. Taken: benchmarks of falsification-driven ideation are reported <button class="cite" data-c="falsifiable2026">falsifiable ideation ’26</button>.</p>
+<p class="lost"><b>Scoring an idea by how long it survives automated attack.</b> Taken: benchmarks of falsification-driven ideation are reported <button class="cite" data-c="falsifiable2026">falsifiable ideation ’26</button>.</p>
 
-<p>Whether fireworks silence the next morning’s birdsong, read from a network of home bird-sound recorders. About 15, with an upside of 3. Radar work reports about a thousand times as many birds in flight on New Year’s Eve as on other nights <button class="cite" data-c="fireworks2024">fireworks radar study ’24</button>; the sound-network version was not found.</p>
+<p class="lost"><b>Whether fireworks silence the next morning’s birdsong, read from a network of home bird-sound recorders.</b> About 15, with an upside of 3. Radar work reports about a thousand times as many birds in flight on New Year’s Eve as on other nights <button class="cite" data-c="fireworks2024">fireworks radar study ’24</button>; the sound-network version was not found.</p>
 
-<p>A kitchen-table test of the entanglement of the two photons from positron annihilation. Taken: it is already described as an undergraduate laboratory experiment <button class="cite" data-c="knights2018">Knights ’18</button>.</p>
+<p class="lost"><b>A kitchen-table test of the entanglement of the two photons from positron annihilation.</b> Taken: it is already described as an undergraduate laboratory experiment <button class="cite" data-c="knights2018">Knights ’18</button>.</p>
 
-<h2><span class="num">07</span>The fine print</h2>
-
-<p>Idea 26 of the 72-hour idea sprint, in ai for research, learning from experimental feedback; peer review records, proposed Friday 18 December 2026, 12:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
-
-<p>The drafter scored this idea <b>upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I26-E</span> in the ledger, and the author has not signed them. Upside 4: a record of expert-graded evidence before and after specific added work, which is expected to teach an AI which next experiment strengthens a claim. Novelty 3: the grade changes have been counted by the journal; sorting them by cause and using them for AI was not found on two searches. Data speed 5: everything is published and a first breakdown is expected within days. Solo fit 4: a laptop job, but the papers are life science, outside the author’s field, and the labels need hand checking.</p>
-
-<p>Nothing is bought. Model usage and the author’s time.</p>
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 26 of the 72-hour idea sprint, in ai for research, learning from experimental feedback; peer review records, proposed Friday 18 December 2026, 12:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I26-E</span> in the ledger, and the author has not signed them. Upside 4: a record of expert-graded evidence before and after specific added work, which is expected to teach an AI which next experiment strengthens a claim. Novelty 3: the grade changes have been counted by the journal; sorting them by cause and using them for AI was not found on two searches. Data speed 5: everything is published and a first breakdown is expected within days. Solo fit 4: a laptop job, but the papers are life science, outside the author’s field, and the labels need hand checking.</p><p>Nothing is bought. Model usage and the author’s time.</p></div></details>
 
 <p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
 

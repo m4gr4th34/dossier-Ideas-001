@@ -376,6 +376,27 @@
   .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
   .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
   footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
   /* MODERN-LOOK:END */
 
   .kicker:first-child{margin-top:34px}
@@ -384,6 +405,45 @@
   .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
   .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
   .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
   h2 + .punch{margin-top:12px}
   @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
   /* Chrome width is UNIVERSAL and skin-owned: this rule is injected AFTER the head_extra slot so no
@@ -418,91 +478,75 @@
 
 <p class="punch">The method was proved on one falling spacecraft. Nobody has yet counted the rest.</p>
 
-<p class="scores"><span class="mono"><b>15</b> of 20 · below the bar</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>4</b> data speed</span> <span class="mono"><b>4</b> solo fit</span></p>
+<p class="scores"><span class="mono"><b>15</b> of 20</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>4</b> data speed</span> <span class="mono"><b>4</b> solo fit</span> <span class="mono pill no">below the bar</span></p>
 
-<p class="abstract"><b>Idea 15 · 15 of 20 · below the bar.</b> Conjecture: the sonic booms of spacecraft and rocket stages falling back through the atmosphere can be found, for many re-entries and not only one, in seismic and infrasound recordings that are already public, including those of inexpensive citizen stations. A first census is expected to show how often a falling object is heard and where the method fails. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> Three large objects a day, thousands of public sensors, and one published detection.</p><p class="glance g-test"><b>First test</b> Day three says whether one person with public data can repeat a result from Science.</p><p class="glance g-kill"><b>How it dies</b> Day three, and the published event cannot be reproduced.</p></div>
 
-<h2><span class="num">01</span>The bet</h2>
+<p class="abstract"><b>The bet · untested.</b> Conjecture: the sonic booms of spacecraft and rocket stages falling back through the atmosphere can be found, for many re-entries and not only one, in seismic and infrasound recordings that are already public, including those of inexpensive citizen stations. A first census is expected to show how often a falling object is heard and where the method fails. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. <b>Nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author.</p>
 
-<p>When a dead satellite or a spent rocket stage comes down, it is travelling many times faster than sound, and it drags a shock wave behind it. On the ground that arrives as a boom, and a seismometer feels it. A line of seismometers feels it one after another, which gives the path.</p>
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>When a dead satellite or a spent rocket stage comes down, it is travelling many times faster than sound, and it drags a shock wave behind it. On the ground that arrives as a boom, and a seismometer feels it. A line of seismometers feels it one after another, which gives the path.</p><p>That has been shown once, for one large object over one well-instrumented region. But objects fall every day, and there are thousands of sensors whose recordings are public, among them the small instruments that hobbyists keep in garages and schools.</p><p>So go back through the archives. For each known re-entry over a region with sensors, look for the sweep of arrivals. The result is a census: how many were heard, how small an object can be heard, and whether the hobbyist network is good enough to matter.</p></div></details>
 
-<p>That has been shown once, for one large object over one well-instrumented region. But objects fall every day, and there are thousands of sensors whose recordings are public, among them the small instruments that hobbyists keep in garages and schools.</p>
+<h2><span class="num">01</span>Why now</h2>
 
-<p>So go back through the archives. For each known re-entry over a region with sensors, look for the sweep of arrivals. The result is a census: how many were heard, how small an object can be heard, and whether the hobbyist network is good enough to matter.</p>
+<p class="fact"><b>The method is a year old.</b> By the account of one author’s university, seismic data from about 125 stations gave the path, speed, altitude and break-up of the Shenzhou-15 orbital module, which was moving at 25 to 30 times the speed of sound, and placed its track about 25 miles from the one predicted from orbit <button class="cite" data-c="imperial2026">Imperial news ’26</button>. Another release gives the number of stations as 127 and the journal reference <button class="cite" data-c="sciencedaily2026">ScienceDaily ’26</button>. The authors speak of locating debris in seconds instead of days; what was read does not describe a search over many events.</p>
 
-<h2><span class="num">02</span>Why now</h2>
+<p class="fact"><b>The problem is growing.</b> One report puts the rate at three or more large pieces of debris falling back each day <button class="cite" data-c="spacecom2026">Space.com ’26</button>, and predictions of where they come down can be wrong by thousands of miles in the worst cases <button class="cite" data-c="imperial2026">Imperial news ’26</button>.</p>
 
-<p class="punch">Three large objects a day, thousands of public sensors, and one published detection.</p>
-
-<p>The method is a year old. By the account of one author’s university, seismic data from about 125 stations gave the path, speed, altitude and break-up of the Shenzhou-15 orbital module, which was moving at 25 to 30 times the speed of sound, and placed its track about 25 miles from the one predicted from orbit <button class="cite" data-c="imperial2026">Imperial news ’26</button>. Another release gives the number of stations as 127 and the journal reference <button class="cite" data-c="sciencedaily2026">ScienceDaily ’26</button>. The authors speak of locating debris in seconds instead of days; what was read does not describe a search over many events.</p>
-
-<p>The problem is growing. One report puts the rate at three or more large pieces of debris falling back each day <button class="cite" data-c="spacecom2026">Space.com ’26</button>, and predictions of where they come down can be wrong by thousands of miles in the worst cases <button class="cite" data-c="imperial2026">Imperial news ’26</button>.</p>
-
-<p>The cheap sensors may be good enough. A paper describes recording the return of a sample capsule on an off-grid citizen seismometer with an infrasound channel <button class="cite" data-c="pishake2024">capsule paper ’24</button>, and the maker of that instrument tells its owners that booms from re-entering debris are among the things they may see <button class="cite" data-c="rshake2026">Raspberry Shake ’26</button>. A search this hour found no catalogue of re-entry booms across many events; that is true only to our knowledge, and the original authors are the obvious people to be building one.</p>
+<p class="fact"><b>The cheap sensors may be good enough.</b> A paper describes recording the return of a sample capsule on an off-grid citizen seismometer with an infrasound channel <button class="cite" data-c="pishake2024">capsule paper ’24</button>, and the maker of that instrument tells its owners that booms from re-entering debris are among the things they may see <button class="cite" data-c="rshake2026">Raspberry Shake ’26</button>. A search this hour found no catalogue of re-entry booms across many events; that is true only to our knowledge, and the original authors are the obvious people to be building one.</p>
 
 <div class="reported">
 <span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by press offices, the press and a seller, not read at source.</b> The account of the January 2026 study comes from a university news article and from excerpts of other coverage; the journal paper itself (Science 391, 412, doi:10.1126/science.adz4676, as given in one release) was not opened. The two accounts disagree on the number of stations, 125 or 127. The rate of falling debris comes from a news excerpt, and the statement that owners of the citizen instrument may see re-entry booms comes from an excerpt of its maker’s own blog. The ordinary reading holds for each: a press office describing its own researchers’ paper is usually right about the outline and may be loose about the details.
 </div>
 
-<h2><span class="num">03</span>The first two weeks</h2>
+<h2><span class="num">02</span>The first two weeks</h2>
 
-<p class="punch">Day three says whether one person with public data can repeat a result from Science.</p>
+<p class="note">A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
-<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
+<p class="step"><b>Days 1 to 3</b> Repeat the published case. Fetch public seismic data for southern California and Nevada on 2 April 2024, find the arrivals, and recover the track. Then look at the citizen stations in the same area: did they record it too?</p>
 
-<p>Days 1 to 3: repeat the published case. Fetch public seismic data for southern California and Nevada on 2 April 2024, find the arrivals, and recover the track. Then look at the citizen stations in the same area: did they record it too?</p>
+<p class="step"><b>Days 4 to 6</b> Assemble a list of re-entries of large objects over the past three years from public listings, with their predicted times and ground tracks, and keep those that passed over regions dense with sensors.</p>
 
-<p>Days 4 to 6: assemble a list of re-entries of large objects over the past three years from public listings, with their predicted times and ground tracks, and keep those that passed over regions dense with sensors.</p>
+<p class="step"><b>Days 7 to 12</b> For each, search the public recordings in the predicted window for a sweep of sharp arrivals crossing the stations faster than sound. Inspect every candidate by eye. Run the same search on windows with no known re-entry, to learn how often it cries wolf.</p>
 
-<p>Days 7 to 12: for each, search the public recordings in the predicted window for a sweep of sharp arrivals crossing the stations faster than sound. Inspect every candidate by eye. Run the same search on windows with no known re-entry, to learn how often it cries wolf.</p>
+<p class="step"><b>Days 13 to 14</b> Publish the census: which re-entries were heard, on which networks, how many stations, and for the ones that were missed, why.</p>
 
-<p>Days 13 to 14: publish the census: which re-entries were heard, on which networks, how many stations, and for the ones that were missed, why.</p>
+<h2><span class="num">03</span>If it works</h2>
 
-<h2><span class="num">04</span>If it works</h2>
+<p class="win"><b>The result that would matter is a list.</b> A dozen or more re-entries, each with a track recovered from sound alone, some of them heard only by citizen stations. That would turn a single demonstration into a monitoring method with a known reach, and would show that a network nobody planned for the purpose can help say where debris came down.</p>
 
-<p>The result that would matter is a list: a dozen or more re-entries, each with a track recovered from sound alone, some of them heard only by citizen stations. That would turn a single demonstration into a monitoring method with a known reach, and would show that a network nobody planned for the purpose can help say where debris came down.</p>
+<p class="win"><b>An honest shortfall would matter too.</b> If only the very largest objects over the very best networks can be heard, that is the reach of the method, and it is not yet written down anywhere that was found.</p>
 
-<p>An honest shortfall would matter too. If only the very largest objects over the very best networks can be heard, that is the reach of the method, and it is not yet written down anywhere that was found.</p>
+<h2><span class="num">04</span>How it dies</h2>
 
-<h2><span class="num">05</span>How it dies</h2>
+<p class="kill"><b>Most things fall where nobody is listening.</b> The oceans and empty land take most re-entries, and the list of events over dense networks may be very short.</p>
 
-<p class="punch">The cheapest way this dies: day three, and the published event cannot be reproduced.</p>
+<p class="kill"><b>The time and place of an uncontrolled re-entry are poorly known in advance, sometimes by hours.</b> The search window for each event is then large, and large windows breed false alarms.</p>
 
-<p>Most things fall where nobody is listening. The oceans and empty land take most re-entries, and the list of events over dense networks may be very short.</p>
+<p class="kill"><b>Booms have other causes.</b> Aircraft, meteors, thunder and blasting all produce sharp arrivals, and telling them apart from a re-entry needs the geometry to fit, which takes care and experience.</p>
 
-<p>The time and place of an uncontrolled re-entry are poorly known in advance, sometimes by hours. The search window for each event is then large, and large windows breed false alarms.</p>
+<p class="kill"><b>The people who invented the method are almost certainly doing this already, with better tools.</b> A lone census may be overtaken before it is finished.</p>
 
-<p>Booms have other causes. Aircraft, meteors, thunder and blasting all produce sharp arrivals, and telling them apart from a re-entry needs the geometry to fit, which takes care and experience.</p>
+<p class="kill"><b>Citizen stations sit in noisy houses and have one or two channels.</b> They may add little beyond what professional networks already give.</p>
 
-<p>The people who invented the method are almost certainly doing this already, with better tools. A lone census may be overtaken before it is finished.</p>
-
-<p>Citizen stations sit in noisy houses and have one or two channels. They may add little beyond what professional networks already give.</p>
-
-<p>The author is a physicist and not a seismologist. Day three is the test of whether that matters.</p>
+<p class="kill"><b>The author is a physicist and not a seismologist.</b> Day three is the test of whether that matters.</p>
 
 <div class="openclaim">
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that the sonic booms of several past re-entries can be recovered from public seismic and infrasound archives within two weeks, some of them on citizen stations, is a conjecture: no data has been fetched. It is claim <span class="mono">I15-C</span> in the public ledger. That no catalogue of re-entry sonic booms across many events exists is claim <span class="mono">I15-N</span>, true only to our knowledge after one search of news coverage and without reading the original paper. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<h2><span class="num">06</span>What lost this hour</h2>
+<h2><span class="num">05</span>What lost this hour</h2>
 
-<p>Nothing this hour cleared the bar the sprint set for itself, 16 of 20 with an upside of at least 4. All three candidates about AI for research turned out to be taken, and this idea from geophysics had the highest score, at 15. The others were dropped as follows.</p>
+<p class="note">Nothing this hour cleared the bar the sprint set for itself, 16 of 20 with an upside of at least 4. All three candidates about AI for research turned out to be taken, and this idea from geophysics had the highest score, at 15. The others were dropped as follows.</p>
 
-<p>An exam in telling real measured data from fabricated data. Taken: a benchmark of 1,173 machine-generated and 1,215 human-written papers already supports detectors of fabricated tables, one of which separates them almost perfectly on familiar material <button class="cite" data-c="huangpen2026">Huang, Pen ’26</button>.</p>
+<p class="lost"><b>An exam in telling real measured data from fabricated data.</b> Taken: a benchmark of 1,173 machine-generated and 1,215 human-written papers already supports detectors of fabricated tables, one of which separates them almost perfectly on familiar material <button class="cite" data-c="huangpen2026">Huang, Pen ’26</button>.</p>
 
-<p>Measuring how the ideas of a long automated idea-generating run converge on one another, using this sprint as the specimen. Taken: the collapse of diversity when language models generate research proposals together has been studied directly <button class="cite" data-c="chentong2026">Chen, Tong ’26</button>.</p>
+<p class="lost"><b>Measuring how the ideas of a long automated idea-generating run converge on one another, using this sprint as the specimen.</b> Taken: the collapse of diversity when language models generate research proposals together has been studied directly <button class="cite" data-c="chentong2026">Chen, Tong ’26</button>.</p>
 
-<p>Calibrating this dossier’s scores against a panel of physicists. Needed here, but not new: a blind comparison of machine-generated and expert ideas by more than a hundred researchers is the established method <button class="cite" data-c="si2024">Si ’24</button>.</p>
+<p class="lost"><b>Calibrating this dossier’s scores against a panel of physicists.</b> Needed here, but not new: a blind comparison of machine-generated and expert ideas by more than a hundred researchers is the established method <button class="cite" data-c="si2024">Si ’24</button>.</p>
 
-<p>Building a lattice model that theorists have proposed and nobody has built, as an electrical circuit measured with a sound card. Circuits of this kind are a mature and inexpensive platform <button class="cite" data-c="sahin2025">Sahin ’25</button>, and a classroom version of the simplest model was published this year <button class="cite" data-c="english2026">English ’26</button>. No unbuilt target was identified within the hour. About 13 of 20.</p>
+<p class="lost"><b>Building a lattice model that theorists have proposed and nobody has built, as an electrical circuit measured with a sound card.</b> Circuits of this kind are a mature and inexpensive platform <button class="cite" data-c="sahin2025">Sahin ’25</button>, and a classroom version of the simplest model was published this year <button class="cite" data-c="english2026">English ’26</button>. No unbuilt target was identified within the hour. About 13 of 20.</p>
 
-<h2><span class="num">07</span>The fine print</h2>
-
-<p>Idea 15 of the 72-hour idea sprint, in geophysics, space debris, proposed Friday 18 December 2026, 01:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
-
-<p>The drafter scored this idea <b>upside 4, novelty 3, data speed 4, solo fit 4; total 15 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I15-E</span> in the ledger, and the author has not signed them. Upside 4: a first measure of how far a new monitoring method reaches, on a problem that is getting worse. Novelty 3: the method is published and its inventors point towards automation; a census across many events was not found, on a search of news coverage only. Data speed 4: the archives are public, but each event needs a wide search. Solo fit 4: no hardware, but the craft is seismology and the author would be learning it.</p>
-
-<p>Nothing but time and a laptop. Public data only.</p>
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 15 of the 72-hour idea sprint, in geophysics, space debris, proposed Friday 18 December 2026, 01:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 4, novelty 3, data speed 4, solo fit 4; total 15 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I15-E</span> in the ledger, and the author has not signed them. Upside 4: a first measure of how far a new monitoring method reaches, on a problem that is getting worse. Novelty 3: the method is published and its inventors point towards automation; a census across many events was not found, on a search of news coverage only. Data speed 4: the archives are public, but each event needs a wide search. Solo fit 4: no hardware, but the craft is seismology and the author would be learning it.</p><p>Nothing but time and a laptop. Public data only.</p></div></details>
 
 <p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
 

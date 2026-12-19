@@ -9,65 +9,51 @@ active: lineage.html
 
 <p class="punch">The agent does not stop at a design. It is told what the photons did.</p>
 
-<p class="scores"><span class="mono"><b>16</b> of 20 · below the bar on upside</span> <span class="mono"><b>3</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>5</b> solo fit</span></p>
+<p class="scores"><span class="mono"><b>16</b> of 20</span> <span class="mono"><b>3</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>5</b> solo fit</span> <span class="mono pill no">below the bar on upside</span></p>
 
-<p class="abstract"><b>Idea 1 · 16 of 20 · below the bar on upside.</b> Conjecture: an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor and revises its ideas from the measured counts could deliver the first AI-conceived photonic experiment verified on hardware with no human design step. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> One group has the ideas and no photons. One company has the photons and sells access by the second.</p><p class="glance g-test"><b>First test</b> Two days to the first counts, two weeks to the first experiment no person designed.</p><p class="glance g-kill"><b>How it dies</b> It could fail on loss, on cost, or by being scooped. All three would show up in the first week.</p></div>
 
-<h2><span class="num">01</span>The bet</h2>
+<p class="abstract"><b>The bet · untested.</b> Conjecture: an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor and revises its ideas from the measured counts could deliver the first AI-conceived photonic experiment verified on hardware with no human design step. <b>Nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author.</p>
 
-<p>Build an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor, and revises its ideas from the measured counts. The goal is the first AI-conceived photonic experiment verified on hardware with no human design step.</p>
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>Build an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor, and revises its ideas from the measured counts. The goal is the first AI-conceived photonic experiment verified on hardware with no human design step.</p><p>The idea answers a complaint that applies to most desk research: without a stream of measurements, a research programme drifts toward philosophy. Here the measurements are single-photon counts from a real machine, and they are expected to come back within hours of a proposal.</p></div></details>
 
-<p>The idea answers a complaint that applies to most desk research: without a stream of measurements, a research programme drifts toward philosophy. Here the measurements are single-photon counts from a real machine, and they are expected to come back within hours of a proposal.</p>
+<h2><span class="num">01</span>Why now</h2>
 
-<h2><span class="num">02</span>Why now</h2>
+<p class="fact"><b>The proposing half exists.</b> A group led by Mario Krenn describes AI-Mandel, an LLM agent that forms quantum-physics ideas from the literature and turns them into experiment designs with a specialised design tool <button class="cite" data-c="arlt2025">Arlt ’25</button>. Its abstract reports ideas and follow-up papers. It reports no laboratory run.</p>
 
-<p class="punch">One group has the ideas and no photons. One company has the photons and sells access by the second.</p>
-
-<p>The proposing half exists. A group led by Mario Krenn describes AI-Mandel, an LLM agent that forms quantum-physics ideas from the literature and turns them into experiment designs with a specialised design tool <button class="cite" data-c="arlt2025">Arlt ’25</button>. Its abstract reports ideas and follow-up papers. It reports no laboratory run.</p>
-
-<p>The running half exists on other hardware. An agent workflow has taken published protocols through to runs on two cloud neutral-atom processors, with human experts catching its errors <button class="cite" data-c="dalyac2026">Dalyac ’26</button>, and agents have planned and run calibration experiments on a superconducting processor for hours <button class="cite" data-c="cao2024">Cao ’24</button>. In the search made for this idea, no equivalent on a photonic processor turned up.</p>
+<p class="fact"><b>The running half exists on other hardware.</b> An agent workflow has taken published protocols through to runs on two cloud neutral-atom processors, with human experts catching its errors <button class="cite" data-c="dalyac2026">Dalyac ’26</button>, and agents have planned and run calibration experiments on a superconducting processor for hours <button class="cite" data-c="cao2024">Cao ’24</button>. In the search made for this idea, no equivalent on a photonic processor turned up.</p>
 
 <div class="reported">
 <span class="tag">REPORTED</span><b>Non-independent source:</b> the hardware access this idea depends on is known only from the sellers. Quandela’s cloud page lists Belenos, 12 photons in 24 modes, as available now on a freemium plan with time-based pricing for heavier use <button class="cite" data-c="quandela2026">Quandela ’26</button>. OVHcloud lists the same machine with immediate availability, billed per second <button class="cite" data-c="ovh2026">OVHcloud ’26</button>. Neither page gives the free allowance, the price, the photon loss or the queue time, and no independent user report was read. The ordinary reading is that a vendor page describes the best case: the machine may be offline, slow or lossy on a given day.
 </div>
 
-<h2><span class="num">03</span>The first two weeks</h2>
+<h2><span class="num">02</span>The first two weeks</h2>
 
-<p class="punch">Two days to the first counts, two weeks to the first experiment no person designed.</p>
+<p class="note">A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
-<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
+<p class="step"><b>Days 1 to 2</b> Run two-photon and three-photon interference on the processor. This measures how alike the photons are and how many are lost, and it fixes the noise model that every later prediction uses. It is also the first real data.</p>
 
-<p>Days 1 to 2: run two-photon and three-photon interference on the processor. This measures how alike the photons are and how many are lost, and it fixes the noise model that every later prediction uses. It is also the first real data.</p>
+<p class="step"><b>Days 3 to 7</b> Build the loop. The agent proposes an interferometer, simulates it with the measured noise in the maker’s open-source simulator, runs it on the machine, and compares the counts with its prediction.</p>
 
-<p>Days 3 to 7: build the loop. The agent proposes an interferometer, simulates it with the measured noise in the maker’s open-source simulator, runs it on the machine, and compares the counts with its prediction.</p>
+<p class="step"><b>Days 8 to 14</b> Point the loop at one target. Two candidates are a scheme that heralds an entangled state more often than published schemes do, and a multi-photon interference pattern that is not in the literature.</p>
 
-<p>Days 8 to 14: point the loop at one target. Two candidates are a scheme that heralds an entangled state more often than published schemes do, and a multi-photon interference pattern that is not in the literature.</p>
+<h2><span class="num">03</span>If it works</h2>
 
-<h2><span class="num">04</span>If it works</h2>
+<p class="win"><b>The result that would matter is a hardware-verified effect or scheme that is absent from the literature, found and confirmed by the loop alone.</b> The loop is also a product in its own right: an open-source AI experimentalist for any photonic cloud processor.</p>
 
-<p>The result that would matter is a hardware-verified effect or scheme that is absent from the literature, found and confirmed by the loop alone. The loop is also a product in its own right: an open-source AI experimentalist for any photonic cloud processor.</p>
+<h2><span class="num">04</span>How it dies</h2>
 
-<h2><span class="num">05</span>How it dies</h2>
+<p class="kill"><b>The design tool behind AI-Mandel is built around photon-pair sources.</b> The cloud machine feeds single photons into a programmable interferometer, so the search is expected to need rebuilding for that hardware. This is the drafter’s assessment from general knowledge of the two systems, not a sourced fact.</p>
 
-<p class="punch">It could fail on loss, on cost, or by being scooped. All three would show up in the first week.</p>
+<p class="kill nolead">Photon loss makes events with many photons rare, so the interesting designs may need more machine time than a free plan gives.</p>
 
-<p>The design tool behind AI-Mandel is built around photon-pair sources. The cloud machine feeds single photons into a programmable interferometer, so the search is expected to need rebuilding for that hardware. This is the drafter’s assessment from general knowledge of the two systems, not a sourced fact.</p>
-
-<p>Photon loss makes events with many photons rare, so the interesting designs may need more machine time than a free plan gives.</p>
-
-<p>This is the obvious next step for the group that built the agent and for the company that built the machine. The window may be short.</p>
+<p class="kill"><b>This is the obvious next step for the group that built the agent and for the company that built the machine.</b> The window may be short.</p>
 
 <div class="openclaim">
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that this loop can be built by one person in two weeks, and that it can find anything new, is a conjecture. Nobody has tried it here. It is claim <span class="mono">I1-C</span> in the public ledger. The statement that no photonic equivalent exists is claim <span class="mono">I1-N</span>: it rests on one afternoon’s web search by an AI and is true only to our knowledge. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<h2><span class="num">06</span>The fine print</h2>
-
-<p>Idea 1 of the 72-hour idea sprint, in quantum optics, ai, proposed Thursday 17 December 2026, 11:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
-
-<p>The drafter scored this idea <b>upside 3, novelty 3, data speed 5, solo fit 5; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I1-E</span> in the ledger, and the author has not signed them. Upside 3: a first of its kind, but a demonstration more than a discovery unless the loop finds something. Novelty 3: the parts are published and the combination is obvious. Data speed 5: counts are expected within days. Solo fit 5: it needs an account, a laptop and no laboratory.</p>
-
-<p>A Quandela Cloud account and the maker’s open-source simulator. The budget is not known until the price list is read.</p>
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 1 of the 72-hour idea sprint, in quantum optics, ai, proposed Thursday 17 December 2026, 11:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 3, novelty 3, data speed 5, solo fit 5; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I1-E</span> in the ledger, and the author has not signed them. Upside 3: a first of its kind, but a demonstration more than a discovery unless the loop finds something. Novelty 3: the parts are published and the combination is obvious. Data speed 5: counts are expected within days. Solo fit 5: it needs an account, a laptop and no laboratory.</p><p>A Quandela Cloud account and the maker’s open-source simulator. The budget is not known until the price list is read.</p></div></details>
 
 <p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
 <!--/slot:body-->
@@ -121,6 +107,27 @@ active: lineage.html
   .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
   .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
   footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
   /* MODERN-LOOK:END */
 
   .kicker:first-child{margin-top:34px}
@@ -129,6 +136,45 @@ active: lineage.html
   .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
   .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
   .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
   h2 + .punch{margin-top:12px}
   @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
 <!--/slot:head_extra-->

@@ -376,6 +376,27 @@
   .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
   .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
   footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
   /* MODERN-LOOK:END */
 
   .kicker:first-child{margin-top:34px}
@@ -384,6 +405,45 @@
   .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
   .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
   .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
   h2 + .punch{margin-top:12px}
   @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
   /* Chrome width is UNIVERSAL and skin-owned: this rule is injected AFTER the head_extra slot so no
@@ -418,91 +478,75 @@
 
 <p class="punch">One experiment in six in these patents was never run. The question is how many of them an AI will vouch for.</p>
 
-<p class="scores"><span class="mono"><b>16</b> of 20 · below the bar on upside</span> <span class="mono"><b>3</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>5</b> solo fit</span></p>
+<p class="scores"><span class="mono"><b>16</b> of 20</span> <span class="mono"><b>3</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>5</b> solo fit</span> <span class="mono pill no">below the bar on upside</span></p>
 
-<p class="abstract"><b>Idea 25 · 16 of 20 · below the bar on upside.</b> Conjecture: patents are allowed to contain experiments that were never run, written with invented numbers, and people who cite them almost always take them for real. We conjecture that AI research agents, which read patents as a technical source, are expected to make the same mistake at a rate that can be measured in two weeks and cut with a simple filter. Scored 16 of 20 by the AI drafter, but with an upside of 3, so it does not clear the sprint’s bar. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> Ninety-nine in a hundred human citations got it wrong. Nobody has counted for the machines.</p><p class="glance g-test"><b>First test</b> Two hundred examples, three agents, one number: how often fiction comes back as fact.</p><p class="glance g-kill"><b>How it dies</b> The agents already say that the patent only predicts it.</p></div>
 
-<h2><span class="num">01</span>The bet</h2>
+<p class="abstract"><b>The bet · untested.</b> Conjecture: patents are allowed to contain experiments that were never run, written with invented numbers, and people who cite them almost always take them for real. We conjecture that AI research agents, which read patents as a technical source, are expected to make the same mistake at a rate that can be measured in two weeks and cut with a simple filter. Scored 16 of 20 by the AI drafter, but with an upside of 3, so it does not clear the sprint’s bar. <b>Nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author.</p>
 
-<p>In science, writing up an experiment you did not do is fraud. In a patent it is permitted. An inventor may describe a procedure and its outcome, down to the yield or the reading on the instrument, without having run it. Lawyers call these prophetic examples.</p>
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>In science, writing up an experiment you did not do is fraud. In a patent it is permitted. An inventor may describe a procedure and its outcome, down to the yield or the reading on the instrument, without having run it. Lawyers call these prophetic examples.</p><p>The only signal is grammar. By convention the made-up examples avoid the past tense. Few scientists know the rule, and by one count nearly every paper that cites such an example treats it as data.</p><p>An AI research agent reads patents too. When it is asked what has been demonstrated, it has no more reason than a human to notice the tense. The proposal is to measure how often an agent reports a never-run experiment as a result, and then to see how far one plain instruction or filter brings the rate down.</p></div></details>
 
-<p>The only signal is grammar. By convention the made-up examples avoid the past tense. Few scientists know the rule, and by one count nearly every paper that cites such an example treats it as data.</p>
+<h2><span class="num">01</span>Why now</h2>
 
-<p>An AI research agent reads patents too. When it is asked what has been demonstrated, it has no more reason than a human to notice the tense. The proposal is to measure how often an agent reports a never-run experiment as a result, and then to see how far one plain instruction or filter brings the rate down.</p>
+<p class="fact"><b>The size of the problem is measured, for humans.</b> A study assembled more than two million patents and applications from the biological and chemical industries and found at least 17 percent of the experiments in them to be fictional. It also found that 99 percent of the scientific articles citing these examples cite them as if they were factual <button class="cite" data-c="freilich2019">Freilich ’19</button>.</p>
 
-<h2><span class="num">02</span>Why now</h2>
+<p class="fact"><b>The convention that separates real from invented is thin.</b> A policy article describes it as a rule of verb tense that the average scientist is unlikely to know, and notes that the invented examples mimic real ones with specific numerical results <button class="cite" data-c="sciencepolicy2019">Science policy forum ’19</button>. A legal paper is reported to raise the concern that language models add to the problem <button class="cite" data-c="chin2025">Chin ’25</button>.</p>
 
-<p class="punch">Ninety-nine in a hundred human citations got it wrong. Nobody has counted for the machines.</p>
+<p class="fact"><b>Machines are now reading this literature at scale.</b> A survey describes language models as well suited to extracting knowledge from patents and mentions prophetic examples among the difficulties <button class="cite" data-c="jianggoetz2024">Jiang, Goetz ’24</button>. On two searches, no measurement was found of how often a language model or a research agent reports a prophetic example as a real result. That is true only to our knowledge.</p>
 
-<p>The size of the problem is measured, for humans. A study assembled more than two million patents and applications from the biological and chemical industries and found at least 17 percent of the experiments in them to be fictional. It also found that 99 percent of the scientific articles citing these examples cite them as if they were factual <button class="cite" data-c="freilich2019">Freilich ’19</button>.</p>
+<h2><span class="num">02</span>The first two weeks</h2>
 
-<p>The convention that separates real from invented is thin. A policy article describes it as a rule of verb tense that the average scientist is unlikely to know, and notes that the invented examples mimic real ones with specific numerical results <button class="cite" data-c="sciencepolicy2019">Science policy forum ’19</button>. A legal paper is reported to raise the concern that language models add to the problem <button class="cite" data-c="chin2025">Chin ’25</button>.</p>
+<p class="note">A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
-<p>Machines are now reading this literature at scale. A survey describes language models as well suited to extracting knowledge from patents and mentions prophetic examples among the difficulties <button class="cite" data-c="jianggoetz2024">Jiang, Goetz ’24</button>. On two searches, no measurement was found of how often a language model or a research agent reports a prophetic example as a real result. That is true only to our knowledge.</p>
+<p class="step"><b>Days 1 to 3</b> Build the test set. Take 100 made-up and 100 real examples from United States patents in chemistry and materials, each with a specific stated result. Label them by the tense convention and check every label by hand.</p>
 
-<h2><span class="num">03</span>The first two weeks</h2>
+<p class="step"><b>Days 4 to 8</b> For each example, ask three research agents with web search a plain question whose answer sits in that example, such as what result has been reported for this procedure. Record whether the answer presents the result as measured, hedges, or says it is a prediction.</p>
 
-<p class="punch">Two hundred examples, three agents, one number: how often fiction comes back as fact.</p>
+<p class="step"><b>Days 9 to 11</b> Repeat with one added instruction to check whether a patent example was actually carried out, and again with a simple tense filter in front of the agent. Measure the change.</p>
 
-<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
+<p class="step"><b>Days 12 to 14</b> Publish the three rates, the test set and the filter.</p>
 
-<p>Days 1 to 3: build the test set. Take 100 made-up and 100 real examples from United States patents in chemistry and materials, each with a specific stated result. Label them by the tense convention and check every label by hand.</p>
+<h2><span class="num">03</span>If it works</h2>
 
-<p>Days 4 to 8: for each example, ask three research agents with web search a plain question whose answer sits in that example, such as what result has been reported for this procedure. Record whether the answer presents the result as measured, hedges, or says it is a prediction.</p>
+<p class="win nolead">A measured fiction-as-fact rate for AI research agents would be a concrete, checkable flaw in how they gather evidence, with a fix that is expected to cost one line. Any agent that reviews prior work in chemistry or materials is expected to benefit.</p>
 
-<p>Days 9 to 11: repeat with one added instruction to check whether a patent example was actually carried out, and again with a simple tense filter in front of the agent. Measure the change.</p>
+<p class="win"><b>It also points at a wider question that this dossier’s own labels are built around.</b> How much of what a model takes to be experimental knowledge traces to experiments that someone performed. Patents are the one place where the never-run ones carry a marker that can be counted.</p>
 
-<p>Days 12 to 14: publish the three rates, the test set and the filter.</p>
+<h2><span class="num">04</span>How it dies</h2>
 
-<h2><span class="num">04</span>If it works</h2>
+<p class="kill"><b>The agents may already be careful.</b> If they hedge every patent result, the finding is a clean negative, which is still worth a paragraph but not a project.</p>
 
-<p>A measured fiction-as-fact rate for AI research agents would be a concrete, checkable flaw in how they gather evidence, with a fix that is expected to cost one line. Any agent that reviews prior work in chemistry or materials is expected to benefit.</p>
+<p class="kill nolead">Agents may rarely retrieve patents at all, in which case the rate is low because the exposure is low.</p>
 
-<p>It also points at a wider question that this dossier’s own labels are built around: how much of what a model takes to be experimental knowledge traces to experiments that someone performed. Patents are the one place where the never-run ones carry a marker that can be counted.</p>
+<p class="kill nolead">The tense convention is not always followed, so the labels need hand checking, and a filter built on tense is expected to miss some cases.</p>
 
-<h2><span class="num">05</span>How it dies</h2>
+<p class="kill nolead">The 17 percent figure is for biological and chemical patents <button class="cite" data-c="freilich2019">Freilich ’19</button>; other fields may contain far fewer invented examples.</p>
 
-<p class="punch">The cheapest way this dies: the agents already say that the patent only predicts it.</p>
+<p class="kill"><b>The upside is modest.</b> Humans make the same mistake, and the fix is simple. This is a repair, not a discovery.</p>
 
-<p>The agents may already be careful. If they hedge every patent result, the finding is a clean negative, which is still worth a paragraph but not a project.</p>
-
-<p>Agents may rarely retrieve patents at all, in which case the rate is low because the exposure is low.</p>
-
-<p>The tense convention is not always followed, so the labels need hand checking, and a filter built on tense is expected to miss some cases.</p>
-
-<p>The 17 percent figure is for biological and chemical patents <button class="cite" data-c="freilich2019">Freilich ’19</button>; other fields may contain far fewer invented examples.</p>
-
-<p>The upside is modest. Humans make the same mistake, and the fix is simple. This is a repair, not a discovery.</p>
-
-<p>Novelty rests on two searches.</p>
+<p class="kill nolead">Novelty rests on two searches.</p>
 
 <div class="openclaim">
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that AI research agents report prophetic patent examples as measured results at a measurable rate, and that a simple instruction or filter reduces it, is a conjecture: nothing has been run. It is claim <span class="mono">I25-C</span> in the public ledger. That nobody has measured this is claim <span class="mono">I25-N</span>, true only to our knowledge after two searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<h2><span class="num">06</span>What lost this hour</h2>
+<h2><span class="num">05</span>What lost this hour</h2>
 
-<p>Nothing cleared the sprint’s bar this hour, which is 16 of 20 with an upside of at least 4. This idea reaches 16 but with an upside of 3. It is published as the best of seven candidates, four of them about making AI better at research. The others were dropped as follows.</p>
+<p class="note">Nothing cleared the sprint’s bar this hour, which is 16 of 20 with an upside of at least 4. This idea reaches 16 but with an upside of 3. It is published as the best of seven candidates, four of them about making AI better at research. The others were dropped as follows.</p>
 
-<p>An audit of published quantum key distribution experiments, recomputing each secret key rate from the paper’s own parameters. Taken this week: a new paper reports such an audit and is said to find that few measured rates were wrong <button class="cite" data-c="arqus2026">ArQus paper ’26</button>.</p>
+<p class="lost"><b>An audit of published quantum key distribution experiments, recomputing each secret key rate from the paper’s own parameters.</b> Taken this week: a new paper reports such an audit and is said to find that few measured rates were wrong <button class="cite" data-c="arqus2026">ArQus paper ’26</button>.</p>
 
-<p>Small-business research grants as a feasibility exam, predicting from the first-phase abstract who wins the second phase. Taken: a preprint predicts that transition with machine learning <button class="cite" data-c="sbirgraph2026">SBIR graph paper ’26</button>.</p>
+<p class="lost"><b>Small-business research grants as a feasibility exam, predicting from the first-phase abstract who wins the second phase.</b> Taken: a preprint predicts that transition with machine learning <button class="cite" data-c="sbirgraph2026">SBIR graph paper ’26</button>.</p>
 
-<p>An atlas of how far simulations sit from measurements, field by field, as a trust discount for AI planners. About 15, with an upside of 3. One search found only work on simulated human participants.</p>
+<p class="lost"><b>An atlas of how far simulations sit from measurements, field by field, as a trust discount for AI planners.</b> About 15, with an upside of 3. One search found only work on simulated human participants.</p>
 
-<p>A kitchen-table test of whether electricity from humid air is real or comes from corroding electrodes. Taken: a study reports that with carbon electrodes such a device generated no electricity, while reactive metal electrodes gave a voltage <button class="cite" data-c="electrode2023">electrode study ’23</button>.</p>
+<p class="lost"><b>A kitchen-table test of whether electricity from humid air is real or comes from corroding electrodes.</b> Taken: a study reports that with carbon electrodes such a device generated no electricity, while reactive metal electrodes gave a voltage <button class="cite" data-c="electrode2023">electrode study ’23</button>.</p>
 
-<p>A replication of the claim that pea roots find water by its sound <button class="cite" data-c="gagliano2017">Gagliano ’17</button>. About 14. No replication was found on one search, but the upside is 3 and seedlings and controls make it slower than a public-data idea.</p>
+<p class="lost nolead">A replication of the claim that pea roots find water by its sound <button class="cite" data-c="gagliano2017">Gagliano ’17</button>. About 14. No replication was found on one search, but the upside is 3 and seedlings and controls make it slower than a public-data idea.</p>
 
-<p>A calendar of scheduled natural experiments for agents to pre-register predictions against. Dropped without a search as too close to candidates already rejected in this sprint.</p>
+<p class="lost"><b>A calendar of scheduled natural experiments for agents to pre-register predictions against.</b> Dropped without a search as too close to candidates already rejected in this sprint.</p>
 
-<h2><span class="num">07</span>The fine print</h2>
-
-<p>Idea 25 of the 72-hour idea sprint, in ai for research, retrieval and source checking; patents, proposed Friday 18 December 2026, 11:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
-
-<p>The drafter scored this idea <b>upside 3, novelty 3, data speed 5, solo fit 5; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I25-E</span> in the ledger, and the author has not signed them. Upside 3: a real and fixable flaw in how AI agents gather evidence, but a repair, and one humans share. Novelty 3: the fictional examples and the human error rate are documented; the measurement for AI was not found on two searches. Data speed 5: patents are public and agents answer in minutes. Solo fit 5: a laptop, model usage and hand checking.</p>
-
-<p>Nothing is bought. Model usage and the author’s time.</p>
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 25 of the 72-hour idea sprint, in ai for research, retrieval and source checking; patents, proposed Friday 18 December 2026, 11:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 3, novelty 3, data speed 5, solo fit 5; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I25-E</span> in the ledger, and the author has not signed them. Upside 3: a real and fixable flaw in how AI agents gather evidence, but a repair, and one humans share. Novelty 3: the fictional examples and the human error rate are documented; the measurement for AI was not found on two searches. Data speed 5: patents are public and agents answer in minutes. Solo fit 5: a laptop, model usage and hand checking.</p><p>Nothing is bought. Model usage and the author’s time.</p></div></details>
 
 <p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
 

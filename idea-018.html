@@ -376,6 +376,27 @@
   .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
   .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
   footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
   /* MODERN-LOOK:END */
 
   .kicker:first-child{margin-top:34px}
@@ -384,6 +405,45 @@
   .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
   .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
   .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
   h2 + .punch{margin-top:12px}
   @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
   /* Chrome width is UNIVERSAL and skin-owned: this rule is injected AFTER the head_extra slot so no
@@ -418,93 +478,77 @@
 
 <p class="punch">The data stream did not stop when the paper was published. Neither did the experiment.</p>
 
-<p class="scores"><span class="mono"><b>17</b> of 20 · cleared the bar</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>5</b> solo fit</span></p>
+<p class="scores"><span class="mono"><b>17</b> of 20</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>5</b> solo fit</span> <span class="mono pill ok">cleared the bar</span></p>
 
-<p class="abstract"><b>Idea 18 · 17 of 20 · cleared the bar.</b> Conjecture: when a published anomaly was found in a public data stream that is still flowing, the cleanest experiment is to freeze the published test and run it only on the data that arrived afterwards. We conjecture that an AI agent can keep a register of such claims, each with the date on which enough new data will exist, and run each test when its date comes. The first target is a 2023 claim that cosmic-ray rates foreshadow earthquakes. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> A six-sigma claim about earthquakes has sat for three years beside a public record that could test it.</p><p class="glance g-test"><b>First test</b> In two weeks: one frozen test of one famous claim, and a list of the next twenty with their due dates.</p><p class="glance g-kill"><b>How it dies</b> The published numbers cannot be reproduced from the published description.</p></div>
 
-<h2><span class="num">01</span>The bet</h2>
+<p class="abstract"><b>The bet · untested.</b> Conjecture: when a published anomaly was found in a public data stream that is still flowing, the cleanest experiment is to freeze the published test and run it only on the data that arrived afterwards. We conjecture that an AI agent can keep a register of such claims, each with the date on which enough new data will exist, and run each test when its date comes. The first target is a 2023 claim that cosmic-ray rates foreshadow earthquakes. <b>Nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author.</p>
 
-<p>Take a published claim of a statistical pattern in a public, continuing record. Rebuild the authors’ analysis and show that it returns their numbers on their data. Then freeze it, change nothing, and run it only on what the record has added since. No new instrument is needed. The experiment was done by the Earth and the Sun while nobody was looking.</p>
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>Take a published claim of a statistical pattern in a public, continuing record. Rebuild the authors’ analysis and show that it returns their numbers on their data. Then freeze it, change nothing, and run it only on what the record has added since. No new instrument is needed. The experiment was done by the Earth and the Sun while nobody was looking.</p><p>Each claim has a clock, and working it out is part of the job. In the first target, the strongest signal sits in a window of 1675 days, which is 335 steps of five days, starting in April 2014, and the paper says the effect returns about every 10.6 years. April 2014 plus 10.63 years is late 2024. So the next window opened about two years ago, holds roughly 150 of its 335 steps today, and closes in the middle of 2029. A partial test can be run now and the full one has a date.</p><p>This is work for an agent. Each re-test means reading a paper, rebuilding its pipeline, proving the rebuild against the published figures, freezing it and waiting. A person does this once. A program can keep a register of hundreds of claims, each with its frozen test and the day it comes due.</p></div></details>
 
-<p>Each claim has a clock, and working it out is part of the job. In the first target, the strongest signal sits in a window of 1675 days, which is 335 steps of five days, starting in April 2014, and the paper says the effect returns about every 10.6 years. April 2014 plus 10.63 years is late 2024. So the next window opened about two years ago, holds roughly 150 of its 335 steps today, and closes in the middle of 2029. A partial test can be run now and the full one has a date.</p>
+<h2><span class="num">01</span>Why now</h2>
 
-<p>This is work for an agent. Each re-test means reading a paper, rebuilding its pipeline, proving the rebuild against the published figures, freezing it and waiting. A person does this once. A program can keep a register of hundreds of claims, each with its frozen test and the day it comes due.</p>
+<p class="fact"><b>The first target is specific and its data are public.</b> The paper compares, in five-day steps, the change in cosmic-ray rate with the summed magnitude of all earthquakes of magnitude 4 and above, taken 15 days later, and counts how often the two move together. It reports more than six standard deviations at the best window and about three and a half at a second station with the settings held fixed <button class="cite" data-c="homola2023">Homola ’23</button>. Its authors say that the settings were tuned, that sensitivity to shifting the steps is not understood, and that solar activity links the monitors to each other; they state that all data are in public databases and say nothing about code. The institute’s press release adds that the correlation does not appear when single locations are analysed <button class="cite" data-c="ifj2023">IFJ PAN press ’23</button>. The neutron-monitor records are, by the database’s own front page, free for non-commercial use <button class="cite" data-c="nmdb2026">NMDB ’26</button>.</p>
 
-<h2><span class="num">02</span>Why now</h2>
+<p class="fact"><b>The method has a record elsewhere.</b> A study of published stock-market anomalies, seen here only as excerpts, found that their returns fall by more than a third after publication <button class="cite" data-c="mclean2016">McLean ’16</button>. Agents that rebuild published analyses exist: one study had agents reproduce results from 48 social-science papers and found that failures came both from the agents and from papers that leave steps unstated <button class="cite" data-c="kohler2026">Kohler ’26</button>, and a workflow run over 4,452 economics replication packages reproduces and extends them <button class="cite" data-c="mitworkflow2026">economics workflow ’26</button>.</p>
 
-<p class="punch">A six-sigma claim about earthquakes has sat for three years beside a public record that could test it.</p>
-
-<p>The first target is specific and its data are public. The paper compares, in five-day steps, the change in cosmic-ray rate with the summed magnitude of all earthquakes of magnitude 4 and above, taken 15 days later, and counts how often the two move together. It reports more than six standard deviations at the best window and about three and a half at a second station with the settings held fixed <button class="cite" data-c="homola2023">Homola ’23</button>. Its authors say that the settings were tuned, that sensitivity to shifting the steps is not understood, and that solar activity links the monitors to each other; they state that all data are in public databases and say nothing about code. The institute’s press release adds that the correlation does not appear when single locations are analysed <button class="cite" data-c="ifj2023">IFJ PAN press ’23</button>. The neutron-monitor records are, by the database’s own front page, free for non-commercial use <button class="cite" data-c="nmdb2026">NMDB ’26</button>.</p>
-
-<p>The method has a record elsewhere. A study of published stock-market anomalies, seen here only as excerpts, found that their returns fall by more than a third after publication <button class="cite" data-c="mclean2016">McLean ’16</button>. Agents that rebuild published analyses exist: one study had agents reproduce results from 48 social-science papers and found that failures came both from the agents and from papers that leave steps unstated <button class="cite" data-c="kohler2026">Kohler ’26</button>, and a workflow run over 4,452 economics replication packages reproduces and extends them <button class="cite" data-c="mitworkflow2026">economics workflow ’26</button>.</p>
-
-<p>What was not found this hour: an independent re-test of the cosmic-ray claim on later data, or a standing programme of such re-tests for the natural sciences. The collaboration’s own 2024 overview still presents the correlation as a recent observation and names an early-warning system as the goal <button class="cite" data-c="credo2024">CREDO ’24</button>. Both absences are true only to our knowledge, on three searches.</p>
+<p class="fact"><b>What was not found this hour.</b> An independent re-test of the cosmic-ray claim on later data, or a standing programme of such re-tests for the natural sciences. The collaboration’s own 2024 overview still presents the correlation as a recent observation and names an early-warning system as the goal <button class="cite" data-c="credo2024">CREDO ’24</button>. Both absences are true only to our knowledge, on three searches.</p>
 
 <div class="reported">
 <span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by a data provider and a press office, seen only as search-engine excerpts.</b> That the cosmic-ray monitor records are free for non-commercial use comes from the database’s own front page. That the correlation does not appear in location-specific analyses comes from the institute’s press release. Ordinary explanation to keep in view for the claim itself: with several settings tuned on the same records, and with the Sun driving every cosmic-ray monitor at once, a large apparent significance can arise with no link between cosmic rays and earthquakes. The paper’s authors raise both points themselves.
 </div>
 
-<h2><span class="num">03</span>The first two weeks</h2>
+<h2><span class="num">02</span>The first two weeks</h2>
 
-<p class="punch">In two weeks: one frozen test of one famous claim, and a list of the next twenty with their due dates.</p>
+<p class="note">A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
-<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
+<p class="step"><b>Days 1 to 4</b> Rebuild the published analysis from the public records and recover the paper’s own figures for its own window. If the rebuild cannot reproduce them, stop and publish that.</p>
 
-<p>Days 1 to 4: rebuild the published analysis from the public records and recover the paper’s own figures for its own window. If the rebuild cannot reproduce them, stop and publish that.</p>
+<p class="step"><b>Day 5</b> Freeze and timestamp the test before looking at anything new. Same steps, same 15-day lag, same counting rule, no retuning. The new data are those after April 2022, when the preprint was posted, and the predicted window is the one the paper’s own period implies, opening in late 2024. Write down in advance what the reported strength would give with the steps available so far.</p>
 
-<p>Day 5: freeze and timestamp the test before looking at anything new. Same steps, same 15-day lag, same counting rule, no retuning. The new data are those after April 2022, when the preprint was posted, and the predicted window is the one the paper’s own period implies, opening in late 2024. Write down in advance what the reported strength would give with the steps available so far.</p>
+<p class="step"><b>Days 6 to 8</b> Run it, once, and publish the result with the code.</p>
 
-<p>Days 6 to 8: run it, once, and publish the result with the code.</p>
+<p class="step"><b>Days 9 to 14</b> Have the agent start the register. Twenty more published claims that meet the same conditions, each with its data source, whether the method is stated well enough to freeze, and the date its test comes due. Run a second claim if one is already due.</p>
 
-<p>Days 9 to 14: have the agent start the register. Twenty more published claims that meet the same conditions, each with its data source, whether the method is stated well enough to freeze, and the date its test comes due. Run a second claim if one is already due.</p>
+<h2><span class="num">03</span>If it works</h2>
 
-<h2><span class="num">04</span>If it works</h2>
+<p class="win nolead">If the correlation appears in the new window at anything like the reported strength, a claim that most seismologists would dismiss has passed a test it could have failed, and that would deserve immediate attention. If it does not, a widely reported discovery has had its first independent test with nothing tuned. Both are real results from real data.</p>
 
-<p>If the correlation appears in the new window at anything like the reported strength, a claim that most seismologists would dismiss has passed a test it could have failed, and that would deserve immediate attention. If it does not, a widely reported discovery has had its first independent test with nothing tuned. Both are real results from real data.</p>
+<p class="win"><b>The larger prize is the register.</b> In finance, later data mix two things: the original effect may have been luck, or traders may have removed it. For earthquakes and cosmic rays there are no traders, so the fraction of published anomalies that survive on later data is expected to be a clean measure of how far to trust the next one. And the register returns results on a calendar, with no hardware at all.</p>
 
-<p>The larger prize is the register. In finance, later data mix two things: the original effect may have been luck, or traders may have removed it. For earthquakes and cosmic rays there are no traders, so the fraction of published anomalies that survive on later data is expected to be a clean measure of how far to trust the next one. And the register returns results on a calendar, with no hardware at all.</p>
+<h2><span class="num">04</span>How it dies</h2>
 
-<h2><span class="num">05</span>How it dies</h2>
+<p class="kill"><b>The rebuild may fail.</b> There is no statement that code is available, the settings were tuned, and the authors say that shifting the five-day steps changes the result in a way they do not understand <button class="cite" data-c="homola2023">Homola ’23</button>. If the original numbers cannot be recovered, there is nothing to extend.</p>
 
-<p class="punch">The cheapest way this dies: the published numbers cannot be reproduced from the published description.</p>
+<p class="kill"><b>The claim can absorb a null.</b> The spacings between the paper’s earlier extremes run from about nine to eleven years <button class="cite" data-c="homola2023">Homola ’23</button>, so a missing signal can be put down to a late cycle. The full window does not close until 2029, and the partial test has less than half the steps.</p>
 
-<p>The rebuild may fail. There is no statement that code is available, the settings were tuned, and the authors say that shifting the five-day steps changes the result in a way they do not understand <button class="cite" data-c="homola2023">Homola ’23</button>. If the original numbers cannot be recovered, there is nothing to extend.</p>
+<p class="kill"><b>The public records may not all continue.</b> The paper’s strongest result uses one observatory’s public counting rates through 2018; whether that page is still updated was not checked. The two neutron-monitor stations are the fallback, and their result was weaker.</p>
 
-<p>The claim can absorb a null. The spacings between the paper’s earlier extremes run from about nine to eleven years <button class="cite" data-c="homola2023">Homola ’23</button>, so a missing signal can be put down to a late cycle. The full window does not close until 2029, and the partial test has less than half the steps.</p>
+<p class="kill"><b>Someone may have done this already.</b> One long search found no re-test, which is not proof that none exists.</p>
 
-<p>The public records may not all continue. The paper’s strongest result uses one observatory’s public counting rates through 2018; whether that page is still updated was not checked. The two neutron-monitor stations are the fallback, and their result was weaker.</p>
+<p class="kill"><b>Choosing which claims enter the register is itself a choice that can be tuned.</b> The entry conditions have to be fixed before any test is run, and every test run has to be published, including the dull ones.</p>
 
-<p>Someone may have done this already. One long search found no re-test, which is not proof that none exists.</p>
-
-<p>Choosing which claims enter the register is itself a choice that can be tuned. The entry conditions have to be fixed before any test is run, and every test run has to be published, including the dull ones.</p>
-
-<p>The novelty is narrow. Re-testing on later data is old in finance, and agents that reproduce papers are common in the social sciences. What was not found is the two together, with due dates, for natural-science records.</p>
+<p class="kill"><b>The novelty is narrow.</b> Re-testing on later data is old in finance, and agents that reproduce papers are common in the social sciences. What was not found is the two together, with due dates, for natural-science records.</p>
 
 <div class="openclaim">
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that an AI agent can rebuild, freeze and re-run published anomaly tests on later data, and that the survival rate is expected to be informative, is a conjecture: nothing has been rebuilt. It is claim <span class="mono">I18-C</span> in the public ledger. That no independent re-test of the cosmic-ray and earthquake claim on later data exists, and no standing programme of such re-tests for the natural sciences, is claim <span class="mono">I18-N</span>, true only to our knowledge after three searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<h2><span class="num">06</span>What lost this hour</h2>
+<h2><span class="num">05</span>What lost this hour</h2>
 
-<p>Six candidates were sketched this hour, four of them about making AI better at research. This one cleared the sprint’s bar. The others were dropped as follows.</p>
+<p class="note">Six candidates were sketched this hour, four of them about making AI better at research. This one cleared the sprint’s bar. The others were dropped as follows.</p>
 
-<p>An exam in which an AI referee reads each national laboratory’s error budget in an international comparison and predicts whose result will fall outside the pack. The runner-up, at about 16 with an upside of 3. Statisticians already analyse these comparisons to detect biases that the quoted uncertainties do not cover <button class="cite" data-c="toman2010">Toman ’10</button>; a language model reading the budgets was not found. It lost because a missing error is, by definition, not in the document.</p>
+<p class="lost nolead">An exam in which an AI referee reads each national laboratory’s error budget in an international comparison and predicts whose result will fall outside the pack. The runner-up, at about 16 with an upside of 3. Statisticians already analyse these comparisons to detect biases that the quoted uncertainties do not cover <button class="cite" data-c="toman2010">Toman ’10</button>; a language model reading the budgets was not found. It lost because a missing error is, by definition, not in the document.</p>
 
-<p>An exam in critiquing an experimental design before any data exist, built from the open reviews of Registered Reports. Not found as such, but close in form to an earlier chapter, and AI reviewers have already been set against human ones on 82 papers from one family of journals <button class="cite" data-c="peerreviewbench2026">PeerReview Bench ’26</button>. About 15.</p>
+<p class="lost"><b>An exam in critiquing an experimental design before any data exist, built from the open reviews of Registered Reports.</b> Not found as such, but close in form to an earlier chapter, and AI reviewers have already been set against human ones on 82 papers from one family of journals <button class="cite" data-c="peerreviewbench2026">PeerReview Bench ’26</button>. About 15.</p>
 
-<p>Patent examiners’ rejections as ground truth for machine novelty checks. Taken: a dataset of 8,143 examination records exists, and its authors find that language models retrieve prior art well but struggle to judge novelty <button class="cite" data-c="lim2025">Lim ’25</button>.</p>
+<p class="lost"><b>Patent examiners’ rejections as ground truth for machine novelty checks.</b> Taken: a dataset of 8,143 examination records exists, and its authors find that language models retrieve prior art well but struggle to judge novelty <button class="cite" data-c="lim2025">Lim ’25</button>.</p>
 
-<p>A reference class for experiments: promised against delivered sensitivity across physics proposals. A systematic study was not found; the gap between expected and delivered performance has been discussed for one collider <button class="cite" data-c="tevatron2012">Tevatron lessons ’12</button>. Useful, but an upside of 3.</p>
+<p class="lost"><b>A reference class for experiments: promised against delivered sensitivity across physics proposals.</b> A systematic study was not found; the gap between expected and delivered performance has been discussed for one collider <button class="cite" data-c="tevatron2012">Tevatron lessons ’12</button>. Useful, but an upside of 3.</p>
 
-<p>A home rig that automates thousands of contacts to map how static charging depends on contact history. A professional group has shown that contact history orders identical samples into a series <button class="cite" data-c="sobarzo2025">Sobarzo ’25</button>. About 15, as a hardware build.</p>
+<p class="lost"><b>A home rig that automates thousands of contacts to map how static charging depends on contact history.</b> A professional group has shown that contact history orders identical samples into a series <button class="cite" data-c="sobarzo2025">Sobarzo ’25</button>. About 15, as a hardware build.</p>
 
-<h2><span class="num">07</span>The fine print</h2>
-
-<p>Idea 18 of the 72-hour idea sprint, in ai for research, replication; geophysics, proposed Friday 18 December 2026, 04:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
-
-<p>The drafter scored this idea <b>upside 4, novelty 3, data speed 5, solo fit 5; total 17 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I18-E</span> in the ledger, and the author has not signed them. Upside 4: either a six-sigma earthquake claim survives a test it could fail, or the first clean survival rate for published natural-science anomalies begins to accumulate. Novelty 3: later-data tests are old in finance and reproduction agents are common; the combination with due dates for natural-science records was not found on three searches. Data speed 5: every record is public and the first frozen test is expected within a week. Solo fit 5: a laptop and no purchases.</p>
-
-<p>Nothing is bought. Model usage and the author’s time; the records are public.</p>
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 18 of the 72-hour idea sprint, in ai for research, replication; geophysics, proposed Friday 18 December 2026, 04:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 4, novelty 3, data speed 5, solo fit 5; total 17 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I18-E</span> in the ledger, and the author has not signed them. Upside 4: either a six-sigma earthquake claim survives a test it could fail, or the first clean survival rate for published natural-science anomalies begins to accumulate. Novelty 3: later-data tests are old in finance and reproduction agents are common; the combination with due dates for natural-science records was not found on three searches. Data speed 5: every record is public and the first frozen test is expected within a week. Solo fit 5: a laptop and no purchases.</p><p>Nothing is bought. Model usage and the author’s time; the records are public.</p></div></details>
 
 <p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
 

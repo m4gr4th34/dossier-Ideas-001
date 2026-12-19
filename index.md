@@ -4,45 +4,45 @@ An Open Dossier · **Ideas-001**
 
 *Irfan Ali-Khan — Independent Researcher*
 
-**Chapter 1 — the list. Working draft, produced by an AI system and not yet reviewed by the author.** For 72 hours, starting on 17 December 2026, an AI system proposes one research idea an hour: an experiment, a theory project or a product, from any discipline. Each idea has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. This chapter is the list, and every idea also has a chapter of its own. Each idea is a conjecture that nobody has tried, and is labelled OPEN-UNVERIFIED. What other people have published is cited. What only a seller or a press office says is marked REPORTED. The scores are the drafter’s judgments. A script recomputes the arithmetic on this page each time it changes; it checks the sums, not the inputs. **Don't trust this paper — run it.**
+**One idea an hour, for 72 hours. All of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture that nobody has tried, labelled OPEN-UNVERIFIED. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
 
 ## Avenues
 
 | Avenue | Thesis | Status | Forecast | Sources |
 |---|---|---|---|---|
-| Idea 8 · Comment and Reply: published physics disputes as an exam for AI referees | Conjecture: the Comments that physicists publish against specific papers, and the authors’ Replies, form an expert-written exam for AI referees that renews itself every month. A model shown only the criticised paper is expected to recover the published objection for a measurable fraction of Comments, and that fraction is expected to differ between Comments written before and after the model’s training cutoff. Scored 17 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | apscomments, son2025, huang2026 |
-| Idea 13 · The kitchen loop: does real experimental feedback teach a model what it does not know? | Conjecture: a language model that states sealed numerical predictions for simple tabletop experiments, and is then shown the measured results of thirty of them, is expected to become better calibrated about the next ones than the same model shown no results. The experiments are fluid and soft-matter measurements made with household materials and a phone camera, about three a day. Scored 17 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | sehwag2026, feng2025, qian2026 |
-| Idea 18 · Nature keeps running the experiment: re-testing published anomalies on the data that arrived after they were published | Conjecture: when a published anomaly was found in a public data stream that is still flowing, the cleanest experiment is to freeze the published test and run it only on the data that arrived afterwards. We conjecture that an AI agent can keep a register of such claims, each with the date on which enough new data will exist, and run each test when its date comes. The first target is a 2023 claim that cosmic-ray rates foreshadow earthquakes. Scored 17 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | homola2023, mclean2016, kohler2026 |
-| Idea 19 · The scorekeeper: a dated ledger of what theorists predicted before the measurement came in | Conjecture: theory papers publish numbers for quantities nobody has measured yet, the measurements arrive years later, and nobody keeps the score across methods and fields. We conjecture that an AI agent can build that ledger from dated preprints, that it is expected to show which kinds of prediction carry error bars worth believing, and that those track records are a better prior for judging a new idea than any model’s opinion. Scored 17 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | albright2006, dayabay2012, kronfeld2005 |
-| Idea 33 · The optics netlist: turn the literature’s setup figures into machine-readable beam paths | The bet, untested: every experimental optics paper carries a drawing of its apparatus, and nobody has turned those drawings into data. Electronics has done exactly this for circuit schematics. We conjecture that current vision models, given a setup figure and its caption, are expected to recover the parts list well and the beam path poorly, and that a few hundred hand-checked figures are enough to measure that gap and start closing it. | OPEN-UNVERIFIED | — | uddin2025methods, omnisch2026 |
-| Idea 1 · An AI physicist with real photons in the loop | Conjecture: an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor and revises its ideas from the measured counts could deliver the first AI-conceived photonic experiment verified on hardware with no human design step. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | arlt2025, quandela2026, dalyac2026 |
-| Idea 5 · Graded by the sky: a fresh data release as a blind exam for AI hypotheses | Conjecture: a large data release that postdates a model’s training can serve as a blind exam for its scientific judgment. The model writes falsifiable statements about the new data with a probability on each, a script tests them against the archive, and the result is a calibration curve graded by measurements instead of by papers or by other models. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | sehwag2026, agarwal2025, gaiadr4 |
-| Idea 6 · Problems with a referee built in: agents on open bounds in quantum communication | Conjecture: a physicist can write down open problems from his own subfield in a form a program can check, set in advance what improvement would matter, and let autonomous agents attack them, and some of the runs will return verified results that are new. A week-old benchmark reports this working on 30 of 41 open physics problems. The method is not new; the choice of problems and the expert’s bar are. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | chen2026, kanitschar2024 |
-| Idea 9 · The unperformed-experiments ledger: old proposals that have become cheap | Conjecture: among the experiments that physicists proposed in print between 1995 and 2015 and that nobody has reported performing, a few are now cheap enough for one person, because the equipment they needed can be rented by the shot or bought as commodity parts. A machine-built ledger of such proposals, checked against two answer keys, is expected to find at least one, and that one can then be run. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | zamecnik2026, arlt2025, giergiel2018 |
-| Idea 10 · The logbook exam: a working observatory’s public log as a daily test of experimental judgment | Conjecture: the public electronic logbook of a gravitational-wave observatory, where staff record every fault, test and fix, can be turned into an exam in experimental troubleshooting that renews itself daily. A model shown a fault report and the log before it is expected to predict the diagnosis the staff later reached for a measurable fraction of cases, and reading the log’s history is expected to raise that fraction. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | ligoalog, mukund2026, qian2026 |
-| Idea 11 · Instrument-first ideas: an atlas of what one person can rent, borrow or build, and a test of whether it helps | Conjecture: an idea generator that is shown a dated list of the real instruments one person can rent by the hour, use for free, or build from a published parts list will propose first experiments that can actually be priced and started within two weeks more often than the same generator without the list. Scored 16 of 20 by the AI drafter, with an upside of 3: by this sprint’s own rule, which asks for an upside of at least 4, nothing cleared the bar this hour. | OPEN-UNVERIFIED | — | zhou2026, awsbraket2026, pearce2020 |
-| Idea 14 · Every laptop is a laboratory: a real-hardware exam for experimental agents, with a speaker and a microphone | Conjecture: the speaker and microphone of an ordinary laptop are enough to give an AI agent real, noisy, physical experiments that it can run by itself, hundreds a day, with answers a ruler can check. A set of such measurement tasks is expected to separate agents that can handle real instruments from agents that can only describe how. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | qian2026, hellesund2019, marmaroli2026 |
-| Idea 20 · The lost-and-found office: oddities that citizen-science volunteers flagged and nobody followed up | Conjecture: the public discussion boards of citizen-science projects hold volunteer reports of strange objects that no scientist ever followed up, and we conjecture that an AI agent reading every thread, resolving each report to an object, and checking it against the literature is expected to recover a list of them worth a second look. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | pnas2019, chasingtails2022, mantha2024 |
-| Idea 22 · Finish the abandoned experiment: telescope programmes that won their time, took their data and never published | Conjecture: observatory archives hold thousands of programmes whose question was judged worth telescope time, whose data were taken and are now public, and whose answer was never published. We conjecture that an AI agent that reads each such programme’s stated aim and runs that test on the archived data is expected to recover real results, many of them null, at almost no cost. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | patat2018, stoehr2026, spitzer2022 |
-| Idea 24 · Try again: experiments that failed at the synchrotron for a reason that has since been removed | Conjecture: one large X-ray facility requires a two-page report after every publicly funded session, saying what was measured and how well it went, and makes the reports public after three years. We conjecture that an AI reader of these reports is expected to produce a usable table of why real experiments fail, and a shortlist of experiments that failed for want of beam quality before the machine was rebuilt in 2020 and are expected to be worth trying again. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | esrfreports, tan2026, esrfupgrade |
-| Idea 25 · Experiments that never happened: how often AI research agents report a patent’s made-up example as a measured result | Conjecture: patents are allowed to contain experiments that were never run, written with invented numbers, and people who cite them almost always take them for real. We conjecture that AI research agents, which read patents as a technical source, are expected to make the same mistake at a rate that can be measured in two weeks and cut with a simple filter. Scored 16 of 20 by the AI drafter, but with an upside of 3, so it does not clear the sprint’s bar. | OPEN-UNVERIFIED | — | sciencepolicy2019, freilich2019, jianggoetz2024 |
-| Idea 26 · What made it convincing: the revisions that moved expert-graded evidence up a notch, as a school for AI experiment planners | Conjecture: one journal grades the strength of evidence in every paper it reviews on a fixed six-word scale, publishes the reviews, and grades the paper again after the authors revise. We conjecture that the cases where the grade went up are a record of which added work experts accepted as strengthening a claim, and that this record is expected to teach and test an AI on the question that matters most when planning research: which experiment next. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | adamson2026, elifeeditorial2022, hardwicke2024 |
-| Idea 27 · Recall notices for science: when a numerical library fixes a wrong-answer bug, find the published results that were exposed | Conjecture: the numerical libraries that science runs on keep a public record of every bug they fix, including the ones that silently returned wrong numbers. Nothing tells the researchers whose published analysis called the faulty function. We conjecture that an AI agent can read those fixes, find the public research code that was exposed, and, where the code still runs, re-run it with the old and the corrected library to see whether a published number moves. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | numbugs2017, crossproject2020, fuschneider2020 |
-| Idea 28 · Snow, timed: a ten-dollar lidar chip as a probe of snow density and grain size | Conjecture: a laboratory method reads the density and grain size of snow from how long laser light lingers inside it, using photon-counting equipment that fills a bench. The proximity sensors sold for phones are photon counters too, and one of them retails for about ten dollars. We conjecture that such a chip, held just above the snow, is expected to resolve enough of the lingering light to estimate density, and possibly grain size. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | henley2024, mu2024, plastics2023 |
-| Idea 31 · Proof on trial: can AI provers machine-check the security of large-alphabet quantum key distribution? | The bet, untested: in the last ten weeks, three groups have had a computer check the security proof of a quantum key distribution protocol line by line, one of them written largely by AI agents, and the checks turned up assumptions the published proofs never stated. None of the three is a large-alphabet protocol, the kind that packs many bits into one photon’s arrival time. We conjecture that a physicist who knows that protocol family, working with AI coding agents and a proof assistant, is expected to get a first machine-checked piece of its security proof within two weeks, and a list of what the paper proof left unsaid. Scored 16 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | benshahar2026, deng2026, niu2016 |
-| Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | Conjecture: a robotic optics bench like the one demonstrated at MIT can be rebuilt as an open kit around a hobby robot arm that costs a few hundred dollars, with motorised mirror mounts doing the fine alignment. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
-| Idea 4 · A lab economy for a basic-income currency | Conjecture: the rules of a currency that pays everyone a basic income can be tested as a real-money online game with about 100 paid participants in two weeks, and the same run can test whether LLM-simulated players predict human behaviour in an interactive economy. Scored 15 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
-| Idea 7 · The unwritten half: a failure-and-know-how corpus for one experimental subfield | Conjecture: a few hours of structured interviews with experimental physicists about what failed and what nobody writes down, run by an AI interviewer and published with consent, will measurably improve a model’s answers to practical questions in that subfield, tested on an expert whose interview was held out. Scored 15 of 20 by the AI drafter, below the bar this sprint set for itself. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
-| Idea 12 · The language blind spot: are machine novelty checks only reading English? | Conjecture: the novelty checks that idea-generating systems rely on, this dossier’s included, miss prior work published only in languages other than English more often than they miss comparable work in English, and searching in the source language is expected to recover much of the difference. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. | OPEN-UNVERIFIED | — | liuzhao2026, shahid2025, robakiewicz2026 |
-| Idea 15 · Listening for falling satellites: a census of re-entry sonic booms in public seismic and citizen-sensor data | Conjecture: the sonic booms of spacecraft and rocket stages falling back through the atmosphere can be found, for many re-entries and not only one, in seismic and infrasound recordings that are already public, including those of inexpensive citizen stations. A first census is expected to show how often a falling object is heard and where the method fails. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. | OPEN-UNVERIFIED | — | imperial2026, spacecom2026, pishake2024 |
-| Idea 16 · Scores you can lose: sealed, independently timestamped predictions in place of an AI drafter’s opinion scores | Conjecture: an AI drafter that must attach to each idea a few numerical predictions about the idea’s own first experiment, sealed with a timestamp that a third party can verify, will turn out to be measurably miscalibrated, and the record of how its predictions resolve is expected to be a better guide to its ideas than the scores it gives them. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. | OPEN-UNVERIFIED | — | bisht2026, vaccaro2026, hypstudy2026 |
-| Idea 17 · The pattern nobody has shaken: a self-tuning rig built from audio parts hunts a fourteen-fold quasipattern | Conjecture: a dish of oil on a bass shaker, driven by a sound file with seven frequencies and tuned in a closed loop against a camera, is expected to reach wave patterns that tuning by hand has not reached, and we conjecture that the fourteen-fold quasipattern, predicted by theory and found in computer models, is the right first target. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. | OPEN-UNVERIFIED | — | topaz2004, rucklidge2007, pedersen2023 |
-| Idea 21 · Beat the errata page: an outside agent audits a fresh data release and is scored as the official list of known issues grows | Conjecture: an AI agent that reads a new flagship data release against its own documentation is expected to find some of the faults that the mission will later list as known issues, and the official list, which grows after the agent’s findings are sealed, is a referee that no model can have read. Scored 15 of 20 by the AI drafter: nothing cleared the sprint’s bar this hour. | OPEN-UNVERIFIED | — | gaiadr3issues, gaiadr4page, doctests2026 |
-| Idea 23 · Enter the blind test: an AI agent in the contests where engineers predict an experiment before they are shown the result | Conjecture: the blind prediction challenges that engineers run on themselves are a ready-made exam for an AI agent that claims it can foresee an experiment. The packet given to entrants is documented, the truth is a measurement, and a field of human teams is there to be ranked against. We conjecture that an agent given the same packet and open simulation software is expected to produce a rankable entry within two weeks. Scored 15 of 20 by the AI drafter, below the sprint’s bar. | OPEN-UNVERIFIED | — | kramer2019, flemisch2023, tu2026 |
-| Idea 29 · Entanglement on a stargazer’s budget: can a hobby astronomy camera catch photon pairs arriving together? | The bet, untested: the paired photons that carry Einstein’s famous paradox have just been seen with an ordinary scientific camera, with no photon counting at all. Hobby astronomy cameras now have comparable sensors at a fraction of the price. We conjecture that one of them, a blue laser pointer’s worth of pump light and a small crystal are expected to show the same paired arrivals on a kitchen table. Scored 15 of 20 by the AI drafter, below the sprint’s bar. | OPEN-UNVERIFIED | — | mcfadden2025, camerareview, cameron2024 |
-| Idea 30 · The lithium flash: can a 3D-printed spectrograph watch falling rockets stain the sky? | The bet, untested: at dusk, lithium atoms ninety kilometres up glow red in the last sunlight, and that glow was once tracked with simple twilight instruments. Lithium is now the signature metal of burning spacecraft. We conjecture that a 3D-printed amateur spectrograph and a hobby camera are expected to see the lithium line at twilight, and that a scatter of them could watch for the clouds that falling rockets leave. Scored 15 of 20 by the AI drafter, one point below the sprint’s bar. | OPEN-UNVERIFIED | — | leedsproject, gerding2026, physicsworld2026, shelyakkit |
-| Idea 32 · The butterfly test: fork an AI agent mid-task, nudge one copy, and see if its jumpiness predicts its half-life | The bet, untested: an AI agent that fails on long tasks behaves like something with a half-life, and a running agent can be copied mid-task in a way no living system can. Copy it, give one copy a nudge that changes nothing in meaning, and count how often the two copies end differently. We conjecture that this flip rate, measured in minutes on short tasks, is expected to track the agent’s failure rate on long ones and to rise in the steps before a failure. Scored 15 of 20 by the AI drafter, below the sprint’s bar. | OPEN-UNVERIFIED | — | ord2025, jaca2026, zhao2026 |
-| Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | Conjecture: a solo search of the newly released Gaia position time series for brief lensing bends (blips) could find an isolated dark object or set a first limit from real blip data. The method is published by others, who are the natural first movers. Scored 14 of 20 by the AI drafter. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
+| Idea 8 · Comment and Reply | Experts have been writing the answer key for decades, one dispute at a time. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | apscomments, son2025, huang2026 |
+| Idea 13 · The kitchen loop | Ten real experiments a week, each one a lesson the model cannot have memorised. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | sehwag2026, feng2025, qian2026 |
+| Idea 18 · Nature keeps running the experiment | The data stream did not stop when the paper was published. Neither did the experiment. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | homola2023, mclean2016, kohler2026 |
+| Idea 19 · The scorekeeper | Every prediction that was later measured is a completed experiment on the method that made it. Nobody has collected the results. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | albright2006, dayabay2012, kronfeld2005 |
+| Idea 33 · The optics netlist | Every optics paper draws its experiment. No machine can read the drawing. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | uddin2025methods, omnisch2026 |
+| Idea 1 · An AI physicist with real photons in the loop | The agent does not stop at a design. It is told what the photons did. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | arlt2025, quandela2026, dalyac2026 |
+| Idea 5 · Graded by the sky | Ask the model what the sky will say, then ask the sky. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | sehwag2026, agarwal2025, gaiadr4 |
+| Idea 6 · Problems with a referee built in | Pick problems where being right can be checked by a machine, then let the machines try. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | chen2026, kanitschar2024 |
+| Idea 9 · The unperformed-experiments ledger | These are ideas that already passed peer review. They are waiting only for someone to notice the price dropped. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | zamecnik2026, arlt2025, giergiel2018 |
+| Idea 10 · The logbook exam | Some of the best experimentalists in the world set a new problem every day and post the answer a few days later. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | ligoalog, mukund2026, qian2026 |
+| Idea 11 · Instrument-first ideas | Start from what can be measured this month, and let the ideas come from there. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | zhou2026, awsbraket2026, pearce2020 |
+| Idea 14 · Every laptop is a laboratory | Real waves, real noise, a ruler for an answer key, and no laboratory. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | qian2026, hellesund2019, marmaroli2026 |
+| Idea 20 · The lost-and-found office | The discoveries are already written down, by the people who made them, in threads nobody was assigned to read. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | pnas2019, chasingtails2022, mantha2024 |
+| Idea 22 · Finish the abandoned experiment | The idea passed review, the telescope did its part, and the data are public. Only the answer is missing. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | patat2018, stoehr2026, spitzer2022 |
+| Idea 24 · Try again | A failed experiment with a dated reason is a proposal waiting for the reason to expire. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | esrfreports, tan2026, esrfupgrade |
+| Idea 25 · Experiments that never happened | One experiment in six in these patents was never run. The question is how many of them an AI will vouch for. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | sciencepolicy2019, freilich2019, jianggoetz2024 |
+| Idea 26 · What made it convincing | A grade, a list of requests, a reply, a new grade. That is one worked example of how evidence gets stronger, and there are hundreds. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | adamson2026, elifeeditorial2022, hardwicke2024 |
+| Idea 27 · Recall notices for science | The bug is public, the fix is public and the research code is public. Only the letter to the authors is missing. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | numbugs2017, crossproject2020, fuschneider2020 |
+| Idea 28 · Snow, timed | The laboratory proved the physics. The phone industry built the detector. Nobody has introduced them. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | henley2024, mu2024, plastics2023 |
+| Idea 31 · Proof on trial | Three proofs checked by machine in ten weeks. Each one coughed up an assumption nobody had written down. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | benshahar2026, deng2026, niu2016 |
+| Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
+| Idea 4 · A lab economy for a basic-income currency | A currency rule is a claim about how people will behave. People can be asked. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
+| Idea 7 · The unwritten half | The literature records what worked. The corridor remembers what did not. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
+| Idea 12 · The language blind spot | New to our knowledge has so far meant new in English. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | liuzhao2026, shahid2025, robakiewicz2026 |
+| Idea 15 · Listening for falling satellites | The method was proved on one falling spacecraft. Nobody has yet counted the rest. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | imperial2026, spacecom2026, pishake2024 |
+| Idea 16 · Scores you can lose | A score is an opinion. A sealed prediction is a bet the drafter can lose in public. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, vaccaro2026, hypstudy2026 |
+| Idea 17 · The pattern nobody has shaken | The drive is a sound file. The detector is a webcam. The search is thirteen settings wide, which is too many for a hand and few enough for a program. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | topaz2004, rucklidge2007, pedersen2023 |
+| Idea 21 · Beat the errata page | The answer key has not been written yet, and the people who will write it are not taking part. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | gaiadr3issues, gaiadr4page, doctests2026 |
+| Idea 23 · Enter the blind test | Engineers already built the exam and already sat it. The agent only has to turn up. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | kramer2019, flemisch2023, tu2026 |
+| Idea 29 · Entanglement on a stargazer’s budget | The paradox has been photographed with a lab camera. Nobody was found to have tried the one from the telescope shop. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | mcfadden2025, camerareview, cameron2024 |
+| Idea 30 · The lithium flash | The sky has a lithium line. Rockets are adding to it. One laser is watching. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | leedsproject, gerding2026, physicsworld2026, shelyakkit |
+| Idea 32 · The butterfly test | A lake cannot be copied. An agent can. Kick one copy and watch. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | ord2025, jaca2026, zhao2026 |
+| Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 
 ## Consistency checks
 
@@ -144,201 +144,333 @@ There are 33 so far, in the order they were proposed. The cards at the top of th
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
-**The agent does not stop at a design. It is told what the photons did.** Build an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor, and revises its ideas from the measured counts. An LLM agent that proposes such experiments already exists, but its abstract reports no laboratory run [Arlt ’25]. A photonic processor with 12 photons in 24 modes is, by its maker’s account, open to cloud users now [Quandela ’26], and agents have already driven cloud hardware of another kind [Dalyac ’26]. We conjecture the pieces can be joined by one person in two weeks.
+The agent does not stop at a design. It is told what the photons did.
 
-`16 of 20 · below the bar on upside · untested: claims I1-C, I1-N, I1-E · upside 3, novelty 3, data speed 5, solo fit 5 · full chapter: idea-001.html`
+`16 of 20 · below the bar on upside · untested: claims I1-C, I1-N, I1-E · chapter idea-001.html`
+
+**The case in one paragraph, with sources**
+
+Build an agent that invents quantum-optics experiments, runs them on a public photonic quantum processor, and revises its ideas from the measured counts. An LLM agent that proposes such experiments already exists, but its abstract reports no laboratory run [Arlt ’25]. A photonic processor with 12 photons in 24 modes is, by its maker’s account, open to cloud users now [Quandela ’26], and agents have already driven cloud hardware of another kind [Dalyac ’26]. We conjecture the pieces can be joined by one person in two weeks.
 
 ### Idea 2 — A hunt for dark compact objects in Gaia’s star tracks
 
-**The experiment has already been run. The data arrived this month.** Search the newly public Gaia star-position time series for blips: brief bends in a star’s apparent path caused by an unseen massive object passing in front of it. The fourth Gaia release is the first with time-resolved positions for all sources [Gaia Collab. ’26]. The method was proposed in 2018 [Van Tilburg ’18] and a pipeline was designed for this release in 2023 [Chen ’23], so the novelty is low; the data, though, is free and already public. We conjecture that a search of one dense field can be run by one person in two weeks.
+The experiment has already been run. The data arrived this month.
 
-`14 of 20 · below the bar · untested: claims I2-C, I2-N, I2-E · upside 4, novelty 2, data speed 5, solo fit 3 · full chapter: idea-002.html`
+`14 of 20 · below the bar · untested: claims I2-C, I2-N, I2-E · chapter idea-002.html`
+
+**The case in one paragraph, with sources**
+
+Search the newly public Gaia star-position time series for blips: brief bends in a star’s apparent path caused by an unseen massive object passing in front of it. The fourth Gaia release is the first with time-resolved positions for all sources [Gaia Collab. ’26]. The method was proposed in 2018 [Van Tilburg ’18] and a pipeline was designed for this release in 2023 [Chen ’23], so the novelty is low; the data, though, is free and already public. We conjecture that a search of one dense field can be run by one person in two weeks.
 
 ### Idea 3 — A few-hundred-dollar robot arm that builds and aligns optics experiments
 
-**The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone.** Rebuild a robotic optics laboratory as an open kit around a hobby robot arm. A group at MIT has shown a robot assembling and aligning a tabletop laser cavity from scattered parts [Choi ’26]. An open robot arm is reported to sell for $100 to about $500 [TechCrunch ’25], and fine alignment on motorised mirrors has been learned on a real bench to the level of a human expert [Richtmann ’24]. We conjecture that the cheap arm can do the coarse placing and leave the fine work to motors and feedback.
+The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone.
 
-`15 of 20 · below the bar · untested: claims I3-C, I3-N, I3-E · upside 4, novelty 3, data speed 4, solo fit 4 · full chapter: idea-003.html`
+`15 of 20 · below the bar · untested: claims I3-C, I3-N, I3-E · chapter idea-003.html`
+
+**The case in one paragraph, with sources**
+
+Rebuild a robotic optics laboratory as an open kit around a hobby robot arm. A group at MIT has shown a robot assembling and aligning a tabletop laser cavity from scattered parts [Choi ’26]. An open robot arm is reported to sell for $100 to about $500 [TechCrunch ’25], and fine alignment on motorised mirrors has been learned on a real bench to the level of a human expert [Richtmann ’24]. We conjecture that the cheap arm can do the coarse placing and leave the fine work to motors and feedback.
 
 ### Idea 4 — A lab economy for a basic-income currency
 
-**A currency rule is a claim about how people will behave. People can be asked.** Run a proposed currency rule as a real-money online game with paid participants, after writing down what theory and LLM-simulated players predict. Laboratory economies have already shown theory failing: tokens that carried a small reward or penalty did worse than plain tokens, though theory said they should help [Camera ’20]. LLMs are reported to predict survey experiments well [Ashokkumar ’26], and a credit-like mechanism has been tested with an online panel [Elokda ’24]. We conjecture that a basic-income token can be put through the same kind of test by one person.
+A currency rule is a claim about how people will behave. People can be asked.
 
-`15 of 20 · below the bar · untested: claims I4-C, I4-N, I4-E · upside 3, novelty 3, data speed 5, solo fit 4 · full chapter: idea-004.html`
+`15 of 20 · below the bar · untested: claims I4-C, I4-N, I4-E · chapter idea-004.html`
+
+**The case in one paragraph, with sources**
+
+Run a proposed currency rule as a real-money online game with paid participants, after writing down what theory and LLM-simulated players predict. Laboratory economies have already shown theory failing: tokens that carried a small reward or penalty did worse than plain tokens, though theory said they should help [Camera ’20]. LLMs are reported to predict survey experiments well [Ashokkumar ’26], and a credit-like mechanism has been tested with an online panel [Elokda ’24]. We conjecture that a basic-income token can be put through the same kind of test by one person.
 
 ### Idea 5 — Graded by the sky: a fresh data release as a blind exam for AI hypotheses
 
-**Ask the model what the sky will say, then ask the sky.** Use a data release the model has never seen as an exam. A model whose training ended before the release writes falsifiable statements about the new data, each with a probability, and a script tests every one against the archive. Models are reported to have little idea when their scientific predictions are reliable [Sehwag ’26], and the systems that generate and test hypotheses on data score surprise against the model’s own beliefs [Agarwal ’25]. The fourth Gaia release, public since this month, supplies billions of measurements no earlier model has seen [Gaia DR4 ’26]. We conjecture that this yields a calibration curve for AI hypotheses graded by nature.
+Ask the model what the sky will say, then ask the sky.
 
-`16 of 20 · cleared the bar · untested: claims I5-C, I5-N, I5-E · upside 4, novelty 3, data speed 5, solo fit 4 · full chapter: idea-005.html`
+`16 of 20 · cleared the bar · untested: claims I5-C, I5-N, I5-E · chapter idea-005.html`
+
+**The case in one paragraph, with sources**
+
+Use a data release the model has never seen as an exam. A model whose training ended before the release writes falsifiable statements about the new data, each with a probability, and a script tests every one against the archive. Models are reported to have little idea when their scientific predictions are reliable [Sehwag ’26], and the systems that generate and test hypotheses on data score surprise against the model’s own beliefs [Agarwal ’25]. The fourth Gaia release, public since this month, supplies billions of measurements no earlier model has seen [Gaia DR4 ’26]. We conjecture that this yields a calibration curve for AI hypotheses graded by nature.
 
 ### Idea 6 — Problems with a referee built in: agents on open bounds in quantum communication
 
-**Pick problems where being right can be checked by a machine, then let the machines try.** Write open problems from one’s own subfield as task cards that a program can check, decide in advance what improvement would matter, and let autonomous agents attack them. A benchmark posted a week before this page reports agents going beyond the literature on 30 of 41 open physics problems, each scored by a programmatic verifier [Chen ’26]. High-dimensional quantum key distribution is a natural target: its key rates are computed as bounds from the dual of an optimisation problem, the kind of statement a certificate can prove [Kanitschar ’24]. We conjecture that a short, expert-chosen list of such problems will yield at least one verified new bound within two weeks.
+Pick problems where being right can be checked by a machine, then let the machines try.
 
-`16 of 20 · cleared the bar · untested: claims I6-C, I6-N, I6-E · upside 4, novelty 2, data speed 5, solo fit 5 · full chapter: idea-006.html`
+`16 of 20 · cleared the bar · untested: claims I6-C, I6-N, I6-E · chapter idea-006.html`
+
+**The case in one paragraph, with sources**
+
+Write open problems from one’s own subfield as task cards that a program can check, decide in advance what improvement would matter, and let autonomous agents attack them. A benchmark posted a week before this page reports agents going beyond the literature on 30 of 41 open physics problems, each scored by a programmatic verifier [Chen ’26]. High-dimensional quantum key distribution is a natural target: its key rates are computed as bounds from the dual of an optimisation problem, the kind of statement a certificate can prove [Kanitschar ’24]. We conjecture that a short, expert-chosen list of such problems will yield at least one verified new bound within two weeks.
 
 ### Idea 7 — The unwritten half: a failure-and-know-how corpus for one experimental subfield
 
-**The literature records what worked. The corridor remembers what did not.** Collect what experimentalists know and never publish. An AI interviewer asks working physicists in one subfield what failed, what every newcomer gets wrong and what they check first, and the consented transcripts become an open corpus. A position paper argues that exactly this tacit and failure knowledge is missing from what models are trained on [Bisht ’26]. Tools to capture it inside one research group exist, without a reported measured benefit [Stark ’26], and agents already keep a memory of their own failures [Wang ’26]. We conjecture that the corpus yields a measurable improvement on questions drawn from an expert it has never heard from.
+The literature records what worked. The corridor remembers what did not.
 
-`15 of 20 · below the bar · untested: claims I7-C, I7-N, I7-E · upside 4, novelty 3, data speed 4, solo fit 4 · full chapter: idea-007.html`
+`15 of 20 · below the bar · untested: claims I7-C, I7-N, I7-E · chapter idea-007.html`
+
+**The case in one paragraph, with sources**
+
+Collect what experimentalists know and never publish. An AI interviewer asks working physicists in one subfield what failed, what every newcomer gets wrong and what they check first, and the consented transcripts become an open corpus. A position paper argues that exactly this tacit and failure knowledge is missing from what models are trained on [Bisht ’26]. Tools to capture it inside one research group exist, without a reported measured benefit [Stark ’26], and agents already keep a memory of their own failures [Wang ’26]. We conjecture that the corpus yields a measurable improvement on questions drawn from an expert it has never heard from.
 
 ### Idea 8 — Comment and Reply: published physics disputes as an exam for AI referees
 
-**Experts have been writing the answer key for decades, one dispute at a time.** Physics journals publish formal Comments: short refereed notes in which one group criticises a specific paper, often with a Reply from the authors. By the publisher’s own description, a Comment in one leading journal corrects or criticises a specific Letter, and the authors may answer [APS policy ’11]. Existing tests of AI referees use small sets of errata and retractions [Son ’25], or find that most real critiques only surface after rerunning a paper’s calculations [Huang ’26]. We conjecture that the Comment literature can be turned into a larger exam with a fresh, unmemorised portion every month: show a model the criticised paper alone, and score whether it raises the objection an expert went on to publish.
+Experts have been writing the answer key for decades, one dispute at a time.
 
-`17 of 20 · cleared the bar · untested: claims I8-C, I8-N, I8-E · upside 4, novelty 3, data speed 5, solo fit 5 · full chapter: idea-008.html`
+`17 of 20 · cleared the bar · untested: claims I8-C, I8-N, I8-E · chapter idea-008.html`
+
+**The case in one paragraph, with sources**
+
+Physics journals publish formal Comments: short refereed notes in which one group criticises a specific paper, often with a Reply from the authors. By the publisher’s own description, a Comment in one leading journal corrects or criticises a specific Letter, and the authors may answer [APS policy ’11]. Existing tests of AI referees use small sets of errata and retractions [Son ’25], or find that most real critiques only surface after rerunning a paper’s calculations [Huang ’26]. We conjecture that the Comment literature can be turned into a larger exam with a fresh, unmemorised portion every month: show a model the criticised paper alone, and score whether it raises the objection an expert went on to publish.
 
 ### Idea 9 — The unperformed-experiments ledger: old proposals that have become cheap
 
-**These are ideas that already passed peer review. They are waiting only for someone to notice the price dropped.** Physics journals are full of papers that propose an experiment. Some were performed; many were not, and nobody keeps the list. Machine-built collections of open problems exist for mathematics [Zámečník ’26], and agents that invent new experiments exist for quantum optics [Arlt ’25]. A catalogue of experiments already proposed by physicists, already refereed, and still unperformed was not found. One such gap is stated in the literature itself: a 2018 paper notes that the first proposed time crystal, atoms bouncing on an oscillating mirror, still awaited demonstration [Giergiel ’18]. We conjecture that a ledger of these can be built from public citation data, tested against answer keys, and used to pick one experiment to run.
+These are ideas that already passed peer review. They are waiting only for someone to notice the price dropped.
 
-`16 of 20 · cleared the bar · untested: claims I9-C, I9-N, I9-E · upside 4, novelty 3, data speed 4, solo fit 5 · full chapter: idea-009.html`
+`16 of 20 · cleared the bar · untested: claims I9-C, I9-N, I9-E · chapter idea-009.html`
+
+**The case in one paragraph, with sources**
+
+Physics journals are full of papers that propose an experiment. Some were performed; many were not, and nobody keeps the list. Machine-built collections of open problems exist for mathematics [Zámečník ’26], and agents that invent new experiments exist for quantum optics [Arlt ’25]. A catalogue of experiments already proposed by physicists, already refereed, and still unperformed was not found. One such gap is stated in the literature itself: a 2018 paper notes that the first proposed time crystal, atoms bouncing on an oscillating mirror, still awaited demonstration [Giergiel ’18]. We conjecture that a ledger of these can be built from public citation data, tested against answer keys, and used to pick one experiment to run.
 
 ### Idea 10 — The logbook exam: a working observatory’s public log as a daily test of experimental judgment
 
-**Some of the best experimentalists in the world set a new problem every day and post the answer a few days later.** The LIGO Hanford observatory keeps a logbook that anyone can read, in which staff record what broke, what they tried and what fixed it; its feed showed an entry from this evening and more than ninety-three thousand reports [LIGO aLOG ’26]. Language models have been pointed at such logbooks as search assistants [Mukund ’26], and in a simulated optics laboratory the best model passes only about half the tasks [Qian ’26]. We conjecture that the logbook can serve as an exam instead: give a model a fault report, ask what the staff will find, and check against what they wrote next.
+Some of the best experimentalists in the world set a new problem every day and post the answer a few days later.
 
-`16 of 20 · cleared the bar · untested: claims I10-C, I10-N, I10-E · upside 4, novelty 3, data speed 5, solo fit 4 · full chapter: idea-010.html`
+`16 of 20 · cleared the bar · untested: claims I10-C, I10-N, I10-E · chapter idea-010.html`
+
+**The case in one paragraph, with sources**
+
+The LIGO Hanford observatory keeps a logbook that anyone can read, in which staff record what broke, what they tried and what fixed it; its feed showed an entry from this evening and more than ninety-three thousand reports [LIGO aLOG ’26]. Language models have been pointed at such logbooks as search assistants [Mukund ’26], and in a simulated optics laboratory the best model passes only about half the tasks [Qian ’26]. We conjecture that the logbook can serve as an exam instead: give a model a fault report, ask what the staff will find, and check against what they wrote next.
 
 ### Idea 11 — Instrument-first ideas: an atlas of what one person can rent, borrow or build, and a test of whether it helps
 
-**Start from what can be measured this month, and let the ideas come from there.** Every idea in this dossier promises a first experiment within two weeks on one person’s budget, and every such promise so far is an unchecked guess. Idea generators have been tested under budgets of computing time and money [Zhou ’26], not against the physical instruments a person can actually get. Those exist and have prices: quantum processors rented by the shot [AWS pricing ’26], and open-hardware instruments whose parts cost is published because their journal requires it [Pearce ’20]. We conjecture that collecting them into one dated atlas, and putting the atlas in front of the generator, measurably raises the share of ideas whose first experiment can be booked.
+Start from what can be measured this month, and let the ideas come from there.
 
-`16 of 20 · below the bar on upside · untested: claims I11-C, I11-N, I11-E · upside 3, novelty 3, data speed 5, solo fit 5 · full chapter: idea-011.html`
+`16 of 20 · below the bar on upside · untested: claims I11-C, I11-N, I11-E · chapter idea-011.html`
+
+**The case in one paragraph, with sources**
+
+Every idea in this dossier promises a first experiment within two weeks on one person’s budget, and every such promise so far is an unchecked guess. Idea generators have been tested under budgets of computing time and money [Zhou ’26], not against the physical instruments a person can actually get. Those exist and have prices: quantum processors rented by the shot [AWS pricing ’26], and open-hardware instruments whose parts cost is published because their journal requires it [Pearce ’20]. We conjecture that collecting them into one dated atlas, and putting the atlas in front of the generator, measurably raises the share of ideas whose first experiment can be booked.
 
 ### Idea 12 — The language blind spot: are machine novelty checks only reading English?
 
-**New to our knowledge has so far meant new in English.** Every idea in this dossier is called new only after a search for prior work, and every one of those searches was run in English. The systems built to check novelty by machine are tested on English-language papers; one is scored on disguised copies of published papers [Liu, Zhao ’26], and the abstract of another does not say which languages its search covers [Shahid ’25]. Geoscientists have argued this year that ideas and data sit unread in Russian and Chinese papers and that machine translation could bring them back [Robakiewicz ’26]. We conjecture that the miss rate can be measured directly, by disguising papers that exist only in another language and seeing whether a novelty check finds them.
+New to our knowledge has so far meant new in English.
 
-`15 of 20 · below the bar · untested: claims I12-C, I12-N, I12-E · upside 3, novelty 3, data speed 5, solo fit 4 · full chapter: idea-012.html`
+`15 of 20 · below the bar · untested: claims I12-C, I12-N, I12-E · chapter idea-012.html`
+
+**The case in one paragraph, with sources**
+
+Every idea in this dossier is called new only after a search for prior work, and every one of those searches was run in English. The systems built to check novelty by machine are tested on English-language papers; one is scored on disguised copies of published papers [Liu, Zhao ’26], and the abstract of another does not say which languages its search covers [Shahid ’25]. Geoscientists have argued this year that ideas and data sit unread in Russian and Chinese papers and that machine translation could bring them back [Robakiewicz ’26]. We conjecture that the miss rate can be measured directly, by disguising papers that exist only in another language and seeing whether a novelty check finds them.
 
 ### Idea 13 — The kitchen loop: does real experimental feedback teach a model what it does not know?
 
-**Ten real experiments a week, each one a lesson the model cannot have memorised.** Models are poor at knowing which of their experimental predictions to trust. On a benchmark of 405 real experiments their accuracy stayed near 20 percent whatever confidence they stated, while human experts’ accuracy tracked their confidence [Sehwag ’26]. Loops in which a model proposes and runs real fluid experiments have been built around a robotic water tunnel [Feng ’25], and tested in simulation for optics [Qian ’26]. We conjecture that the missing piece can be tested in a kitchen: seal the model’s predictions, run the experiment on video, show it the result, and measure whether its confidence starts to mean something.
+Ten real experiments a week, each one a lesson the model cannot have memorised.
 
-`17 of 20 · cleared the bar · untested: claims I13-C, I13-N, I13-E · upside 4, novelty 3, data speed 5, solo fit 5 · full chapter: idea-013.html`
+`17 of 20 · cleared the bar · untested: claims I13-C, I13-N, I13-E · chapter idea-013.html`
+
+**The case in one paragraph, with sources**
+
+Models are poor at knowing which of their experimental predictions to trust. On a benchmark of 405 real experiments their accuracy stayed near 20 percent whatever confidence they stated, while human experts’ accuracy tracked their confidence [Sehwag ’26]. Loops in which a model proposes and runs real fluid experiments have been built around a robotic water tunnel [Feng ’25], and tested in simulation for optics [Qian ’26]. We conjecture that the missing piece can be tested in a kitchen: seal the model’s predictions, run the experiment on video, show it the result, and measure whether its confidence starts to mean something.
 
 ### Idea 14 — Every laptop is a laboratory: a real-hardware exam for experimental agents, with a speaker and a microphone
 
-**Real waves, real noise, a ruler for an answer key, and no laboratory.** The exams that test whether an AI agent can run an experiment are simulated: the newest one models an optics bench in software and uses real hardware only to validate the model [Qian ’26]. Real loops need a laboratory, or at least a person’s hands. A laptop is neither: it can play any sound and record what comes back. People already measure the speed of sound to within 3 percent with a phone and a cardboard tube [Hellesund ’19], and one hobby project has a language model probe a room through the sound card to guess what kind of room it is [sound-card harness ’26]. We conjecture that this can be made into a proper exam: physical quantities to measure, with error bars, checked against a ruler.
+Real waves, real noise, a ruler for an answer key, and no laboratory.
 
-`16 of 20 · cleared the bar · untested: claims I14-C, I14-N, I14-E · upside 4, novelty 2, data speed 5, solo fit 5 · full chapter: idea-014.html`
+`16 of 20 · cleared the bar · untested: claims I14-C, I14-N, I14-E · chapter idea-014.html`
+
+**The case in one paragraph, with sources**
+
+The exams that test whether an AI agent can run an experiment are simulated: the newest one models an optics bench in software and uses real hardware only to validate the model [Qian ’26]. Real loops need a laboratory, or at least a person’s hands. A laptop is neither: it can play any sound and record what comes back. People already measure the speed of sound to within 3 percent with a phone and a cardboard tube [Hellesund ’19], and one hobby project has a language model probe a room through the sound card to guess what kind of room it is [sound-card harness ’26]. We conjecture that this can be made into a proper exam: physical quantities to measure, with error bars, checked against a ruler.
 
 ### Idea 15 — Listening for falling satellites: a census of re-entry sonic booms in public seismic and citizen-sensor data
 
-**The method was proved on one falling spacecraft. Nobody has yet counted the rest.** In January 2026 two researchers showed that earthquake sensors can track a falling spacecraft: they reconstructed the path, speed and break-up of a 2024 re-entry over California from its sonic booms [Imperial news ’26]. That was one event, on a professional network. Large pieces of debris are reported to fall about three times a day [Space.com ’26], and a low-cost citizen instrument has recorded a returning capsule [capsule paper ’24]. We conjecture that a search of public archives for many past re-entries would return a first count of how many were heard, and by which sensors.
+The method was proved on one falling spacecraft. Nobody has yet counted the rest.
 
-`15 of 20 · below the bar · untested: claims I15-C, I15-N, I15-E · upside 4, novelty 3, data speed 4, solo fit 4 · full chapter: idea-015.html`
+`15 of 20 · below the bar · untested: claims I15-C, I15-N, I15-E · chapter idea-015.html`
+
+**The case in one paragraph, with sources**
+
+In January 2026 two researchers showed that earthquake sensors can track a falling spacecraft: they reconstructed the path, speed and break-up of a 2024 re-entry over California from its sonic booms [Imperial news ’26]. That was one event, on a professional network. Large pieces of debris are reported to fall about three times a day [Space.com ’26], and a low-cost citizen instrument has recorded a returning capsule [capsule paper ’24]. We conjecture that a search of public archives for many past re-entries would return a first count of how many were heard, and by which sensors.
 
 ### Idea 16 — Scores you can lose: sealed, independently timestamped predictions in place of an AI drafter’s opinion scores
 
-**A score is an opinion. A sealed prediction is a bet the drafter can lose in public.** Every idea in this dossier carries four scores out of five, and every one is an opinion that can never be shown wrong. A position paper on AI scientists asks for something stronger: a central register in which every machine-generated hypothesis is recorded before it is tested [Bisht ’26]. Templates for registering experiments with AI agents in advance now exist [Vaccaro ’26], and at least one study that registered its own predictions admits that its timestamps come from its own computer and prove nothing to an outsider [hypothesis study ’26]. We conjecture that the missing piece is small: sealed predictions about real first experiments, stamped by a third party, and scored when the experiments are run.
+A score is an opinion. A sealed prediction is a bet the drafter can lose in public.
 
-`15 of 20 · below the bar · untested: claims I16-C, I16-N, I16-E · upside 3, novelty 2, data speed 5, solo fit 5 · full chapter: idea-016.html`
+`15 of 20 · below the bar · untested: claims I16-C, I16-N, I16-E · chapter idea-016.html`
+
+**The case in one paragraph, with sources**
+
+Every idea in this dossier carries four scores out of five, and every one is an opinion that can never be shown wrong. A position paper on AI scientists asks for something stronger: a central register in which every machine-generated hypothesis is recorded before it is tested [Bisht ’26]. Templates for registering experiments with AI agents in advance now exist [Vaccaro ’26], and at least one study that registered its own predictions admits that its timestamps come from its own computer and prove nothing to an outsider [hypothesis study ’26]. We conjecture that the missing piece is small: sealed predictions about real first experiments, stamped by a third party, and scored when the experiments are run.
 
 ### Idea 17 — The pattern nobody has shaken: a self-tuning rig built from audio parts hunts a fourteen-fold quasipattern
 
-**The drive is a sound file. The detector is a webcam. The search is thirteen settings wide, which is too many for a hand and few enough for a program.** Shake a dish of liquid up and down and its surface breaks into standing waves: stripes, squares, hexagons and, with the right drive, patterns with the forbidden symmetries of quasicrystals. Theorists worked out how the mix of frequencies in the drive selects the pattern [Topaz ’04], and a computer model then produced a pattern with fourteen-fold symmetry [Rucklidge ’07]. A teaching rig built around a commercial audio shaker already makes these waves [Pedersen ’23]. We conjecture that a program that tunes the drive against what a camera sees is the missing piece, because the recipe for fourteen-fold order has more settings than a person can tune by hand.
+The drive is a sound file. The detector is a webcam. The search is thirteen settings wide, which is too many for a hand and few enough for a program.
 
-`15 of 20 · below the bar · untested: claims I17-C, I17-N, I17-E · upside 4, novelty 3, data speed 4, solo fit 4 · full chapter: idea-017.html`
+`15 of 20 · below the bar · untested: claims I17-C, I17-N, I17-E · chapter idea-017.html`
+
+**The case in one paragraph, with sources**
+
+Shake a dish of liquid up and down and its surface breaks into standing waves: stripes, squares, hexagons and, with the right drive, patterns with the forbidden symmetries of quasicrystals. Theorists worked out how the mix of frequencies in the drive selects the pattern [Topaz ’04], and a computer model then produced a pattern with fourteen-fold symmetry [Rucklidge ’07]. A teaching rig built around a commercial audio shaker already makes these waves [Pedersen ’23]. We conjecture that a program that tunes the drive against what a camera sees is the missing piece, because the recipe for fourteen-fold order has more settings than a person can tune by hand.
 
 ### Idea 18 — Nature keeps running the experiment: re-testing published anomalies on the data that arrived after they were published
 
-**The data stream did not stop when the paper was published. Neither did the experiment.** Some published discoveries are patterns in a data stream that never stopped: earthquake catalogues, cosmic-ray monitors, sunspot counts. For these, nature has been running the replication ever since. A 2023 paper reported that changes in cosmic-ray rates are followed about two weeks later by changes in global earthquake activity, at more than six standard deviations after tuning that its own authors flag [Homola ’23]. Finance has tested its published anomalies on later data for a decade and found that they shrink [McLean ’16], and AI agents now rebuild published social-science analyses from the papers alone [Kohler ’26]. We conjecture that the two can be joined for the natural sciences, where no trader can erase an effect, so any shrinkage is expected to measure how much of the original was tuning.
+The data stream did not stop when the paper was published. Neither did the experiment.
 
-`17 of 20 · cleared the bar · untested: claims I18-C, I18-N, I18-E · upside 4, novelty 3, data speed 5, solo fit 5 · full chapter: idea-018.html`
+`17 of 20 · cleared the bar · untested: claims I18-C, I18-N, I18-E · chapter idea-018.html`
+
+**The case in one paragraph, with sources**
+
+Some published discoveries are patterns in a data stream that never stopped: earthquake catalogues, cosmic-ray monitors, sunspot counts. For these, nature has been running the replication ever since. A 2023 paper reported that changes in cosmic-ray rates are followed about two weeks later by changes in global earthquake activity, at more than six standard deviations after tuning that its own authors flag [Homola ’23]. Finance has tested its published anomalies on later data for a decade and found that they shrink [McLean ’16], and AI agents now rebuild published social-science analyses from the papers alone [Kohler ’26]. We conjecture that the two can be joined for the natural sciences, where no trader can erase an effect, so any shrinkage is expected to measure how much of the original was tuning.
 
 ### Idea 19 — The scorekeeper: a dated ledger of what theorists predicted before the measurement came in
 
-**Every prediction that was later measured is a completed experiment on the method that made it. Nobody has collected the results.** In 2006 two theorists tabulated what 63 published models predicted for a property of neutrinos that had not yet been measured, and noted that about half put it within reach of the coming reactor experiments [Albright ’06]. In 2012 the measurement came in, well above that threshold [Daya Bay ’12]. Elsewhere, three lattice calculations were published before experiments confirmed them [Kronfeld ’05]. Cases like these are scattered through the literature, each known to its own subfield. We conjecture that an AI agent can gather them into one dated ledger of prediction, stated range, method and outcome, and that the ledger is expected to give something physics does not have: a calibration curve for theory.
+Every prediction that was later measured is a completed experiment on the method that made it. Nobody has collected the results.
 
-`17 of 20 · cleared the bar · untested: claims I19-C, I19-N, I19-E · upside 4, novelty 3, data speed 5, solo fit 5 · full chapter: idea-019.html`
+`17 of 20 · cleared the bar · untested: claims I19-C, I19-N, I19-E · chapter idea-019.html`
+
+**The case in one paragraph, with sources**
+
+In 2006 two theorists tabulated what 63 published models predicted for a property of neutrinos that had not yet been measured, and noted that about half put it within reach of the coming reactor experiments [Albright ’06]. In 2012 the measurement came in, well above that threshold [Daya Bay ’12]. Elsewhere, three lattice calculations were published before experiments confirmed them [Kronfeld ’05]. Cases like these are scattered through the literature, each known to its own subfield. We conjecture that an AI agent can gather them into one dated ledger of prediction, stated range, method and outcome, and that the ledger is expected to give something physics does not have: a calibration curve for theory.
 
 ### Idea 20 — The lost-and-found office: oddities that citizen-science volunteers flagged and nobody followed up
 
-**The discoveries are already written down, by the people who made them, in threads nobody was assigned to read.** Some of the best-known finds in citizen science began as a volunteer’s remark on a project’s discussion board, not as an answer to the question the project asked [PNAS perspective ’19]. In one project the board became one of the two main routes by which candidate objects were identified at all [Chasing Tails ’22]. In another, volunteers tagged about 3,000 images, and the paper says that expert checking of what they flagged was beyond its scope and that some of the volunteers’ own lists had not yet appeared in any publication [Mantha ’24]. We conjecture that such unclaimed reports are common, because a science team reads its board for the thing it set out to find, and that an AI agent can now read all of the boards for everything else.
+The discoveries are already written down, by the people who made them, in threads nobody was assigned to read.
 
-`16 of 20 · cleared the bar · untested: claims I20-C, I20-N, I20-E · upside 4, novelty 3, data speed 5, solo fit 4 · full chapter: idea-020.html`
+`16 of 20 · cleared the bar · untested: claims I20-C, I20-N, I20-E · chapter idea-020.html`
+
+**The case in one paragraph, with sources**
+
+Some of the best-known finds in citizen science began as a volunteer’s remark on a project’s discussion board, not as an answer to the question the project asked [PNAS perspective ’19]. In one project the board became one of the two main routes by which candidate objects were identified at all [Chasing Tails ’22]. In another, volunteers tagged about 3,000 images, and the paper says that expert checking of what they flagged was beyond its scope and that some of the volunteers’ own lists had not yet appeared in any publication [Mantha ’24]. We conjecture that such unclaimed reports are common, because a science team reads its board for the thing it set out to find, and that an AI agent can now read all of the boards for everything else.
 
 ### Idea 21 — Beat the errata page: an outside agent audits a fresh data release and is scored as the official list of known issues grows
 
-**The answer key has not been written yet, and the people who will write it are not taking part.** When a large survey publishes its data, it also opens a page of known issues, and that page grows for years as faults are found. The previous release of one star-mapping mission has 14 entries, five of them posted in the first month and the latest three years later [DR3 issues page]. The next release is now in the public archive, with its own list of issues promised [DR4 contents page]. A method for having language-model agents test a dataset against its documentation has just been published [doc-tests paper ’26]. We conjecture that pointing such an agent at the new release, sealing what it finds, and watching the official page is a clean test of whether machines can check data, not just text.
+The answer key has not been written yet, and the people who will write it are not taking part.
 
-`15 of 20 · below the bar · untested: claims I21-C, I21-N, I21-E · upside 3, novelty 2, data speed 5, solo fit 5 · full chapter: idea-021.html`
+`15 of 20 · below the bar · untested: claims I21-C, I21-N, I21-E · chapter idea-021.html`
+
+**The case in one paragraph, with sources**
+
+When a large survey publishes its data, it also opens a page of known issues, and that page grows for years as faults are found. The previous release of one star-mapping mission has 14 entries, five of them posted in the first month and the latest three years later [DR3 issues page]. The next release is now in the public archive, with its own list of issues promised [DR4 contents page]. A method for having language-model agents test a dataset against its documentation has just been published [doc-tests paper ’26]. We conjecture that pointing such an agent at the new release, sealing what it finds, and watching the official page is a clean test of whether machines can check data, not just text.
 
 ### Idea 22 — Finish the abandoned experiment: telescope programmes that won their time, took their data and never published
 
-**The idea passed review, the telescope did its part, and the data are public. Only the answer is missing.** Getting time on a large telescope means writing a proposal with a hypothesis and winning a contest that most applicants lose. Yet at one major observatory, 47 percent of the programmes in a studied sample had produced no refereed paper years later, and when asked why, their leaders most often said they were still working, that the result was null or inconclusive, or that they lacked the resources [Patat ’18]. At a second observatory about 70 percent of observed projects have been published, which leaves about three in ten [Stoehr ’26], and at two space telescopes about a tenth of the data were unpublished a decade on [Spitzer statistics ’22]. The data are in public archives. We conjecture that these are the cheapest experiments in science: already chosen, already paid for and already performed.
+The idea passed review, the telescope did its part, and the data are public. Only the answer is missing.
 
-`16 of 20 · cleared the bar · untested: claims I22-C, I22-N, I22-E · upside 4, novelty 3, data speed 5, solo fit 4 · full chapter: idea-022.html`
+`16 of 20 · cleared the bar · untested: claims I22-C, I22-N, I22-E · chapter idea-022.html`
+
+**The case in one paragraph, with sources**
+
+Getting time on a large telescope means writing a proposal with a hypothesis and winning a contest that most applicants lose. Yet at one major observatory, 47 percent of the programmes in a studied sample had produced no refereed paper years later, and when asked why, their leaders most often said they were still working, that the result was null or inconclusive, or that they lacked the resources [Patat ’18]. At a second observatory about 70 percent of observed projects have been published, which leaves about three in ten [Stoehr ’26], and at two space telescopes about a tenth of the data were unpublished a decade on [Spitzer statistics ’22]. The data are in public archives. We conjecture that these are the cheapest experiments in science: already chosen, already paid for and already performed.
 
 ### Idea 23 — Enter the blind test: an AI agent in the contests where engineers predict an experiment before they are shown the result
 
-**Engineers already built the exam and already sat it. The agent only has to turn up.** In a blind prediction challenge, experimenters describe a test piece and its material, keep the result from the entrants, and ask modelling groups to predict what happens. In the third round of one long-running fracture challenge, 21 teams predicted how a 3D-printed steel part would deform and break [Kramer ’19]. In a carbon-storage study, nine groups forecast a laboratory experiment whose outcome was then treated as the truth [Flemisch ’23]. Benchmarks for AI agents that predict experimental outcomes have appeared in chemistry, materials science, biology and medicine [Tu ’26]. We conjecture that the engineering contests are a missing exam: the same packet, the same deadline, a measured truth and a human field to rank against. Past contests can only be a rehearsal, because their results are published and a model may remember them.
+Engineers already built the exam and already sat it. The agent only has to turn up.
 
-`15 of 20 · below the bar · untested: claims I23-C, I23-N, I23-E · upside 4, novelty 3, data speed 4, solo fit 4 · full chapter: idea-023.html`
+`15 of 20 · below the bar · untested: claims I23-C, I23-N, I23-E · chapter idea-023.html`
+
+**The case in one paragraph, with sources**
+
+In a blind prediction challenge, experimenters describe a test piece and its material, keep the result from the entrants, and ask modelling groups to predict what happens. In the third round of one long-running fracture challenge, 21 teams predicted how a 3D-printed steel part would deform and break [Kramer ’19]. In a carbon-storage study, nine groups forecast a laboratory experiment whose outcome was then treated as the truth [Flemisch ’23]. Benchmarks for AI agents that predict experimental outcomes have appeared in chemistry, materials science, biology and medicine [Tu ’26]. We conjecture that the engineering contests are a missing exam: the same packet, the same deadline, a measured truth and a human field to rank against. Past contests can only be a rehearsal, because their results are published and a model may remember them.
 
 ### Idea 24 — Try again: experiments that failed at the synchrotron for a reason that has since been removed
 
-**A failed experiment with a dated reason is a proposal waiting for the reason to expire.** After every publicly funded session at the European synchrotron in Grenoble, the team must file a two-page report on what it measured, the results and the level of success. By the facility’s rules these become public after three years [ESRF reports page]. A 2026 study gathered the reports behind 5,384 proposals and used them to sort proposals by topic; in the part of it that was read, it did not analyse how the experiments went [Tan ’26]. In 2020 the facility reopened with a new storage ring that, by its own account, raised the brilliance and coherence of its beams a hundredfold [ESRF upgrade page]. We conjecture that the reports hold two things nobody has extracted: the base rates of why real experiments fail, and a list of experiments that failed for a reason the rebuild removed.
+A failed experiment with a dated reason is a proposal waiting for the reason to expire.
 
-`16 of 20 · cleared the bar · untested: claims I24-C, I24-N, I24-E · upside 4, novelty 3, data speed 5, solo fit 4 · full chapter: idea-024.html`
+`16 of 20 · cleared the bar · untested: claims I24-C, I24-N, I24-E · chapter idea-024.html`
+
+**The case in one paragraph, with sources**
+
+After every publicly funded session at the European synchrotron in Grenoble, the team must file a two-page report on what it measured, the results and the level of success. By the facility’s rules these become public after three years [ESRF reports page]. A 2026 study gathered the reports behind 5,384 proposals and used them to sort proposals by topic; in the part of it that was read, it did not analyse how the experiments went [Tan ’26]. In 2020 the facility reopened with a new storage ring that, by its own account, raised the brilliance and coherence of its beams a hundredfold [ESRF upgrade page]. We conjecture that the reports hold two things nobody has extracted: the base rates of why real experiments fail, and a list of experiments that failed for a reason the rebuild removed.
 
 ### Idea 25 — Experiments that never happened: how often AI research agents report a patent’s made-up example as a measured result
 
-**One experiment in six in these patents was never run. The question is how many of them an AI will vouch for.** A patent may describe an experiment that was never performed, with specific numbers for its results, provided the wording follows a convention of tense [Science policy forum ’19]. A study of more than two million patents and applications in the biological and chemical industries found that at least 17 percent of the experiments in them, about one in six, are fictional, and that 99 percent of scientific articles citing such examples cite them as if they reported real results [Freilich ’19]. Language models are now applied across the patent literature [Jiang, Goetz ’24]. We conjecture that an AI research agent asked what has been shown experimentally is expected to hand back some of these invented results as measurements. Nobody was found to have measured how often.
+One experiment in six in these patents was never run. The question is how many of them an AI will vouch for.
 
-`16 of 20 · below the bar on upside · untested: claims I25-C, I25-N, I25-E · upside 3, novelty 3, data speed 5, solo fit 5 · full chapter: idea-025.html`
+`16 of 20 · below the bar on upside · untested: claims I25-C, I25-N, I25-E · chapter idea-025.html`
+
+**The case in one paragraph, with sources**
+
+A patent may describe an experiment that was never performed, with specific numbers for its results, provided the wording follows a convention of tense [Science policy forum ’19]. A study of more than two million patents and applications in the biological and chemical industries found that at least 17 percent of the experiments in them, about one in six, are fictional, and that 99 percent of scientific articles citing such examples cite them as if they reported real results [Freilich ’19]. Language models are now applied across the patent literature [Jiang, Goetz ’24]. We conjecture that an AI research agent asked what has been shown experimentally is expected to hand back some of these invented results as measurements. Nobody was found to have measured how often.
 
 ### Idea 26 — What made it convincing: the revisions that moved expert-graded evidence up a notch, as a school for AI experiment planners
 
-**A grade, a list of requests, a reply, a new grade. That is one worked example of how evidence gets stronger, and there are hundreds.** One life-science journal attaches to every reviewed paper a short assessment that grades the strength of its evidence with one of six fixed words, from inadequate to exceptional, and grades the paper again after revision. By the journal’s own count, across 2,051 articles the grade rose between the first and final version in 43.8 percent of cases, and among papers that started as incomplete it rose in 76.6 percent [Adamson ’26]. The reviews and the authors’ replies are public alongside [eLife editorial ’22]. An independent study found that readers often misorder the six words, which is a warning about how sharp the grades are [Hardwicke ’24]. We conjecture that the upgraded cases can be sorted by what the authors did, and that the result is a rare thing: expert-graded evidence before and after a specific piece of added work.
+A grade, a list of requests, a reply, a new grade. That is one worked example of how evidence gets stronger, and there are hundreds.
 
-`16 of 20 · cleared the bar · untested: claims I26-C, I26-N, I26-E · upside 4, novelty 3, data speed 5, solo fit 4 · full chapter: idea-026.html`
+`16 of 20 · cleared the bar · untested: claims I26-C, I26-N, I26-E · chapter idea-026.html`
+
+**The case in one paragraph, with sources**
+
+One life-science journal attaches to every reviewed paper a short assessment that grades the strength of its evidence with one of six fixed words, from inadequate to exceptional, and grades the paper again after revision. By the journal’s own count, across 2,051 articles the grade rose between the first and final version in 43.8 percent of cases, and among papers that started as incomplete it rose in 76.6 percent [Adamson ’26]. The reviews and the authors’ replies are public alongside [eLife editorial ’22]. An independent study found that readers often misorder the six words, which is a warning about how sharp the grades are [Hardwicke ’24]. We conjecture that the upgraded cases can be sorted by what the authors did, and that the result is a rare thing: expert-graded evidence before and after a specific piece of added work.
 
 ### Idea 27 — Recall notices for science: when a numerical library fixes a wrong-answer bug, find the published results that were exposed
 
-**The bug is public, the fix is public and the research code is public. Only the letter to the authors is missing.** When a car part is found faulty, owners get a recall notice. When a numerical library fixes a bug that returned wrong answers, nobody tells the scientists who used it. One study of numerical libraries catalogued 269 such bugs [numerical bug study ’17]. An analysis of a scientific software ecosystem found 1,132 downstream modules affected by known upstream bugs, of which only 49 had been reported [cross-project bug study ’20]. And in one well-known case, a script whose output depended on the operating system was said by a news headline to have put more than a hundred studies in doubt; a careful look at ten of them found that six were not affected and four might be, depending on details their papers did not state [Fu, Schneider ’20]. We conjecture that an agent can do this tracing routinely, and carry it one step further than anyone was found to have done: to the published result.
+The bug is public, the fix is public and the research code is public. Only the letter to the authors is missing.
 
-`16 of 20 · cleared the bar · untested: claims I27-C, I27-N, I27-E · upside 4, novelty 3, data speed 5, solo fit 4 · full chapter: idea-027.html`
+`16 of 20 · cleared the bar · untested: claims I27-C, I27-N, I27-E · chapter idea-027.html`
+
+**The case in one paragraph, with sources**
+
+When a car part is found faulty, owners get a recall notice. When a numerical library fixes a bug that returned wrong answers, nobody tells the scientists who used it. One study of numerical libraries catalogued 269 such bugs [numerical bug study ’17]. An analysis of a scientific software ecosystem found 1,132 downstream modules affected by known upstream bugs, of which only 49 had been reported [cross-project bug study ’20]. And in one well-known case, a script whose output depended on the operating system was said by a news headline to have put more than a hundred studies in doubt; a careful look at ten of them found that six were not affected and four might be, depending on details their papers did not state [Fu, Schneider ’20]. We conjecture that an agent can do this tracing routinely, and carry it one step further than anyone was found to have done: to the published result.
 
 ### Idea 28 — Snow, timed: a ten-dollar lidar chip as a probe of snow density and grain size
 
-**The laboratory proved the physics. The phone industry built the detector. Nobody has introduced them.** Light that enters snow scatters from grain to grain and leaks back out over a few billionths of a second. A 2024 study showed that the shape of that delayed glow carries the snow’s density and grain size, and recovered both from measurements with a laboratory photon-counting lidar, at the price of 40 minutes to several hours per sample [Henley ’24]. Its authors point to a portable field instrument as the next step and note that components like those in a recent phone could make it feasible [Henley ’24]. Meanwhile computer-vision researchers have been reading raw photon-timing histograms out of a proximity sensor that retails for ten dollars [Mu ’24], and others have used a chip of the same family to tell plastics apart by the light scattered beneath their surface [plastics study ’23]. Nobody was found to have pointed one at snow.
+The laboratory proved the physics. The phone industry built the detector. Nobody has introduced them.
 
-`16 of 20 · cleared the bar · untested: claims I28-C, I28-N, I28-E · upside 4, novelty 3, data speed 4, solo fit 5 · full chapter: idea-028.html`
+`16 of 20 · cleared the bar · untested: claims I28-C, I28-N, I28-E · chapter idea-028.html`
+
+**The case in one paragraph, with sources**
+
+Light that enters snow scatters from grain to grain and leaks back out over a few billionths of a second. A 2024 study showed that the shape of that delayed glow carries the snow’s density and grain size, and recovered both from measurements with a laboratory photon-counting lidar, at the price of 40 minutes to several hours per sample [Henley ’24]. Its authors point to a portable field instrument as the next step and note that components like those in a recent phone could make it feasible [Henley ’24]. Meanwhile computer-vision researchers have been reading raw photon-timing histograms out of a proximity sensor that retails for ten dollars [Mu ’24], and others have used a chip of the same family to tell plastics apart by the light scattered beneath their surface [plastics study ’23]. Nobody was found to have pointed one at snow.
 
 ### Idea 29 — Entanglement on a stargazer’s budget: can a hobby astronomy camera catch photon pairs arriving together?
 
-**The paradox has been photographed with a lab camera. Nobody was found to have tried the one from the telescope shop.** Shine a laser through the right crystal and now and then one photon splits into two that are born together and fly apart in step. Seeing that pairing has always taken detectors that register single photons. A recent experiment did it differently: it let a couple of hundred photons fall on every pixel of a conventional scientific camera, took 1,500 frames, and pulled the pairing out of the statistics of the noise [McFadden ’25]. Its authors argue the approach works with standard imaging hardware [McFadden ’25]. Meanwhile a monochrome astronomy camera with less than one electron of read noise is reported to sell for a few hundred dollars [camera review], and the usual recipe for the pairs needs only a 405 nanometre laser and a thin crystal [Cameron ’24]. The question is whether the hobby camera is good enough.
+The paradox has been photographed with a lab camera. Nobody was found to have tried the one from the telescope shop.
 
-`15 of 20 · below the bar · untested: claims I29-C, I29-N, I29-E · upside 3, novelty 3, data speed 4, solo fit 5 · full chapter: idea-029.html`
+`15 of 20 · below the bar · untested: claims I29-C, I29-N, I29-E · chapter idea-029.html`
+
+**The case in one paragraph, with sources**
+
+Shine a laser through the right crystal and now and then one photon splits into two that are born together and fly apart in step. Seeing that pairing has always taken detectors that register single photons. A recent experiment did it differently: it let a couple of hundred photons fall on every pixel of a conventional scientific camera, took 1,500 frames, and pulled the pairing out of the statistics of the noise [McFadden ’25]. Its authors argue the approach works with standard imaging hardware [McFadden ’25]. Meanwhile a monochrome astronomy camera with less than one electron of read noise is reported to sell for a few hundred dollars [camera review], and the usual recipe for the pairs needs only a 405 nanometre laser and a thin crystal [Cameron ’24]. The question is whether the hobby camera is good enough.
 
 ### Idea 30 — The lithium flash: can a 3D-printed spectrograph watch falling rockets stain the sky?
 
-**The sky has a lithium line. Rockets are adding to it. One laser is watching.** Ninety kilometres up there is a thin layer of lithium atoms. When the Sun has set on the ground but still lights that layer, the atoms glow red at 670.8 nanometres; the layer was first seen that way, with twilight photometers, in 1958 [Leeds project page]. Lithium is scarce in meteors and common in spacecraft. In February 2025 a laser instrument in Germany caught a lithium cloud about ten times the usual density, traced to a rocket stage that was falling back at the time [Gerding ’26]. One such stage is reported to carry about 30 kilograms of lithium, against about 80 grams a day arriving naturally [Physics World ’26]. The optics for a 3D-printed spectrograph that resolves 0.03 nanometres are sold as a kit for about 400 euros [Shelyak kit page]. The question is whether that spectrograph and a hobby camera can see the lithium glow at dusk.
+The sky has a lithium line. Rockets are adding to it. One laser is watching.
 
-`15 of 20 · below the bar · untested: claims I30-C, I30-N, I30-E · upside 4, novelty 3, data speed 4, solo fit 4 · full chapter: idea-030.html`
+`15 of 20 · below the bar · untested: claims I30-C, I30-N, I30-E · chapter idea-030.html`
+
+**The case in one paragraph, with sources**
+
+Ninety kilometres up there is a thin layer of lithium atoms. When the Sun has set on the ground but still lights that layer, the atoms glow red at 670.8 nanometres; the layer was first seen that way, with twilight photometers, in 1958 [Leeds project page]. Lithium is scarce in meteors and common in spacecraft. In February 2025 a laser instrument in Germany caught a lithium cloud about ten times the usual density, traced to a rocket stage that was falling back at the time [Gerding ’26]. One such stage is reported to carry about 30 kilograms of lithium, against about 80 grams a day arriving naturally [Physics World ’26]. The optics for a 3D-printed spectrograph that resolves 0.03 nanometres are sold as a kit for about 400 euros [Shelyak kit page]. The question is whether that spectrograph and a hobby camera can see the lithium glow at dusk.
 
 ### Idea 31 — Proof on trial: can AI provers machine-check the security of large-alphabet quantum key distribution?
 
-**Three proofs checked by machine in ten weeks. Each one coughed up an assumption nobody had written down.** A security proof for quantum cryptography is a long chain of theorems, checked by tired humans. In October 2026 a team had AI agents translate the proof for the textbook protocol into the Lean proof assistant, where a small trusted program checks every step; the exercise exposed hidden assumptions in the cited literature, and the same pipeline then found a tighter bound that improves the key rate [Ben-Shahar ’26]. A second team did the same protocol in another proof assistant and found a missing branch in the published argument [Deng ’26]. Large-alphabet protocols based on photon timing have a rigorous paper proof for general attacks with finite data [Niu ’16], and no machine-checked one was found. The question is whether the same method, pointed at that proof by one person, gets anywhere.
+Three proofs checked by machine in ten weeks. Each one coughed up an assumption nobody had written down.
 
-`16 of 20 · cleared the bar · untested: claims I31-C, I31-N, I31-E · upside 4, novelty 3, data speed 5, solo fit 4 · full chapter: idea-031.html`
+`16 of 20 · cleared the bar · untested: claims I31-C, I31-N, I31-E · chapter idea-031.html`
+
+**The case in one paragraph, with sources**
+
+A security proof for quantum cryptography is a long chain of theorems, checked by tired humans. In October 2026 a team had AI agents translate the proof for the textbook protocol into the Lean proof assistant, where a small trusted program checks every step; the exercise exposed hidden assumptions in the cited literature, and the same pipeline then found a tighter bound that improves the key rate [Ben-Shahar ’26]. A second team did the same protocol in another proof assistant and found a missing branch in the published argument [Deng ’26]. Large-alphabet protocols based on photon timing have a rigorous paper proof for general attacks with finite data [Niu ’16], and no machine-checked one was found. The question is whether the same method, pointed at that proof by one person, gets anywhere.
 
 ### Idea 32 — The butterfly test: fork an AI agent mid-task, nudge one copy, and see if its jumpiness predicts its half-life
 
-**A lake cannot be copied. An agent can. Kick one copy and watch.** How long a task an AI agent can finish is now a headline measure of progress, and the fall-off of success with task length has been modelled as a constant chance of failing per minute, a half-life [Ord ’25]. Separately, a 2026 study has shown that a small language model’s reasoning is sensitive to tiny perturbations, with nearby runs jumping apart, but without tying that to whether the task succeeds [Jaca ’26]. A November 2026 analysis of agent failure rates uses repeated runs and checkpoints and no perturbations at all [Zhao ’26]. The two lines of work have not been joined on the searches made here. The question is whether one cheap number, how often a harmless nudge flips the outcome, predicts the expensive one.
+A lake cannot be copied. An agent can. Kick one copy and watch.
 
-`15 of 20 · below the bar · untested: claims I32-C, I32-N, I32-E · upside 3, novelty 3, data speed 5, solo fit 4 · full chapter: idea-032.html`
+`15 of 20 · below the bar · untested: claims I32-C, I32-N, I32-E · chapter idea-032.html`
+
+**The case in one paragraph, with sources**
+
+How long a task an AI agent can finish is now a headline measure of progress, and the fall-off of success with task length has been modelled as a constant chance of failing per minute, a half-life [Ord ’25]. Separately, a 2026 study has shown that a small language model’s reasoning is sensitive to tiny perturbations, with nearby runs jumping apart, but without tying that to whether the task succeeds [Jaca ’26]. A November 2026 analysis of agent failure rates uses repeated runs and checkpoints and no perturbations at all [Zhao ’26]. The two lines of work have not been joined on the searches made here. The question is whether one cheap number, how often a harmless nudge flips the outcome, predicts the expensive one.
 
 ### Idea 33 — The optics netlist: turn the literature’s setup figures into machine-readable beam paths
 
-**Every optics paper draws its experiment. No machine can read the drawing.** The best-known AI system that designs optical setups learned its trade from synthetic variants of four reference layouts, not from the literature [Uddin ’25, methods]. Electronics already has benchmarks that score models on turning schematic images into netlists [OmniSch ’26]. We conjecture that the same can be done for optics: a model reading a published setup figure and its caption is expected to return a graph of components and beam paths, and a hand-checked set of a few hundred such graphs is expected to show where today’s models fail. No such corpus for free-space optics was found on three searches.
+Every optics paper draws its experiment. No machine can read the drawing.
 
-`17 of 20 · cleared the bar · untested: claims I33-C, I33-N, I33-E · upside 4, novelty 3, data speed 5, solo fit 5 · full chapter: idea-033.html`
+`17 of 20 · cleared the bar · untested: claims I33-C, I33-N, I33-E · chapter idea-033.html`
+
+**The case in one paragraph, with sources**
+
+The best-known AI system that designs optical setups learned its trade from synthetic variants of four reference layouts, not from the literature [Uddin ’25, methods]. Electronics already has benchmarks that score models on turning schematic images into netlists [OmniSch ’26]. We conjecture that the same can be done for optics: a model reading a published setup figure and its caption is expected to return a graph of components and beam paths, and a hand-checked set of a few hundred such graphs is expected to show where today’s models fail. No such corpus for free-space optics was found on three searches.
 
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 

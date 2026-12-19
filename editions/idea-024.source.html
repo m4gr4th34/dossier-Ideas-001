@@ -9,93 +9,77 @@ active: lineage.html
 
 <p class="punch">A failed experiment with a dated reason is a proposal waiting for the reason to expire.</p>
 
-<p class="scores"><span class="mono"><b>16</b> of 20 · cleared the bar</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>4</b> solo fit</span></p>
+<p class="scores"><span class="mono"><b>16</b> of 20</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>4</b> solo fit</span> <span class="mono pill ok">cleared the bar</span></p>
 
-<p class="abstract"><b>Idea 24 · 16 of 20 · cleared the bar.</b> Conjecture: one large X-ray facility requires a two-page report after every publicly funded session, saying what was measured and how well it went, and makes the reports public after three years. We conjecture that an AI reader of these reports is expected to produce a usable table of why real experiments fail, and a shortlist of experiments that failed for want of beam quality before the machine was rebuilt in 2020 and are expected to be worth trying again. <b>Untested: nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author. The fine print is the last section.</p>
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> Thousands of first-hand accounts of how experiments went, and the only question a machine has asked them is what topic they are about.</p><p class="glance g-test"><b>First test</b> Three hundred reports in; one table of why experiments fail and one shortlist of second chances out.</p><p class="glance g-kill"><b>How it dies</b> The reports never say why.</p></div>
 
-<h2><span class="num">01</span>The bet</h2>
+<p class="abstract"><b>The bet · untested.</b> Conjecture: one large X-ray facility requires a two-page report after every publicly funded session, saying what was measured and how well it went, and makes the reports public after three years. We conjecture that an AI reader of these reports is expected to produce a usable table of why real experiments fail, and a shortlist of experiments that failed for want of beam quality before the machine was rebuilt in 2020 and are expected to be worth trying again. <b>Nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author.</p>
 
-<p>Most failed experiments leave no trace. The paper is never written, and the next group makes the same mistake. Large user facilities are an exception. They hand out machine time through a contest, and afterwards they want an account of how it was spent.</p>
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>Most failed experiments leave no trace. The paper is never written, and the next group makes the same mistake. Large user facilities are an exception. They hand out machine time through a contest, and afterwards they want an account of how it was spent.</p><p>At one such facility the account is a two-page free-text report, and it asks for the level of success. Some reports are expected to say plainly that the signal was not there, that the sample did not survive, or that the beam was not good enough. The last kind is the interesting one.</p><p>Machines improve. A measurement that failed in 2012 for lack of coherent light may be routine after a rebuild that reportedly multiplied it by a hundred. An AI reader can go through the reports, sort the failures by cause, and pull out the ones whose cause has been removed. Each of those is an experiment that a review panel already approved once.</p></div></details>
 
-<p>At one such facility the account is a two-page free-text report, and it asks for the level of success. Some reports are expected to say plainly that the signal was not there, that the sample did not survive, or that the beam was not good enough. The last kind is the interesting one.</p>
+<h2><span class="num">01</span>Why now</h2>
 
-<p>Machines improve. A measurement that failed in 2012 for lack of coherent light may be routine after a rebuild that reportedly multiplied it by a hundred. An AI reader can go through the reports, sort the failures by cause, and pull out the ones whose cause has been removed. Each of those is an experiment that a review panel already approved once.</p>
+<p class="fact"><b>The reports exist by rule.</b> One is required for each session of publicly funded machine time, within three months, covering the measurements, the results and the level of success. They are embargoed for three years and then published through the experiment’s public data page. Review panels use them, and a missing report is likely to sink a team’s next proposal <button class="cite" data-c="esrfreports">ESRF reports page</button>.</p>
 
-<h2><span class="num">02</span>Why now</h2>
+<p class="fact"><b>The collection has been machine-read once, for another purpose.</b> A 23-author study gathered the experiment reports for 5,384 proposals to test an automatic topic classifier. Only 209 of them, about 4 percent, had every field the classifier needed, and the part of the study that was read does not look at whether experiments succeeded <button class="cite" data-c="tan2026">Tan ’26</button>. Individual reports are indexed by search engines; one, seen only as an excerpt, says the data did not show the change the team was looking for <button class="cite" data-c="report60366">ESRF report 60366</button>.</p>
 
-<p class="punch">Thousands of first-hand accounts of how experiments went, and the only question a machine has asked them is what topic they are about.</p>
-
-<p>The reports exist by rule. One is required for each session of publicly funded machine time, within three months, covering the measurements, the results and the level of success. They are embargoed for three years and then published through the experiment’s public data page. Review panels use them, and a missing report is likely to sink a team’s next proposal <button class="cite" data-c="esrfreports">ESRF reports page</button>.</p>
-
-<p>The collection has been machine-read once, for another purpose. A 23-author study gathered the experiment reports for 5,384 proposals to test an automatic topic classifier. Only 209 of them, about 4 percent, had every field the classifier needed, and the part of the study that was read does not look at whether experiments succeeded <button class="cite" data-c="tan2026">Tan ’26</button>. Individual reports are indexed by search engines; one, seen only as an excerpt, says the data did not show the change the team was looking for <button class="cite" data-c="report60366">ESRF report 60366</button>.</p>
-
-<p>The removal of the reason has a date. The facility’s own page says the new ring raises brilliance and coherence a hundredfold and opened to users in 2020 <button class="cite" data-c="esrfupgrade">ESRF upgrade page</button>, and a press article reports the reopening in August 2020 <button class="cite" data-c="physicsworld2020">Physics World ’20</button>. Facility scientists describe it as the first fourth-generation high-energy source, with beam parameters not available before <button class="cite" data-c="jankowski2022">Jankowski ’22</button>. Language-model assistants for running such instruments are being built <button class="cite" data-c="companion2023">beamline companion ’23</button>. On two searches, nothing was found that reads the reports for outcomes. That is true only to our knowledge.</p>
+<p class="fact"><b>The removal of the reason has a date.</b> The facility’s own page says the new ring raises brilliance and coherence a hundredfold and opened to users in 2020 <button class="cite" data-c="esrfupgrade">ESRF upgrade page</button>, and a press article reports the reopening in August 2020 <button class="cite" data-c="physicsworld2020">Physics World ’20</button>. Facility scientists describe it as the first fourth-generation high-energy source, with beam parameters not available before <button class="cite" data-c="jankowski2022">Jankowski ’22</button>. Language-model assistants for running such instruments are being built <button class="cite" data-c="companion2023">beamline companion ’23</button>. On two searches, nothing was found that reads the reports for outcomes. That is true only to our knowledge.</p>
 
 <div class="reported">
 <span class="tag">REPORTED</span><b>Non-independent source:</b> <b>Reported by the facility and by the press, not independently checked.</b> The hundredfold gain in brilliance and coherence is the facility’s own figure, seen as search-engine excerpts of its page and of a press article. Ordinary explanation to keep in view: a headline factor for the source does not mean a hundredfold gain at every instrument or for every kind of measurement, and many experiments fail for reasons that no upgrade of the source touches.
 </div>
 
-<h2><span class="num">03</span>The first two weeks</h2>
+<h2><span class="num">02</span>The first two weeks</h2>
 
-<p class="punch">Three hundred reports in; one table of why experiments fail and one shortlist of second chances out.</p>
+<p class="note">A plan, not a record: none of this has been done, and each duration is an expectation.</p>
 
-<p>A plan, not a record: none of this has been done, and each duration is an expectation.</p>
+<p class="step"><b>Days 1 to 3</b> Collect 300 public reports from sessions before 2019, spread across instruments. The automated reader used for this chapter could not open the report files, so this step is expected to start by hand in a browser.</p>
 
-<p>Days 1 to 3: collect 300 public reports from sessions before 2019, spread across instruments. The automated reader used for this chapter could not open the report files, so this step is expected to start by hand in a browser.</p>
+<p class="step"><b>Days 4 to 8</b> Have a model label each report as a success, a partial success or a failure, with the stated cause: the sample, the equipment, lost machine time, a signal too weak, or no effect found. A person checks 60 of the labels.</p>
 
-<p>Days 4 to 8: have a model label each report as a success, a partial success or a failure, with the stated cause: the sample, the equipment, lost machine time, a signal too weak, or no effect found. A person checks 60 of the labels.</p>
+<p class="step"><b>Days 9 to 11</b> Take the failures blamed on beam quality or weak signal. For each, write one line on whether a brighter, more coherent beam is expected to remove the cause, and check whether the team published the result later anyway.</p>
 
-<p>Days 9 to 11: take the failures blamed on beam quality or weak signal. For each, write one line on whether a brighter, more coherent beam is expected to remove the cause, and check whether the team published the result later anyway.</p>
+<p class="step"><b>Days 12 to 14</b> Publish the table of causes and the shortlist, without names. Offering the shortlist to the original teams or to the facility is the author’s decision.</p>
 
-<p>Days 12 to 14: publish the table of causes and the shortlist, without names. Offering the shortlist to the original teams or to the facility is the author’s decision.</p>
+<h2><span class="num">03</span>If it works</h2>
 
-<h2><span class="num">04</span>If it works</h2>
+<p class="win"><b>The shortlist.</b> Every item is expected to be a measurement that experts wanted, that a panel approved, and that was stopped by a limit that may no longer exist. If even a few hold up, it is a new way to generate experiments: from dated failures, not from gaps in the literature.</p>
 
-<p>The shortlist. Every item is expected to be a measurement that experts wanted, that a panel approved, and that was stopped by a limit that may no longer exist. If even a few hold up, it is a new way to generate experiments: from dated failures, not from gaps in the literature.</p>
+<p class="win"><b>The table. How often experiments fail, and why, is the feedback that AI planners lack, because the published literature records the successes.</b> A base rate drawn from thousands of real sessions is expected to do more for a model’s judgement of feasibility than more reading of papers. Other facilities collect similar reports.</p>
 
-<p>The table. How often experiments fail, and why, is the feedback that AI planners lack, because the published literature records the successes. A base rate drawn from thousands of real sessions is expected to do more for a model’s judgement of feasibility than more reading of papers. Other facilities collect similar reports.</p>
+<h2><span class="num">04</span>How it dies</h2>
 
-<h2><span class="num">05</span>How it dies</h2>
+<p class="kill nolead">The reports are written with the next round of machine time in mind, since review panels read them <button class="cite" data-c="esrfreports">ESRF reports page</button>. Failures are expected to be phrased gently and causes left vague.</p>
 
-<p class="punch">The cheapest way this dies: the reports never say why.</p>
+<p class="kill"><b>Beam quality may be a rare cause.</b> Samples and equipment may account for most failures, and no upgrade fixes those.</p>
 
-<p>The reports are written with the next round of machine time in mind, since review panels read them <button class="cite" data-c="esrfreports">ESRF reports page</button>. Failures are expected to be phrased gently and causes left vague.</p>
+<p class="kill"><b>The teams know.</b> Groups whose experiment failed for lack of brightness have had six years to try again. The shortlist may be a list of things already done.</p>
 
-<p>Beam quality may be a rare cause. Samples and equipment may account for most failures, and no upgrade fixes those.</p>
+<p class="kill"><b>Access. The reports are public by rule, but the automated reader failed twice this hour to open report files.</b> Bulk collection may need the facility’s help, and reports from the last three years are still under embargo.</p>
 
-<p>The teams know. Groups whose experiment failed for lack of brightness have had six years to try again. The shortlist may be a list of things already done.</p>
+<p class="kill nolead">Parsing. In the earlier study only about 4 percent of the proposals had every field its classifier needed <button class="cite" data-c="tan2026">Tan ’26</button>, a sign of how uneven the records are.</p>
 
-<p>Access. The reports are public by rule, but the automated reader failed twice this hour to open report files. Bulk collection may need the facility’s help, and reports from the last three years are still under embargo.</p>
+<p class="kill"><b>Judging whether an experiment is feasible now takes an instrument scientist.</b> A model’s one-line verdict is a lead, not a finding.</p>
 
-<p>Parsing. In the earlier study only about 4 percent of the proposals had every field its classifier needed <button class="cite" data-c="tan2026">Tan ’26</button>, a sign of how uneven the records are.</p>
-
-<p>Judging whether an experiment is feasible now takes an instrument scientist. A model’s one-line verdict is a lead, not a finding.</p>
-
-<p>Novelty rests on two searches, and the earlier study’s page was read only in part.</p>
+<p class="kill nolead">Novelty rests on two searches, and the earlier study’s page was read only in part.</p>
 
 <div class="openclaim">
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that an AI reader of facility experiment reports can produce a usable table of failure causes and a shortlist of experiments worth retrying after the 2020 rebuild is a conjecture: no report has been read in full. It is claim <span class="mono">I24-C</span> in the public ledger. That nobody has mined such reports for outcomes is claim <span class="mono">I24-N</span>, true only to our knowledge after two searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>
 </div>
 
-<h2><span class="num">06</span>What lost this hour</h2>
+<h2><span class="num">05</span>What lost this hour</h2>
 
-<p>Five candidates were sketched this hour, three of them about making AI better at research. This one cleared the sprint’s bar, with the lowest total that does. The others were dropped as follows.</p>
+<p class="note">Five candidates were sketched this hour, three of them about making AI better at research. This one cleared the sprint’s bar, with the lowest total that does. The others were dropped as follows.</p>
 
-<p>An audit of the leftover wiggles in published fits, read straight out of vector figures. About 15. Tools exist to judge residual plots automatically <button class="cite" data-c="licook2024">Li, Cook ’24</button> and to pull numbers out of vector figures with a check on their accuracy <button class="cite" data-c="sun2026">Sun ’26</button>. It lost because structure left over in a fit is usually a known imperfection, and telling the rare real one apart needs the authors.</p>
+<p class="lost"><b>An audit of the leftover wiggles in published fits, read straight out of vector figures.</b> About 15. Tools exist to judge residual plots automatically <button class="cite" data-c="licook2024">Li, Cook ’24</button> and to pull numbers out of vector figures with a check on their accuracy <button class="cite" data-c="sun2026">Sun ’26</button>. It lost because structure left over in a fit is usually a known imperfection, and telling the rare real one apart needs the authors.</p>
 
-<p>Bug fixes in research code that changed a published number, as an exam for AI code reviewers. Taken: a benchmark of 635 mismatches between papers and their code already exists <button class="cite" data-c="scicoqa2026">SciCoQA ’26</button>.</p>
+<p class="lost"><b>Bug fixes in research code that changed a published number, as an exam for AI code reviewers.</b> Taken: a benchmark of 635 mismatches between papers and their code already exists <button class="cite" data-c="scicoqa2026">SciCoQA ’26</button>.</p>
 
-<p>A science network made of the small smart telescopes many hobbyists now own. Taken: an occultation group has published a test report on one such telescope <button class="cite" data-c="weber2025">Weber ’25</button>.</p>
+<p class="lost"><b>A science network made of the small smart telescopes many hobbyists now own.</b> Taken: an occultation group has published a test report on one such telescope <button class="cite" data-c="weber2025">Weber ’25</button>.</p>
 
-<p>A fresh look for time structure in the public raw data of the 2015 Bell tests. Taken: statistical re-analyses of those data exist, one of them covering four of the experiments <button class="cite" data-c="bellanalysis2022">Bell re-analysis ’22</button>.</p>
+<p class="lost"><b>A fresh look for time structure in the public raw data of the 2015 Bell tests.</b> Taken: statistical re-analyses of those data exist, one of them covering four of the experiments <button class="cite" data-c="bellanalysis2022">Bell re-analysis ’22</button>.</p>
 
-<h2><span class="num">07</span>The fine print</h2>
-
-<p>Idea 24 of the 72-hour idea sprint, in ai for research, learning from experimental feedback; x-ray science, proposed Friday 18 December 2026, 10:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p>
-
-<p>The drafter scored this idea <b>upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I24-E</span> in the ledger, and the author has not signed them. Upside 4: a shortlist of approved experiments whose stated obstacle has been removed, and the first large table of why real experiments fail. Novelty 3: the same reports have been machine-read for topic; reading them for outcome was not found on two searches. Data speed 5: a first table from 300 reports is expected within days of collecting them, though collecting may have to start by hand. Solo fit 4: a laptop job, but judging what is feasible now needs an instrument scientist, and any retry needs machine time awarded to someone.</p>
-
-<p>Nothing is bought. Model usage and the author’s time.</p>
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 24 of the 72-hour idea sprint, in ai for research, learning from experimental feedback; x-ray science, proposed Friday 18 December 2026, 10:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I24-E</span> in the ledger, and the author has not signed them. Upside 4: a shortlist of approved experiments whose stated obstacle has been removed, and the first large table of why real experiments fail. Novelty 3: the same reports have been machine-read for topic; reading them for outcome was not found on two searches. Data speed 5: a first table from 300 reports is expected within days of collecting them, though collecting may have to start by hand. Solo fit 4: a laptop job, but judging what is feasible now needs an instrument scientist, and any retry needs machine time awarded to someone.</p><p>Nothing is bought. Model usage and the author’s time.</p></div></details>
 
 <p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
 <!--/slot:body-->
@@ -149,6 +133,27 @@ active: lineage.html
   .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
   .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
   footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
   /* MODERN-LOOK:END */
 
   .kicker:first-child{margin-top:34px}
@@ -157,6 +162,45 @@ active: lineage.html
   .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
   .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
   .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
   h2 + .punch{margin-top:12px}
   @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
 <!--/slot:head_extra-->
