@@ -24,7 +24,8 @@
   "The data are within reach. Old versions of an analysis package ship the yearly rate tables for 27 years between 1984 and 2011, with limiting magnitude, observer code and site code in every row [[metfnsdata]]. The organisation is reported to distribute its observations as files; seen as an excerpt [[imovmdbdocs]].",
   "The first look, run once by the AI drafter and checked by nobody: 185,410 count periods, 5,387 observers, 2,656 sites. The yearly median limit stayed between 5.7 and 6.1 in every year but 2002. Within a site, on moon-poor nights, the trend was +0.01 magnitudes per decade, with a 95 percent interval of −0.03 to +0.05. For one observer at one site it was +0.03, with an interval of −0.03 to +0.08. A later table for 2015 has a median of 6.0. Allowing for observers’ experience turned the within-site trend into a decline: −0.09 per decade on moon-poor nights (interval −0.14 to −0.05) and −0.17 on all nights (−0.22 to −0.12). Which model is right is the open question.",
   "Had 9.6 percent a year held through those 27 years, the sky would have brightened about twelvefold, which we expect would cut the naked-eye limit by several tenths of a magnitude per decade. The largest decline in any model here is 0.17. That is no contradiction of the study: it covers later years and the places where people live.",
-  "No use of these limiting magnitudes as a record of sky brightness was found in two searches, one of them extended. Published meteor analyses use the number as a filter, keeping observers who rated their sky at 5.5 or better; seen as an excerpt [[lmfilter2014]]."
+  "No use of these limiting magnitudes as a record of sky brightness was found in two searches, one of them extended. Published meteor analyses use the number as a filter, keeping observers who rated their sky at 5.5 or better; seen as an excerpt [[lmfilter2014]].",
+  "A second control passed. The Moon brightens the sky by an amount that can be computed, and tests fixed in advance, run by the AI drafter and unchecked, found the reported limit falling step by step with moonlight, by 0.40 magnitudes for each magnitude per square arcsecond of predicted brightening. At that response, the trend seen within one observer at one site, −0.020 magnitudes per decade (−0.077 to +0.027), corresponds to a sky brightening of about 0.5 percent a year, with a range from 0.6 percent a year darker to 1.8 percent a year brighter."
  ],
  "why_punch": "A 2023 study says the sky brightens 9.6 percent a year. Its record starts in 2011. This one starts in 1984, and its first 27 years show little change.",
  "experiment": [
@@ -202,6 +203,13 @@
    "OPEN-UNVERIFIED"
   ],
   [
+   "I49-D3",
+   "Moonlight control and conversion: within observer-at-site pairs the reported limit falls 0.395 mag per mag/arcsec2 of model-predicted moonlight (95 percent interval 0.375 to 0.417, assuming a 21.0 mag/arcsec2 dark sky); at that response the observer-at-site trend of -0.020 mag per decade (-0.077 to +0.027) corresponds to a sky brightness change of +0.47 percent a year (-0.63 to +1.81), with the uncertainty of the response not included",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-052-moonlight-test.py, printed output beside it), predictions written in the script first; the script was re-run once after a typo in its last print line, with identical numbers; not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
    "I49-X1",
    "Assumptions that the archive continues to 2025 in the same form and can be downloaded without restriction, and that a published visibility model links sky brightness to the naked-eye limit well enough for the test; and that a twelvefold brightening would cut the naked-eye limit by several tenths of a magnitude per decade",
    "EST",
@@ -265,5 +273,5 @@
    "OPEN-UNVERIFIED"
   ]
  ],
- "tried": "One first look at the 1984 to 2011 tables and one positive-control test have been run, each once, by the AI drafter; nobody has checked either. The test of the years after 2011 has not been run."
+ "tried": "One first look at the 1984 to 2011 tables, one positive-control test and one moonlight test have been run by the AI drafter; nobody has checked any of them. The test of the years after 2011 has not been run."
 }

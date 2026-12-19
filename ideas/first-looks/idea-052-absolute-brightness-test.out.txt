@@ -1,0 +1,17 @@
+count periods with place and time 185406
+Sun below -12 deg at mid-period: 99.6% of periods; below 0 deg: 100.0%
+== P4
+all pairs, g=0.426: mu_dark 20.95 (95% 20.85 to 21.05) mag/arcsec2; periods 173853, Moon-up periods 43506, observers 5328
+P4 (20.0 to 22.0): MET
+all pairs, g=0.3834: mu_dark 21.15 (95% 21.05 to 21.25) mag/arcsec2; periods 173853, Moon-up periods 43506, observers 5328
+== P5
+dark pairs (Moon-down median >= 6.3), g=0.426: mu_dark 21.50 (95% 21.30 to 21.70) mag/arcsec2; periods 45934, Moon-up periods 8554, observers 813
+middle pairs, g=0.426: mu_dark 21.05 (95% 20.90 to 21.20) mag/arcsec2; periods 71404, Moon-up periods 15110, observers 2159
+bright pairs (Moon-down median < 5.8), g=0.426: mu_dark 20.25 (95% 20.10 to 20.45) mag/arcsec2; periods 46974, Moon-up periods 10301, observers 2831
+dark minus bright, g=0.426: +1.25 (95% +1.00 to +1.55) mag/arcsec2
+P5 (at least +0.5, interval excludes zero): MET
+dark pairs (Moon-down median >= 6.3), g=0.3834: mu_dark 21.75 (95% 21.55 to 21.95) mag/arcsec2; periods 45934, Moon-up periods 8554, observers 813
+middle pairs, g=0.3834: mu_dark 21.30 (95% 21.15 to 21.45) mag/arcsec2; periods 71404, Moon-up periods 15110, observers 2159
+bright pairs (Moon-down median < 5.8), g=0.3834: mu_dark 20.50 (95% 20.30 to 20.65) mag/arcsec2; periods 46974, Moon-up periods 10301, observers 2831
+dark minus bright, g=0.3834: +1.25 (95% +1.00 to +1.55) mag/arcsec2
+Moon-down median limit by group: dark 6.49, middle 6.00, bright 5.50

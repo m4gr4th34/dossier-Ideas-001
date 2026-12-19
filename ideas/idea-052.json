@@ -1,0 +1,268 @@
+{
+ "n": 52,
+ "name": "The Moon as a standard lamp: reading the brightness of the night sky from naked-eye star counts",
+ "field": "Astronomy; light pollution; citizen science",
+ "slot": "Saturday 19 December 2026, 14:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 5,
+  "solo": 5
+ },
+ "tried": "Two tests with five predictions written down first, and one exploratory look with no prediction, were run by the AI drafter; all five predictions were met and nobody has checked any of it. The first script was run a second time after a typo stopped its last print line; no number changed. The comparison with instruments has not been run.",
+ "thesis": "The bet, partly tested: the Moon adds a known amount of light to the night sky, computable for any place, hour and direction. A person counting faint stars sees fewer of them under that light, and how fast the count falls depends on how bright their sky was to begin with. We conjecture that this turns old naked-eye reports into measurements of sky brightness in physical units, with no instrument and no calibration of any observer. In tests fixed in advance and run once by the AI drafter, unchecked, on 27 years of meteor observers’ reports, the limit fell with moonlight by the amount vision research predicts, and the response implied a moonless sky of 21.5 magnitudes per square arcsecond at the darkest sites and 20.25 at the brightest.",
+ "summary": "Meteor observers find the faintest star they can see by counting stars in set fields, several times a watch [[imolmtables]]. A published model gives the light the Moon adds to any patch of sky [[specsimks]]. An old software package ships 27 years of these reports [[metfnsdata]]. In tests fixed in advance, run once and unchecked, the reported limit fell by 0.40 magnitudes for each magnitude per square arcsecond of predicted moonlight, and the response put the darkest sites 1.25 magnitudes per square arcsecond darker than the brightest. We conjecture that the method is expected to give sky brightness histories in physical units back to 1984.",
+ "pitch": [
+  "Nobody measured the brightness of the night sky at most places before about 2005. But for forty years, meteor watchers have written down the faintest star they could see, every half hour, with the date, the time and the place.",
+  "Those reports are personal. One observer’s 6.2 is another’s 5.8, and nobody calibrated their eyes. That is why the record has never been used as a measurement.",
+  "The Moon fixes this. It adds a known amount of light to the sky. An observer under a dark sky loses many stars when it rises; an observer under a bright sky loses few, because their sky was bright already. The size of the loss gives the brightness of the moonless sky, and the observer’s personal offset drops out.",
+  "It was tested this hour. Five predictions were written down first. All five were met. Nobody has checked the result."
+ ],
+ "pitch_punch": "The Moon is a lamp of known brightness. Watch how a stargazer’s limit falls under it and you can read the brightness of their sky. Five predictions written first, five met.",
+ "why_now": [
+  "The data are in hand: 184,580 night-time count periods from 5,385 observers, 1984 to 2011, shipped inside an old software package [[metfnsdata]]. Observers are told to count stars in set fields at the start of a watch and every 30 to 45 minutes, and to record only their own value [[imolmtables]].",
+  "First test, run once by the AI drafter and unchecked. Within one observer at one site, the reported limit with a bright Moon up was 0.68 magnitudes lower than with the Moon down (interval 0.64 to 0.71). It fell step by step with the lit fraction of the Moon: 0.14, 0.29, 0.49 and 0.78 magnitudes across four bins.",
+  "The size is right. Against the brightening predicted by a published moonlight model, as coded in an open spectrograph simulator [[specsimks]], the limit fell 0.40 magnitudes per magnitude per square arcsecond (0.38 to 0.42) if the moonless sky is taken as 21.0. Published relations between sky brightness and the naked-eye limit have slopes of 0.38 and 0.43; those two formulas were seen only as search excerpts [[crumey2014]] [[nsbmethods2018]]. The measured slope moves from 0.32 to 0.49 as the assumed dark sky goes from 21.5 to 20.5.",
+  "Second test, also fixed first, run once and unchecked. With the slope fixed at the published values, the response curve gives the brightness of the moonless sky: 20.95 for all sites together. Sites whose observers report faint limits when the Moon is down came out at 21.50 (21.30 to 21.70), sites with bright limits at 20.25 (20.10 to 20.45). The difference, 1.25 (1.00 to 1.55), had to be at least 0.5 to pass.",
+  "One exploratory look, with no prediction. At 57 sites watched in both halves of the record, the Moon-inferred sky was 0.20 magnitudes per square arcsecond darker in 1998 to 2011 than in 1984 to 1997, with an interval from 0.05 brighter to 0.45 darker. That is no sign of brightening at these sites.",
+  "The question is live. By a research centre’s account of a 2023 study, naked-eye reports from 2011 to 2022 implied a sky brightening by about 9.6 percent a year [[kybapress]]. That rate multiplies sky brightness by 2.5 in a decade. The reports used here end in 2011 and come from sites that meteor observers chose, so they do not test that claim directly; the complete files, through 2025, would.",
+  "No use of moonlight to calibrate naked-eye star-count reports was found in one search."
+ ],
+ "why_punch": "Run this hour on 184,580 naked-eye reports: the limit falls 0.40 magnitudes per magnitude of moonlight, as vision research predicts, and dark sites come out 1.25 magnitudes darker than bright ones.",
+ "experiment": [
+  "Day 0: done this hour, unchecked. Two tests with five predictions written first, all met, and one exploratory look. Scripts and printed output are published with this page.",
+  "Days 1 to 4: check it against instruments. Compare the Moon-inferred brightness at each well-observed site with a published satellite-based atlas of sky brightness and with sky-meter readings where they exist. This is the test that can kill it.",
+  "Days 5 to 9: get the complete observer files through 2025 and rerun both tests unchanged. Then fit each well-observed site in five-year blocks.",
+  "Days 10 to 14: publish a table of sky brightness by site and period, with intervals, and try the method on a second naked-eye archive that includes moonlit nights."
+ ],
+ "exp_punch": "Already run: five predictions met, unchecked. Next, compare the Moon-inferred sky brightness with instruments at the same sites.",
+ "breakthrough": [
+  "Sky brightness in physical units at thousands of sites back to 1984, from records that already exist.",
+  "A way to calibrate any naked-eye archive without calibrating a single observer.",
+  "A direct test, on the complete files, of whether dark sites have brightened as fast as naked-eye reports from towns suggest."
+ ],
+ "risks": [
+  "No instrument has been compared. The inferred values are plausible, not confirmed.",
+  "Observers know when the Moon is up, and expectation could shape what they write. The one blind control, the solar cycle, gave only a weak response.",
+  "The slope is borrowed. The inferred brightness moves by 0.2 magnitudes per square arcsecond between the two published slopes, and the true response of these observers may differ from both.",
+  "The Moon model is one 1991 model with one assumed haze level, and the zenith is assumed where no viewing direction was recorded, which is 38 percent of periods.",
+  "Selection. People watch under a bright Moon mostly during major showers, and they face away from it.",
+  "Observers with bright limits may respond less to the Moon for reasons that are not the sky. The groups in the second test were defined from the same reports.",
+  "The tables are an old copy ending in 2011. The complete archive sits on a server not reached this hour.",
+  "One search cannot show that nobody has done this.",
+  "Everything was run by the AI drafter, in one session, and checked by nobody."
+ ],
+ "open": "that the fall of a naked-eye limit under computed moonlight gives the brightness of the moonless sky in physical units is a conjecture. Two tests were run once by the AI drafter and are unchecked: claims <span class=\"mono\">I52-D1</span> and <span class=\"mono\">I52-D2</span> in the public ledger, with an exploratory look as <span class=\"mono\">I52-D3</span>. No instrument has been compared. The conjecture is claim <span class=\"mono\">I52-C</span>. That nobody has used moonlight this way is claim <span class=\"mono\">I52-N</span>, true only to our knowledge after one search. <b>The first person to confirm or refute any of these gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the Moon-inferred brightness does not match a sky meter at the same site.",
+ "rejected": [
+  "Five candidates were sketched this hour, three of them about making AI better at research. This one, from astronomy, won on merit: its tests could be run within the hour and every prediction was met. The others were dropped as follows.",
+  "Date-stamped language models for leak-free backtests of research predictions. The second survivor. Such models exist, one for each year from 1999 to 2024, and were tested on stock returns, not on science [[chronogpt2025]]. It lost on feasibility: models this small are unlikely to judge research ideas. About 14 of 20.",
+  "Controls first: make an AI data analyst recover a known effect and return nothing on a placebo before its finding counts. Taken: one group screens analysis agents with perturbations that test whether they tell signal from noise [[sanitychecks2026]], and another has agents design falsification experiments for a hypothesis [[popper2025]].",
+  "A chess engine’s public patch tests as a corpus of ideas with clean pass-or-fail outcomes. Each patch is tested by a sequential statistical test and retries are capped at about four or five [[fishtestfaq]]. No prior use was found in one search. It lost on transfer: the outcomes are about one program’s playing strength.",
+  "Citizen Geiger counters as a cosmic-ray observatory. Taken: a classroom study found single counters too noisy to show the dips that follow solar storms [[geigeredu2007]], and a network of low-cost muon detectors already records them [[glowcost2026]]."
+ ],
+ "score_note": "Upside 4: if instruments confirm it, existing records become a sky-brightness history in physical units where none exists. Novelty 3: no such use of moonlight was found in one search, and 3 is the most one search can support. Data speed 5: tested within the hour. Solo fit 5: a laptop and public files. Total 17. The scores are the AI drafter’s judgment; the rubric gives no credit for a test that passed, and the upside does not depend on it.",
+ "cost": "A laptop. The complete observer files and a sky-brightness atlas are free to download. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 52: 9.6 percent a year for ten years multiplies sky brightness by about 2.5",
+   "expr": "1.096 ** 10",
+   "lo": 2.45,
+   "hi": 2.55
+  },
+  {
+   "label": "Idea 52: 70,448 of 184,580 night periods, about 38 percent, have no usable viewing direction",
+   "expr": "(184580 - 114132) / 184580 * 100",
+   "lo": 37.5,
+   "hi": 38.5
+  },
+  {
+   "label": "Idea 52: dark sites at 21.50 less bright sites at 20.25 is 1.25 magnitudes per square arcsecond",
+   "expr": "21.50 - 20.25",
+   "lo": 1.25,
+   "hi": 1.25
+  }
+ ],
+ "card_cites": [
+  "imolmtables",
+  "specsimks",
+  "metfnsdata"
+ ],
+ "cites": {
+  "imolmtables": {
+   "chip": "IMO star-count tables",
+   "who": "An international organisation of meteor observers (document undated)",
+   "what": "Instructions and tables for finding the limiting magnitude. Observers count the stars inside set fields and convert the count with a table, at the start of a watch and every 30 to 45 minutes, using at least two fields above 40 degrees elevation. The document says the value is specific to each observer and tells each person to record only their own. It does not mention the Moon.",
+   "src": "International Meteor Organization, ‘Determination of the limiting magnitude’, file LM_Tables.pdf",
+   "kind": "press",
+   "read": "page"
+  },
+  "specsimks": {
+   "chip": "moonlight model code",
+   "who": "Developers of an open simulator for a spectrograph survey (repository, read 19 December 2026)",
+   "what": "A function that codes the 1991 model of scattered moonlight by Krisciunas and Schaefer: the brightness the Moon adds to a patch of sky, from the Moon’s phase, its height, the height of the patch, the angle between them and the atmospheric extinction. The AI drafter read the function and used the same formula.",
+   "src": "desihub/specsim, file specsim/atmosphere.py, function krisciunas_schaefer, GitHub",
+   "kind": "repo",
+   "read": "page"
+  },
+  "metfnsdata": {
+   "chip": "MetFns tables",
+   "who": "The author of an R package for visual meteor data (2014 and 2018)",
+   "what": "Version 1.0 of the package ships yearly rate tables from the Visual Meteor Database for 27 years between 1984 and 2011, with 2003 absent; each row has an observer code, a site code, a date, a limiting magnitude and meteor counts. Version 3.2.2 ships one table for 2015. The tables were loaded and analysed once by the AI drafter.",
+   "src": "MetFns, ‘Analysis of Visual Meteor Data’, GitHub mirror cran/MetFns, tags 1.0 (27 September 2014) and 3.2.2 (13 October 2018)",
+   "kind": "repo",
+   "read": "page"
+  },
+  "kybapress": {
+   "chip": "GFZ press ’23",
+   "who": "A research centre’s press office (January 2023)",
+   "what": "A news item on a 2023 study in Science. It reports 51,351 naked-eye observations from 19,262 locations between 2011 and 2022, a rise in sky brightness of about 9.6 percent a year overall, 6.5 percent in Europe and 10.4 percent in North America, and satellite measurements at the same locations falling by 0.3 and 0.8 percent a year. Most participants were in North America and Europe.",
+   "src": "GFZ German Research Centre for Geosciences, news item on ‘Citizen scientists report global rapid reductions in the visibility of stars from 2011 to 2022’, Science (2023), doi:10.1126/science.abq7781",
+   "kind": "press",
+   "read": "page"
+  },
+  "crumey2014": {
+   "chip": "Crumey ’14",
+   "who": "Crumey (2014)",
+   "what": "A model of the faintest target a person can see against a background of any brightness, built on an empirical relation between contrast threshold and adaptation luminance, and reported as more accurate for point sources than the older formula used in light-pollution work. The abstract page was fetched. Its linear formula for the naked-eye limit, with a slope of 0.3834 per magnitude per square arcsecond, was seen only as a search excerpt of the body.",
+   "src": "‘Human contrast threshold and astronomical visibility’, Monthly Notices of the Royal Astronomical Society 442, 2600 (2014), arXiv:1405.4209",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "nsbmethods2018": {
+   "chip": "sky brightness methods ’17",
+   "who": "Authors not captured (2017 preprint)",
+   "what": "A review of ways to measure night sky brightness. It restates a relation between the naked-eye limit and sky brightness with a slope of 0.426 per magnitude per square arcsecond and a field factor, typically between 1.4 and 2.4, for the observer’s experience. Seen only as a search-engine excerpt.",
+   "src": "‘Measuring night sky brightness: methods and challenges’, arXiv:1709.09558",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "chronogpt2025": {
+   "chip": "ChronoGPT ’25",
+   "who": "He, Lv, Manela and Wu (2025)",
+   "what": "Two families of language models with one checkpoint for each year from 1999 to 2024, each trained only on text available by then, to remove lookahead in backtests. The application tested is predicting next-day stock returns from news headlines; the paper does not predict research outcomes.",
+   "src": "‘Chronologically Consistent Large Language Models’, arXiv:2502.21206",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "sanitychecks2026": {
+   "chip": "sanity checks ’26",
+   "who": "Authors not captured (2026)",
+   "what": "Proposes perturbation-based checks of whether an agentic data-science pipeline can tell signal from noise, validated on synthetic data with controlled signal strength. Seen only as a search-engine excerpt.",
+   "src": "‘Sanity Checks for Agentic Data Science’, Microsoft Research publication page (arXiv:2604.11003)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "popper2025": {
+   "chip": "POPPER ’25",
+   "who": "Huang, Jin, Li, Li, Candès and Leskovec (2025)",
+   "what": "An agentic framework that validates free-form hypotheses by designing and running a sequence of falsification experiments with control of the false-positive rate, demonstrated in six domains. Seen only as search-engine excerpts.",
+   "src": "‘Automated Hypothesis Validation with Agentic Sequential Falsifications’, arXiv:2502.09858",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "fishtestfaq": {
+   "chip": "fishtest FAQ",
+   "who": "Maintainers of a chess engine’s distributed testing framework (wiki, undated)",
+   "what": "Volunteers’ computers play games to test each proposed change to the engine; sequential probability ratio tests are by far the most common type, and four or five tries of a change is described as the limit. Seen only as a search-engine excerpt.",
+   "src": "official-stockfish/fishtest wiki, ‘Fishtest FAQ’, GitHub",
+   "kind": "repo",
+   "read": "excerpt"
+  },
+  "geigeredu2007": {
+   "chip": "Geiger classroom ’07",
+   "who": "Authors not captured (2007)",
+   "what": "Classroom cosmic-ray experiments with Geiger counters. Counter data taken during a dip in cosmic rays after solar activity were compared with two professional neutron stations, and the statistical errors were too large. Seen only as a search-engine excerpt.",
+   "src": "‘Educational cosmic ray experiments with Geiger counters’, arXiv:physics/0701015",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "glowcost2026": {
+   "chip": "gLOWCOST ’26",
+   "who": "A university group (conference poster, 2026)",
+   "what": "A network of more than 20 low-cost cosmic-ray muon detectors in 10 countries that recorded the dips after the geomagnetic storms of November 2025 and January 2026, with amplitudes from about 0.5 to 7 percent. Seen only as a search-engine excerpt.",
+   "src": "gLOWCOST muon detector network, poster abstract, cpaess.ucar.edu",
+   "kind": "press",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I52-C",
+   "Idea 52 conjecture: the fall of a naked-eye limiting magnitude under computed moonlight gives the brightness of the moonless sky in physical units, without calibrating any observer",
+   "EST",
+   "none against instruments; two tests on one archive run once by the AI drafter (I52-D1, I52-D2); proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I52-N",
+   "No use of moonlight to calibrate naked-eye star-count reports, or to infer dark-sky brightness from them, was found",
+   "NOVEL",
+   "prior-art web search 2026-12-19 (AI, 2 standard queries, 2 pages read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I52-E",
+   "Idea 52 scores: upside 4, novelty 3, data speed 5, solo fit 5; total 17",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I52-D1",
+   "First test, 184,580 night periods, 5,385 observers, within observer-at-site pairs: bright Moon up against Moon down -0.676 mag (95 percent interval -0.707 to -0.640), pass mark -0.30 met; by lit fraction with the Moon up -0.140, -0.294, -0.485, -0.784, step-by-step fall met; response to model-predicted moonlight 0.395 mag per mag/arcsec2 (0.375 to 0.417) for an assumed 21.0 dark sky, 0.323 at 21.5 and 0.490 at 20.5, 0.388 using only periods with a recorded field",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-052-moonlight-test.py, printed output beside it), with the predictions written in the script before it was run; not re-run or checked by any person; the script was run a second time after a typo stopped its last print line, with identical numbers",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I52-D2",
+   "Second test, response slope fixed at 0.426: Moon-inferred dark-sky brightness 20.95 mag/arcsec2 for all pairs (20.85 to 21.05), prediction of 20.0 to 22.0 met; pairs with Moon-down median limit 6.3 or fainter 21.50 (21.30 to 21.70), middle 21.05, below 5.8 20.25 (20.10 to 20.45); dark minus bright +1.25 (+1.00 to +1.55), pass mark +0.5 met; with slope 0.3834 the values are 21.15, 21.75, 21.30, 20.50 and the same difference",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-052-absolute-brightness-test.py, printed output beside it), with the predictions written in the script before it was run; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I52-D3",
+   "Exploratory look with no prediction: at 57 sites with at least 20 Moon-up periods in each era, Moon-inferred dark-sky brightness 20.80 for 1984 to 1997 and 21.00 for 1998 to 2011 (slope 0.426); later minus earlier +0.20 mag/arcsec2 (-0.05 to +0.45), positive meaning darker",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-052-two-era-look.py, printed output beside it); exploratory, no prediction written; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I52-X1",
+   "Assumptions in the tests: atmospheric extinction 0.25 mag per airmass everywhere; the viewing direction is the recorded field centre when given and higher than 20 degrees, else the zenith; the Moon model is used outside the site where it was calibrated; the published laboratory slope applies to these observers",
+   "EST",
+   "none; drafter's assumptions",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I52-N1",
+   "Sums only: 1.096 to the tenth power is 2.50; (184,580 - 114,132) / 184,580 is 38.2 percent; 21.50 - 20.25 is 1.25",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I52-S1",
+   "A model of visual contrast threshold, more accurate for point sources than the older formula (arXiv:1405.4209); language models with one checkpoint per year from 1999 to 2024, tested on stock returns (arXiv:2502.21206)",
+   "CITE",
+   "arXiv abstract pages fetched once by an automated reader (stored copies); no person opened them",
+   "VERIFIED"
+  ],
+  [
+   "I52-S2",
+   "Observers count stars in set fields every 30 to 45 minutes (IMO file LM_Tables.pdf); a coded version of the 1991 moonlight model (GitHub desihub/specsim); 27 years of visual meteor rate tables (GitHub mirror cran/MetFns); a research centre's account of a 2023 study reporting about 9.6 percent a year",
+   "REPORTED",
+   "document, source file and data tables each read once by an automated reader; the research centre's page was fetched earlier in this sprint; no person opened them",
+   "REPORTED"
+  ],
+  [
+   "I52-S3",
+   "Linear relations between naked-eye limit and sky brightness with slopes 0.3834 (body of arXiv:1405.4209) and 0.426 (arXiv:1709.09558); perturbation checks for analysis agents (Microsoft Research publication page, arXiv:2604.11003); agentic falsification (arXiv:2502.09858); a chess engine's testing FAQ (GitHub wiki); Geiger counters in class (arXiv:physics/0701015); a low-cost muon network (poster abstract)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

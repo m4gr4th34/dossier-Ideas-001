@@ -1,0 +1,9 @@
+count periods with place and time 185406
+Sun below -12 deg at mid-period: 99.6% of periods; below 0 deg: 100.0%
+sites kept 57 periods 40768 Moon-up periods 12099 observers 1390
+g=0.426 1984-1997: mu_dark 20.80 (95% 20.55 to 21.05); periods 16256, Moon-up 3823, Moon-down median limit 6.00
+g=0.426 1998-2011: mu_dark 21.00 (95% 20.80 to 21.25); periods 24512, Moon-up 8276, Moon-down median limit 6.00
+g=0.426 later minus earlier: +0.20 (95% -0.05 to +0.45) mag/arcsec2 (negative = brighter sky later)
+g=0.3834 1984-1997: mu_dark 21.05 (95% 20.80 to 21.30); periods 16256, Moon-up 3823, Moon-down median limit 6.00
+g=0.3834 1998-2011: mu_dark 21.25 (95% 21.05 to 21.50); periods 24512, Moon-up 8276, Moon-down median limit 6.00
+g=0.3834 later minus earlier: +0.20 (95% -0.03 to +0.48) mag/arcsec2 (negative = brighter sky later)

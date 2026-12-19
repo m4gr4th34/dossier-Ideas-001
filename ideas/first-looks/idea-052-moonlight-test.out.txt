@@ -1,0 +1,34 @@
+count periods with place and time 185406
+Sun below -12 deg at mid-period: 99.6% of periods; below 0 deg: 100.0%
+night periods 184580 with a usable recorded field centre 114132
+Moon down 130347 Moon up >10 deg 27662 of which more than half lit 20442
+raw medians: Moon down 6.00 ; bright Moon up 5.20
+== P1
+P1 | bright_moon_up: -0.676 (95% -0.707 to -0.640)
+P1 | periods 150789, observers 5140, pairs 10390
+P1 pass mark (<= -0.30 and interval excludes zero): MET
+== P2
+up_lit_0_25 periods 2335
+up_lit_25_50 periods 4885
+up_lit_50_75 periods 6412
+up_lit_75_100 periods 14030
+P2 | up_lit_0_25: -0.140 (95% -0.165 to -0.114)
+P2 | up_lit_25_50: -0.294 (95% -0.319 to -0.268)
+P2 | up_lit_50_75: -0.485 (95% -0.519 to -0.449)
+P2 | up_lit_75_100: -0.784 (95% -0.820 to -0.749)
+P2 | periods 158009, observers 5235, pairs 10630
+P2 step-by-step fall: MET
+== P3 gain
+predicted brightening, Moon-up periods: median 0.92, 90th percentile 2.19 mag/arcsec2
+P3 dark sky 21.0 | dmu: -0.395 (95% -0.417 to -0.375)
+P3 dark sky 21.0 | periods 184580, observers 5385, pairs 11044
+P3 dark sky 20.5 | dmu: -0.490 (95% -0.516 to -0.467)
+P3 dark sky 20.5 | periods 184580, observers 5385, pairs 11044
+P3 dark sky 21.5 | dmu: -0.323 (95% -0.340 to -0.311)
+P3 dark sky 21.5 | periods 184580, observers 5385, pairs 11044
+P3 only periods with a recorded field centre (or Moon down) | dmu: -0.388 (95% -0.411 to -0.363)
+P3 only periods with a recorded field centre (or Moon down) | periods 168375, observers 5099, pairs 10420
+gain 0.395 (0.375 to 0.417): photometer-like
+idea 49, observer at one site, all nights: -0.020 mag/decade -> sky brightness +0.47 % per year (from -0.63 to +1.81), gain uncertainty not included
+idea 49, observer at one site, moon-poor nights: +0.030 mag/decade -> sky brightness -0.70 % per year (from -1.85 to +0.70), gain uncertainty not included
+for scale: a sky brightening of 9.6 percent per year would lower the limit by 0.39 mag per decade at this gain

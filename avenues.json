@@ -72,6 +72,18 @@
    ]
   },
   {
+   "name": "Idea 52 · The Moon as a standard lamp",
+   "thesis": "The Moon is a lamp of known brightness. Watch how a stargazer’s limit falls under it and you can read the brightness of their sky. Five predictions written first, five met. Untested conjecture, scored 17 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "imolmtables",
+    "specsimks",
+    "metfnsdata"
+   ]
+  },
+  {
    "name": "Idea 1 · An AI physicist with real photons in the loop",
    "thesis": "The agent does not stop at a design. It is told what the photons did. Untested conjecture, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1367,6 +1379,30 @@
     "expr": "1 + 2",
     "lo": 3,
     "hi": 3
+   },
+   {
+    "label": "Idea 52 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20",
+    "expr": "4 + 3 + 5 + 5",
+    "lo": 17,
+    "hi": 17
+   },
+   {
+    "label": "Idea 52: 9.6 percent a year for ten years multiplies sky brightness by about 2.5",
+    "expr": "1.096 ** 10",
+    "lo": 2.45,
+    "hi": 2.55
+   },
+   {
+    "label": "Idea 52: 70,448 of 184,580 night periods, about 38 percent, have no usable viewing direction",
+    "expr": "(184580 - 114132) / 184580 * 100",
+    "lo": 37.5,
+    "hi": 38.5
+   },
+   {
+    "label": "Idea 52: dark sites at 21.50 less bright sites at 20.25 is 1.25 magnitudes per square arcsecond",
+    "expr": "21.50 - 20.25",
+    "lo": 1.25,
+    "hi": 1.25
    }
   ]
  }

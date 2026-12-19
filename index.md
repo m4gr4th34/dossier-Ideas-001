@@ -4,7 +4,7 @@ An Open Dossier · **Ideas-001**
 
 *Irfan Ali-Khan — Independent Researcher*
 
-**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50 and 51 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
+**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51 and 52 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
 
 ## Avenues
 
@@ -16,6 +16,7 @@ An Open Dossier · **Ideas-001**
 | Idea 19 · The scorekeeper | Every prediction that was later measured is a completed experiment on the method that made it. Nobody has collected the results. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | albright2006, dayabay2012, kronfeld2005 |
 | Idea 33 · The optics netlist | Every optics paper draws its experiment. No machine can read the drawing. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | uddin2025methods, omnisch2026 |
 | Idea 49 · How faint can you see | Meteor watchers have written down the faintest star they could see, at every watch, since 1984. Nobody has read it as a record of the sky. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | imoobs, kybapress, metfnsdata |
+| Idea 52 · The Moon as a standard lamp | The Moon is a lamp of known brightness. Watch how a stargazer’s limit falls under it and you can read the brightness of their sky. Five predictions written first, five met. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | imolmtables, specsimks, metfnsdata |
 | Idea 1 · An AI physicist with real photons in the loop | The agent does not stop at a design. It is told what the photons did. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | arlt2025, quandela2026, dalyac2026 |
 | Idea 5 · Graded by the sky | Ask the model what the sky will say, then ask the sky. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | sehwag2026, agarwal2025, gaiadr4 |
 | Idea 6 · Problems with a referee built in | Pick problems where being right can be checked by a machine, then let the machines try. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | chen2026, kanitschar2024 |
@@ -194,8 +195,12 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 51 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
 - [PASS] Idea 51: 813 of 3,648 indexed datasets have at least 1,000 rows, about 22 percent
 - [PASS] Idea 51: one first look and two pre-specified analyses make three analyses in hours 49 to 51
+- [PASS] Idea 52 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
+- [PASS] Idea 52: 9.6 percent a year for ten years multiplies sky brightness by about 2.5
+- [PASS] Idea 52: 70,448 of 184,580 night periods, about 38 percent, have no usable viewing direction
+- [PASS] Idea 52: dark sites at 21.50 less bright sites at 20.25 is 1.25 magnitudes per square arcsecond
 
-**TOTAL: 128 checks · 128 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 132 checks · 132 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -205,7 +210,7 @@ The earlier dossiers in this series were desk research: surveys, error budgets a
 
 So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.
 
-The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50 and 51 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
+The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51 and 52 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
 
 *An idea without a first measurement does not make the list.*
 
@@ -221,9 +226,9 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 51 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 52 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
-> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50 and 51 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
+> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51 and 52 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -735,6 +740,16 @@ In 48 hours this sprint tested nothing. Then it started from data it could reach
 
 A published discovery system chooses its own questions over datasets it is handed, and was evaluated on 21; it does not find its own data [AutoDiscovery ’25]. One public index lists 3,648 datasets that ship inside 104 software packages, with a median of 150 rows [Rdatasets index], and it does not list the 27 years of observer records this sprint found inside another package [MetFns tables]. We conjecture that an idea generator started from an index of reachable data is expected to turn out tested ideas at a rate the sprint’s first 48 hours never reached.
 
+### Idea 52 — The Moon as a standard lamp: reading the brightness of the night sky from naked-eye star counts
+
+The Moon is a lamp of known brightness. Watch how a stargazer’s limit falls under it and you can read the brightness of their sky. Five predictions written first, five met.
+
+`17 of 20 · cleared the bar · untested: claims I52-C, I52-N, I52-E · chapter idea-052.html`
+
+**The case in one paragraph, with sources**
+
+Meteor observers find the faintest star they can see by counting stars in set fields, several times a watch [IMO star-count tables]. A published model gives the light the Moon adds to any patch of sky [moonlight model code]. An old software package ships 27 years of these reports [MetFns tables]. In tests fixed in advance, run once and unchecked, the reported limit fell by 0.40 magnitudes for each magnitude per square arcsecond of predicted moonlight, and the response put the darkest sites 1.25 magnitudes per square arcsecond darker than the brightest. We conjecture that the method is expected to give sky brightness histories in physical units back to 1984.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -1032,3 +1047,7 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **AutoDiscovery ’25** — Agarwal, Majumder, Adamson, Chakravorty, Gavireddy, Parashar and colleagues (2025). A system for open-ended discovery that is given a collection of datasets and no research question, and chooses what to explore by how much a result shifts a language model’s beliefs. It was evaluated on 21 real-world datasets, all drawn from existing benchmarks; the agent does not find its own data. *‘AutoDiscovery: Open-ended Scientific Discovery via Bayesian Surprise’, arXiv:2507.00310*
 
 - **Rdatasets index** — The maintainer of a public collection of datasets from R packages (2026). An index file listing 3,648 datasets from 104 R packages, with rows and columns for each: 813 have at least 1,000 rows, 187 at least 10,000 and 24 at least 100,000; the median is 150 rows. The package holding the meteor observers’ tables is not listed. The file was loaded and counted once by the AI drafter. *Rdatasets, file datasets.csv, GitHub repository vincentarelbundock/Rdatasets, commit 1dcc2bf (read 19 December 2026)*
+
+- **IMO star-count tables** — An international organisation of meteor observers (document undated). Instructions and tables for finding the limiting magnitude. Observers count the stars inside set fields and convert the count with a table, at the start of a watch and every 30 to 45 minutes, using at least two fields above 40 degrees elevation. The document says the value is specific to each observer and tells each person to record only their own. It does not mention the Moon. *International Meteor Organization, ‘Determination of the limiting magnitude’, file LM_Tables.pdf*
+
+- **moonlight model code** — Developers of an open simulator for a spectrograph survey (repository, read 19 December 2026). A function that codes the 1991 model of scattered moonlight by Krisciunas and Schaefer: the brightness the Moon adds to a patch of sky, from the Moon’s phase, its height, the height of the patch, the angle between them and the atmospheric extinction. The AI drafter read the function and used the same formula. *desihub/specsim, file specsim/atmosphere.py, function krisciunas_schaefer, GitHub*
