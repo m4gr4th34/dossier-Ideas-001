@@ -1,0 +1,272 @@
+{
+ "n": 47,
+ "name": "Taken for granted: the constants in an instrument’s code as a list of hidden sensors",
+ "field": "AI for research; idea generation from instrument software",
+ "slot": "Saturday 19 December 2026, 09:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 5,
+  "solo": 4
+ },
+ "thesis": "The bet, untested: when an instrument’s software needs a quantity it cannot measure, somebody types in a constant: a standard atmosphere, a typical haze, a nominal temperature. Nature does not hold that quantity still, so its changes end up in a residual or a fitted offset. We conjecture that an AI system reading open-source instrument pipelines for such constants, naming what absorbs the variation, checking the arithmetic and searching for prior use, is expected to turn up measurements nobody has taken, and that most of what it lists is expected to be already used or too small to see.",
+ "summary": "Three public pipelines read this hour each hard-code a quantity that varies: a positioning library fixes sea-level temperature at 15 degrees [[rtklibcode]], a radar toolkit bends its beam through a standard atmosphere [[pyartcode]], and a meteor-camera pipeline gives the haze a fixed value [[rmscode]]. The atmospheric delay in satellite positioning became a water-vapour measurement in 1992 [[bevis1992]]. We conjecture that an AI system reading code for such stand-ins is expected to find hidden sensors that nobody has named.",
+ "pitch": [
+  "Software cannot leave a blank. Where an instrument needs a number it has no way to measure, somebody types one in.",
+  "A positioning library assumes 15 degrees at sea level. A weather-radar toolkit bends its beam through a standard atmosphere. A meteor-camera pipeline gives every station the same haze for its height. All three are in public code today.",
+  "The real quantity moves, and the difference has to go somewhere: into a residual, a fitted offset, a calibration term. Whatever soaks it up is a sensor nobody named.",
+  "By published accounts it has paid before. The delay the atmosphere adds to satellite positioning signals became a way to measure water vapour, and the drift of radar echoes from fixed targets became a map of near-surface humidity.",
+  "The idea is to look on purpose. An AI system reads the code of fifty open pipelines, lists every constant that stands in for something that varies, and asks four questions of each: what absorbs the variation, is that output kept, is the effect big enough to see, and has anyone used it."
+ ],
+ "pitch_punch": "Every instrument’s code is full of numbers somebody typed in because they could not be measured. Each one is a sensor nobody named.",
+ "why_now": [
+  "Three pipelines were read this hour and all three had one. A satellite-positioning library sets sea-level temperature to 15 degrees and pressure to 1013.25 hectopascals in its troposphere model [[rtklibcode]]. A weather-radar toolkit uses an effective Earth radius of four-thirds of 6,371 kilometres, about 8,495 kilometres, which it calls its standard-atmosphere model [[pyartcode]]. A meteor-station pipeline sets the aerosol loss from station height alone [[rmscode]]. Read, not run.",
+  "Two of the three point at famous cases, which is the sanity check. A 1992 paper turned the delay that water vapour adds to satellite positioning signals into a measurement of the water vapour overhead [[bevis1992]]. A 1997 method, seen here only through a later paper’s account, uses weather radars and fixed ground targets to measure the refractivity of near-surface air [[fengfabry]].",
+  "The third produced a candidate within the hour: that a meteor network’s calibration offset is expected to track night-time haze. That candidate is untested.",
+  "Nobody was found doing the reading. The nearest work extracts the assumptions a language model makes when it writes new code from a vague prompt [[assumptionminer2026]]. Another, seen as an excerpt, asks whether models can rebuild astronomy software and reports that they miss the tacit knowledge needed for calibration [[astrocode2026]]. No system that mines existing instrument code for physical stand-ins was found in one search."
+ ],
+ "why_punch": "Three open pipelines read in an hour, three hard-coded atmospheres. Two are famous hidden sensors. One was new to us.",
+ "experiment": [
+  "Days 1 to 3: choose 50 open-source instrument pipelines across at least eight fields, among them positioning, radar, lidar, seismology, astronomy, oceanography, air quality and spectroscopy. The AI system lists every constant that stands for a quantity that varies in nature, with file and line. Unit conversions and true constants are excluded by a written rule.",
+  "Days 4 to 6: for each entry it names what absorbs the variation (a residual, a fitted term, or nothing), whether that output is archived and public, how large the natural variation is against the instrument’s noise, and whether the use already exists. The scoring rules are written down first.",
+  "Days 7 to 9: the backtest. Assemble at least fifteen past cases where a modelled or assumed term became a measurement, and ask whether the system flags the matching lines of code. Report the recall, and say plainly that models may know the answers.",
+  "Days 10 to 14: take the five best new entries and make a first look at public data for each. Publish the whole table, hits and misses, with the reader’s precision on a hand-checked sample of 200 entries, enough to pin it to within about 7 percentage points."
+ ],
+ "exp_punch": "Read 50 open pipelines, list every constant that stands for something that varies, and count how many known cases it re-finds and how many new ones survive the arithmetic.",
+ "breakthrough": [
+  "A standing source of ideas that arrive with their data: each surviving entry points at an output the instrument already produces.",
+  "A map of what each field’s software takes for granted, which is also a map of its hidden systematic errors.",
+  "A reading that any AI system can repeat on new code as it is published."
+ ],
+ "risks": [
+  "The constants may be fine. Most are there because the variation is too small to matter, and the authors knew it. The yield of real candidates may be close to zero.",
+  "The variation may go nowhere useful. If no fitted term or archived residual absorbs it, there is nothing to read. In the one fresh case, the offsets appear to be published only as plots.",
+  "The reader may drown in trivia. Code is full of numbers, and telling a stand-in for a varying quantity from a unit conversion takes physical judgment. Its precision is unmeasured.",
+  "The backtest is contaminated. The famous cases are in every model’s training, so re-finding them proves little; only new entries that survive a first look at data count.",
+  "It is a sibling of an earlier idea in this sprint, which reads the nuisance lists that instrument staff write down. This one reads what the software assumes without comment. The two may turn up the same things.",
+  "Experts may have mined their own fields already. Geodesy and radar meteorology did. The open question is the fields that did not.",
+  "One search cannot show that nobody is doing this."
+ ],
+ "open": "that an AI system reading open-source instrument pipelines for hard-coded stand-ins is expected to turn up measurements nobody has taken, with at least one surviving a first look at public data, is a conjecture: three pipelines were read by hand this hour and nothing else has been run. It is claim <span class=\"mono\">I47-C</span> in the public ledger. That no system mines existing instrument software for physical stand-ins as candidate measurements is claim <span class=\"mono\">I47-N</span>, true only to our knowledge after one standard search. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the constants are constant enough, and the reader returns a long list of effects too small to see.",
+ "rejected": [
+  "Five candidates were sketched this hour, three of them about making AI better at research. The winner is one of the three; the others were dropped as follows.",
+  "Pollen rings: sky-watchers’ photographs of coloured rings around the sun as a record of airborne pollen, with a cheap camera to follow. The second survivor. The optics are documented: one page measures a first ring 3.4 degrees across from pine pollen and an effective grain diameter of 35 micrometres [[atopticspollen]]. No comparison of ring reports with pollen counts was found in one extended search. It is out of season until spring and access to the reports was not checked. About 15 of 20.",
+  "Weigh a tree with a webcam: sway frequency from video as a measure of water stress and intercepted snow. Taken: published work already extracts sway frequency from short videos to within 0.03 hertz of accelerometers [[ammatelli2025]].",
+  "A measured recall for prior-art searches: run independent searchers and use their overlap to estimate what all of them missed. Taken as a method: capture and recapture has been used on literature searches since 1996 [[capturerecapture1996]] and has been applied to AI agents [[recallagents]]. A hygiene tool, upside 3.",
+  "An index of unexplained features: mine papers for sentences that admit something is not understood and cluster them across papers. Taken in biomedicine, where statements of what is unknown have been extracted with language models [[knowledgegaps2025]]."
+ ],
+ "score_note": "Upside 4: a working reader would be a standing source of ideas that come with data, which is what the sprint is for; it is a method, and its worth is the ideas it yields. Novelty 3: that one field’s correction is another field’s signal is old, and this is a sibling of an earlier idea in the sprint; reading code for it was not found. A reader who counts the sibling as a repeat would give 2. Data speed 5: the code is public, and three pipelines were read within the hour. Solo fit 4: a laptop and an AI coding assistant are enough; judging each entry’s physics across many fields is the hard part.",
+ "cost": "A laptop and public code. Paid access to an AI coding assistant, not priced.",
+ "numeric": [
+  {
+   "label": "Idea 47: four-thirds of an Earth radius of 6,371 km is about 8,495 km",
+   "expr": "6371 * 4 / 3",
+   "lo": 8494,
+   "hi": 8495
+  },
+  {
+   "label": "Idea 47: a hand-checked sample of 200 pins a proportion to within about 7 percentage points at worst",
+   "expr": "1.96 * sqrt(0.5 * 0.5 / 200) * 100",
+   "lo": 6.9,
+   "hi": 7.0
+  }
+ ],
+ "card_cites": [
+  "rtklibcode",
+  "pyartcode",
+  "rmscode",
+  "bevis1992"
+ ],
+ "cites": {
+  "rtklibcode": {
+   "chip": "RTKLIB code",
+   "who": "The author of an open-source satellite-positioning library (2018)",
+   "what": "The library’s source. Its troposphere model sets the sea-level temperature to a constant 15.0 degrees, computes pressure from 1013.25 hectopascals and height, and takes relative humidity as an input; a set of fallback ionosphere parameters is dated 1 January 2004. The code was read, not run.",
+   "src": "RTKLIB repository on GitHub, tomojitakasu/RTKLIB, file src/rtkcmn.c, commit 71db0ff (30 January 2018)",
+   "kind": "repo",
+   "read": "page"
+  },
+  "pyartcode": {
+   "chip": "Py-ART code",
+   "who": "Contributors to an open-source weather-radar toolkit (2026)",
+   "what": "The toolkit’s source. Its routine that converts antenna coordinates to positions uses an effective Earth radius of four-thirds of 6,371 kilometres, described in the code as the standard-atmosphere model. The code was read, not run.",
+   "src": "Py-ART repository on GitHub, ARM-DOE/pyart, file pyart/core/transforms.py, commit 5b664b2 (18 December 2026)",
+   "kind": "repo",
+   "read": "page"
+  },
+  "rmscode": {
+   "chip": "RMS code",
+   "who": "Contributors to the open-source meteor station software (2026)",
+   "what": "The station software’s source. Its extinction routine computes a loss per unit air mass from fixed Rayleigh, aerosol and ozone terms, the aerosol term depending on station height alone, multiplied by one scale factor whose default is 0.6. Its nightly recalibration fits a photometric offset for each image and saves a plot of the offset against time. The code was read, not run.",
+   "src": "RMS repository on GitHub, CroatianMeteorNetwork/RMS, commit 59b74fc (8 September 2026)",
+   "kind": "repo",
+   "read": "page"
+  },
+  "bevis1992": {
+   "chip": "Bevis ’92",
+   "who": "Bevis, Businger, Herring, Rocken, Anthes and Ware (1992)",
+   "what": "Presents an approach to sensing atmospheric water vapour with satellite positioning signals. The delay that water vapour adds is expressed as a time-varying zenith wet delay, retrieved by filtering the positioning data, and converted with surface temperature and pressure into the water vapour overhead.",
+   "src": "‘GPS meteorology: remote sensing of atmospheric water vapor using the Global Positioning System’, Journal of Geophysical Research 97 (D14), 15787 (1992), doi:10.1029/92JD01517",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "fengfabry": {
+   "chip": "Feng and Fabry",
+   "who": "Feng and Fabry (year not captured)",
+   "what": "A later paper on improving the method. Its introduction says a 1997 paper proposed measuring the refractivity of near-surface air with weather radars and fixed ground targets, giving insight into small-scale humidity variations near the ground. Seen only as a search-engine excerpt.",
+   "src": "‘Improving Radar Refractivity Retrieval by Considering the Change in the Refractivity Profile and the Varying Altitudes of Ground Targets’, repository copy, McGill University",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "assumptionminer2026": {
+   "chip": "AssumptionMiner ’26",
+   "who": "Wu (2026)",
+   "what": "A framework that makes explicit the design choices a language model makes when it writes code from an ambiguous prompt, with a benchmark of 180 tasks and 676 annotated assumptions. It concerns code the model generates, not existing instrument software.",
+   "src": "‘AssumptionMiner: Extracting, Tracing, and Revising Implicit Assumptions in LLM Code Generation’, arXiv:2607.22898",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "astrocode2026": {
+   "chip": "astronomy code study ’26",
+   "who": "Authors not captured (2026)",
+   "what": "A pilot study in astronomy. The excerpt says public software may rely on hidden assumptions, and that language models recover core methods easily and fail to infer the tacit expert knowledge needed for strict calibration. Seen only as a search-engine excerpt; one attempt to fetch the page failed.",
+   "src": "arXiv:2605.11154 (title not captured)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "atopticspollen": {
+   "chip": "pollen corona page",
+   "who": "An atmospheric-optics reference site (page undated)",
+   "what": "Describes a corona around the sun caused by pine pollen: several rings because the grains are all about one size, slightly elongated because the grains are not spherical. The first red ring measured 3.4 degrees across from camera and lens data, and a scattering simulation gave an effective grain diameter of 35 micrometres.",
+   "src": "Atmospheric Optics, ‘Pollen Corona’",
+   "kind": "press",
+   "read": "page"
+  },
+  "ammatelli2025": {
+   "chip": "Ammatelli ’25",
+   "who": "Ammatelli, Gutmann, Bush, Barnard, Ciruzzi, Loheide, Raleigh and Lundquist (2025)",
+   "what": "Tests video-processing methods for measuring the sway frequency of trees. For videos of 30 to 60 seconds the methods reproduced accelerometer sway frequencies to within 0.03 hertz. Seen only as a search-engine excerpt.",
+   "src": "‘Measuring tree sway frequency with videos for ecohydrologic applications: Assessing the efficacy of Eulerian processing algorithms’, Agricultural and Forest Meteorology (2025), doi:10.1016/j.agrformet.2025.110751",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "capturerecapture1996": {
+   "chip": "capture-recapture ’96",
+   "who": "Authors not captured (1996)",
+   "what": "Applies the capture and recapture technique from wildlife censuses to two overlapping literature searches, and estimates the number of articles that both missed. Seen only as a search-engine excerpt.",
+   "src": "‘Use of the capture-recapture technique to evaluate the completeness of systematic literature searches’, BMJ 313, 342 (1996)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "recallagents": {
+   "chip": "agent recall article",
+   "who": "A data-science magazine article (date not captured; page not opened)",
+   "what": "Describes estimating the recall of AI agents with capture and recapture, tested on 294 contracts, landing within 2 points of true recall for most agents with a 10 percent hand audit. Seen only as a search-engine excerpt.",
+   "src": "‘How to Estimate the Recall of AI Agents with Capture-Recapture’, Towards Data Science",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "knowledgegaps2025": {
+   "chip": "knowledge gaps ’25",
+   "who": "Authors not captured (2025)",
+   "what": "Investigates how well language models identify research knowledge gaps in biomedical literature, with two experiments on almost 1,500 documents. Seen only as a search-engine excerpt.",
+   "src": "arXiv:2510.25055 (title not captured)",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I47-C",
+   "Idea 47 conjecture: an AI system reading open-source instrument pipelines for hard-coded stand-ins turns up measurements nobody has taken, with at least one surviving a first look at public data",
+   "EST",
+   "none; untested proposal drafted by AI; three pipelines were read by hand, nothing else run",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I47-N",
+   "No system that mines existing instrument software for hard-coded physical stand-ins as candidate measurements was found",
+   "NOVEL",
+   "prior-art web search 2026-12-19 (AI, 1 standard query, 1 page read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I47-E",
+   "Idea 47 scores: upside 4, novelty 3, data speed 5, solo fit 4; total 16, clears the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I47-X1",
+   "Assumptions that open instrument pipelines exist in enough fields for a sample of 50, and that the three stand-ins read this hour are typical of what such code contains",
+   "EST",
+   "none; the AI drafter's expectation from three hand-picked repositories",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I47-N1",
+   "Sums only: 6,371 x 4 / 3 is 8,495; 1.96 x sqrt(0.25 / 200) is 6.9 percentage points",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I47-S1",
+   "A satellite-positioning library sets sea-level temperature to 15.0 degrees and pressure from 1013.25 hectopascals in its troposphere model (RTKLIB repository, src/rtkcmn.c, commit 71db0ff)",
+   "REPORTED",
+   "source file read once by an automated reader from a clone of the public repository; code not run; no person opened it",
+   "REPORTED"
+  ],
+  [
+   "I47-S2",
+   "A weather-radar toolkit uses an effective Earth radius of four-thirds of 6,371 km as its standard-atmosphere model (Py-ART repository, pyart/core/transforms.py, commit 5b664b2)",
+   "REPORTED",
+   "source file read once by an automated reader from a clone of the public repository; code not run; no person opened it",
+   "REPORTED"
+  ],
+  [
+   "I47-S3",
+   "A meteor-station pipeline sets its aerosol extinction term from station height alone, with one scale factor (RMS repository, commit 59b74fc)",
+   "REPORTED",
+   "source files read once by an automated reader from a clone of the public repository; code not run; no person opened it",
+   "REPORTED"
+  ],
+  [
+   "I47-S4",
+   "The delay water vapour adds to satellite positioning signals is retrieved as a zenith wet delay and converted into integrated water vapour (J. Geophys. Res. 97, 15787, 1992)",
+   "CITE",
+   "institutional abstract page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I47-S5",
+   "A framework extracts the implicit assumptions in code a language model generates, with 180 tasks and 676 annotated assumptions (arXiv:2607.22898)",
+   "CITE",
+   "arXiv page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I47-S6",
+   "A 1997 method measures near-surface refractivity with weather radars and fixed ground targets (as described by Feng and Fabry); public astronomy software may rely on hidden assumptions that language models fail to infer (arXiv:2605.11154)",
+   "CITE",
+   "search-engine excerpts only; pages not opened; one fetch of arXiv:2605.11154 failed",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I47-S7",
+   "A pine-pollen corona with a first red ring 3.4 degrees across and an effective grain diameter of 35 micrometres (Atmospheric Optics site)",
+   "REPORTED",
+   "enthusiast reference page fetched once by an automated reader (stored copy); no person opened it",
+   "REPORTED"
+  ],
+  [
+   "I47-S8",
+   "Prior art for rejected candidates: tree sway frequency from video to within 0.03 Hz (doi:10.1016/j.agrformet.2025.110751); capture and recapture for literature searches (BMJ 313, 342) and for AI agents (magazine article); knowledge gaps extracted from biomedical papers (arXiv:2510.25055)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

@@ -1,0 +1,282 @@
+<!--edition
+eyebrow: An Open Dossier · <b>Ideas-001</b> · Idea 47
+title: Taken for granted: the constants in an instrument’s code as a list of hidden sensors
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<div class="kicker teal">IDEA 47 · AI FOR RESEARCH; IDEA GENERATION FROM INSTRUMENT SOFTWARE</div>
+
+<p class="punch">Every instrument’s code is full of numbers somebody typed in because they could not be measured. Each one is a sensor nobody named.</p>
+
+<p class="scores"><span class="mono"><b>16</b> of 20</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>4</b> solo fit</span> <span class="mono pill ok">cleared the bar</span></p>
+
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> Three open pipelines read in an hour, three hard-coded atmospheres. Two are famous hidden sensors. One was new to us.</p><p class="glance g-test"><b>First test</b> Read 50 open pipelines, list every constant that stands for something that varies, and count how many known cases it re-finds and how many new ones survive the arithmetic.</p><p class="glance g-kill"><b>How it dies</b> The constants are constant enough, and the reader returns a long list of effects too small to see.</p></div>
+
+<p class="abstract"><b>The bet · untested.</b> When an instrument’s software needs a quantity it cannot measure, somebody types in a constant: a standard atmosphere, a typical haze, a nominal temperature. Nature does not hold that quantity still, so its changes end up in a residual or a fitted offset. We conjecture that an AI system reading open-source instrument pipelines for such constants, naming what absorbs the variation, checking the arithmetic and searching for prior use, is expected to turn up measurements nobody has taken, and that most of what it lists is expected to be already used or too small to see. <b>Nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author.</p>
+
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>Software cannot leave a blank. Where an instrument needs a number it has no way to measure, somebody types one in.</p><p>A positioning library assumes 15 degrees at sea level. A weather-radar toolkit bends its beam through a standard atmosphere. A meteor-camera pipeline gives every station the same haze for its height. All three are in public code today.</p><p>The real quantity moves, and the difference has to go somewhere: into a residual, a fitted offset, a calibration term. Whatever soaks it up is a sensor nobody named.</p><p>By published accounts it has paid before. The delay the atmosphere adds to satellite positioning signals became a way to measure water vapour, and the drift of radar echoes from fixed targets became a map of near-surface humidity.</p><p>The idea is to look on purpose. An AI system reads the code of fifty open pipelines, lists every constant that stands in for something that varies, and asks four questions of each: what absorbs the variation, is that output kept, is the effect big enough to see, and has anyone used it.</p></div></details>
+
+<h2><span class="num">01</span>Why now</h2>
+
+<p class="fact"><b>Three pipelines were read this hour and all three had one.</b> A satellite-positioning library sets sea-level temperature to 15 degrees and pressure to 1013.25 hectopascals in its troposphere model <button class="cite" data-c="rtklibcode">RTKLIB code</button>. A weather-radar toolkit uses an effective Earth radius of four-thirds of 6,371 kilometres, about 8,495 kilometres, which it calls its standard-atmosphere model <button class="cite" data-c="pyartcode">Py-ART code</button>. A meteor-station pipeline sets the aerosol loss from station height alone <button class="cite" data-c="rmscode">RMS code</button>. Read, not run.</p>
+
+<p class="fact"><b>Two of the three point at famous cases, which is the sanity check.</b> A 1992 paper turned the delay that water vapour adds to satellite positioning signals into a measurement of the water vapour overhead <button class="cite" data-c="bevis1992">Bevis ’92</button>. A 1997 method, seen here only through a later paper’s account, uses weather radars and fixed ground targets to measure the refractivity of near-surface air <button class="cite" data-c="fengfabry">Feng and Fabry</button>.</p>
+
+<p class="fact"><b>The third produced a candidate within the hour: that a meteor network’s calibration offset is expected to track night-time haze.</b> That candidate is untested.</p>
+
+<p class="fact"><b>Nobody was found doing the reading.</b> The nearest work extracts the assumptions a language model makes when it writes new code from a vague prompt <button class="cite" data-c="assumptionminer2026">AssumptionMiner ’26</button>. Another, seen as an excerpt, asks whether models can rebuild astronomy software and reports that they miss the tacit knowledge needed for calibration <button class="cite" data-c="astrocode2026">astronomy code study ’26</button>. No system that mines existing instrument code for physical stand-ins was found in one search.</p>
+
+<h2><span class="num">02</span>The first two weeks</h2>
+
+<p class="note">A plan, not a record: none of this has been done, and each duration is an expectation.</p>
+
+<p class="step"><b>Days 1 to 3</b> Choose 50 open-source instrument pipelines across at least eight fields, among them positioning, radar, lidar, seismology, astronomy, oceanography, air quality and spectroscopy. The AI system lists every constant that stands for a quantity that varies in nature, with file and line. Unit conversions and true constants are excluded by a written rule.</p>
+
+<p class="step"><b>Days 4 to 6</b> For each entry it names what absorbs the variation (a residual, a fitted term, or nothing), whether that output is archived and public, how large the natural variation is against the instrument’s noise, and whether the use already exists. The scoring rules are written down first.</p>
+
+<p class="step"><b>Days 7 to 9</b> The backtest. Assemble at least fifteen past cases where a modelled or assumed term became a measurement, and ask whether the system flags the matching lines of code. Report the recall, and say plainly that models may know the answers.</p>
+
+<p class="step"><b>Days 10 to 14</b> Take the five best new entries and make a first look at public data for each. Publish the whole table, hits and misses, with the reader’s precision on a hand-checked sample of 200 entries, enough to pin it to within about 7 percentage points.</p>
+
+<h2><span class="num">03</span>If it works</h2>
+
+<p class="win"><b>A standing source of ideas that arrive with their data.</b> Each surviving entry points at an output the instrument already produces.</p>
+
+<p class="win nolead">A map of what each field’s software takes for granted, which is also a map of its hidden systematic errors.</p>
+
+<p class="win nolead">A reading that any AI system can repeat on new code as it is published.</p>
+
+<h2><span class="num">04</span>How it dies</h2>
+
+<p class="kill"><b>The constants may be fine.</b> Most are there because the variation is too small to matter, and the authors knew it. The yield of real candidates may be close to zero.</p>
+
+<p class="kill"><b>The variation may go nowhere useful.</b> If no fitted term or archived residual absorbs it, there is nothing to read. In the one fresh case, the offsets appear to be published only as plots.</p>
+
+<p class="kill"><b>The reader may drown in trivia.</b> Code is full of numbers, and telling a stand-in for a varying quantity from a unit conversion takes physical judgment. Its precision is unmeasured.</p>
+
+<p class="kill"><b>The backtest is contaminated.</b> The famous cases are in every model’s training, so re-finding them proves little; only new entries that survive a first look at data count.</p>
+
+<p class="kill"><b>It is a sibling of an earlier idea in this sprint, which reads the nuisance lists that instrument staff write down.</b> This one reads what the software assumes without comment. The two may turn up the same things.</p>
+
+<p class="kill"><b>Experts may have mined their own fields already.</b> Geodesy and radar meteorology did. The open question is the fields that did not.</p>
+
+<p class="kill nolead">One search cannot show that nobody is doing this.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that an AI system reading open-source instrument pipelines for hard-coded stand-ins is expected to turn up measurements nobody has taken, with at least one surviving a first look at public data, is a conjecture: three pipelines were read by hand this hour and nothing else has been run. It is claim <span class="mono">I47-C</span> in the public ledger. That no system mines existing instrument software for physical stand-ins as candidate measurements is claim <span class="mono">I47-N</span>, true only to our knowledge after one standard search. <b>The first person to confirm or refute either gets named credit in the next version.</b>
+</div>
+
+<h2><span class="num">05</span>What lost this hour</h2>
+
+<p class="note">Five candidates were sketched this hour, three of them about making AI better at research. The winner is one of the three; the others were dropped as follows.</p>
+
+<p class="lost"><b>Pollen rings: sky-watchers’ photographs of coloured rings around the sun as a record of airborne pollen, with a cheap camera to follow.</b> The second survivor. The optics are documented: one page measures a first ring 3.4 degrees across from pine pollen and an effective grain diameter of 35 micrometres <button class="cite" data-c="atopticspollen">pollen corona page</button>. No comparison of ring reports with pollen counts was found in one extended search. It is out of season until spring and access to the reports was not checked. About 15 of 20.</p>
+
+<p class="lost"><b>Weigh a tree with a webcam: sway frequency from video as a measure of water stress and intercepted snow.</b> Taken: published work already extracts sway frequency from short videos to within 0.03 hertz of accelerometers <button class="cite" data-c="ammatelli2025">Ammatelli ’25</button>.</p>
+
+<p class="lost"><b>A measured recall for prior-art searches: run independent searchers and use their overlap to estimate what all of them missed.</b> Taken as a method: capture and recapture has been used on literature searches since 1996 <button class="cite" data-c="capturerecapture1996">capture-recapture ’96</button> and has been applied to AI agents <button class="cite" data-c="recallagents">agent recall article</button>. A hygiene tool, upside 3.</p>
+
+<p class="lost"><b>An index of unexplained features: mine papers for sentences that admit something is not understood and cluster them across papers.</b> Taken in biomedicine, where statements of what is unknown have been extracted with language models <button class="cite" data-c="knowledgegaps2025">knowledge gaps ’25</button>.</p>
+
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 47 of the 72-hour idea sprint, in ai for research; idea generation from instrument software, proposed Saturday 19 December 2026, 09:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 4, novelty 3, data speed 5, solo fit 4; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I47-E</span> in the ledger, and the author has not signed them. Upside 4: a working reader would be a standing source of ideas that come with data, which is what the sprint is for; it is a method, and its worth is the ideas it yields. Novelty 3: that one field’s correction is another field’s signal is old, and this is a sibling of an earlier idea in the sprint; reading code for it was not found. A reader who counts the sibling as a repeat would give 2. Data speed 5: the code is public, and three pipelines were read within the hour. Solo fit 4: a laptop and an AI coding assistant are enough; judging each entry’s physics across many fields is the hard part.</p><p>A laptop and public code. Paid access to an AI coding assistant, not priced.</p></div></details>
+
+<p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
+<!--/slot:body-->
+<!--slot:head_extra-->
+
+  /* MODERN-LOOK:START (written by tools/build_ideas.py; edit MODERN_CSS there) */
+  :root{--paper:#f6f7f9;--ink:#0d1117;--ink2:#5b6472;--card:#ffffff;--line:rgba(13,17,23,.09);
+        --accent:#4f46e5;--accent-soft:#eef0ff;--teal:#4f46e5;--teal-soft:#eef0ff;--teal-glow:rgba(79,70,229,.28);
+        --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+        --serif:var(--display)}
+  body::after{display:none}
+  body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  header{background-color:#0d1117;color:#fff;border-bottom:none;padding:26px 0 46px;
+         background-image:radial-gradient(900px 380px at 88% -12%,rgba(99,102,241,.50),transparent 60%),radial-gradient(700px 340px at -5% 115%,rgba(20,184,166,.26),transparent 60%)}
+  .eyebrow{color:rgba(255,255,255,.60);letter-spacing:.12em;font-size:11.5px}
+  .eyebrow b{color:#a5b4fc}
+  h1{font-family:var(--display);font-weight:800;letter-spacing:-.032em;line-height:1.04;font-size:clamp(30px,5.6vw,54px);margin:.75em 0 .38em;color:#fff;text-wrap:balance}
+  .byline{font-family:var(--display);font-style:normal;color:rgba(255,255,255,.74);font-size:15px}
+  .byline-updated,.byline-status{color:rgba(255,255,255,.50)}
+  header .btn{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-family:var(--display);font-weight:600;font-size:13.5px;padding:8px 15px;box-shadow:none}
+  header .btn.primary,header .btn.primary:hover{background:#fff;color:#0d1117;border-color:#fff;box-shadow:none}
+  .provenance{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px}
+  .provenance .pv-item{color:#fff;border-right-color:rgba(255,255,255,.12)}
+  .provenance .pv-k{color:rgba(255,255,255,.52)}
+  .provenance a.pv-item .pv-v{color:#a5b4fc}
+  .provenance a.pv-item:hover{background:rgba(255,255,255,.07)}
+  .lineage-strip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
+  .lineage-strip b{color:#fff}.lineage-strip a{color:#a5b4fc}
+  h2{font-family:var(--display);font-weight:750;font-size:29px;letter-spacing:-.022em;line-height:1.15;margin:58px 0 8px}
+  h2 .num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 9px;margin-right:12px;vertical-align:6px}
+  h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.015em;line-height:1.25;margin:36px 0 4px}
+  .abstract{font-family:var(--display);font-size:17px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 34px rgba(13,17,23,.06);max-width:none}
+  .abstract b{color:var(--ink)}
+  .abstract b:first-child{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .kicker{letter-spacing:.1em}
+  .kicker.teal{color:var(--accent)}
+  .punch{font-family:var(--display);font-style:normal;font-weight:700;font-size:21px;line-height:1.3;letter-spacing:-.015em;border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0 22px;max-width:46ch}
+  .openclaim,.forecast,.reported{border-radius:14px;border-width:1px;border-left-width:4px}
+  .cite{border-radius:999px;border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+  .popcard{border-radius:12px;border-left-width:3px;box-shadow:0 6px 22px rgba(13,17,23,.06)}
+  .popcard.citecard{border-left-color:var(--accent)}
+  .howto{border:1px solid var(--line);border-radius:14px}
+  .av-card{border-radius:16px;border:1px solid var(--line);border-top:1px solid var(--line);box-shadow:0 6px 24px rgba(13,17,23,.05)}
+  .av-card.t-open,.av-card.t-est,.av-card.t-forecast,.av-card.t-reported{border-top-color:var(--line)}
+  .av-card .av-name{font-family:var(--display);font-weight:700;letter-spacing:-.012em}
+  .s-chip{border-radius:999px}
+  .console{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  button#run{border-radius:999px;background:var(--accent)}
+  .tally{border-top:1px solid var(--line)}
+  .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
+  .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
+  footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
+  /* MODERN-LOOK:END */
+
+  .kicker:first-child{margin-top:34px}
+  .kicker + .punch{font-size:clamp(28px,4.8vw,42px);font-weight:800;letter-spacing:-.032em;line-height:1.08;border-left:none;padding:0;margin:10px 0 18px;max-width:20ch;text-wrap:balance}
+  .scores{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 26px;max-width:none}
+  .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+  .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
+  .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
+  h2 + .punch{margin-top:12px}
+  @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
+<!--/slot:head_extra-->
+<!--slot:cites-->
+<!-- GENERATED by tools/build_ideas.py from ideas/idea-047.json. Edit the JSON, not this file. -->
+<script type="application/json" id="cites-data">
+{
+ "rtklibcode": {
+  "who": "The author of an open-source satellite-positioning library (2018)",
+  "what": "The library’s source. Its troposphere model sets the sea-level temperature to a constant 15.0 degrees, computes pressure from 1013.25 hectopascals and height, and takes relative humidity as an input; a set of fallback ionosphere parameters is dated 1 January 2004. The code was read, not run.",
+  "src": "RTKLIB repository on GitHub, tomojitakasu/RTKLIB, file src/rtkcmn.c, commit 71db0ff (30 January 2018)"
+ },
+ "pyartcode": {
+  "who": "Contributors to an open-source weather-radar toolkit (2026)",
+  "what": "The toolkit’s source. Its routine that converts antenna coordinates to positions uses an effective Earth radius of four-thirds of 6,371 kilometres, described in the code as the standard-atmosphere model. The code was read, not run.",
+  "src": "Py-ART repository on GitHub, ARM-DOE/pyart, file pyart/core/transforms.py, commit 5b664b2 (18 December 2026)"
+ },
+ "rmscode": {
+  "who": "Contributors to the open-source meteor station software (2026)",
+  "what": "The station software’s source. Its extinction routine computes a loss per unit air mass from fixed Rayleigh, aerosol and ozone terms, the aerosol term depending on station height alone, multiplied by one scale factor whose default is 0.6. Its nightly recalibration fits a photometric offset for each image and saves a plot of the offset against time. The code was read, not run.",
+  "src": "RMS repository on GitHub, CroatianMeteorNetwork/RMS, commit 59b74fc (8 September 2026)"
+ },
+ "bevis1992": {
+  "who": "Bevis, Businger, Herring, Rocken, Anthes and Ware (1992)",
+  "what": "Presents an approach to sensing atmospheric water vapour with satellite positioning signals. The delay that water vapour adds is expressed as a time-varying zenith wet delay, retrieved by filtering the positioning data, and converted with surface temperature and pressure into the water vapour overhead.",
+  "src": "‘GPS meteorology: remote sensing of atmospheric water vapor using the Global Positioning System’, Journal of Geophysical Research 97 (D14), 15787 (1992), doi:10.1029/92JD01517"
+ },
+ "fengfabry": {
+  "who": "Feng and Fabry (year not captured)",
+  "what": "A later paper on improving the method. Its introduction says a 1997 paper proposed measuring the refractivity of near-surface air with weather radars and fixed ground targets, giving insight into small-scale humidity variations near the ground. Seen only as a search-engine excerpt.",
+  "src": "‘Improving Radar Refractivity Retrieval by Considering the Change in the Refractivity Profile and the Varying Altitudes of Ground Targets’, repository copy, McGill University"
+ },
+ "assumptionminer2026": {
+  "who": "Wu (2026)",
+  "what": "A framework that makes explicit the design choices a language model makes when it writes code from an ambiguous prompt, with a benchmark of 180 tasks and 676 annotated assumptions. It concerns code the model generates, not existing instrument software.",
+  "src": "‘AssumptionMiner: Extracting, Tracing, and Revising Implicit Assumptions in LLM Code Generation’, arXiv:2607.22898"
+ },
+ "astrocode2026": {
+  "who": "Authors not captured (2026)",
+  "what": "A pilot study in astronomy. The excerpt says public software may rely on hidden assumptions, and that language models recover core methods easily and fail to infer the tacit expert knowledge needed for strict calibration. Seen only as a search-engine excerpt; one attempt to fetch the page failed.",
+  "src": "arXiv:2605.11154 (title not captured)"
+ },
+ "atopticspollen": {
+  "who": "An atmospheric-optics reference site (page undated)",
+  "what": "Describes a corona around the sun caused by pine pollen: several rings because the grains are all about one size, slightly elongated because the grains are not spherical. The first red ring measured 3.4 degrees across from camera and lens data, and a scattering simulation gave an effective grain diameter of 35 micrometres.",
+  "src": "Atmospheric Optics, ‘Pollen Corona’"
+ },
+ "ammatelli2025": {
+  "who": "Ammatelli, Gutmann, Bush, Barnard, Ciruzzi, Loheide, Raleigh and Lundquist (2025)",
+  "what": "Tests video-processing methods for measuring the sway frequency of trees. For videos of 30 to 60 seconds the methods reproduced accelerometer sway frequencies to within 0.03 hertz. Seen only as a search-engine excerpt.",
+  "src": "‘Measuring tree sway frequency with videos for ecohydrologic applications: Assessing the efficacy of Eulerian processing algorithms’, Agricultural and Forest Meteorology (2025), doi:10.1016/j.agrformet.2025.110751"
+ },
+ "capturerecapture1996": {
+  "who": "Authors not captured (1996)",
+  "what": "Applies the capture and recapture technique from wildlife censuses to two overlapping literature searches, and estimates the number of articles that both missed. Seen only as a search-engine excerpt.",
+  "src": "‘Use of the capture-recapture technique to evaluate the completeness of systematic literature searches’, BMJ 313, 342 (1996)"
+ },
+ "recallagents": {
+  "who": "A data-science magazine article (date not captured; page not opened)",
+  "what": "Describes estimating the recall of AI agents with capture and recapture, tested on 294 contracts, landing within 2 points of true recall for most agents with a 10 percent hand audit. Seen only as a search-engine excerpt.",
+  "src": "‘How to Estimate the Recall of AI Agents with Capture-Recapture’, Towards Data Science"
+ },
+ "knowledgegaps2025": {
+  "who": "Authors not captured (2025)",
+  "what": "Investigates how well language models identify research knowledge gaps in biomedical literature, with two experiments on almost 1,500 documents. Seen only as a search-engine excerpt.",
+  "src": "arXiv:2510.25055 (title not captured)"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Idea 47 of Dossier Ideas-001, on its own page. It is a living page: it stays open, can be amended, and carries no DOI. The list of every idea, with the console that recomputes each score total, is <a href="index.html">the front page</a>, which is Chapter 1. How each source was read, and what has not been reviewed, is on the <a href="dossier.html">audit trail</a>. All chapters are listed <a href="lineage.html">here</a>.
+  <br><br><a href="idea-046.html">← Idea 46</a> &nbsp;·&nbsp; <a href="lineage.html">All ideas</a>
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. No idea here has been tried.</span>
+</footer>
+
+<!--/slot:foot-->

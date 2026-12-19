@@ -334,6 +334,19 @@
    ]
   },
   {
+   "name": "Idea 47 · Taken for granted",
+   "thesis": "Every instrument’s code is full of numbers somebody typed in because they could not be measured. Each one is a sensor nobody named. Untested conjecture, scored 16 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "rtklibcode",
+    "pyartcode",
+    "rmscode",
+    "bevis1992"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1198,6 +1211,24 @@
     "expr": "1365 / 5",
     "lo": 273,
     "hi": 273
+   },
+   {
+    "label": "Idea 47 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20",
+    "expr": "4 + 3 + 5 + 4",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 47: four-thirds of an Earth radius of 6,371 km is about 8,495 km",
+    "expr": "6371 * 4 / 3",
+    "lo": 8494,
+    "hi": 8495
+   },
+   {
+    "label": "Idea 47: a hand-checked sample of 200 pins a proportion to within about 7 percentage points at worst",
+    "expr": "1.96 * sqrt(0.5 * 0.5 / 200) * 100",
+    "lo": 6.9,
+    "hi": 7.0
    }
   ]
  }

@@ -38,6 +38,7 @@ An Open Dossier · **Ideas-001**
 | Idea 44 · The radar knows | A wind farm shows on weather radar while its blades turn and fades when they stop. The archive goes back years. Nobody reads it that way. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | rocturbines, frech2026 |
 | Idea 45 · The bugs in the blanks | Wildlife cameras flash the night air millions of times a year. The insects in those frames get thrown away with the blanks. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | cameratrapmanual, swanson2015, insectreview2021 |
 | Idea 46 · Dim stars | A thousand meteor cameras measure how dim the stars are, every night. They file the answer under calibration. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | roman2025, gmnreport2025, gmnflux2022 |
+| Idea 47 · Taken for granted | Every instrument’s code is full of numbers somebody typed in because they could not be measured. Each one is a sensor nobody named. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | rtklibcode, pyartcode, rmscode, bevis1992 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | A currency rule is a claim about how people will behave. People can be asked. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half | The literature records what worked. The corridor remembers what did not. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -171,8 +172,11 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 46: 0.072 magnitudes per unit air mass is an optical depth of about 0.066
 - [PASS] Idea 46: one magnitude of dimming is an optical depth of about 0.92 along the line of sight
 - [PASS] Idea 46: 1,365 cameras against about five star photometers is 273 to one
+- [PASS] Idea 47 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 47: four-thirds of an Earth radius of 6,371 km is about 8,495 km
+- [PASS] Idea 47: a hand-checked sample of 200 pins a proportion to within about 7 percentage points at worst
 
-**TOTAL: 110 checks · 110 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 113 checks · 113 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -198,7 +202,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 46 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 47 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 > **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal that nobody has tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
@@ -662,6 +666,16 @@ A thousand meteor cameras measure how dim the stars are, every night. They file 
 
 Star photometers for night-time haze number about five worldwide, and a 2025 study showed that all-sky cameras can do the job from starlight to a precision of 0.03 to 0.04 in optical depth [Román ’25]. A volunteer meteor network had 1,365 cameras operational in 2025 [GMN report ’25], and its own flux paper says the star calibration offset can swing by a magnitude in a night as the sky changes [GMN flux ’22]. We conjecture that this by-product is expected to serve as a night-time haze record.
 
+### Idea 47 — Taken for granted: the constants in an instrument’s code as a list of hidden sensors
+
+Every instrument’s code is full of numbers somebody typed in because they could not be measured. Each one is a sensor nobody named.
+
+`16 of 20 · cleared the bar · untested: claims I47-C, I47-N, I47-E · chapter idea-047.html`
+
+**The case in one paragraph, with sources**
+
+Three public pipelines read this hour each hard-code a quantity that varies: a positioning library fixes sea-level temperature at 15 degrees [RTKLIB code], a radar toolkit bends its beam through a standard atmosphere [Py-ART code], and a meteor-camera pipeline gives the haze a fixed value [RMS code]. The atmospheric delay in satellite positioning became a water-vapour measurement in 1992 [Bevis ’92]. We conjecture that an AI system reading code for such stand-ins is expected to find hidden sensors that nobody has named.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -933,3 +947,11 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **GMN report ’25** — Roggemans, Campbell-Burns, Kalina, McIntyre, Scott, Šegon and Vida (2026). The meteor network’s own annual report. It says the network began at the end of 2018 with six cameras, had 1,365 cameras operational in 2025, and that its results and data are publicly available and updated daily. No licence is stated in the part read. *‘Global Meteor Network report 2025’, eMetN Meteor Journal, February 2026*
 
 - **GMN flux ’22** — Authors not captured (2022); a Global Meteor Network paper. A method for computing meteor shower flux from the network’s video data. Its body says the photometric offset can change by up to one magnitude during a night as sky conditions change, derives the stellar limiting magnitude from that offset, and counts a period as clear when at least half the predicted catalogue stars are detected. *‘Computing optical meteor flux using Global Meteor Network data’, arXiv:2206.11365*
+
+- **RTKLIB code** — The author of an open-source satellite-positioning library (2018). The library’s source. Its troposphere model sets the sea-level temperature to a constant 15.0 degrees, computes pressure from 1013.25 hectopascals and height, and takes relative humidity as an input; a set of fallback ionosphere parameters is dated 1 January 2004. The code was read, not run. *RTKLIB repository on GitHub, tomojitakasu/RTKLIB, file src/rtkcmn.c, commit 71db0ff (30 January 2018)*
+
+- **Py-ART code** — Contributors to an open-source weather-radar toolkit (2026). The toolkit’s source. Its routine that converts antenna coordinates to positions uses an effective Earth radius of four-thirds of 6,371 kilometres, described in the code as the standard-atmosphere model. The code was read, not run. *Py-ART repository on GitHub, ARM-DOE/pyart, file pyart/core/transforms.py, commit 5b664b2 (18 December 2026)*
+
+- **RMS code** — Contributors to the open-source meteor station software (2026). The station software’s source. Its extinction routine computes a loss per unit air mass from fixed Rayleigh, aerosol and ozone terms, the aerosol term depending on station height alone, multiplied by one scale factor whose default is 0.6. Its nightly recalibration fits a photometric offset for each image and saves a plot of the offset against time. The code was read, not run. *RMS repository on GitHub, CroatianMeteorNetwork/RMS, commit 59b74fc (8 September 2026)*
+
+- **Bevis ’92** — Bevis, Businger, Herring, Rocken, Anthes and Ware (1992). Presents an approach to sensing atmospheric water vapour with satellite positioning signals. The delay that water vapour adds is expressed as a time-varying zenith wet delay, retrieved by filtering the positioning data, and converted with surface temperature and pressure into the water vapour overhead. *‘GPS meteorology: remote sensing of atmospheric water vapor using the Global Positioning System’, Journal of Geophysical Research 97 (D14), 15787 (1992), doi:10.1029/92JD01517*

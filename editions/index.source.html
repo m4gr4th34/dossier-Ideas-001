@@ -8,7 +8,7 @@ active: index.html
 THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 <!--/slot:landscape_kicker-->
 <!--slot:landscape_lede-->
-46 ideas so far, ranked by total score. Every card is this dossier’s own conjecture and wears the same label, OPEN-UNVERIFIED: nobody has tried any of them. The score in each card is the AI drafter’s judgment. <span class="mono">The console below recomputes each total from its four parts.</span>
+47 ideas so far, ranked by total score. Every card is this dossier’s own conjecture and wears the same label, OPEN-UNVERIFIED: nobody has tried any of them. The score in each card is the AI drafter’s judgment. <span class="mono">The console below recomputes each total from its four parts.</span>
 <!--/slot:landscape_lede-->
 <!--slot:body-->
 <p class="abstract"><b>One idea an hour, for 72 hours. All of them untested.</b> Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture that nobody has tried, labelled OPEN-UNVERIFIED. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. <b>Don't trust this paper — run it.</b></p>
@@ -45,7 +45,7 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 
 <h2><span class="num">03</span>The ideas so far</h2>
 
-<p>There are 46 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.</p>
+<p>There are 47 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.</p>
 
 <div class="openclaim">
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> every idea below is a proposal that nobody has tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: <span class="mono">C</span> for feasibility, <span class="mono">N</span> for novelty, <span class="mono">E</span> for the scores. <b>The first person to confirm or refute one of them gets named credit in the next version.</b>
@@ -418,6 +418,14 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 <p class="meta"><span class="mono">16 of 20 · cleared the bar · untested: claims I46-C, I46-N, I46-E · chapter idea-046.html</span></p>
 
 <details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">Star photometers for night-time haze number about five worldwide, and a 2025 study showed that all-sky cameras can do the job from starlight to a precision of 0.03 to 0.04 in optical depth <button class="cite" data-c="roman2025">Román ’25</button>. A volunteer meteor network had 1,365 cameras operational in 2025 <button class="cite" data-c="gmnreport2025">GMN report ’25</button>, and its own flux paper says the star calibration offset can swing by a magnitude in a night as the sky changes <button class="cite" data-c="gmnflux2022">GMN flux ’22</button>. We conjecture that this by-product is expected to serve as a night-time haze record.</div></details>
+
+<h3 class="entry">Idea 47 — Taken for granted: the constants in an instrument’s code as a list of hidden sensors</h3>
+
+<p class="hook">Every instrument’s code is full of numbers somebody typed in because they could not be measured. Each one is a sensor nobody named.</p>
+
+<p class="meta"><span class="mono">16 of 20 · cleared the bar · untested: claims I47-C, I47-N, I47-E · chapter idea-047.html</span></p>
+
+<details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">Three public pipelines read this hour each hard-code a quantity that varies: a positioning library fixes sea-level temperature at 15 degrees <button class="cite" data-c="rtklibcode">RTKLIB code</button>, a radar toolkit bends its beam through a standard atmosphere <button class="cite" data-c="pyartcode">Py-ART code</button>, and a meteor-camera pipeline gives the haze a fixed value <button class="cite" data-c="rmscode">RMS code</button>. The atmospheric delay in satellite positioning became a water-vapour measurement in 1992 <button class="cite" data-c="bevis1992">Bevis ’92</button>. We conjecture that an AI system reading code for such stand-ins is expected to find hidden sensors that nobody has named.</div></details>
 
 <p class="punch">Every entry above is a bet. The first experiment is how each one gets settled.</p>
 
@@ -1155,6 +1163,26 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
   "who": "Authors not captured (2022); a Global Meteor Network paper",
   "what": "A method for computing meteor shower flux from the network’s video data. Its body says the photometric offset can change by up to one magnitude during a night as sky conditions change, derives the stellar limiting magnitude from that offset, and counts a period as clear when at least half the predicted catalogue stars are detected.",
   "src": "‘Computing optical meteor flux using Global Meteor Network data’, arXiv:2206.11365"
+ },
+ "rtklibcode": {
+  "who": "The author of an open-source satellite-positioning library (2018)",
+  "what": "The library’s source. Its troposphere model sets the sea-level temperature to a constant 15.0 degrees, computes pressure from 1013.25 hectopascals and height, and takes relative humidity as an input; a set of fallback ionosphere parameters is dated 1 January 2004. The code was read, not run.",
+  "src": "RTKLIB repository on GitHub, tomojitakasu/RTKLIB, file src/rtkcmn.c, commit 71db0ff (30 January 2018)"
+ },
+ "pyartcode": {
+  "who": "Contributors to an open-source weather-radar toolkit (2026)",
+  "what": "The toolkit’s source. Its routine that converts antenna coordinates to positions uses an effective Earth radius of four-thirds of 6,371 kilometres, described in the code as the standard-atmosphere model. The code was read, not run.",
+  "src": "Py-ART repository on GitHub, ARM-DOE/pyart, file pyart/core/transforms.py, commit 5b664b2 (18 December 2026)"
+ },
+ "rmscode": {
+  "who": "Contributors to the open-source meteor station software (2026)",
+  "what": "The station software’s source. Its extinction routine computes a loss per unit air mass from fixed Rayleigh, aerosol and ozone terms, the aerosol term depending on station height alone, multiplied by one scale factor whose default is 0.6. Its nightly recalibration fits a photometric offset for each image and saves a plot of the offset against time. The code was read, not run.",
+  "src": "RMS repository on GitHub, CroatianMeteorNetwork/RMS, commit 59b74fc (8 September 2026)"
+ },
+ "bevis1992": {
+  "who": "Bevis, Businger, Herring, Rocken, Anthes and Ware (1992)",
+  "what": "Presents an approach to sensing atmospheric water vapour with satellite positioning signals. The delay that water vapour adds is expressed as a time-varying zenith wet delay, retrieved by filtering the positioning data, and converted with surface temperature and pressure into the water vapour overhead.",
+  "src": "‘GPS meteorology: remote sensing of atmospheric water vapor using the Global Positioning System’, Journal of Geophysical Research 97 (D14), 15787 (1992), doi:10.1029/92JD01517"
  }
 }
 </script>
@@ -1170,7 +1198,7 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 </div>
 
 <footer>
-  <b>About this edition:</b> this page is Chapter 1 of the dossier, the list, in self-explaining form — the idea <a href="#landscape">landscape</a> and the consistency console up top, the narrative below. Each idea is a chapter on its own page: <a href="idea-001.html">Idea 1</a> &nbsp;·&nbsp; <a href="idea-002.html">Idea 2</a> &nbsp;·&nbsp; <a href="idea-003.html">Idea 3</a> &nbsp;·&nbsp; <a href="idea-004.html">Idea 4</a> &nbsp;·&nbsp; <a href="idea-005.html">Idea 5</a> &nbsp;·&nbsp; <a href="idea-006.html">Idea 6</a> &nbsp;·&nbsp; <a href="idea-007.html">Idea 7</a> &nbsp;·&nbsp; <a href="idea-008.html">Idea 8</a> &nbsp;·&nbsp; <a href="idea-009.html">Idea 9</a> &nbsp;·&nbsp; <a href="idea-010.html">Idea 10</a> &nbsp;·&nbsp; <a href="idea-011.html">Idea 11</a> &nbsp;·&nbsp; <a href="idea-012.html">Idea 12</a> &nbsp;·&nbsp; <a href="idea-013.html">Idea 13</a> &nbsp;·&nbsp; <a href="idea-014.html">Idea 14</a> &nbsp;·&nbsp; <a href="idea-015.html">Idea 15</a> &nbsp;·&nbsp; <a href="idea-016.html">Idea 16</a> &nbsp;·&nbsp; <a href="idea-017.html">Idea 17</a> &nbsp;·&nbsp; <a href="idea-018.html">Idea 18</a> &nbsp;·&nbsp; <a href="idea-019.html">Idea 19</a> &nbsp;·&nbsp; <a href="idea-020.html">Idea 20</a> &nbsp;·&nbsp; <a href="idea-021.html">Idea 21</a> &nbsp;·&nbsp; <a href="idea-022.html">Idea 22</a> &nbsp;·&nbsp; <a href="idea-023.html">Idea 23</a> &nbsp;·&nbsp; <a href="idea-024.html">Idea 24</a> &nbsp;·&nbsp; <a href="idea-025.html">Idea 25</a> &nbsp;·&nbsp; <a href="idea-026.html">Idea 26</a> &nbsp;·&nbsp; <a href="idea-027.html">Idea 27</a> &nbsp;·&nbsp; <a href="idea-028.html">Idea 28</a> &nbsp;·&nbsp; <a href="idea-029.html">Idea 29</a> &nbsp;·&nbsp; <a href="idea-030.html">Idea 30</a> &nbsp;·&nbsp; <a href="idea-031.html">Idea 31</a> &nbsp;·&nbsp; <a href="idea-032.html">Idea 32</a> &nbsp;·&nbsp; <a href="idea-033.html">Idea 33</a> &nbsp;·&nbsp; <a href="idea-034.html">Idea 34</a> &nbsp;·&nbsp; <a href="idea-035.html">Idea 35</a> &nbsp;·&nbsp; <a href="idea-036.html">Idea 36</a> &nbsp;·&nbsp; <a href="idea-037.html">Idea 37</a> &nbsp;·&nbsp; <a href="idea-038.html">Idea 38</a> &nbsp;·&nbsp; <a href="idea-039.html">Idea 39</a> &nbsp;·&nbsp; <a href="idea-040.html">Idea 40</a> &nbsp;·&nbsp; <a href="idea-041.html">Idea 41</a> &nbsp;·&nbsp; <a href="idea-042.html">Idea 42</a> &nbsp;·&nbsp; <a href="idea-043.html">Idea 43</a> &nbsp;·&nbsp; <a href="idea-044.html">Idea 44</a> &nbsp;·&nbsp; <a href="idea-045.html">Idea 45</a> &nbsp;·&nbsp; <a href="idea-046.html">Idea 46</a>. All chapters are listed <a href="lineage.html">here</a>. The <a href="dossier.html">audit trail</a> says how each source was read and what has not been reviewed. The pages are living: none is sealed and none carries a DOI.
+  <b>About this edition:</b> this page is Chapter 1 of the dossier, the list, in self-explaining form — the idea <a href="#landscape">landscape</a> and the consistency console up top, the narrative below. Each idea is a chapter on its own page: <a href="idea-001.html">Idea 1</a> &nbsp;·&nbsp; <a href="idea-002.html">Idea 2</a> &nbsp;·&nbsp; <a href="idea-003.html">Idea 3</a> &nbsp;·&nbsp; <a href="idea-004.html">Idea 4</a> &nbsp;·&nbsp; <a href="idea-005.html">Idea 5</a> &nbsp;·&nbsp; <a href="idea-006.html">Idea 6</a> &nbsp;·&nbsp; <a href="idea-007.html">Idea 7</a> &nbsp;·&nbsp; <a href="idea-008.html">Idea 8</a> &nbsp;·&nbsp; <a href="idea-009.html">Idea 9</a> &nbsp;·&nbsp; <a href="idea-010.html">Idea 10</a> &nbsp;·&nbsp; <a href="idea-011.html">Idea 11</a> &nbsp;·&nbsp; <a href="idea-012.html">Idea 12</a> &nbsp;·&nbsp; <a href="idea-013.html">Idea 13</a> &nbsp;·&nbsp; <a href="idea-014.html">Idea 14</a> &nbsp;·&nbsp; <a href="idea-015.html">Idea 15</a> &nbsp;·&nbsp; <a href="idea-016.html">Idea 16</a> &nbsp;·&nbsp; <a href="idea-017.html">Idea 17</a> &nbsp;·&nbsp; <a href="idea-018.html">Idea 18</a> &nbsp;·&nbsp; <a href="idea-019.html">Idea 19</a> &nbsp;·&nbsp; <a href="idea-020.html">Idea 20</a> &nbsp;·&nbsp; <a href="idea-021.html">Idea 21</a> &nbsp;·&nbsp; <a href="idea-022.html">Idea 22</a> &nbsp;·&nbsp; <a href="idea-023.html">Idea 23</a> &nbsp;·&nbsp; <a href="idea-024.html">Idea 24</a> &nbsp;·&nbsp; <a href="idea-025.html">Idea 25</a> &nbsp;·&nbsp; <a href="idea-026.html">Idea 26</a> &nbsp;·&nbsp; <a href="idea-027.html">Idea 27</a> &nbsp;·&nbsp; <a href="idea-028.html">Idea 28</a> &nbsp;·&nbsp; <a href="idea-029.html">Idea 29</a> &nbsp;·&nbsp; <a href="idea-030.html">Idea 30</a> &nbsp;·&nbsp; <a href="idea-031.html">Idea 31</a> &nbsp;·&nbsp; <a href="idea-032.html">Idea 32</a> &nbsp;·&nbsp; <a href="idea-033.html">Idea 33</a> &nbsp;·&nbsp; <a href="idea-034.html">Idea 34</a> &nbsp;·&nbsp; <a href="idea-035.html">Idea 35</a> &nbsp;·&nbsp; <a href="idea-036.html">Idea 36</a> &nbsp;·&nbsp; <a href="idea-037.html">Idea 37</a> &nbsp;·&nbsp; <a href="idea-038.html">Idea 38</a> &nbsp;·&nbsp; <a href="idea-039.html">Idea 39</a> &nbsp;·&nbsp; <a href="idea-040.html">Idea 40</a> &nbsp;·&nbsp; <a href="idea-041.html">Idea 41</a> &nbsp;·&nbsp; <a href="idea-042.html">Idea 42</a> &nbsp;·&nbsp; <a href="idea-043.html">Idea 43</a> &nbsp;·&nbsp; <a href="idea-044.html">Idea 44</a> &nbsp;·&nbsp; <a href="idea-045.html">Idea 45</a> &nbsp;·&nbsp; <a href="idea-046.html">Idea 46</a> &nbsp;·&nbsp; <a href="idea-047.html">Idea 47</a>. All chapters are listed <a href="lineage.html">here</a>. The <a href="dossier.html">audit trail</a> says how each source was read and what has not been reviewed. The pages are living: none is sealed and none carries a DOI.
   <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. No idea here has been tried. · every verification label is true</span>
 </footer>
 <script>
