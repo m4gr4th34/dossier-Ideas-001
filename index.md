@@ -48,6 +48,7 @@ An Open Dossier · **Ideas-001**
 | Idea 32 · The butterfly test | A lake cannot be copied. An agent can. Kick one copy and watch. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | ord2025, jaca2026, zhao2026 |
 | Idea 36 · The unlabelled sentence | Label the shaky claims, and readers may quietly promote everything else to fact. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | pennycook2020, zhangpdi2026, dingtrust2025 |
 | Idea 39 · The reject bin | Errors are lonely. Real storms have neighbours. Some of the weather record’s rejects were real. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | durre2008, durre2010 |
+| Idea 42 · The launch dent | Every launch eats a hole in the ionosphere. Nobody has checked what that does to radio since 1979. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | chou2018, sarrazin1982, wsprposter2024 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 | Idea 37 · The tide test | One fault fell into step with the tides before it broke. Check every other fault we have the data for. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | beauce2023, qtmpage, glasgow2025 |
 | Idea 34 · The eye as a detector | Can you see a single photon? Decades on, the answer is still disputed. Be the detector. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | tinsley2016, holmes2018, vdreep2023 |
@@ -146,8 +147,11 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 41: one sample of 300 kHz for 1 ms has a relative noise of about 0.058
 - [PASS] Idea 41: a 1,000 Jy pass over a 5,000 K system, 33 channels and 400 spectra, is about 1.1 standard deviations
 - [PASS] Idea 41: a 100 Jy average needs roughly 1,900 passes for five standard deviations
+- [PASS] Idea 42 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20
+- [PASS] Idea 42: 3 million receptions a day is about 35,000 times the 86 paths of 1979
+- [PASS] Idea 42: two launches a week is 104 a year
 
-**TOTAL: 90 checks · 90 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 93 checks · 93 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -173,7 +177,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 41 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 42 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 > **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal that nobody has tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
@@ -587,6 +591,16 @@ Satellites hum. A network built to watch the Sun has been recording that hum for
 
 Big radio telescopes have measured unintended radio leakage from internet satellites, as bright as 15 to 1,300 Jy between 56 and 66 MHz for the newer generation [Bassa ’24], with 1,806 different satellites caught in one survey [Grigg ’25]. A network of more than 150 cheap solar spectrometers records from 45 MHz upward every quarter second [Singh ’19]. We conjecture that stacking its public files on predicted satellite passes is expected to reveal the leak, and that files from before the launches are expected to show none.
 
+### Idea 42 — The launch dent: do weekly rockets knock out shortwave radio?
+
+Every launch eats a hole in the ionosphere. Nobody has checked what that does to radio since 1979.
+
+`15 of 20 · below the bar · untested: claims I42-C, I42-N, I42-E · chapter idea-042.html`
+
+**The case in one paragraph, with sources**
+
+Rocket exhaust can eat a hole about 900 km wide in the ionosphere, with 10 to 70 percent of the electrons gone [Chou ’18]. The only test of what that does to shortwave radio followed 86 paths after one launch in 1979 and found a negligible effect [Sarrazin ’82]. Amateur beacons now log more than 3 million receptions a day in a public database [WSPR poster ’24]. We conjecture that stacking them on every launch is expected to settle the question either way.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -830,3 +844,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Grigg ’25** — Grigg, Tingay and Sokolowski (2025). A survey of about 76 million all-sky images over about 29 days with a prototype low-frequency station: 112,534 detections of 1,806 different Starlink satellites, 76 and 71 percent of two newer models, a satellite in up to about 30 percent of images in the worst datasets, detections inside two protected bands, and reflections of terrestrial FM radio off the satellites. *‘The Growing Impact of Unintended Starlink Broadband Emission on Radio Astronomy in the SKA-Low Frequency Range’, arXiv:2506.02831 (A&A 699, A307)*
 
 - **Singh ’19** — Singh, Sasikumar Raja, Subramanian, Ramesh and Monstein (2019). A method for detecting solar radio bursts that also describes the e-CALLISTO network: more than 150 stations installed with about 52 uploading regularly, mostly log-periodic antennas, receivers built for 45 to 870 MHz with station-chosen windows, 200 channels per spectrum every 0.25 s, 1 ms integration and about 300 kHz bandwidth. *‘Automated Detection of Solar Radio Bursts using a Statistical Method’, arXiv:1906.11780*
+
+- **Chou ’18** — Chou, Shen, Lin, Yue, Chen, Liu and Lin (2018). Reports that a Falcon 9 launch on 24 August 2017 produced circular shock waves in the ionosphere and then a plasma hole about 900 km across, with total electron content 10 to 70 percent below reference days. Seen only as search-engine excerpts. *‘Gigantic Circular Shock Acoustic Waves in the Ionosphere Triggered by the Launch of FORMOSAT-5 Satellite’, Space Weather 16(2), 172–184, doi:10.1002/2017SW001738*
+
+- **Sarrazin ’82** — Sarrazin, Institute for Telecommunication Sciences (1982). A government technical report on an Atlas-Centaur launch of 20 September 1979. Shortwave listeners monitored 86 paths on two special broadcasts; the hole grew to cover the control points of many paths, the expected blackout did not occur, the minor fadeouts were unrelated to the hole’s location, and the effect on signals crossing the rocket’s path was judged negligible. *‘Investigation of HF Propagation Conditions Associated with the Third High Energy Astrophysical Observatory Launch’, NTIA Technical Report TR-82-110*
+
+- **WSPR poster ’24** — Robinett and Elliott, workshop poster (2024). States that more than 4,000 amateur stations continuously exchange beacon signals in one weak-signal format, and that records of over 3 million receptions a day are publicly available in a database. Seen only as a search-engine excerpt. *‘High Resolution WSPR Transmissions for Ionospheric Research’, HamSCI Workshop 2024*

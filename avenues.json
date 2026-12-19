@@ -455,6 +455,18 @@
    ]
   },
   {
+   "name": "Idea 42 · The launch dent",
+   "thesis": "Every launch eats a hole in the ionosphere. Nobody has checked what that does to radio since 1979. Untested conjecture, scored 15 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "chou2018",
+    "sarrazin1982",
+    "wsprposter2024"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1019,6 +1031,24 @@
     "expr": "(5 / (0.1 * (1e-23 * (4 * 5**2 / (4 * pi)) / (2 * 1.38e-23) / 5000) / ((1 / sqrt(3e5 * 1e-3)) / sqrt(33 * 400))))**2",
     "lo": 1841.596402,
     "hi": 1955.509582
+   },
+   {
+    "label": "Idea 42 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20",
+    "expr": "3 + 3 + 5 + 4",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 42: 3 million receptions a day is about 35,000 times the 86 paths of 1979",
+    "expr": "3e6 / 86",
+    "lo": 34000,
+    "hi": 35500
+   },
+   {
+    "label": "Idea 42: two launches a week is 104 a year",
+    "expr": "2 * 52",
+    "lo": 104,
+    "hi": 104
    }
   ]
  }

@@ -1,0 +1,278 @@
+{
+ "n": 42,
+ "name": "The launch dent: do weekly rockets knock out shortwave radio?",
+ "field": "Ionosphere; citizen radio data",
+ "slot": "Saturday 19 December 2026, 04:00 PT",
+ "scores": {
+  "upside": 3,
+  "novelty": 3,
+  "data": 5,
+  "solo": 4
+ },
+ "thesis": "The bet, untested: a rocket that burns through the upper ionosphere eats a hole in it. The one study that asked whether the hole hurts shortwave radio watched 86 paths after a single launch in 1979 and found nothing. We conjecture that automated amateur beacons, logging millions of receptions a day across hundreds of launches, are expected to show a measurable drop on the highest bands for paths that cross a fresh hole, or else to confirm the old null with far more data.",
+ "summary": "Rocket exhaust can eat a hole about 900 km wide in the ionosphere, with 10 to 70 percent of the electrons gone [[chou2018]]. The only test of what that does to shortwave radio followed 86 paths after one launch in 1979 and found a negligible effect [[sarrazin1982]]. Amateur beacons now log more than 3 million receptions a day in a public database [[wsprposter2024]]. We conjecture that stacking them on every launch is expected to settle the question either way.",
+ "pitch": [
+  "Shortwave radio works by bouncing off the ionosphere. Rocket exhaust removes the electrons that do the bouncing, over an area the size of several states, for an hour or more.",
+  "So a launch should knock out some shortwave paths. The one time anybody checked, in 1979, volunteers logged 86 paths after one launch and saw nothing they could tie to the hole.",
+  "Two things have changed. Launches now come about twice a week. And thousands of amateur stations run automatic beacons around the clock, with every reception filed in an open database.",
+  "The idea: line up every launch, take the paths whose midpoint sits under the hole, and compare the hours after liftoff with the same hours on quiet days and on days when the launch was called off."
+ ],
+ "pitch_punch": "Every launch eats a hole in the ionosphere. Nobody has checked what that does to radio since 1979.",
+ "why_now": [
+  "The hole is large and well measured. After one 2017 launch the electron content fell by 10 to 70 percent across a region about 900 km wide; this figure was seen as a search excerpt [[chou2018]].",
+  "The only radio test is 45 years old and tiny. Shortwave listeners monitored 86 paths after a 1979 launch; the expected blackout did not happen and the report concluded the effect was negligible [[sarrazin1982]].",
+  "Launches are now routine. A 2025 conference abstract puts the rate at about two a week, some of them causing holes; seen as an excerpt [[egu25holes]].",
+  "The recorder is public and automatic. More than 4,000 stations exchange beacon signals and over 3 million receptions a day go into an open database [[wsprposter2024]]; a combined archive of three such networks is hosted for research [[hamscidata]]. Both seen as excerpts.",
+  "Current work studies the hole, not the radio. Recent papers map depletions with navigation-satellite data, a few launches at a time [[deng2026hole]] [[launchdepletion2025]]. A stacked study of beacon receptions against launches was not found in two standard searches."
+ ],
+ "why_punch": "In 1979 it was 86 paths and one launch. Today it is 3 million receptions a day and two launches a week.",
+ "experiment": [
+  "Days 1 to 2: build the launch list from public logs: time, site, vehicle, direction. Mark the scrubs, the launches that were called off on the day.",
+  "Days 3 to 6: for each launch pull the beacon receptions for six hours either side, and for the same hours on neighbouring days. Keep the paths whose midpoint lies near the ascent track.",
+  "Days 7 to 10: stack. Reception counts and signal strength per band against time since liftoff, for launch days, quiet days and scrub days. The prediction, fixed in advance: the highest bands lose paths first.",
+  "Days 11 to 14: dose and response by vehicle size and local time. Publish every stack and the code, whichever way it comes out."
+ ],
+ "exp_punch": "Take every launch, keep the radio paths that cross the hole, and compare the hour after liftoff with days the launch was scrubbed.",
+ "breakthrough": [
+  "A first measured number for what a launch does to a real radio service, with a dose and response by rocket size.",
+  "A baseline before the largest rockets fly often, so a change can be seen when it comes.",
+  "Or a 45-year-old null confirmed with tens of thousands of times more paths, which closes the question."
+ ],
+ "risks": [
+  "The 1979 answer may simply be right. Radio paths can refract around or below a hole, and a clean null is the most likely outcome.",
+  "The hole’s position is inferred, not measured, for each launch. A wrong track dilutes the stack.",
+  "Daytime holes refill quickly, so the usable launches may be mostly night ones.",
+  "Beacon stations cluster in a few regions, so few paths may cross the hole from either main launch site.",
+  "With launches twice a week, quiet days are not always quiet.",
+  "The ionosphere specialists who use these archives may have checked informally; two searches cannot exclude it."
+ ],
+ "open": "that stacking public amateur-beacon receptions on rocket launches is expected to show a measurable loss of high-band shortwave paths through the exhaust hole, or to confirm the 1979 null with far more data, is a conjecture: nothing has been downloaded or run. It is claim <span class=\"mono\">I42-C</span> in the public ledger. That no such stacked study has been published is claim <span class=\"mono\">I42-N</span>, true only to our knowledge after two standard searches. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the 1979 result holds, and paths simply bend around the hole.",
+ "rejected": [
+  "Nothing cleared the sprint’s bar this hour, which is 16 of 20 with an upside of at least 4. Nine candidates were sketched, five of them about AI doing or checking research; every one of those five was already taken. This idea is published as the best of what was left. The others were dropped as follows.",
+  "An AI red team that attacks quantum-advantage claims by evolving cheaper classical simulations. The second survivor, and the one with the highest upside. Largely taken: a November 2026 system has language-model agents assembling classical simulation code against hardware experiments that claimed classical hardness, with results so far at 8 to 20 qubits [[qsimarena2026]].",
+  "A census of satellite debris that survives re-entry, from public weather-radar archives. Taken: weather radar has been used on debris falls for a decade [[fries2016]] and an agent system now processes the archive for re-entering fragments [[guru2026]].",
+  "Do re-entering satellites seed the thin metal layers that reflect radio? One event has already been studied with a sounder watching those layers [[reentryplume2025]], and by the drafter’s unchecked understanding most hardware burns up below their altitude.",
+  "An AI agent running a cheap microscope on pond water. Taken: language-model agents already automate microscopy experiments [[aila2024]].",
+  "Do AI analysts test their own pipeline before reporting a null? Taken: sanity checks of this kind for agentic data science were published in 2026 [[sanitychecks2026]].",
+  "Open bird-sound archives stacked on aircraft overflights. Taken: responses to aircraft noise events were measured at 103 sites in national parks [[kleist2023]].",
+  "AI outages as a natural experiment on the world’s code output. Taken, almost exactly: a working paper reports a 12.5 percent drop in tagged commits in the hour of an incident [[aioutages]].",
+  "Language-model-evolved decoders on public quantum error-correction data. Crowded: new decoders already beat the released baseline on that data [[smp2026]]."
+ ],
+ "score_note": "Upside 3: a measured number for a known effect, useful to radio users and regulators, with a likely null. Novelty 3: the hole is well studied and the radio question was asked once in 1979; the stacked test on open beacon data was not found. Data speed 5: launch logs and reception archives are public. Solo fit 4: a laptop is enough; placing the hole for each launch takes care.",
+ "cost": "A laptop and public downloads. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 42: 3 million receptions a day is about 35,000 times the 86 paths of 1979",
+   "expr": "3e6 / 86",
+   "lo": 34000,
+   "hi": 35500
+  },
+  {
+   "label": "Idea 42: two launches a week is 104 a year",
+   "expr": "2 * 52",
+   "lo": 104,
+   "hi": 104
+  }
+ ],
+ "card_cites": [
+  "chou2018",
+  "sarrazin1982",
+  "wsprposter2024"
+ ],
+ "cites": {
+  "chou2018": {
+   "chip": "Chou ’18",
+   "who": "Chou, Shen, Lin, Yue, Chen, Liu and Lin (2018)",
+   "what": "Reports that a Falcon 9 launch on 24 August 2017 produced circular shock waves in the ionosphere and then a plasma hole about 900 km across, with total electron content 10 to 70 percent below reference days. Seen only as search-engine excerpts.",
+   "src": "‘Gigantic Circular Shock Acoustic Waves in the Ionosphere Triggered by the Launch of FORMOSAT-5 Satellite’, Space Weather 16(2), 172–184, doi:10.1002/2017SW001738",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "sarrazin1982": {
+   "chip": "Sarrazin ’82",
+   "who": "Sarrazin, Institute for Telecommunication Sciences (1982)",
+   "what": "A government technical report on an Atlas-Centaur launch of 20 September 1979. Shortwave listeners monitored 86 paths on two special broadcasts; the hole grew to cover the control points of many paths, the expected blackout did not occur, the minor fadeouts were unrelated to the hole’s location, and the effect on signals crossing the rocket’s path was judged negligible.",
+   "src": "‘Investigation of HF Propagation Conditions Associated with the Third High Energy Astrophysical Observatory Launch’, NTIA Technical Report TR-82-110",
+   "kind": "agency",
+   "read": "page"
+  },
+  "wsprposter2024": {
+   "chip": "WSPR poster ’24",
+   "who": "Robinett and Elliott, workshop poster (2024)",
+   "what": "States that more than 4,000 amateur stations continuously exchange beacon signals in one weak-signal format, and that records of over 3 million receptions a day are publicly available in a database. Seen only as a search-engine excerpt.",
+   "src": "‘High Resolution WSPR Transmissions for Ionospheric Research’, HamSCI Workshop 2024",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "hamscidata": {
+   "chip": "HamSCI data page",
+   "who": "A citizen-science collaboration’s data page (page not opened)",
+   "what": "States that aggregated and geolocated reception reports from three amateur networks are available in a research database of upper-atmosphere data. Seen only as a search-engine excerpt.",
+   "src": "hamsci.org, Data page",
+   "kind": "repo",
+   "read": "excerpt"
+  },
+  "egu25holes": {
+   "chip": "EGU ’25 abstract",
+   "who": "Authors not captured (2025)",
+   "what": "A conference abstract recalling how rocket exhaust creates ionospheric holes and stating that rockets now launch at about two a week, some of them causing holes. Seen only as a search-engine excerpt.",
+   "src": "EGU General Assembly 2025, abstract EGU25-3801",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "deng2026hole": {
+   "chip": "Deng ’26, rocket hole",
+   "who": "Deng, Yan, Yu, Xia and Qi (2026)",
+   "what": "Reconstructs the three-dimensional shape of a rocket-exhaust depletion from satellite and ground data, and notes that current research relies mainly on horizontal features from ground navigation-satellite receivers. Seen only as search-engine excerpts.",
+   "src": "‘Three-dimensional hollow tubular structure of rocket chemical depletion’, Atmos. Chem. Phys. 26, 4531 (2026)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "launchdepletion2025": {
+   "chip": "launch depletion study ’25",
+   "who": "Authors not captured (2025)",
+   "what": "Analyses depletions and travelling disturbances after four rocket launches from one site using navigation-satellite observations. Seen only as a search-engine excerpt.",
+   "src": "‘Study on Ionospheric Depletion and Traveling Ionospheric Disturbances Induced by Rocket Launches’, Remote Sensing 17(19), 3327",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "qsimarena2026": {
+   "chip": "QSim-Arena ’26",
+   "who": "Xu, Wang and Zhao (November 2026)",
+   "what": "A framework in which language-model agents turn published techniques into components and assemble classical simulation code and quantum resource estimates, aimed at simulation problems where hardware experiments claimed classical hardness. Reported results are at 8 to 20 qubits, with the classical side cheaper at every computed size; quantum costs are projected, not run.",
+   "src": "‘QSim-Arena: an evolving developer for quantum simulation advantage’, arXiv:2611.15000",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "fries2016": {
+   "chip": "Fries ’16",
+   "who": "Fries, NASA Johnson Space Center (2016)",
+   "what": "A technical-report entry stating that weather-radar imagery is used to locate meteorite falls and space-debris falls, with multiple debris re-entry events over the United States observed. Seen only as a search-engine excerpt.",
+   "src": "‘Utilizing Weather RADAR for Rapid Location of Meteorite Falls and Space Debris Re-Entry’, NASA Technical Reports Server 20160012720",
+   "kind": "agency",
+   "read": "excerpt"
+  },
+  "guru2026": {
+   "chip": "GURU ’26",
+   "who": "Authors not captured (2026)",
+   "what": "A multi-agent system whose detection stage processes historical weather-radar observations for re-entering fragments. Seen only as a search-engine excerpt.",
+   "src": "‘GURU: A Hierarchical Neuro-Symbolic Multi-Agent System for Verification-Aware Automation of Mission-Critical Digital Engineering and Operations’, arXiv:2611.01001",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "reentryplume2025": {
+   "chip": "re-entry plume study ’25",
+   "who": "Authors not captured (2025)",
+   "what": "A study of a rocket-stage re-entry over Europe that modelled the ablation and monitored sporadic-E activity with an ionosonde. Seen only as a search-engine excerpt.",
+   "src": "Communications Earth & Environment (2025), doi:10.1038/s43247-025-03154-8",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "aila2024": {
+   "chip": "AILA ’24",
+   "who": "Mandal and six co-authors (2024)",
+   "what": "Introduces a framework that automates atomic force microscopy through language-model agents. Seen only as a search-engine excerpt.",
+   "src": "‘Autonomous Microscopy Experiments through Large Language Model Agents’, arXiv:2501.10385",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "sanitychecks2026": {
+   "chip": "sanity checks ’26",
+   "who": "Authors not captured (2026)",
+   "what": "Proposes perturbation-based checks of whether an agentic data-science pipeline can tell signal from noise, validated on synthetic data with controlled signal strength. Seen only as a search-engine excerpt.",
+   "src": "‘Sanity Checks for Agentic Data Science’, Microsoft Research publication page (arXiv:2604.11003)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "kleist2023": {
+   "chip": "Kleist ’23",
+   "who": "Kleist, Fristrup, Buxton, McKenna, Job, Angeloni, Crooks and Wittemyer (2023)",
+   "what": "Documents bird-sound responses to noise events including aircraft overflights at 103 sites in 40 national park units. Seen only as search-engine excerpts.",
+   "src": "‘Anthropogenic noise events perturb acoustic communication networks’, Frontiers in Ecology and Evolution 11:1149097",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "aioutages": {
+   "chip": "AI outages working paper",
+   "who": "A self-published working paper in a code repository (page not opened)",
+   "what": "Uses service incidents of one AI coding tool as unannounced removals and reports that major incidents cut commits tagged with that tool by 12.5 percent in the incident hour. Seen only as a search-engine excerpt.",
+   "src": "‘When the Model Goes Down: AI outages and software output’, public code repository",
+   "kind": "repo",
+   "read": "excerpt"
+  },
+  "smp2026": {
+   "chip": "SMP ’26",
+   "who": "Authors not captured (2026)",
+   "what": "A decoding framework reported to reach lower logical failure rates than the released correlated-matching decoder on public surface-code data from a superconducting processor. Seen only as a search-engine excerpt.",
+   "src": "‘SMP: A General Hyperedge-Based Framework for Circuit-Level Quantum Error Correction’, arXiv:2610.02734",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I42-C",
+   "Idea 42 conjecture: stacking public amateur-beacon receptions on rocket launches shows a measurable loss of high-band shortwave paths through the exhaust hole, or confirms the 1979 null with far more data",
+   "EST",
+   "none; untested proposal drafted by AI; nothing has been downloaded or run",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I42-N",
+   "No stacked study of amateur-beacon receptions against rocket launches was found",
+   "NOVEL",
+   "prior-art web search 2026-12-19 (AI, 2 standard queries, 1 page read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I42-E",
+   "Idea 42 scores: upside 3, novelty 3, data speed 5, solo fit 4; total 15, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I42-N1",
+   "Sums only: 3 million divided by 86 is about 35,000; two a week is 104 a year",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I42-S1",
+   "A 1979 launch: 86 shortwave paths monitored; expected blackout did not occur; effect judged negligible (NTIA TR-82-110)",
+   "REPORTED",
+   "government report page fetched once by an automated reader; no person opened it",
+   "REPORTED"
+  ],
+  [
+   "I42-S2",
+   "A 2017 launch: plasma hole about 900 km across, electron content down 10 to 70 percent (Space Weather 16, 172)",
+   "CITE",
+   "search-engine excerpts only; page not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I42-S3",
+   "More than 4,000 beacon stations and over 3 million receptions a day in a public database (workshop poster, 2024); an aggregated archive of three networks (data page); about two launches a week (EGU25-3801); recent depletion studies (ACP 26, 4531; Remote Sensing 17, 3327)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I42-S4",
+   "Language-model agents assembling classical simulation code against hardware claims of classical hardness, results at 8 to 20 qubits (arXiv:2611.15000)",
+   "CITE",
+   "arXiv abstract page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I42-S5",
+   "Prior art for rejected candidates: weather radar for debris falls (NTRS 20160012720; arXiv:2611.01001); a re-entry study with an ionosonde (doi:10.1038/s43247-025-03154-8); agentic microscopy (arXiv:2501.10385); sanity checks for agentic data science (arXiv:2604.11003); aircraft noise and bird sound at 103 sites (Front. Ecol. Evol. 11:1149097); AI outages and commits (working paper); decoder on public surface-code data (arXiv:2610.02734)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}
