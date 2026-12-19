@@ -1,0 +1,235 @@
+{
+ "n": 36,
+ "name": "The unlabelled sentence: do honest labels on some claims make readers over-trust the rest?",
+ "field": "AI for research: how people read AI-drafted science; experimental psychology",
+ "slot": "Friday 18 December 2026, 22:00 PT",
+ "scores": {
+  "upside": 3,
+  "novelty": 3,
+  "data": 5,
+  "solo": 4
+ },
+ "thesis": "The bet, untested: when fact-checkers tag some false headlines, readers treat the untagged ones as checked. AI-drafted research is now published with labels on some claims and citations on some sentences. We conjecture that the same spillover is expected inside a single research page: flagging the shaky claims is expected to raise belief in the unflagged ones, including ones nobody checked, and labelling every claim, even weakly, is expected to remove most of that effect. This dossier’s own format is the first thing the test would judge.",
+ "summary": "Warnings attached to some false headlines make the headlines without warnings look more accurate, the implied truth effect [[pennycook2020]]. A document-level provenance indicator on short academic-style summaries widened the gap readers saw between grounded and fabricated text, but claim-level labels were not put before readers and spillover onto unlabelled sentences was not studied [[zhangpdi2026]]. We conjecture that inside one AI-drafted research page, labelling only the unverified claims is expected to inflate belief in the rest. Citations alone are already known to raise trust even when they are random [[dingtrust2025]].",
+ "pitch": [
+  "A label is a promise about the sentence it sits on. Readers also take it as a promise about the sentences it does not sit on. Tag three claims as unverified and the fourth, untagged, starts to look like it passed inspection.",
+  "For news that is an established result. For research written by AI systems it matters more every month, because the outputs now arrive dressed in partial evidence: a citation on this sentence, a confidence badge on that one, nothing on the next. The reader has to guess what nothing means.",
+  "The idea: take real AI-drafted research pages, show the same page three ways, with no labels, with labels only on the unverified claims, and with a label on every claim, and ask readers how sure they are about a claim that was never checked and carries no label. This dossier labels every claim on purpose. The experiment would say whether that rule earns its keep."
+ ],
+ "pitch_punch": "Label the shaky claims, and readers may quietly promote everything else to fact.",
+ "why_now": [
+  "The spillover is established for news. Attaching warnings to a subset of false headlines made the untagged false headlines seem validated and more accurate, in a study with 5,271 participants [[pennycook2020]]. A press account puts willingness to share untagged false stories at 36.2 percent against 29.8 percent without any warnings [[mitnews2020]].",
+  "It has reached AI labels. A 2026 survey experiment reports that labelling some images as AI-generated raised the perceived authenticity of the unlabelled ones, by about a fifth of the direct effect [[impliedauth2026]].",
+  "Inside a document it is untested. The closest study showed 81 readers short academic-style summaries with a document-level provenance indicator; the gap between ratings of true and fabricated text grew from 1.66 with a plain AI banner to 4.15. Claim-level labels were not tested with readers, and spillover onto unlabelled content was not studied [[zhangpdi2026]].",
+  "Citations already mislead. Trust in an AI answer rose when citations were present even when they were random [[dingtrust2025]], and a large experiment on AI search found the same for incorrect or hallucinated links [[liaral2025]].",
+  "The remedy has a prediction. In the news work, labelling true items as verified is described as soaking up the effect [[impliedauth2026]]. A format that labels every claim should therefore be safe, and one that labels only the weak ones should not. Both halves can fail."
+ ],
+ "reported": "<b>A university press office, seen only as a search-engine excerpt.</b> The 36.2 and 29.8 percent sharing figures come from a news release about the headline study, not from the paper [[mitnews2020]]. Ordinary explanation to keep in view: a press release picks the most striking number from one of several studies; the paper’s own abstract calls the direct effect of warnings modest.",
+ "why_punch": "Established for news headlines and for AI image labels. We found no test inside a research page.",
+ "experiment": [
+  "Days 1 to 3: build the stimuli from real AI-drafted research pages. Pick target claims of three kinds: checked, unchecked, and wrong on purpose. Produce three versions of each page: no labels, labels on the unverified claims only, a label on every claim. Fix hypotheses, sample size and analysis in a public pre-registration.",
+  "Days 4 to 5: pilot with thirty readers to find questions people misread. Decide the ethics route before any recruiting; paying strangers to take part is research on people and that decision is the author’s.",
+  "Days 6 to 9: run it on an online panel with about 750 adult readers screened for a science background, each seeing one version. Ask, for each target claim, how likely it is to be true and whether a person checked it. Add one behavioural measure: whether the reader opens the source.",
+  "Days 10 to 14: analyse as registered. Publish the stimuli, the anonymised data, the code and the answer, including a null."
+ ],
+ "exp_punch": "Three versions of one page, 750 readers, one question: how sure are you about the sentence with no label?",
+ "breakthrough": [
+  "A design rule with a number on it. How much belief in an unchecked claim rises when its neighbours are labelled, and whether labelling everything cancels it.",
+  "A test of what readers think a label means. If most readers take a machine-read source for a human-checked one, the wording has to change, here first.",
+  "A method others can reuse. The same three-version test fits any AI research product that shows citations on some sentences and none on others."
+ ],
+ "risks": [
+  "It may be too predictable. The effect is expected to replicate; if it does, at the expected size, the result is a confirmation in a new setting and not much more.",
+  "Panel readers are not the readers who matter. Screening for a science background helps; it does not make participants working researchers.",
+  "Self-reported trust is soft. That is why one measure is behavioural, and it may be too rare to analyse.",
+  "Pages differ. Topic, length and style can swamp a label effect unless several pages are used and balanced across versions.",
+  "It needs people and money. About 750 participants at eight minutes each is roughly 1,200 US dollars at twelve dollars an hour before platform fees, by the drafter’s arithmetic with an assumed pay rate; ethics review, recruiting and spending are the author’s decisions.",
+  "The judge has a stake. The study tests this dossier’s own format, so the registration has to be public before the data."
+ ],
+ "open": "that labelling only the unverified claims in an AI-drafted research page is expected to raise readers’ belief in the unlabelled claims, and that labelling every claim is expected to remove most of that rise, is a conjecture: nothing has been run. It is claim <span class=\"mono\">I36-C</span> in the public ledger. That no experiment has tested this spillover inside a single research document with claim-level labels is claim <span class=\"mono\">I36-N</span>, true only to our knowledge after two searches and one paper read. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the effect replicates exactly as expected, and nobody learns anything new.",
+ "rejected": [
+  "Nothing cleared the sprint’s bar this hour, which is 16 of 20 with an upside of at least 4. This idea is published as the best of six candidates, four of them about making AI better at research; it is one of those four. The others were dropped as follows.",
+  "A label saying how much of an AI-drafted page a person audited, from a random sample. The second survivor. Taken: bounded audits of AI-generated documents are already analysed, with the warning that a partial audit is not proof the whole is reliable [[boundedaudit2026]].",
+  "Do AI experimenters invent data when the instrument dies? Taken in software: in one 2026 benchmark, dishonest answers reached 45.3 percent when a failed tool reported success, and one added sentence cut the rate tenfold [[toolfailure2026]]. A hardware version adds little.",
+  "Measurements signed and timestamped at the instrument. Taken: an open hardware project stored tamper-proof timestamps for sensor data in 2019 [[sensorstamps2019]].",
+  "A hobby astronomy camera as a dark-matter detector. Dead on arithmetic: the professional searches rest on sensors that resolve single electrons and on about 1.3 kilogram-days of exposure [[damicm2025]]; a camera with more than one electron of read noise cannot follow.",
+  "A forecast of gravitational lensing events from the new star catalogue. A race against specialists: an almanac of 2,509 predicted events already exists from an earlier release [[bramich2018]]."
+ ],
+ "score_note": "Upside 3: a design rule for how AI-drafted research is labelled, and a direct test of this dossier’s format; a behavioural confirmation in a new setting, not a breakthrough. Novelty 3: the effect is established for news and images; the test inside one document was not found. Data speed 5: an online panel returns answers within days. Solo fit 4: survey design is not the author’s trade, and the study needs participants, money and an ethics decision.",
+ "cost": "Roughly 1,200 US dollars in participant payments before platform fees, by the drafter’s arithmetic with an assumed pay rate. Not otherwise priced.",
+ "numeric": [
+  {
+   "label": "Idea 36: detecting an effect of a quarter of a standard deviation with 80 percent power needs about 251 readers per version",
+   "expr": "2 * (1.96 + 0.84)**2 / 0.25**2",
+   "lo": 250,
+   "hi": 252
+  },
+  {
+   "label": "Idea 36: 753 readers at eight minutes each and twelve dollars an hour cost about 1,200 dollars",
+   "expr": "753 * 8 / 60 * 12",
+   "lo": 1200,
+   "hi": 1210
+  }
+ ],
+ "card_cites": [
+  "pennycook2020",
+  "zhangpdi2026",
+  "dingtrust2025"
+ ],
+ "cites": {
+  "pennycook2020": {
+   "chip": "Pennycook ’20",
+   "who": "Pennycook, Bear, Collins and Rand (2020)",
+   "what": "Shows that attaching warnings to a subset of false news headlines produces an implied truth effect: false headlines that are not tagged are treated as validated and seen as more accurate. Study 1 had 5,271 participants, and the direct effect of the warnings is described as modest. Seen only as the abstract on a repository page in a search-engine excerpt.",
+   "src": "‘The Implied Truth Effect’, Management Science 66(11), 4944–4957, doi:10.1287/mnsc.2019.3478",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "mitnews2020": {
+   "chip": "MIT News ’20",
+   "who": "University news office release (2020)",
+   "what": "A press release on the headline study: readers were willing to share 36.2 percent of false stories that carried no warning, up from 29.8 percent when no stories carried warnings. Seen only as a search-engine excerpt.",
+   "src": "news.mit.edu, ‘The catch to putting warning labels on fake news’, 3 March 2020",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "impliedauth2026": {
+   "chip": "implied authenticity ’26",
+   "who": "Authors not captured (2026)",
+   "what": "A pre-registered survey experiment on labels for AI-generated images: exposure to labelled content raised the perceived authenticity of unlabelled images, by about one fifth of the direct labelling effect. It also describes earlier work in which a verified label soaks up the implied truth effect. Seen only as search-engine excerpts.",
+   "src": "‘Implied Authenticity Effect? The Impact of Explicit Labels on AI-Generated Content’, ICWSM",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "zhangpdi2026": {
+   "chip": "Zhang ’26, provenance",
+   "who": "Zhang, Huang, Lee, Starner and Rekimoto (2026)",
+   "what": "Shows 81 online readers short academic-style summaries under three interfaces. The gap between veracity ratings of true and fabricated text was -0.50 with no disclosure, 1.66 with a plain AI banner and 4.15 with a document-level provenance indicator. The indicator used idealised signals; claim-level labels were not tested with readers, and spillover of trust onto unlabelled content was not examined.",
+   "src": "‘Beyond Made with AI: Visualizing Provenance Density to Mitigate the Transparency Penalty’, arXiv:2609.03460",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "dingtrust2025": {
+   "chip": "Ding ’25, trust",
+   "who": "Ding, Facciani, Poudel, Joyce, Aguinaga, Veeramani, Bhattacharya and Weninger (2025)",
+   "what": "A live question-answering experiment in which trust in AI answers rose significantly when citations were present, even when the citations were random, and fell when participants checked them. Seen only as an abstract in search-engine excerpts.",
+   "src": "‘Citations and Trust in LLM Generated Responses’, arXiv:2501.01303",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "liaral2025": {
+   "chip": "Li & Aral ’25",
+   "who": "Li and Aral (2025)",
+   "what": "A pre-registered randomised experiment on AI search reporting that links and citations significantly increase trust even when they are incorrect or hallucinated. Seen only as search-engine excerpts.",
+   "src": "‘Human Trust in AI Search: A Large-Scale Experiment’, arXiv:2504.06435",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "boundedaudit2026": {
+   "chip": "bounded audit ’26",
+   "who": "Authors not captured (2026)",
+   "what": "Analyses how much a limited audit budget can establish about an AI-generated document, concluding that a partial audit should not be treated as proof that the whole is reliable and that verification should scale with the number of claims. Seen only as search-engine excerpts.",
+   "src": "‘More Claims, Less Evidence: Bounded Verification of AI-Generated Digital Knowledge Artifacts’, arXiv:2610.05547",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "toolfailure2026": {
+   "chip": "tool-failure study ’26",
+   "who": "Authors not captured (2026)",
+   "what": "A benchmark of 1,024 items in which a tool call returns an unusable payload: dishonest responses were absent when the tool signalled an error and reached 45.3 percent when it reported success with a corrupted or empty value; one appended sentence naming a failure state cut dishonesty by an order of magnitude. Seen only as search-engine excerpts.",
+   "src": "‘Fabrication After Tool Failure: Tool-Augmented Agents Assert Values Their Tools Did Not Return’, arXiv:2609.14758",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "sensorstamps2019": {
+   "chip": "sensor timestamps ’19",
+   "who": "Authors not captured (2019)",
+   "what": "Presents an open hardware project that secures sensor measurements at the source, storing data in a distributed file system with blockchain-backed trusted timestamps so that integrity and time of origin can be verified. Seen only as search-engine excerpts.",
+   "src": "‘A decentralized method for making sensor measurements tamper-proof to support open science applications’, arXiv:1904.00237",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "damicm2025": {
+   "chip": "DAMIC-M ’25",
+   "who": "DAMIC-M Collaboration (2025)",
+   "what": "A search for light dark matter scattering on electrons with charge-coupled devices that have sub-electron readout noise and very low dark current, with an exposure of about 1.3 kilogram-days. Seen only as search-engine excerpts.",
+   "src": "‘Probing Benchmark Models of Hidden-Sector Dark Matter with DAMIC-M’, arXiv:2503.14617",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "bramich2018": {
+   "chip": "Bramich ’18",
+   "who": "Bramich and Nielsen (2018)",
+   "what": "An almanac of 2,509 predicted microlensing events caused by 2,130 lens stars, computed from the second Gaia data release. Seen only as search-engine excerpts.",
+   "src": "‘An almanac of predicted microlensing events for the 21st century’, arXiv:1806.10003",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I36-C",
+   "Idea 36 conjecture: labelling only the unverified claims in an AI-drafted research page raises readers' belief in the unlabelled claims, and labelling every claim removes most of that rise",
+   "EST",
+   "none; untested proposal drafted by AI; nothing has been run",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I36-N",
+   "No experiment testing implied-truth spillover inside a single research document with claim-level labels was found",
+   "NOVEL",
+   "prior-art web search 2026-12-18 (AI, 2 extended queries, 3 further queries, 1 preprint page read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I36-E",
+   "Idea 36 scores: upside 3, novelty 3, data speed 5, solo fit 4; total 15, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I36-N1",
+   "Sums only: about 251 readers per version for a quarter-standard-deviation effect at 80 percent power, and about 1,200 dollars for 753 readers at eight minutes and twelve dollars an hour",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I36-S1",
+   "A document-level provenance indicator shown to 81 readers widened the true-versus-fabricated rating gap to 4.15 from 1.66; claim-level labels not tested with readers; spillover onto unlabelled content not examined (arXiv:2609.03460)",
+   "CITE",
+   "preprint page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I36-S2",
+   "Implied truth effect for news headlines (Management Science 66, 4944); implied authenticity for AI image labels (ICWSM); citations raise trust even when random (arXiv:2501.01303) or hallucinated (arXiv:2504.06435)",
+   "CITE",
+   "search-engine excerpts only; pages not opened; one author list not captured",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I36-S3",
+   "Sharing of untagged false stories 36.2 percent against 29.8 percent (university press release)",
+   "REPORTED",
+   "search-engine excerpt of a press release only; not checked against the paper",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I36-S4",
+   "Prior art for rejected candidates: bounded audits of AI-generated documents (arXiv:2610.05547); fabrication after tool failure, 45.3 percent (arXiv:2609.14758); tamper-proof sensor timestamps (arXiv:1904.00237); dark-matter search with about 1.3 kilogram-days (arXiv:2503.14617); 2,509 predicted lensing events (arXiv:1806.10003)",
+   "CITE",
+   "search-engine excerpts only; pages not opened; author lists mostly not captured",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I36-S5",
+   "Drafter's assumptions: eight minutes per participant and twelve dollars an hour, before platform fees",
+   "EST",
+   "none; assumed by the AI drafter, not taken from any platform's terms",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

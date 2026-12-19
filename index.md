@@ -43,6 +43,7 @@ An Open Dossier · **Ideas-001**
 | Idea 29 · Entanglement on a stargazer’s budget | The paradox has been photographed with a lab camera. Nobody was found to have tried the one from the telescope shop. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | mcfadden2025, camerareview, cameron2024 |
 | Idea 30 · The lithium flash | The sky has a lithium line. Rockets are adding to it. One laser is watching. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | leedsproject, gerding2026, physicsworld2026, shelyakkit |
 | Idea 32 · The butterfly test | A lake cannot be copied. An agent can. Kick one copy and watch. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | ord2025, jaca2026, zhao2026 |
+| Idea 36 · The unlabelled sentence | Label the shaky claims, and readers may quietly promote everything else to fact. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | pennycook2020, zhangpdi2026, dingtrust2025 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 | Idea 34 · The eye as a detector | Can you see a single photon? Decades on, the answer is still disputed. Be the detector. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | tinsley2016, holmes2018, vdreep2023 |
 
@@ -120,8 +121,11 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 35: 55 of 63 simulated runs is about 87 percent
 - [PASS] Idea 35: 3 of 42 real runs is about 7 percent
 - [PASS] Idea 35: three models, three dials at four levels, ten repeats, two conditions and twelve tries make 8,640 model calls
+- [PASS] Idea 36 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20
+- [PASS] Idea 36: detecting an effect of a quarter of a standard deviation with 80 percent power needs about 251 readers per version
+- [PASS] Idea 36: 753 readers at eight minutes each and twelve dollars an hour cost about 1,200 dollars
 
-**TOTAL: 70 checks · 70 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 73 checks · 73 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -147,7 +151,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 35 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 36 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 > **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal that nobody has tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
@@ -501,6 +505,16 @@ AI aces the simulated lab and flunks the real one. Build the bench that shows wh
 
 An open network of automated laboratories ran 4,303 real experiments proposed by nine language models and reports that optimisation success fell from 87 percent in simulation to 7 percent on hardware [AISLE ’26]. A teaching rig built from a microcontroller, LEDs and a light sensor closes the same kind of loop for under a hundred dollars [Baird ’23]. We conjecture that this rig, with real saturation, noise and drift dialled up step by step, is expected to locate the fault that breaks the models and to test whether telling them to characterise the instrument first repairs it. A nearby real-hardware comparison of agents and classical optimisers exists [colour testbed ’26]; this causal sweep was not found.
 
+### Idea 36 — The unlabelled sentence: do honest labels on some claims make readers over-trust the rest?
+
+Label the shaky claims, and readers may quietly promote everything else to fact.
+
+`15 of 20 · below the bar · untested: claims I36-C, I36-N, I36-E · chapter idea-036.html`
+
+**The case in one paragraph, with sources**
+
+Warnings attached to some false headlines make the headlines without warnings look more accurate, the implied truth effect [Pennycook ’20]. A document-level provenance indicator on short academic-style summaries widened the gap readers saw between grounded and fabricated text, but claim-level labels were not put before readers and spillover onto unlabelled sentences was not studied [Zhang ’26, provenance]. We conjecture that inside one AI-drafted research page, labelling only the unverified claims is expected to inflate belief in the rest. Citations alone are already known to raise trust even when they are random [Ding ’25, trust].
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -710,3 +724,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Baird ’23** — Baird and Sparks (2023). A protocol for building a minimal self-driving laboratory that matches colours with LEDs and a light sensor under a small microcontroller, with Bayesian optimisation, for under 100 US dollars and less than an hour of setup by the authors’ account. Seen only as abstracts in search-engine excerpts. *‘Building a Hello World for self-driving labs: The Closed-loop Spectroscopy Lab Light-mixing demo’, STAR Protocols 4, 102329, doi:10.1016/j.xpro.2023.102329*
 
 - **colour testbed ’26** — Testbed authors (2026); author list not captured. A physical testbed built from a commercial laboratory robot that compares Bayesian and agentic optimisation on a closed-loop colour-formulation task; in one campaign the agent checked for drift and concluded it had reached the noise floor. Seen only as search-engine excerpts. *‘A Physical Testbed for Self-Driving Laboratories: Comparing Bayesian and Agentic Optimization in a Minimal Closed-Loop Color Formulation Task’, arXiv:2611.11690*
+
+- **Pennycook ’20** — Pennycook, Bear, Collins and Rand (2020). Shows that attaching warnings to a subset of false news headlines produces an implied truth effect: false headlines that are not tagged are treated as validated and seen as more accurate. Study 1 had 5,271 participants, and the direct effect of the warnings is described as modest. Seen only as the abstract on a repository page in a search-engine excerpt. *‘The Implied Truth Effect’, Management Science 66(11), 4944–4957, doi:10.1287/mnsc.2019.3478*
+
+- **Zhang ’26, provenance** — Zhang, Huang, Lee, Starner and Rekimoto (2026). Shows 81 online readers short academic-style summaries under three interfaces. The gap between veracity ratings of true and fabricated text was -0.50 with no disclosure, 1.66 with a plain AI banner and 4.15 with a document-level provenance indicator. The indicator used idealised signals; claim-level labels were not tested with readers, and spillover of trust onto unlabelled content was not examined. *‘Beyond Made with AI: Visualizing Provenance Density to Mitigate the Transparency Penalty’, arXiv:2609.03460*
+
+- **Ding ’25, trust** — Ding, Facciani, Poudel, Joyce, Aguinaga, Veeramani, Bhattacharya and Weninger (2025). A live question-answering experiment in which trust in AI answers rose significantly when citations were present, even when the citations were random, and fell when participants checked them. Seen only as an abstract in search-engine excerpts. *‘Citations and Trust in LLM Generated Responses’, arXiv:2501.01303*

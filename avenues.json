@@ -396,6 +396,18 @@
    ]
   },
   {
+   "name": "Idea 36 · The unlabelled sentence",
+   "thesis": "Label the shaky claims, and readers may quietly promote everything else to fact. Untested conjecture, scored 15 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "pennycook2020",
+    "zhangpdi2026",
+    "dingtrust2025"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -828,6 +840,24 @@
     "expr": "3 * 3 * 4 * 10 * 2 * 12",
     "lo": 8640,
     "hi": 8640
+   },
+   {
+    "label": "Idea 36 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20",
+    "expr": "3 + 3 + 5 + 4",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 36: detecting an effect of a quarter of a standard deviation with 80 percent power needs about 251 readers per version",
+    "expr": "2 * (1.96 + 0.84)**2 / 0.25**2",
+    "lo": 250,
+    "hi": 252
+   },
+   {
+    "label": "Idea 36: 753 readers at eight minutes each and twelve dollars an hour cost about 1,200 dollars",
+    "expr": "753 * 8 / 60 * 12",
+    "lo": 1200,
+    "hi": 1210
    }
   ]
  }

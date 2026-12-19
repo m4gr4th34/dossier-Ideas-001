@@ -48,8 +48,9 @@
 | 31 | Idea 29 — Entanglement on a stargazer’s budget: can a hobby astronomy camera catch photon pairs arriving together? | Quantum optics; low-cost instruments and teaching | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-029.html) |
 | 32 | Idea 30 — The lithium flash: can a 3D-printed spectrograph watch falling rockets stain the sky? | Upper-atmosphere optics; space-debris pollution; low-cost instruments | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-030.html) |
 | 33 | Idea 32 — The butterfly test: fork an AI agent mid-task, nudge one copy, and see if its jumpiness predicts its half-life | AI for research: reliability of long-running agents; dynamical-systems methods | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-032.html) |
-| 34 | Idea 2 — A hunt for dark compact objects in Gaia’s star tracks | Astrophysics, dark matter | 14 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-002.html) |
-| 35 | Idea 34 — The eye as a detector: one observer’s few-photon accuracy curve, measured at home | Vision science and quantum optics: measuring the human eye as a photon detector | 13 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-034.html) |
+| 34 | Idea 36 — The unlabelled sentence: do honest labels on some claims make readers over-trust the rest? | AI for research: how people read AI-drafted science; experimental psychology | 15 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-036.html) |
+| 35 | Idea 2 — A hunt for dark compact objects in Gaia’s star tracks | Astrophysics, dark matter | 14 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-002.html) |
+| 36 | Idea 34 — The eye as a detector: one observer’s few-photon accuracy curve, measured at home | Vision science and quantum optics: measuring the human eye as a photon detector | 13 / 20 | [read](https://m4gr4th34.github.io/dossier-Ideas-001/idea-034.html) |
 <!-- IDEAS:END -->
 
 **Chapters are separate, living pages (author's direction, 2026-12-17).** Chapter 1, the list, is `index.html`. Each idea is its own chapter, `idea-NNN.html`, generated from `ideas/idea-NNN.json` by `tools/build_ideas.py` (see `tools/README.md`).
