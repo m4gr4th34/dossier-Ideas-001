@@ -251,6 +251,18 @@
    ]
   },
   {
+   "name": "Idea 38 · The next STEVE",
+   "thesis": "The last new auroral forms were already sitting in amateurs’ photos. The next one probably is too. Untested conjecture, scored 16 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "grandin2025",
+    "grandin2026",
+    "palmroth2020"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -888,6 +900,12 @@
     "expr": "1810000 / (10 * 365.25)",
     "lo": 490,
     "hi": 500
+   },
+   {
+    "label": "Idea 38 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20",
+    "expr": "4 + 3 + 5 + 4",
+    "lo": 16,
+    "hi": 16
    }
   ]
  }

@@ -1,0 +1,205 @@
+{
+ "n": 38,
+ "name": "The next STEVE: search the citizen aurora archive for sky phenomena nobody has named",
+ "field": "Space physics and citizen science: machine search of amateur aurora photographs",
+ "slot": "Saturday 19 December 2026, 00:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 5,
+  "solo": 4
+ },
+ "thesis": "The bet, untested: several of the last decade’s new upper-atmosphere light phenomena were first noticed by amateur photographers, not instruments. An open, moderated archive holds more than ten thousand of their observations, and the studies that use it pick photographs by hand. We conjecture that a machine search of that archive for photographs unlike all the others is expected to surface candidate unnamed forms, and that rewinding the archive is expected to show whether the method would have flagged the known discoveries before they had names. A real new form is the unlikely prize; the rewind test is the two-week result.",
+ "summary": "Citizen photographers brought STEVE, the auroral dunes and several new halos to scientists’ attention, and a volunteer following a live classification stream led to a dawnside counterpart of STEVE [[grandin2025]]. A public, moderated archive with an open interface holds more than 10,000 open-access observations, and a 2026 study of the May 2024 superstorm describes no automated search of the photographs [[grandin2026]]. We conjecture that an unsupervised search of that archive for outlying skies is expected to produce candidates worth an expert’s look, and that hiding the names and rewinding the dates is expected to measure whether it would have caught the dunes, first photographed in October 2018 [[palmroth2020]].",
+ "pitch": [
+  "STEVE was a ribbon of mauve light that aurora chasers had photographed for years before any scientist asked what it was. The dunes were stripes in the green glow that Finnish hobbyists spotted and a physicist then explained. In both cases the discovery was already in the pictures. Somebody had to notice.",
+  "Noticing does not scale. There are far more photographs than expert eyes, and the big storms of this solar maximum added more. The professional machine-learning work in this field classifies images from scientific cameras into known forms. Nobody appears to have asked a machine the amateur’s question of the amateur’s own photographs: which of these skies looks like nothing else?",
+  "The idea: pull the open archive, mask out the ground, turn each sky into a feature vector, and rank photographs by how far they sit from everything else. Then test the method on history: wind the archive back to before a form was named and see whether those photographs float to the top."
+ ],
+ "pitch_punch": "The last new auroral forms were already sitting in amateurs’ photos. The next one probably is too.",
+ "why_now": [
+  "The track record is real. A 2025 review credits citizen photographers with STEVE and the dunes, amateur observers in Finland and Sweden with several new halos reported through the archive, and a volunteer watching a real-time classification stream with the dawnside counterpart of STEVE [[grandin2025]].",
+  "The archive is open. It is public, content-moderated, has an open interface, records times and coordinates, and holds more than 10,000 open-access observations, many with photographs [[grandin2026]].",
+  "Nobody has machine-searched it. The superstorm study gathered 696 survey reports from over 30 countries, selected and corrected by hand; its identifications of STEVE, dunes and red arcs were not systematically validated, and it describes no automated image search [[grandin2026]]. The review discusses machine learning only in general terms and argues that humans are better at spotting the unusual [[grandin2025]].",
+  "The tools exist next door. Unsupervised clustering has been applied to images from scientific all-sky cameras, sorting them into 37 morphological classes [[allskyclusters]], and astronomy has general-purpose anomaly-detection frameworks for image archives [[astronomaly]].",
+  "New classes are still turning up. A December 2026 preprint builds a detector for optical microbursts, described as a new class of auroral phenomena found by a photometer project [[microbursts2026]]. On one extended search, no unsupervised hunt for unnamed forms in citizen photographs was found."
+ ],
+ "reported": "<b>Read as two papers’ own descriptions, not checked against the archive.</b> The archive’s size, openness and interface are as the superstorm study describes them [[grandin2026]]; the archive itself was not opened, and its licence terms were not read. Ordinary explanation to keep in view: open access to view is not permission to republish, and the photographs belong to the people who took them. The review recommends consulting the copyright holder before publishing a photograph [[grandin2025]].",
+ "why_punch": "Citizens keep finding new sky phenomena by eye. We found no machine that has looked through their archive for the next one.",
+ "experiment": [
+  "Days 1 to 3: pull the archive’s records through its open interface: times, places and image links. Read the licence first. Keep identifiers and links; publish no photograph. Count what exists by year.",
+  "Days 4 to 6: mask the ground and horizon, turn each sky into features with a general image model, cluster, and score every photograph by its distance from the rest. Have a vision model describe each outlier in plain words, with form names forbidden.",
+  "Days 7 to 10: the rewind test. Use only photographs taken before a form was named as the background, and ask whether the first photographs of that form rank among the top outliers. The dunes of October 2018 are the main case.",
+  "Days 11 to 14: run it on everything, the 2024 superstorms included. Review the top two hundred by hand, sort them into camera artefact, known form and unexplained, and publish the ranked list of archive identifiers with reasons. Showing it to space physicists or to the archive’s keepers is the author’s decision."
+ ],
+ "exp_punch": "Hide the names, rewind the archive, and see whether the method flags the dunes before anyone called them dunes.",
+ "breakthrough": [
+  "A short list of unexplained skies for experts to judge. If one holds up, it is a new upper-atmosphere phenomenon, found the way the last ones were.",
+  "A measured answer to whether a machine can do what sharp-eyed amateurs did, with a hit rate from the rewind test.",
+  "A method that moves. The same search fits other open sky archives: halos, night-shining clouds, storm-related glows."
+ ],
+ "risks": [
+  "The outliers may be junk. Lens flares, clouds, the Moon, streetlights and heavy editing are all unlike a normal aurora photograph, and may fill the top of the list.",
+  "Cameras differ more than skies. Features may cluster by lens, exposure and foreground and not by what the aurora is doing.",
+  "The rewind test leaks. General image models were trained on the internet after these forms became famous, so passing the test does not prove the method finds the truly unknown.",
+  "People have already looked. Thousands of chasers and the archive’s moderators have seen these photographs; the review’s authors think humans are the better anomaly detectors [[grandin2025]].",
+  "A candidate is not a discovery. Establishing a new form needs several simultaneous photographs, altitude by triangulation and satellite data, which is specialist work beyond two weeks.",
+  "The archive is small and mostly Finnish, and the photographs are not the project’s to publish."
+ ],
+ "open": "that an unsupervised search of an open citizen aurora archive for outlying photographs is expected to surface candidate unnamed sky phenomena, and that a rewind test is expected to show whether it would have flagged the auroral dunes before they were named, is a conjecture: nothing has been downloaded or run. It is claim <span class=\"mono\">I38-C</span> in the public ledger. That no unsupervised search for unnamed forms in citizen aurora photographs has been published is claim <span class=\"mono\">I38-N</span>, true only to our knowledge after one extended search and two papers read. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the top outliers are lens flares, clouds and streetlights.",
+ "rejected": [
+  "Five candidates were sketched this hour, three of them about making AI better at research. This idea uses a machine to search, but it is a space-physics idea and not one of those three. The others were dropped as follows.",
+  "A count of how many AI-generated discoveries have been confirmed by experiment. The second survivor, judged from excerpts only. Partly done: a 2026 index of the field already notes that the list of experimentally confirmed AI discoveries remains short [[aiindex2026]]. Upside 3.",
+  "Testing many AI conjectures at once with pooled experiments. A known method in a new coat: group testing is long established for screening [[poolpy2025]], and no sharper version was found.",
+  "Does practice on one real laboratory teach a model bench sense that carries to another instrument? Too close to work already under way: small language models are being tuned on domain knowledge to run real instruments [[diao2026]].",
+  "A backyard survey for animals and fungi that glow under ultraviolet light. Taken: a community project already reports at least 15 new accounts across 15 species [[whitcher2024]]."
+ ],
+ "score_note": "Upside 4: a new upper-atmosphere phenomenon is a real discovery and the last several came this way; the chance of one from a two-week search is small, and the likelier product is a reviewed list and a hit rate. Novelty 3: clustering of scientific aurora images and anomaly detection in astronomy are published; the search of citizen photographs for unnamed forms was not found. Data speed 5: the archive is described as open, and features for ten thousand images take hours. Solo fit 4: a laptop and paid model access suffice, but judging candidates needs a space physicist.",
+ "cost": "A laptop and paid access to image models for about ten thousand photographs. Not priced.",
+ "card_cites": [
+  "grandin2025",
+  "grandin2026",
+  "palmroth2020"
+ ],
+ "cites": {
+  "grandin2025": {
+   "chip": "Grandin ’25, review",
+   "who": "Grandin, Ledvina and 19 co-authors (2025)",
+   "what": "A review of citizen science in space and atmospheric sciences. It credits auroral photographers with bringing STEVE to scientists’ attention, citizen photographs with the study of auroral dunes, amateur observers in Finland and Sweden with several new halos reported through a public archive, and a volunteer following a real-time classification stream with the dawnside counterpart of STEVE. It discusses machine learning only in general terms, argues that humans are better at spotting unusual features, and lists calibration and copyright as open problems. About the first four fifths of the page were read.",
+   "src": "‘Citizen Science in Space and Atmospheric Sciences: Opportunities and Challenges’, doi:10.1007/s10712-025-09888-6",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "grandin2026": {
+   "chip": "Grandin ’26, storm",
+   "who": "Grandin, Bruus, Ledvina and about a dozen co-authors (2026)",
+   "what": "Collects citizen observations of the 10 May 2024 geomagnetic superstorm: 696 survey reports from over 30 countries and 186 observations from a public, content-moderated archive with an open interface that holds more than 10,000 open-access observations. Selection and corrections were manual, form identifications were not systematically validated, and no machine learning or automated image search is described.",
+   "src": "‘The Gannon Storm: Citizen science observations during the geomagnetic superstorm of 10 May 2024’, arXiv:2610.19929",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "palmroth2020": {
+   "chip": "Palmroth ’20",
+   "who": "Palmroth, Grandin, Helin and co-authors (2020)",
+   "what": "Presents a new auroral form named the dunes, photographed by citizen observers on 7 October 2018 from several places in Finland and Sweden, and interprets it as a sign of atmospheric waves. Seen only as abstracts in search-engine excerpts.",
+   "src": "‘Citizen Scientists Discover a New Auroral Form: Dunes Provide Insight Into the Upper Atmosphere’, AGU Advances, doi:10.1029/2019AV000133",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "allskyclusters": {
+   "chip": "all-sky clustering",
+   "who": "Authors and year not captured",
+   "what": "Described in a search-engine excerpt as the first attempt to classify auroral forms by unsupervised learning on images from scientific all-sky cameras, yielding 37 morphological classes. The paper itself was not identified with certainty.",
+   "src": "Excerpt on a research-sharing site listing work on unsupervised classification of all-sky auroral images",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "astronomaly": {
+   "chip": "Astronomaly",
+   "who": "Authors not captured (2024 to 2025)",
+   "what": "A general-purpose framework for active anomaly detection in astronomical image archives, in which a human reviews what the machine ranks as unusual. Seen only as search-engine excerpts.",
+   "src": "‘Astronomaly Protege: Discovery through Human-machine Collaboration’ and ‘Enabling unsupervised discovery in astronomical images through self-supervised representations’, MNRAS 530, 1274",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "microbursts2026": {
+   "chip": "microbursts ’26",
+   "who": "Authors not captured (2026)",
+   "what": "Develops a neural network to find and classify optical microbursts, described as a new class of transient auroral phenomena discovered by a photometer project on the Kola Peninsula. Seen only as search-engine excerpts.",
+   "src": "‘Neural network model for detecting auroral optical microbursts’, arXiv:2612.14870",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "aiindex2026": {
+   "chip": "AI Index ’26",
+   "who": "Stanford AI Index report, science chapter (2026)",
+   "what": "An institutional yearly report whose science chapter states that the list of experimentally confirmed AI discoveries remains short and that experimental validation remains expensive. Seen only as a search-engine excerpt.",
+   "src": "AI Index Report 2026, chapter 5, Science",
+   "kind": "agency",
+   "read": "excerpt"
+  },
+  "poolpy2025": {
+   "chip": "PoolPy ’25",
+   "who": "Trouillon and co-authors (2025); author list not captured",
+   "what": "A framework for designing and decoding combinatorial group testing, which pools samples before testing to get more information per test; the method is described as long used for screening. Seen only as search-engine excerpts.",
+   "src": "PoolPy framework for combinatorial group testing, arXiv:2509.03481",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "diao2026": {
+   "chip": "Diao ’26",
+   "who": "Diao, Matsumoto, Hou, Yamashita and Abe (2026)",
+   "what": "Fine-tunes a compact language model on domain knowledge to orchestrate experimental workflows on a real instrument using consumer hardware. Seen only as search-engine excerpts.",
+   "src": "‘Autonomous Laboratory Agent via Customized Domain-Specific Language Model and Modular AI Interface’, arXiv:2602.20669",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "whitcher2024": {
+   "chip": "Whitcher ’24",
+   "who": "Whitcher and co-authors (2024); author list not captured",
+   "what": "A community-science project that reports at least 15 new accounts of biofluorescence across 15 species, 15 families and five phyla, all found by members of the public. Seen only as search-engine excerpts.",
+   "src": "‘Finding Fluorescence: Utilizing community science to document novel biofluorescence occurrences’, bioRxiv 2024.04.24.590905",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I38-C",
+   "Idea 38 conjecture: an unsupervised search of an open citizen aurora archive for outlying photographs surfaces candidate unnamed sky phenomena, and a rewind test shows whether it would have flagged the auroral dunes before they were named",
+   "EST",
+   "none; untested proposal drafted by AI; nothing has been downloaded or run",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I38-N",
+   "No unsupervised search for unnamed forms in citizen aurora photographs was found",
+   "NOVEL",
+   "prior-art web search 2026-12-19 (AI, 2 extended queries, 2 papers read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I38-E",
+   "Idea 38 scores: upside 4, novelty 3, data speed 5, solo fit 4; total 16, clears the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I38-S1",
+   "Superstorm study: 696 survey reports from over 30 countries; a public, moderated archive with an open interface and more than 10,000 open-access observations; manual selection; identifications not systematically validated; no automated image search described (arXiv:2610.19929)",
+   "CITE",
+   "page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I38-S2",
+   "Review: citizens brought STEVE, dunes, new halos and a dawnside counterpart of STEVE to scientists; machine learning discussed only generally; humans argued to be better at spotting the unusual; calibration and copyright listed as problems (doi:10.1007/s10712-025-09888-6)",
+   "CITE",
+   "about four fifths of the page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I38-S3",
+   "Dunes photographed 7 October 2018 from Finland and Sweden (AGU Advances 2020); unsupervised clustering of scientific all-sky images into 37 classes; anomaly-detection frameworks in astronomy; a detector for a new class of auroral microbursts (arXiv:2612.14870)",
+   "CITE",
+   "search-engine excerpts only; pages not opened; one paper not identified with certainty",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I38-S4",
+   "The archive's openness, size and interface are as described by a paper, not checked against the archive; its licence terms were not read",
+   "REPORTED",
+   "a paper's description only; the archive itself was not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I38-S5",
+   "Prior art for rejected candidates: confirmed AI discoveries remain few (AI Index 2026); group testing framework (arXiv:2509.03481); language model tuned for a real instrument (arXiv:2602.20669); 15 new biofluorescence accounts (bioRxiv 2024.04.24.590905)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

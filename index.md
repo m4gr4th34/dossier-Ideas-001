@@ -31,6 +31,7 @@ An Open Dossier · **Ideas-001**
 | Idea 28 · Snow, timed | The laboratory proved the physics. The phone industry built the detector. Nobody has introduced them. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | henley2024, mu2024, plastics2023 |
 | Idea 31 · Proof on trial | Three proofs checked by machine in ten weeks. Each one coughed up an assumption nobody had written down. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | benshahar2026, deng2026, niu2016 |
 | Idea 35 · The nasty bench | AI aces the simulated lab and flunks the real one. Build the bench that shows which fault does it. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | aisle2026, baird2023, testbed2026 |
+| Idea 38 · The next STEVE | The last new auroral forms were already sitting in amateurs’ photos. The next one probably is too. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | grandin2025, grandin2026, palmroth2020 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | A currency rule is a claim about how people will behave. People can be asked. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half | The literature records what worked. The corridor remembers what did not. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -128,8 +129,9 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 37 total: upside 4 + novelty 3 + data speed 4 + solo fit 3 = 14 of 20
 - [PASS] Idea 37: the lunar half-day tide beats against the solar half-day every 14.8 days
 - [PASS] Idea 37: 1.81 million earthquakes in ten years is about 500 a day
+- [PASS] Idea 38 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
 
-**TOTAL: 76 checks · 76 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 77 checks · 77 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -155,7 +157,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 37 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 38 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 > **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal that nobody has tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
@@ -529,6 +531,16 @@ One fault fell into step with the tides before it broke. Check every other fault
 
 Seismicity along the Ridgecrest fault showed enhanced sensitivity to tidal stress from about 1.5 years before the 2019 magnitude 7.1 earthquake, in a purpose-built catalogue of 191,569 events that is public; the paper tested no other sequence and offers its workflow for other fault systems [Beaucé ’23]. A template-matching catalogue of more than 1.81 million southern California earthquakes from 2008 to 2017 is also public [QTM catalogue page]. We conjecture that the same pre-registered test with placebo regions, run before each large earthquake those catalogues cover, is expected to show whether the signal generalises. Tidal effects elsewhere are mixed: absent in one declustered catalogue of induced earthquakes [Glasgow ’25].
 
+### Idea 38 — The next STEVE: search the citizen aurora archive for sky phenomena nobody has named
+
+The last new auroral forms were already sitting in amateurs’ photos. The next one probably is too.
+
+`16 of 20 · cleared the bar · untested: claims I38-C, I38-N, I38-E · chapter idea-038.html`
+
+**The case in one paragraph, with sources**
+
+Citizen photographers brought STEVE, the auroral dunes and several new halos to scientists’ attention, and a volunteer following a live classification stream led to a dawnside counterpart of STEVE [Grandin ’25, review]. A public, moderated archive with an open interface holds more than 10,000 open-access observations, and a 2026 study of the May 2024 superstorm describes no automated search of the photographs [Grandin ’26, storm]. We conjecture that an unsupervised search of that archive for outlying skies is expected to produce candidates worth an expert’s look, and that hiding the names and rewinding the dates is expected to measure whether it would have caught the dunes, first photographed in October 2018 [Palmroth ’20].
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -750,3 +762,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **QTM catalogue page** — Southern California Earthquake Data Center catalogue page (undated). The data centre’s page for the template-matching seismicity catalogue of southern California: a superset of the standard catalogue for 2008 to 2017 with more than 1.81 million earthquakes, and a higher-confidence version of about 900,000. Seen only as a search-engine excerpt. *scedc.caltech.edu, ‘The QTM Seismicity Catalog’; reference Ross, Trugman, Hauksson and Shearer (2019), Science*
 
 - **Glasgow ’25** — Glasgow and co-authors (2025); author list not captured. Finds no significant tidal triggering in declustered catalogues of induced earthquakes in Oklahoma and Kansas, and shows why clustered catalogues must be declustered before such tests. Seen only as search-engine excerpts. *‘Induced Earthquakes Are Generally Not Tidally Triggered in Oklahoma and Kansas’, Journal of Geophysical Research: Solid Earth, doi:10.1029/2024JB030254*
+
+- **Grandin ’25, review** — Grandin, Ledvina and 19 co-authors (2025). A review of citizen science in space and atmospheric sciences. It credits auroral photographers with bringing STEVE to scientists’ attention, citizen photographs with the study of auroral dunes, amateur observers in Finland and Sweden with several new halos reported through a public archive, and a volunteer following a real-time classification stream with the dawnside counterpart of STEVE. It discusses machine learning only in general terms, argues that humans are better at spotting unusual features, and lists calibration and copyright as open problems. About the first four fifths of the page were read. *‘Citizen Science in Space and Atmospheric Sciences: Opportunities and Challenges’, doi:10.1007/s10712-025-09888-6*
+
+- **Grandin ’26, storm** — Grandin, Bruus, Ledvina and about a dozen co-authors (2026). Collects citizen observations of the 10 May 2024 geomagnetic superstorm: 696 survey reports from over 30 countries and 186 observations from a public, content-moderated archive with an open interface that holds more than 10,000 open-access observations. Selection and corrections were manual, form identifications were not systematically validated, and no machine learning or automated image search is described. *‘The Gannon Storm: Citizen science observations during the geomagnetic superstorm of 10 May 2024’, arXiv:2610.19929*
+
+- **Palmroth ’20** — Palmroth, Grandin, Helin and co-authors (2020). Presents a new auroral form named the dunes, photographed by citizen observers on 7 October 2018 from several places in Finland and Sweden, and interprets it as a sign of atmospheric waves. Seen only as abstracts in search-engine excerpts. *‘Citizen Scientists Discover a New Auroral Form: Dunes Provide Insight Into the Upper Atmosphere’, AGU Advances, doi:10.1029/2019AV000133*
