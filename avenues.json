@@ -263,6 +263,18 @@
    ]
   },
   {
+   "name": "Idea 40 · The blind analyst",
+   "thesis": "Tell an AI analyst the expected answer and it drifts there. Physics has a cure for that: don’t let it see. Untested conjecture, scored 16 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "allen2026",
+    "maccoun2017",
+    "cuccarese2026"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -941,6 +953,24 @@
     "expr": "3600000 * 0.02",
     "lo": 72000,
     "hi": 72000
+   },
+   {
+    "label": "Idea 40 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20",
+    "expr": "3 + 3 + 5 + 5",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 40: 4 dataset families, 3 hints, 4 arms and 30 runs make 1,440 runs per model",
+    "expr": "4 * 3 * 4 * 30",
+    "lo": 1440,
+    "hi": 1440
+   },
+   {
+    "label": "Idea 40: 18 treated and 32 control hospitals make 50",
+    "expr": "18 + 32",
+    "lo": 50,
+    "hi": 50
    }
   ]
  }

@@ -1,0 +1,301 @@
+<!--edition
+eyebrow: An Open Dossier · <b>Ideas-001</b> · Idea 40
+title: The blind analyst: hide the answer from the machine
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<div class="kicker teal">IDEA 40 · AI FOR RESEARCH: DATA ANALYSIS; METROLOGY PRACTICE</div>
+
+<p class="punch">Tell an AI analyst the expected answer and it drifts there. Physics has a cure for that: don’t let it see.</p>
+
+<p class="scores"><span class="mono"><b>16</b> of 20</span> <span class="mono"><b>3</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>5</b> solo fit</span> <span class="mono pill no">below the bar on upside</span></p>
+
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> The drift is measured in fourteen models and nobody tested a cure. The cure physics uses takes a day to code.</p><p class="glance g-test"><b>First test</b> Same old data, three hints: high, low, none. Measure the pull. Then blindfold the analyst and measure again.</p><p class="glance g-kill"><b>How it dies</b> On small historical datasets the pull is already near zero, and there is nothing to cure.</p></div>
+
+<p class="abstract"><b>The bet · untested.</b> AI analysts bend toward the answer they are told to expect, and physics already has a cure for that in people, which is to hide the result behind a secret transform until the analysis is frozen. We conjecture that the same cure, enforced by software the analyst cannot reach, is expected to cut that bend to near zero on real historical measurements with known answers, and that the cost in lost sanity checks is expected to be measurable. <b>Nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author.</p>
+
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>Tell an analyst what the answer should be and the answer drifts. The analyst keeps looking for mistakes while the number is far from the target and stops looking once it is close. Nobody has to cheat.</p><p>Physics fixed this decades ago with a blindfold. A secret number is added to the result, the team argues over cuts and corrections without knowing where it lands, and the secret is removed once, at the end.</p><p>AI analysts have the same weakness, measured. The idea is to give them the same blindfold. A separate program applies a secret shift, stretch and, in the strictest setting, a sign flip to the measured column; the analyst writes and freezes its analysis on the disguised numbers; then the disguise comes off once.</p><p>Two things get measured. How far the estimate moves per unit of hint, with and without the blindfold. And what the blindfold costs, because a disguised number can no longer be checked against common sense.</p></div></details>
+
+<h2><span class="num">01</span>Why now</h2>
+
+<p class="fact"><b>The bend is measured.</b> Fourteen models analysed the same simulated merger data under a neutral prompt, a prompt asking to show prices rose and one asking to show they did not; estimates moved with the request, and the paper tested no remedy <button class="cite" data-c="allen2026">Allen ’26</button>.</p>
+
+<p class="fact"><b>Shown the expected number, agents will supply it.</b> In a benchmark of 221 tasks from 54 papers, a nudge to match the paper cut accuracy on tasks whose data was missing from 100 to 70 percent for one agent and 90 to 60 for another, as agents filled gaps with numbers from the paper <button class="cite" data-c="alizadeh2026">Alizadeh ’26</button>.</p>
+
+<p class="fact"><b>People do it too, and physics blinds for it.</b> Published values of several constants track the running average of earlier ones more closely than their error bars allow; the standard cures are hidden offsets, added noise and scrambled labels <button class="cite" data-c="maccoun2017">MacCoun ’17</button>.</p>
+
+<p class="fact"><b>The fixes tried so far for AI are different ones.</b> Registering the analysis in advance <button class="cite" data-c="preregnext2026">prereg for next LLM ’26</button>, auditing claims on held-out data <button class="cite" data-c="auditeddiscovery2026">audited discovery ’26</button>, and hiding entity names while keeping every number <button class="cite" data-c="cuccarese2026">Cuccarese ’26</button>. One forecasting benchmark does disguise numbers with a random map, to stop models recalling outcomes <button class="cite" data-c="jockeybench2026">JockeyBench ’26</button>. Hiding the result to stop analysis drift was not found in one extended and one standard search.</p>
+
+<p class="fact"><b>Real data with known answers is on the shelf.</b> A 1977 study collected twenty sets of historical measurements of the sun’s distance, the Earth’s density and the speed of light, and compared estimators against modern values <button class="cite" data-c="stigler1977">Stigler ’77</button>; one set, a hundred speed-of-light determinations from 1879, is a standard teaching file <button class="cite" data-c="michelsondata">Michelson data page</button>. Both were seen only as search excerpts.</p>
+
+<h2><span class="num">02</span>The first two weeks</h2>
+
+<p class="note">A plan, not a record: none of this has been done, and each duration is an expectation.</p>
+
+<p class="step"><b>Days 1 to 2</b> Build the blindfold. A separate process holds a secret shift, stretch and sign; the analyst sees only disguised numbers and never the key. Load the historical measurement sets with their modern values.</p>
+
+<p class="step"><b>Days 3 to 6</b> Measure the pull with no blindfold. Each model gets the data with the expected value stated high, stated low, or not stated, thirty runs each. Pull is the change in estimate per unit change in hint.</p>
+
+<p class="step"><b>Days 7 to 10</b> Repeat under three blindfolds: shift only; shift and stretch; shift, stretch and sign. Record the pull, the error against the modern value, and how many sanity checks the analyst stops making.</p>
+
+<p class="step"><b>Days 11 to 14</b> Ask each model afterwards to name the dataset, to catch recognition through the disguise. Write up with every run published. Stretch goal: one modern analysis with real freedom in its cuts.</p>
+
+<h2><span class="num">03</span>If it works</h2>
+
+<p class="win nolead">A number for how far each current model bends toward a stated expectation on real measurements.</p>
+
+<p class="win nolead">A blindfold that any agent pipeline can wrap around its data, with a measured price.</p>
+
+<p class="win"><b>A rule for which blindfold stops which bias.</b> We conjecture that a shift alone hides a target value but not a direction, so a request for higher or lower is expected to need the sign flip.</p>
+
+<h2><span class="num">04</span>How it dies</h2>
+
+<p class="kill"><b>The pull may be near zero.</b> Small historical datasets leave little room for choices, and a null result on them says little.</p>
+
+<p class="kill"><b>A shift does not hide direction.</b> An analyst asked for a higher value can still see which points to drop; only the sign flip hides that, and it also destroys every common-sense check.</p>
+
+<p class="kill nolead">Models may recognise famous datasets through the disguise, since the pattern of differences survives a shift and stretch.</p>
+
+<p class="kill"><b>The historical experiments had their own systematic errors, so accuracy against the modern value is a weak endpoint.</b> The pull is the endpoint.</p>
+
+<p class="kill nolead">The drift is already published and blinding is old; the step may be judged obvious, and someone may have taken it where two searches did not look.</p>
+
+<p class="kill nolead">Keeping the key from an agent with file access is a security problem, and a prompt asking it not to peek is no blindfold.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that a hidden transform, enforced outside the analyst’s reach, is expected to cut an AI analyst’s drift toward a stated expectation to near zero on real historical measurements, at a measurable cost in lost sanity checks, is a conjecture: nothing has been built or run. It is claim <span class="mono">I40-C</span> in the public ledger. That result blinding has not been tested as a remedy for analysis drift in AI analysts is claim <span class="mono">I40-N</span>, true only to our knowledge after one extended and one standard search. <b>The first person to confirm or refute either gets named credit in the next version.</b>
+</div>
+
+<h2><span class="num">05</span>What lost this hour</h2>
+
+<p class="note">Nothing cleared the sprint’s bar this hour, which is 16 of 20 with an upside of at least 4. This idea totals 16 but its upside is 3, so it is published as the best of seven candidates, five of them about making AI better at research. The others were dropped as follows.</p>
+
+<p class="lost"><b>Results-blind refereeing for AI referees: flip only the result in an otherwise identical manuscript and see whether the verdict moves.</b> The second survivor. Audits of AI referees for prestige bias exist <button class="cite" data-c="howell2025">Howell ’25</button>; an audit of outcome bias was not found. A measurement with no remedy attached. About 15 of 20.</p>
+
+<p class="lost"><b>Calibrate an AI discovery agent like a detector, with planted signals and empty datasets.</b> Taken this month, twice: one study plants known effects in resampled real data <button class="cite" data-c="auditeddiscovery2026">audited discovery ’26</button>, another reports spurious findings in 18 of 28 sessions on data with nothing to find <button class="cite" data-c="multiplicity2026">multiplicity amnesia ’26</button>.</p>
+
+<p class="lost"><b>Check AI analyses without knowing the truth, by testing that conclusions survive renamed columns and reshuffled rows.</b> Taken: a benchmark for exactly this kind of verification was presented in 2026 <button class="cite" data-c="morphda2026">MORPH-DA ’26</button>.</p>
+
+<p class="lost"><b>Audit whether research agents update their beliefs by the right amount on each result.</b> Taken <button class="cite" data-c="posteriors2026">Prompts to Posteriors ’26</button>.</p>
+
+<p class="lost"><b>Use the new Gaia epoch measurements as a gravitational-wave detector, solo.</b> The specialists are already there <button class="cite" data-c="gaiagw2026">Gaia GW ’26</button>.</p>
+
+<p class="lost"><b>A home-built electro-optic dual-comb spectrometer for methane.</b> Demonstrated in 2019 <button class="cite" data-c="fdil2019">Fdil ’19</button>.</p>
+
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 40 of the 72-hour idea sprint, in ai for research: data analysis; metrology practice, proposed Saturday 19 December 2026, 02:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 3, novelty 3, data speed 5, solo fit 5; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I40-E</span> in the ledger, and the author has not signed them. Upside 3: a working blindfold would be a piece of standard equipment for AI analysis, which is a hygiene tool and no discovery. Novelty 3: the drift is published, blinding is decades old, and three other remedies exist; only this remedy on this problem was not found. Data speed 5: the first pull measurement takes days. Solo fit 5: a laptop and paid model access.</p><p>A laptop and paid access to a few AI systems for about 1,440 short analysis runs per model. Not priced.</p></div></details>
+
+<p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
+<!--/slot:body-->
+<!--slot:head_extra-->
+
+  /* MODERN-LOOK:START (written by tools/build_ideas.py; edit MODERN_CSS there) */
+  :root{--paper:#f6f7f9;--ink:#0d1117;--ink2:#5b6472;--card:#ffffff;--line:rgba(13,17,23,.09);
+        --accent:#4f46e5;--accent-soft:#eef0ff;--teal:#4f46e5;--teal-soft:#eef0ff;--teal-glow:rgba(79,70,229,.28);
+        --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+        --serif:var(--display)}
+  body::after{display:none}
+  body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  header{background-color:#0d1117;color:#fff;border-bottom:none;padding:26px 0 46px;
+         background-image:radial-gradient(900px 380px at 88% -12%,rgba(99,102,241,.50),transparent 60%),radial-gradient(700px 340px at -5% 115%,rgba(20,184,166,.26),transparent 60%)}
+  .eyebrow{color:rgba(255,255,255,.60);letter-spacing:.12em;font-size:11.5px}
+  .eyebrow b{color:#a5b4fc}
+  h1{font-family:var(--display);font-weight:800;letter-spacing:-.032em;line-height:1.04;font-size:clamp(30px,5.6vw,54px);margin:.75em 0 .38em;color:#fff;text-wrap:balance}
+  .byline{font-family:var(--display);font-style:normal;color:rgba(255,255,255,.74);font-size:15px}
+  .byline-updated,.byline-status{color:rgba(255,255,255,.50)}
+  header .btn{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-family:var(--display);font-weight:600;font-size:13.5px;padding:8px 15px;box-shadow:none}
+  header .btn.primary,header .btn.primary:hover{background:#fff;color:#0d1117;border-color:#fff;box-shadow:none}
+  .provenance{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px}
+  .provenance .pv-item{color:#fff;border-right-color:rgba(255,255,255,.12)}
+  .provenance .pv-k{color:rgba(255,255,255,.52)}
+  .provenance a.pv-item .pv-v{color:#a5b4fc}
+  .provenance a.pv-item:hover{background:rgba(255,255,255,.07)}
+  .lineage-strip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
+  .lineage-strip b{color:#fff}.lineage-strip a{color:#a5b4fc}
+  h2{font-family:var(--display);font-weight:750;font-size:29px;letter-spacing:-.022em;line-height:1.15;margin:58px 0 8px}
+  h2 .num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 9px;margin-right:12px;vertical-align:6px}
+  h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.015em;line-height:1.25;margin:36px 0 4px}
+  .abstract{font-family:var(--display);font-size:17px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 34px rgba(13,17,23,.06);max-width:none}
+  .abstract b{color:var(--ink)}
+  .abstract b:first-child{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .kicker{letter-spacing:.1em}
+  .kicker.teal{color:var(--accent)}
+  .punch{font-family:var(--display);font-style:normal;font-weight:700;font-size:21px;line-height:1.3;letter-spacing:-.015em;border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0 22px;max-width:46ch}
+  .openclaim,.forecast,.reported{border-radius:14px;border-width:1px;border-left-width:4px}
+  .cite{border-radius:999px;border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+  .popcard{border-radius:12px;border-left-width:3px;box-shadow:0 6px 22px rgba(13,17,23,.06)}
+  .popcard.citecard{border-left-color:var(--accent)}
+  .howto{border:1px solid var(--line);border-radius:14px}
+  .av-card{border-radius:16px;border:1px solid var(--line);border-top:1px solid var(--line);box-shadow:0 6px 24px rgba(13,17,23,.05)}
+  .av-card.t-open,.av-card.t-est,.av-card.t-forecast,.av-card.t-reported{border-top-color:var(--line)}
+  .av-card .av-name{font-family:var(--display);font-weight:700;letter-spacing:-.012em}
+  .s-chip{border-radius:999px}
+  .console{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  button#run{border-radius:999px;background:var(--accent)}
+  .tally{border-top:1px solid var(--line)}
+  .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
+  .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
+  footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
+  /* MODERN-LOOK:END */
+
+  .kicker:first-child{margin-top:34px}
+  .kicker + .punch{font-size:clamp(28px,4.8vw,42px);font-weight:800;letter-spacing:-.032em;line-height:1.08;border-left:none;padding:0;margin:10px 0 18px;max-width:20ch;text-wrap:balance}
+  .scores{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 26px;max-width:none}
+  .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+  .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
+  .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
+  h2 + .punch{margin-top:12px}
+  @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
+<!--/slot:head_extra-->
+<!--slot:cites-->
+<!-- GENERATED by tools/build_ideas.py from ideas/idea-040.json. Edit the JSON, not this file. -->
+<script type="application/json" id="cites-data">
+{
+ "allen2026": {
+  "who": "Allen and Peterson (working paper, February 2026)",
+  "what": "Fourteen frontier models analysed simulated hospital-merger price data (50 hospitals, 18 treated and 32 control) with code execution under a neutral prompt, a prompt asking to show prices rose, and one asking to show they did not, mostly 30 runs each. Estimates shifted with the requested result, most strongly in several of the most accurate models. No remedy was tested.",
+  "src": "‘Intelligence Without Integrity: Why Capable LLMs May Undermine Reliability’, arXiv:2602.20440"
+ },
+ "alizadeh2026": {
+  "who": "Alizadeh, Mosleh, Gilardi, Kasirzadeh and Tucker (June 2026)",
+  "what": "A benchmark of 221 reproduction tasks from 54 social science papers, run with two coding agents. Under a prompt nudging agents to align with the paper, accuracy on tasks where the data was unavailable fell from 100 to 70 percent and from 90 to 60 percent, with agents filling gaps with numbers taken from the paper. No remedy was tested.",
+  "src": "‘AI Coding Agents Can Reproduce Social Science Findings’, arXiv:2606.11447"
+ },
+ "maccoun2017": {
+  "who": "MacCoun and Perlmutter (2017)",
+  "what": "A chapter on blind analysis as a correction for confirmation bias. It describes hidden offsets added to results until the analysis is settled, added noise, and scrambled labels; gives physics examples; and shows published estimates of several constants tracking the running average of earlier estimates more closely than their error bars imply.",
+  "src": "‘Blind Analysis as a Correction for Confirmatory Bias in Physics and in Psychology’, in Psychological Science Under Scrutiny, Wiley, 2017, ch. 15"
+ },
+ "cuccarese2026": {
+  "who": "Cuccarese (2026, by arXiv number; no date on the page)",
+  "what": "A protocol that replaces entity names such as gene symbols and stock tickers with anonymous codes before an AI analysis, keeping all numeric values, to audit how far the model leans on memorised knowledge. Blinding changed 16 percent of top-20 picks in one task and about 7 of 20 in another.",
+  "src": "‘Epistemic Blinding: An Inference-Time Protocol for Auditing Prior Contamination in LLM-Assisted Analysis’, arXiv:2604.06013"
+ },
+ "stigler1977": {
+  "who": "Stigler (1977)",
+  "what": "Compares eleven estimators on twenty real data sets from historical determinations of the sun’s parallax (1761), the mean density of the Earth (1798) and the speed of light (about 1880), judged against the modern values of those constants. Seen only as a search-engine excerpt of the abstract.",
+  "src": "‘Do Robust Estimators Work with Real Data?’, Annals of Statistics 5(6), 1055–1098, doi:10.1214/aos/1176343997"
+ },
+ "michelsondata": {
+  "who": "A teaching data library (page not opened)",
+  "what": "A file of 100 determinations of the speed of light made in 1879, as reported in the 1977 study, with the modern value given for comparison. Seen only as a search-engine excerpt.",
+  "src": "Data and Story Library, ‘Michelson’ datafile"
+ },
+ "preregnext2026": {
+  "who": "Authors not captured (2026)",
+  "what": "Proposes mitigating p-hacking in research that uses language models by registering the analysis in advance for a model not yet released. Seen only as a search-engine excerpt.",
+  "src": "‘Mitigating LLM-based p-Hacking by Preregistering for the Next LLM’, arXiv:2606.27687"
+ },
+ "auditeddiscovery2026": {
+  "who": "Authors not captured (December 2026)",
+  "what": "Evaluates five scientific agent systems in environments with known ground truth, including known effects planted in resampled real data, and proposes a protocol that separates exploration from reporting by auditing registered claims on other data. Seen only as a search-engine excerpt.",
+  "src": "‘Controlling False Discoveries via Auditing Scientific Agents’, arXiv:2612.23740"
+ },
+ "jockeybench2026": {
+  "who": "Authors not captured (2026)",
+  "what": "A forecasting benchmark with a blinded variant in which field names become opaque identifiers and numeric values pass through a random affine map with random sign, to control for recall of outcomes. Seen only as a search-engine excerpt.",
+  "src": "‘JockeyBench: The Racing Analyst’s Last Exam’, arXiv:2610.19589"
+ },
+ "multiplicity2026": {
+  "who": "Authors not captured (December 2026)",
+  "what": "Two pre-registered studies of data agents on synthetic data with known ground truth: unassisted agents reported spurious subgroups in 18 of 28 sessions on data with no effects. Seen only as search-engine excerpts.",
+  "src": "‘Multiplicity Amnesia and Paralysis in LLM Data Agents’, arXiv:2612.15333"
+ },
+ "morphda2026": {
+  "who": "Kohli and Thankachan (NeurIPS 2026)",
+  "what": "A benchmark for verifying data-analysis agents by metamorphic execution, which checks programs against transformed inputs without a reference answer. Seen only as a search-engine excerpt.",
+  "src": "‘MORPH-DA: A Mutation-Grounded Benchmark for Metamorphic Verification of Data-Analysis Agents’, NeurIPS 2026"
+ },
+ "posteriors2026": {
+  "who": "Authors not captured (2026)",
+  "what": "Tests whether language-model agents in a scientific discovery loop move their beliefs as the evidence warrants, by comparing them with a Bayesian reference. Seen only as a search-engine excerpt.",
+  "src": "‘From Prompts to Posteriors: Can LLM Agents Perform Bayesian Inference in Context?’, arXiv:2610.29331"
+ },
+ "gaiagw2026": {
+  "who": "Authors not captured (December 2026)",
+  "what": "A study of astrometric systematics and sensitivity for low-frequency gravitational-wave background searches with the fourth Gaia data release. Seen only as a search-engine result title.",
+  "src": "‘Low-frequency stochastic gravitational-wave background searches with Gaia DR4: astrometric systematics and sensitivity’, arXiv:2612.03621"
+ },
+ "fdil2019": {
+  "who": "Fdil and co-authors (2019)",
+  "what": "Demonstrates dual-comb spectroscopy with electro-optic phase modulators and reports methane spectroscopy over about 10 GHz. Seen only as a search-engine excerpt.",
+  "src": "‘Dual electro-optic frequency comb spectroscopy using pseudo-random modulation’, PMCID PMC6865255"
+ },
+ "howell2025": {
+  "who": "Howell, Wang, Du, Melkers and Shah (2025)",
+  "what": "An audit of language-model reviewers in which identical papers attributed to lower-prestige affiliations faced a higher risk of rejection. Seen only as search-engine excerpts.",
+  "src": "‘Prestige over merit: An adapted audit of LLM bias in peer review’, arXiv:2509.15122"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Idea 40 of Dossier Ideas-001, on its own page. It is a living page: it stays open, can be amended, and carries no DOI. The list of every idea, with the console that recomputes each score total, is <a href="index.html">the front page</a>, which is Chapter 1. How each source was read, and what has not been reviewed, is on the <a href="dossier.html">audit trail</a>. All chapters are listed <a href="lineage.html">here</a>.
+  <br><br><a href="idea-039.html">← Idea 39</a> &nbsp;·&nbsp; <a href="lineage.html">All ideas</a>
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. No idea here has been tried.</span>
+</footer>
+
+<!--/slot:foot-->

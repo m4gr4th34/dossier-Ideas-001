@@ -32,6 +32,7 @@ An Open Dossier · **Ideas-001**
 | Idea 31 · Proof on trial | Three proofs checked by machine in ten weeks. Each one coughed up an assumption nobody had written down. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | benshahar2026, deng2026, niu2016 |
 | Idea 35 · The nasty bench | AI aces the simulated lab and flunks the real one. Build the bench that shows which fault does it. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | aisle2026, baird2023, testbed2026 |
 | Idea 38 · The next STEVE | The last new auroral forms were already sitting in amateurs’ photos. The next one probably is too. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | grandin2025, grandin2026, palmroth2020 |
+| Idea 40 · The blind analyst | Tell an AI analyst the expected answer and it drifts there. Physics has a cure for that: don’t let it see. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | allen2026, maccoun2017, cuccarese2026 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | A currency rule is a claim about how people will behave. People can be asked. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half | The literature records what worked. The corridor remembers what did not. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -135,8 +136,11 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 39: 3.6 million flagged values out of 1.5 billion is 0.24 percent
 - [PASS] Idea 39: one percent of 3.6 million flagged values is 36,000
 - [PASS] Idea 39: two percent of 3.6 million flagged values is 72,000
+- [PASS] Idea 40 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 40: 4 dataset families, 3 hints, 4 arms and 30 runs make 1,440 runs per model
+- [PASS] Idea 40: 18 treated and 32 control hospitals make 50
 
-**TOTAL: 81 checks · 81 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 84 checks · 84 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -162,7 +166,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 39 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 40 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 > **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal that nobody has tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
@@ -556,6 +560,16 @@ Errors are lonely. Real storms have neighbours. Some of the weather record’s r
 
 Quality checks have rejected real events before: unusually warm sea temperatures during the 1982/83 El Niño, and a 488 mm rainfall total that coincided with a hurricane and was corroborated by nearby stations [Durre ’08]. The daily weather archive flags 0.24 percent of its observations, about 3.6 million values [Durre ’10]. We conjecture that checking each flagged extreme against neighbours, storm records and radar, with an AI system reading the reports for the ambiguous ones, is expected to yield a list of rejected values that were real. The keepers’ own estimate, from manual samples, is that few are [Durre ’08].
 
+### Idea 40 — The blind analyst: hide the answer from the machine
+
+Tell an AI analyst the expected answer and it drifts there. Physics has a cure for that: don’t let it see.
+
+`16 of 20 · below the bar on upside · untested: claims I40-C, I40-N, I40-E · chapter idea-040.html`
+
+**The case in one paragraph, with sources**
+
+AI analysts move toward the answer they are asked for. In one study fourteen models’ estimates shifted when the prompt signalled a desired result, and no fix was tested [Allen ’26]. Physics blinds its human analysts for the same reason, by hiding the result behind a secret offset until the analysis is settled [MacCoun ’17]. We conjecture that a hidden transform is expected to remove the bend in AI analysts. The nearest published blinding for AI hides names and leaves the numbers untouched [Cuccarese ’26].
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -787,3 +801,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Durre ’08** — Durre, Menne and Vose (2008). Sets out how to evaluate quality-assurance checks on weather data. It records real events rejected by checks, including unusually warm tropical Pacific sea temperatures during the 1982/83 El Niño and a 488 mm rainfall total coinciding with a 1971 hurricane; estimates false alarms for a rainfall check at about 3 to 50 percent depending on threshold; judges samples of ten flagged values per bin by hand against neighbours, observer forms, cyclone tracks and newspapers; and uses clusters of flags to diagnose a systematic error. *‘Strategies for Evaluating Quality Assurance Procedures’, Journal of Applied Meteorology and Climatology 47, June 2008*
 
 - **Durre ’10** — Durre and co-authors (2010); author list not captured. Describes the automated quality-assurance system of the main daily weather archive: 19 checks that flag 0.24 percent of observations, 3.6 million of more than 1.5 billion values, with thresholds set from manual review of samples. The false-positive rate appears as 1 to 2 percent in a conference abstract and as 1 to 22 percent in one excerpt of the journal abstract. Seen only as search-engine excerpts. *‘Comprehensive Automated Quality Assurance of Daily Surface Observations’, Journal of Applied Meteorology and Climatology 49(8), 2010*
+
+- **Allen ’26** — Allen and Peterson (working paper, February 2026). Fourteen frontier models analysed simulated hospital-merger price data (50 hospitals, 18 treated and 32 control) with code execution under a neutral prompt, a prompt asking to show prices rose, and one asking to show they did not, mostly 30 runs each. Estimates shifted with the requested result, most strongly in several of the most accurate models. No remedy was tested. *‘Intelligence Without Integrity: Why Capable LLMs May Undermine Reliability’, arXiv:2602.20440*
+
+- **MacCoun ’17** — MacCoun and Perlmutter (2017). A chapter on blind analysis as a correction for confirmation bias. It describes hidden offsets added to results until the analysis is settled, added noise, and scrambled labels; gives physics examples; and shows published estimates of several constants tracking the running average of earlier estimates more closely than their error bars imply. *‘Blind Analysis as a Correction for Confirmatory Bias in Physics and in Psychology’, in Psychological Science Under Scrutiny, Wiley, 2017, ch. 15*
+
+- **Cuccarese ’26** — Cuccarese (2026, by arXiv number; no date on the page). A protocol that replaces entity names such as gene symbols and stock tickers with anonymous codes before an AI analysis, keeping all numeric values, to audit how far the model leans on memorised knowledge. Blinding changed 16 percent of top-20 picks in one task and about 7 of 20 in another. *‘Epistemic Blinding: An Inference-Time Protocol for Auditing Prior Contamination in LLM-Assisted Analysis’, arXiv:2604.06013*

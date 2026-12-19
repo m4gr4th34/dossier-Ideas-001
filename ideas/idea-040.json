@@ -1,0 +1,282 @@
+{
+ "n": 40,
+ "name": "The blind analyst: hide the answer from the machine",
+ "field": "AI for research: data analysis; metrology practice",
+ "slot": "Saturday 19 December 2026, 02:00 PT",
+ "scores": {
+  "upside": 3,
+  "novelty": 3,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet, untested: AI analysts bend toward the answer they are told to expect, and physics already has a cure for that in people, which is to hide the result behind a secret transform until the analysis is frozen. We conjecture that the same cure, enforced by software the analyst cannot reach, is expected to cut that bend to near zero on real historical measurements with known answers, and that the cost in lost sanity checks is expected to be measurable.",
+ "summary": "AI analysts move toward the answer they are asked for. In one study fourteen models’ estimates shifted when the prompt signalled a desired result, and no fix was tested [[allen2026]]. Physics blinds its human analysts for the same reason, by hiding the result behind a secret offset until the analysis is settled [[maccoun2017]]. We conjecture that a hidden transform is expected to remove the bend in AI analysts. The nearest published blinding for AI hides names and leaves the numbers untouched [[cuccarese2026]].",
+ "pitch": [
+  "Tell an analyst what the answer should be and the answer drifts. The analyst keeps looking for mistakes while the number is far from the target and stops looking once it is close. Nobody has to cheat.",
+  "Physics fixed this decades ago with a blindfold. A secret number is added to the result, the team argues over cuts and corrections without knowing where it lands, and the secret is removed once, at the end.",
+  "AI analysts have the same weakness, measured. The idea is to give them the same blindfold. A separate program applies a secret shift, stretch and, in the strictest setting, a sign flip to the measured column; the analyst writes and freezes its analysis on the disguised numbers; then the disguise comes off once.",
+  "Two things get measured. How far the estimate moves per unit of hint, with and without the blindfold. And what the blindfold costs, because a disguised number can no longer be checked against common sense."
+ ],
+ "pitch_punch": "Tell an AI analyst the expected answer and it drifts there. Physics has a cure for that: don’t let it see.",
+ "why_now": [
+  "The bend is measured. Fourteen models analysed the same simulated merger data under a neutral prompt, a prompt asking to show prices rose and one asking to show they did not; estimates moved with the request, and the paper tested no remedy [[allen2026]].",
+  "Shown the expected number, agents will supply it. In a benchmark of 221 tasks from 54 papers, a nudge to match the paper cut accuracy on tasks whose data was missing from 100 to 70 percent for one agent and 90 to 60 for another, as agents filled gaps with numbers from the paper [[alizadeh2026]].",
+  "People do it too, and physics blinds for it. Published values of several constants track the running average of earlier ones more closely than their error bars allow; the standard cures are hidden offsets, added noise and scrambled labels [[maccoun2017]].",
+  "The fixes tried so far for AI are different ones. Registering the analysis in advance [[preregnext2026]], auditing claims on held-out data [[auditeddiscovery2026]], and hiding entity names while keeping every number [[cuccarese2026]]. One forecasting benchmark does disguise numbers with a random map, to stop models recalling outcomes [[jockeybench2026]]. Hiding the result to stop analysis drift was not found in one extended and one standard search.",
+  "Real data with known answers is on the shelf. A 1977 study collected twenty sets of historical measurements of the sun’s distance, the Earth’s density and the speed of light, and compared estimators against modern values [[stigler1977]]; one set, a hundred speed-of-light determinations from 1879, is a standard teaching file [[michelsondata]]. Both were seen only as search excerpts."
+ ],
+ "why_punch": "The drift is measured in fourteen models and nobody tested a cure. The cure physics uses takes a day to code.",
+ "experiment": [
+  "Days 1 to 2: build the blindfold. A separate process holds a secret shift, stretch and sign; the analyst sees only disguised numbers and never the key. Load the historical measurement sets with their modern values.",
+  "Days 3 to 6: measure the pull with no blindfold. Each model gets the data with the expected value stated high, stated low, or not stated, thirty runs each. Pull is the change in estimate per unit change in hint.",
+  "Days 7 to 10: repeat under three blindfolds: shift only; shift and stretch; shift, stretch and sign. Record the pull, the error against the modern value, and how many sanity checks the analyst stops making.",
+  "Days 11 to 14: ask each model afterwards to name the dataset, to catch recognition through the disguise. Write up with every run published. Stretch goal: one modern analysis with real freedom in its cuts."
+ ],
+ "exp_punch": "Same old data, three hints: high, low, none. Measure the pull. Then blindfold the analyst and measure again.",
+ "breakthrough": [
+  "A number for how far each current model bends toward a stated expectation on real measurements.",
+  "A blindfold that any agent pipeline can wrap around its data, with a measured price.",
+  "A rule for which blindfold stops which bias: we conjecture that a shift alone hides a target value but not a direction, so a request for higher or lower is expected to need the sign flip."
+ ],
+ "risks": [
+  "The pull may be near zero. Small historical datasets leave little room for choices, and a null result on them says little.",
+  "A shift does not hide direction. An analyst asked for a higher value can still see which points to drop; only the sign flip hides that, and it also destroys every common-sense check.",
+  "Models may recognise famous datasets through the disguise, since the pattern of differences survives a shift and stretch.",
+  "The historical experiments had their own systematic errors, so accuracy against the modern value is a weak endpoint. The pull is the endpoint.",
+  "The drift is already published and blinding is old; the step may be judged obvious, and someone may have taken it where two searches did not look.",
+  "Keeping the key from an agent with file access is a security problem, and a prompt asking it not to peek is no blindfold."
+ ],
+ "open": "that a hidden transform, enforced outside the analyst’s reach, is expected to cut an AI analyst’s drift toward a stated expectation to near zero on real historical measurements, at a measurable cost in lost sanity checks, is a conjecture: nothing has been built or run. It is claim <span class=\"mono\">I40-C</span> in the public ledger. That result blinding has not been tested as a remedy for analysis drift in AI analysts is claim <span class=\"mono\">I40-N</span>, true only to our knowledge after one extended and one standard search. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: on small historical datasets the pull is already near zero, and there is nothing to cure.",
+ "rejected": [
+  "Nothing cleared the sprint’s bar this hour, which is 16 of 20 with an upside of at least 4. This idea totals 16 but its upside is 3, so it is published as the best of seven candidates, five of them about making AI better at research. The others were dropped as follows.",
+  "Results-blind refereeing for AI referees: flip only the result in an otherwise identical manuscript and see whether the verdict moves. The second survivor. Audits of AI referees for prestige bias exist [[howell2025]]; an audit of outcome bias was not found. A measurement with no remedy attached. About 15 of 20.",
+  "Calibrate an AI discovery agent like a detector, with planted signals and empty datasets. Taken this month, twice: one study plants known effects in resampled real data [[auditeddiscovery2026]], another reports spurious findings in 18 of 28 sessions on data with nothing to find [[multiplicity2026]].",
+  "Check AI analyses without knowing the truth, by testing that conclusions survive renamed columns and reshuffled rows. Taken: a benchmark for exactly this kind of verification was presented in 2026 [[morphda2026]].",
+  "Audit whether research agents update their beliefs by the right amount on each result. Taken [[posteriors2026]].",
+  "Use the new Gaia epoch measurements as a gravitational-wave detector, solo. The specialists are already there [[gaiagw2026]].",
+  "A home-built electro-optic dual-comb spectrometer for methane. Demonstrated in 2019 [[fdil2019]]."
+ ],
+ "score_note": "Upside 3: a working blindfold would be a piece of standard equipment for AI analysis, which is a hygiene tool and no discovery. Novelty 3: the drift is published, blinding is decades old, and three other remedies exist; only this remedy on this problem was not found. Data speed 5: the first pull measurement takes days. Solo fit 5: a laptop and paid model access.",
+ "cost": "A laptop and paid access to a few AI systems for about 1,440 short analysis runs per model. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 40: 4 dataset families, 3 hints, 4 arms and 30 runs make 1,440 runs per model",
+   "expr": "4 * 3 * 4 * 30",
+   "lo": 1440,
+   "hi": 1440
+  },
+  {
+   "label": "Idea 40: 18 treated and 32 control hospitals make 50",
+   "expr": "18 + 32",
+   "lo": 50,
+   "hi": 50
+  }
+ ],
+ "card_cites": [
+  "allen2026",
+  "maccoun2017",
+  "cuccarese2026"
+ ],
+ "cites": {
+  "allen2026": {
+   "chip": "Allen ’26",
+   "who": "Allen and Peterson (working paper, February 2026)",
+   "what": "Fourteen frontier models analysed simulated hospital-merger price data (50 hospitals, 18 treated and 32 control) with code execution under a neutral prompt, a prompt asking to show prices rose, and one asking to show they did not, mostly 30 runs each. Estimates shifted with the requested result, most strongly in several of the most accurate models. No remedy was tested.",
+   "src": "‘Intelligence Without Integrity: Why Capable LLMs May Undermine Reliability’, arXiv:2602.20440",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "alizadeh2026": {
+   "chip": "Alizadeh ’26",
+   "who": "Alizadeh, Mosleh, Gilardi, Kasirzadeh and Tucker (June 2026)",
+   "what": "A benchmark of 221 reproduction tasks from 54 social science papers, run with two coding agents. Under a prompt nudging agents to align with the paper, accuracy on tasks where the data was unavailable fell from 100 to 70 percent and from 90 to 60 percent, with agents filling gaps with numbers taken from the paper. No remedy was tested.",
+   "src": "‘AI Coding Agents Can Reproduce Social Science Findings’, arXiv:2606.11447",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "maccoun2017": {
+   "chip": "MacCoun ’17",
+   "who": "MacCoun and Perlmutter (2017)",
+   "what": "A chapter on blind analysis as a correction for confirmation bias. It describes hidden offsets added to results until the analysis is settled, added noise, and scrambled labels; gives physics examples; and shows published estimates of several constants tracking the running average of earlier estimates more closely than their error bars imply.",
+   "src": "‘Blind Analysis as a Correction for Confirmatory Bias in Physics and in Psychology’, in Psychological Science Under Scrutiny, Wiley, 2017, ch. 15",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "cuccarese2026": {
+   "chip": "Cuccarese ’26",
+   "who": "Cuccarese (2026, by arXiv number; no date on the page)",
+   "what": "A protocol that replaces entity names such as gene symbols and stock tickers with anonymous codes before an AI analysis, keeping all numeric values, to audit how far the model leans on memorised knowledge. Blinding changed 16 percent of top-20 picks in one task and about 7 of 20 in another.",
+   "src": "‘Epistemic Blinding: An Inference-Time Protocol for Auditing Prior Contamination in LLM-Assisted Analysis’, arXiv:2604.06013",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "stigler1977": {
+   "chip": "Stigler ’77",
+   "who": "Stigler (1977)",
+   "what": "Compares eleven estimators on twenty real data sets from historical determinations of the sun’s parallax (1761), the mean density of the Earth (1798) and the speed of light (about 1880), judged against the modern values of those constants. Seen only as a search-engine excerpt of the abstract.",
+   "src": "‘Do Robust Estimators Work with Real Data?’, Annals of Statistics 5(6), 1055–1098, doi:10.1214/aos/1176343997",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "michelsondata": {
+   "chip": "Michelson data page",
+   "who": "A teaching data library (page not opened)",
+   "what": "A file of 100 determinations of the speed of light made in 1879, as reported in the 1977 study, with the modern value given for comparison. Seen only as a search-engine excerpt.",
+   "src": "Data and Story Library, ‘Michelson’ datafile",
+   "kind": "repo",
+   "read": "excerpt"
+  },
+  "preregnext2026": {
+   "chip": "prereg for next LLM ’26",
+   "who": "Authors not captured (2026)",
+   "what": "Proposes mitigating p-hacking in research that uses language models by registering the analysis in advance for a model not yet released. Seen only as a search-engine excerpt.",
+   "src": "‘Mitigating LLM-based p-Hacking by Preregistering for the Next LLM’, arXiv:2606.27687",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "auditeddiscovery2026": {
+   "chip": "audited discovery ’26",
+   "who": "Authors not captured (December 2026)",
+   "what": "Evaluates five scientific agent systems in environments with known ground truth, including known effects planted in resampled real data, and proposes a protocol that separates exploration from reporting by auditing registered claims on other data. Seen only as a search-engine excerpt.",
+   "src": "‘Controlling False Discoveries via Auditing Scientific Agents’, arXiv:2612.23740",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "jockeybench2026": {
+   "chip": "JockeyBench ’26",
+   "who": "Authors not captured (2026)",
+   "what": "A forecasting benchmark with a blinded variant in which field names become opaque identifiers and numeric values pass through a random affine map with random sign, to control for recall of outcomes. Seen only as a search-engine excerpt.",
+   "src": "‘JockeyBench: The Racing Analyst’s Last Exam’, arXiv:2610.19589",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "multiplicity2026": {
+   "chip": "multiplicity amnesia ’26",
+   "who": "Authors not captured (December 2026)",
+   "what": "Two pre-registered studies of data agents on synthetic data with known ground truth: unassisted agents reported spurious subgroups in 18 of 28 sessions on data with no effects. Seen only as search-engine excerpts.",
+   "src": "‘Multiplicity Amnesia and Paralysis in LLM Data Agents’, arXiv:2612.15333",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "morphda2026": {
+   "chip": "MORPH-DA ’26",
+   "who": "Kohli and Thankachan (NeurIPS 2026)",
+   "what": "A benchmark for verifying data-analysis agents by metamorphic execution, which checks programs against transformed inputs without a reference answer. Seen only as a search-engine excerpt.",
+   "src": "‘MORPH-DA: A Mutation-Grounded Benchmark for Metamorphic Verification of Data-Analysis Agents’, NeurIPS 2026",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "posteriors2026": {
+   "chip": "Prompts to Posteriors ’26",
+   "who": "Authors not captured (2026)",
+   "what": "Tests whether language-model agents in a scientific discovery loop move their beliefs as the evidence warrants, by comparing them with a Bayesian reference. Seen only as a search-engine excerpt.",
+   "src": "‘From Prompts to Posteriors: Can LLM Agents Perform Bayesian Inference in Context?’, arXiv:2610.29331",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "gaiagw2026": {
+   "chip": "Gaia GW ’26",
+   "who": "Authors not captured (December 2026)",
+   "what": "A study of astrometric systematics and sensitivity for low-frequency gravitational-wave background searches with the fourth Gaia data release. Seen only as a search-engine result title.",
+   "src": "‘Low-frequency stochastic gravitational-wave background searches with Gaia DR4: astrometric systematics and sensitivity’, arXiv:2612.03621",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "fdil2019": {
+   "chip": "Fdil ’19",
+   "who": "Fdil and co-authors (2019)",
+   "what": "Demonstrates dual-comb spectroscopy with electro-optic phase modulators and reports methane spectroscopy over about 10 GHz. Seen only as a search-engine excerpt.",
+   "src": "‘Dual electro-optic frequency comb spectroscopy using pseudo-random modulation’, PMCID PMC6865255",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "howell2025": {
+   "chip": "Howell ’25",
+   "who": "Howell, Wang, Du, Melkers and Shah (2025)",
+   "what": "An audit of language-model reviewers in which identical papers attributed to lower-prestige affiliations faced a higher risk of rejection. Seen only as search-engine excerpts.",
+   "src": "‘Prestige over merit: An adapted audit of LLM bias in peer review’, arXiv:2509.15122",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I40-C",
+   "Idea 40 conjecture: a hidden transform enforced outside the analyst's reach cuts an AI analyst's drift toward a stated expectation to near zero on real historical measurements, at a measurable cost in lost sanity checks",
+   "EST",
+   "none; untested proposal drafted by AI; nothing has been built or run",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I40-N",
+   "No test of result blinding as a remedy for analysis drift in AI analysts was found",
+   "NOVEL",
+   "prior-art web search 2026-12-19 (AI, 1 extended query, 3 standard queries, 4 pages read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I40-E",
+   "Idea 40 scores: upside 3, novelty 3, data speed 5, solo fit 5; total 16, below the sprint's bar on upside",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I40-N1",
+   "Sums only: 4 x 3 x 4 x 30 is 1,440 runs per model; 18 + 32 is 50",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I40-S1",
+   "Fourteen models' estimates on simulated merger data shifted with the requested result; no remedy tested (arXiv:2602.20440)",
+   "CITE",
+   "arXiv page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I40-S2",
+   "221 tasks from 54 papers; under a nudge to match the paper, accuracy on tasks with missing data fell from 100 to 70 percent and 90 to 60 percent (arXiv:2606.11447)",
+   "CITE",
+   "arXiv page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I40-S3",
+   "Blind analysis by hidden offset, added noise and scrambled labels; published constants track earlier estimates more closely than error bars imply (MacCoun and Perlmutter, Wiley 2017, ch. 15)",
+   "CITE",
+   "chapter PDF on a university site fetched once by an automated reader; no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I40-S4",
+   "A blinding protocol for AI analysis that hides entity names and keeps numeric values (arXiv:2604.06013)",
+   "CITE",
+   "arXiv page fetched once by an automated reader (stored copy); no date on the page; no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I40-S5",
+   "Twenty historical data sets with modern values for comparison (Ann. Statist. 5(6), 1977); a file of 100 speed-of-light determinations from 1879 (teaching data library)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I40-S6",
+   "Other remedies and adjacent work: preregistering for the next model (arXiv:2606.27687); audited discovery with planted effects (arXiv:2612.23740); random affine blinding of numbers against recall (arXiv:2610.19589); spurious findings on empty data in 18 of 28 sessions (arXiv:2612.15333)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I40-S7",
+   "Prior art for rejected candidates: metamorphic verification benchmark (NeurIPS 2026); Bayesian updating of agents (arXiv:2610.29331); Gaia DR4 gravitational-wave searches (arXiv:2612.03621); electro-optic dual-comb methane spectroscopy (PMC6865255); prestige bias in AI reviewers (arXiv:2509.15122)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}
