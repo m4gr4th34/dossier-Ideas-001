@@ -1,0 +1,218 @@
+{
+ "n": 43,
+ "name": "Noise wanted: mine every instrument’s nuisance list for another field’s signal",
+ "field": "AI for research: idea generation from instrument documentation",
+ "slot": "Saturday 19 December 2026, 05:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 5,
+  "solo": 4
+ },
+ "thesis": "The bet, untested: every observatory keeps a list of the things that spoil its data, and each item on such a list is a physical source that the instrument detects whether it wants to or not. We conjecture that an AI system reading those nuisance lists, naming the source behind each entry, checking the arithmetic and searching for prior use, is expected to turn up measurements that another field wants and nobody has taken, and that most of the candidates it produces are expected to die on one of those three checks.",
+ "summary": "The reflections that spoiled precise GPS positions turned out to measure soil moisture and snow depth [[larsonprofile]]. One observatory has sorted more than 600,000 of its glitches into named classes, in the open [[glanzer2023]]. Machine idea generators with a historical backtest draw their questions from published papers, and one that was checked uses no instrument documentation or artefact catalogues [[mao2026sources]]. We conjecture that an AI system reading nuisance lists is expected to find signals that another field would want.",
+ "pitch": [
+  "Every instrument has a list of things it wishes it could not see. Radio interference. Glitches. Flagged values. Streaks, ghosts and clutter.",
+  "Each entry is a detection. Something physical put that mark in the data, and the staff have often worked out what, because that is how they learned to remove it.",
+  "Sometimes the something matters to another field. The reflections that degraded GPS positioning now measure snow and soil moisture at thousands of sites. By the drafter’s recollection, unchecked, radar clutter became the study of bird migration and the noise of human activity on seismometers became a record of lockdowns.",
+  "The idea is to do this on purpose. An AI system reads the nuisance lists of twenty open facilities, row by row, and for each row answers four questions: what is the source, who would want it measured, can this instrument measure it well enough, and has anyone already done it."
+ ],
+ "pitch_punch": "Every observatory keeps a list of what ruins its data. Each entry is a detection of something. Read the lists.",
+ "why_now": [
+  "It has worked by accident. A geodesist fighting unwanted reflected GPS signals found they could be reverse-engineered into soil moisture, vegetation water and snow depth; seen as an excerpt of an agency profile [[larsonprofile]].",
+  "The lists are public and already sorted. One gravitational-wave project classified 233,981 glitches at one site and 379,805 at the other into morphological classes [[glanzer2023]], and its data release names them, with labels such as air compressor, power line and scattered light [[gravityspydata]]. A solar-radio network keeps a catalogue of interference spectra beside its burst catalogue [[callistocatalogue]]. All seen as excerpts.",
+  "Machine idea generators do not look here. A 2026 protocol that backtests machine-generated research questions builds them from claims in published papers and uses no instrument documentation, quality flags or artefact catalogues [[mao2026sources]]. A second system generates predictions from pre-2015 literature; seen as an excerpt [[sibyl2026]].",
+  "AI archive searches treat artefacts as the failures. A search of one space telescope’s archive for odd objects reported that a handful of its finds turned out to be imaging artefacts; seen in a press excerpt [[anomalymatch]].",
+  "No systematic mining of nuisance lists for ideas was found in one extended search."
+ ],
+ "why_punch": "One project has 600,000 glitches sorted into named classes, in public. The idea machines read papers and skip them.",
+ "experiment": [
+  "Days 1 to 3: collect the nuisance lists of twenty open facilities: glitch classes, interference catalogues, quality-flag definitions, artefact galleries, known-issue pages. One row per class, with the cause as the facility documents it.",
+  "Days 4 to 6: for every row the AI system names the source, names who outside the field would want it measured, does the arithmetic on whether the instrument sees it well enough, and searches for prior use. The scoring rules are written down first.",
+  "Days 7 to 9: the backtest. Assemble at least twenty past cases where a nuisance became a measurement and ask whether the system, given only the earlier documentation, proposes them. Report the recall and say plainly that models may know the answers.",
+  "Days 10 to 14: take the five best rows that survived and run a first look at the public data for each. Publish the whole table, hits and misses."
+ ],
+ "exp_punch": "Twenty facilities, about two hundred rows. For each: what is the source, who wants it, is it measurable, has it been done?",
+ "breakthrough": [
+  "A repeatable source of research ideas that arrive with their data already recorded.",
+  "A measured yield: how many nuisance classes in two hundred hide a measurement nobody has taken.",
+  "A public table that any facility can extend with its own list."
+ ],
+ "risks": [
+  "The residue may be dull. Facility staff know their nuisances best and may have used every one that is worth using.",
+  "The system may write plausible filler. Knowing that a source matters to another field takes expertise in both, which is why each row must pass arithmetic, a prior-art search and a first look at data.",
+  "The backtest is contaminated. The famous cases are in every model’s training, so recall on them proves little; the prospective yield is the real test.",
+  "The idea is a proverb. That one person’s noise is another’s signal is old; only the systematic reading was not found, and one search cannot settle that.",
+  "Documentation is uneven. Some facilities publish their nuisance lists and some keep them in internal wikis."
+ ],
+ "open": "that an AI system reading the public nuisance lists of open facilities is expected to find measurements another field wants and nobody has taken, at a yield high enough to matter, is a conjecture: nothing has been collected or run. It is claim <span class=\"mono\">I43-C</span> in the public ledger. That no systematic mining of nuisance lists for research ideas has been published is claim <span class=\"mono\">I43-N</span>, true only to our knowledge after one extended search. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the staff who wrote each list already used everything on it that was worth using.",
+ "rejected": [
+  "Five candidates were sketched this hour, three of them about making AI better at research; the winner is one of those three. The others were dropped as follows.",
+  "Hunt for the first human-made meteors, from the asteroid a spacecraft struck in 2022, in open meteor-camera data. The second survivor. The published prediction puts ejecta near Mars in 7 to 13 years and has Earth reached only by particles launched faster than 1.5 km per second [[penaasensio2024]]; a search now is expected to return an upper limit ahead of the window. About 15 of 20.",
+  "Stack open ionosphere monitors on thousands of gamma-ray bursts to find how faint a burst the upper atmosphere can feel. Incremental: single detections and a fluence threshold are published [[grbsid2022]]. About 14 of 20.",
+  "A machine that finds one-off detections nobody turned into a count. Taken in its general form: gap-finding from the literature with a historical backtest exists [[mao2026sources]] [[sibyl2026]].",
+  "Predict which first detections will evaporate. Taken in its general form: a benchmark of outcome prediction reports about 20 percent accuracy for current models [[scipredict2026acc]]."
+ ],
+ "score_note": "Upside 4: a working nuisance reader would be a standing source of ideas that come with data, which is what the sprint is for; it is a method, and its worth is the ideas it yields. Novelty 3: the proverb is old and the examples are famous; a systematic reading was not found. Data speed 5: the lists are public documents. Solo fit 4: a laptop is enough, but judging a source’s value to another field takes care.",
+ "cost": "A laptop and paid access to an AI system for a few hundred rows. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 43: 233,981 and 379,805 classified glitches make 613,786",
+   "expr": "233981 + 379805",
+   "lo": 613786,
+   "hi": 613786
+  },
+  {
+   "label": "Idea 43: twenty facilities at about ten classes each make about 200 rows",
+   "expr": "20 * 10",
+   "lo": 200,
+   "hi": 200
+  }
+ ],
+ "card_cites": [
+  "larsonprofile",
+  "glanzer2023",
+  "mao2026sources"
+ ],
+ "cites": {
+  "larsonprofile": {
+   "chip": "Larson profile",
+   "who": "A space agency’s data-user profile (page not opened)",
+   "what": "Describes how a technique for measuring soil moisture, vegetation water content and snow depth from reflected GPS signals began with a geodesist’s efforts to deal with unwanted signal noise in plate-motion research. Seen only as a search-engine excerpt.",
+   "src": "NASA Earthdata, data user profile of Kristine M. Larson",
+   "kind": "agency",
+   "read": "excerpt"
+  },
+  "glanzer2023": {
+   "chip": "Glanzer ’23",
+   "who": "Glanzer and co-authors (2023)",
+   "what": "Presents the classification of 233,981 glitches from one LIGO site and 379,805 from the other into morphological classes, by citizen-science volunteers and machine learning, up to the end of the third observing run. Seen only as search-engine excerpts.",
+   "src": "‘Data quality up to the third observing run of Advanced LIGO: Gravity Spy glitch classifications’, Class. Quantum Grav. 40, 065004 (arXiv:2208.12849)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "gravityspydata": {
+   "chip": "Gravity Spy data page",
+   "who": "A public data-release page (page not opened)",
+   "what": "States that 22 classes were used for the first two observing runs and two more for the third, and lists class names including Air_Compressor, Power_Line, Scattered_Light and Whistle. Seen only as search-engine excerpts.",
+   "src": "Gravity Spy machine-learning classifications data release, NSF public access repository",
+   "kind": "repo",
+   "read": "excerpt"
+  },
+  "callistocatalogue": {
+   "chip": "Callisto spectra catalogue",
+   "who": "A network document (page not opened)",
+   "what": "A catalogue of dynamic radio spectra observed across the network, covering solar bursts and man-made interference, kept since 2004 and updated to 2024. Seen only as a search-engine excerpt.",
+   "src": "e-callisto.org, burst and interference catalogue",
+   "kind": "repo",
+   "read": "excerpt"
+  },
+  "mao2026sources": {
+   "chip": "Mao ’26, sources",
+   "who": "Mao (August 2026)",
+   "what": "A protocol in which a system generates research questions from literature before a cutoff and a separate later corpus labels each one, with an astronomy pilot of ten questions and a scaled run of 424. Questions are built from claims in published papers; no instrument documentation, quality flags or artefact catalogues are used. Two human annotators agreed only weakly.",
+   "src": "‘Historical Backtesting for Scientific Question Discovery: A Protocol and Astronomy Pilot’, arXiv:2608.16795",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "sibyl2026": {
+   "chip": "Sibyl ’26",
+   "who": "Authors not captured (ICML 2026 slides)",
+   "what": "A system that generated 60 predictions from pre-2015 astrophysics literature and scored them against later publications, reporting 18 percent confirmed and 23 untested. Seen only as a search-engine excerpt of slides.",
+   "src": "ICML 2026 slide deck 73446",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "anomalymatch": {
+   "chip": "Hubble anomaly search, press",
+   "who": "A science news site (page not opened)",
+   "what": "Reports a machine search of a space telescope’s image archive that flagged more than 1,300 odd objects, and says a handful turned out to be imaging artefacts. Seen only as a search-engine excerpt.",
+   "src": "scienceblog.com, ‘AI Unearths Hidden Cosmic Oddities Lurking in Hubble’s Vast Archive’",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "penaasensio2024": {
+   "chip": "Peña-Asensio ’24",
+   "who": "Peña-Asensio and co-authors (2024)",
+   "what": "Simulates the ejecta of the 2022 spacecraft impact on an asteroid moon: particles could reach the neighbourhood of Mars in 13 years at about 450 m/s and in 7 years at 770 m/s, with particles reaching Earth only above 1.5 km/s; gives orbital elements and radiants for identifying any meteors. Seen only as search-engine excerpts; a fetch of the page failed.",
+   "src": "‘Delivery of DART Impact Ejecta to Mars and Earth: Opportunity for Meteor Observations’, arXiv:2408.02836",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "grbsid2022": {
+   "chip": "GRB ionosphere study ’22",
+   "who": "Authors not captured (2022)",
+   "what": "Reports a sudden ionospheric disturbance over northern Europe from an extremely bright gamma-ray burst on 9 October 2022, recorded by a low-cost very-low-frequency monitor; a related excerpt gives a fluence above which magnetar bursts produce a measurable disturbance. Seen only as search-engine excerpts.",
+   "src": "‘A Significant Sudden Ionospheric Disturbance Associated with Gamma-Ray Burst GRB 221009A’",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "scipredict2026acc": {
+   "chip": "SciPredict ’26, accuracy",
+   "who": "Authors not captured (April 2026)",
+   "what": "A benchmark of whether language models can predict the outcomes of experiments, reporting about 20 percent accuracy regardless of the models’ confidence. Seen only as a search-engine excerpt.",
+   "src": "‘SciPredict: Can LLMs Predict the Outcomes of ...’, arXiv:2604.10718",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I43-C",
+   "Idea 43 conjecture: an AI system reading the public nuisance lists of open facilities finds measurements another field wants and nobody has taken, at a yield high enough to matter",
+   "EST",
+   "none; untested proposal drafted by AI; nothing has been collected or run",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I43-N",
+   "No systematic mining of instrument nuisance lists for research ideas was found",
+   "NOVEL",
+   "prior-art web search 2026-12-19 (AI, 1 extended query, 2 standard queries, 1 page read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I43-E",
+   "Idea 43 scores: upside 4, novelty 3, data speed 5, solo fit 4; total 16, clears the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I43-X1",
+   "Historical examples given without a source: radar clutter became the study of bird migration; human noise on seismometers became a record of lockdowns",
+   "EST",
+   "none; the AI drafter's recollection, not checked against any source",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I43-N1",
+   "Sums only: 233,981 + 379,805 is 613,786; 20 x 10 is 200",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I43-S1",
+   "A backtesting protocol for machine-generated research questions builds them from published papers and uses no instrument documentation, quality flags or artefact catalogues (arXiv:2608.16795)",
+   "CITE",
+   "arXiv page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I43-S2",
+   "Reflected GPS signals, first treated as noise, used for soil moisture and snow depth (agency profile); 233,981 and 379,805 glitches classified (Class. Quantum Grav. 40, 065004); 22 classes plus two, with names (data page); a catalogue of interference spectra (network document); pre-2015 predictions, 18 percent confirmed (ICML 2026 slides); a handful of archive anomalies were artefacts (press)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I43-S3",
+   "Prior art for rejected candidates: asteroid-impact ejecta delivery times and radiants (arXiv:2408.02836; fetch failed); an ionospheric disturbance from a gamma-ray burst (2022); outcome-prediction benchmark at about 20 percent (arXiv:2604.10718)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

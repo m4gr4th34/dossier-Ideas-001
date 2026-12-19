@@ -287,6 +287,18 @@
    ]
   },
   {
+   "name": "Idea 43 · Noise wanted",
+   "thesis": "Every observatory keeps a list of what ruins its data. Each entry is a detection of something. Read the lists. Untested conjecture, scored 16 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "larsonprofile",
+    "glanzer2023",
+    "mao2026sources"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1049,6 +1061,24 @@
     "expr": "2 * 52",
     "lo": 104,
     "hi": 104
+   },
+   {
+    "label": "Idea 43 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20",
+    "expr": "4 + 3 + 5 + 4",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 43: 233,981 and 379,805 classified glitches make 613,786",
+    "expr": "233981 + 379805",
+    "lo": 613786,
+    "hi": 613786
+   },
+   {
+    "label": "Idea 43: twenty facilities at about ten classes each make about 200 rows",
+    "expr": "20 * 10",
+    "lo": 200,
+    "hi": 200
    }
   ]
  }

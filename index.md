@@ -34,6 +34,7 @@ An Open Dossier · **Ideas-001**
 | Idea 38 · The next STEVE | The last new auroral forms were already sitting in amateurs’ photos. The next one probably is too. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | grandin2025, grandin2026, palmroth2020 |
 | Idea 40 · The blind analyst | Tell an AI analyst the expected answer and it drifts there. Physics has a cure for that: don’t let it see. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | allen2026, maccoun2017, cuccarese2026 |
 | Idea 41 · The hum overhead | Satellites hum. A network built to watch the Sun has been recording that hum for years, in the open. Nobody has stacked it. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | bassa2024, grigg2025, singh2019 |
+| Idea 43 · Noise wanted | Every observatory keeps a list of what ruins its data. Each entry is a detection of something. Read the lists. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | larsonprofile, glanzer2023, mao2026sources |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | A currency rule is a claim about how people will behave. People can be asked. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half | The literature records what worked. The corridor remembers what did not. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -150,8 +151,11 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 42 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20
 - [PASS] Idea 42: 3 million receptions a day is about 35,000 times the 86 paths of 1979
 - [PASS] Idea 42: two launches a week is 104 a year
+- [PASS] Idea 43 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 43: 233,981 and 379,805 classified glitches make 613,786
+- [PASS] Idea 43: twenty facilities at about ten classes each make about 200 rows
 
-**TOTAL: 93 checks · 93 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 96 checks · 96 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -177,7 +181,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 42 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 43 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 > **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal that nobody has tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
@@ -601,6 +605,16 @@ Every launch eats a hole in the ionosphere. Nobody has checked what that does to
 
 Rocket exhaust can eat a hole about 900 km wide in the ionosphere, with 10 to 70 percent of the electrons gone [Chou ’18]. The only test of what that does to shortwave radio followed 86 paths after one launch in 1979 and found a negligible effect [Sarrazin ’82]. Amateur beacons now log more than 3 million receptions a day in a public database [WSPR poster ’24]. We conjecture that stacking them on every launch is expected to settle the question either way.
 
+### Idea 43 — Noise wanted: mine every instrument’s nuisance list for another field’s signal
+
+Every observatory keeps a list of what ruins its data. Each entry is a detection of something. Read the lists.
+
+`16 of 20 · cleared the bar · untested: claims I43-C, I43-N, I43-E · chapter idea-043.html`
+
+**The case in one paragraph, with sources**
+
+The reflections that spoiled precise GPS positions turned out to measure soil moisture and snow depth [Larson profile]. One observatory has sorted more than 600,000 of its glitches into named classes, in the open [Glanzer ’23]. Machine idea generators with a historical backtest draw their questions from published papers, and one that was checked uses no instrument documentation or artefact catalogues [Mao ’26, sources]. We conjecture that an AI system reading nuisance lists is expected to find signals that another field would want.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -850,3 +864,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Sarrazin ’82** — Sarrazin, Institute for Telecommunication Sciences (1982). A government technical report on an Atlas-Centaur launch of 20 September 1979. Shortwave listeners monitored 86 paths on two special broadcasts; the hole grew to cover the control points of many paths, the expected blackout did not occur, the minor fadeouts were unrelated to the hole’s location, and the effect on signals crossing the rocket’s path was judged negligible. *‘Investigation of HF Propagation Conditions Associated with the Third High Energy Astrophysical Observatory Launch’, NTIA Technical Report TR-82-110*
 
 - **WSPR poster ’24** — Robinett and Elliott, workshop poster (2024). States that more than 4,000 amateur stations continuously exchange beacon signals in one weak-signal format, and that records of over 3 million receptions a day are publicly available in a database. Seen only as a search-engine excerpt. *‘High Resolution WSPR Transmissions for Ionospheric Research’, HamSCI Workshop 2024*
+
+- **Larson profile** — A space agency’s data-user profile (page not opened). Describes how a technique for measuring soil moisture, vegetation water content and snow depth from reflected GPS signals began with a geodesist’s efforts to deal with unwanted signal noise in plate-motion research. Seen only as a search-engine excerpt. *NASA Earthdata, data user profile of Kristine M. Larson*
+
+- **Glanzer ’23** — Glanzer and co-authors (2023). Presents the classification of 233,981 glitches from one LIGO site and 379,805 from the other into morphological classes, by citizen-science volunteers and machine learning, up to the end of the third observing run. Seen only as search-engine excerpts. *‘Data quality up to the third observing run of Advanced LIGO: Gravity Spy glitch classifications’, Class. Quantum Grav. 40, 065004 (arXiv:2208.12849)*
+
+- **Mao ’26, sources** — Mao (August 2026). A protocol in which a system generates research questions from literature before a cutoff and a separate later corpus labels each one, with an astronomy pilot of ten questions and a scaled run of 424. Questions are built from claims in published papers; no instrument documentation, quality flags or artefact catalogues are used. Two human annotators agreed only weakly. *‘Historical Backtesting for Scientific Question Discovery: A Protocol and Astronomy Pilot’, arXiv:2608.16795*
