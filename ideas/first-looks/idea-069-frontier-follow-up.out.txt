@@ -1,0 +1,13 @@
+2022: signers 160, new that year 48 (30%), notes by new signers 94 of 2171 (4%), top ten signers' share 59%
+2023: signers 168, new that year 56 (33%), notes by new signers 172 of 2697 (6%), top ten signers' share 57%
+2024: signers 185, new that year 61 (33%), notes by new signers 214 of 3200 (7%), top ten signers' share 62%
+2025: signers 180, new that year 65 (36%), notes by new signers 117 of 3699 (3%), top ten signers' share 62%
+2026: signers 462, new that year 321 (69%), notes by new signers 1144 of 5173 (22%), top ten signers' share 44%
+notes by month, 2025: [244, 233, 265, 276, 373, 333, 300, 220, 395, 404, 359, 297]
+notes by month, 2026: [402, 228, 349, 240, 333, 425, 387, 405, 524, 659, 630, 591]
+
+== notes added after the run (not printed by the script)
+Prediction, first half MET: 69% of the 2026 signers had never signed an extension note before (pass mark 50%).
+Prediction, second half NOT MET: they account for 22% of the 2026 notes (pass mark one third).
+December 2026 covers the 1st to the 19th only.
+Computed once by the AI drafter, after the first count was read; not re-run or checked by any person.

@@ -84,6 +84,17 @@
    ]
   },
   {
+   "name": "Idea 69 · Count the newcomers",
+   "thesis": "New terms of hard integer sequences must be computed and pass an editor. For fifteen years about 170 people a year signed such a note. In 2026, 462 did, and 321 of them were new. Untested conjecture, scored 17 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "oeisdataext",
+    "oeisaipolicy"
+   ]
+  },
+  {
    "name": "Idea 1 · An AI physicist with real photons in the loop",
    "thesis": "The agent does not stop at a design. It is told what the photons did. Untested conjecture, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1999,6 +2010,48 @@
     "expr": "7 / 12 - 5 / 9",
     "lo": 0.027,
     "hi": 0.028
+   },
+   {
+    "label": "Idea 69 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20",
+    "expr": "4 + 3 + 5 + 5",
+    "lo": 17,
+    "hi": 17
+   },
+   {
+    "label": "Idea 69: the 2021 to 2024 yearly mean of extension notes is 2,651",
+    "expr": "(2537 + 2171 + 2697 + 3200) / 4",
+    "lo": 2651,
+    "hi": 2652
+   },
+   {
+    "label": "Idea 69: 5,173 notes in 2026 is 1.95 times that mean",
+    "expr": "5173 / ((2537 + 2171 + 2697 + 3200) / 4)",
+    "lo": 1.95,
+    "hi": 1.96
+   },
+   {
+    "label": "Idea 69: for hard entries, 2,722 against a mean of 1,148 is 2.37 times",
+    "expr": "2722 / ((985 + 930 + 1184 + 1493) / 4)",
+    "lo": 2.37,
+    "hi": 2.38
+   },
+   {
+    "label": "Idea 69: 462 signers against a mean of 168 is 2.75 times",
+    "expr": "462 / ((158 + 160 + 168 + 185) / 4)",
+    "lo": 2.75,
+    "hi": 2.76
+   },
+   {
+    "label": "Idea 69: 321 newcomers of 462 signers is 69 percent",
+    "expr": "321 / 462",
+    "lo": 0.694,
+    "hi": 0.695
+   },
+   {
+    "label": "Idea 69: 1,144 notes by newcomers of 5,173 is 22 percent",
+    "expr": "1144 / 5173",
+    "lo": 0.221,
+    "hi": 0.222
    }
   ]
  }

@@ -4,7 +4,7 @@ An Open Dossier · **Ideas-001**
 
 *Irfan Ali-Khan — Independent Researcher*
 
-**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64 and 68 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
+**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68 and 69 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
 
 ## Avenues
 
@@ -17,6 +17,7 @@ An Open Dossier · **Ideas-001**
 | Idea 33 · The optics netlist | Every optics paper draws its experiment. No machine can read the drawing. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | uddin2025methods, omnisch2026 |
 | Idea 49 · How faint can you see | Meteor watchers have written down the faintest star they could see, at every watch, since 1984. Nobody has read it as a record of the sky. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | imoobs, kybapress, metfnsdata |
 | Idea 52 · The Moon as a standard lamp | The Moon is a lamp of known brightness. Watch how a stargazer’s limit falls under it and you can read the brightness of their sky. Five predictions written first, five met. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | imolmtables, specsimks, metfnsdata |
+| Idea 69 · Count the newcomers | New terms of hard integer sequences must be computed and pass an editor. For fifteen years about 170 people a year signed such a note. In 2026, 462 did, and 321 of them were new. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | oeisdataext, oeisaipolicy |
 | Idea 1 · An AI physicist with real photons in the loop | The agent does not stop at a design. It is told what the photons did. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | arlt2025, quandela2026, dalyac2026 |
 | Idea 5 · Graded by the sky | Ask the model what the sky will say, then ask the sky. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | sehwag2026, agarwal2025, gaiadr4 |
 | Idea 6 · Problems with a referee built in | Pick problems where being right can be checked by a machine, then let the machines try. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | chen2026, kanitschar2024 |
@@ -285,8 +286,15 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 68: 49/64 is 0.766
 - [PASS] Idea 68: 25/32 is 0.781
 - [PASS] Idea 68: 7/12 is 0.583 and 5/9 is 0.556, a gap of 0.028
+- [PASS] Idea 69 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
+- [PASS] Idea 69: the 2021 to 2024 yearly mean of extension notes is 2,651
+- [PASS] Idea 69: 5,173 notes in 2026 is 1.95 times that mean
+- [PASS] Idea 69: for hard entries, 2,722 against a mean of 1,148 is 2.37 times
+- [PASS] Idea 69: 462 signers against a mean of 168 is 2.75 times
+- [PASS] Idea 69: 321 newcomers of 462 signers is 69 percent
+- [PASS] Idea 69: 1,144 notes by newcomers of 5,173 is 22 percent
 
-**TOTAL: 202 checks · 202 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 209 checks · 209 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -296,7 +304,7 @@ The earlier dossiers in this series were desk research: surveys, error budgets a
 
 So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.
 
-The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64 and 68 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
+The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68 and 69 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
 
 *An idea without a first measurement does not make the list.*
 
@@ -312,9 +320,9 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 68 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 69 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
-> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64 and 68 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
+> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68 and 69 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -996,6 +1004,16 @@ A Bell measurement with beam splitters works half the time; spare photons raise 
 
 A 2018 study of Bell measurements helped by extra photons reports that its optimiser reached a success probability of 3/4 with four single photons, still 3/4 with six after more than 10,000 runs, could not reach eight photons, and for one helper state was beaten by a hand-built scheme, 7/12 against 5/9 [Olivo ’18]. We conjecture that a language-model search over structured schemes, each scored exactly, is expected to settle the six-photon case and reach the eight-photon one.
 
+### Idea 69 — Count the newcomers: a meter of what AI adds to real research output, read from who extends the hard integer sequences
+
+New terms of hard integer sequences must be computed and pass an editor. For fifteen years about 170 people a year signed such a note. In 2026, 462 did, and 321 of them were new.
+
+`17 of 20 · cleared the bar · untested: claims I69-C, I69-N, I69-E · chapter idea-069.html`
+
+**The case in one paragraph, with sources**
+
+In a first look run once by the AI drafter on the encyclopedia’s public files [sequence data repository, extension notes], signed notes recording newly computed terms numbered 5,173 in 2026 against a yearly mean of 2,651 over 2021 to 2024, and 462 people signed them against a mean of 168; 321 of the 462 had never signed one before; nobody has checked it. The encyclopedia’s own page, seen as an excerpt, forbids text-generating AI in submissions [encyclopedia’s AI rule]. We conjecture that AI coding help lies behind the rise, which the count alone does not show.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -1353,3 +1371,7 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **energy agency, Virginia ’26** — U.S. Energy Information Administration (May 2026). Commercial electricity sales in Virginia rose by nearly 30.0 million megawatt-hours between 2019 and 2025, faster than in any state but Texas, driven largely by data centres. In the Dominion zone the summer 2025 peak was 23,905 megawatts, 23 percent above 2019, and the winter 2025 to 2026 peak was 25,413 megawatts, 45 percent above; 47 of the 50 highest hourly loads since 2019 fell in 2024 or 2025. By the automated reader’s account the article reports no minimum or overnight loads, gives no figure for data-centre load, and does not estimate it from the hourly shape. An agency’s own analysis. *eia.gov, Today in Energy, ‘Commercial electricity sales have soared in Virginia, driven by data centers’, 5 May 2026*
 
 - **Olivo ’18** — Olivo and Grosshans (2018). A study of how well extra photons can help a linear-optical Bell measurement. It proves an upper bound for one class of interferometers and reports a numerical optimiser started from random unitaries: 1/2 with no extra photons, 5/8 with two single photons, 3/4 with four, still 3/4 with six after more than 10,000 runs, and 5/9 for one three-photon helper state where a hand-built scheme gives 7/12. It notes a known construction giving 25/32 with twelve single photons, says eight single photons (predicted 49/64) were computationally out of reach, and says its figure of merit is not reliably aligned with the true success probability. *‘Investigating the optimality of ancilla-assisted linear optical Bell measurements’, arXiv:1806.01243 (2018)*
+
+- **sequence data repository, extension notes** — The OEIS data repository (commit of 19 December 2026). The public repository of the encyclopedia’s entries, one text file per sequence, including signed, dated notes that record when new terms were added and by whom. All 402,964 files were read by the drafter’s script, which found 64,393 such notes. Read by a script; no person opened it. *oeis/oeisdata, GitHub, commit 8946454, all of seq/, lines of type E*
+
+- **encyclopedia’s AI rule** — The OEIS wiki (page undated). A page titled ‘Use of AI for OEIS Submissions is Forbidden’: the use of text-generating AI programs such as large language models in creating submissions is forbidden, as are bulk or serial submissions generated by an automated process. The site’s own rule. Seen only as a search-engine excerpt. *oeis.org/wiki, ‘Use of AI for OEIS Submissions is Forbidden’*
