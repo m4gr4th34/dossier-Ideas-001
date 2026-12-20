@@ -440,6 +440,17 @@
    ]
   },
   {
+   "name": "Idea 62 · How many terms is enough? Laplace’s rule of succession, measured on integer sequences",
+   "thesis": "Two sequences agree on twenty terms. Laplace’s rule says they part next with chance 1 in 22. Measured on the integer-sequence encyclopedia, it is nearer 1 in 5 by pairs and 1 in 10 by groups. Untested conjecture, scored 16 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "pisot2016",
+    "oeisdatafull"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1722,6 +1733,48 @@
     "expr": "147 / 492",
     "lo": 0.298,
     "hi": 0.299
+   },
+   {
+    "label": "Idea 62 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20",
+    "expr": "3 + 3 + 5 + 5",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 62: Laplace’s rule after 20 agreements is 1 in 22, 4.5 percent",
+    "expr": "1 / (20 + 2)",
+    "lo": 0.045,
+    "hi": 0.046
+   },
+   {
+    "label": "Idea 62: a pair break rate of 0.208 at 20 terms is 4.6 times the rule",
+    "expr": "0.2080 * (20 + 2)",
+    "lo": 4.5,
+    "hi": 4.6
+   },
+   {
+    "label": "Idea 62: a group break rate of 0.0962 at 20 terms is 2.1 times the rule",
+    "expr": "0.0962 * (20 + 2)",
+    "lo": 2.11,
+    "hi": 2.12
+   },
+   {
+    "label": "Idea 62: 4,792 of 1,208,639 pairs still agreeing at 40 terms is 0.4 percent",
+    "expr": "4792 / 1208639",
+    "lo": 0.0039,
+    "hi": 0.004
+   },
+   {
+    "label": "Idea 62: the rule’s survival from 10 to 40 terms, 11 in 41, is 27 percent",
+    "expr": "(10 + 1) / (40 + 1)",
+    "lo": 0.268,
+    "hi": 0.269
+   },
+   {
+    "label": "Idea 62: late break rate over early break rate, 0.0647 over 0.3976, is 0.16",
+    "expr": "0.0647 / 0.3976",
+    "lo": 0.16,
+    "hi": 0.17
    }
   ]
  }

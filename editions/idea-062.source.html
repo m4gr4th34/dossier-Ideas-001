@@ -1,0 +1,258 @@
+<!--edition
+eyebrow: An Open Dossier · <b>Ideas-001</b> · Idea 62
+title: How many terms is enough? Laplace’s rule of succession, measured on integer sequences
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<div class="kicker teal">IDEA 62 · AI FOR RESEARCH; MATHEMATICS</div>
+
+<p class="punch">Two sequences agree on twenty terms. Laplace’s rule says they part next with chance 1 in 22. Measured on the integer-sequence encyclopedia, it is nearer 1 in 5 by pairs and 1 in 10 by groups.</p>
+
+<p class="scores"><span class="mono"><b>16</b> of 20</span> <span class="mono"><b>3</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>5</b> solo fit</span> <span class="mono pill no">below the bar on upside</span></p>
+
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> The strong law of small numbers has 75 famous examples and no rate. Machines now settle sequence conjectures at 50 dollars each and have no prior on which way a pattern will go.</p><p class="glance g-test"><b>First test</b> Repeat the count on the long term lists, fit a break rate, test it on entries added since 2024, then ask language models for the same probabilities and score them against it.</p><p class="glance g-kill"><b>How it dies</b> On the long term lists, where editors did not choose the window, the excess over Laplace’s rule disappears.</p></div>
+
+<p class="abstract"><b>The bet · first look run, unchecked.</b> Two sequences agree on their first twenty terms. Are they the same sequence? Every conjecture drawn from data rests on a hunch about that, and nobody has measured it. Laplace gave a rule two centuries ago: after j agreements, the chance of a break at the next step is 1 in j+2. The integer-sequence encyclopedia holds hundreds of thousands of entries, many of which start alike and then part, so the rule can be checked. In a first look run once by the AI drafter, the break rate does fall steeply as terms match, but it sits mostly two to five times above Laplace’s rule until about forty terms. We conjecture that a measured break rate is expected to serve as the prior an AI conjecturer lacks: how much a match of j terms is worth, and how many more terms to compute before believing it. <b>One test with four predictions written down first was run once by the AI drafter on the encyclopedia’s public files. Two predictions were met and two failed: the break rate falls steeply as more terms match, but it sits well above Laplace’s rule, and far fewer pairs survive from 10 to 40 terms than the rule says. A follow-up with two other weightings, not blind to the first run, agrees. Nobody has checked it.</b> Drafted by an AI system and not yet reviewed by the author.</p>
+
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>A pattern holds for twenty terms. How much is that worth? Mathematicians have a joke for it, the strong law of small numbers, and a shelf of famous accidents. They do not have a number.</p><p>Laplace’s rule of succession offers one: after j agreements, a break next time has chance 1 in j+2. After 20 terms, 1 in 22.</p><p>The encyclopedia lets the rule be tested. Take every pair of entries that agree on their first j displayed terms and ask how many part at term j+1. Run once by the AI drafter on 335,709 entries.</p><p>The answer: at 20 terms, 21 percent of agreeing pairs part at the next term, not 4.5 percent. Counting each group of look-alikes once, 10 percent. The rate falls faster than Laplace’s and comes near his rule only at about 40 to 60 terms.</p><p>So a match of twenty terms is worth much less than it feels. That is a number an AI system, or a person, can use before writing ‘Conjecture’.</p></div></details>
+
+<h2><span class="num">01</span>Why now</h2>
+
+<p class="fact"><b>The folklore is rich and unquantified.</b> By an encyclopedia page seen as an excerpt, the strong law of small numbers comes with 35 worked examples in one paper and 40 more in a second <button class="cite" data-c="mathworldslsn">strong law of small numbers</button>. Examples, not rates.</p>
+
+<p class="fact"><b>The extremes are known.</b> A 2016 paper proves or disproves recurrences for one family of sequences; by an automated reader’s account it records a recurrence that holds for 15,888 terms and fails at the next, and a pair of sequences that agree for more than 777 trillion terms. The same account says the paper gives no statistics on how often or how late look-alikes part <button class="cite" data-c="pisot2016">Pisot sequences ’16</button>.</p>
+
+<p class="fact"><b>Machines now settle conjectures about these sequences in bulk.</b> A 2026 benchmark reports 147 of 492 settled at 50 dollars an attempt, by proof or by disproof <button class="cite" data-c="oeisopen2026">OEIS Open ’26</button>. A prior on which way a pattern will go says which to try first.</p>
+
+<p class="fact"><b>The data are public and small.</b> One text file per entry, read in under three minutes by a script.</p>
+
+<p class="fact nolead">No measurement of the break rate between look-alike entries, and no test of the rule of succession on them, was found in one search.</p>
+
+<h2><span class="num">02</span>The first two weeks</h2>
+
+<p class="note">Mostly a plan: only the first look described on this page has been run, once, by the AI drafter. The rest has not been done, and each duration is an expectation.</p>
+
+<p class="step"><b>Day 0, done once by the AI drafter and unchecked: all entries, split into a development fold and a test fold; four predictions written first.</b> Two met: the break rate falls steeply with the number of matching terms (slope -1.43 on a log scale) and is not constant. Two failed: the rate is 1 to 6.7 times Laplace’s, and only 0.4 percent of pairs that agree on 10 terms still agree at 40, where the rule says 27 percent.</p>
+
+<p class="step"><b>Day 0, follow-up, not blind to the first run</b> One family, entries that start like the counting numbers, holds 18 to 59 percent of the pairs. With it left out, the rate averages 2.9 times the rule; with every group of look-alikes counted once, 2.4 times. The prediction written before this follow-up, above the rule in both, was met.</p>
+
+<p class="step"><b>Days 1 to 3</b> Use the long term lists, thousands of terms an entry, so the window is not the one editors chose to display. Check the 50 largest groups by hand.</p>
+
+<p class="step"><b>Days 4 to 7</b> Fit a break rate as a power of the number of matching terms, then test it on entries added in the last two years.</p>
+
+<p class="step"><b>Days 8 to 12</b> The exam. Show a language model fresh pairs that agree on j terms and ask for the chance they part next; score it against Laplace and against the fitted rate. Turn the rate into a stopping rule for open conjectures.</p>
+
+<p class="step"><b>Days 13 to 14</b> Publish the curves, the rule and what failed.</p>
+
+<h2><span class="num">03</span>If it works</h2>
+
+<p class="win"><b>A measured replacement for a joke.</b> How fast coincidences between sequences die.</p>
+
+<p class="win"><b>A prior for conjecturers, human or machine.</b> What j matching terms are worth.</p>
+
+<p class="win"><b>A stopping rule.</b> How many more terms to compute before a pattern deserves belief.</p>
+
+<h2><span class="num">04</span>How it dies</h2>
+
+<p class="kill"><b>Editors choose which terms to display, and often add an entry because it differs from a known one.</b> Both push breaks into the displayed window, so the measured rate may be inflated.</p>
+
+<p class="kill"><b>One family dominates the pair count.</b> Entries that start like the counting numbers hold up to 59 percent of the pairs. The follow-up weightings lower the rate but leave it above the rule.</p>
+
+<p class="kill"><b>Entries are not independent draws.</b> Families of near-identical definitions agree and part in blocks.</p>
+
+<p class="kill"><b>Two entries parting is not a conjecture failing.</b> This gives a prior, not a verdict on any one pattern.</p>
+
+<p class="kill nolead">The break rate jumps at 10 terms, assumed to be entries defined by decimal digits; not checked.</p>
+
+<p class="kill nolead">The follow-up was written after the first result was seen.</p>
+
+<p class="kill nolead">One search cannot show that nobody has measured this.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that the break rate between look-alike entries is a usable prior for conjectures, and that it sits above Laplace’s rule for the first forty terms, is a conjecture resting on one run that nobody has checked. It is claim <span class="mono">I62-C</span> in the public ledger. That no such measurement exists is claim <span class="mono">I62-N</span>, true only to our knowledge after one search. <b>The first person to confirm or refute either gets named credit in the next version.</b>
+</div>
+
+<h2><span class="num">05</span>What lost this hour</h2>
+
+<p class="note">Five candidates were sketched this hour, four of them about making AI better at research. None reached an upside of 4 and survived the search, so nothing cleared the bar. This one won because it could be tested within the hour on a public record. The others were dropped as follows.</p>
+
+<p class="lost"><b>An AI agent running radio experiments on real receivers over the internet.</b> The swing, and taken: a 2026 open testbed already lets agents reserve devices and run over-the-air experiments end to end <button class="cite" data-c="remoterf2026">RemoteRF ’26</button>.</p>
+
+<p class="lost"><b>Does the Earth’s spin feel magnetic storms, from daily data bundled with common software.</b> A swing, and already claimed: a 2020 paper reports a jump in the length of day at the 2003 superstorm <button class="cite" data-c="lodstorm2020">superstorm and Earth’s spin ’20</button>. Re-testing it would repeat an earlier idea in this log.</p>
+
+<p class="lost"><b>Agents that hunt counterexamples first.</b> Taken: the 2026 benchmark already accepts a proof of a conjecture’s negation <button class="cite" data-c="oeisopen2026">OEIS Open ’26</button>.</p>
+
+<p class="lost"><b>Where patterns break, read from the encyclopedia’s refutation notes.</b> Too thin: about a hundred refutation notes in a quarter of the entries, by the drafter’s own unchecked count, against millions of agreeing pairs.</p>
+
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 62 of the 72-hour idea sprint, in ai for research; mathematics, proposed Sunday 20 December 2026, 00:00 PT. This page is a working draft produced by an AI system inside one hour. The idea is a proposal with one first look, run once by the AI drafter and checked by nobody; it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 3, novelty 3, data speed 5, solo fit 5; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I62-E</span> in the ledger, and the author has not signed them. Upside 3: a measured prior and a stopping rule; not a discovery in mathematics. Novelty 3: no such measurement was found in one search, and 3 is the most one search can support. Data speed 5: tested within the hour. Solo fit 5: a public repository and a laptop. Total 16, below the bar because the upside is under 4.</p><p>Nothing for the count. The exam costs model usage; not priced.</p></div></details>
+
+<p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
+<!--/slot:body-->
+<!--slot:head_extra-->
+
+  /* MODERN-LOOK:START (written by tools/build_ideas.py; edit MODERN_CSS there) */
+  :root{--paper:#f6f7f9;--ink:#0d1117;--ink2:#5b6472;--card:#ffffff;--line:rgba(13,17,23,.09);
+        --accent:#4f46e5;--accent-soft:#eef0ff;--teal:#4f46e5;--teal-soft:#eef0ff;--teal-glow:rgba(79,70,229,.28);
+        --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+        --serif:var(--display)}
+  body::after{display:none}
+  body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  header{background-color:#0d1117;color:#fff;border-bottom:none;padding:26px 0 46px;
+         background-image:radial-gradient(900px 380px at 88% -12%,rgba(99,102,241,.50),transparent 60%),radial-gradient(700px 340px at -5% 115%,rgba(20,184,166,.26),transparent 60%)}
+  .eyebrow{color:rgba(255,255,255,.60);letter-spacing:.12em;font-size:11.5px}
+  .eyebrow b{color:#a5b4fc}
+  h1{font-family:var(--display);font-weight:800;letter-spacing:-.032em;line-height:1.04;font-size:clamp(30px,5.6vw,54px);margin:.75em 0 .38em;color:#fff;text-wrap:balance}
+  .byline{font-family:var(--display);font-style:normal;color:rgba(255,255,255,.74);font-size:15px}
+  .byline-updated,.byline-status{color:rgba(255,255,255,.50)}
+  header .btn{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-family:var(--display);font-weight:600;font-size:13.5px;padding:8px 15px;box-shadow:none}
+  header .btn.primary,header .btn.primary:hover{background:#fff;color:#0d1117;border-color:#fff;box-shadow:none}
+  .provenance{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px}
+  .provenance .pv-item{color:#fff;border-right-color:rgba(255,255,255,.12)}
+  .provenance .pv-k{color:rgba(255,255,255,.52)}
+  .provenance a.pv-item .pv-v{color:#a5b4fc}
+  .provenance a.pv-item:hover{background:rgba(255,255,255,.07)}
+  .lineage-strip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
+  .lineage-strip b{color:#fff}.lineage-strip a{color:#a5b4fc}
+  h2{font-family:var(--display);font-weight:750;font-size:29px;letter-spacing:-.022em;line-height:1.15;margin:58px 0 8px}
+  h2 .num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 9px;margin-right:12px;vertical-align:6px}
+  h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.015em;line-height:1.25;margin:36px 0 4px}
+  .abstract{font-family:var(--display);font-size:17px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 34px rgba(13,17,23,.06);max-width:none}
+  .abstract b{color:var(--ink)}
+  .abstract b:first-child{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .kicker{letter-spacing:.1em}
+  .kicker.teal{color:var(--accent)}
+  .punch{font-family:var(--display);font-style:normal;font-weight:700;font-size:21px;line-height:1.3;letter-spacing:-.015em;border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0 22px;max-width:46ch}
+  .openclaim,.forecast,.reported{border-radius:14px;border-width:1px;border-left-width:4px}
+  .cite{border-radius:999px;border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+  .popcard{border-radius:12px;border-left-width:3px;box-shadow:0 6px 22px rgba(13,17,23,.06)}
+  .popcard.citecard{border-left-color:var(--accent)}
+  .howto{border:1px solid var(--line);border-radius:14px}
+  .av-card{border-radius:16px;border:1px solid var(--line);border-top:1px solid var(--line);box-shadow:0 6px 24px rgba(13,17,23,.05)}
+  .av-card.t-open,.av-card.t-est,.av-card.t-forecast,.av-card.t-reported{border-top-color:var(--line)}
+  .av-card .av-name{font-family:var(--display);font-weight:700;letter-spacing:-.012em}
+  .s-chip{border-radius:999px}
+  .console{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  button#run{border-radius:999px;background:var(--accent)}
+  .tally{border-top:1px solid var(--line)}
+  .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
+  .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
+  footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
+  /* MODERN-LOOK:END */
+
+  .kicker:first-child{margin-top:34px}
+  .kicker + .punch{font-size:clamp(28px,4.8vw,42px);font-weight:800;letter-spacing:-.032em;line-height:1.08;border-left:none;padding:0;margin:10px 0 18px;max-width:20ch;text-wrap:balance}
+  .scores{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 26px;max-width:none}
+  .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+  .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
+  .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
+  h2 + .punch{margin-top:12px}
+  @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
+<!--/slot:head_extra-->
+<!--slot:cites-->
+<!-- GENERATED by tools/build_ideas.py from ideas/idea-062.json. Edit the JSON, not this file. -->
+<script type="application/json" id="cites-data">
+{
+ "pisot2016": {
+  "who": "Ekhad, Sloane and Zeilberger (2016)",
+  "what": "A decision method, with software, that searches for a linear recurrence for a Pisot sequence and then proves or disproves that it holds for all terms. It credits Guy’s strong law of small numbers, records a recurrence that holds from term 4 to term 15,888 and fails at 15,889, and cites a pair of sequences that agree for more than 777 trillion terms. By the automated reader’s account it gives no statistics on how often or how late look-alike sequences part.",
+  "src": "‘Automated Proofs (or Disproofs) of Linear Recurrences Satisfied by Pisot Sequences’ (2016), author’s copy at neilsloane.com/doc/pisot.pdf, read from a web archive"
+ },
+ "oeisdatafull": {
+  "who": "The OEIS data repository (commit of 19 December 2026)",
+  "what": "The public repository of the encyclopedia’s entries, one text file per sequence, with its displayed terms. Every file was read by the drafter’s script: 402,964 files, of which 335,709 entries form the test fold. Read by a script; no person opened it.",
+  "src": "oeis/oeisdata, GitHub, commit 8946454, all of seq/"
+ },
+ "mathworldslsn": {
+  "who": "An online mathematics encyclopedia (page undated)",
+  "what": "The entry on the strong law of small numbers: there are not enough small numbers to meet the demands made of them, and things that look equal need not be. It says one paper gives 35 examples and a second gives 40 more. Seen only as a search-engine excerpt.",
+  "src": "mathworld.wolfram.com, ‘Strong Law of Small Numbers’"
+ },
+ "oeisopen2026": {
+  "who": "Adamczewski (2026)",
+  "what": "A benchmark of 492 open conjectures about integer sequences from the OEIS, formalised in Lean by an earlier team; a model must prove a conjecture or its negation. With a cap of 50 dollars per attempt and minimal tools, the best model settled 147 of 492, about 30 percent; on a random subset of 100 with a cap of 200 dollars the best reached about 44 percent. Access to 476,000 arXiv papers and a more elaborate agent loop did not help. The author says the conjectures are of uncertain significance: one contributor proposed 37 percent of them and 47 percent of the sequences have no links or references.",
+  "src": "‘OEIS Open: How many conjectures can language models turn into theorems?’, arXiv:2608.11941 (2026)"
+ },
+ "remoterf2026": {
+  "who": "Authors not captured (2026)",
+  "what": "An open testbed of radio devices for research and teaching, with a built-in interface that lets AI agents find devices, reserve them and run scripts; the paper says one of its over-the-air experiments was run end to end by AI agents. Seen only as a search-engine excerpt.",
+  "src": "‘RemoteRF: A Global, Open-Source Sandbox for Wireless Research and Education’, arXiv:2606.22161 (2026)"
+ },
+ "lodstorm2020": {
+  "who": "Trofimov, Petrov and Movsesyan (2020)",
+  "what": "A statistical comparison of the length of day with geomagnetic and solar indices over 140 years; it reports a jump in the length of day at the geomagnetic superstorm of late October 2003. A conference paper. Seen only as a search-engine excerpt.",
+  "src": "‘Signature of geomagnetic superstorm in Earth’s rotation speed’, Journal of Physics: Conference Series 1697, 012020 (2020)"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Idea 62 of Dossier Ideas-001, on its own page. It is a living page: it stays open, can be amended, and carries no DOI. The list of every idea, with the console that recomputes each score total, is <a href="index.html">the front page</a>, which is Chapter 1. How each source was read, and what has not been reviewed, is on the <a href="dossier.html">audit trail</a>. All chapters are listed <a href="lineage.html">here</a>.
+  <br><br><a href="idea-061.html">← Idea 61</a> &nbsp;·&nbsp; <a href="lineage.html">All ideas</a>
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61 and 62 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried.</span>
+</footer>
+
+<!--/slot:foot-->

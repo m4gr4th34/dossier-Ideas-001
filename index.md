@@ -4,7 +4,7 @@ An Open Dossier · **Ideas-001**
 
 *Irfan Ali-Khan — Independent Researcher*
 
-**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58 and 61 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
+**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61 and 62 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
 
 ## Avenues
 
@@ -47,6 +47,7 @@ An Open Dossier · **Ideas-001**
 | Idea 58 · Does ‘not worse’ add up to worse? Non-inferiority creep, measured where the truth is known | Medicine fears that accepting ‘not worse’ again and again ends in worse. In the one place the truth is known, 820 such acceptances cost nothing measurable. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | biocreepsim2015, sfrepo, sfregression |
 | Idea 59 · The house that does physics | An AI can propose a thousand experiments and run none. A smart home is a lab it could run today: real switches, real sensors, a few dozen experiments a day. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | simuhome2026, claudelight2025 |
 | Idea 61 · How often is a pattern wrong? The conjecture ledger inside the integer-sequence encyclopedia | People have signed and dated their guesses in the integer-sequence encyclopedia for decades, and others have signed the proofs and the counterexamples. First look: about one recorded outcome in four is a refutation. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | oeisopen2026, oeisdata |
+| Idea 62 · How many terms is enough? Laplace’s rule of succession, measured on integer sequences | Two sequences agree on twenty terms. Laplace’s rule says they part next with chance 1 in 22. Measured on the integer-sequence encyclopedia, it is nearer 1 in 5 by pairs and 1 in 10 by groups. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | pisot2016, oeisdatafull |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | A currency rule is a claim about how people will behave. People can be asked. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half | The literature records what worked. The corridor remembers what did not. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -244,8 +245,15 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 61: refuted share in comments, 87 of 289, is 30.1 percent
 - [PASS] Idea 61: refuted share in formulas, 7 of 131, is 5.3 percent
 - [PASS] Idea 61: 147 of 492 conjectures settled is about 30 percent
+- [PASS] Idea 62 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 62: Laplace’s rule after 20 agreements is 1 in 22, 4.5 percent
+- [PASS] Idea 62: a pair break rate of 0.208 at 20 terms is 4.6 times the rule
+- [PASS] Idea 62: a group break rate of 0.0962 at 20 terms is 2.1 times the rule
+- [PASS] Idea 62: 4,792 of 1,208,639 pairs still agreeing at 40 terms is 0.4 percent
+- [PASS] Idea 62: the rule’s survival from 10 to 40 terms, 11 in 41, is 27 percent
+- [PASS] Idea 62: late break rate over early break rate, 0.0647 over 0.3976, is 0.16
 
-**TOTAL: 168 checks · 168 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 175 checks · 175 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -255,7 +263,7 @@ The earlier dossiers in this series were desk research: surveys, error budgets a
 
 So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.
 
-The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58 and 61 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
+The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61 and 62 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
 
 *An idea without a first measurement does not make the list.*
 
@@ -271,9 +279,9 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 61 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 62 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
-> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58 and 61 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
+> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61 and 62 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -885,6 +893,16 @@ People have signed and dated their guesses in the integer-sequence encyclopedia 
 
 A benchmark of 492 open conjectures from the integer-sequence encyclopedia reports that language models settled 147 of them at 50 dollars an attempt [OEIS Open ’26]. In a first look run once by the AI drafter on a quarter of the encyclopedia’s public files [sequence data repository], 424 conjecture lines carry a recorded outcome and 96 of them, 23 percent, are refutations; nobody has checked it. We conjecture that this ledger is expected to give AI systems a dated exam in knowing which patterns will break.
 
+### Idea 62 — How many terms is enough? Laplace’s rule of succession, measured on integer sequences
+
+Two sequences agree on twenty terms. Laplace’s rule says they part next with chance 1 in 22. Measured on the integer-sequence encyclopedia, it is nearer 1 in 5 by pairs and 1 in 10 by groups.
+
+`16 of 20 · below the bar on upside · untested: claims I62-C, I62-N, I62-E · chapter idea-062.html`
+
+**The case in one paragraph, with sources**
+
+A 2016 paper on look-alike sequences records pairs that agree for thousands of terms before parting, and by an automated reader’s account gives no statistics on how often or how late that happens [Pisot sequences ’16]. In a first look run once by the AI drafter on the encyclopedia’s public files [sequence data repository, all files], two entries that agree on 20 terms part at the next one about one time in five counted by pairs and one in ten counted by groups, against Laplace’s 1 in 22; nobody has checked it. We conjecture that a measured break rate is expected to serve as the prior an AI conjecturer lacks.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -1222,3 +1240,7 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **OEIS Open ’26** — Adamczewski (2026). A benchmark of 492 open conjectures about integer sequences from the OEIS, formalised in Lean by an earlier team; a model must prove a conjecture or its negation. With a cap of 50 dollars per attempt and minimal tools, the best model settled 147 of 492, about 30 percent; on a random subset of 100 with a cap of 200 dollars the best reached about 44 percent. Access to 476,000 arXiv papers and a more elaborate agent loop did not help. The author says the conjectures are of uncertain significance: one contributor proposed 37 percent of them and 47 percent of the sequences have no links or references. *‘OEIS Open: How many conjectures can language models turn into theorems?’, arXiv:2608.11941 (2026)*
 
 - **sequence data repository** — The OEIS data repository (commit of 19 December 2026). The public repository of the encyclopedia’s entries, one text file per sequence, with comments, formulas and signed, dated notes. Every fourth directory was read by the drafter’s script: 100,921 sequences, of which 97,921 form the test set. Read by a script; no person opened it. *oeis/oeisdata, GitHub, commit 8946454*
+
+- **Pisot sequences ’16** — Ekhad, Sloane and Zeilberger (2016). A decision method, with software, that searches for a linear recurrence for a Pisot sequence and then proves or disproves that it holds for all terms. It credits Guy’s strong law of small numbers, records a recurrence that holds from term 4 to term 15,888 and fails at 15,889, and cites a pair of sequences that agree for more than 777 trillion terms. By the automated reader’s account it gives no statistics on how often or how late look-alike sequences part. *‘Automated Proofs (or Disproofs) of Linear Recurrences Satisfied by Pisot Sequences’ (2016), author’s copy at neilsloane.com/doc/pisot.pdf, read from a web archive*
+
+- **sequence data repository, all files** — The OEIS data repository (commit of 19 December 2026). The public repository of the encyclopedia’s entries, one text file per sequence, with its displayed terms. Every file was read by the drafter’s script: 402,964 files, of which 335,709 entries form the test fold. Read by a script; no person opened it. *oeis/oeisdata, GitHub, commit 8946454, all of seq/*

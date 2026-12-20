@@ -1,0 +1,236 @@
+{
+ "n": 62,
+ "name": "How many terms is enough? Laplace’s rule of succession, measured on integer sequences",
+ "field": "AI for research; mathematics",
+ "slot": "Sunday 20 December 2026, 00:00 PT",
+ "scores": {
+  "upside": 3,
+  "novelty": 3,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet, tested once: two sequences agree on their first twenty terms. Are they the same sequence? Every conjecture drawn from data rests on a hunch about that, and nobody has measured it. Laplace gave a rule two centuries ago: after j agreements, the chance of a break at the next step is 1 in j+2. The integer-sequence encyclopedia holds hundreds of thousands of entries, many of which start alike and then part, so the rule can be checked. In a first look run once by the AI drafter, the break rate does fall steeply as terms match, but it sits mostly two to five times above Laplace’s rule until about forty terms. We conjecture that a measured break rate is expected to serve as the prior an AI conjecturer lacks: how much a match of j terms is worth, and how many more terms to compute before believing it.",
+ "summary": "A 2016 paper on look-alike sequences records pairs that agree for thousands of terms before parting, and by an automated reader’s account gives no statistics on how often or how late that happens [[pisot2016]]. In a first look run once by the AI drafter on the encyclopedia’s public files [[oeisdatafull]], two entries that agree on 20 terms part at the next one about one time in five counted by pairs and one in ten counted by groups, against Laplace’s 1 in 22; nobody has checked it. We conjecture that a measured break rate is expected to serve as the prior an AI conjecturer lacks.",
+ "pitch": [
+  "A pattern holds for twenty terms. How much is that worth? Mathematicians have a joke for it, the strong law of small numbers, and a shelf of famous accidents. They do not have a number.",
+  "Laplace’s rule of succession offers one: after j agreements, a break next time has chance 1 in j+2. After 20 terms, 1 in 22.",
+  "The encyclopedia lets the rule be tested. Take every pair of entries that agree on their first j displayed terms and ask how many part at term j+1. Run once by the AI drafter on 335,709 entries.",
+  "The answer: at 20 terms, 21 percent of agreeing pairs part at the next term, not 4.5 percent. Counting each group of look-alikes once, 10 percent. The rate falls faster than Laplace’s and comes near his rule only at about 40 to 60 terms.",
+  "So a match of twenty terms is worth much less than it feels. That is a number an AI system, or a person, can use before writing ‘Conjecture’."
+ ],
+ "pitch_punch": "Two sequences agree on twenty terms. Laplace’s rule says they part next with chance 1 in 22. Measured on the integer-sequence encyclopedia, it is nearer 1 in 5 by pairs and 1 in 10 by groups.",
+ "why_now": [
+  "The folklore is rich and unquantified. By an encyclopedia page seen as an excerpt, the strong law of small numbers comes with 35 worked examples in one paper and 40 more in a second [[mathworldslsn]]. Examples, not rates.",
+  "The extremes are known. A 2016 paper proves or disproves recurrences for one family of sequences; by an automated reader’s account it records a recurrence that holds for 15,888 terms and fails at the next, and a pair of sequences that agree for more than 777 trillion terms. The same account says the paper gives no statistics on how often or how late look-alikes part [[pisot2016]].",
+  "Machines now settle conjectures about these sequences in bulk: a 2026 benchmark reports 147 of 492 settled at 50 dollars an attempt, by proof or by disproof [[oeisopen2026]]. A prior on which way a pattern will go says which to try first.",
+  "The data are public and small: one text file per entry, read in under three minutes by a script.",
+  "No measurement of the break rate between look-alike entries, and no test of the rule of succession on them, was found in one search."
+ ],
+ "why_punch": "The strong law of small numbers has 75 famous examples and no rate. Machines now settle sequence conjectures at 50 dollars each and have no prior on which way a pattern will go.",
+ "experiment": [
+  "Day 0, done once by the AI drafter and unchecked: all entries, split into a development fold and a test fold; four predictions written first. Two met: the break rate falls steeply with the number of matching terms (slope -1.43 on a log scale) and is not constant. Two failed: the rate is 1 to 6.7 times Laplace’s, and only 0.4 percent of pairs that agree on 10 terms still agree at 40, where the rule says 27 percent.",
+  "Day 0, follow-up, not blind to the first run: one family, entries that start like the counting numbers, holds 18 to 59 percent of the pairs. With it left out, the rate averages 2.9 times the rule; with every group of look-alikes counted once, 2.4 times. The prediction written before this follow-up, above the rule in both, was met.",
+  "Days 1 to 3: use the long term lists, thousands of terms an entry, so the window is not the one editors chose to display. Check the 50 largest groups by hand.",
+  "Days 4 to 7: fit a break rate as a power of the number of matching terms, then test it on entries added in the last two years.",
+  "Days 8 to 12: the exam. Show a language model fresh pairs that agree on j terms and ask for the chance they part next; score it against Laplace and against the fitted rate. Turn the rate into a stopping rule for open conjectures.",
+  "Days 13 to 14: publish the curves, the rule and what failed."
+ ],
+ "exp_punch": "Repeat the count on the long term lists, fit a break rate, test it on entries added since 2024, then ask language models for the same probabilities and score them against it.",
+ "breakthrough": [
+  "A measured replacement for a joke: how fast coincidences between sequences die.",
+  "A prior for conjecturers, human or machine: what j matching terms are worth.",
+  "A stopping rule: how many more terms to compute before a pattern deserves belief."
+ ],
+ "risks": [
+  "Editors choose which terms to display, and often add an entry because it differs from a known one. Both push breaks into the displayed window, so the measured rate may be inflated.",
+  "One family dominates the pair count. Entries that start like the counting numbers hold up to 59 percent of the pairs. The follow-up weightings lower the rate but leave it above the rule.",
+  "Entries are not independent draws. Families of near-identical definitions agree and part in blocks.",
+  "Two entries parting is not a conjecture failing. This gives a prior, not a verdict on any one pattern.",
+  "The break rate jumps at 10 terms, assumed to be entries defined by decimal digits; not checked.",
+  "The follow-up was written after the first result was seen.",
+  "One search cannot show that nobody has measured this."
+ ],
+ "open": "that the break rate between look-alike entries is a usable prior for conjectures, and that it sits above Laplace’s rule for the first forty terms, is a conjecture resting on one run that nobody has checked. It is claim <span class=\"mono\">I62-C</span> in the public ledger. That no such measurement exists is claim <span class=\"mono\">I62-N</span>, true only to our knowledge after one search. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: on the long term lists, where editors did not choose the window, the excess over Laplace’s rule disappears.",
+ "rejected": [
+  "Five candidates were sketched this hour, four of them about making AI better at research. None reached an upside of 4 and survived the search, so nothing cleared the bar. This one won because it could be tested within the hour on a public record. The others were dropped as follows.",
+  "An AI agent running radio experiments on real receivers over the internet. The swing, and taken: a 2026 open testbed already lets agents reserve devices and run over-the-air experiments end to end [[remoterf2026]].",
+  "Does the Earth’s spin feel magnetic storms, from daily data bundled with common software. A swing, and already claimed: a 2020 paper reports a jump in the length of day at the 2003 superstorm [[lodstorm2020]]. Re-testing it would repeat an earlier idea in this log.",
+  "Agents that hunt counterexamples first. Taken: the 2026 benchmark already accepts a proof of a conjecture’s negation [[oeisopen2026]].",
+  "Where patterns break, read from the encyclopedia’s refutation notes. Too thin: about a hundred refutation notes in a quarter of the entries, by the drafter’s own unchecked count, against millions of agreeing pairs."
+ ],
+ "score_note": "Upside 3: a measured prior and a stopping rule; not a discovery in mathematics. Novelty 3: no such measurement was found in one search, and 3 is the most one search can support. Data speed 5: tested within the hour. Solo fit 5: a public repository and a laptop. Total 16, below the bar because the upside is under 4.",
+ "cost": "Nothing for the count. The exam costs model usage; not priced.",
+ "numeric": [
+  {
+   "label": "Idea 62: Laplace’s rule after 20 agreements is 1 in 22, 4.5 percent",
+   "expr": "1 / (20 + 2)",
+   "lo": 0.045,
+   "hi": 0.046
+  },
+  {
+   "label": "Idea 62: a pair break rate of 0.208 at 20 terms is 4.6 times the rule",
+   "expr": "0.2080 * (20 + 2)",
+   "lo": 4.5,
+   "hi": 4.6
+  },
+  {
+   "label": "Idea 62: a group break rate of 0.0962 at 20 terms is 2.1 times the rule",
+   "expr": "0.0962 * (20 + 2)",
+   "lo": 2.11,
+   "hi": 2.12
+  },
+  {
+   "label": "Idea 62: 4,792 of 1,208,639 pairs still agreeing at 40 terms is 0.4 percent",
+   "expr": "4792 / 1208639",
+   "lo": 0.0039,
+   "hi": 0.004
+  },
+  {
+   "label": "Idea 62: the rule’s survival from 10 to 40 terms, 11 in 41, is 27 percent",
+   "expr": "(10 + 1) / (40 + 1)",
+   "lo": 0.268,
+   "hi": 0.269
+  },
+  {
+   "label": "Idea 62: late break rate over early break rate, 0.0647 over 0.3976, is 0.16",
+   "expr": "0.0647 / 0.3976",
+   "lo": 0.16,
+   "hi": 0.17
+  }
+ ],
+ "card_cites": [
+  "pisot2016",
+  "oeisdatafull"
+ ],
+ "tried": "One test with four predictions written down first was run once by the AI drafter on the encyclopedia’s public files. Two predictions were met and two failed: the break rate falls steeply as more terms match, but it sits well above Laplace’s rule, and far fewer pairs survive from 10 to 40 terms than the rule says. A follow-up with two other weightings, not blind to the first run, agrees. Nobody has checked it.",
+ "cites": {
+  "pisot2016": {
+   "chip": "Pisot sequences ’16",
+   "who": "Ekhad, Sloane and Zeilberger (2016)",
+   "what": "A decision method, with software, that searches for a linear recurrence for a Pisot sequence and then proves or disproves that it holds for all terms. It credits Guy’s strong law of small numbers, records a recurrence that holds from term 4 to term 15,888 and fails at 15,889, and cites a pair of sequences that agree for more than 777 trillion terms. By the automated reader’s account it gives no statistics on how often or how late look-alike sequences part.",
+   "src": "‘Automated Proofs (or Disproofs) of Linear Recurrences Satisfied by Pisot Sequences’ (2016), author’s copy at neilsloane.com/doc/pisot.pdf, read from a web archive",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "oeisdatafull": {
+   "chip": "sequence data repository, all files",
+   "who": "The OEIS data repository (commit of 19 December 2026)",
+   "what": "The public repository of the encyclopedia’s entries, one text file per sequence, with its displayed terms. Every file was read by the drafter’s script: 402,964 files, of which 335,709 entries form the test fold. Read by a script; no person opened it.",
+   "src": "oeis/oeisdata, GitHub, commit 8946454, all of seq/",
+   "kind": "repo",
+   "read": "page"
+  },
+  "mathworldslsn": {
+   "chip": "strong law of small numbers",
+   "who": "An online mathematics encyclopedia (page undated)",
+   "what": "The entry on the strong law of small numbers: there are not enough small numbers to meet the demands made of them, and things that look equal need not be. It says one paper gives 35 examples and a second gives 40 more. Seen only as a search-engine excerpt.",
+   "src": "mathworld.wolfram.com, ‘Strong Law of Small Numbers’",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "oeisopen2026": {
+   "chip": "OEIS Open ’26",
+   "who": "Adamczewski (2026)",
+   "what": "A benchmark of 492 open conjectures about integer sequences from the OEIS, formalised in Lean by an earlier team; a model must prove a conjecture or its negation. With a cap of 50 dollars per attempt and minimal tools, the best model settled 147 of 492, about 30 percent; on a random subset of 100 with a cap of 200 dollars the best reached about 44 percent. Access to 476,000 arXiv papers and a more elaborate agent loop did not help. The author says the conjectures are of uncertain significance: one contributor proposed 37 percent of them and 47 percent of the sequences have no links or references.",
+   "src": "‘OEIS Open: How many conjectures can language models turn into theorems?’, arXiv:2608.11941 (2026)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "remoterf2026": {
+   "chip": "RemoteRF ’26",
+   "who": "Authors not captured (2026)",
+   "what": "An open testbed of radio devices for research and teaching, with a built-in interface that lets AI agents find devices, reserve them and run scripts; the paper says one of its over-the-air experiments was run end to end by AI agents. Seen only as a search-engine excerpt.",
+   "src": "‘RemoteRF: A Global, Open-Source Sandbox for Wireless Research and Education’, arXiv:2606.22161 (2026)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "lodstorm2020": {
+   "chip": "superstorm and Earth’s spin ’20",
+   "who": "Trofimov, Petrov and Movsesyan (2020)",
+   "what": "A statistical comparison of the length of day with geomagnetic and solar indices over 140 years; it reports a jump in the length of day at the geomagnetic superstorm of late October 2003. A conference paper. Seen only as a search-engine excerpt.",
+   "src": "‘Signature of geomagnetic superstorm in Earth’s rotation speed’, Journal of Physics: Conference Series 1697, 012020 (2020)",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I62-C",
+   "Idea 62 conjecture: the rate at which look-alike entries of the integer-sequence encyclopedia part is a usable prior for conjectures drawn from data, and it sits above Laplace's rule of succession for the first forty terms",
+   "EST",
+   "one test on one snapshot run once by the AI drafter (I62-D1, I62-D2); use as a prior is untested; proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I62-N",
+   "No measurement of the break rate between look-alike entries, and no test of the rule of succession on them, was found",
+   "NOVEL",
+   "prior-art web search 2026-12-20 (AI, 1 standard query, 1 page read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I62-E",
+   "Idea 62 scores: upside 3, novelty 3, data speed 5, solo fit 5; total 16, below the sprint's bar because the upside is under 4",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I62-D1",
+   "Succession test, 335,709 entries in the test fold, pairs with informative prefixes: break rate 0.534 after 5 matching terms, 0.242 after 15, 0.208 after 20, 0.102 after 30, 0.038 after 40; slope on a log scale -1.43, prediction of -1.5 to -0.5 met; rate times (j+2) from 0.99 to 6.68, inside the band of one third to 3 at 15 of 36 steps, prediction NOT met; 4,792 of 1,208,639 pairs agreeing on 10 terms still agree at 40 (0.004), prediction of 0.13 to 0.54 NOT met; late rate over early rate 0.16, prediction of under one third met. All prefixes: slope -1.19, rate times (j+2) from 1.90 to 5.60",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-062-succession-test.py, printed output beside it), with the predictions written in the script before either fold was read; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I62-D2",
+   "Follow-up, not blind to the first run: the largest group at every step starts like the counting numbers (193 entries at 20 terms); with it left out the rate averages 2.87 times the rule (1.12 to 6.14), slope -1.57; with each group counted once it averages 2.43 times (1.15 to 4.78), slope -1.80, and is 0.096 after 20 terms, 0.041 after 40, 0.017 after 60; prediction of above the rule in both met",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-062-succession-follow-up.py, printed output beside it), written after the first result was seen; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I62-X1",
+   "Assumptions: displayed terms stand for the sequences; pairs of entries that agree and then part resemble patterns that hold and then fail; the jump at 10 terms comes from entries defined by decimal digits",
+   "EST",
+   "none; drafter's assumptions",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I62-N1",
+   "Sums only: 1 / 22 is 0.045; 0.2080 x 22 is 4.6; 0.0962 x 22 is 2.1; 4,792 / 1,208,639 is 0.004; 11 / 41 is 0.268; 0.0647 / 0.3976 is 0.16",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I62-S1",
+   "A recurrence that holds to term 15,888 and fails at the next; a pair of sequences agreeing for more than 777 trillion terms; no statistics on how often or how late look-alikes part (Ekhad, Sloane and Zeilberger, 2016)",
+   "CITE",
+   "author's copy fetched once from a web archive by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I62-S2",
+   "492 open OEIS conjectures, 147 settled by language models at 50 dollars an attempt, by proof or disproof (arXiv:2608.11941)",
+   "CITE",
+   "arXiv abstract page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I62-S3",
+   "The encyclopedia's entries carry their displayed terms (GitHub oeis/oeisdata, commit 8946454)",
+   "REPORTED",
+   "repository files read once by the drafter's script; no person opened them",
+   "REPORTED"
+  ],
+  [
+   "I62-S4",
+   "35 and 40 examples of the strong law of small numbers (mathworld.wolfram.com); AI agents running over-the-air radio experiments on an open testbed (arXiv:2606.22161); a jump in the length of day at the 2003 superstorm (J. Phys. Conf. Ser. 1697, 012020)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}
