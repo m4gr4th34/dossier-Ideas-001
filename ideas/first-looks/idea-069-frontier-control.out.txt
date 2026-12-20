@@ -1,0 +1,20 @@
+year  comments signers new | formulas signers new
+2018   4138   351  114 |   9195   232   67
+2019   3982   379  137 |   6100   257   79
+2020   3575   382  137 |   5757   273  113
+2021   3203   391  140 |   6619   267   98
+2022   2864   359  110 |   6655   259   84
+2023   2713   367  119 |   6034   252   69
+2024   3205   398  132 |   6966   271   72
+2025   3835   412  142 |  10142   271   91
+2026   5193   714  451 |  10934   432  242
+C1 comments+formulas 2026: 16127; mean 2021-2024: 9564.8; ratio 1.69  (extension notes: 1.95)
+C2 distinct signers 2026: 878; mean 2021-2024: 475.2; ratio 1.85  (extension-note signers: 2.75)
+
+== notes added after the run (not printed by the script)
+C1 NOT MET: comments and formulas rose to 1.69 times their recent mean (pass mark under 1.5).
+C2 NOT MET: their signers rose to 1.85 times (pass mark under 1.6).
+Computed terms still rose by the larger multiples (1.95 and 2.75), so the looser prediction on the idea's page held.
+Newcomers in 2026: 451 for comments against 110 to 140 a year before; 242 for formulas against 69 to 98.
+The 2026 wave is site-wide. Attention to the site is not ruled out as its cause.
+Computed once by the AI drafter; not re-run or checked by any person.

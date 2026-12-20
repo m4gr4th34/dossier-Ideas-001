@@ -29,6 +29,7 @@
  "why_punch": "A leading 2026 study puts AI’s effect on code output at 3.6 percent. In the one record where output must be computed and checked, contributors nearly tripled this year. Whether AI did it is the question.",
  "experiment": [
   "Day 0, done once by the AI drafter and unchecked: the count, with three predictions written first, all met; and a follow-up on newcomers, half met.",
+  "Day 0, the control, run once by the AI drafter an hour later and unchecked: signed comments and formulas also rose in 2026, to 1.69 times their recent yearly mean, and their signers to 1.85 times. Both precise predictions written first, under 1.5 and under 1.6, failed. Computed terms still rose by the larger multiples, 1.95 and 2.75. The wave is site-wide, and attention to the site is not ruled out as its cause.",
   "Days 1 to 3: rebuild the count from the repository’s history, so every note has the date it entered the record. Read 200 notes by hand to check the pattern.",
   "Days 4 to 6: controls. Count other signed additions by year and by newcomers: comments, references, formulas. If everything rose alike, the cause is attention, not computing. The prediction, written first: computed terms rose by a larger multiple than comments and references did.",
   "Days 7 to 9: the suspect. Compare the programs attached in 2026 with earlier ones: language, length, style. Line the monthly curve up against the release dates of coding models. Neither proves a cause; both can sink one.",
@@ -42,6 +43,7 @@
   "A method that carries over: any curated record with signed, dated, checked additions."
  ],
  "risks": [
+  "The control already weakens the bet. Comments and formulas rose in 2026 too, to 1.69 times their recent mean, with 1.85 times as many signers. The newcomers did not come only to compute.",
   "The cause is not shown. A popular video, a course assignment or a campaign by editors could bring newcomers too.",
   "The dates are the signers’ dates. A change in how editors date or word these notes would move the count.",
   "The pattern is crude: it may miss some wordings and catch notes that are not about new terms. Only three directories were looked at when writing it.",
@@ -52,7 +54,7 @@
   "One search cannot show that nobody has counted this."
  ],
  "open": "that AI coding help lies behind the 2026 rise in people extending integer sequences, and that such edit records work as a meter of what AI adds to research output, is a conjecture: the rise was counted once and its cause has not been tested. It is claim <span class=\"mono\">I69-C</span> in the public ledger. That no such count exists is claim <span class=\"mono\">I69-N</span>, true only to our knowledge after one search. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
- "risk_punch": "The cheapest way this dies: comments and references by newcomers rose just as much as computed terms did, so the 2026 wave is attention to the site and has nothing to do with computing.",
+ "risk_punch": "The cheapest way this dies: the control already shows comments and formulas rising too, by smaller multiples; if the newcomers turn out to have arrived for another reason, the meter measures attention to the site and not computing.",
  "rejected": [
   "Five candidates were sketched this hour, four of them about AI and research. The others were dropped as follows.",
   "The share of public code written by AI, as a meter. Taken: a 2026 study classifies functions in more than 30 million commits and estimates 29 percent in the United States [[daniotti2026]].",
@@ -98,13 +100,25 @@
    "expr": "1144 / 5173",
    "lo": 0.221,
    "hi": 0.222
+  },
+  {
+   "label": "Idea 69: 16,127 signed comments and formulas in 2026 is 1.69 times their 2021 to 2024 mean of 9,565",
+   "expr": "16127 / 9564.75",
+   "lo": 1.68,
+   "hi": 1.69
+  },
+  {
+   "label": "Idea 69: 878 signers of comments and formulas in 2026 is 1.85 times their mean of 475",
+   "expr": "878 / 475.25",
+   "lo": 1.84,
+   "hi": 1.85
   }
  ],
  "card_cites": [
   "oeisdataext",
   "oeisaipolicy"
  ],
- "tried": "One count with three predictions written down first was run once by the AI drafter on the encyclopedia’s public files, and all three were met: in 2026 the notes recording newly computed terms nearly doubled and the number of people signing them rose to 2.75 times the recent mean. A follow-up, not blind to the first count, found that 69 percent of the 2026 signers were new. The count shows a rise, not its cause. Nobody has checked it.",
+ "tried": "One count with three predictions written down first was run once by the AI drafter on the encyclopedia’s public files, and all three were met: in 2026 the notes recording newly computed terms nearly doubled and the number of people signing them rose to 2.75 times the recent mean. A follow-up, not blind to the first count, found that 69 percent of the 2026 signers were new. A control run an hour later found that comments and formulas rose too, by smaller multiples; both of its precise predictions failed, so a site-wide wave of attention is not ruled out. The count shows a rise, not its cause. Nobody has checked it.",
  "cites": {
   "oeisdataext": {
    "chip": "sequence data repository, extension notes",
@@ -184,6 +198,13 @@
    "OPEN-UNVERIFIED"
   ],
   [
+   "I69-D3",
+   "Control: signed comments and formulas, 16,127 in 2026 against a 2021 to 2024 yearly mean of 9,565 (ratio 1.69), prediction of under 1.5 NOT met; their distinct signers 878 against 475 (1.85), prediction of under 1.6 NOT met; newcomers 451 for comments against 110 to 140 a year before and 242 for formulas against 69 to 98; computed terms rose by larger multiples (1.95 and 2.75), but the 2026 wave is site-wide",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-069-frontier-control.py, printed output beside it), with the predictions written in the script before it was run; no names printed; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
    "I69-X1",
    "Assumptions: the signature date is close to when the terms were added; the pattern catches extension notes and little else; an editor checked each new term; quantum cloud queue data need an account",
    "EST",
@@ -192,7 +213,7 @@
   ],
   [
    "I69-N1",
-   "Sums only: (2,537 + 2,171 + 2,697 + 3,200) / 4 is 2,651; 5,173 / 2,651 is 1.95; 2,722 / 1,148 is 2.37; 462 / 167.75 is 2.75; 321 / 462 is 0.69; 1,144 / 5,173 is 0.22",
+   "Sums only: (2,537 + 2,171 + 2,697 + 3,200) / 4 is 2,651; 5,173 / 2,651 is 1.95; 2,722 / 1,148 is 2.37; 462 / 167.75 is 2.75; 321 / 462 is 0.69; 1,144 / 5,173 is 0.22; 16,127 / 9,564.75 is 1.69; 878 / 475.25 is 1.85",
    "NUM",
    "verify_numbers.py (declared in avenues.json)",
    "VERIFIED"

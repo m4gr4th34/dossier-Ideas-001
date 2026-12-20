@@ -1,0 +1,26 @@
+mode test: 1509 entries named as partial sums or first differences of another entry; testable 1500
+{'MATCH': 1359, 'too short': 9, 'SHIFT': 132, 'MISMATCH': 9}
+P1 MATCH share: 90.6%
+P2 MATCH or SHIFT share: 99.4%
+P3 MISMATCH count: 9
+MISMATCH A070992 Partial sums of A002487
+MISMATCH A082845 Partial sums of A082844
+MISMATCH A133708 First differences of A047835
+MISMATCH A140313 First differences of A140298
+MISMATCH A169736 First differences of A169735
+MISMATCH A182989 Partial sums of A182731
+MISMATCH A286272 Partial sums of A286271
+MISMATCH A343611 Partial sums of A345967
+MISMATCH A381221 Partial sums of A381116
+
+== notes added after the run (not printed by the script)
+P1 MET (90.6% against 90%). P2 MET (99.4% against 97%). P3 MET (9 against 5).
+Development run on A100, A200, A300: 13 testable entries, all MATCH.
+The AI drafter's reading of the nine MISMATCH entries, unchecked:
+ A070992, A133708, A286272: the entry starts its sum or difference at a different term; no error.
+ A169736: the differences are listed with the opposite sign. A140313: the entry carries leading terms the source no longer shows.
+ A082845: the entry's first term does not follow from the source's first term.
+ A182989: agrees with the source for 15 terms, then differs (75 against 73, later 89 against 85). One of the two is wrong as displayed.
+ A343611, A381221: the displayed terms are not partial sums of the named source at all.
+Which side is wrong in each case was not determined. Nothing was reported to the encyclopedia.
+Computed once by the AI drafter; not re-run or checked by any person.

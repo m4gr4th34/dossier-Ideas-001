@@ -1,0 +1,193 @@
+{
+ "n": 70,
+ "name": "The encyclopedia that checks itself: an automatic referee built from entries that are defined by other entries",
+ "field": "AI for research; automated refereeing",
+ "slot": "Sunday 20 December 2026, 08:00 PT",
+ "scores": {
+  "upside": 3,
+  "novelty": 2,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet, tested once: the editors of the integer-sequence encyclopedia are short of hands, and more people are sending them more terms. A referee that needs no judgment would help. Some entries are defined purely by another entry: the partial sums of this one, the first differences of that one. For those, the listed terms can be recomputed from the other entry and compared, with no program from the files run at all. In a first look run once by the AI drafter, 1,500 such entries were checked; nine did not match, and by the drafter’s own reading three of those cannot both be right as displayed. We conjecture that the same check, widened to every entry defined by a formula over other entries, is expected to give editors a short list of entries worth a second look.",
+ "summary": "In a first look run once by the AI drafter on the encyclopedia’s public files [[oeisdataself]], 1,500 entries whose whole name is ‘Partial sums of’ or ‘First differences of’ another entry were recomputed from that entry: 1,359 matched, 132 matched after a shift, and 9 did not; nobody has checked it. The encyclopedia’s own pages, seen as excerpts, already list consistency searches run by an editor [[consistencywiki]]. We conjecture that widening the check to every entry defined over other entries is expected to give editors a short list worth a second look.",
+ "pitch": [
+  "A reference work of 400,000 entries, checked by volunteers, with a queue that keeps growing. Every new term is a chance for a slip.",
+  "Some entries can be checked against each other. If one is named ‘Partial sums of’ another, add up the other’s terms and compare. No formula to interpret, no program to trust.",
+  "Run once by the AI drafter: 1,500 such entries. Ninety-one percent matched outright. Another nine percent matched once a different starting term was allowed. Nine did not match.",
+  "Reading the nine: three only start somewhere else, two use another convention, one has an odd first term, and three cannot both be right. One of those agrees with its source for fifteen terms and then parts from it.",
+  "That is the smallest version. The same idea covers every entry whose definition is a formula over other entries, and there are tens of thousands of those."
+ ],
+ "pitch_punch": "If an entry is named ‘Partial sums of’ another, add up the other’s terms and compare. Of 1,500 such entries, nine did not match, and three of the nine cannot both be right.",
+ "why_now": [
+  "The editors say they are overloaded. The encyclopedia’s own page, seen as an excerpt, says the editors are drowning in submissions and that the limit per contributor was cut from 7 to 3 [[oeislimit]].",
+  "Checks of this kind are welcome there, and not new. An editor’s page, seen as an excerpt, lists database searches that suggest changes and some semi-automated tests [[consistencywiki]]; a 2019 project, seen as an excerpt, checked lists of data files that differed seriously from the terms shown in the entries [[bfilecheck]].",
+  "Newcomers are already building neighbours of this. A 2026 post to the sequence fans’ mailing list, seen as an excerpt, describes a program that finds relations between entries that neither entry records, about 700 of them on the hard entries [[relationspost2026]]. That looks for missing links. This checks the links already claimed.",
+  "No check of entries against the entries they are defined by was found in one search; given the above, it may well exist."
+ ],
+ "why_punch": "The editors say they are drowning in submissions. They already run consistency searches; one search found none that recomputes an entry from the entry it is defined by.",
+ "experiment": [
+  "Day 0, done once by the AI drafter and unchecked: 1,509 entries named as partial sums or first differences of another entry, 1,500 testable. Three predictions written first, all met: 90.6 percent match, 99.4 percent match allowing a shift, and 9 do not match.",
+  "Days 1 to 3: settle the nine by hand, working out which side is wrong in each. Then read the 132 shifted ones: are the shifts conventions, or off-by-one slips in the starting index.",
+  "Days 4 to 8: widen the net. Entries whose name or first formula is a sum, difference, multiple, bisection or simple transform of other entries. A language model reads each definition and writes it as a formula over entries; the check itself stays plain arithmetic.",
+  "Days 9 to 12: triage. For each mismatch, which entry changed last, and does a comment explain it.",
+  "Days 13 to 14: publish the list with the arithmetic for each case. Sending anything to the encyclopedia’s editors is the author’s decision, and their rules on machine-made submissions apply."
+ ],
+ "exp_punch": "Settle the nine mismatches by hand, then widen the check to every entry defined as a sum, difference, multiple or transform of other entries, and publish the short list with the arithmetic.",
+ "breakthrough": [
+  "A referee that needs no judgment and runs no untrusted code.",
+  "A short, checkable list of entries where two parts of the record disagree.",
+  "A pattern for any reference work whose entries are defined in terms of each other."
+ ],
+ "risks": [
+  "Most mismatches are conventions, not errors. Of the nine, the drafter read only three as real disagreements.",
+  "The drafter’s reading of the nine is unchecked, and which side is wrong was not worked out.",
+  "The yield is small: three in 1,500. Wider templates may find more, or only more conventions.",
+  "Editors already run consistency checks. This may duplicate one.",
+  "The encyclopedia forbids machine-made submissions, so the output can only be a list for people to judge.",
+  "One search cannot show that nobody has done this."
+ ],
+ "open": "that recomputing entries from the entries they are defined by is expected to give editors a short list worth a second look is a conjecture resting on one run that nobody has checked. It is claim <span class=\"mono\">I70-C</span> in the public ledger. That no such check exists is claim <span class=\"mono\">I70-N</span>, true only to our knowledge after one search, and doubtful. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: worked through by hand, the nine mismatches all turn out to be conventions or already-known quirks, and the wider net catches only more of the same.",
+ "rejected": [
+  "Five candidates were sketched this hour, all about AI and research; only the winner and one other were searched, which is short of the rule. Nothing cleared the bar. The others were dropped as follows.",
+  "Finding relations between entries that neither entry records. Taken this year: a mailing-list post describes a program that found about 700 on the hard entries [[relationspost2026]].",
+  "A second opinion by machine: recompute each newcomer’s terms with an independently written program. Dropped for time: it needs new code for every sequence. Not searched.",
+  "Run every program attached to an entry and compare its output with the terms. Dropped: running code taken from the files was judged unsafe here. Not searched.",
+  "A newcomer index for all of science, from first-time authors on preprints. An extension of an earlier idea in this log, not a new one. Not searched."
+ ],
+ "score_note": "Upside 3: a useful check for overloaded editors; not a discovery. Novelty 2: editors already run consistency searches, and a 2019 project checked data files against entries. Data speed 5: tested within the hour. Solo fit 5: a public repository and a laptop. Total 15, below the bar.",
+ "cost": "Nothing but time. The data are public.",
+ "numeric": [
+  {
+   "label": "Idea 70: 1,359 matches of 1,500 testable entries is 90.6 percent",
+   "expr": "1359 / 1500",
+   "lo": 0.906,
+   "hi": 0.906
+  },
+  {
+   "label": "Idea 70: 1,359 plus 132 of 1,500 is 99.4 percent",
+   "expr": "(1359 + 132) / 1500",
+   "lo": 0.994,
+   "hi": 0.994
+  },
+  {
+   "label": "Idea 70: 1,359 + 132 + 9 is 1,500",
+   "expr": "1359 + 132 + 9",
+   "lo": 1500,
+   "hi": 1500
+  }
+ ],
+ "card_cites": [
+  "oeisdataself",
+  "consistencywiki"
+ ],
+ "tried": "One check with three predictions written down first was run once by the AI drafter on the encyclopedia’s public files, and all three were met: of 1,500 entries defined as partial sums or first differences of another entry, 1,359 matched, 132 matched after a shift and 9 did not. The drafter’s reading of the nine is unchecked. Nobody has checked any of it, and nothing was reported to the encyclopedia.",
+ "cites": {
+  "oeisdataself": {
+   "chip": "sequence data repository, names and terms",
+   "who": "The OEIS data repository (commit of 19 December 2026)",
+   "what": "The public repository of the encyclopedia’s entries, one text file per sequence, with each entry’s name and displayed terms. All files were read by the drafter’s script, which found 1,509 entries, outside three development directories, whose whole name is ‘Partial sums of’ or ‘First differences of’ another entry. Read by a script; no person opened it.",
+   "src": "oeis/oeisdata, GitHub, commit 8946454, all of seq/, names and displayed terms",
+   "kind": "repo",
+   "read": "page"
+  },
+  "consistencywiki": {
+   "chip": "editor’s consistency page",
+   "who": "An OEIS editor’s wiki page (undated)",
+   "what": "A list of database searches that suggest changes of some sort, such as misspellings and missing keywords, with a section on semi-automated tests run on a copy of the database. A page on the site’s own wiki. Seen only as a search-engine excerpt.",
+   "src": "oeis.org/wiki, a user page titled ‘Consistency’",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "bfilecheck": {
+   "chip": "data-file check ’19",
+   "who": "An OEIS editor’s wiki page (2019)",
+   "what": "Notes on a maintenance project begun in 2019 after a contributor sent lists of data files that differ seriously from the terms shown in the entries; 414 candidates in one list were classified by hand. A page on the site’s own wiki. Seen only as a search-engine excerpt.",
+   "src": "oeis.org/wiki, a user page titled ‘B-file check’",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "relationspost2026": {
+   "chip": "relations program, mailing list ’26",
+   "who": "A post to the sequence fans’ mailing list (September 2026)",
+   "what": "A newcomer describes a program that finds relations between entries that neither entry records, checked with exact arithmetic on every published term: on the entries tagged hard or wanting more terms it re-found about 6,300 recorded relations and about 700 unrecorded ones. A mailing-list post. Seen only as a search-engine excerpt.",
+   "src": "SeqFan mailing list, thread ‘Newbie Question and Contributions’, September 2026",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "oeislimit": {
+   "chip": "encyclopedia’s submission limit",
+   "who": "The OEIS wiki (page undated)",
+   "what": "A page explaining a limit on submissions: the editors are drowning in submissions, and the limit per contributor was lowered from 7 to 3. The site’s own page. Seen only as a search-engine excerpt.",
+   "src": "oeis.org/wiki, ‘Why am I limited to 3 submissions’",
+   "kind": "press",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I70-C",
+   "Idea 70 conjecture: recomputing entries from the entries they are defined by gives the encyclopedia's editors a short list of entries worth a second look",
+   "EST",
+   "one check on one snapshot run once by the AI drafter (I70-D1, I70-D2); the wider check is untested; proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I70-N",
+   "No check of the encyclopedia's entries against the entries they are defined by was found; related consistency checks exist, so this is doubtful",
+   "NOVEL",
+   "prior-art web search 2026-12-20 (AI, 1 standard query, 0 pages read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I70-E",
+   "Idea 70 scores: upside 3, novelty 2, data speed 5, solo fit 5; total 15, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I70-D1",
+   "Self-check, 1,509 entries named as partial sums or first differences of another entry, 1,500 testable: 1,359 match (90.6 percent), prediction of at least 90 percent met; 1,491 match allowing a shift (99.4 percent), prediction of at least 97 percent met; 9 do not match, prediction of at least 5 met",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-070-self-check-test.py, printed output beside it), with the predictions written in the script before the test count was run; no code from the files was executed; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I70-D2",
+   "Reading of the nine mismatches: three start at a different term, two use another convention, one has a first term that does not follow from its source, and three cannot both be right as displayed (one differs from its source after 15 matching terms; two are not partial sums of the named source)",
+   "EST",
+   "read once by the AI drafter only; which side is wrong was not determined; the entry numbers are in the printed output; nothing was reported to the encyclopedia",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I70-X1",
+   "Assumptions: an entry whose whole name is 'Partial sums of' or 'First differences of' another entry means exactly that; displayed terms are the terms; wider templates can be read reliably by a language model",
+   "EST",
+   "none; drafter's assumptions",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I70-N1",
+   "Sums only: 1,359 / 1,500 is 0.906; 1,491 / 1,500 is 0.994; 1,359 + 132 + 9 is 1,500",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I70-S1",
+   "The encyclopedia's entries carry names and displayed terms (GitHub oeis/oeisdata, commit 8946454)",
+   "REPORTED",
+   "repository files read once by the drafter's script; no person opened them",
+   "REPORTED"
+  ],
+  [
+   "I70-S2",
+   "An editor's list of consistency searches and a 2019 data-file check (oeis.org/wiki); the submission limit (oeis.org/wiki); a program finding unrecorded relations (SeqFan list, September 2026)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

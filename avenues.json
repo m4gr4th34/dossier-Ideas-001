@@ -764,6 +764,17 @@
    ]
   },
   {
+   "name": "Idea 70 · The encyclopedia that checks itself",
+   "thesis": "If an entry is named ‘Partial sums of’ another, add up the other’s terms and compare. Of 1,500 such entries, nine did not match, and three of the nine cannot both be right. Untested conjecture, scored 15 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "oeisdataself",
+    "consistencywiki"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -2052,6 +2063,42 @@
     "expr": "1144 / 5173",
     "lo": 0.221,
     "hi": 0.222
+   },
+   {
+    "label": "Idea 69: 16,127 signed comments and formulas in 2026 is 1.69 times their 2021 to 2024 mean of 9,565",
+    "expr": "16127 / 9564.75",
+    "lo": 1.68,
+    "hi": 1.69
+   },
+   {
+    "label": "Idea 69: 878 signers of comments and formulas in 2026 is 1.85 times their mean of 475",
+    "expr": "878 / 475.25",
+    "lo": 1.84,
+    "hi": 1.85
+   },
+   {
+    "label": "Idea 70 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
+    "expr": "3 + 2 + 5 + 5",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 70: 1,359 matches of 1,500 testable entries is 90.6 percent",
+    "expr": "1359 / 1500",
+    "lo": 0.906,
+    "hi": 0.906
+   },
+   {
+    "label": "Idea 70: 1,359 plus 132 of 1,500 is 99.4 percent",
+    "expr": "(1359 + 132) / 1500",
+    "lo": 0.994,
+    "hi": 0.994
+   },
+   {
+    "label": "Idea 70: 1,359 + 132 + 9 is 1,500",
+    "expr": "1359 + 132 + 9",
+    "lo": 1500,
+    "hi": 1500
    }
   ]
  }

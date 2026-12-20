@@ -4,7 +4,7 @@ An Open Dossier · **Ideas-001**
 
 *Irfan Ali-Khan — Independent Researcher*
 
-**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68 and 69 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
+**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69 and 70 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
 
 ## Avenues
 
@@ -75,6 +75,7 @@ An Open Dossier · **Ideas-001**
 | Idea 57 · Do a quantum computer’s errors keep to themselves? An outsider’s check of error independence from the maker’s own shot records | We bet a quantum computer’s errors travel together. In 175,200 public shot records from four machines, they do not. An outsider can now check that, any time. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | qtmspecrepo, qccd2020 |
 | Idea 60 · Fading or nose-blind? Telling a perfume’s evaporation from the wearer’s adaptation with a hobby gas sensor | Your perfume ‘faded’ after half an hour. Did it evaporate, or did your nose stop reporting it? A hobby gas sensor is the one witness that does not adapt. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | dalton2000, scentoblog |
 | Idea 63 · Does every plastic remember? A bench test of the contact-history rule of static electricity | Silicone remembers how often it has been touched, and charges negative for it. One material was tested. A press, a metal can and a charge amplifier could say whether rubber, latex and polyurethane remember too. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | sobarzo2025full, sobarzoreview |
+| Idea 70 · The encyclopedia that checks itself | If an entry is named ‘Partial sums of’ another, add up the other’s terms and compare. Of 1,500 such entries, nine did not match, and three of the nine cannot both be right. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | oeisdataself, consistencywiki |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 | Idea 37 · The tide test | One fault fell into step with the tides before it broke. Check every other fault we have the data for. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | beauce2023, qtmpage, glasgow2025 |
 | Idea 34 · The eye as a detector | Can you see a single photon? Decades on, the answer is still disputed. Be the detector. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | tinsley2016, holmes2018, vdreep2023 |
@@ -293,8 +294,14 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 69: 462 signers against a mean of 168 is 2.75 times
 - [PASS] Idea 69: 321 newcomers of 462 signers is 69 percent
 - [PASS] Idea 69: 1,144 notes by newcomers of 5,173 is 22 percent
+- [PASS] Idea 69: 16,127 signed comments and formulas in 2026 is 1.69 times their 2021 to 2024 mean of 9,565
+- [PASS] Idea 69: 878 signers of comments and formulas in 2026 is 1.85 times their mean of 475
+- [PASS] Idea 70 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
+- [PASS] Idea 70: 1,359 matches of 1,500 testable entries is 90.6 percent
+- [PASS] Idea 70: 1,359 plus 132 of 1,500 is 99.4 percent
+- [PASS] Idea 70: 1,359 + 132 + 9 is 1,500
 
-**TOTAL: 209 checks · 209 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 215 checks · 215 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -304,7 +311,7 @@ The earlier dossiers in this series were desk research: surveys, error budgets a
 
 So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.
 
-The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68 and 69 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
+The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69 and 70 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
 
 *An idea without a first measurement does not make the list.*
 
@@ -320,9 +327,9 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 69 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 70 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
-> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68 and 69 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
+> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69 and 70 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -1014,6 +1021,16 @@ New terms of hard integer sequences must be computed and pass an editor. For fif
 
 In a first look run once by the AI drafter on the encyclopedia’s public files [sequence data repository, extension notes], signed notes recording newly computed terms numbered 5,173 in 2026 against a yearly mean of 2,651 over 2021 to 2024, and 462 people signed them against a mean of 168; 321 of the 462 had never signed one before; nobody has checked it. The encyclopedia’s own page, seen as an excerpt, forbids text-generating AI in submissions [encyclopedia’s AI rule]. We conjecture that AI coding help lies behind the rise, which the count alone does not show.
 
+### Idea 70 — The encyclopedia that checks itself: an automatic referee built from entries that are defined by other entries
+
+If an entry is named ‘Partial sums of’ another, add up the other’s terms and compare. Of 1,500 such entries, nine did not match, and three of the nine cannot both be right.
+
+`15 of 20 · below the bar · untested: claims I70-C, I70-N, I70-E · chapter idea-070.html`
+
+**The case in one paragraph, with sources**
+
+In a first look run once by the AI drafter on the encyclopedia’s public files [sequence data repository, names and terms], 1,500 entries whose whole name is ‘Partial sums of’ or ‘First differences of’ another entry were recomputed from that entry: 1,359 matched, 132 matched after a shift, and 9 did not; nobody has checked it. The encyclopedia’s own pages, seen as excerpts, already list consistency searches run by an editor [editor’s consistency page]. We conjecture that widening the check to every entry defined over other entries is expected to give editors a short list worth a second look.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -1375,3 +1392,7 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **sequence data repository, extension notes** — The OEIS data repository (commit of 19 December 2026). The public repository of the encyclopedia’s entries, one text file per sequence, including signed, dated notes that record when new terms were added and by whom. All 402,964 files were read by the drafter’s script, which found 64,393 such notes. Read by a script; no person opened it. *oeis/oeisdata, GitHub, commit 8946454, all of seq/, lines of type E*
 
 - **encyclopedia’s AI rule** — The OEIS wiki (page undated). A page titled ‘Use of AI for OEIS Submissions is Forbidden’: the use of text-generating AI programs such as large language models in creating submissions is forbidden, as are bulk or serial submissions generated by an automated process. The site’s own rule. Seen only as a search-engine excerpt. *oeis.org/wiki, ‘Use of AI for OEIS Submissions is Forbidden’*
+
+- **sequence data repository, names and terms** — The OEIS data repository (commit of 19 December 2026). The public repository of the encyclopedia’s entries, one text file per sequence, with each entry’s name and displayed terms. All files were read by the drafter’s script, which found 1,509 entries, outside three development directories, whose whole name is ‘Partial sums of’ or ‘First differences of’ another entry. Read by a script; no person opened it. *oeis/oeisdata, GitHub, commit 8946454, all of seq/, names and displayed terms*
+
+- **editor’s consistency page** — An OEIS editor’s wiki page (undated). A list of database searches that suggest changes of some sort, such as misspellings and missing keywords, with a section on semi-automated tests run on a copy of the database. A page on the site’s own wiki. Seen only as a search-engine excerpt. *oeis.org/wiki, a user page titled ‘Consistency’*
