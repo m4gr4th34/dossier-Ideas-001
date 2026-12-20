@@ -1,0 +1,177 @@
+{
+ "n": 67,
+ "name": "The floor is rising: a public gigawatt meter for data centres, read from the lowest hours of electricity demand",
+ "field": "Energy systems; AI infrastructure",
+ "slot": "Sunday 20 December 2026, 05:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 4,
+  "solo": 5
+ },
+ "thesis": "The bet, untested: everyone wants to know how much electricity data centres really draw, and almost every number comes from the companies or from forecasts. There is a public instrument nobody is reading for this. The United States publishes hourly electricity demand for every grid region. Homes and offices rise and fall with the day and the weather. A data centre runs around the clock. So the lowest hours of the year, mild nights when little else is on, are where an always-on load shows up undiluted. We conjecture that the year-on-year rise of that floor, region by region, is expected to work as a meter for newly switched-on data-centre power, checkable against the one region where the answer is roughly known.",
+ "summary": "A national energy agency reports that commercial electricity sales in Virginia rose by nearly 30.0 million megawatt-hours between 2019 and 2025, driven largely by data centres, and that the zone’s summer peak in 2025 was 23 percent above 2019; by an automated reader’s account the article reports no minimum loads and does not estimate data-centre load from the hourly shape [[eiava2026]]. We conjecture that the rise of the floor of hourly demand is expected to work as a public meter for always-on load, region by region.",
+ "pitch": [
+  "How many gigawatts of data centre are actually running? Announcements say one thing, forecasts another, and the builders have every reason to round up.",
+  "Electricity leaves a public trace. Every hour, every grid region in the United States reports its demand. A house draws little at four on a mild April morning. A data centre draws what it always draws.",
+  "So read the bottom of the curve. If a region adds three gigawatts of always-on load, its quietest hour of the year rises by three gigawatts. Its peak tells you about heat waves. Its floor tells you about machines.",
+  "One region gives a check. In Virginia, sales to commercial customers grew by nearly 30 million megawatt-hours in six years, which is an average of about 3.4 gigawatts. If the floor of that zone rose by about that much, the meter works. Then point it at every other region."
+ ],
+ "pitch_punch": "A data centre runs all night. So the quietest hour of the year in a grid region is where its power shows up undiluted. Read the rise of that floor, region by region, from public hourly data.",
+ "why_now": [
+  "The check exists. A national energy agency reports that commercial electricity sales in Virginia rose by nearly 30.0 million megawatt-hours between 2019 and 2025, with data centres named as the main driver [[eiava2026]]. Spread over a year, that is about 3.4 gigawatts.",
+  "The agency reads the top of the curve, not the bottom. The same article reports a summer 2025 peak of 23,905 megawatts, 23 percent above 2019, and a winter peak of 25,413 megawatts, 45 percent above; by an automated reader’s account it gives no minimum or overnight loads and does not estimate data-centre load from the hourly shape [[eiava2026]].",
+  "Forecasters already treat data centres as flat. A federal dataset of demand scenarios, seen as an excerpt, adds data-centre load by spreading it evenly across all hours of the year [[dcflat]]. If that is right, the floor is the cleanest place to see it.",
+  "The stakes are large and the estimates wide. By an industry research institute’s report, seen as an excerpt, data centres used about 4 percent of the country’s electricity in 2023, twice their share in 2017 [[epridc]].",
+  "No estimate of data-centre load from the floor of hourly demand was found in one search."
+ ],
+ "why_punch": "The energy agency reports Virginia’s peaks and sales, and names data centres as the cause. It does not report the floor. Forecasters already model data centres as a flat load.",
+ "experiment": [
+  "Days 1 to 2: download the agency’s hourly demand for every region and sub-zone, 2019 to 2026. For each zone and year compute the floor two ways: the lowest one percent of hours, and the mean of hours from one to five in the morning in spring and autumn.",
+  "Days 3 to 5: the check, with the prediction written first. Between 2019 and 2025 the floor of the Virginia zone rises by 2.5 to 4.5 gigawatts. In a control zone, chosen by rule before looking as the neighbouring zone with the smallest change in commercial sales, the floor moves by less than half a gigawatt.",
+  "Days 6 to 9: every zone. A table of floor growth by region. In small regions, look for steps: a campus switching on. Compare five such steps with the capacity announced for those sites in public filings.",
+  "Days 10 to 12: the confounds, one at a time: cryptocurrency mining, night-time vehicle charging, new factories, changes in how a region reports, and on-site generation that never touches the grid.",
+  "Days 13 to 14: publish the table, the code and a monthly update."
+ ],
+ "exp_punch": "Download public hourly demand for every grid region, compute each year’s floor, and test the method on Virginia first: the floor should have risen by 2.5 to 4.5 gigawatts since 2019.",
+ "breakthrough": [
+  "A public, monthly number for always-on load added in each grid region, independent of anyone’s announcement.",
+  "A date and a size for large campuses switching on, where the region is small enough to show a step.",
+  "A running comparison of announced gigawatts with energised ones."
+ ],
+ "risks": [
+  "Always-on is not only data centres. Cryptocurrency mines and some factories are flat too, and night-time vehicle charging lifts the night floor.",
+  "Power made on site never appears in grid demand. A campus with its own turbines is invisible to this meter.",
+  "The floor also falls: efficient lighting and equipment lower night demand, so the meter reads net change.",
+  "Data centres are not perfectly flat. Cooling follows the weather and some workloads swing.",
+  "Hourly public data contain estimated and revised values, and zone boundaries and reporting rules change.",
+  "Utilities and grid operators know their own data-centre load. The meter adds something only where they do not publish it.",
+  "Energy analysts may well do this already. One search shows little."
+ ],
+ "open": "that the year-on-year rise in the floor of public hourly electricity demand is expected to work as a meter for newly switched-on data-centre power is a conjecture: nothing has been downloaded or run. It is claim <span class=\"mono\">I67-C</span> in the public ledger. That no such estimate has been published is claim <span class=\"mono\">I67-N</span>, true only to our knowledge after one search. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: in Virginia, where the answer is roughly known, the floor did not rise by anything like 3.4 gigawatts, because the new load is not flat or the hourly data are too rough.",
+ "rejected": [
+  "Five candidates were sketched this hour, three of them about making AI better at research. The others were dropped as follows.",
+  "A language-model search for new Bell tests, refereed by certified bounds. The swing, and taken in substance: a 2026 paper already optimises Bell inequalities by gradient search and finds tight ones with large violations [[bellgrad2026]].",
+  "An AI that recomputes every published quantum resource estimate under one set of assumptions. Taken: a 2026 paper runs two third-party estimators on shared inputs and releases the code [[qreuq2026]].",
+  "A register of scientific scorers that can only err in one direction. A restatement of an earlier idea in this log, not a new one."
+ ],
+ "score_note": "Upside 4: an independent public number for a quantity that is argued over and mostly self-reported. Novelty 3: the agency’s own article on the same zone does not read the floor, and no such estimate was found in one search; 3 is the most one search can support. Data speed 4: the data are public and nothing has been run. Solo fit 5: a download and a laptop. Total 16, cleared.",
+ "cost": "Nothing but time. The data are public.",
+ "numeric": [
+  {
+   "label": "Idea 67: 30.0 million megawatt-hours over a year of 8,760 hours is about 3,425 megawatts",
+   "expr": "30000000 / 8760",
+   "lo": 3424,
+   "hi": 3425
+  },
+  {
+   "label": "Idea 67: a summer peak of 23,905 megawatts that is 23 percent above 2019 has risen by about 4,470 megawatts",
+   "expr": "23905 - 23905 / 1.23",
+   "lo": 4469,
+   "hi": 4471
+  },
+  {
+   "label": "Idea 67: a winter peak of 25,413 megawatts that is 45 percent above has risen by about 7,887 megawatts",
+   "expr": "25413 - 25413 / 1.45",
+   "lo": 7886,
+   "hi": 7888
+  }
+ ],
+ "card_cites": [
+  "eiava2026"
+ ],
+ "cites": {
+  "eiava2026": {
+   "chip": "energy agency, Virginia ’26",
+   "who": "U.S. Energy Information Administration (May 2026)",
+   "what": "Commercial electricity sales in Virginia rose by nearly 30.0 million megawatt-hours between 2019 and 2025, faster than in any state but Texas, driven largely by data centres. In the Dominion zone the summer 2025 peak was 23,905 megawatts, 23 percent above 2019, and the winter 2025 to 2026 peak was 25,413 megawatts, 45 percent above; 47 of the 50 highest hourly loads since 2019 fell in 2024 or 2025. By the automated reader’s account the article reports no minimum or overnight loads, gives no figure for data-centre load, and does not estimate it from the hourly shape. An agency’s own analysis.",
+   "src": "eia.gov, Today in Energy, ‘Commercial electricity sales have soared in Virginia, driven by data centers’, 5 May 2026",
+   "kind": "agency",
+   "read": "page"
+  },
+  "dcflat": {
+   "chip": "flat-load scenarios",
+   "who": "A U.S. Department of Energy data record (year not captured)",
+   "what": "Scenarios of hourly electricity demand to 2040 with and without data centres; data-centre load is added by assuming a flat profile, spread evenly across all hours of the year. An agency data record. Seen only as a search-engine excerpt.",
+   "src": "osti.gov, DOE Data Explorer, dataset 3007669",
+   "kind": "agency",
+   "read": "excerpt"
+  },
+  "epridc": {
+   "chip": "industry institute report",
+   "who": "An electricity-industry research institute (report, year not captured)",
+   "what": "Data centres made up an estimated 4 percent of United States electricity demand in 2023, about double their share in 2017, with capacity concentrated in a few states. An industry institute’s own report. Seen only as a search-engine excerpt.",
+   "src": "EPRI, public report on data-centre load growth scenarios (product 3002031198)",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "bellgrad2026": {
+   "chip": "Bell inequality search ’26",
+   "who": "Authors not captured (2026)",
+   "what": "A gradient-based method that optimises Bell inequalities for the ratio of quantum value to classical bound, giving an iterative search for tight inequalities with large violations. Seen only as a search-engine excerpt.",
+   "src": "arXiv:2511.07523 (title not captured)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "qreuq2026": {
+   "chip": "resource estimators compared ’26",
+   "who": "Authors not captured (2026)",
+   "what": "A study of uncertainty in quantum resource estimation that runs two third-party estimators on shared inputs, 80,000 draws per workload, and releases the code. Seen only as a search-engine excerpt.",
+   "src": "‘Standard estimators cannot represent fault-tolerant workloads at measured error rates’, arXiv:2610.10490 (2026)",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I67-C",
+   "Idea 67 conjecture: the year-on-year rise in the floor of public hourly electricity demand works as a meter for newly switched-on data-centre power, region by region",
+   "EST",
+   "none; nothing has been downloaded or run; proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I67-N",
+   "No estimate of data-centre load from the floor of hourly demand was found",
+   "NOVEL",
+   "prior-art web search 2026-12-20 (AI, 1 standard query, 1 page read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I67-E",
+   "Idea 67 scores: upside 4, novelty 3, data speed 4, solo fit 5; total 16, clears the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I67-X1",
+   "Assumptions: new data-centre load is close to flat; the growth in Virginia's commercial sales is mostly always-on load; the lowest hours of a year carry little weather-driven demand; public hourly data are good enough at the floor",
+   "EST",
+   "none; drafter's assumptions",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I67-N1",
+   "Sums only: 30,000,000 / 8,760 is 3,425; 23,905 - 23,905 / 1.23 is 4,470; 25,413 - 25,413 / 1.45 is 7,887",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I67-S1",
+   "Virginia commercial sales up nearly 30.0 million megawatt-hours from 2019 to 2025, driven largely by data centres; Dominion-zone peaks of 23,905 and 25,413 megawatts; no minimum loads reported (eia.gov, 5 May 2026)",
+   "REPORTED",
+   "agency page fetched once by an automated reader (stored copy); no person opened it; an agency's own analysis",
+   "REPORTED"
+  ],
+  [
+   "I67-S2",
+   "Data-centre load modelled as flat in federal scenarios (osti.gov dataset 3007669); about 4 percent of national demand in 2023 (EPRI report); gradient search for Bell inequalities (arXiv:2511.07523); third-party resource estimators compared (arXiv:2610.10490)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

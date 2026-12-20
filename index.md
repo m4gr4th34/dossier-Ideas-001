@@ -50,6 +50,7 @@ An Open Dossier · **Ideas-001**
 | Idea 62 · How many terms is enough? Laplace’s rule of succession, measured on integer sequences | Two sequences agree on twenty terms. Laplace’s rule says they part next with chance 1 in 22. Measured on the integer-sequence encyclopedia, it is nearer 1 in 5 by pairs and 1 in 10 by groups. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | pisot2016, oeisdatafull |
 | Idea 64 · The referee’s wish list | ‘That is beyond the scope of this paper.’ Every time authors write it, a referee’s specific request stays on the page, undone. One journal publishes thousands of them as text a program can read. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | eliferepo, commitcheck2026 |
 | Idea 66 · Evolve the protocol | Let a language model evolve quantum key distribution protocols as programs, scored by a solver whose every answer is a guaranteed lower bound. The scorer can be pessimistic; it cannot be fooled upward. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | winick2018 |
+| Idea 67 · The floor is rising | A data centre runs all night. So the quietest hour of the year in a grid region is where its power shows up undiluted. Read the rise of that floor, region by region, from public hourly data. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | eiava2026 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | A currency rule is a claim about how people will behave. People can be asked. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half | The literature records what worked. The corridor remembers what did not. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -274,8 +275,12 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 66 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20
 - [PASS] Idea 66: four states, two settings and two outcomes give 16 observable frequencies
 - [PASS] Idea 66: eight states, two settings and four outcomes give 64 observable frequencies
+- [PASS] Idea 67 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20
+- [PASS] Idea 67: 30.0 million megawatt-hours over a year of 8,760 hours is about 3,425 megawatts
+- [PASS] Idea 67: a summer peak of 23,905 megawatts that is 23 percent above 2019 has risen by about 4,470 megawatts
+- [PASS] Idea 67: a winter peak of 25,413 megawatts that is 45 percent above has risen by about 7,887 megawatts
 
-**TOTAL: 193 checks · 193 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 197 checks · 197 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -301,7 +306,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 66 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 67 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 > **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62 and 64 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
@@ -965,6 +970,16 @@ Let a language model evolve quantum key distribution protocols as programs, scor
 
 A 2018 method computes key rates for quantum key distribution protocols in two steps, built so that every output is a valid lower bound even when its first step does not reach the optimum; in three examples it gave higher key rates than earlier analyses [Winick ’18]. We conjecture that a language-model program search over protocols, refereed by such a solver, is expected to find protocols that beat standard ones under the same assumptions.
 
+### Idea 67 — The floor is rising: a public gigawatt meter for data centres, read from the lowest hours of electricity demand
+
+A data centre runs all night. So the quietest hour of the year in a grid region is where its power shows up undiluted. Read the rise of that floor, region by region, from public hourly data.
+
+`16 of 20 · cleared the bar · untested: claims I67-C, I67-N, I67-E · chapter idea-067.html`
+
+**The case in one paragraph, with sources**
+
+A national energy agency reports that commercial electricity sales in Virginia rose by nearly 30.0 million megawatt-hours between 2019 and 2025, driven largely by data centres, and that the zone’s summer peak in 2025 was 23 percent above 2019; by an automated reader’s account the article reports no minimum loads and does not estimate data-centre load from the hourly shape [energy agency, Virginia ’26]. We conjecture that the rise of the floor of hourly demand is expected to work as a public meter for always-on load, region by region.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -1318,3 +1333,5 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Wang ’19, magnetic sense** — Wang, Hilburn, Wu, Mizuhara, Cousté, Abrahams, Bernstein, Matani, Shimojo and Kirschvink (2019). Thirty-six adults sat in darkness inside a shielded cage while three-axis coils about two metres across rotated a field of about 35 microtesla over a tenth of a second, more than 100 trials a run. Alpha brainwave power began to fall about a tenth of a second after a rotation, dropped by up to about 50 percent and recovered within about a second. With a downward field, counter-clockwise swings gave about three times the response of clockwise swings, which did not differ from no rotation; upward-field rotations gave no response; sham runs with double-wrapped coils showed no major change. Saline and melon phantoms showed the induced artefact but no alpha drop. Four strong responders were retested weeks to months later with similar results. *‘Transduction of the Geomagnetic Field as Evidenced from alpha-Band Activity in the Human Brain’, eNeuro 6(2), ENEURO.0483-18.2019 (2019), doi:10.1523/ENEURO.0483-18.2019*
 
 - **Winick ’18** — Winick, Lütkenhaus and Coles (2018). A numerical method for the asymptotic secret key rate of finite-dimensional key distribution protocols. Step one approximately finds the best attack; step two linearises about it and solves a dual problem, so that every output is a valid lower bound on the key rate even if step one misses the optimum. In three examples, a detector with mismatched efficiencies, a Trojan-horse attack and a phase-coherent protocol, it gave higher key rates than earlier analyses. Finite key lengths are left for future work, and very large problems may take days. *‘Reliable numerical key rates for quantum key distribution’, Quantum (2018), arXiv:1710.05511*
+
+- **energy agency, Virginia ’26** — U.S. Energy Information Administration (May 2026). Commercial electricity sales in Virginia rose by nearly 30.0 million megawatt-hours between 2019 and 2025, faster than in any state but Texas, driven largely by data centres. In the Dominion zone the summer 2025 peak was 23,905 megawatts, 23 percent above 2019, and the winter 2025 to 2026 peak was 25,413 megawatts, 45 percent above; 47 of the 50 highest hourly loads since 2019 fell in 2024 or 2025. By the automated reader’s account the article reports no minimum or overnight loads, gives no figure for data-centre load, and does not estimate it from the hourly shape. An agency’s own analysis. *eia.gov, Today in Energy, ‘Commercial electricity sales have soared in Virginia, driven by data centers’, 5 May 2026*

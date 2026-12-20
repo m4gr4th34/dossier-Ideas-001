@@ -472,6 +472,16 @@
    ]
   },
   {
+   "name": "Idea 67 · The floor is rising",
+   "thesis": "A data centre runs all night. So the quietest hour of the year in a grid region is where its power shows up undiluted. Read the rise of that floor, region by region, from public hourly data. Untested conjecture, scored 16 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "eiava2026"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1925,6 +1935,30 @@
     "expr": "8 * 2 * 4",
     "lo": 64,
     "hi": 64
+   },
+   {
+    "label": "Idea 67 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20",
+    "expr": "4 + 3 + 4 + 5",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 67: 30.0 million megawatt-hours over a year of 8,760 hours is about 3,425 megawatts",
+    "expr": "30000000 / 8760",
+    "lo": 3424,
+    "hi": 3425
+   },
+   {
+    "label": "Idea 67: a summer peak of 23,905 megawatts that is 23 percent above 2019 has risen by about 4,470 megawatts",
+    "expr": "23905 - 23905 / 1.23",
+    "lo": 4469,
+    "hi": 4471
+   },
+   {
+    "label": "Idea 67: a winter peak of 25,413 megawatts that is 45 percent above has risen by about 7,887 megawatts",
+    "expr": "25413 - 25413 / 1.45",
+    "lo": 7886,
+    "hi": 7888
    }
   ]
  }
