@@ -1,0 +1,182 @@
+{
+ "n": 56,
+ "name": "No fresh-eyes bonus: the random impact rule, checked against a yardstick that is not citations",
+ "field": "Science of science; AI for research",
+ "slot": "Saturday 19 December 2026, 18:00 PT",
+ "scores": {
+  "upside": 3,
+  "novelty": 3,
+  "data": 5,
+  "solo": 5
+ },
+ "tried": "One test with three predictions written down first was run once by the AI drafter on a chess engine’s public commit history. All three predictions failed: a contributor’s first accepted ideas were no bigger than their later ones. Nobody has checked it.",
+ "thesis": "The bet, tested once: a famous result says a scientist’s best paper can come anywhere in their career, first or last, with equal chance. It was measured with citations, which reward fame as well as merit. One research programme records the size of every accepted idea in rating points, with its author and its place in that author’s sequence. We conjectured the rule would fail there: that newcomers arrive with a stock of good ideas, so first ideas would be bigger. The predictions were written first. The test, run once by the AI drafter and unchecked, went against us on all three: first ideas were no larger than later ones (difference +0.02, interval −0.12 to +0.17), and an author’s largest idea sat at 0.485 of the way through their sequence, where pure chance gives 0.5. We conjecture that the rule holds wherever impact can be measured directly, and that an idea generator’s output therefore depends on how many ideas it tries, not on how fresh it is.",
+ "summary": "A 2016 study, seen as excerpts, found that a scientist’s highest-impact paper falls at random within their sequence of papers, measured by citations [[sinatra2016]]. A chess engine’s commit history records each accepted idea with the result of the test it passed, its author and its date [[sfrepo]]. In a test fixed in advance, run once and unchecked, the first accepted ideas of 68 contributors were no larger than their later ones, and the largest idea of each of 42 contributors fell at 0.485 of the way through their sequence, against 0.5 for chance. We conjecture that the rule is expected to hold wherever impact is measured directly.",
+ "pitch": [
+  "When does a researcher have their best idea? The famous answer is: at random. A scientist’s biggest paper is as likely to be their first as their last. It is called the random impact rule.",
+  "The rule was measured with citations, and citations are a strange yardstick. They reward reputation, timing and fashion as well as the idea.",
+  "One research programme has a better yardstick. Every accepted idea in the chess engine Stockfish carries the result of the test it passed, in rating points, with the name of whoever proposed it.",
+  "We bet the rule would break there, and that newcomers would bring bigger ideas. The predictions were written down first. All three were wrong. The rule held."
+ ],
+ "pitch_punch": "We bet that newcomers bring the biggest ideas. On 1,019 measured ideas from 146 contributors, they do not: a contributor’s best idea comes at a random point in their run.",
+ "why_now": [
+  "The rule is one of the best-known results about careers in science: by excerpts of the 2016 paper and its press coverage, the highest-impact work can be anywhere in a scientist’s sequence of papers with the same probability, and each scientist carries a stable factor that multiplies the luck of each project [[sinatra2016]].",
+  "The record that can test it without citations is public: 1,019 accepted changes that were tested as gains, by 146 contributors, each with the rating-point estimate from the long test it passed [[sfrepo]]. Gains have shrunk for everyone over the years, so each is divided by the mean gain of its year.",
+  "The test, fixed first, run once by the AI drafter and unchecked. Prediction one: for the 68 contributors with at least three accepted gains, the first is larger than the later ones. Result: +0.02 on a scale where 1 is the yearly average, interval −0.12 to +0.17. Not met.",
+  "Prediction two: for the 42 contributors with at least five gains, the largest comes early. Result: mean position 0.485, interval 0.40 to 0.58, where chance gives 0.5. Not met. Prediction three: gains fall with a contributor’s experience. Result: slope −0.01, interval −0.06 to +0.05. Not met.",
+  "One thing was not predicted and should not be leaned on. The 61 contributors with exactly one accepted gain average 1.55 times the yearly mean. That could be an outsider effect, or it could be that one lucky pass is all some people ever get.",
+  "Why it matters for AI. If quality per idea does not depend on freshness or experience, then an idea generator’s yield is its fixed quality times the number of ideas it gets tested. That argues for more tests, not for cleverer scheduling of who proposes."
+ ],
+ "why_punch": "Run this hour: first ideas +0.02 above later ones, best idea at 0.485 of the way through a contributor’s run. Three predictions written first, three failed, and the famous rule stands.",
+ "experiment": [
+  "Day 0: done this hour, unchecked. One test, three predictions written first, none met. Script and printed output are published with this page.",
+  "Days 1 to 4: fit the full model from the 2016 study to this record: one fixed quality factor per contributor times luck per idea, and test whether it predicts later gains from early ones.",
+  "Days 5 to 9: repeat on a second programme that tests every change the same way, such as another open engine or a compiler’s performance tests, to see whether the rule is general.",
+  "Days 10 to 14: look hard at the one-idea contributors: read their changes and their test histories, and decide between an outsider effect and a lucky pass."
+ ],
+ "exp_punch": "Run once: the rule held and our predictions failed. Next, fit the full career model to this record and repeat on a second programme.",
+ "breakthrough": [
+  "The random impact rule confirmed with a physical measure of impact, free of reputation and fashion.",
+  "A stable quality factor per contributor, estimated from measured effects, that can be checked against later work.",
+  "A plain rule for running idea generators: the yield is quality times the number of tested ideas."
+ ],
+ "risks": [
+  "Only accepted ideas are recorded. A contributor’s failures, and how many tries each success took, sit on a server that was not read.",
+  "Forty-two and sixty-eight contributors. The intervals would not exclude a modest newcomer effect of about a tenth.",
+  "Every recorded gain is inflated by selection. That is harmless here only if it inflates first and later ideas alike.",
+  "Early commits may carry a maintainer’s name instead of the proposer’s.",
+  "A chess engine is one narrow programme. The rule holding there says little about fields with slow, ambiguous tests.",
+  "A result that agrees with a famous paper is easy to believe. Nobody has checked the script.",
+  "One search cannot show that nobody has tested the rule with a direct measure of impact."
+ ],
+ "open": "that the random impact rule holds wherever impact is measured directly, and that an idea generator’s yield therefore depends on the number of ideas tested and not on freshness, is a conjecture. It is claim <span class=\"mono\">I56-C</span> in the public ledger. The test’s numbers are claim <span class=\"mono\">I56-D1</span>, computed once by the AI drafter and unchecked. That nobody has tested the rule with a direct measure of impact is claim <span class=\"mono\">I56-N</span>, true only to our knowledge after one search. <b>The first person to confirm or refute any of these gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the failed tests, once read, show that newcomers simply need fewer tries, which the record of successes cannot see.",
+ "rejected": [
+  "Five candidates were sketched this hour, three of them about making AI better at research. None reached an upside of 4, so nothing cleared the bar. This one won because it could be tested within the hour, and the test overturned our own prediction. The others were dropped as follows.",
+  "The sum of the parts: do a quantum computer’s published gate errors add up to its published system benchmarks, checked from the maker’s raw data. The second survivor; the raw data were fetched but not analysed. Taken: a 2026 paper already uses the same raw data to work back from the system benchmark to a fidelity per two-qubit gate [[qvraw2026]].",
+  "Context resets to stop an AI idea generator narrowing. The narrowing is documented: one study found ideas from AI research agents far more concentrated than human papers in the same areas [[narrowing2026]]. This hour’s result gives no support to freshness as a cure.",
+  "Predict what a library of formal mathematics will add next. Taken in part: an early paper already tested its prover on the 2,807 theorems the library added after its data cutoff [[pact2021]].",
+  "A public ledger of measured quantum-hardware progress against roadmaps. Taken: an independent platform already runs benchmarks across more than ten machines from several makers and publishes the results [[metriq2026]]."
+ ],
+ "score_note": "Upside 3: it confirms a known rule with a better yardstick and gives a rule of thumb for idea generators; not a discovery. Novelty 3: no test of the rule with a direct measure of impact was found in one search, and 3 is the most one search can support. Data speed 5: tested within the hour. Solo fit 5: a public repository and a laptop. Total 16, below the bar because the upside is under 4.",
+ "cost": "A laptop. The repository is public. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 56: 61 of 146 contributors, about 42 percent, have exactly one accepted gain",
+   "expr": "61 / 146 * 100",
+   "lo": 41,
+   "hi": 42.5
+  },
+  {
+   "label": "Idea 56: the largest gain sits at 0.485, which is 0.015 short of the 0.5 chance gives",
+   "expr": "(500 - 485) / 1000",
+   "lo": 0.015,
+   "hi": 0.015
+  }
+ ],
+ "card_cites": [
+  "sinatra2016",
+  "sfrepo"
+ ],
+ "cites": {
+  "sinatra2016": {
+   "chip": "Sinatra ’16",
+   "who": "Sinatra, Wang, Deville, Song and Barabási (2016)",
+   "what": "Finds that impact, measured by citations, is distributed randomly within a scientist’s sequence of publications: the highest-impact work can be anywhere in the sequence with the same probability. A model with one stable quality factor per scientist times a random potential per project then predicts career impact. Seen only as search-engine excerpts of the paper and its press coverage.",
+   "src": "‘Quantifying the evolution of individual scientific impact’, Science 354, aaf5239 (2016), doi:10.1126/science.aaf5239",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "sfrepo": {
+   "chip": "engine commit log",
+   "who": "The developers of an open-source chess engine (repository, read 19 December 2026)",
+   "what": "The commit history of the engine: 7,297 commits on the main line since 2008. Accepted changes to playing strength carry in their messages the results of the tests they passed: the stopping statistic, its bounds, and the wins, losses and draws, usually for a short and a long time control. Parsed by the AI drafter from the messages; no source file was read.",
+   "src": "official-stockfish/Stockfish, GitHub, commit a7af0dc",
+   "kind": "repo",
+   "read": "page"
+  },
+  "qvraw2026": {
+   "chip": "quantum volume data ’26",
+   "who": "Authors not captured (2026)",
+   "what": "Uses the raw quantum-volume data of one maker’s processors, with the measured and ideal heavy-output fractions of each experiment, to derive the fidelity of the circuits and attribute the remaining infidelity to the two-qubit gates. Seen only as a search-engine excerpt.",
+   "src": "‘Benchmarking the computational power of quantum computers’, arXiv:2609.12146",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "narrowing2026": {
+   "chip": "agents narrow ’26",
+   "who": "Tang and Yang (2026)",
+   "what": "Compares 37,802 research ideas generated by AI research agents with human papers from the same citation-defined areas: the AI ideas are substantially more concentrated and stay closer to their starting literature. Seen only as search-engine excerpts.",
+   "src": "‘AI Research Agents Narrow Scientific Exploration’, arXiv:2605.27905",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "pact2021": {
+   "chip": "future-mathlib ’21",
+   "who": "Authors not captured (2021)",
+   "what": "A theorem-proving paper that, besides its usual test split, evaluates on the 2,807 new theorems a formal mathematics library gained in the five weeks after the data were extracted, as a test held out in time. Seen only as a search-engine excerpt.",
+   "src": "‘Proof Artifact Co-training for Theorem Proving with Language Models’, arXiv:2102.06203",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "metriq2026": {
+   "chip": "Metriq ’26",
+   "who": "A non-profit foundation and collaborators (2026)",
+   "what": "An open, vendor-independent platform for benchmarking quantum computers, with a runner that executes benchmarks across providers; the authors collect and release results from more than ten machines from several makers. Seen only as search-engine excerpts.",
+   "src": "‘Metriq: A Collaborative Platform for Benchmarking Quantum Computers’, arXiv:2603.08680",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I56-C",
+   "Idea 56 conjecture: the random impact rule holds wherever impact is measured directly, so an idea generator's yield depends on its fixed quality and the number of ideas tested, not on freshness or experience",
+   "EST",
+   "one test on one record run once by the AI drafter (I56-D1); the generalisation is untested; proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I56-N",
+   "No test of the random impact rule with a direct, non-citation measure of impact was found",
+   "NOVEL",
+   "prior-art web search 2026-12-19 (AI, 2 standard queries, 0 pages read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I56-E",
+   "Idea 56 scores: upside 3, novelty 3, data speed 5, solo fit 5; total 16, below the sprint's bar because the upside is under 4",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I56-D1",
+   "First-ideas test, 1,019 accepted gains by 146 contributors, each gain divided by the mean of its year: first minus later for 68 contributors with 3 or more gains +0.020 (95 percent interval -0.121 to +0.174), prediction NOT met; position of the largest gain for 42 contributors with 5 or more gains 0.485 (0.397 to 0.577), prediction NOT met; within-contributor slope on log rank -0.012 (-0.058 to +0.049), prediction NOT met; not predicted: 61 contributors with exactly one accepted gain average 1.547",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-056-first-ideas-test.py, printed output beside it), with the predictions written in the script before it was run; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I56-N1",
+   "Sums only: 61 / 146 is 41.8 percent; 0.500 - 0.485 is 0.015",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I56-S1",
+   "A chess engine's commit messages carry the results of the tests each accepted change passed, with author and date (GitHub official-stockfish/Stockfish)",
+   "REPORTED",
+   "commit messages read once by an automated reader; no person opened them",
+   "REPORTED"
+  ],
+  [
+   "I56-S2",
+   "The random impact rule (doi:10.1126/science.aaf5239); per-gate fidelity from raw quantum-volume data (arXiv:2609.12146); AI research agents narrow exploration (arXiv:2605.27905); a test set of theorems added after the data cutoff (arXiv:2102.06203); an independent quantum benchmarking platform (arXiv:2603.08680)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

@@ -395,6 +395,17 @@
    ]
   },
   {
+   "name": "Idea 56 · No fresh-eyes bonus",
+   "thesis": "We bet that newcomers bring the biggest ideas. On 1,019 measured ideas from 146 contributors, they do not: a contributor’s best idea comes at a random point in their run. Untested conjecture, scored 16 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "sinatra2016",
+    "sfrepo"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1511,6 +1522,24 @@
     "expr": "331 - 294",
     "lo": 37,
     "hi": 37
+   },
+   {
+    "label": "Idea 56 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20",
+    "expr": "3 + 3 + 5 + 5",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 56: 61 of 146 contributors, about 42 percent, have exactly one accepted gain",
+    "expr": "61 / 146 * 100",
+    "lo": 41,
+    "hi": 42.5
+   },
+   {
+    "label": "Idea 56: the largest gain sits at 0.485, which is 0.015 short of the 0.5 chance gives",
+    "expr": "(500 - 485) / 1000",
+    "lo": 0.015,
+    "hi": 0.015
    }
   ]
  }

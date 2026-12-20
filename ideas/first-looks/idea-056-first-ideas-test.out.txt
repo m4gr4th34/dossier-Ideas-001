@@ -1,0 +1,9 @@
+accepted gains 1019 authors 146 | authors with 3+ gains 68 | with 5+ 42 | with exactly 1 61
+P1 first minus later (normalised gain), 68 authors: +0.020 (95% -0.121 to +0.174); mean first 1.003, mean later 0.957: NOT MET
+P2 position of the largest gain, 42 authors: mean 0.485 (95% 0.397 to 0.577); random impact rule says 0.5: NOT MET
+P3 within-author slope of normalised gain on log rank: -0.012 (95% -0.058 to +0.049): NOT MET
+== for the record: mean normalised gain by rank in the author sequence (authors with 3+ gains)
+bin      1st     2nd     3rd     4-5     6-10   11-20     21+
+size  68.000  68.000  68.000  96.000  134.000  141.00  349.00
+mean   1.003   0.972   0.888   1.044    0.966    1.01    0.92
+authors with exactly one accepted gain: mean normalised gain 1.547 (n=61); all first gains: 1.268 (n=146)
