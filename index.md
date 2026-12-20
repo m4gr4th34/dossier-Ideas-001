@@ -49,6 +49,7 @@ An Open Dossier · **Ideas-001**
 | Idea 61 · How often is a pattern wrong? The conjecture ledger inside the integer-sequence encyclopedia | People have signed and dated their guesses in the integer-sequence encyclopedia for decades, and others have signed the proofs and the counterexamples. First look: about one recorded outcome in four is a refutation. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | oeisopen2026, oeisdata |
 | Idea 62 · How many terms is enough? Laplace’s rule of succession, measured on integer sequences | Two sequences agree on twenty terms. Laplace’s rule says they part next with chance 1 in 22. Measured on the integer-sequence encyclopedia, it is nearer 1 in 5 by pairs and 1 in 10 by groups. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | pisot2016, oeisdatafull |
 | Idea 64 · The referee’s wish list | ‘That is beyond the scope of this paper.’ Every time authors write it, a referee’s specific request stays on the page, undone. One journal publishes thousands of them as text a program can read. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | eliferepo, commitcheck2026 |
+| Idea 66 · Evolve the protocol | Let a language model evolve quantum key distribution protocols as programs, scored by a solver whose every answer is a guaranteed lower bound. The scorer can be pessimistic; it cannot be fooled upward. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | winick2018 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | A currency rule is a claim about how people will behave. People can be asked. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half | The literature records what worked. The corridor remembers what did not. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -270,8 +271,11 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 65: coils of half a metre radius with 20 turns and half an ampere give about 18 microtesla
 - [PASS] Idea 65: a quarter-turn swing of a 25 microtesla field needs about 17.7 microtesla sideways
 - [PASS] Idea 65: eight runs of 100 trials is 800 trials
+- [PASS] Idea 66 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20
+- [PASS] Idea 66: four states, two settings and two outcomes give 16 observable frequencies
+- [PASS] Idea 66: eight states, two settings and four outcomes give 64 observable frequencies
 
-**TOTAL: 190 checks · 190 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 193 checks · 193 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -297,7 +301,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 65 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 66 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 > **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62 and 64 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
@@ -951,6 +955,16 @@ A 2019 lab reported that human brainwaves drop when the Earth-strength field aro
 
 A 2019 paper reports that rotating an Earth-strength magnetic field around seated people made their alpha brainwaves drop by up to about 50 percent within a second; counter-clockwise rotations did it, clockwise ones did not, and sham runs showed no major change [Wang ’19, magnetic sense]. We conjecture that a pair of coil sets around a chair and a hobby brainwave recorder are expected to be enough to look for that asymmetry at home in one person.
 
+### Idea 66 — Evolve the protocol: a program search for quantum key distribution schemes, refereed by a solver that can only underestimate
+
+Let a language model evolve quantum key distribution protocols as programs, scored by a solver whose every answer is a guaranteed lower bound. The scorer can be pessimistic; it cannot be fooled upward.
+
+`16 of 20 · cleared the bar · untested: claims I66-C, I66-N, I66-E · chapter idea-066.html`
+
+**The case in one paragraph, with sources**
+
+A 2018 method computes key rates for quantum key distribution protocols in two steps, built so that every output is a valid lower bound even when its first step does not reach the optimum; in three examples it gave higher key rates than earlier analyses [Winick ’18]. We conjecture that a language-model program search over protocols, refereed by such a solver, is expected to find protocols that beat standard ones under the same assumptions.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -1302,3 +1316,5 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **author promises ’26** — Chen and Gurevych (2026). An audit of the promises authors make to reviewers at two computing conferences: 84,739 promises in 7,192 papers at one and 4,320 in 1,050 at the other. About 24 and 27 percent were not kept; missing experiments or comparisons were the largest group of unkept promises. A language-model pipeline found and checked them. By the automated reader’s account the paper tracks only what authors promised: it does not analyse requests they declined or treat reviews as a source of open questions. *‘Commitment Checklist: Auditing Author Commitments in Peer Review’, arXiv:2603.00003 (2026)*
 
 - **Wang ’19, magnetic sense** — Wang, Hilburn, Wu, Mizuhara, Cousté, Abrahams, Bernstein, Matani, Shimojo and Kirschvink (2019). Thirty-six adults sat in darkness inside a shielded cage while three-axis coils about two metres across rotated a field of about 35 microtesla over a tenth of a second, more than 100 trials a run. Alpha brainwave power began to fall about a tenth of a second after a rotation, dropped by up to about 50 percent and recovered within about a second. With a downward field, counter-clockwise swings gave about three times the response of clockwise swings, which did not differ from no rotation; upward-field rotations gave no response; sham runs with double-wrapped coils showed no major change. Saline and melon phantoms showed the induced artefact but no alpha drop. Four strong responders were retested weeks to months later with similar results. *‘Transduction of the Geomagnetic Field as Evidenced from alpha-Band Activity in the Human Brain’, eNeuro 6(2), ENEURO.0483-18.2019 (2019), doi:10.1523/ENEURO.0483-18.2019*
+
+- **Winick ’18** — Winick, Lütkenhaus and Coles (2018). A numerical method for the asymptotic secret key rate of finite-dimensional key distribution protocols. Step one approximately finds the best attack; step two linearises about it and solves a dual problem, so that every output is a valid lower bound on the key rate even if step one misses the optimum. In three examples, a detector with mismatched efficiencies, a Trojan-horse attack and a phase-coherent protocol, it gave higher key rates than earlier analyses. Finite key lengths are left for future work, and very large problems may take days. *‘Reliable numerical key rates for quantum key distribution’, Quantum (2018), arXiv:1710.05511*

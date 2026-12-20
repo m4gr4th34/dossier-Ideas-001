@@ -1,0 +1,190 @@
+{
+ "n": 66,
+ "name": "Evolve the protocol: a program search for quantum key distribution schemes, refereed by a solver that can only underestimate",
+ "field": "AI for research; quantum cryptography",
+ "slot": "Sunday 20 December 2026, 04:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 4,
+  "solo": 5
+ },
+ "thesis": "The bet, untested: language models are now used to evolve programs against a fixed scorer, and have found better decoders and error-correcting codes that way. Cryptography is the one place this looks reckless, because a scorer that can be fooled rewards insecure designs. Quantum key distribution has an unusual scorer. A published numerical method computes the secret key rate of a protocol in two steps, built so that every answer is a valid lower bound even if the first step falls short. It can be pessimistic. It cannot flatter. We conjecture that a program search over protocols, what is sent, what is measured, what is announced, refereed by such a solver, is expected to find protocols that beat the standard ones under the same assumptions.",
+ "summary": "A 2018 method computes key rates for quantum key distribution protocols in two steps, built so that every output is a valid lower bound even when its first step does not reach the optimum; in three examples it gave higher key rates than earlier analyses [[winick2018]]. We conjecture that a language-model program search over protocols, refereed by such a solver, is expected to find protocols that beat standard ones under the same assumptions.",
+ "pitch": [
+  "Two parties share a secret key by sending single quanta of light. How many secret bits they get per signal, the key rate, depends on the protocol: which states are sent, how they are measured, what is said in public afterwards.",
+  "Almost every protocol in use was designed by hand, around symmetry, because symmetric protocols are the ones people can prove things about.",
+  "A solver does not need symmetry. Hand it any protocol and the statistics it would produce, and it returns a key rate that is guaranteed not to be too high.",
+  "So let a language model write protocols as short programs, let the solver score each one, keep the best, and repeat. The scorer cannot be talked into a number that is not there. What comes out is either a rediscovery, which is a sanity check, or an asymmetric scheme nobody thought to try."
+ ],
+ "pitch_punch": "Let a language model evolve quantum key distribution protocols as programs, scored by a solver whose every answer is a guaranteed lower bound. The scorer can be pessimistic; it cannot be fooled upward.",
+ "why_now": [
+  "The referee exists and fails safe. A 2018 method computes the key rate of finite-dimensional protocols in two steps; because of how the second step is built, every output is a valid lower bound on the key rate even if the first step misses the optimum [[winick2018]].",
+  "It has already beaten hand analysis. In three examples, among them a detector whose efficiencies do not match and an attack that shines light back into the sender, it gave higher key rates than the earlier literature [[winick2018]].",
+  "The question is old. A 2016 paper, seen as an excerpt, asks whether intentionally asymmetric protocols could outperform symmetric ones [[coles2016]].",
+  "Search so far tunes numbers, not designs. A 2025 paper, seen as an excerpt, uses a genetic algorithm on the security parameters of two standard protocols and reports substantial key-rate gains [[epsga2025]].",
+  "Program search with a fixed scorer has reached the neighbours. Evolved decoders have been judged against 13 published ones on fresh data [[evolvedecoders2026]], and a language model has evolved programs that construct error-correcting codes [[qldpcllm2026]]; both seen as excerpts.",
+  "No language-model search over key distribution protocols was found in one search."
+ ],
+ "why_punch": "Evolved programs now beat published decoders and codes. Key distribution has a scorer that fails safe, and search there has so far tuned parameters, not designs.",
+ "experiment": [
+  "Days 1 to 3: install an open key-rate solver. Reproduce the textbook rates of two standard protocols and one published example. Then freeze the referee: one channel model with loss and noise, one numerical tolerance, no further edits.",
+  "Days 4 to 6: write a protocol as a short program: the states sent, the measurements, what is announced, how bits are assigned. Run three searches on the same budget: random mutation, hill climbing, language-model proposals.",
+  "Days 7 to 10: two targets, each with the rate to beat written down first. One: two-level protocols with at most four states and two measurement settings. Two: four-level protocols with two measurement settings, the kind of high-dimensional scheme used with time bins. The prediction: the language-model search reaches a higher bound than random mutation on the same budget, and at least one candidate beats the standard protocol at some loss.",
+  "Days 11 to 12: attack the winners. Recompute each at a tighter tolerance; look for a modelling assumption it exploits; have a person in the field read it.",
+  "Days 13 to 14: publish every candidate, including the ones thrown out and why."
+ ],
+ "exp_punch": "Freeze a key-rate solver as referee, write protocols as short programs, and run a language-model search against random mutation on two targets with the rate to beat written down first.",
+ "breakthrough": [
+  "A protocol that beats a standard one under the same assumptions, found by a machine and checkable by anyone with the solver.",
+  "An answer, for small cases, to whether asymmetric protocols can win.",
+  "A pattern for using program search in cryptography: only where the scorer can be wrong in one direction."
+ ],
+ "risks": [
+  "The lower bound is only as true as the model behind it. The method is asymptotic, finite-dimensional and assumes known devices. A search will find whatever the model left out.",
+  "A warning from the neighbours: a 2026 paper applying such a search to encryption code, seen as an excerpt, notes that model errors could introduce vulnerabilities and leans on rigorous correctness checking [[alphaevolvefhe2026]].",
+  "The winners may be rediscoveries, or gains too small to matter.",
+  "Finite key lengths are not covered by the method, and real systems live there.",
+  "Cost grows with dimension; by the paper’s own account very large problems may take days.",
+  "The results are numbers from a solver, not measurements. A higher rate on paper is not a secure protocol until people have checked the proof and someone has built it.",
+  "One search cannot show that nobody has done this."
+ ],
+ "open": "that a language-model program search refereed by a lower-bound key-rate solver is expected to find key distribution protocols that beat standard ones under the same assumptions is a conjecture: nothing has been run. It is claim <span class=\"mono\">I66-C</span> in the public ledger. That no such search has been published is claim <span class=\"mono\">I66-N</span>, true only to our knowledge after one search. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: every protocol that beats the standard one does so by exploiting something the channel model left out, and none survives a person in the field reading it.",
+ "rejected": [
+  "Six candidates were sketched this hour, five of them about making AI better at research. The others were dropped as follows.",
+  "Language-model evolution of decoders for quantum error correction. The swing, and taken: sixteen evolved decoders have been judged on 200,000 fresh shots against 13 published ones [[evolvedecoders2026]].",
+  "Language-model design of the error-correcting codes themselves. Taken: a 2026 paper evolves the programs that construct them [[qldpcllm2026]].",
+  "Tuning the security parameters of standard key distribution protocols by search. A narrower version of this idea, and taken [[epsga2025]].",
+  "An AI that runs perception experiments on a person through the browser. Taken: an agent system has already run an online study with 288 participants from idea to manuscript [[virtuous2025]].",
+  "Do magnetic storms change resting brainwaves in shared recordings. From another field, and dropped without a search: shared brain recordings usually have their dates removed, by the drafter’s understanding, which was not checked."
+ ],
+ "score_note": "Upside 4: a machine-found protocol that beats a standard one under the same assumptions would be a publishable result. Novelty 3: no such search was found in one search, and 3 is the most one search can support. Data speed 4: the solver exists and nothing has been run; the results are computed, not measured. Solo fit 5: a laptop, an open solver, and the author’s own field. Total 16, cleared.",
+ "cost": "A laptop, an open solver and model usage. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 66: four states, two settings and two outcomes give 16 observable frequencies",
+   "expr": "4 * 2 * 2",
+   "lo": 16,
+   "hi": 16
+  },
+  {
+   "label": "Idea 66: eight states, two settings and four outcomes give 64 observable frequencies",
+   "expr": "8 * 2 * 4",
+   "lo": 64,
+   "hi": 64
+  }
+ ],
+ "card_cites": [
+  "winick2018"
+ ],
+ "cites": {
+  "winick2018": {
+   "chip": "Winick ’18",
+   "who": "Winick, Lütkenhaus and Coles (2018)",
+   "what": "A numerical method for the asymptotic secret key rate of finite-dimensional key distribution protocols. Step one approximately finds the best attack; step two linearises about it and solves a dual problem, so that every output is a valid lower bound on the key rate even if step one misses the optimum. In three examples, a detector with mismatched efficiencies, a Trojan-horse attack and a phase-coherent protocol, it gave higher key rates than earlier analyses. Finite key lengths are left for future work, and very large problems may take days.",
+   "src": "‘Reliable numerical key rates for quantum key distribution’, Quantum (2018), arXiv:1710.05511",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "coles2016": {
+   "chip": "Coles ’16",
+   "who": "Coles, Metodiev and Lütkenhaus (2016)",
+   "what": "A numerical approach to the key rate of arbitrary discrete-variable protocols, applied to some unstructured protocols whose key rate was not known; it raises the question whether intentionally asymmetric protocols could outperform symmetric ones. Seen only as a search-engine excerpt.",
+   "src": "‘Numerical approach for unstructured quantum key distribution’, Nature Communications 7, 11712 (2016), doi:10.1038/ncomms11712",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "epsga2025": {
+   "chip": "security parameters ’25",
+   "who": "Authors not captured (2025)",
+   "what": "A genetic algorithm tunes the security parameters of two standard key distribution protocols, one continuous-variable and one discrete, under a fixed overall security level, and reports substantial key-rate gains at high security levels. Seen only as a search-engine excerpt.",
+   "src": "‘Optimizing Epsilon Security Parameters in QKD’, arXiv:2512.18130 (2025)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "evolvedecoders2026": {
+   "chip": "evolved decoders ’26",
+   "who": "Authors not captured (2026)",
+   "what": "An evolutionary search for decoding algorithms in quantum error correction: sixteen evolved candidates, frozen before their exam data existed, were judged on 200,000 fresh shots against 13 published decoders, and the best was more accurate than every reference. Seen only as search-engine excerpts.",
+   "src": "‘Evolving Decoding Algorithms for Quantum Error Correction’, arXiv:2611.25880 (2026)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "qldpcllm2026": {
+   "chip": "evolved codes ’26",
+   "who": "Authors not captured (2026)",
+   "what": "A language model evolves the programs that construct quantum low-density parity-check codes, and with the same budget outperforms random mutation and hill climbing. Seen only as a search-engine excerpt.",
+   "src": "‘Large-Language-Model Discovery of Quantum LDPC Codes through Structured Concept Evolution’, arXiv:2606.24808 (2026)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "alphaevolvefhe2026": {
+   "chip": "evolved encryption code ’26",
+   "who": "Gorantala, Tong, Ali, Li, Katz, Kun and colleagues (2026)",
+   "what": "A language-model evolutionary search optimises encryption code on hardware accelerators with feedback from real execution; the authors note that model errors could introduce security vulnerabilities and use rigorous correctness checking. Seen only as search-engine excerpts.",
+   "src": "‘Adapting AlphaEvolve to Optimize Fully Homomorphic Encryption on TPUs’, arXiv:2605.14718 (2026)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "virtuous2025": {
+   "chip": "agents with human participants ’25",
+   "who": "Wehr and colleagues (2025)",
+   "what": "An agent system that designed and ran psychology studies with little human oversight, including one new online data collection with 288 participants, through to complete manuscripts. Seen only as search-engine excerpts.",
+   "src": "‘Virtuous Machines: Towards Artificial General Science’, arXiv:2508.13421 (2025)",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I66-C",
+   "Idea 66 conjecture: a language-model program search over key distribution protocols, refereed by a solver whose output is a guaranteed lower bound, finds protocols that beat standard ones under the same assumptions",
+   "EST",
+   "none; nothing has been run; proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I66-N",
+   "No language-model program search over quantum key distribution protocols was found",
+   "NOVEL",
+   "prior-art web search 2026-12-20 (AI, 1 standard query, 1 page read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I66-E",
+   "Idea 66 scores: upside 4, novelty 3, data speed 4, solo fit 5; total 16, clears the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I66-X1",
+   "Assumptions: an open solver implementing the two-step method can be installed and run on a laptop for two-level and four-level protocols; a protocol can be written as a short program the solver accepts; a channel model with loss and noise is a fair first referee; shared brain recordings usually have their dates removed",
+   "EST",
+   "none; drafter's assumptions",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I66-N1",
+   "Sums only: 4 x 2 x 2 is 16; 8 x 2 x 4 is 64",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I66-S1",
+   "A two-step numerical method whose every output is a valid lower bound on the key rate; higher key rates than earlier analyses in three examples; asymptotic and finite-dimensional (arXiv:1710.05511)",
+   "CITE",
+   "arXiv file fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I66-S2",
+   "Asymmetric against symmetric protocols as an open question (doi:10.1038/ncomms11712); a genetic algorithm on security parameters (arXiv:2512.18130); evolved decoders (arXiv:2611.25880); evolved code constructions (arXiv:2606.24808); evolved encryption code and its warning (arXiv:2605.14718); an agent system with 288 participants (arXiv:2508.13421)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

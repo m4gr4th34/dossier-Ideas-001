@@ -1,0 +1,265 @@
+<!--edition
+eyebrow: An Open Dossier · <b>Ideas-001</b> · Idea 66
+title: Evolve the protocol: a program search for quantum key distribution schemes, refereed by a solver that can only underestimate
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<div class="kicker teal">IDEA 66 · AI FOR RESEARCH; QUANTUM CRYPTOGRAPHY</div>
+
+<p class="punch">Let a language model evolve quantum key distribution protocols as programs, scored by a solver whose every answer is a guaranteed lower bound. The scorer can be pessimistic; it cannot be fooled upward.</p>
+
+<p class="scores"><span class="mono"><b>16</b> of 20</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>4</b> data speed</span> <span class="mono"><b>5</b> solo fit</span> <span class="mono pill ok">cleared the bar</span></p>
+
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> Evolved programs now beat published decoders and codes. Key distribution has a scorer that fails safe, and search there has so far tuned parameters, not designs.</p><p class="glance g-test"><b>First test</b> Freeze a key-rate solver as referee, write protocols as short programs, and run a language-model search against random mutation on two targets with the rate to beat written down first.</p><p class="glance g-kill"><b>How it dies</b> Every protocol that beats the standard one does so by exploiting something the channel model left out, and none survives a person in the field reading it.</p></div>
+
+<p class="abstract"><b>The bet · untested.</b> Language models are now used to evolve programs against a fixed scorer, and have found better decoders and error-correcting codes that way. Cryptography is the one place this looks reckless, because a scorer that can be fooled rewards insecure designs. Quantum key distribution has an unusual scorer. A published numerical method computes the secret key rate of a protocol in two steps, built so that every answer is a valid lower bound even if the first step falls short. It can be pessimistic. It cannot flatter. We conjecture that a program search over protocols, what is sent, what is measured, what is announced, refereed by such a solver, is expected to find protocols that beat the standard ones under the same assumptions. <b>Nothing on this page has been tried.</b> Drafted by an AI system and not yet reviewed by the author.</p>
+
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>Two parties share a secret key by sending single quanta of light. How many secret bits they get per signal, the key rate, depends on the protocol: which states are sent, how they are measured, what is said in public afterwards.</p><p>Almost every protocol in use was designed by hand, around symmetry, because symmetric protocols are the ones people can prove things about.</p><p>A solver does not need symmetry. Hand it any protocol and the statistics it would produce, and it returns a key rate that is guaranteed not to be too high.</p><p>So let a language model write protocols as short programs, let the solver score each one, keep the best, and repeat. The scorer cannot be talked into a number that is not there. What comes out is either a rediscovery, which is a sanity check, or an asymmetric scheme nobody thought to try.</p></div></details>
+
+<h2><span class="num">01</span>Why now</h2>
+
+<p class="fact"><b>The referee exists and fails safe.</b> A 2018 method computes the key rate of finite-dimensional protocols in two steps; because of how the second step is built, every output is a valid lower bound on the key rate even if the first step misses the optimum <button class="cite" data-c="winick2018">Winick ’18</button>.</p>
+
+<p class="fact"><b>It has already beaten hand analysis.</b> In three examples, among them a detector whose efficiencies do not match and an attack that shines light back into the sender, it gave higher key rates than the earlier literature <button class="cite" data-c="winick2018">Winick ’18</button>.</p>
+
+<p class="fact"><b>The question is old.</b> A 2016 paper, seen as an excerpt, asks whether intentionally asymmetric protocols could outperform symmetric ones <button class="cite" data-c="coles2016">Coles ’16</button>.</p>
+
+<p class="fact"><b>Search so far tunes numbers, not designs.</b> A 2025 paper, seen as an excerpt, uses a genetic algorithm on the security parameters of two standard protocols and reports substantial key-rate gains <button class="cite" data-c="epsga2025">security parameters ’25</button>.</p>
+
+<p class="fact"><b>Program search with a fixed scorer has reached the neighbours.</b> Evolved decoders have been judged against 13 published ones on fresh data <button class="cite" data-c="evolvedecoders2026">evolved decoders ’26</button>, and a language model has evolved programs that construct error-correcting codes <button class="cite" data-c="qldpcllm2026">evolved codes ’26</button>; both seen as excerpts.</p>
+
+<p class="fact nolead">No language-model search over key distribution protocols was found in one search.</p>
+
+<h2><span class="num">02</span>The first two weeks</h2>
+
+<p class="note">A plan, not a record: none of this has been done, and each duration is an expectation.</p>
+
+<p class="step"><b>Days 1 to 3</b> Install an open key-rate solver. Reproduce the textbook rates of two standard protocols and one published example. Then freeze the referee: one channel model with loss and noise, one numerical tolerance, no further edits.</p>
+
+<p class="step"><b>Days 4 to 6</b> Write a protocol as a short program: the states sent, the measurements, what is announced, how bits are assigned. Run three searches on the same budget: random mutation, hill climbing, language-model proposals.</p>
+
+<p class="step"><b>Days 7 to 10</b> Two targets, each with the rate to beat written down first. One: two-level protocols with at most four states and two measurement settings. Two: four-level protocols with two measurement settings, the kind of high-dimensional scheme used with time bins. The prediction: the language-model search reaches a higher bound than random mutation on the same budget, and at least one candidate beats the standard protocol at some loss.</p>
+
+<p class="step"><b>Days 11 to 12</b> Attack the winners. Recompute each at a tighter tolerance; look for a modelling assumption it exploits; have a person in the field read it.</p>
+
+<p class="step"><b>Days 13 to 14</b> Publish every candidate, including the ones thrown out and why.</p>
+
+<h2><span class="num">03</span>If it works</h2>
+
+<p class="win nolead">A protocol that beats a standard one under the same assumptions, found by a machine and checkable by anyone with the solver.</p>
+
+<p class="win nolead">An answer, for small cases, to whether asymmetric protocols can win.</p>
+
+<p class="win"><b>A pattern for using program search in cryptography.</b> Only where the scorer can be wrong in one direction.</p>
+
+<h2><span class="num">04</span>How it dies</h2>
+
+<p class="kill"><b>The lower bound is only as true as the model behind it.</b> The method is asymptotic, finite-dimensional and assumes known devices. A search will find whatever the model left out.</p>
+
+<p class="kill"><b>A warning from the neighbours.</b> A 2026 paper applying such a search to encryption code, seen as an excerpt, notes that model errors could introduce vulnerabilities and leans on rigorous correctness checking <button class="cite" data-c="alphaevolvefhe2026">evolved encryption code ’26</button>.</p>
+
+<p class="kill nolead">The winners may be rediscoveries, or gains too small to matter.</p>
+
+<p class="kill nolead">Finite key lengths are not covered by the method, and real systems live there.</p>
+
+<p class="kill nolead">Cost grows with dimension; by the paper’s own account very large problems may take days.</p>
+
+<p class="kill"><b>The results are numbers from a solver, not measurements.</b> A higher rate on paper is not a secure protocol until people have checked the proof and someone has built it.</p>
+
+<p class="kill nolead">One search cannot show that nobody has done this.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that a language-model program search refereed by a lower-bound key-rate solver is expected to find key distribution protocols that beat standard ones under the same assumptions is a conjecture: nothing has been run. It is claim <span class="mono">I66-C</span> in the public ledger. That no such search has been published is claim <span class="mono">I66-N</span>, true only to our knowledge after one search. <b>The first person to confirm or refute either gets named credit in the next version.</b>
+</div>
+
+<h2><span class="num">05</span>What lost this hour</h2>
+
+<p class="note">Six candidates were sketched this hour, five of them about making AI better at research. The others were dropped as follows.</p>
+
+<p class="lost"><b>Language-model evolution of decoders for quantum error correction.</b> The swing, and taken: sixteen evolved decoders have been judged on 200,000 fresh shots against 13 published ones <button class="cite" data-c="evolvedecoders2026">evolved decoders ’26</button>.</p>
+
+<p class="lost"><b>Language-model design of the error-correcting codes themselves.</b> Taken: a 2026 paper evolves the programs that construct them <button class="cite" data-c="qldpcllm2026">evolved codes ’26</button>.</p>
+
+<p class="lost"><b>Tuning the security parameters of standard key distribution protocols by search.</b> A narrower version of this idea, and taken <button class="cite" data-c="epsga2025">security parameters ’25</button>.</p>
+
+<p class="lost"><b>An AI that runs perception experiments on a person through the browser.</b> Taken: an agent system has already run an online study with 288 participants from idea to manuscript <button class="cite" data-c="virtuous2025">agents with human participants ’25</button>.</p>
+
+<p class="lost"><b>Do magnetic storms change resting brainwaves in shared recordings.</b> From another field, and dropped without a search: shared brain recordings usually have their dates removed, by the drafter’s understanding, which was not checked.</p>
+
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 66 of the 72-hour idea sprint, in ai for research; quantum cryptography, proposed Sunday 20 December 2026, 04:00 PT. This page is a working draft produced by an AI system inside one hour. The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 4, novelty 3, data speed 4, solo fit 5; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I66-E</span> in the ledger, and the author has not signed them. Upside 4: a machine-found protocol that beats a standard one under the same assumptions would be a publishable result. Novelty 3: no such search was found in one search, and 3 is the most one search can support. Data speed 4: the solver exists and nothing has been run; the results are computed, not measured. Solo fit 5: a laptop, an open solver, and the author’s own field. Total 16, cleared.</p><p>A laptop, an open solver and model usage. Not priced.</p></div></details>
+
+<p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
+<!--/slot:body-->
+<!--slot:head_extra-->
+
+  /* MODERN-LOOK:START (written by tools/build_ideas.py; edit MODERN_CSS there) */
+  :root{--paper:#f6f7f9;--ink:#0d1117;--ink2:#5b6472;--card:#ffffff;--line:rgba(13,17,23,.09);
+        --accent:#4f46e5;--accent-soft:#eef0ff;--teal:#4f46e5;--teal-soft:#eef0ff;--teal-glow:rgba(79,70,229,.28);
+        --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+        --serif:var(--display)}
+  body::after{display:none}
+  body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  header{background-color:#0d1117;color:#fff;border-bottom:none;padding:26px 0 46px;
+         background-image:radial-gradient(900px 380px at 88% -12%,rgba(99,102,241,.50),transparent 60%),radial-gradient(700px 340px at -5% 115%,rgba(20,184,166,.26),transparent 60%)}
+  .eyebrow{color:rgba(255,255,255,.60);letter-spacing:.12em;font-size:11.5px}
+  .eyebrow b{color:#a5b4fc}
+  h1{font-family:var(--display);font-weight:800;letter-spacing:-.032em;line-height:1.04;font-size:clamp(30px,5.6vw,54px);margin:.75em 0 .38em;color:#fff;text-wrap:balance}
+  .byline{font-family:var(--display);font-style:normal;color:rgba(255,255,255,.74);font-size:15px}
+  .byline-updated,.byline-status{color:rgba(255,255,255,.50)}
+  header .btn{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-family:var(--display);font-weight:600;font-size:13.5px;padding:8px 15px;box-shadow:none}
+  header .btn.primary,header .btn.primary:hover{background:#fff;color:#0d1117;border-color:#fff;box-shadow:none}
+  .provenance{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px}
+  .provenance .pv-item{color:#fff;border-right-color:rgba(255,255,255,.12)}
+  .provenance .pv-k{color:rgba(255,255,255,.52)}
+  .provenance a.pv-item .pv-v{color:#a5b4fc}
+  .provenance a.pv-item:hover{background:rgba(255,255,255,.07)}
+  .lineage-strip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
+  .lineage-strip b{color:#fff}.lineage-strip a{color:#a5b4fc}
+  h2{font-family:var(--display);font-weight:750;font-size:29px;letter-spacing:-.022em;line-height:1.15;margin:58px 0 8px}
+  h2 .num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 9px;margin-right:12px;vertical-align:6px}
+  h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.015em;line-height:1.25;margin:36px 0 4px}
+  .abstract{font-family:var(--display);font-size:17px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 34px rgba(13,17,23,.06);max-width:none}
+  .abstract b{color:var(--ink)}
+  .abstract b:first-child{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .kicker{letter-spacing:.1em}
+  .kicker.teal{color:var(--accent)}
+  .punch{font-family:var(--display);font-style:normal;font-weight:700;font-size:21px;line-height:1.3;letter-spacing:-.015em;border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0 22px;max-width:46ch}
+  .openclaim,.forecast,.reported{border-radius:14px;border-width:1px;border-left-width:4px}
+  .cite{border-radius:999px;border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+  .popcard{border-radius:12px;border-left-width:3px;box-shadow:0 6px 22px rgba(13,17,23,.06)}
+  .popcard.citecard{border-left-color:var(--accent)}
+  .howto{border:1px solid var(--line);border-radius:14px}
+  .av-card{border-radius:16px;border:1px solid var(--line);border-top:1px solid var(--line);box-shadow:0 6px 24px rgba(13,17,23,.05)}
+  .av-card.t-open,.av-card.t-est,.av-card.t-forecast,.av-card.t-reported{border-top-color:var(--line)}
+  .av-card .av-name{font-family:var(--display);font-weight:700;letter-spacing:-.012em}
+  .s-chip{border-radius:999px}
+  .console{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  button#run{border-radius:999px;background:var(--accent)}
+  .tally{border-top:1px solid var(--line)}
+  .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
+  .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
+  footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
+  /* MODERN-LOOK:END */
+
+  .kicker:first-child{margin-top:34px}
+  .kicker + .punch{font-size:clamp(28px,4.8vw,42px);font-weight:800;letter-spacing:-.032em;line-height:1.08;border-left:none;padding:0;margin:10px 0 18px;max-width:20ch;text-wrap:balance}
+  .scores{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 26px;max-width:none}
+  .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+  .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
+  .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
+  h2 + .punch{margin-top:12px}
+  @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
+<!--/slot:head_extra-->
+<!--slot:cites-->
+<!-- GENERATED by tools/build_ideas.py from ideas/idea-066.json. Edit the JSON, not this file. -->
+<script type="application/json" id="cites-data">
+{
+ "winick2018": {
+  "who": "Winick, Lütkenhaus and Coles (2018)",
+  "what": "A numerical method for the asymptotic secret key rate of finite-dimensional key distribution protocols. Step one approximately finds the best attack; step two linearises about it and solves a dual problem, so that every output is a valid lower bound on the key rate even if step one misses the optimum. In three examples, a detector with mismatched efficiencies, a Trojan-horse attack and a phase-coherent protocol, it gave higher key rates than earlier analyses. Finite key lengths are left for future work, and very large problems may take days.",
+  "src": "‘Reliable numerical key rates for quantum key distribution’, Quantum (2018), arXiv:1710.05511"
+ },
+ "coles2016": {
+  "who": "Coles, Metodiev and Lütkenhaus (2016)",
+  "what": "A numerical approach to the key rate of arbitrary discrete-variable protocols, applied to some unstructured protocols whose key rate was not known; it raises the question whether intentionally asymmetric protocols could outperform symmetric ones. Seen only as a search-engine excerpt.",
+  "src": "‘Numerical approach for unstructured quantum key distribution’, Nature Communications 7, 11712 (2016), doi:10.1038/ncomms11712"
+ },
+ "epsga2025": {
+  "who": "Authors not captured (2025)",
+  "what": "A genetic algorithm tunes the security parameters of two standard key distribution protocols, one continuous-variable and one discrete, under a fixed overall security level, and reports substantial key-rate gains at high security levels. Seen only as a search-engine excerpt.",
+  "src": "‘Optimizing Epsilon Security Parameters in QKD’, arXiv:2512.18130 (2025)"
+ },
+ "evolvedecoders2026": {
+  "who": "Authors not captured (2026)",
+  "what": "An evolutionary search for decoding algorithms in quantum error correction: sixteen evolved candidates, frozen before their exam data existed, were judged on 200,000 fresh shots against 13 published decoders, and the best was more accurate than every reference. Seen only as search-engine excerpts.",
+  "src": "‘Evolving Decoding Algorithms for Quantum Error Correction’, arXiv:2611.25880 (2026)"
+ },
+ "qldpcllm2026": {
+  "who": "Authors not captured (2026)",
+  "what": "A language model evolves the programs that construct quantum low-density parity-check codes, and with the same budget outperforms random mutation and hill climbing. Seen only as a search-engine excerpt.",
+  "src": "‘Large-Language-Model Discovery of Quantum LDPC Codes through Structured Concept Evolution’, arXiv:2606.24808 (2026)"
+ },
+ "alphaevolvefhe2026": {
+  "who": "Gorantala, Tong, Ali, Li, Katz, Kun and colleagues (2026)",
+  "what": "A language-model evolutionary search optimises encryption code on hardware accelerators with feedback from real execution; the authors note that model errors could introduce security vulnerabilities and use rigorous correctness checking. Seen only as search-engine excerpts.",
+  "src": "‘Adapting AlphaEvolve to Optimize Fully Homomorphic Encryption on TPUs’, arXiv:2605.14718 (2026)"
+ },
+ "virtuous2025": {
+  "who": "Wehr and colleagues (2025)",
+  "what": "An agent system that designed and ran psychology studies with little human oversight, including one new online data collection with 288 participants, through to complete manuscripts. Seen only as search-engine excerpts.",
+  "src": "‘Virtuous Machines: Towards Artificial General Science’, arXiv:2508.13421 (2025)"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Idea 66 of Dossier Ideas-001, on its own page. It is a living page: it stays open, can be amended, and carries no DOI. The list of every idea, with the console that recomputes each score total, is <a href="index.html">the front page</a>, which is Chapter 1. How each source was read, and what has not been reviewed, is on the <a href="dossier.html">audit trail</a>. All chapters are listed <a href="lineage.html">here</a>.
+  <br><br><a href="idea-065.html">← Idea 65</a> &nbsp;·&nbsp; <a href="lineage.html">All ideas</a>
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62 and 64 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried.</span>
+</footer>
+
+<!--/slot:foot-->

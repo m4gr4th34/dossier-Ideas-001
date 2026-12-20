@@ -462,6 +462,16 @@
    ]
   },
   {
+   "name": "Idea 66 · Evolve the protocol",
+   "thesis": "Let a language model evolve quantum key distribution protocols as programs, scored by a solver whose every answer is a guaranteed lower bound. The scorer can be pessimistic; it cannot be fooled upward. Untested conjecture, scored 16 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "winick2018"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1897,6 +1907,24 @@
     "expr": "8 * 100",
     "lo": 800,
     "hi": 800
+   },
+   {
+    "label": "Idea 66 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20",
+    "expr": "4 + 3 + 4 + 5",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 66: four states, two settings and two outcomes give 16 observable frequencies",
+    "expr": "4 * 2 * 2",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 66: eight states, two settings and four outcomes give 64 observable frequencies",
+    "expr": "8 * 2 * 4",
+    "lo": 64,
+    "hi": 64
    }
   ]
  }
