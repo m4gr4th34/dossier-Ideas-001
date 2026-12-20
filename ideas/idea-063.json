@@ -10,7 +10,7 @@
   "solo": 4
  },
  "thesis": "The bet, untested: nobody can predict which way two materials will charge when they touch. Published orderings disagree with each other, and with themselves. In 2025 a group reported one reason. Identical pieces of silicone rubber start out charging at random, and after a couple of hundred contacts fall into a strict order, with the piece that has been touched more charging negative. They tested one material. Whether other polymers do the same is the question they left open. We conjecture that a tapping rig on a home bench, pressing coded squares together and reading the sign of the charge, is expected to say within two weeks whether other soft polymers carry the same memory.",
- "summary": "A 2025 paper reports that identical silicone samples order themselves into a triboelectric series, the more-contacted sample charging negative; only that material was tested, and the authors leave open whether the effect is widespread across polymers [[sobarzo2025]]. A referee, in the published review file seen as an excerpt, made the same point [[sobarzoreview]]. We conjecture that a tapping rig on a home bench is expected to show within two weeks whether other soft polymers carry the same memory.",
+ "summary": "A 2025 paper reports that identical silicone samples order themselves into a triboelectric series, the more-contacted sample charging negative; only that material was tested, and the authors leave open whether the effect is widespread across polymers [[sobarzo2025full]]. A referee, in the published review file seen as an excerpt, made the same point [[sobarzoreview]]. We conjecture that a tapping rig on a home bench is expected to show within two weeks whether other soft polymers carry the same memory.",
  "pitch": [
   "Rub a balloon on your hair and physics still cannot say in advance which one ends up negative. Tables of which material charges which way have been drawn up for two and a half centuries, and they contradict each other.",
   "The 2025 result is the first clean handle. Take eight squares cut from one slab of silicone. Press them together in pairs. At first the signs are random. After about two hundred contacts they form a strict order, and the square with more contacts in its past charges negative.",
@@ -19,9 +19,9 @@
  ],
  "pitch_punch": "Silicone remembers how often it has been touched, and charges negative for it. One material was tested. A press, a metal can and a charge amplifier could say whether rubber, latex and polyurethane remember too.",
  "why_now": [
-  "The result is recent and specific. Eight identical silicone squares, one square centimetre each, pressed together at about 45 kilopascals; a perfect series formed around the fifth attempt, about 175 contacts in; contacted samples always charged negative against untouched ones [[sobarzo2025]].",
-  "The cause looks mechanical. Contacted surfaces were smoother at the finest scales; composition was unchanged; ordinary humidity history did not matter, only humidity above 90 percent, slightly [[sobarzo2025]]. A bench without climate control is not ruled out.",
-  "The generality is open, by the authors’ own account: only silicone was tested, they conjecture the effect occurs in other polymers, and they say more experiments are needed [[sobarzo2025]]. A referee, in the published review file seen as an excerpt, noted that it is not known whether this is a general trend for all polymers [[sobarzoreview]].",
+  "The result is recent and specific. Eight identical silicone squares, one square centimetre each, pressed together at about 45 kilopascals; a perfect series formed around the fifth attempt, about 175 contacts in; contacted samples always charged negative against untouched ones [[sobarzo2025full]].",
+  "The cause looks mechanical. Contacted surfaces were smoother at the finest scales; composition was unchanged; ordinary humidity history did not matter, only humidity above 90 percent, slightly [[sobarzo2025full]]. A bench without climate control is not ruled out.",
+  "The generality is open, by the authors’ own account: only silicone was tested, they conjecture the effect occurs in other polymers, and they say more experiments are needed [[sobarzo2025full]]. A referee, in the published review file seen as an excerpt, noted that it is not known whether this is a general trend for all polymers [[sobarzoreview]].",
   "Follow-ups found in one search stay with silicone. A 2026 paper, seen as an excerpt, reports that the more adhesive of two silicone surfaces charges negative [[germane2026]]. The group’s own project report, seen as an excerpt, says it is now studying what sets charging rates and fluctuations [[cordis2025]].",
   "The confusion it addresses is old. By a funder’s news page seen as an excerpt, different researchers get different orderings, and the same researcher sometimes does not get the same order twice [[ercnews2025]]."
  ],
@@ -88,17 +88,17 @@
   }
  ],
  "card_cites": [
-  "sobarzo2025",
+  "sobarzo2025full",
   "sobarzoreview"
  ],
  "cites": {
-  "sobarzo2025": {
-   "chip": "Sobarzo ’25",
-   "who": "Sobarzo, Pertl, Balazs et al. (2025)",
-   "what": "Shows that samples of the same insulating material, contacted repeatedly, order themselves into a charging series, and that a sample’s history of contacts controls how it exchanges charge. Seen only as search-engine excerpts of a repository record.",
+  "sobarzo2025full": {
+   "chip": "Sobarzo ’25, full article",
+   "who": "Sobarzo, Pertl, Balazs, Costanzo, Sauer, Foelske, Ostermann, Pichler, Wang, Nagata, Bonn and Waitukaitis (2025)",
+   "what": "Eight identical squares of silicone rubber (PDMS), one square centimetre each, pressed together at about 45 kilopascals, with charge read by an electrometer and a Faraday cup after discharging with photoionizers. Pristine sets formed a perfect triboelectric series around the fifth attempt, after about 175 contacts; the more-contacted sample charges negative. Contacted surfaces were smoother at the finest scales; composition was unchanged; ordinary humidity history did not matter. Only this material was tested; the authors conjecture the effect occurs in other polymers and say more experiments are needed.",
    "src": "‘Spontaneous ordering of identical materials into a triboelectric series’, Nature 638, 664–669 (2025), doi:10.1038/s41586-024-08530-6",
    "kind": "paper",
-   "read": "excerpt"
+   "read": "abstract and part of the body"
   },
   "sobarzoreview": {
    "chip": "referee report ’25",
