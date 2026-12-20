@@ -757,6 +757,16 @@
     "holmes2018",
     "vdreep2023"
    ]
+  },
+  {
+   "name": "Idea 65 · Can your brain feel north? A home replication of the human magnetic-sense brainwave result",
+   "thesis": "A 2019 lab reported that human brainwaves drop when the Earth-strength field around the head is swung counter-clockwise, and not when it is swung clockwise. The mirror-image swing is a free control. Two coil pairs and a hobby brainwave recorder can look for it. Untested conjecture, scored 13 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "wangmagneto2019full"
+   ]
   }
  ],
  "checks": {
@@ -1863,6 +1873,30 @@
     "expr": "50 / 66",
     "lo": 0.757,
     "hi": 0.758
+   },
+   {
+    "label": "Idea 65 total: upside 4 + novelty 3 + data speed 3 + solo fit 3 = 13 of 20",
+    "expr": "4 + 3 + 3 + 3",
+    "lo": 13,
+    "hi": 13
+   },
+   {
+    "label": "Idea 65: coils of half a metre radius with 20 turns and half an ampere give about 18 microtesla",
+    "expr": "(4/5)**(3/2) * 4 * pi * 20 * 0.5 / 0.5 / 10",
+    "lo": 17.9,
+    "hi": 18.1
+   },
+   {
+    "label": "Idea 65: a quarter-turn swing of a 25 microtesla field needs about 17.7 microtesla sideways",
+    "expr": "25 / sqrt(2)",
+    "lo": 17.6,
+    "hi": 17.7
+   },
+   {
+    "label": "Idea 65: eight runs of 100 trials is 800 trials",
+    "expr": "8 * 100",
+    "lo": 800,
+    "hi": 800
    }
   ]
  }

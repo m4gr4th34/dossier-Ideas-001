@@ -74,6 +74,7 @@ An Open Dossier · **Ideas-001**
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 | Idea 37 · The tide test | One fault fell into step with the tides before it broke. Check every other fault we have the data for. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | beauce2023, qtmpage, glasgow2025 |
 | Idea 34 · The eye as a detector | Can you see a single photon? Decades on, the answer is still disputed. Be the detector. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | tinsley2016, holmes2018, vdreep2023 |
+| Idea 65 · Can your brain feel north? A home replication of the human magnetic-sense brainwave result | A 2019 lab reported that human brainwaves drop when the Earth-strength field around the head is swung counter-clockwise, and not when it is swung clockwise. The mirror-image swing is a free control. Two coil pairs and a hobby brainwave recorder can look for it. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | wangmagneto2019full |
 
 ## Consistency checks
 
@@ -265,8 +266,12 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 64: 14 in 30 of those is about 8,439
 - [PASS] Idea 64: 4 in 30 of those is about 2,411
 - [PASS] Idea 64: 50 of 66 articles in 2026 is 76 percent
+- [PASS] Idea 65 total: upside 4 + novelty 3 + data speed 3 + solo fit 3 = 13 of 20
+- [PASS] Idea 65: coils of half a metre radius with 20 turns and half an ampere give about 18 microtesla
+- [PASS] Idea 65: a quarter-turn swing of a 25 microtesla field needs about 17.7 microtesla sideways
+- [PASS] Idea 65: eight runs of 100 trials is 800 trials
 
-**TOTAL: 186 checks · 186 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 190 checks · 190 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -292,7 +297,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 64 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 65 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 > **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62 and 64 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
@@ -936,6 +941,16 @@ A 2025 paper reports that identical silicone samples order themselves into a tri
 
 One journal publishes its articles with the reviews and the authors’ replies as machine-readable text in a public repository [journal article repository]. In a first look run once by the AI drafter on 1,400 of those articles, 46 percent of the ones with an author reply contain a reply of the kind ‘beyond the scope’ or ‘future work’; by the drafter’s own reading of 30 such passages, 14 name a concrete piece of work that was asked for and not done, and 4 need no laboratory; nobody has checked it. A 2026 study audits the promises authors make to reviewers and, by an automated reader’s account, does not look at what they decline [author promises ’26]. We conjecture that the declined, analysis-only requests are expected to form a queue an AI can work through.
 
+### Idea 65 — Can your brain feel north? A home replication of the human magnetic-sense brainwave result
+
+A 2019 lab reported that human brainwaves drop when the Earth-strength field around the head is swung counter-clockwise, and not when it is swung clockwise. The mirror-image swing is a free control. Two coil pairs and a hobby brainwave recorder can look for it.
+
+`13 of 20 · below the bar · untested: claims I65-C, I65-N, I65-E · chapter idea-065.html`
+
+**The case in one paragraph, with sources**
+
+A 2019 paper reports that rotating an Earth-strength magnetic field around seated people made their alpha brainwaves drop by up to about 50 percent within a second; counter-clockwise rotations did it, clockwise ones did not, and sham runs showed no major change [Wang ’19, magnetic sense]. We conjecture that a pair of coil sets around a chair and a hobby brainwave recorder are expected to be enough to look for that asymmetry at home in one person.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -1285,3 +1300,5 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **journal article repository** — The eLife article repository (commit of 18 December 2026). The public repository of the journal’s articles, one file per article version, with decision letters, referee reports and author replies marked as separate parts. It lists 19,795 articles; 1,500 drawn at random were read by the drafter’s script. Read by a script; no person opened it. *elifesciences/elife-article-xml, GitHub, commit bd45458*
 
 - **author promises ’26** — Chen and Gurevych (2026). An audit of the promises authors make to reviewers at two computing conferences: 84,739 promises in 7,192 papers at one and 4,320 in 1,050 at the other. About 24 and 27 percent were not kept; missing experiments or comparisons were the largest group of unkept promises. A language-model pipeline found and checked them. By the automated reader’s account the paper tracks only what authors promised: it does not analyse requests they declined or treat reviews as a source of open questions. *‘Commitment Checklist: Auditing Author Commitments in Peer Review’, arXiv:2603.00003 (2026)*
+
+- **Wang ’19, magnetic sense** — Wang, Hilburn, Wu, Mizuhara, Cousté, Abrahams, Bernstein, Matani, Shimojo and Kirschvink (2019). Thirty-six adults sat in darkness inside a shielded cage while three-axis coils about two metres across rotated a field of about 35 microtesla over a tenth of a second, more than 100 trials a run. Alpha brainwave power began to fall about a tenth of a second after a rotation, dropped by up to about 50 percent and recovered within about a second. With a downward field, counter-clockwise swings gave about three times the response of clockwise swings, which did not differ from no rotation; upward-field rotations gave no response; sham runs with double-wrapped coils showed no major change. Saline and melon phantoms showed the induced artefact but no alpha drop. Four strong responders were retested weeks to months later with similar results. *‘Transduction of the Geomagnetic Field as Evidenced from alpha-Band Activity in the Human Brain’, eNeuro 6(2), ENEURO.0483-18.2019 (2019), doi:10.1523/ENEURO.0483-18.2019*

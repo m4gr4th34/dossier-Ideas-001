@@ -1,0 +1,170 @@
+{
+ "n": 65,
+ "name": "Can your brain feel north? A home replication of the human magnetic-sense brainwave result",
+ "field": "Neuroscience; sensory physics",
+ "slot": "Sunday 20 December 2026, 03:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 3,
+  "solo": 3
+ },
+ "thesis": "The bet, untested: in 2019 a laboratory reported that the human brain reacts to the Earth’s magnetic field. People sat in the dark while the field around them was quietly rotated, and a brainwave rhythm dropped by up to half, without anyone noticing anything. The oddest detail is the most useful one. Rotating the field counter-clockwise produced the drop. Rotating it clockwise, a mirror image with the same electrical side effects, did not. That asymmetry is a control built into the effect itself. We conjecture that two pairs of wire coils around a chair and a hobby brainwave recorder are expected to be enough to look for it at home, in one person, within two weeks.",
+ "summary": "A 2019 paper reports that rotating an Earth-strength magnetic field around seated people made their alpha brainwaves drop by up to about 50 percent within a second; counter-clockwise rotations did it, clockwise ones did not, and sham runs showed no major change [[wangmagneto2019full]]. We conjecture that a pair of coil sets around a chair and a hobby brainwave recorder are expected to be enough to look for that asymmetry at home in one person.",
+ "pitch": [
+  "Birds, turtles and salmon steer by the Earth’s magnetic field. Whether people sense it at all has been argued over for forty years.",
+  "The 2019 experiment did not ask people what they felt. It recorded their brainwaves in a dark, shielded room while a field of ordinary Earth strength was swung through a quarter turn in a tenth of a second. The alpha rhythm, the idle hum of a resting brain, fell by up to half and came back within a second.",
+  "It fell after counter-clockwise swings and not after clockwise ones. The two swings are mirror images: the same coils, the same currents, the same click, the same voltage induced in the wires on the head. Anything that is merely an artefact should show up in both.",
+  "So the test at home is a comparison, not a measurement. Left swing against right swing, hundreds of each, shuffled by a computer, eyes closed. Either the brain tells them apart or it does not."
+ ],
+ "pitch_punch": "A 2019 lab reported that human brainwaves drop when the Earth-strength field around the head is swung counter-clockwise, and not when it is swung clockwise. The mirror-image swing is a free control. Two coil pairs and a hobby brainwave recorder can look for it.",
+ "why_now": [
+  "The reported effect is large and fast. With 36 adults in a field of about 35 microtesla, alpha power began to fall about a tenth of a second after a rotation, dropped by up to about 50 percent and recovered by about one second [[wangmagneto2019full]].",
+  "The asymmetry is in the paper. With the field pointing down, as it does in the Northern Hemisphere, counter-clockwise swings gave about three times the response of clockwise swings, and clockwise swings did not differ from trials with no rotation [[wangmagneto2019full]].",
+  "The paper says why this is not an electrical artefact: identical horizontal swings with opposite vertical fields gave different responses, and saline and melon phantoms showed the induced artefact but no alpha drop [[wangmagneto2019full]].",
+  "The trial rate suits one person. Runs of about seven minutes held more than 100 trials, up to eight runs a session: about 800 trials an hour [[wangmagneto2019full]].",
+  "The fields are small. Coils one metre across with 20 turns and half an ampere give about 18 microtesla, which is what a quarter-turn swing of a 25 microtesla horizontal field needs; the 25 is an assumed round figure, to be measured on site.",
+  "No independent replication, and no low-cost version built on the mirror-image comparison, was found in one search."
+ ],
+ "why_punch": "The 2019 paper reports a drop of up to half in alpha brainwaves and a left-right asymmetry that no electrical artefact should share. One search found no independent replication.",
+ "experiment": [
+  "Days 1 to 4: the coils. Two pairs, about a metre across, on a wooden frame around a chair, driven so that the horizontal field at the head swings a quarter turn in a tenth of a second while its strength and the vertical field stay put. A magnetometer at the headrest checks this.",
+  "Days 5 to 7: the recorder. A hobby brainwave board with an electrode at the front midline of the scalp, the site the paper analysed. Freeze the analysis on a dry run with a melon in the chair: the induced artefact should appear, an alpha drop should not.",
+  "Days 8 to 12: one person, eyes closed, in the dark. Five sessions of about 800 trials, three kinds shuffled by the computer: counter-clockwise, clockwise, no rotation. The prediction, written first, is the paper’s: alpha power falls after counter-clockwise swings, by at least twice the fall after clockwise ones, in at least three of five sessions.",
+  "Days 13 to 14: publish every session, the phantom run and the analysis code, whatever they show. Asking other people to sit in the chair is the author’s decision."
+ ],
+ "exp_punch": "Build two coil pairs around a chair, record one person’s brainwaves through about 800 shuffled trials a session, and ask whether alpha power falls after counter-clockwise swings at least twice as much as after clockwise ones.",
+ "breakthrough": [
+  "An independent look at a claim that people have a magnetic sense, on a rig others can copy.",
+  "A design in which the control is a mirror image of the stimulus, so a shielded room and sham coils are not needed to rule out the obvious artefacts.",
+  "If it shows: a way for anyone to find out whether they are a responder."
+ ],
+ "risks": [
+  "One person may not be a responder. The paper retested four strong responders among its 36 participants. A null in one person says little.",
+  "No shielded room. The paper worked inside a grounded aluminium cage with very low radio noise. A house is not that, and nobody knows whether it matters.",
+  "The mirror argument holds only if the rig is symmetric. A coil that clicks louder one way, or a field that is not quite level, breaks it.",
+  "Hobby recorders are noisier than the 64-electrode laboratory system, and alpha power wanders with drowsiness.",
+  "Many ways to analyse brainwaves. The analysis must be frozen before the first real session.",
+  "It may already have been replicated or refuted. One search shows little.",
+  "The 25 microtesla horizontal field is an assumption until measured."
+ ],
+ "open": "that two coil pairs and a hobby brainwave recorder are expected to be enough to look for the reported left-right asymmetry in one person is a conjecture: nothing has been built or run. It is claim <span class=\"mono\">I65-C</span> in the public ledger. That no independent replication exists is claim <span class=\"mono\">I65-N</span>, true only to our knowledge after one search. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the one person in the chair is not a responder, and five clean sessions of nothing cannot tell that apart from an effect that is not there.",
+ "rejected": [
+  "Five candidates were sketched this hour, four of them about making AI better at research. This one has the upside but not the total: nothing cleared the bar. The others were dropped as follows.",
+  "An AI that designs and analyses a person’s own randomised self-experiments. Taken: a 2026 paper already sets out how language models and single-person trials should work together [[nof1hybrid2026]].",
+  "An AI that ranks striking findings by how much a replication would be worth. Taken in substance: replication value has a formal definition and a decision model [[isager2020]].",
+  "An AI that runs every defensible brainwave analysis at once, to remove the freedom to choose. Taken: a 2026 study has many AI analysts test one hypothesis on one dataset and shows their answers spread widely [[manyai2026]].",
+  "Does an AI experimenter build a sham control without being told. A repeat of earlier ideas in this log about controls."
+ ],
+ "score_note": "Upside 4: an independent look at a claimed human sense, with a control built into the effect. Novelty 3: no independent replication was found in one search, and 3 is the most one search can support. Data speed 3: coils, drivers and a recorder to build before any trial. Solo fit 3: brainwave recording is new kit and new craft, and one person is one data point. Total 13, below the bar.",
+ "cost": "Wire, a wooden frame, two current drivers, a magnetometer and a hobby brainwave board. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 65: coils of half a metre radius with 20 turns and half an ampere give about 18 microtesla",
+   "expr": "(4/5)**(3/2) * 4 * pi * 20 * 0.5 / 0.5 / 10",
+   "lo": 17.9,
+   "hi": 18.1
+  },
+  {
+   "label": "Idea 65: a quarter-turn swing of a 25 microtesla field needs about 17.7 microtesla sideways",
+   "expr": "25 / sqrt(2)",
+   "lo": 17.6,
+   "hi": 17.7
+  },
+  {
+   "label": "Idea 65: eight runs of 100 trials is 800 trials",
+   "expr": "8 * 100",
+   "lo": 800,
+   "hi": 800
+  }
+ ],
+ "card_cites": [
+  "wangmagneto2019full"
+ ],
+ "cites": {
+  "wangmagneto2019full": {
+   "chip": "Wang ’19, magnetic sense",
+   "who": "Wang, Hilburn, Wu, Mizuhara, Cousté, Abrahams, Bernstein, Matani, Shimojo and Kirschvink (2019)",
+   "what": "Thirty-six adults sat in darkness inside a shielded cage while three-axis coils about two metres across rotated a field of about 35 microtesla over a tenth of a second, more than 100 trials a run. Alpha brainwave power began to fall about a tenth of a second after a rotation, dropped by up to about 50 percent and recovered within about a second. With a downward field, counter-clockwise swings gave about three times the response of clockwise swings, which did not differ from no rotation; upward-field rotations gave no response; sham runs with double-wrapped coils showed no major change. Saline and melon phantoms showed the induced artefact but no alpha drop. Four strong responders were retested weeks to months later with similar results.",
+   "src": "‘Transduction of the Geomagnetic Field as Evidenced from alpha-Band Activity in the Human Brain’, eNeuro 6(2), ENEURO.0483-18.2019 (2019), doi:10.1523/ENEURO.0483-18.2019",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "nof1hybrid2026": {
+   "chip": "models and single-person trials ’26",
+   "who": "Authors not captured (2026)",
+   "what": "A position paper arguing that large foundation models cannot replace single-person crossover trials and that the two are complementary: models for fast hypotheses from population patterns, single-person trials for causal checks in one individual. Seen only as a search-engine excerpt.",
+   "src": "‘Personalization of Large Foundation Models for Health Interventions’, arXiv:2601.03482 (2026)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "isager2020": {
+   "chip": "replication value",
+   "who": "Isager, van Aert, Bahník, Brandt, DeSoto, Giner-Sorolla, Krueger, Lakens and colleagues",
+   "what": "A decision model for choosing what to replicate: the replication value of a claim is the expected gain from replicating it, a function of the value of knowing the truth and the uncertainty about it. Seen only as search-engine excerpts.",
+   "src": "‘Deciding what to replicate: a decision model for replication study selection under resource and knowledge constraints’, Leiden University repository copy",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "manyai2026": {
+   "chip": "many AI analysts ’26",
+   "who": "Bertran, Fogliato and Wu (2026)",
+   "what": "Large populations of AI analysts independently test the same hypothesis on the same dataset; their conclusions spread widely, and the spread shifts with the model and the persona given to the analyst. Seen only as search-engine excerpts.",
+   "src": "‘Many AI Analysts, One Dataset: Navigating the Agentic Data Science Multiverse’, arXiv:2602.18710 (2026)",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I65-C",
+   "Idea 65 conjecture: two coil pairs around a chair and a hobby brainwave recorder are enough to look, in one person, for the reported fall in alpha power after counter-clockwise and not clockwise rotations of an Earth-strength field",
+   "EST",
+   "none; nothing has been built or run; proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I65-N",
+   "No independent replication of the 2019 brainwave result, and no low-cost version built on the mirror-image comparison, was found",
+   "NOVEL",
+   "prior-art web search 2026-12-20 (AI, 1 standard query, 1 page read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I65-E",
+   "Idea 65 scores: upside 4, novelty 3, data speed 3, solo fit 3; total 13, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I65-X1",
+   "Assumptions: the horizontal field on site is about 25 microtesla; mirror-image rotations share every artefact; a hobby recorder at the front midline can see a fall of this size; the effect does not need a shielded room",
+   "EST",
+   "none; drafter's assumptions",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I65-N1",
+   "Sums only: 0.7155 x 4 pi x 20 x 0.5 / 0.5 / 10 is 18.0; 25 / root 2 is 17.7; 8 x 100 is 800",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I65-S1",
+   "Alpha power falls by up to about 50 percent after rotations of a 35 microtesla field; counter-clockwise about three times clockwise; clockwise no different from no rotation; phantoms show the artefact without the fall (eNeuro 6(2), 2019)",
+   "CITE",
+   "journal page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I65-S2",
+   "Language models and single-person trials as complements (arXiv:2601.03482); a decision model for what to replicate (Isager and colleagues); many AI analysts on one dataset (arXiv:2602.18710)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}
