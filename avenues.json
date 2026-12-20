@@ -503,6 +503,17 @@
    ]
   },
   {
+   "name": "Idea 72 · The watch list",
+   "thesis": "Nearly one new particle measurement in five misses the earlier average by more than two errors. Which values will move is partly predictable. Publish the list, dated, and let the next data book grade it. Untested conjecture, scored 16 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "pdgdb2026",
+    "notnormal2016"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -2134,6 +2145,48 @@
     "expr": "498 * 4 / 30",
     "lo": 66.4,
     "hi": 66.4
+   },
+   {
+    "label": "Idea 72 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20",
+    "expr": "3 + 3 + 5 + 5",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 72: 18.1 percent is about four times the 4.55 percent a normal distribution gives",
+    "expr": "18.1 / 4.55",
+    "lo": 3.9,
+    "hi": 4.0
+   },
+   {
+    "label": "Idea 72: 143 of 527 properties moved, 27.1 percent",
+    "expr": "143 / 527",
+    "lo": 0.271,
+    "hi": 0.272
+   },
+   {
+    "label": "Idea 72: 75 of 215 is 34.9 percent",
+    "expr": "75 / 215",
+    "lo": 0.348,
+    "hi": 0.349
+   },
+   {
+    "label": "Idea 72: 68 of 312 is 21.8 percent",
+    "expr": "68 / 312",
+    "lo": 0.217,
+    "hi": 0.218
+   },
+   {
+    "label": "Idea 72: the ratio of those two shares is 1.60",
+    "expr": "(75 / 215) / (68 / 312)",
+    "lo": 1.6,
+    "hi": 1.61
+   },
+   {
+    "label": "Idea 72: single-technique ratio, 9 of 45 against 123 of 443, is 0.72",
+    "expr": "(9 / 45) / (123 / 443)",
+    "lo": 0.72,
+    "hi": 0.73
    }
   ]
  }

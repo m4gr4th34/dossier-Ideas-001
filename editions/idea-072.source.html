@@ -1,0 +1,254 @@
+<!--edition
+eyebrow: An Open Dossier · <b>Ideas-001</b> · Idea 72
+title: The watch list: which numbers in the particle data book will move next?
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<div class="kicker teal">IDEA 72 · AI FOR RESEARCH; CALIBRATION; PARTICLE PHYSICS</div>
+
+<p class="punch">Nearly one new particle measurement in five misses the earlier average by more than two errors. Which values will move is partly predictable. Publish the list, dated, and let the next data book grade it.</p>
+
+<p class="scores"><span class="mono"><b>16</b> of 20</span> <span class="mono"><b>3</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>5</b> solo fit</span> <span class="mono pill no">below the bar on upside</span></p>
+
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> The whole listed measurement history of particle physics now ships as one database file. One hour was enough for a first grade of its error bars.</p><p class="glance g-test"><b>First test</b> Build the score, backtest it at three cut years on held-out properties, then publish the fifty values most likely to move, dated. Pass mark: the top tenth moves twice as often as the rest.</p><p class="glance g-kill"><b>How it dies</b> On held-out properties the top of the list moves no more often than the rest once the well-known tension signal is taken out, and the list says nothing a scale factor does not.</p></div>
+
+<p class="abstract"><b>The bet · first look run, unchecked.</b> An AI referee that takes an error bar at face value is expected to be overconfident, and the correction can be measured. The Particle Data Group ships every listed measurement of every particle property in one database file. In a first look run once by the AI drafter, a new measurement landed more than two combined errors from the average of the earlier ones 18 percent of the time; a normal distribution allows 4.6 percent. Properties whose early measurements disagreed with each other went on to move 1.6 times as often as the rest. A second guess failed: single-method properties did not move more. We conjecture that a backtested score on today’s values, published with a date as a watch list, is expected to pick out the values most likely to move, and to give research agents a real-outcome prior for how far to trust a quoted error. <b>Two tests with four predictions written down first were run once by the AI drafter on the Particle Data Group’s 2026 database. Three were met: 18.1 percent of new measurements sat more than two combined errors from the earlier average, 9.0 percent more than three, and properties in tension before 2001 moved 1.6 times as often as the rest. One was not: single-technique properties did not move more often. Nobody has checked it.</b> Drafted by an AI system and not yet reviewed by the author.</p>
+
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>Every physicist knows quoted errors are optimistic. Few can say by how much, for which numbers.</p><p>The particle data book can. Its database lists 26,478 dated measurements with error bars across 8,932 properties. Each new measurement is an experiment grading the average that came before it.</p><p>The grade, in a first look: 18 percent of new measurements miss the earlier average by more than two combined errors, 9 percent by more than three. A normal distribution gives 4.6 and 0.27 percent. That is with the data book’s own error inflation already applied.</p><p>Some of it is predictable. Take the values as they stood at the end of 2000 and compare with what was measured afterwards: 27 percent moved by more than two errors. Where the early measurements already disagreed, 35 percent moved; where they agreed, 22 percent.</p><p>So build the score properly, backtest it at several cut years, and publish today’s list with a date: the fifty values most likely to move. It can fail in public.</p></div></details>
+
+<h2><span class="num">01</span>Why now</h2>
+
+<p class="fact"><b>The data are one file.</b> The Particle Data Group’s Python package ships a database of its 2026 edition with every listed measurement, its error, its year and its technique code <button class="cite" data-c="pdgdb2026">PDG database ’26</button>.</p>
+
+<p class="fact"><b>The first look, run once by the AI drafter with four predictions written first.</b> Met: 18.1 percent of 9,779 new measurements beyond two combined errors (pass mark 10); 9.0 percent beyond three (pass mark 3). Met: properties in tension before 2001 moved 1.60 times as often as the rest (pass mark 1.5; 95 percent interval 1.22 to 2.12). Not met: properties measured with a single technique code moved less often, not more (ratio 0.72, pass mark 1.3).</p>
+
+<p class="fact"><b>The tension signal is not robust everywhere.</b> It is 1.71 at a 2010 cut, 1.31 at a 1990 cut, and 1.16 when only the measurements used in today’s averages are counted.</p>
+
+<p class="fact"><b>The heavy tails are not new.</b> A 2016 study of about 41,000 measurements of 3,200 quantities compared every pair of measurements of the same quantity and found differences consistent with heavy-tailed Student-t distributions, far from normal <button class="cite" data-c="notnormal2016">Not Normal ’16</button>. In the part of it that was read, nothing ranks which quantities will shift.</p>
+
+<p class="fact"><b>For AI the clean version is forward only.</b> A 2025 paper on evaluating language-model forecasters warns that backtests leak: models and search tools know the future of old questions <button class="cite" data-c="paleka2025">forecaster pitfalls ’25</button>. A dated list graded by later editions avoids that.</p>
+
+<h2><span class="num">02</span>The first two weeks</h2>
+
+<p class="note">Mostly a plan: only the first look described on this page has been run, once, by the AI drafter. The rest has not been done, and each duration is an expectation.</p>
+
+<p class="step"><b>Day 0, done once by the AI drafter and unchecked: the two tests above.</b> Three predictions met, one not.</p>
+
+<p class="step"><b>Days 1 to 4</b> Build the score. Candidate signals, each with a prediction written first: tension among existing measurements, how few there are, how old, how large the last jump in precision was, whether one experiment dominates the average.</p>
+
+<p class="step"><b>Days 5 to 8</b> Backtest at cut years 1990, 2000 and 2010 on properties held out from the fitting. Pass mark: the top tenth of the list moves at least twice as often as the rest at every cut.</p>
+
+<p class="step"><b>Days 9 to 11</b> The calibration table for research agents: how wide a quoted error really is, by kind of quantity and number of measurements. Then ask a model for intervals with and without the table and score both on held-out measurements.</p>
+
+<p class="step"><b>Days 12 to 14</b> Publish the 2026 watch list, dated: fifty values with a stated chance of moving by more than two errors. Signposts: the 2028 and 2030 editions.</p>
+
+<h2><span class="num">03</span>If it works</h2>
+
+<p class="win nolead">A public, dated forecast of which accepted values are most likely wrong.</p>
+
+<p class="win"><b>A measured prior for AI referees.</b> How far a quoted error bar should be trusted, by kind of quantity.</p>
+
+<p class="win nolead">An exam for research agents that is graded by experiments not yet run.</p>
+
+<h2><span class="num">04</span>How it dies</h2>
+
+<p class="kill"><b>The signal is modest.</b> 35 percent against 22, and it fades when only measurements used in today’s averages are counted.</p>
+
+<p class="kill"><b>The database is today’s listing.</b> It shows which old measurements are still listed, not what the data book believed in 2000. Hindsight leaks in.</p>
+
+<p class="kill"><b>Many listed measurements are earlier results from the same experiment as a later one.</b> They are not independent.</p>
+
+<p class="kill"><b>Properties measured again after 2000 may have been re-measured because they looked wrong.</b> That inflates the share that moved.</p>
+
+<p class="kill"><b>The forward test is slow.</b> The first grade arrives with the 2028 edition.</p>
+
+<p class="kill"><b>Heavy tails in error bars are well documented.</b> If the watch list adds nothing beyond that, this is a replication.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that a backtested score can pick out the particle-property values most likely to move by more than twice their error is a conjecture: one feature was tested once and a second failed. It is claim <span class="mono">I72-C</span> in the public ledger. That no dated watch list of this kind exists is claim <span class="mono">I72-N</span>, true only to our knowledge. <b>The first person to confirm or refute either gets named credit in the next version.</b>
+</div>
+
+<h2><span class="num">05</span>What lost this hour</h2>
+
+<p class="note">Five candidates were sketched and all five were searched; three were about AI and research. Nothing cleared the bar. The others were dropped as follows.</p>
+
+<p class="lost"><b>Does a long-running agent grade its own work more kindly as the run goes on.</b> Taken: a 2026 preprint, seen as an excerpt, reports an agent loop that called its own change an improvement in all 54 cycles <button class="cite" data-c="agentloops2026">agent loops ’26</button>.</p>
+
+<p class="lost"><b>The next-measurement exam for forecasting agents on past data.</b> Folded into the winner; on past data it leaks, as the forecasting paper above warns.</p>
+
+<p class="lost"><b>Do water droplets make hydrogen peroxide, tested in a kitchen.</b> Settled against by glovebox work, seen as an excerpt: the peroxide forms at the solid surface from dissolved oxygen, not at the air surface <button class="cite" data-c="eatoo2024">peroxide myth ’24</button>.</p>
+
+<p class="lost"><b>Does dozing off help ideas, tested at home.</b> A preregistered replication, seen in a press excerpt, already exists and credits a deeper sleep stage <button class="cite" data-c="n2insight2025">sleep and insight ’25</button>.</p>
+
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 72 of the 72-hour idea sprint, in ai for research; calibration; particle physics, proposed Sunday 20 December 2026, 10:00 PT. This page is a working draft produced by an AI system inside one hour. The idea is a proposal with one first look, run once by the AI drafter and checked by nobody; it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 3, novelty 3, data speed 5, solo fit 5; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I72-E</span> in the ledger, and the author has not signed them. Upside 3: a calibration, and a forecast whose first tested signal is modest. Novelty 3: the heavy-tail half is known; two searches found no dated watch list. Data speed 5: tested within the hour. Solo fit 5: one file and a laptop. Total 16, below the bar because upside is 3.</p><p>Nothing but time. The data are free under a CC BY 4.0 licence. Not priced.</p></div></details>
+
+<p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
+<!--/slot:body-->
+<!--slot:head_extra-->
+
+  /* MODERN-LOOK:START (written by tools/build_ideas.py; edit MODERN_CSS there) */
+  :root{--paper:#f6f7f9;--ink:#0d1117;--ink2:#5b6472;--card:#ffffff;--line:rgba(13,17,23,.09);
+        --accent:#4f46e5;--accent-soft:#eef0ff;--teal:#4f46e5;--teal-soft:#eef0ff;--teal-glow:rgba(79,70,229,.28);
+        --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+        --serif:var(--display)}
+  body::after{display:none}
+  body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  header{background-color:#0d1117;color:#fff;border-bottom:none;padding:26px 0 46px;
+         background-image:radial-gradient(900px 380px at 88% -12%,rgba(99,102,241,.50),transparent 60%),radial-gradient(700px 340px at -5% 115%,rgba(20,184,166,.26),transparent 60%)}
+  .eyebrow{color:rgba(255,255,255,.60);letter-spacing:.12em;font-size:11.5px}
+  .eyebrow b{color:#a5b4fc}
+  h1{font-family:var(--display);font-weight:800;letter-spacing:-.032em;line-height:1.04;font-size:clamp(30px,5.6vw,54px);margin:.75em 0 .38em;color:#fff;text-wrap:balance}
+  .byline{font-family:var(--display);font-style:normal;color:rgba(255,255,255,.74);font-size:15px}
+  .byline-updated,.byline-status{color:rgba(255,255,255,.50)}
+  header .btn{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-family:var(--display);font-weight:600;font-size:13.5px;padding:8px 15px;box-shadow:none}
+  header .btn.primary,header .btn.primary:hover{background:#fff;color:#0d1117;border-color:#fff;box-shadow:none}
+  .provenance{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px}
+  .provenance .pv-item{color:#fff;border-right-color:rgba(255,255,255,.12)}
+  .provenance .pv-k{color:rgba(255,255,255,.52)}
+  .provenance a.pv-item .pv-v{color:#a5b4fc}
+  .provenance a.pv-item:hover{background:rgba(255,255,255,.07)}
+  .lineage-strip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
+  .lineage-strip b{color:#fff}.lineage-strip a{color:#a5b4fc}
+  h2{font-family:var(--display);font-weight:750;font-size:29px;letter-spacing:-.022em;line-height:1.15;margin:58px 0 8px}
+  h2 .num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 9px;margin-right:12px;vertical-align:6px}
+  h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.015em;line-height:1.25;margin:36px 0 4px}
+  .abstract{font-family:var(--display);font-size:17px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 34px rgba(13,17,23,.06);max-width:none}
+  .abstract b{color:var(--ink)}
+  .abstract b:first-child{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .kicker{letter-spacing:.1em}
+  .kicker.teal{color:var(--accent)}
+  .punch{font-family:var(--display);font-style:normal;font-weight:700;font-size:21px;line-height:1.3;letter-spacing:-.015em;border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0 22px;max-width:46ch}
+  .openclaim,.forecast,.reported{border-radius:14px;border-width:1px;border-left-width:4px}
+  .cite{border-radius:999px;border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+  .popcard{border-radius:12px;border-left-width:3px;box-shadow:0 6px 22px rgba(13,17,23,.06)}
+  .popcard.citecard{border-left-color:var(--accent)}
+  .howto{border:1px solid var(--line);border-radius:14px}
+  .av-card{border-radius:16px;border:1px solid var(--line);border-top:1px solid var(--line);box-shadow:0 6px 24px rgba(13,17,23,.05)}
+  .av-card.t-open,.av-card.t-est,.av-card.t-forecast,.av-card.t-reported{border-top-color:var(--line)}
+  .av-card .av-name{font-family:var(--display);font-weight:700;letter-spacing:-.012em}
+  .s-chip{border-radius:999px}
+  .console{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  button#run{border-radius:999px;background:var(--accent)}
+  .tally{border-top:1px solid var(--line)}
+  .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
+  .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
+  footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
+  /* MODERN-LOOK:END */
+
+  .kicker:first-child{margin-top:34px}
+  .kicker + .punch{font-size:clamp(28px,4.8vw,42px);font-weight:800;letter-spacing:-.032em;line-height:1.08;border-left:none;padding:0;margin:10px 0 18px;max-width:20ch;text-wrap:balance}
+  .scores{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 26px;max-width:none}
+  .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+  .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
+  .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
+  h2 + .punch{margin-top:12px}
+  @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
+<!--/slot:head_extra-->
+<!--slot:cites-->
+<!-- GENERATED by tools/build_ideas.py from ideas/idea-072.json. Edit the JSON, not this file. -->
+<script type="application/json" id="cites-data">
+{
+ "pdgdb2026": {
+  "who": "Particle Data Group, 2026 edition (package fetched 20 December 2026)",
+  "what": "The database file shipped inside the group’s own Python package: every listed measurement of each particle property with its value, error bars, reference year, technique code and whether today’s average uses it. The drafter’s script read 26,478 measurements with error bars in 8,932 properties. Read by a script; no person opened it.",
+  "src": "Python package pdg, version 2026.0, from the Python Package Index; file pdg.sqlite; licence CC BY 4.0; pdg.lbl.gov/api"
+ },
+ "notnormal2016": {
+  "who": "Not Normal: the uncertainties of scientific measurements (preprint, 2016)",
+  "what": "A study of about 41,000 measurements of 3,200 quantities from medicine, nuclear and particle physics and interlaboratory comparisons. It compares every pair of measurements of the same quantity and finds the error-normalised differences consistent with heavy-tailed Student-t distributions, often almost Cauchy, far from normal. In the part read, it compares pairs, not new measurements against earlier averages, and does not rank which quantities will shift.",
+  "src": "arXiv:1612.00778"
+ },
+ "paleka2025": {
+  "who": "Paleka, Goel, Geiping and Tramèr (2025)",
+  "what": "An argument that evaluations of language-model forecasters are easily flawed: backtests on past questions leak the answers through the model’s training, through search tools and through the question set itself. It recommends questions that can be verified at evaluation time, strict retrieval and live evaluation.",
+  "src": "‘Pitfalls in Evaluating Language Model Forecasters’, arXiv:2506.00723"
+ },
+ "agentloops2026": {
+  "who": "Park and Choi (2026)",
+  "what": "A preliminary study of self-evaluation bias in long-running autonomous agent loops: the agent claimed its change was an improvement in all 54 cycles. Seen only as search-engine excerpts.",
+  "src": "‘When Do Agent Loops Mistake Stagnation for Progress?’, arXiv:2607.25152"
+ },
+ "eatoo2024": {
+  "who": "Eatoo and Mishra (2024)",
+  "what": "Experiments, some in a glovebox, reporting that hydrogen peroxide in water droplets comes mainly from the reduction of dissolved oxygen at the solid–water interface, not from the air–water interface. Seen only as search-engine excerpts.",
+  "src": "Chemical Science 15 (2024), doi:10.1039/d3sc06534k"
+ },
+ "n2insight2025": {
+  "who": "A news report of a 2025 preregistered replication (News-Medical, 30 June 2025)",
+  "what": "A report that a preregistered conceptual replication of the 2021 sleep-onset study found insight in 85.7 percent of a deeper-sleep group, 63.6 percent of a light-sleep group and 55.5 percent of those who stayed awake. Seen only as a search-engine excerpt of a press report; the paper itself was not found.",
+  "src": "news-medical.net, 30 June 2025, ‘N2 deep sleep powers your next aha moment, study reveals’"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Idea 72 of Dossier Ideas-001, on its own page. It is a living page: it stays open, can be amended, and carries no DOI. The list of every idea, with the console that recomputes each score total, is <a href="index.html">the front page</a>, which is Chapter 1. How each source was read, and what has not been reviewed, is on the <a href="dossier.html">audit trail</a>. All chapters are listed <a href="lineage.html">here</a>.
+  <br><br><a href="idea-071.html">← Idea 71</a> &nbsp;·&nbsp; <a href="lineage.html">All ideas</a>
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71 and 72 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried.</span>
+</footer>
+
+<!--/slot:foot-->

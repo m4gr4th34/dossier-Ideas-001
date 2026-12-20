@@ -1,0 +1,234 @@
+{
+ "n": 72,
+ "name": "The watch list: which numbers in the particle data book will move next?",
+ "field": "AI for research; calibration; particle physics",
+ "slot": "Sunday 20 December 2026, 10:00 PT",
+ "scores": {
+  "upside": 3,
+  "novelty": 3,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet, tested once: an AI referee that takes an error bar at face value is expected to be overconfident, and the correction can be measured. The Particle Data Group ships every listed measurement of every particle property in one database file. In a first look run once by the AI drafter, a new measurement landed more than two combined errors from the average of the earlier ones 18 percent of the time; a normal distribution allows 4.6 percent. Properties whose early measurements disagreed with each other went on to move 1.6 times as often as the rest. A second guess failed: single-method properties did not move more. We conjecture that a backtested score on today’s values, published with a date as a watch list, is expected to pick out the values most likely to move, and to give research agents a real-outcome prior for how far to trust a quoted error.",
+ "summary": "In a first look run once by the AI drafter on the Particle Data Group’s own database [[pdgdb2026]], 18.1 percent of 9,779 new measurements sat more than two combined errors from the average of the earlier ones, and properties in tension before 2001 moved 1.6 times as often as the rest; a guess about single-method properties failed; nobody has checked it. That scientific error bars have heavy tails is known from an all-pairs study [[notnormal2016]]. We conjecture that a dated, backtested watch list of today’s values is expected to pick out those most likely to move.",
+ "pitch": [
+  "Every physicist knows quoted errors are optimistic. Few can say by how much, for which numbers.",
+  "The particle data book can. Its database lists 26,478 dated measurements with error bars across 8,932 properties. Each new measurement is an experiment grading the average that came before it.",
+  "The grade, in a first look: 18 percent of new measurements miss the earlier average by more than two combined errors, 9 percent by more than three. A normal distribution gives 4.6 and 0.27 percent. That is with the data book’s own error inflation already applied.",
+  "Some of it is predictable. Take the values as they stood at the end of 2000 and compare with what was measured afterwards: 27 percent moved by more than two errors. Where the early measurements already disagreed, 35 percent moved; where they agreed, 22 percent.",
+  "So build the score properly, backtest it at several cut years, and publish today’s list with a date: the fifty values most likely to move. It can fail in public."
+ ],
+ "pitch_punch": "Nearly one new particle measurement in five misses the earlier average by more than two errors. Which values will move is partly predictable. Publish the list, dated, and let the next data book grade it.",
+ "why_now": [
+  "The data are one file. The Particle Data Group’s Python package ships a database of its 2026 edition with every listed measurement, its error, its year and its technique code [[pdgdb2026]].",
+  "The first look, run once by the AI drafter with four predictions written first. Met: 18.1 percent of 9,779 new measurements beyond two combined errors (pass mark 10); 9.0 percent beyond three (pass mark 3). Met: properties in tension before 2001 moved 1.60 times as often as the rest (pass mark 1.5; 95 percent interval 1.22 to 2.12). Not met: properties measured with a single technique code moved less often, not more (ratio 0.72, pass mark 1.3).",
+  "The tension signal is not robust everywhere. It is 1.71 at a 2010 cut, 1.31 at a 1990 cut, and 1.16 when only the measurements used in today’s averages are counted.",
+  "The heavy tails are not new. A 2016 study of about 41,000 measurements of 3,200 quantities compared every pair of measurements of the same quantity and found differences consistent with heavy-tailed Student-t distributions, far from normal [[notnormal2016]]. In the part of it that was read, nothing ranks which quantities will shift.",
+  "For AI the clean version is forward only. A 2025 paper on evaluating language-model forecasters warns that backtests leak: models and search tools know the future of old questions [[paleka2025]]. A dated list graded by later editions avoids that."
+ ],
+ "why_punch": "The whole listed measurement history of particle physics now ships as one database file. One hour was enough for a first grade of its error bars.",
+ "experiment": [
+  "Day 0, done once by the AI drafter and unchecked: the two tests above. Three predictions met, one not.",
+  "Days 1 to 4: build the score. Candidate signals, each with a prediction written first: tension among existing measurements, how few there are, how old, how large the last jump in precision was, whether one experiment dominates the average.",
+  "Days 5 to 8: backtest at cut years 1990, 2000 and 2010 on properties held out from the fitting. Pass mark: the top tenth of the list moves at least twice as often as the rest at every cut.",
+  "Days 9 to 11: the calibration table for research agents: how wide a quoted error really is, by kind of quantity and number of measurements. Then ask a model for intervals with and without the table and score both on held-out measurements.",
+  "Days 12 to 14: publish the 2026 watch list, dated: fifty values with a stated chance of moving by more than two errors. Signposts: the 2028 and 2030 editions."
+ ],
+ "exp_punch": "Build the score, backtest it at three cut years on held-out properties, then publish the fifty values most likely to move, dated. Pass mark: the top tenth moves twice as often as the rest.",
+ "breakthrough": [
+  "A public, dated forecast of which accepted values are most likely wrong.",
+  "A measured prior for AI referees: how far a quoted error bar should be trusted, by kind of quantity.",
+  "An exam for research agents that is graded by experiments not yet run."
+ ],
+ "risks": [
+  "The signal is modest: 35 percent against 22, and it fades when only measurements used in today’s averages are counted.",
+  "The database is today’s listing. It shows which old measurements are still listed, not what the data book believed in 2000. Hindsight leaks in.",
+  "Many listed measurements are earlier results from the same experiment as a later one. They are not independent.",
+  "Properties measured again after 2000 may have been re-measured because they looked wrong. That inflates the share that moved.",
+  "The forward test is slow: the first grade arrives with the 2028 edition.",
+  "Heavy tails in error bars are well documented. If the watch list adds nothing beyond that, this is a replication."
+ ],
+ "open": "that a backtested score can pick out the particle-property values most likely to move by more than twice their error is a conjecture: one feature was tested once and a second failed. It is claim <span class=\"mono\">I72-C</span> in the public ledger. That no dated watch list of this kind exists is claim <span class=\"mono\">I72-N</span>, true only to our knowledge. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: on held-out properties the top of the list moves no more often than the rest once the well-known tension signal is taken out, and the list says nothing a scale factor does not.",
+ "rejected": [
+  "Five candidates were sketched and all five were searched; three were about AI and research. Nothing cleared the bar. The others were dropped as follows.",
+  "Does a long-running agent grade its own work more kindly as the run goes on. Taken: a 2026 preprint, seen as an excerpt, reports an agent loop that called its own change an improvement in all 54 cycles [[agentloops2026]].",
+  "The next-measurement exam for forecasting agents on past data. Folded into the winner; on past data it leaks, as the forecasting paper above warns.",
+  "Do water droplets make hydrogen peroxide, tested in a kitchen. Settled against by glovebox work, seen as an excerpt: the peroxide forms at the solid surface from dissolved oxygen, not at the air surface [[eatoo2024]].",
+  "Does dozing off help ideas, tested at home. A preregistered replication, seen in a press excerpt, already exists and credits a deeper sleep stage [[n2insight2025]]."
+ ],
+ "score_note": "Upside 3: a calibration, and a forecast whose first tested signal is modest. Novelty 3: the heavy-tail half is known; two searches found no dated watch list. Data speed 5: tested within the hour. Solo fit 5: one file and a laptop. Total 16, below the bar because upside is 3.",
+ "cost": "Nothing but time. The data are free under a CC BY 4.0 licence. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 72: 18.1 percent is about four times the 4.55 percent a normal distribution gives",
+   "expr": "18.1 / 4.55",
+   "lo": 3.9,
+   "hi": 4.0
+  },
+  {
+   "label": "Idea 72: 143 of 527 properties moved, 27.1 percent",
+   "expr": "143 / 527",
+   "lo": 0.271,
+   "hi": 0.272
+  },
+  {
+   "label": "Idea 72: 75 of 215 is 34.9 percent",
+   "expr": "75 / 215",
+   "lo": 0.348,
+   "hi": 0.349
+  },
+  {
+   "label": "Idea 72: 68 of 312 is 21.8 percent",
+   "expr": "68 / 312",
+   "lo": 0.217,
+   "hi": 0.218
+  },
+  {
+   "label": "Idea 72: the ratio of those two shares is 1.60",
+   "expr": "(75 / 215) / (68 / 312)",
+   "lo": 1.6,
+   "hi": 1.61
+  },
+  {
+   "label": "Idea 72: single-technique ratio, 9 of 45 against 123 of 443, is 0.72",
+   "expr": "(9 / 45) / (123 / 443)",
+   "lo": 0.72,
+   "hi": 0.73
+  }
+ ],
+ "card_cites": [
+  "pdgdb2026",
+  "notnormal2016"
+ ],
+ "tried": "Two tests with four predictions written down first were run once by the AI drafter on the Particle Data Group’s 2026 database. Three were met: 18.1 percent of new measurements sat more than two combined errors from the earlier average, 9.0 percent more than three, and properties in tension before 2001 moved 1.6 times as often as the rest. One was not: single-technique properties did not move more often. Nobody has checked it.",
+ "cites": {
+  "pdgdb2026": {
+   "chip": "PDG database ’26",
+   "who": "Particle Data Group, 2026 edition (package fetched 20 December 2026)",
+   "what": "The database file shipped inside the group’s own Python package: every listed measurement of each particle property with its value, error bars, reference year, technique code and whether today’s average uses it. The drafter’s script read 26,478 measurements with error bars in 8,932 properties. Read by a script; no person opened it.",
+   "src": "Python package pdg, version 2026.0, from the Python Package Index; file pdg.sqlite; licence CC BY 4.0; pdg.lbl.gov/api",
+   "kind": "repo",
+   "read": "page"
+  },
+  "notnormal2016": {
+   "chip": "Not Normal ’16",
+   "who": "Not Normal: the uncertainties of scientific measurements (preprint, 2016)",
+   "what": "A study of about 41,000 measurements of 3,200 quantities from medicine, nuclear and particle physics and interlaboratory comparisons. It compares every pair of measurements of the same quantity and finds the error-normalised differences consistent with heavy-tailed Student-t distributions, often almost Cauchy, far from normal. In the part read, it compares pairs, not new measurements against earlier averages, and does not rank which quantities will shift.",
+   "src": "arXiv:1612.00778",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "paleka2025": {
+   "chip": "forecaster pitfalls ’25",
+   "who": "Paleka, Goel, Geiping and Tramèr (2025)",
+   "what": "An argument that evaluations of language-model forecasters are easily flawed: backtests on past questions leak the answers through the model’s training, through search tools and through the question set itself. It recommends questions that can be verified at evaluation time, strict retrieval and live evaluation.",
+   "src": "‘Pitfalls in Evaluating Language Model Forecasters’, arXiv:2506.00723",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "agentloops2026": {
+   "chip": "agent loops ’26",
+   "who": "Park and Choi (2026)",
+   "what": "A preliminary study of self-evaluation bias in long-running autonomous agent loops: the agent claimed its change was an improvement in all 54 cycles. Seen only as search-engine excerpts.",
+   "src": "‘When Do Agent Loops Mistake Stagnation for Progress?’, arXiv:2607.25152",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "eatoo2024": {
+   "chip": "peroxide myth ’24",
+   "who": "Eatoo and Mishra (2024)",
+   "what": "Experiments, some in a glovebox, reporting that hydrogen peroxide in water droplets comes mainly from the reduction of dissolved oxygen at the solid–water interface, not from the air–water interface. Seen only as search-engine excerpts.",
+   "src": "Chemical Science 15 (2024), doi:10.1039/d3sc06534k",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "n2insight2025": {
+   "chip": "sleep and insight ’25",
+   "who": "A news report of a 2025 preregistered replication (News-Medical, 30 June 2025)",
+   "what": "A report that a preregistered conceptual replication of the 2021 sleep-onset study found insight in 85.7 percent of a deeper-sleep group, 63.6 percent of a light-sleep group and 55.5 percent of those who stayed awake. Seen only as a search-engine excerpt of a press report; the paper itself was not found.",
+   "src": "news-medical.net, 30 June 2025, ‘N2 deep sleep powers your next aha moment, study reveals’",
+   "kind": "press",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I72-C",
+   "Idea 72 conjecture: a backtested score can pick out the particle-property values most likely to move by more than twice their error, and gives research agents a real-outcome prior for trusting error bars",
+   "EST",
+   "one feature tested once by the AI drafter (I72-D2), a second failed; proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I72-N",
+   "No dated, backtested watch list of particle-property values was found; the heavy tails of error bars are known",
+   "NOVEL",
+   "two web searches by an AI reader on 20 December 2026; not a systematic review",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I72-E",
+   "Idea 72 scores: upside 3, novelty 3, data speed 5, solo fit 5; total 16, below the sprint's bar on upside",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I72-D1",
+   "Next-measurement test, PDG 2026 database, 9,779 new measurements in 2,000 properties, each against the scaled average of at least 3 earlier ones: 18.1 percent beyond 2 combined errors (prediction of at least 10 met), 9.0 percent beyond 3 (prediction of at least 3 met), 3.1 percent beyond 5",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-072-watch-list-test.py, printed output beside it), with the predictions written in the script before any result was computed; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I72-D2",
+   "Watch-list test, cut year 2000, 527 properties: 143 moved by more than 2 combined errors (27.1 percent); in tension before the cut 75 of 215 against 68 of 312, ratio 1.60, interval 1.22 to 2.12 (prediction of at least 1.5 met); one technique code 9 of 45 against 123 of 443, ratio 0.72 (prediction of at least 1.3 NOT met)",
+   "EST",
+   "same script and run; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I72-D3",
+   "Secondary runs, no pass marks: tension ratio 1.31 at a 1990 cut and 1.71 at a 2010 cut; with only measurements used in today's averages, 14.8 percent beyond 2 errors and a tension ratio of 1.16",
+   "EST",
+   "same script and run; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I72-X1",
+   "Assumptions: listed measurements can be treated as independent; today's listing stands in for what was known at each cut year; the reference year dates the measurement",
+   "EST",
+   "none; drafter's assumptions, each known to be only partly true",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I72-N1",
+   "Sums only: 18.1 / 4.55 is 3.98; 143 / 527 is 0.271; 75 / 215 is 0.349; 68 / 312 is 0.218; their ratio is 1.60; (9 / 45) / (123 / 443) is 0.72",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I72-S1",
+   "The Particle Data Group's 2026 database lists each measurement with value, error, year and technique (Python package pdg 2026.0)",
+   "REPORTED",
+   "package file read once by the drafter's script; no person opened it",
+   "REPORTED"
+  ],
+  [
+   "I72-S2",
+   "Error-normalised differences between measurements have heavy tails (arXiv:1612.00778); backtests of language-model forecasters leak (arXiv:2506.00723)",
+   "CITE",
+   "arXiv pages fetched once by an automated reader (stored copies, abstract and part of the body); no person opened them",
+   "VERIFIED"
+  ],
+  [
+   "I72-S3",
+   "Self-evaluation bias in long-running agent loops (arXiv:2607.25152); peroxide in droplets from the solid surface (doi:10.1039/d3sc06534k); a preregistered sleep-and-insight replication (press report)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

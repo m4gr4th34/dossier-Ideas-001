@@ -4,7 +4,7 @@ An Open Dossier · **Ideas-001**
 
 *Irfan Ali-Khan — Independent Researcher*
 
-**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70 and 71 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
+**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71 and 72 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
 
 ## Avenues
 
@@ -53,6 +53,7 @@ An Open Dossier · **Ideas-001**
 | Idea 66 · Evolve the protocol | Let a language model evolve quantum key distribution protocols as programs, scored by a solver whose every answer is a guaranteed lower bound. The scorer can be pessimistic; it cannot be fooled upward. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | winick2018 |
 | Idea 67 · The floor is rising | A data centre runs all night. So the quietest hour of the year in a grid region is where its power shows up undiluted. Read the rise of that floor, region by region, from public hourly data. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | eiava2026 |
 | Idea 68 · Half is not the limit | A Bell measurement with beam splitters works half the time; spare photons raise that. A 2018 optimiser stalled at six photons and lost to a hand-built scheme. Search over schemes written as programs instead. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | olivo2018 |
+| Idea 72 · The watch list | Nearly one new particle measurement in five misses the earlier average by more than two errors. Which values will move is partly predictable. Publish the list, dated, and let the next data book grade it. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | pdgdb2026, notnormal2016 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | A currency rule is a claim about how people will behave. People can be asked. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half | The literature records what worked. The corridor remembers what did not. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -305,8 +306,15 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 71: 498 open rows of 1,222 is 40.8 percent
 - [PASS] Idea 71: 219 open rows of 288 in one dossier is 76 percent
 - [PASS] Idea 71: 4 in 30 of 498 open rows is about 66
+- [PASS] Idea 72 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 72: 18.1 percent is about four times the 4.55 percent a normal distribution gives
+- [PASS] Idea 72: 143 of 527 properties moved, 27.1 percent
+- [PASS] Idea 72: 75 of 215 is 34.9 percent
+- [PASS] Idea 72: 68 of 312 is 21.8 percent
+- [PASS] Idea 72: the ratio of those two shares is 1.60
+- [PASS] Idea 72: single-technique ratio, 9 of 45 against 123 of 443, is 0.72
 
-**TOTAL: 219 checks · 219 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 226 checks · 226 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -316,7 +324,7 @@ The earlier dossiers in this series were desk research: surveys, error budgets a
 
 So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.
 
-The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70 and 71 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
+The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71 and 72 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
 
 *An idea without a first measurement does not make the list.*
 
@@ -332,9 +340,9 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 71 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 72 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
-> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70 and 71 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
+> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71 and 72 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -1046,6 +1054,16 @@ Fifteen earlier dossiers hold 1,222 claims; 498 are still open. About one open c
 
 In a first look run once by the AI drafter on the claim ledgers of the author’s 15 earlier public dossiers [the earlier dossiers’ ledgers], 498 of 1,222 rows carry an open status; of 30 open rows read by the drafter, 4 could be tested within an hour on public data, fewer than predicted; nobody has checked it. Automated testing of stated hypotheses against data already exists as a method [POPPER ’25]. We conjecture that a sweep of the testable rows is expected to turn several dozen open claims into tested ones.
 
+### Idea 72 — The watch list: which numbers in the particle data book will move next?
+
+Nearly one new particle measurement in five misses the earlier average by more than two errors. Which values will move is partly predictable. Publish the list, dated, and let the next data book grade it.
+
+`16 of 20 · below the bar on upside · untested: claims I72-C, I72-N, I72-E · chapter idea-072.html`
+
+**The case in one paragraph, with sources**
+
+In a first look run once by the AI drafter on the Particle Data Group’s own database [PDG database ’26], 18.1 percent of 9,779 new measurements sat more than two combined errors from the average of the earlier ones, and properties in tension before 2001 moved 1.6 times as often as the rest; a guess about single-method properties failed; nobody has checked it. That scientific error bars have heavy tails is known from an all-pairs study [Not Normal ’16]. We conjecture that a dated, backtested watch list of today’s values is expected to pick out those most likely to move.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -1415,3 +1433,7 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **the earlier dossiers’ ledgers** — Fifteen public dossier repositories by the same author (fetched 20 December 2026). The claim ledgers of the author’s earlier dossiers, one file per repository, each row carrying a claim, a type and a status. The drafter’s script read 1,222 rows with a status and counted 498 as open. Read by a script; no person opened them for this count. *github.com/m4gr4th34, fifteen dossier repositories, file claim_ledger.csv in each, latest commits on 20 December 2026*
 
 - **POPPER ’25** — Huang, Jin, Li, Li, Candès and Leskovec (2025). An agentic framework that validates free-form hypotheses by designing and running a sequence of falsification experiments with control of the false-positive rate, demonstrated in six domains. Seen only as search-engine excerpts. *‘Automated Hypothesis Validation with Agentic Sequential Falsifications’, arXiv:2502.09858*
+
+- **PDG database ’26** — Particle Data Group, 2026 edition (package fetched 20 December 2026). The database file shipped inside the group’s own Python package: every listed measurement of each particle property with its value, error bars, reference year, technique code and whether today’s average uses it. The drafter’s script read 26,478 measurements with error bars in 8,932 properties. Read by a script; no person opened it. *Python package pdg, version 2026.0, from the Python Package Index; file pdg.sqlite; licence CC BY 4.0; pdg.lbl.gov/api*
+
+- **Not Normal ’16** — Not Normal: the uncertainties of scientific measurements (preprint, 2016). A study of about 41,000 measurements of 3,200 quantities from medicine, nuclear and particle physics and interlaboratory comparisons. It compares every pair of measurements of the same quantity and finds the error-normalised differences consistent with heavy-tailed Student-t distributions, often almost Cauchy, far from normal. In the part read, it compares pairs, not new measurements against earlier averages, and does not rank which quantities will shift. *arXiv:1612.00778*
