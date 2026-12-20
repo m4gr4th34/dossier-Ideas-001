@@ -429,6 +429,17 @@
    ]
   },
   {
+   "name": "Idea 61 · How often is a pattern wrong? The conjecture ledger inside the integer-sequence encyclopedia",
+   "thesis": "People have signed and dated their guesses in the integer-sequence encyclopedia for decades, and others have signed the proofs and the counterexamples. First look: about one recorded outcome in four is a refutation. Untested conjecture, scored 16 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "oeisopen2026",
+    "oeisdata"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1669,6 +1680,48 @@
     "expr": "10 * 24 * 60",
     "lo": 14400,
     "hi": 14400
+   },
+   {
+    "label": "Idea 61 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20",
+    "expr": "3 + 3 + 5 + 5",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 61: 96 refuted of 424 recorded outcomes is 22.6 percent",
+    "expr": "96 / (328 + 96)",
+    "lo": 0.226,
+    "hi": 0.227
+   },
+   {
+    "label": "Idea 61: 122 outcomes dated 2026 against 33 dated 2025 is a ratio of 3.7",
+    "expr": "122 / 33",
+    "lo": 3.69,
+    "hi": 3.7
+   },
+   {
+    "label": "Idea 61: 424 outcome lines of 6,392 conjecture lines is 6.6 percent",
+    "expr": "(328 + 96) / 6392",
+    "lo": 0.066,
+    "hi": 0.067
+   },
+   {
+    "label": "Idea 61: refuted share in comments, 87 of 289, is 30.1 percent",
+    "expr": "87 / 289",
+    "lo": 0.301,
+    "hi": 0.302
+   },
+   {
+    "label": "Idea 61: refuted share in formulas, 7 of 131, is 5.3 percent",
+    "expr": "7 / 131",
+    "lo": 0.053,
+    "hi": 0.054
+   },
+   {
+    "label": "Idea 61: 147 of 492 conjectures settled is about 30 percent",
+    "expr": "147 / 492",
+    "lo": 0.298,
+    "hi": 0.299
    }
   ]
  }

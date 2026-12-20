@@ -1,0 +1,256 @@
+<!--edition
+eyebrow: An Open Dossier · <b>Ideas-001</b> · Idea 61
+title: How often is a pattern wrong? The conjecture ledger inside the integer-sequence encyclopedia
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<div class="kicker teal">IDEA 61 · AI FOR RESEARCH; MATHEMATICS</div>
+
+<p class="punch">People have signed and dated their guesses in the integer-sequence encyclopedia for decades, and others have signed the proofs and the counterexamples. First look: about one recorded outcome in four is a refutation.</p>
+
+<p class="scores"><span class="mono"><b>16</b> of 20</span> <span class="mono"><b>3</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>5</b> solo fit</span> <span class="mono pill no">below the bar on upside</span></p>
+
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> Machines settled 147 of 492 open conjectures this year and the results are being written into the entries. In the first look, 2026 holds 3.7 times as many dated outcomes as 2025.</p><p class="glance g-test"><b>First test</b> Extend the count to the whole encyclopedia and its edit history, then ask a model for a probability on every conjecture settled after its training cut-off and score it against the base rate.</p><p class="glance g-kill"><b>How it dies</b> The edit history shows that false conjectures are mostly deleted, not marked, so the recorded 23 percent says nothing about the true rate.</p></div>
+
+<p class="abstract"><b>The bet · first look run, unchecked.</b> A researcher’s most useful instinct is knowing which patterns will break. There is almost nowhere to measure it. The integer-sequence encyclopedia is an exception. For decades people have looked at the first terms of a sequence, seen a pattern and written ‘Conjecture’ with their name and the date. Later, someone sometimes writes underneath that it was proved, or that it fails at a named term. That is a dated ledger of guesses with outcomes. In a first look run once by the AI drafter, about one recorded outcome in four is a refutation, and outcomes are now arriving several times faster than a year ago. We conjecture that this ledger is expected to work as an exam for AI systems: state a probability for each open conjecture today, and let the record score it. <b>One count with four predictions written down first was run once by the AI drafter on a quarter of the encyclopedia’s public files. All four predictions were met: 96 of 424 recorded outcomes are refutations, and 2026 holds 3.7 times as many dated outcomes as 2025. The sorting patterns are crude; reading 30 lines of each kind, the drafter judged 25 of 30 clearly right. Nobody has checked it.</b> Drafted by an AI system and not yet reviewed by the author.</p>
+
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>Seeing a pattern in the first forty terms is easy. Knowing whether it holds at term forty million is the skill. Nobody has a number for how often people get it wrong.</p><p>The integer-sequence encyclopedia has been collecting that number without meaning to. Contributors sign and date their conjectures. Others sign and date the proof, or the counterexample.</p><p>A first look at a quarter of the files, run once by the AI drafter: 6,392 conjecture lines; 424 with a recorded outcome; 328 proved, 96 refuted. That is 23 percent refuted, 30 percent among comments and 5 percent among formulas.</p><p>The rest, about 5,965 lines in this quarter, have no recorded outcome. They are an exam waiting to be sat: a model states its probability for each one now, sealed, and the record marks it as outcomes arrive.</p></div></details>
+
+<h2><span class="num">01</span>Why now</h2>
+
+<p class="fact"><b>Machines have started settling these conjectures in bulk.</b> A 2026 benchmark took 492 open conjectures from the encyclopedia, formalised by an earlier team, and found that language models with minimal tools settled 147 of them at 50 dollars an attempt, either by proof or by disproof <button class="cite" data-c="oeisopen2026">OEIS Open ’26</button>.</p>
+
+<p class="fact"><b>The outcomes are being written back into the entries.</b> By a post to the sequence fans’ mailing list, seen as an excerpt, an editor has begun recording the machine results on the entries themselves <button class="cite" data-c="seqfan2026">sequence mailing list ’26</button>.</p>
+
+<p class="fact"><b>The first look shows the wave.</b> Of 293 outcome lines with a readable date, 122 are dated 2026 and 33 are dated 2025, the next largest year: 3.7 times as many. An exam whose answers arrive this fast can be scored in weeks.</p>
+
+<p class="fact"><b>The benchmark’s author is cautious about what the conjectures are worth.</b> They are of uncertain significance, one contributor proposed 37 percent of them, and 47 percent of the sequences have no links or references <button class="cite" data-c="oeisopen2026">OEIS Open ’26</button>. For an exam that is an advantage: many items, little prior attention.</p>
+
+<p class="fact"><b>What has not been found, in one search, is the base rate itself.</b> How often a recorded conjecture turned out false, and an exam built from the dated record.</p>
+
+<h2><span class="num">02</span>The first two weeks</h2>
+
+<p class="note">Mostly a plan: only the first look described on this page has been run, once, by the AI drafter. The rest has not been done, and each duration is an expectation.</p>
+
+<p class="step"><b>Day 0, done once by the AI drafter and unchecked.</b> Every fourth directory of the public files, 97,921 sequences in the test set, sorted by fixed patterns written before the test set was read. All four predictions written first were met. Reading 30 lines of each kind, the drafter judged 25 of 30 clearly right.</p>
+
+<p class="step"><b>Days 1 to 3</b> The whole encyclopedia, and its edit history, to find conjectures that were deleted or rewritten instead of marked. Read 200 lines by hand.</p>
+
+<p class="step"><b>Days 4 to 7</b> The exam. For each outcome recorded after a model’s training cut-off, rebuild the entry as it stood before, ask the model for a probability, and score it against two baselines: the base rate alone, and the base rate split into comments and formulas.</p>
+
+<p class="step"><b>Days 8 to 12</b> Sealed probabilities on every open conjecture line, with a published fingerprint. For a subset, compute more terms and look for counterexamples.</p>
+
+<p class="step"><b>Days 13 to 14</b> Publish the ledger, the calibration curves and what failed. Sending any counterexample to the encyclopedia’s editors is the author’s decision.</p>
+
+<h2><span class="num">03</span>If it works</h2>
+
+<p class="win nolead">A measured base rate for ‘the pattern holds’, split by the kind of claim.</p>
+
+<p class="win nolead">An exam of mathematical judgment that marks itself, with new answers every month.</p>
+
+<p class="win nolead">A sealed forecast on thousands of open conjectures, which is expected to show whether a model’s confidence means anything.</p>
+
+<h2><span class="num">04</span>How it dies</h2>
+
+<p class="kill"><b>The record is not neutral.</b> A false conjecture may simply be deleted, and a proved one rewritten as a plain statement. The snapshot shows only what editors chose to keep. The edit history could measure this; it has not been read.</p>
+
+<p class="kill"><b>Settled conjectures are not a fair sample.</b> Counterexamples are cheap to find by computing; proofs are hard. The 23 percent may sit well above or below the rate among all conjectures.</p>
+
+<p class="kill"><b>The sorting is crude.</b> By the drafter’s own reading, 5 lines in 30 of each kind are wrong, unclear or partial; outcomes written without the word ‘conjecture’ are missed entirely.</p>
+
+<p class="kill"><b>Language models have read the encyclopedia.</b> Only outcomes recorded after a model’s cut-off are a fair exam.</p>
+
+<p class="kill"><b>Much of the 2026 wave was produced by language models.</b> An exam built from it partly asks a model to predict what models can prove.</p>
+
+<p class="kill"><b>A line is not a conjecture.</b> One line can hold several, and one conjecture can run over several lines.</p>
+
+<p class="kill nolead">One search cannot show that nobody has counted this.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that the encyclopedia’s dated record of conjectures and outcomes works as an exam of an AI system’s judgment is a conjecture: the count was run once and the exam has not been built. It is claim <span class="mono">I61-C</span> in the public ledger. That no such count or exam exists is claim <span class="mono">I61-N</span>, true only to our knowledge after one search. <b>The first person to confirm or refute either gets named credit in the next version.</b>
+</div>
+
+<h2><span class="num">05</span>What lost this hour</h2>
+
+<p class="note">Five candidates were sketched this hour, four of them about making AI better at research. None reached an upside of 4 and survived the search, so nothing cleared the bar. This one won because it could be tested within the hour on a public record. The others were dropped as follows.</p>
+
+<p class="lost"><b>Language models settling the encyclopedia’s open conjectures.</b> The swing, and taken this year: 147 of 492 settled <button class="cite" data-c="oeisopen2026">OEIS Open ’26</button>.</p>
+
+<p class="lost"><b>Machines that propose new conjectures across sequences.</b> Taken long ago: a 2004 paper lists over a hundred conjectures that came out of editing work with simple programs <button class="cite" data-c="stephan2004">Stephan ’04</button>.</p>
+
+<p class="lost"><b>Tasks no coding agent solves, read as a detector of broken benchmark items.</b> Taken: a 2026 study of 19 agents examines the 12 tasks none of them solved <button class="cite" data-c="swetraj2026">never-solved tasks ’26</button>.</p>
+
+<p class="lost"><b>A wavemeter from a multimode fibre and a webcam.</b> Taken: one resolves steps of 1 picometre with a camera and a neural network <button class="cite" data-c="maswave2023">speckle wavemeter ’23</button>.</p>
+
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 61 of the 72-hour idea sprint, in ai for research; mathematics, proposed Saturday 19 December 2026, 23:00 PT. This page is a working draft produced by an AI system inside one hour. The idea is a proposal with one first look, run once by the AI drafter and checked by nobody; it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 3, novelty 3, data speed 5, solo fit 5; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I61-E</span> in the ledger, and the author has not signed them. Upside 3: a base rate and an exam; not a discovery. Novelty 3: no such count or exam was found in one search, and 3 is the most one search can support. Data speed 5: tested within the hour. Solo fit 5: a public repository and a laptop. Total 16, below the bar because the upside is under 4.</p><p>Nothing for the count. The exam costs model usage; not priced.</p></div></details>
+
+<p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
+<!--/slot:body-->
+<!--slot:head_extra-->
+
+  /* MODERN-LOOK:START (written by tools/build_ideas.py; edit MODERN_CSS there) */
+  :root{--paper:#f6f7f9;--ink:#0d1117;--ink2:#5b6472;--card:#ffffff;--line:rgba(13,17,23,.09);
+        --accent:#4f46e5;--accent-soft:#eef0ff;--teal:#4f46e5;--teal-soft:#eef0ff;--teal-glow:rgba(79,70,229,.28);
+        --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+        --serif:var(--display)}
+  body::after{display:none}
+  body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  header{background-color:#0d1117;color:#fff;border-bottom:none;padding:26px 0 46px;
+         background-image:radial-gradient(900px 380px at 88% -12%,rgba(99,102,241,.50),transparent 60%),radial-gradient(700px 340px at -5% 115%,rgba(20,184,166,.26),transparent 60%)}
+  .eyebrow{color:rgba(255,255,255,.60);letter-spacing:.12em;font-size:11.5px}
+  .eyebrow b{color:#a5b4fc}
+  h1{font-family:var(--display);font-weight:800;letter-spacing:-.032em;line-height:1.04;font-size:clamp(30px,5.6vw,54px);margin:.75em 0 .38em;color:#fff;text-wrap:balance}
+  .byline{font-family:var(--display);font-style:normal;color:rgba(255,255,255,.74);font-size:15px}
+  .byline-updated,.byline-status{color:rgba(255,255,255,.50)}
+  header .btn{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-family:var(--display);font-weight:600;font-size:13.5px;padding:8px 15px;box-shadow:none}
+  header .btn.primary,header .btn.primary:hover{background:#fff;color:#0d1117;border-color:#fff;box-shadow:none}
+  .provenance{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px}
+  .provenance .pv-item{color:#fff;border-right-color:rgba(255,255,255,.12)}
+  .provenance .pv-k{color:rgba(255,255,255,.52)}
+  .provenance a.pv-item .pv-v{color:#a5b4fc}
+  .provenance a.pv-item:hover{background:rgba(255,255,255,.07)}
+  .lineage-strip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
+  .lineage-strip b{color:#fff}.lineage-strip a{color:#a5b4fc}
+  h2{font-family:var(--display);font-weight:750;font-size:29px;letter-spacing:-.022em;line-height:1.15;margin:58px 0 8px}
+  h2 .num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 9px;margin-right:12px;vertical-align:6px}
+  h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.015em;line-height:1.25;margin:36px 0 4px}
+  .abstract{font-family:var(--display);font-size:17px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 34px rgba(13,17,23,.06);max-width:none}
+  .abstract b{color:var(--ink)}
+  .abstract b:first-child{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .kicker{letter-spacing:.1em}
+  .kicker.teal{color:var(--accent)}
+  .punch{font-family:var(--display);font-style:normal;font-weight:700;font-size:21px;line-height:1.3;letter-spacing:-.015em;border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0 22px;max-width:46ch}
+  .openclaim,.forecast,.reported{border-radius:14px;border-width:1px;border-left-width:4px}
+  .cite{border-radius:999px;border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+  .popcard{border-radius:12px;border-left-width:3px;box-shadow:0 6px 22px rgba(13,17,23,.06)}
+  .popcard.citecard{border-left-color:var(--accent)}
+  .howto{border:1px solid var(--line);border-radius:14px}
+  .av-card{border-radius:16px;border:1px solid var(--line);border-top:1px solid var(--line);box-shadow:0 6px 24px rgba(13,17,23,.05)}
+  .av-card.t-open,.av-card.t-est,.av-card.t-forecast,.av-card.t-reported{border-top-color:var(--line)}
+  .av-card .av-name{font-family:var(--display);font-weight:700;letter-spacing:-.012em}
+  .s-chip{border-radius:999px}
+  .console{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  button#run{border-radius:999px;background:var(--accent)}
+  .tally{border-top:1px solid var(--line)}
+  .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
+  .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
+  footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
+  /* MODERN-LOOK:END */
+
+  .kicker:first-child{margin-top:34px}
+  .kicker + .punch{font-size:clamp(28px,4.8vw,42px);font-weight:800;letter-spacing:-.032em;line-height:1.08;border-left:none;padding:0;margin:10px 0 18px;max-width:20ch;text-wrap:balance}
+  .scores{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 26px;max-width:none}
+  .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+  .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
+  .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
+  h2 + .punch{margin-top:12px}
+  @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
+<!--/slot:head_extra-->
+<!--slot:cites-->
+<!-- GENERATED by tools/build_ideas.py from ideas/idea-061.json. Edit the JSON, not this file. -->
+<script type="application/json" id="cites-data">
+{
+ "oeisopen2026": {
+  "who": "Adamczewski (2026)",
+  "what": "A benchmark of 492 open conjectures about integer sequences from the OEIS, formalised in Lean by an earlier team; a model must prove a conjecture or its negation. With a cap of 50 dollars per attempt and minimal tools, the best model settled 147 of 492, about 30 percent; on a random subset of 100 with a cap of 200 dollars the best reached about 44 percent. Access to 476,000 arXiv papers and a more elaborate agent loop did not help. The author says the conjectures are of uncertain significance: one contributor proposed 37 percent of them and 47 percent of the sequences have no links or references.",
+  "src": "‘OEIS Open: How many conjectures can language models turn into theorems?’, arXiv:2608.11941 (2026)"
+ },
+ "oeisdata": {
+  "who": "The OEIS data repository (commit of 19 December 2026)",
+  "what": "The public repository of the encyclopedia’s entries, one text file per sequence, with comments, formulas and signed, dated notes. Every fourth directory was read by the drafter’s script: 100,921 sequences, of which 97,921 form the test set. Read by a script; no person opened it.",
+  "src": "oeis/oeisdata, GitHub, commit 8946454"
+ },
+ "seqfan2026": {
+  "who": "A post to the sequence fans’ mailing list (August 2026)",
+  "what": "The benchmark’s author tells the list that an OEIS editor has begun recording some of the machine results on the entries, and that each settled conjecture is listed as proved or disproved beside its Lean proof. A mailing-list post. Seen only as search-engine excerpts.",
+  "src": "SeqFan mailing list, thread ‘Language models resolving OEIS conjectures: paper and interactive results’, August 2026"
+ },
+ "stephan2004": {
+  "who": "Stephan (2004)",
+  "what": "Over one hundred conjectures from the OEIS, from easy to difficult and from many fields, with a short account of the methods and tools behind them; its conclusions say that simple computer programs suffice for many tasks and that editing work yielded a large collection of conjectures as a by-product. Seen only as search-engine excerpts.",
+  "src": "‘Prove or Disprove. 100 Conjectures from the OEIS’, arXiv:math/0409509 (2004)"
+ },
+ "swetraj2026": {
+  "who": "Authors not captured (2026)",
+  "what": "A study of 9,374 runs by 19 coding agents on the 500 tasks of a software benchmark; the 12 tasks that no agent solved need only simple patches and were rated easy by human annotators. Seen only as search-engine excerpts.",
+  "src": "arXiv:2604.02547 (title not captured)"
+ },
+ "maswave2023": {
+  "who": "Inalegwu, Gerald and Huang (2023)",
+  "what": "A low-cost wavemeter made from a short multimode fibre and a camera, with a neural network reading the speckle pattern; it resolves wavelength steps down to 1 picometre with a fibre 0.1 metres long. Seen only as search-engine excerpts.",
+  "src": "‘A Machine Learning Specklegram Wavemeter (MaSWave) Based on a Short Section of Multimode Fiber as the Dispersive Element’, Sensors 23, 4574 (2023), doi:10.3390/s23104574"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Idea 61 of Dossier Ideas-001, on its own page. It is a living page: it stays open, can be amended, and carries no DOI. The list of every idea, with the console that recomputes each score total, is <a href="index.html">the front page</a>, which is Chapter 1. How each source was read, and what has not been reviewed, is on the <a href="dossier.html">audit trail</a>. All chapters are listed <a href="lineage.html">here</a>.
+  <br><br><a href="idea-060.html">← Idea 60</a> &nbsp;·&nbsp; <a href="lineage.html">All ideas</a>
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58 and 61 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried.</span>
+</footer>
+
+<!--/slot:foot-->

@@ -1,0 +1,227 @@
+{
+ "n": 61,
+ "name": "How often is a pattern wrong? The conjecture ledger inside the integer-sequence encyclopedia",
+ "field": "AI for research; mathematics",
+ "slot": "Saturday 19 December 2026, 23:00 PT",
+ "scores": {
+  "upside": 3,
+  "novelty": 3,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet, partly tested: a researcher’s most useful instinct is knowing which patterns will break. There is almost nowhere to measure it. The integer-sequence encyclopedia is an exception. For decades people have looked at the first terms of a sequence, seen a pattern and written ‘Conjecture’ with their name and the date. Later, someone sometimes writes underneath that it was proved, or that it fails at a named term. That is a dated ledger of guesses with outcomes. In a first look run once by the AI drafter, about one recorded outcome in four is a refutation, and outcomes are now arriving several times faster than a year ago. We conjecture that this ledger is expected to work as an exam for AI systems: state a probability for each open conjecture today, and let the record score it.",
+ "summary": "A benchmark of 492 open conjectures from the integer-sequence encyclopedia reports that language models settled 147 of them at 50 dollars an attempt [[oeisopen2026]]. In a first look run once by the AI drafter on a quarter of the encyclopedia’s public files [[oeisdata]], 424 conjecture lines carry a recorded outcome and 96 of them, 23 percent, are refutations; nobody has checked it. We conjecture that this ledger is expected to give AI systems a dated exam in knowing which patterns will break.",
+ "pitch": [
+  "Seeing a pattern in the first forty terms is easy. Knowing whether it holds at term forty million is the skill. Nobody has a number for how often people get it wrong.",
+  "The integer-sequence encyclopedia has been collecting that number without meaning to. Contributors sign and date their conjectures. Others sign and date the proof, or the counterexample.",
+  "A first look at a quarter of the files, run once by the AI drafter: 6,392 conjecture lines; 424 with a recorded outcome; 328 proved, 96 refuted. That is 23 percent refuted, 30 percent among comments and 5 percent among formulas.",
+  "The rest, about 5,965 lines in this quarter, have no recorded outcome. They are an exam waiting to be sat: a model states its probability for each one now, sealed, and the record marks it as outcomes arrive."
+ ],
+ "pitch_punch": "People have signed and dated their guesses in the integer-sequence encyclopedia for decades, and others have signed the proofs and the counterexamples. First look: about one recorded outcome in four is a refutation.",
+ "why_now": [
+  "Machines have started settling these conjectures in bulk. A 2026 benchmark took 492 open conjectures from the encyclopedia, formalised by an earlier team, and found that language models with minimal tools settled 147 of them at 50 dollars an attempt, either by proof or by disproof [[oeisopen2026]].",
+  "The outcomes are being written back into the entries. By a post to the sequence fans’ mailing list, seen as an excerpt, an editor has begun recording the machine results on the entries themselves [[seqfan2026]].",
+  "The first look shows the wave. Of 293 outcome lines with a readable date, 122 are dated 2026 and 33 are dated 2025, the next largest year: 3.7 times as many. An exam whose answers arrive this fast can be scored in weeks.",
+  "The benchmark’s author is cautious about what the conjectures are worth: they are of uncertain significance, one contributor proposed 37 percent of them, and 47 percent of the sequences have no links or references [[oeisopen2026]]. For an exam that is an advantage: many items, little prior attention.",
+  "What has not been found, in one search, is the base rate itself: how often a recorded conjecture turned out false, and an exam built from the dated record."
+ ],
+ "why_punch": "Machines settled 147 of 492 open conjectures this year and the results are being written into the entries. In the first look, 2026 holds 3.7 times as many dated outcomes as 2025.",
+ "experiment": [
+  "Day 0, done once by the AI drafter and unchecked: every fourth directory of the public files, 97,921 sequences in the test set, sorted by fixed patterns written before the test set was read. All four predictions written first were met. Reading 30 lines of each kind, the drafter judged 25 of 30 clearly right.",
+  "Days 1 to 3: the whole encyclopedia, and its edit history, to find conjectures that were deleted or rewritten instead of marked. Read 200 lines by hand.",
+  "Days 4 to 7: the exam. For each outcome recorded after a model’s training cut-off, rebuild the entry as it stood before, ask the model for a probability, and score it against two baselines: the base rate alone, and the base rate split into comments and formulas.",
+  "Days 8 to 12: sealed probabilities on every open conjecture line, with a published fingerprint. For a subset, compute more terms and look for counterexamples.",
+  "Days 13 to 14: publish the ledger, the calibration curves and what failed. Sending any counterexample to the encyclopedia’s editors is the author’s decision."
+ ],
+ "exp_punch": "Extend the count to the whole encyclopedia and its edit history, then ask a model for a probability on every conjecture settled after its training cut-off and score it against the base rate.",
+ "breakthrough": [
+  "A measured base rate for ‘the pattern holds’, split by the kind of claim.",
+  "An exam of mathematical judgment that marks itself, with new answers every month.",
+  "A sealed forecast on thousands of open conjectures, which is expected to show whether a model’s confidence means anything."
+ ],
+ "risks": [
+  "The record is not neutral. A false conjecture may simply be deleted, and a proved one rewritten as a plain statement. The snapshot shows only what editors chose to keep. The edit history could measure this; it has not been read.",
+  "Settled conjectures are not a fair sample. Counterexamples are cheap to find by computing; proofs are hard. The 23 percent may sit well above or below the rate among all conjectures.",
+  "The sorting is crude. By the drafter’s own reading, 5 lines in 30 of each kind are wrong, unclear or partial; outcomes written without the word ‘conjecture’ are missed entirely.",
+  "Language models have read the encyclopedia. Only outcomes recorded after a model’s cut-off are a fair exam.",
+  "Much of the 2026 wave was produced by language models. An exam built from it partly asks a model to predict what models can prove.",
+  "A line is not a conjecture: one line can hold several, and one conjecture can run over several lines.",
+  "One search cannot show that nobody has counted this."
+ ],
+ "open": "that the encyclopedia’s dated record of conjectures and outcomes works as an exam of an AI system’s judgment is a conjecture: the count was run once and the exam has not been built. It is claim <span class=\"mono\">I61-C</span> in the public ledger. That no such count or exam exists is claim <span class=\"mono\">I61-N</span>, true only to our knowledge after one search. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the edit history shows that false conjectures are mostly deleted, not marked, so the recorded 23 percent says nothing about the true rate.",
+ "rejected": [
+  "Five candidates were sketched this hour, four of them about making AI better at research. None reached an upside of 4 and survived the search, so nothing cleared the bar. This one won because it could be tested within the hour on a public record. The others were dropped as follows.",
+  "Language models settling the encyclopedia’s open conjectures. The swing, and taken this year: 147 of 492 settled [[oeisopen2026]].",
+  "Machines that propose new conjectures across sequences. Taken long ago: a 2004 paper lists over a hundred conjectures that came out of editing work with simple programs [[stephan2004]].",
+  "Tasks no coding agent solves, read as a detector of broken benchmark items. Taken: a 2026 study of 19 agents examines the 12 tasks none of them solved [[swetraj2026]].",
+  "A wavemeter from a multimode fibre and a webcam. Taken: one resolves steps of 1 picometre with a camera and a neural network [[maswave2023]]."
+ ],
+ "score_note": "Upside 3: a base rate and an exam; not a discovery. Novelty 3: no such count or exam was found in one search, and 3 is the most one search can support. Data speed 5: tested within the hour. Solo fit 5: a public repository and a laptop. Total 16, below the bar because the upside is under 4.",
+ "cost": "Nothing for the count. The exam costs model usage; not priced.",
+ "numeric": [
+  {
+   "label": "Idea 61: 96 refuted of 424 recorded outcomes is 22.6 percent",
+   "expr": "96 / (328 + 96)",
+   "lo": 0.226,
+   "hi": 0.227
+  },
+  {
+   "label": "Idea 61: 122 outcomes dated 2026 against 33 dated 2025 is a ratio of 3.7",
+   "expr": "122 / 33",
+   "lo": 3.69,
+   "hi": 3.7
+  },
+  {
+   "label": "Idea 61: 424 outcome lines of 6,392 conjecture lines is 6.6 percent",
+   "expr": "(328 + 96) / 6392",
+   "lo": 0.066,
+   "hi": 0.067
+  },
+  {
+   "label": "Idea 61: refuted share in comments, 87 of 289, is 30.1 percent",
+   "expr": "87 / 289",
+   "lo": 0.301,
+   "hi": 0.302
+  },
+  {
+   "label": "Idea 61: refuted share in formulas, 7 of 131, is 5.3 percent",
+   "expr": "7 / 131",
+   "lo": 0.053,
+   "hi": 0.054
+  },
+  {
+   "label": "Idea 61: 147 of 492 conjectures settled is about 30 percent",
+   "expr": "147 / 492",
+   "lo": 0.298,
+   "hi": 0.299
+  }
+ ],
+ "card_cites": [
+  "oeisopen2026",
+  "oeisdata"
+ ],
+ "tried": "One count with four predictions written down first was run once by the AI drafter on a quarter of the encyclopedia’s public files. All four predictions were met: 96 of 424 recorded outcomes are refutations, and 2026 holds 3.7 times as many dated outcomes as 2025. The sorting patterns are crude; reading 30 lines of each kind, the drafter judged 25 of 30 clearly right. Nobody has checked it.",
+ "cites": {
+  "oeisopen2026": {
+   "chip": "OEIS Open ’26",
+   "who": "Adamczewski (2026)",
+   "what": "A benchmark of 492 open conjectures about integer sequences from the OEIS, formalised in Lean by an earlier team; a model must prove a conjecture or its negation. With a cap of 50 dollars per attempt and minimal tools, the best model settled 147 of 492, about 30 percent; on a random subset of 100 with a cap of 200 dollars the best reached about 44 percent. Access to 476,000 arXiv papers and a more elaborate agent loop did not help. The author says the conjectures are of uncertain significance: one contributor proposed 37 percent of them and 47 percent of the sequences have no links or references.",
+   "src": "‘OEIS Open: How many conjectures can language models turn into theorems?’, arXiv:2608.11941 (2026)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "oeisdata": {
+   "chip": "sequence data repository",
+   "who": "The OEIS data repository (commit of 19 December 2026)",
+   "what": "The public repository of the encyclopedia’s entries, one text file per sequence, with comments, formulas and signed, dated notes. Every fourth directory was read by the drafter’s script: 100,921 sequences, of which 97,921 form the test set. Read by a script; no person opened it.",
+   "src": "oeis/oeisdata, GitHub, commit 8946454",
+   "kind": "repo",
+   "read": "page"
+  },
+  "seqfan2026": {
+   "chip": "sequence mailing list ’26",
+   "who": "A post to the sequence fans’ mailing list (August 2026)",
+   "what": "The benchmark’s author tells the list that an OEIS editor has begun recording some of the machine results on the entries, and that each settled conjecture is listed as proved or disproved beside its Lean proof. A mailing-list post. Seen only as search-engine excerpts.",
+   "src": "SeqFan mailing list, thread ‘Language models resolving OEIS conjectures: paper and interactive results’, August 2026",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "stephan2004": {
+   "chip": "Stephan ’04",
+   "who": "Stephan (2004)",
+   "what": "Over one hundred conjectures from the OEIS, from easy to difficult and from many fields, with a short account of the methods and tools behind them; its conclusions say that simple computer programs suffice for many tasks and that editing work yielded a large collection of conjectures as a by-product. Seen only as search-engine excerpts.",
+   "src": "‘Prove or Disprove. 100 Conjectures from the OEIS’, arXiv:math/0409509 (2004)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "swetraj2026": {
+   "chip": "never-solved tasks ’26",
+   "who": "Authors not captured (2026)",
+   "what": "A study of 9,374 runs by 19 coding agents on the 500 tasks of a software benchmark; the 12 tasks that no agent solved need only simple patches and were rated easy by human annotators. Seen only as search-engine excerpts.",
+   "src": "arXiv:2604.02547 (title not captured)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "maswave2023": {
+   "chip": "speckle wavemeter ’23",
+   "who": "Inalegwu, Gerald and Huang (2023)",
+   "what": "A low-cost wavemeter made from a short multimode fibre and a camera, with a neural network reading the speckle pattern; it resolves wavelength steps down to 1 picometre with a fibre 0.1 metres long. Seen only as search-engine excerpts.",
+   "src": "‘A Machine Learning Specklegram Wavemeter (MaSWave) Based on a Short Section of Multimode Fiber as the Dispersive Element’, Sensors 23, 4574 (2023), doi:10.3390/s23104574",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I61-C",
+   "Idea 61 conjecture: the integer-sequence encyclopedia's dated record of conjectures and their outcomes works as an exam of an AI system's judgment about which patterns hold",
+   "EST",
+   "one count on one snapshot run once by the AI drafter (I61-D1); the exam has not been built; proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I61-N",
+   "No count of how often the encyclopedia's recorded conjectures were refuted, and no dated exam built from it, was found",
+   "NOVEL",
+   "prior-art web search 2026-12-19 (AI, 1 standard query, 1 page read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I61-E",
+   "Idea 61 scores: upside 3, novelty 3, data speed 5, solo fit 5; total 16, below the sprint's bar because the upside is under 4",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I61-D1",
+   "Conjecture count, 98 directories, 97,921 sequences, 4,817 with a conjecture line; 6,392 conjecture lines: 5,965 with no recorded outcome, 328 proved, 96 refuted, 3 both; refuted share 22.6 percent (95 percent interval 18.6 to 26.7), prediction of 5 to 25 percent met; 122 dated outcomes in 2026 against 33 in 2025, prediction of at least twice met; outcome lines 6.6 percent of all, prediction of at most 25 percent met; refuted share 30.1 percent in comments against 5.3 percent in formulas, prediction of at least 1.5 times met",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-061-conjecture-ledger-test.py, printed summary beside it), with the predictions written in the script before the test set was read; one pattern fix came from a three-directory development run; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I61-D2",
+   "Audit of the sorting patterns: of 30 random lines of each kind, 25 clearly right; 3 wrong and 2 unclear among refuted; 3 wrong and 2 partial proofs among proved; recall not measured",
+   "EST",
+   "lines read once by the AI drafter only; the lines themselves are not republished",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I61-X1",
+   "Assumptions: a line containing the word conjecture is one conjecture; outcomes are recorded on such lines; deletions and rewrites do not distort the recorded shares; models can be examined fairly on outcomes dated after their training cut-off",
+   "EST",
+   "none; drafter's assumptions",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I61-N1",
+   "Sums only: 96 / 424 is 0.226; 122 / 33 is 3.70; 424 / 6,392 is 0.066; 87 / 289 is 0.301; 7 / 131 is 0.053; 147 / 492 is 0.299",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I61-S1",
+   "492 open OEIS conjectures, 147 settled by language models at 50 dollars an attempt; about 44 percent on a 100-conjecture subset at 200 dollars; one contributor proposed 37 percent (arXiv:2608.11941)",
+   "CITE",
+   "arXiv abstract page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I61-S2",
+   "The encyclopedia's entries carry signed, dated conjectures and outcome notes (GitHub oeis/oeisdata, commit 8946454)",
+   "REPORTED",
+   "repository files read once by the drafter's script; no person opened them",
+   "REPORTED"
+  ],
+  [
+   "I61-S3",
+   "Machine results being recorded on entries (SeqFan list, August 2026); over one hundred conjectures from editing work (arXiv:math/0409509); 12 never-solved benchmark tasks across 19 agents (arXiv:2604.02547); a camera-and-fibre wavemeter at 1 picometre (doi:10.3390/s23104574)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

@@ -4,7 +4,7 @@ An Open Dossier · **Ideas-001**
 
 *Irfan Ali-Khan — Independent Researcher*
 
-**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57 and 58 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
+**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58 and 61 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
 
 ## Avenues
 
@@ -46,6 +46,7 @@ An Open Dossier · **Ideas-001**
 | Idea 56 · No fresh-eyes bonus | We bet that newcomers bring the biggest ideas. On 1,019 measured ideas from 146 contributors, they do not: a contributor’s best idea comes at a random point in their run. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | sinatra2016, sfrepo |
 | Idea 58 · Does ‘not worse’ add up to worse? Non-inferiority creep, measured where the truth is known | Medicine fears that accepting ‘not worse’ again and again ends in worse. In the one place the truth is known, 820 such acceptances cost nothing measurable. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | biocreepsim2015, sfrepo, sfregression |
 | Idea 59 · The house that does physics | An AI can propose a thousand experiments and run none. A smart home is a lab it could run today: real switches, real sensors, a few dozen experiments a day. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | simuhome2026, claudelight2025 |
+| Idea 61 · How often is a pattern wrong? The conjecture ledger inside the integer-sequence encyclopedia | People have signed and dated their guesses in the integer-sequence encyclopedia for decades, and others have signed the proofs and the counterexamples. First look: about one recorded outcome in four is a refutation. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | oeisopen2026, oeisdata |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | A currency rule is a claim about how people will behave. People can be asked. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half | The literature records what worked. The corridor remembers what did not. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -236,8 +237,15 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 60 total: upside 3 + novelty 3 + data speed 4 + solo fit 5 = 15 of 20
 - [PASS] Idea 60: a rating every 15 minutes for eight hours is 32 ratings
 - [PASS] Idea 60: one reading a minute for 24 hours on ten fragrances is 14,400 readings
+- [PASS] Idea 61 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 61: 96 refuted of 424 recorded outcomes is 22.6 percent
+- [PASS] Idea 61: 122 outcomes dated 2026 against 33 dated 2025 is a ratio of 3.7
+- [PASS] Idea 61: 424 outcome lines of 6,392 conjecture lines is 6.6 percent
+- [PASS] Idea 61: refuted share in comments, 87 of 289, is 30.1 percent
+- [PASS] Idea 61: refuted share in formulas, 7 of 131, is 5.3 percent
+- [PASS] Idea 61: 147 of 492 conjectures settled is about 30 percent
 
-**TOTAL: 161 checks · 161 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 168 checks · 168 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -247,7 +255,7 @@ The earlier dossiers in this series were desk research: surveys, error budgets a
 
 So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.
 
-The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57 and 58 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
+The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58 and 61 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
 
 *An idea without a first measurement does not make the list.*
 
@@ -263,9 +271,9 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 60 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 61 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
-> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57 and 58 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
+> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58 and 61 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -867,6 +875,16 @@ Your perfume ‘faded’ after half an hour. Did it evaporate, or did your nose 
 
 A review of fragrance perception reports that makers often hear a product’s scent fades quickly, and attributes this to olfactory adaptation: continued exposure lowers an odour’s perceived intensity [Dalton ’00]. By a perfume seller’s summary of the research, seen as an excerpt, more than half of the adaptation can occur within two minutes [perfume seller’s blog]. We conjecture that a hobby gas sensor above a scented strip, logged beside the wearer’s ratings and a rested nose, is expected to show how much of the fading is the perfume and how much is the wearer.
 
+### Idea 61 — How often is a pattern wrong? The conjecture ledger inside the integer-sequence encyclopedia
+
+People have signed and dated their guesses in the integer-sequence encyclopedia for decades, and others have signed the proofs and the counterexamples. First look: about one recorded outcome in four is a refutation.
+
+`16 of 20 · below the bar on upside · untested: claims I61-C, I61-N, I61-E · chapter idea-061.html`
+
+**The case in one paragraph, with sources**
+
+A benchmark of 492 open conjectures from the integer-sequence encyclopedia reports that language models settled 147 of them at 50 dollars an attempt [OEIS Open ’26]. In a first look run once by the AI drafter on a quarter of the encyclopedia’s public files [sequence data repository], 424 conjecture lines carry a recorded outcome and 96 of them, 23 percent, are refutations; nobody has checked it. We conjecture that this ledger is expected to give AI systems a dated exam in knowing which patterns will break.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -1200,3 +1218,7 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Dalton ’00** — Dalton (2000). A review of fragrance perception. Makers often hear that a product’s scent fades quickly; the review attributes this to olfactory adaptation, in which continued exposure lowers an odour’s perceived intensity and detectability, in the receptors and in higher brain regions. In a two-week study people whose bedrooms were continuously scented became less sensitive to that scent. Perfumers and evaluators limit how long they expose themselves to one fragrance. *‘Fragrance perception: From the nose to the brain’, Journal of Cosmetic Science 51(2) (2000)*
 
 - **perfume seller’s blog** — A perfume seller (blog, undated). A blog article on why people stop smelling their own perfume. It cites a 1970 laboratory study in which more than half of adaptation often occurred within the first two minutes, a 1996 study of reduced sensitivity lasting up to two weeks, and a 2015 study in which 34 percent of 99 people could not smell at least one of 20 odours. A seller’s summary. Seen only as search-engine excerpts. *scento.com, ‘Why Can’t I Smell My Own Perfume? What the Science Says’*
+
+- **OEIS Open ’26** — Adamczewski (2026). A benchmark of 492 open conjectures about integer sequences from the OEIS, formalised in Lean by an earlier team; a model must prove a conjecture or its negation. With a cap of 50 dollars per attempt and minimal tools, the best model settled 147 of 492, about 30 percent; on a random subset of 100 with a cap of 200 dollars the best reached about 44 percent. Access to 476,000 arXiv papers and a more elaborate agent loop did not help. The author says the conjectures are of uncertain significance: one contributor proposed 37 percent of them and 47 percent of the sequences have no links or references. *‘OEIS Open: How many conjectures can language models turn into theorems?’, arXiv:2608.11941 (2026)*
+
+- **sequence data repository** — The OEIS data repository (commit of 19 December 2026). The public repository of the encyclopedia’s entries, one text file per sequence, with comments, formulas and signed, dated notes. Every fourth directory was read by the drafter’s script: 100,921 sequences, of which 97,921 form the test set. Read by a script; no person opened it. *oeis/oeisdata, GitHub, commit 8946454*
