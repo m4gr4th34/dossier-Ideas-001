@@ -451,6 +451,17 @@
    ]
   },
   {
+   "name": "Idea 64 · The referee’s wish list",
+   "thesis": "‘That is beyond the scope of this paper.’ Every time authors write it, a referee’s specific request stays on the page, undone. One journal publishes thousands of them as text a program can read. Untested conjecture, scored 16 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "eliferepo",
+    "commitcheck2026"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1816,6 +1827,42 @@
     "expr": "2**16 / (560 + 120 + 16 + 1)",
     "lo": 94.0,
     "hi": 94.1
+   },
+   {
+    "label": "Idea 64 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20",
+    "expr": "4 + 3 + 5 + 4",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 64: 587 of 1,272 articles with a reply is 46 percent",
+    "expr": "587 / 1272",
+    "lo": 0.461,
+    "hi": 0.462
+   },
+   {
+    "label": "Idea 64: 1,279 marker sentences in 1,400 articles scale to about 18,084 in 19,795",
+    "expr": "1279 * 19795 / 1400",
+    "lo": 18084,
+    "hi": 18085
+   },
+   {
+    "label": "Idea 64: 14 in 30 of those is about 8,439",
+    "expr": "1279 * 19795 / 1400 * 14 / 30",
+    "lo": 8439,
+    "hi": 8440
+   },
+   {
+    "label": "Idea 64: 4 in 30 of those is about 2,411",
+    "expr": "1279 * 19795 / 1400 * 4 / 30",
+    "lo": 2411,
+    "hi": 2412
+   },
+   {
+    "label": "Idea 64: 50 of 66 articles in 2026 is 76 percent",
+    "expr": "50 / 66",
+    "lo": 0.757,
+    "hi": 0.758
    }
   ]
  }

@@ -1,0 +1,213 @@
+{
+ "n": 64,
+ "name": "The referee’s wish list: what reviewers asked for and authors declined, as a queue an AI can work through",
+ "field": "AI for research; peer review",
+ "slot": "Sunday 20 December 2026, 02:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 5,
+  "solo": 4
+ },
+ "thesis": "The bet, partly tested: an AI asked for research ideas mostly proposes things that are already done. Peer review has been writing a better list all along. When a referee asks for an extra experiment or analysis and the authors answer that it is beyond the scope of the paper, that request is specific, was thought worth doing by an expert who had read the work closely, and was not done. One journal publishes these exchanges as machine-readable text. In a first look run once by the AI drafter, almost half of its articles carry at least one such reply. We conjecture that the declined requests that need only data, and no laboratory, are expected to form a queue that an AI can work through, one small result at a time.",
+ "summary": "One journal publishes its articles with the reviews and the authors’ replies as machine-readable text in a public repository [[eliferepo]]. In a first look run once by the AI drafter on 1,400 of those articles, 46 percent of the ones with an author reply contain a reply of the kind ‘beyond the scope’ or ‘future work’; by the drafter’s own reading of 30 such passages, 14 name a concrete piece of work that was asked for and not done, and 4 need no laboratory; nobody has checked it. A 2026 study audits the promises authors make to reviewers and, by an automated reader’s account, does not look at what they decline [[commitcheck2026]]. We conjecture that the declined, analysis-only requests are expected to form a queue an AI can work through.",
+ "pitch": [
+  "Ask an AI for a research idea and it will most often hand back something that exists. Checking takes a search; inventing something a specialist would care about takes more.",
+  "Referees do that work for free. ‘Could you test whether the pattern is significant?’ ‘Could you fit the standard model to these choices?’ When the authors reply that this is beyond the scope of the paper, the request stays on the page: specific, expert, and not done.",
+  "One journal publishes the whole exchange in a form a program can read. A first look, run once by the AI drafter on 1,400 articles: 587 of the 1,272 with an author reply contain at least one such reply, and there are 1,279 of these sentences in all.",
+  "Reading 30 of them, the drafter judged 14 to be a concrete request left undone and 4 to need nothing but data. Both were below what was predicted. Scaled to the journal’s 19,795 articles, and only if the sample is typical, that is still about 2,400 small analyses that an expert asked for and nobody ran."
+ ],
+ "pitch_punch": "‘That is beyond the scope of this paper.’ Every time authors write it, a referee’s specific request stays on the page, undone. One journal publishes thousands of them as text a program can read.",
+ "why_now": [
+  "The exchanges are public and structured. The journal’s repository holds each article as one file, with decision letters, referee reports and author replies marked as separate parts [[eliferepo]].",
+  "The neighbouring question has just been answered, and it points here. A 2026 study of two computing conferences found that about a quarter of the promises authors make to reviewers are not kept, with missing experiments or comparisons the largest group; by an automated reader’s account it tracks only what authors promised, and does not treat reviews as a source of open questions [[commitcheck2026]].",
+  "Reading review files at scale is now routine. Another 2026 study, seen as an excerpt, gave a language model each paper’s complete review file and extracted the exchanges issue by issue [[demandingreview2026]].",
+  "The first look suggests the supply is growing: 31 of 100 articles with a reply carried a marker in 2016, 67 of 160 in 2020 and 50 of 66 in 2026. Why is not checked; the journal’s way of reviewing may have changed.",
+  "No collection of declined referee requests, and no attempt to carry them out, was found in one search."
+ ],
+ "why_punch": "A 2026 study audits the promises authors make to referees. Nobody, in one search, has collected what authors decline, although one journal publishes it all as readable text.",
+ "experiment": [
+  "Day 0, done once by the AI drafter and unchecked: 1,500 articles drawn at random, 100 for development and 1,400 for the test; three predictions written first. Met: 46 percent of articles with a reply contain a decline marker, against a pass mark of 25. Not met: 14 of 30 passages name a concrete request left undone, against 15; and 4 of 30 need no laboratory, against 5.",
+  "Days 1 to 3: all 19,795 articles. Replace the crude marker with a model that reads each request and its reply and sorts them: done, promised, declined; concrete or not; data-only or not. Check 100 by hand.",
+  "Days 4 to 7: take the declined, data-only requests whose paper’s data are public. Pick 20 by a fixed rule, newest first. For each, write down what the referee was worried about, then run the analysis.",
+  "Days 8 to 12: for each of the 20, search for a later paper that already did it. Write one page each: the request, the reply, the analysis, the result.",
+  "Days 13 to 14: publish the queue, the 20 pages and the count of those already done elsewhere. Scope: analysis of existing data only, no laboratory work. Sending any result to authors or a journal is the author’s decision."
+ ],
+ "exp_punch": "Sort every request and reply in the journal’s 19,795 articles, pick 20 declined requests that need only public data, run them, and check how many a later paper had already done.",
+ "breakthrough": [
+  "A standing source of research questions that are specific, expert-chosen and known not to have been done in the paper.",
+  "Twenty small results, each answering a doubt a referee put in writing.",
+  "A measure of how much of peer review’s to-do list is ever done."
+ ],
+ "risks": [
+  "Requests are declined for reasons. What authors drop is often the least important thing asked, or impossible.",
+  "The yield came in under both predictions: 14 of 30 concrete, 4 of 30 data-only. One reader, thirty passages.",
+  "Not done in that paper is not the same as not done. A later paper may have done it; every item needs its own search.",
+  "Data marked as available are often not usable.",
+  "The marker is crude. It misses polite refusals and catches plain talk of future work; the passage cutter splits sentences badly.",
+  "The journal covers the life sciences, outside the author’s field. That other fields’ journals publish reports in a form this method can read is an assumption, not checked.",
+  "One search cannot show that nobody has built this."
+ ],
+ "open": "that referee requests declined by authors form a usable queue of analyses for an AI is a conjecture: the count was run once, by one reader, and no request has been carried out. It is claim <span class=\"mono\">I64-C</span> in the public ledger. That no such collection exists is claim <span class=\"mono\">I64-N</span>, true only to our knowledge after one search. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: of the first 20 declined requests carried out, most turn out to have been done in a later paper, or to need data that are not really available.",
+ "rejected": [
+  "Five candidates were sketched this hour, four of them about making AI better at research. The others were dropped as follows.",
+  "Auditing whether authors keep the promises they make to referees. Taken this year: about a quarter are not kept, across two conferences [[commitcheck2026]].",
+  "A predictor of whether an idea can be tested on a small budget. Taken: a 2026 benchmark already grades ideas on feasibility within stated compute, time and funding [[alphaideabench2026]].",
+  "Do papers that faced more demanding review do better later. Taken: a 2026 study extracts the exchanges from full review files and ties demanding review to impact [[demandingreview2026]].",
+  "Does light evaporate water without heating it: a colour test on a kitchen balance. The swing, and in better hands: by a news report seen as an excerpt, a 2026 experiment tracking the height of a water surface under blue, green and red light found no change [[photonull2026]]."
+ ],
+ "score_note": "Upside 4: a method that yields questions an expert asked and nobody answered. Novelty 3: no such collection was found in one search, and 3 is the most one search can support. Data speed 5: tested within the hour. Solo fit 4: a public repository and a laptop, but the analyses are in the life sciences, outside the author’s field. Total 16, cleared.",
+ "cost": "Nothing for the count. Model usage for reading 19,795 articles; not priced.",
+ "numeric": [
+  {
+   "label": "Idea 64: 587 of 1,272 articles with a reply is 46 percent",
+   "expr": "587 / 1272",
+   "lo": 0.461,
+   "hi": 0.462
+  },
+  {
+   "label": "Idea 64: 1,279 marker sentences in 1,400 articles scale to about 18,084 in 19,795",
+   "expr": "1279 * 19795 / 1400",
+   "lo": 18084,
+   "hi": 18085
+  },
+  {
+   "label": "Idea 64: 14 in 30 of those is about 8,439",
+   "expr": "1279 * 19795 / 1400 * 14 / 30",
+   "lo": 8439,
+   "hi": 8440
+  },
+  {
+   "label": "Idea 64: 4 in 30 of those is about 2,411",
+   "expr": "1279 * 19795 / 1400 * 4 / 30",
+   "lo": 2411,
+   "hi": 2412
+  },
+  {
+   "label": "Idea 64: 50 of 66 articles in 2026 is 76 percent",
+   "expr": "50 / 66",
+   "lo": 0.757,
+   "hi": 0.758
+  }
+ ],
+ "card_cites": [
+  "eliferepo",
+  "commitcheck2026"
+ ],
+ "tried": "One count with three predictions written down first was run once by the AI drafter on 1,400 articles of one journal. One prediction was met: 46 percent of articles with an author reply contain a reply of the ‘beyond the scope’ kind. Two failed narrowly: of 30 such passages read by the drafter, 14 name a concrete request left undone and 4 need only data. Nobody has checked it.",
+ "cites": {
+  "eliferepo": {
+   "chip": "journal article repository",
+   "who": "The eLife article repository (commit of 18 December 2026)",
+   "what": "The public repository of the journal’s articles, one file per article version, with decision letters, referee reports and author replies marked as separate parts. It lists 19,795 articles; 1,500 drawn at random were read by the drafter’s script. Read by a script; no person opened it.",
+   "src": "elifesciences/elife-article-xml, GitHub, commit bd45458",
+   "kind": "repo",
+   "read": "page"
+  },
+  "commitcheck2026": {
+   "chip": "author promises ’26",
+   "who": "Chen and Gurevych (2026)",
+   "what": "An audit of the promises authors make to reviewers at two computing conferences: 84,739 promises in 7,192 papers at one and 4,320 in 1,050 at the other. About 24 and 27 percent were not kept; missing experiments or comparisons were the largest group of unkept promises. A language-model pipeline found and checked them. By the automated reader’s account the paper tracks only what authors promised: it does not analyse requests they declined or treat reviews as a source of open questions.",
+   "src": "‘Commitment Checklist: Auditing Author Commitments in Peer Review’, arXiv:2603.00003 (2026)",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "demandingreview2026": {
+   "chip": "demanding review ’26",
+   "who": "Authors not captured (2026)",
+   "what": "A study tying demanding peer review to higher impact. For each paper a language model was given the complete review file, all reviewer comments and author replies from every round, and extracted the exchanges issue by issue. Seen only as search-engine excerpts.",
+   "src": "‘Demanding peer review is associated with higher impact in published science’, arXiv:2604.14047 (2026)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "alphaideabench2026": {
+   "chip": "AlphaIdeaBench ’26",
+   "who": "Authors not captured (2026)",
+   "what": "A benchmark of automated research-idea generation under feasibility constraints: ideas are graded on a five-point scale for whether reasonable experiments can be completed within the given compute, time and funding. Seen only as a search-engine excerpt.",
+   "src": "‘AlphaIdeaBench: Benchmarking Automated Research Idea Generation under Feasibility Constraints with Peer Review Alignment’, arXiv:2610.33644 (2026)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "photonull2026": {
+   "chip": "light and evaporation, news ’26",
+   "who": "A science news site (2026)",
+   "what": "A news report on a 2026 experiment that shone blue, green and red light on pure water and tracked the height of its surface with a displacement sensor: no change in evaporation was found, and no change in the surface water’s spectra. A news report of a journal paper. Seen only as search-engine excerpts.",
+   "src": "sciencealert.com, report on a 2026 paper in PNAS on light and the evaporation of water",
+   "kind": "press",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I64-C",
+   "Idea 64 conjecture: referee requests that authors declined, restricted to those needing only existing data, form a usable queue of analyses for an AI",
+   "EST",
+   "one count on one journal run once by the AI drafter (I64-D1); no request has been carried out; proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I64-N",
+   "No collection of referee requests declined by authors, and no attempt to carry them out, was found",
+   "NOVEL",
+   "prior-art web search 2026-12-20 (AI, 1 standard query, 1 page read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I64-E",
+   "Idea 64 scores: upside 4, novelty 3, data speed 5, solo fit 4; total 16, clears the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I64-D1",
+   "Wish-list count, 1,400 articles in the test set, 1,272 with an author reply: 587 contain a decline marker (46.1 percent), prediction of at least 25 percent met; 1,279 marker sentences; 166 articles with three or more; by year 31 of 100 in 2016, 67 of 160 in 2020, 50 of 66 in 2026",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-064-wish-list-test.py, printed summary beside it), with the predictions written in the script before the test set was read; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I64-D2",
+   "Reading of 30 random marker passages: 14 state a concrete experiment or analysis asked for and not done (3 more borderline), prediction of at least 15 NOT met; 4 need only existing or public data, prediction of at least 5 NOT met",
+   "EST",
+   "passages read once by the AI drafter only; one reader's judgment; the verdict for each article number is in the printed summary; the passages are not republished",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I64-X1",
+   "Assumptions: the sample of 1,500 is typical of the 19,795; a declined request was not done later elsewhere; papers' data are usable where marked available; journals in other fields publish reports in a readable form",
+   "EST",
+   "none; drafter's assumptions",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I64-N1",
+   "Sums only: 587 / 1,272 is 0.461; 1,279 x 19,795 / 1,400 is 18,084; times 14 / 30 is 8,439; times 4 / 30 is 2,411; 50 / 66 is 0.758",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I64-S1",
+   "About 24 and 27 percent of author promises to reviewers unkept at two conferences; missing experiments the largest group; declined requests not analysed (arXiv:2603.00003)",
+   "CITE",
+   "arXiv page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I64-S2",
+   "The journal's articles carry reviews and author replies as separate marked parts (GitHub elifesciences/elife-article-xml, commit bd45458)",
+   "REPORTED",
+   "repository files read once by the drafter's script; no person opened them",
+   "REPORTED"
+  ],
+  [
+   "I64-S3",
+   "Issue-level extraction from full review files (arXiv:2604.14047); feasibility grading of generated ideas (arXiv:2610.33644); a 2026 null result on light and evaporation (sciencealert.com report)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

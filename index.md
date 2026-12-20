@@ -4,7 +4,7 @@ An Open Dossier · **Ideas-001**
 
 *Irfan Ali-Khan — Independent Researcher*
 
-**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61 and 62 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
+**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62 and 64 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
 
 ## Avenues
 
@@ -48,6 +48,7 @@ An Open Dossier · **Ideas-001**
 | Idea 59 · The house that does physics | An AI can propose a thousand experiments and run none. A smart home is a lab it could run today: real switches, real sensors, a few dozen experiments a day. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | simuhome2026, claudelight2025 |
 | Idea 61 · How often is a pattern wrong? The conjecture ledger inside the integer-sequence encyclopedia | People have signed and dated their guesses in the integer-sequence encyclopedia for decades, and others have signed the proofs and the counterexamples. First look: about one recorded outcome in four is a refutation. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | oeisopen2026, oeisdata |
 | Idea 62 · How many terms is enough? Laplace’s rule of succession, measured on integer sequences | Two sequences agree on twenty terms. Laplace’s rule says they part next with chance 1 in 22. Measured on the integer-sequence encyclopedia, it is nearer 1 in 5 by pairs and 1 in 10 by groups. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | pisot2016, oeisdatafull |
+| Idea 64 · The referee’s wish list | ‘That is beyond the scope of this paper.’ Every time authors write it, a referee’s specific request stays on the page, undone. One journal publishes thousands of them as text a program can read. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | eliferepo, commitcheck2026 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | A currency rule is a claim about how people will behave. People can be asked. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half | The literature records what worked. The corridor remembers what did not. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -258,8 +259,14 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 63: 4.5 newtons is the weight of about 0.46 kilograms
 - [PASS] Idea 63: four touched squares against four untouched is 16 pairings
 - [PASS] Idea 63: 13 or more of 16 by chance is 697 in 65,536, about 1 in 94
+- [PASS] Idea 64 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 64: 587 of 1,272 articles with a reply is 46 percent
+- [PASS] Idea 64: 1,279 marker sentences in 1,400 articles scale to about 18,084 in 19,795
+- [PASS] Idea 64: 14 in 30 of those is about 8,439
+- [PASS] Idea 64: 4 in 30 of those is about 2,411
+- [PASS] Idea 64: 50 of 66 articles in 2026 is 76 percent
 
-**TOTAL: 180 checks · 180 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 186 checks · 186 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -269,7 +276,7 @@ The earlier dossiers in this series were desk research: surveys, error budgets a
 
 So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.
 
-The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61 and 62 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
+The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62 and 64 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
 
 *An idea without a first measurement does not make the list.*
 
@@ -285,9 +292,9 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 63 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 64 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
-> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61 and 62 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
+> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62 and 64 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -919,6 +926,16 @@ Silicone remembers how often it has been touched, and charges negative for it. O
 
 A 2025 paper reports that identical silicone samples order themselves into a triboelectric series, the more-contacted sample charging negative; only that material was tested, and the authors leave open whether the effect is widespread across polymers [Sobarzo ’25, full article]. A referee, in the published review file seen as an excerpt, made the same point [referee report ’25]. We conjecture that a tapping rig on a home bench is expected to show within two weeks whether other soft polymers carry the same memory.
 
+### Idea 64 — The referee’s wish list: what reviewers asked for and authors declined, as a queue an AI can work through
+
+‘That is beyond the scope of this paper.’ Every time authors write it, a referee’s specific request stays on the page, undone. One journal publishes thousands of them as text a program can read.
+
+`16 of 20 · cleared the bar · untested: claims I64-C, I64-N, I64-E · chapter idea-064.html`
+
+**The case in one paragraph, with sources**
+
+One journal publishes its articles with the reviews and the authors’ replies as machine-readable text in a public repository [journal article repository]. In a first look run once by the AI drafter on 1,400 of those articles, 46 percent of the ones with an author reply contain a reply of the kind ‘beyond the scope’ or ‘future work’; by the drafter’s own reading of 30 such passages, 14 name a concrete piece of work that was asked for and not done, and 4 need no laboratory; nobody has checked it. A 2026 study audits the promises authors make to reviewers and, by an automated reader’s account, does not look at what they decline [author promises ’26]. We conjecture that the declined, analysis-only requests are expected to form a queue an AI can work through.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -1264,3 +1281,7 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Sobarzo ’25, full article** — Sobarzo, Pertl, Balazs, Costanzo, Sauer, Foelske, Ostermann, Pichler, Wang, Nagata, Bonn and Waitukaitis (2025). Eight identical squares of silicone rubber (PDMS), one square centimetre each, pressed together at about 45 kilopascals, with charge read by an electrometer and a Faraday cup after discharging with photoionizers. Pristine sets formed a perfect triboelectric series around the fifth attempt, after about 175 contacts; the more-contacted sample charges negative. Contacted surfaces were smoother at the finest scales; composition was unchanged; ordinary humidity history did not matter. Only this material was tested; the authors conjecture the effect occurs in other polymers and say more experiments are needed. *‘Spontaneous ordering of identical materials into a triboelectric series’, Nature 638, 664–669 (2025), doi:10.1038/s41586-024-08530-6*
 
 - **referee report ’25** — A referee of the 2025 paper (published review file). The published peer-review file of the paper on identical silicone samples: one referee notes that the self-ordering and memory effect are shown for a single polymer and that it is not known whether this is a general trend for all polymers. Seen only as a search-engine excerpt. *Peer Review File, ‘Spontaneous Ordering of Identical Materials into a Triboelectric Series’, Nature (2025), supplementary file to doi:10.1038/s41586-024-08530-6*
+
+- **journal article repository** — The eLife article repository (commit of 18 December 2026). The public repository of the journal’s articles, one file per article version, with decision letters, referee reports and author replies marked as separate parts. It lists 19,795 articles; 1,500 drawn at random were read by the drafter’s script. Read by a script; no person opened it. *elifesciences/elife-article-xml, GitHub, commit bd45458*
+
+- **author promises ’26** — Chen and Gurevych (2026). An audit of the promises authors make to reviewers at two computing conferences: 84,739 promises in 7,192 papers at one and 4,320 in 1,050 at the other. About 24 and 27 percent were not kept; missing experiments or comparisons were the largest group of unkept promises. A language-model pipeline found and checked them. By the automated reader’s account the paper tracks only what authors promised: it does not analyse requests they declined or treat reviews as a source of open questions. *‘Commitment Checklist: Auditing Author Commitments in Peer Review’, arXiv:2603.00003 (2026)*
