@@ -701,6 +701,17 @@
    ]
   },
   {
+   "name": "Idea 63 · Does every plastic remember? A bench test of the contact-history rule of static electricity",
+   "thesis": "Silicone remembers how often it has been touched, and charges negative for it. One material was tested. A press, a metal can and a charge amplifier could say whether rubber, latex and polyurethane remember too. Untested conjecture, scored 15 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "sobarzo2025",
+    "sobarzoreview"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1775,6 +1786,36 @@
     "expr": "0.0647 / 0.3976",
     "lo": 0.16,
     "hi": 0.17
+   },
+   {
+    "label": "Idea 63 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20",
+    "expr": "4 + 3 + 4 + 4",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 63: 45 kilopascals on one square centimetre is 4.5 newtons",
+    "expr": "45000 / 10000",
+    "lo": 4.5,
+    "hi": 4.5
+   },
+   {
+    "label": "Idea 63: 4.5 newtons is the weight of about 0.46 kilograms",
+    "expr": "45000 / 10000 / 9.81",
+    "lo": 0.45,
+    "hi": 0.46
+   },
+   {
+    "label": "Idea 63: four touched squares against four untouched is 16 pairings",
+    "expr": "4 * 4",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 63: 13 or more of 16 by chance is 697 in 65,536, about 1 in 94",
+    "expr": "2**16 / (560 + 120 + 16 + 1)",
+    "lo": 94.0,
+    "hi": 94.1
    }
   ]
  }

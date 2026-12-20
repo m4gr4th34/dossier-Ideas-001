@@ -69,6 +69,7 @@ An Open Dossier · **Ideas-001**
 | Idea 55 · The honest ledger | A chess engine’s thirteen-year ledger of accepted improvements adds up to 2,900 rating points. Its own yardstick measured 850. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | sfrepo, sfregression, winnerscurse2026 |
 | Idea 57 · Do a quantum computer’s errors keep to themselves? An outsider’s check of error independence from the maker’s own shot records | We bet a quantum computer’s errors travel together. In 175,200 public shot records from four machines, they do not. An outsider can now check that, any time. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | qtmspecrepo, qccd2020 |
 | Idea 60 · Fading or nose-blind? Telling a perfume’s evaporation from the wearer’s adaptation with a hobby gas sensor | Your perfume ‘faded’ after half an hour. Did it evaporate, or did your nose stop reporting it? A hobby gas sensor is the one witness that does not adapt. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | dalton2000, scentoblog |
+| Idea 63 · Does every plastic remember? A bench test of the contact-history rule of static electricity | Silicone remembers how often it has been touched, and charges negative for it. One material was tested. A press, a metal can and a charge amplifier could say whether rubber, latex and polyurethane remember too. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | sobarzo2025, sobarzoreview |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 | Idea 37 · The tide test | One fault fell into step with the tides before it broke. Check every other fault we have the data for. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | beauce2023, qtmpage, glasgow2025 |
 | Idea 34 · The eye as a detector | Can you see a single photon? Decades on, the answer is still disputed. Be the detector. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | tinsley2016, holmes2018, vdreep2023 |
@@ -252,8 +253,13 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 62: 4,792 of 1,208,639 pairs still agreeing at 40 terms is 0.4 percent
 - [PASS] Idea 62: the rule’s survival from 10 to 40 terms, 11 in 41, is 27 percent
 - [PASS] Idea 62: late break rate over early break rate, 0.0647 over 0.3976, is 0.16
+- [PASS] Idea 63 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
+- [PASS] Idea 63: 45 kilopascals on one square centimetre is 4.5 newtons
+- [PASS] Idea 63: 4.5 newtons is the weight of about 0.46 kilograms
+- [PASS] Idea 63: four touched squares against four untouched is 16 pairings
+- [PASS] Idea 63: 13 or more of 16 by chance is 697 in 65,536, about 1 in 94
 
-**TOTAL: 175 checks · 175 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 180 checks · 180 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -279,7 +285,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 62 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 63 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 > **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61 and 62 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
@@ -903,6 +909,16 @@ Two sequences agree on twenty terms. Laplace’s rule says they part next with c
 
 A 2016 paper on look-alike sequences records pairs that agree for thousands of terms before parting, and by an automated reader’s account gives no statistics on how often or how late that happens [Pisot sequences ’16]. In a first look run once by the AI drafter on the encyclopedia’s public files [sequence data repository, all files], two entries that agree on 20 terms part at the next one about one time in five counted by pairs and one in ten counted by groups, against Laplace’s 1 in 22; nobody has checked it. We conjecture that a measured break rate is expected to serve as the prior an AI conjecturer lacks.
 
+### Idea 63 — Does every plastic remember? A bench test of the contact-history rule of static electricity
+
+Silicone remembers how often it has been touched, and charges negative for it. One material was tested. A press, a metal can and a charge amplifier could say whether rubber, latex and polyurethane remember too.
+
+`15 of 20 · below the bar · untested: claims I63-C, I63-N, I63-E · chapter idea-063.html`
+
+**The case in one paragraph, with sources**
+
+A 2025 paper reports that identical silicone samples order themselves into a triboelectric series, the more-contacted sample charging negative; only that material was tested, and the authors leave open whether the effect is widespread across polymers [Sobarzo ’25]. A referee, in the published review file seen as an excerpt, made the same point [referee report ’25]. We conjecture that a tapping rig on a home bench is expected to show within two weeks whether other soft polymers carry the same memory.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -1244,3 +1260,7 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Pisot sequences ’16** — Ekhad, Sloane and Zeilberger (2016). A decision method, with software, that searches for a linear recurrence for a Pisot sequence and then proves or disproves that it holds for all terms. It credits Guy’s strong law of small numbers, records a recurrence that holds from term 4 to term 15,888 and fails at 15,889, and cites a pair of sequences that agree for more than 777 trillion terms. By the automated reader’s account it gives no statistics on how often or how late look-alike sequences part. *‘Automated Proofs (or Disproofs) of Linear Recurrences Satisfied by Pisot Sequences’ (2016), author’s copy at neilsloane.com/doc/pisot.pdf, read from a web archive*
 
 - **sequence data repository, all files** — The OEIS data repository (commit of 19 December 2026). The public repository of the encyclopedia’s entries, one text file per sequence, with its displayed terms. Every file was read by the drafter’s script: 402,964 files, of which 335,709 entries form the test fold. Read by a script; no person opened it. *oeis/oeisdata, GitHub, commit 8946454, all of seq/*
+
+- **Sobarzo ’25** — Sobarzo, Pertl, Balazs et al. (2025). Shows that samples of the same insulating material, contacted repeatedly, order themselves into a charging series, and that a sample’s history of contacts controls how it exchanges charge. Seen only as search-engine excerpts of a repository record. *‘Spontaneous ordering of identical materials into a triboelectric series’, Nature 638, 664–669 (2025), doi:10.1038/s41586-024-08530-6*
+
+- **referee report ’25** — A referee of the 2025 paper (published review file). The published peer-review file of the paper on identical silicone samples: one referee notes that the self-ordering and memory effect are shown for a single polymer and that it is not known whether this is a general trend for all polymers. Seen only as a search-engine excerpt. *Peer Review File, ‘Spontaneous Ordering of Identical Materials into a Triboelectric Series’, Nature (2025), supplementary file to doi:10.1038/s41586-024-08530-6*
