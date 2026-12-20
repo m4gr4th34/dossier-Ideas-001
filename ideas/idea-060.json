@@ -1,0 +1,180 @@
+{
+ "n": 60,
+ "name": "Fading or nose-blind? Telling a perfume’s evaporation from the wearer’s adaptation with a hobby gas sensor",
+ "field": "Olfaction; psychophysics at home",
+ "slot": "Saturday 19 December 2026, 22:00 PT",
+ "scores": {
+  "upside": 3,
+  "novelty": 3,
+  "data": 4,
+  "solo": 5
+ },
+ "thesis": "The bet, untested: everyone who wears perfume has the same argument with themselves. After half an hour they can no longer smell it. Either the perfume has gone, or the nose has stopped reporting it. Fragrance makers hear the first complaint; smell researchers know the second is common. Nobody at home can tell which it is, because the only instrument is the nose that is in question. We conjecture that a hobby gas sensor logging the air above a scented strip, set beside the wearer’s own ratings and a second, rested nose, is expected to separate the two: the sensor and the rested nose are expected to fall slowly together while the wearer’s rating falls fast.",
+ "summary": "A review of fragrance perception reports that makers often hear a product’s scent fades quickly, and attributes this to olfactory adaptation: continued exposure lowers an odour’s perceived intensity [[dalton2000]]. By a perfume seller’s summary of the research, seen as an excerpt, more than half of the adaptation can occur within two minutes [[scentoblog]]. We conjecture that a hobby gas sensor above a scented strip, logged beside the wearer’s ratings and a rested nose, is expected to show how much of the fading is the perfume and how much is the wearer.",
+ "pitch": [
+  "Half an hour after putting on a perfume, most people cannot smell it. So they put on more, or decide it does not last, or buy another.",
+  "There are two explanations and they point opposite ways. The perfume may have evaporated. Or the nose may have tuned it out, the way it tunes out the smell of your own home.",
+  "At home there is no way to tell, because the only instrument is the nose under suspicion. A cheap gas sensor is a second witness. It does not adapt.",
+  "Log the air above a scented strip for a day. Rate your own wrist every quarter of an hour. Have someone who has not been wearing it rate a second strip. Three curves, and the gaps between them are the answer."
+ ],
+ "pitch_punch": "Your perfume ‘faded’ after half an hour. Did it evaporate, or did your nose stop reporting it? A hobby gas sensor is the one witness that does not adapt.",
+ "why_now": [
+  "The effect is real and well studied in laboratories. By a review in a cosmetic-science journal, makers often hear that a scent fades quickly; the cause given is olfactory adaptation, in the receptors and in the brain, and people whose bedrooms were scented for two weeks became less sensitive to that scent [[dalton2000]].",
+  "It is fast. A perfume seller’s summary of the literature, seen as an excerpt, cites a 1970 study in which more than half of the adaptation often occurred within the first two minutes, and a 2015 study in which a third of people could not smell at least one of twenty odours [[scentoblog]]. A seller’s page, not a study.",
+  "Professionals work around it instead of measuring it: perfumers and evaluators limit how long they smell any one fragrance [[dalton2000]].",
+  "What is missing is a home measurement that does not use the adapted nose. Rating every 15 minutes for eight hours gives 32 ratings a day; a sensor reading once a minute for 24 hours on ten fragrances gives 14,400 readings.",
+  "No home method that sets a gas sensor beside a wearer’s ratings to separate evaporation from adaptation was found in one search."
+ ],
+ "why_punch": "Adaptation can halve what you smell within minutes, and makers still hear ‘it faded’. No home measurement separates the two.",
+ "experiment": [
+  "Days 1 to 3: the instrument. A hobby gas-sensor board in a ventilated box above a paper strip. Check that it follows a fixed dose of one fragrance repeatably, and that plain alcohol alone dies away within minutes.",
+  "Days 4 to 8: evaporation curves. Ten fragrances, one strip each, logged for 24 hours. The prediction, written first: curves differ between fragrances by more than repeat runs of one fragrance differ from each other.",
+  "Days 9 to 12: the wearer. Wear one fragrance; rate the wrist every 15 minutes without looking at the sensor. A second person who has not worn it rates a coded strip dosed at the same time. The prediction, written first: the wearer’s rating halves well before the sensor and the rested nose do.",
+  "Days 13 to 14: publish the three curves for each fragrance and the size of the gap, with every run that did not fit."
+ ],
+ "exp_punch": "Log the air above a scented strip with a hobby gas sensor, rate your own wrist every quarter of an hour, and have a rested nose rate a coded strip. Compare the three curves.",
+ "breakthrough": [
+  "A plain answer, fragrance by fragrance, to whether it fades or you adapt.",
+  "Longevity in hours from an instrument, in a hobby that runs on impressions.",
+  "A simple home record of how fast one person’s nose adapts, repeatable over months."
+ ],
+ "risks": [
+  "The sensor is not a nose. It responds to total vapour, alcohol above all, and may be blind to the heavy materials that give a perfume its last hours.",
+  "The wearer knows when the perfume went on. Ratings need coded strips and random timing, or expectation writes the curve.",
+  "A strip is not skin. Warm skin changes what evaporates and how fast.",
+  "Adaptation is specific to each odour and each person. One wearer and one rested nose are an anecdote.",
+  "Humidity and temperature move cheap gas sensors as much as a faint perfume does.",
+  "Industry measures evaporation with laboratory instruments and may know all of this already.",
+  "One search cannot show that nobody has done this at home."
+ ],
+ "open": "that a hobby gas sensor beside a wearer’s ratings and a rested nose separates a perfume’s evaporation from the wearer’s adaptation is a conjecture: nobody has tested it. It is claim <span class=\"mono\">I60-C</span> in the public ledger. That no home method of this kind exists is claim <span class=\"mono\">I60-N</span>, true only to our knowledge after one search. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the sensor sees only the alcohol leave in the first minutes and nothing after, so there is no curve to compare.",
+ "rejected": [
+  "Five candidates were sketched this hour, three of them about making AI better at research. None reached an upside of 4 and survived, so nothing cleared the bar. This one won as the only survivor with a first experiment a person can run at home in a week. The others were dropped as follows.",
+  "A home smell test with a measured stimulus, to track smell loss over months. The high-upside swing, and taken: a portable device already delivers 24 odours under digital control for self-administered testing [[owidgets2024]].",
+  "A spec-sheet referee: an AI reads a product’s claims and designs the cheapest home test for each. Taken in substance: one review lab tests 28 product categories in a dedicated facility [[rtingslab]].",
+  "Reviews with a claim ledger: every statement in a product review labelled by how it was checked. Taken in spirit: one review site says its reviews are designed to verify how many of the makers’ promises are true [[notebookcheck]].",
+  "A home sensor lab that calibrates itself against fixed points, run by an AI agent. The calibration is published: low-cost methods exist for temperature, humidity and carbon dioxide sensors [[lowcostcal2023]]."
+ ],
+ "score_note": "Upside 3: a clear answer to a common question and a small open dataset; not a discovery. Novelty 3: no home method of this kind was found in one search, and 3 is the most one search can support. Data speed 4: a sensor board and a week. Solo fit 5: a shelf of fragrances and a kitchen table. Total 15, below the bar.",
+ "cost": "A hobby gas-sensor board, paper strips and fragrances already owned. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 60: a rating every 15 minutes for eight hours is 32 ratings",
+   "expr": "8 * 60 / 15",
+   "lo": 32,
+   "hi": 32
+  },
+  {
+   "label": "Idea 60: one reading a minute for 24 hours on ten fragrances is 14,400 readings",
+   "expr": "10 * 24 * 60",
+   "lo": 14400,
+   "hi": 14400
+  }
+ ],
+ "card_cites": [
+  "dalton2000",
+  "scentoblog"
+ ],
+ "cites": {
+  "dalton2000": {
+   "chip": "Dalton ’00",
+   "who": "Dalton (2000)",
+   "what": "A review of fragrance perception. Makers often hear that a product’s scent fades quickly; the review attributes this to olfactory adaptation, in which continued exposure lowers an odour’s perceived intensity and detectability, in the receptors and in higher brain regions. In a two-week study people whose bedrooms were continuously scented became less sensitive to that scent. Perfumers and evaluators limit how long they expose themselves to one fragrance.",
+   "src": "‘Fragrance perception: From the nose to the brain’, Journal of Cosmetic Science 51(2) (2000)",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "scentoblog": {
+   "chip": "perfume seller’s blog",
+   "who": "A perfume seller (blog, undated)",
+   "what": "A blog article on why people stop smelling their own perfume. It cites a 1970 laboratory study in which more than half of adaptation often occurred within the first two minutes, a 1996 study of reduced sensitivity lasting up to two weeks, and a 2015 study in which 34 percent of 99 people could not smell at least one of 20 odours. A seller’s summary. Seen only as search-engine excerpts.",
+   "src": "scento.com, ‘Why Can’t I Smell My Own Perfume? What the Science Says’",
+   "kind": "vendor",
+   "read": "excerpt"
+  },
+  "owidgets2024": {
+   "chip": "portable odour delivery ’24",
+   "who": "Authors not captured (2024)",
+   "what": "A compact, portable device that delivers 24 odours with digital control from a phone, built for self-administered and rapid smell testing, including threshold tests that are rarely done in clinics because they are slow. Seen only as search-engine excerpts.",
+   "src": "‘Multi-channel portable odor delivery device for self-administered and rapid smell testing’, Communications Engineering (2024), doi:10.1038/s44172-024-00286-1",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "rtingslab": {
+   "chip": "review lab page",
+   "who": "A product review company (page undated)",
+   "what": "The company’s membership page: a 40,000 square foot dedicated testing facility, 28 product categories, and controlled, repeatable testing so products can be compared across brands and years. The company’s own description. Seen only as a search-engine excerpt.",
+   "src": "rtings.com, membership page",
+   "kind": "vendor",
+   "read": "excerpt"
+  },
+  "notebookcheck": {
+   "chip": "review site article",
+   "who": "A laptop and phone review site (article undated)",
+   "what": "An article on misleading product claims which says the site’s reviews are designed to verify how many of the manufacturers’ promises are actually true. The site’s own description. Seen only as a search-engine excerpt.",
+   "src": "notebookcheck.net, ‘How tech companies are lying to us’",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "lowcostcal2023": {
+   "chip": "low-cost calibration ’23",
+   "who": "González Rivero, Morera Hernández, Schalm and colleagues (2023)",
+   "what": "Low-cost calibration methods for temperature, relative humidity and carbon dioxide sensors, for organisations without reference instruments: temperature from 0 to 50 degrees, humidity from 0 to 90 percent and carbon dioxide up to 1,100 parts per million. Seen only as search-engine excerpts.",
+   "src": "‘A Low-Cost Calibration Method for Temperature, Relative Humidity, and Carbon Dioxide Sensors Used in Air Quality Monitoring Systems’, Atmosphere 14, 191 (2023)",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I60-C",
+   "Idea 60 conjecture: a hobby gas sensor above a scented strip, logged beside the wearer's ratings and a rested nose, separates a perfume's evaporation from the wearer's olfactory adaptation",
+   "EST",
+   "none; nothing has been run; proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I60-N",
+   "No home method that sets a gas sensor beside a wearer's ratings to separate evaporation from adaptation was found",
+   "NOVEL",
+   "prior-art web search 2026-12-19 (AI, 1 standard query, 1 page read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I60-E",
+   "Idea 60 scores: upside 3, novelty 3, data speed 4, solo fit 5; total 15, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I60-X1",
+   "Assumptions: a hobby gas sensor follows a perfume's vapour for hours and not only its alcohol; a second person who has not worn the fragrance is unadapted to it; a paper strip stands in for skin",
+   "EST",
+   "none; drafter's assumptions",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I60-N1",
+   "Sums only: 8 x 60 / 15 is 32; 10 x 24 x 60 is 14,400",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I60-S1",
+   "Makers often hear that a scent fades quickly, attributed to olfactory adaptation; two weeks of exposure lowers sensitivity to that scent (Journal of Cosmetic Science 51(2), 2000)",
+   "CITE",
+   "journal page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I60-S2",
+   "A seller's summary of adaptation studies (scento.com); a portable odour-delivery device for self-administered smell tests (doi:10.1038/s44172-024-00286-1); a review lab's facility (rtings.com); a review site's stated aim (notebookcheck.net); low-cost sensor calibration (Atmosphere 14, 191)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

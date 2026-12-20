@@ -66,6 +66,7 @@ An Open Dossier · **Ideas-001**
 | Idea 54 · What an opinion about an untested idea is worth: fitting the idea rubric to before-and-after expert reviews | 43 research ideas were scored by experts, then carried out, then scored again. The score before predicted the score after with a correlation of +0.03. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | sireviewsrepo, siexecution2025, siideation2024 |
 | Idea 55 · The honest ledger | A chess engine’s thirteen-year ledger of accepted improvements adds up to 2,900 rating points. Its own yardstick measured 850. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | sfrepo, sfregression, winnerscurse2026 |
 | Idea 57 · Do a quantum computer’s errors keep to themselves? An outsider’s check of error independence from the maker’s own shot records | We bet a quantum computer’s errors travel together. In 175,200 public shot records from four machines, they do not. An outsider can now check that, any time. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | qtmspecrepo, qccd2020 |
+| Idea 60 · Fading or nose-blind? Telling a perfume’s evaporation from the wearer’s adaptation with a hobby gas sensor | Your perfume ‘faded’ after half an hour. Did it evaporate, or did your nose stop reporting it? A hobby gas sensor is the one witness that does not adapt. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | dalton2000, scentoblog |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 | Idea 37 · The tide test | One fault fell into step with the tides before it broke. Check every other fault we have the data for. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | beauce2023, qtmpage, glasgow2025 |
 | Idea 34 · The eye as a detector | Can you see a single photon? Decades on, the answer is still disputed. Be the detector. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | tinsley2016, holmes2018, vdreep2023 |
@@ -232,8 +233,11 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 59 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20
 - [PASS] Idea 59: a ten-minute experiment gives about 144 slots in a day
 - [PASS] Idea 59: 600 test episodes in 12 categories is 50 in each
+- [PASS] Idea 60 total: upside 3 + novelty 3 + data speed 4 + solo fit 5 = 15 of 20
+- [PASS] Idea 60: a rating every 15 minutes for eight hours is 32 ratings
+- [PASS] Idea 60: one reading a minute for 24 hours on ten fragrances is 14,400 readings
 
-**TOTAL: 158 checks · 158 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 161 checks · 161 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -259,7 +263,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 59 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 60 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 > **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57 and 58 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
@@ -853,6 +857,16 @@ An AI can propose a thousand experiments and run none. A smart home is a lab it 
 
 A leading test for smart-home AI agents runs entirely in a simulator and reports no real-world trial [SimuHome ’26]. A small real instrument for practising laboratory automation exists, with one lamp and one light sensor [Claude-Light ’25]. We conjecture that an AI agent given a short list of safe switches in a home with an open automation hub is expected to run real experiments on the house itself, such as how fast a room clears humidity with its fan on and off, and to predict the results better as the days go by.
 
+### Idea 60 — Fading or nose-blind? Telling a perfume’s evaporation from the wearer’s adaptation with a hobby gas sensor
+
+Your perfume ‘faded’ after half an hour. Did it evaporate, or did your nose stop reporting it? A hobby gas sensor is the one witness that does not adapt.
+
+`15 of 20 · below the bar · untested: claims I60-C, I60-N, I60-E · chapter idea-060.html`
+
+**The case in one paragraph, with sources**
+
+A review of fragrance perception reports that makers often hear a product’s scent fades quickly, and attributes this to olfactory adaptation: continued exposure lowers an odour’s perceived intensity [Dalton ’00]. By a perfume seller’s summary of the research, seen as an excerpt, more than half of the adaptation can occur within two minutes [perfume seller’s blog]. We conjecture that a hobby gas sensor above a scented strip, logged beside the wearer’s ratings and a rested nose, is expected to show how much of the fading is the perfume and how much is the wearer.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -1182,3 +1196,7 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **SimuHome ’26** — Seo, Yang, Pyo, Kim, Lee and Jo (2026). A smart-home simulator built on an industry device standard: agents control devices through its interface and see how the actions change temperature, humidity and other variables over time. Its benchmark has 600 episodes in 12 categories. Evaluation runs entirely in the simulator; no test in a real home is reported. *‘SimuHome: A Temporal- and Environment-Aware Benchmark for Smart Home LLM Agents’, arXiv:2509.24282*
 
 - **Claude-Light ’25** — Kitchin (2025). Describes a small, remotely accessible instrument for practising laboratory automation: a three-colour light whose levels are set over the web and a photometer that returns ten channels. It is meant for learning scripting, design of experiments and optimisation on a real device with real noise before moving to larger self-driving laboratories. *‘The Evolving Role of Programming and LLMs in the Development of Self-Driving Laboratories’, arXiv:2504.13870*
+
+- **Dalton ’00** — Dalton (2000). A review of fragrance perception. Makers often hear that a product’s scent fades quickly; the review attributes this to olfactory adaptation, in which continued exposure lowers an odour’s perceived intensity and detectability, in the receptors and in higher brain regions. In a two-week study people whose bedrooms were continuously scented became less sensitive to that scent. Perfumers and evaluators limit how long they expose themselves to one fragrance. *‘Fragrance perception: From the nose to the brain’, Journal of Cosmetic Science 51(2) (2000)*
+
+- **perfume seller’s blog** — A perfume seller (blog, undated). A blog article on why people stop smelling their own perfume. It cites a 1970 laboratory study in which more than half of adaptation often occurred within the first two minutes, a 1996 study of reduced sensitivity lasting up to two weeks, and a 2015 study in which 34 percent of 99 people could not smell at least one of 20 odours. A seller’s summary. Seen only as search-engine excerpts. *scento.com, ‘Why Can’t I Smell My Own Perfume? What the Science Says’*

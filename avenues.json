@@ -668,6 +668,17 @@
    ]
   },
   {
+   "name": "Idea 60 · Fading or nose-blind? Telling a perfume’s evaporation from the wearer’s adaptation with a hobby gas sensor",
+   "thesis": "Your perfume ‘faded’ after half an hour. Did it evaporate, or did your nose stop reporting it? A hobby gas sensor is the one witness that does not adapt. Untested conjecture, scored 15 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "dalton2000",
+    "scentoblog"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1640,6 +1651,24 @@
     "expr": "600 / 12",
     "lo": 50,
     "hi": 50
+   },
+   {
+    "label": "Idea 60 total: upside 3 + novelty 3 + data speed 4 + solo fit 5 = 15 of 20",
+    "expr": "3 + 3 + 4 + 5",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 60: a rating every 15 minutes for eight hours is 32 ratings",
+    "expr": "8 * 60 / 15",
+    "lo": 32,
+    "hi": 32
+   },
+   {
+    "label": "Idea 60: one reading a minute for 24 hours on ten fragrances is 14,400 readings",
+    "expr": "10 * 24 * 60",
+    "lo": 14400,
+    "hi": 14400
    }
   ]
  }
