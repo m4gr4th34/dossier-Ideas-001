@@ -1,0 +1,265 @@
+<!--edition
+eyebrow: An Open Dossier · <b>Ideas-001</b> · Idea 54
+title: What an opinion about an untested idea is worth: fitting the idea rubric to before-and-after expert reviews
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<div class="kicker teal">IDEA 54 · AI FOR RESEARCH; RANKING AND BACKTESTING IDEAS</div>
+
+<p class="punch">43 research ideas were scored by experts, then carried out, then scored again. The score before predicted the score after with a correlation of +0.03.</p>
+
+<p class="scores"><span class="mono"><b>15</b> of 20</span> <span class="mono"><b>3</b> upside</span> <span class="mono"><b>2</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>5</b> solo fit</span> <span class="mono pill no">below the bar</span></p>
+
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> Run this hour: across 43 executed ideas, no score given beforehand predicted the score afterwards. Feasibility came closest at +0.18, and that could be chance.</p><p class="glance g-test"><b>First test</b> Run once: nothing distinguishable from zero. Next, pool every public before-and-after pair and fit the rubric to outcomes.</p><p class="glance g-kill"><b>How it dies</b> No more before-and-after pairs exist in public, and 43 ideas can never say more than this.</p></div>
+
+<p class="abstract"><b>The bet · first look run, unchecked.</b> Every idea generator, human or AI, ranks untested ideas by opinion. One public dataset holds expert scores for the same 43 research ideas before and after someone spent about a hundred hours carrying each out. We conjectured that some judgments made before execution, feasibility above all, would predict the rating after it. The predictions were written first. The test, run once by the AI drafter and unchecked, found nothing distinguishable from zero: the overall score before execution had a rank correlation of +0.03 with the overall score after (interval −0.29 to +0.35), and feasibility +0.18 (−0.15 to +0.48). We conjecture that a rubric fitted to outcomes across many such before-and-after pairs is expected to weight feasibility above novelty and excitement. <b>One test with four predictions written down first was run once by the AI drafter on public expert reviews: two predictions were met in the weak sense written, two were not, and no correlation was distinguishable from zero. Nobody has checked it.</b> Drafted by an AI system and not yet reviewed by the author.</p>
+
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>Every list of research ideas is ranked by opinion. This sprint’s list is too. The question nobody can skip is how much those opinions are worth.</p><p>One dataset can say. A hundred-odd researchers scored research ideas on paper. Then 43 of the ideas were actually carried out, about a hundred hours each, and scored again by other experts.</p><p>This hour the two sets of scores were put side by side, with four predictions written first. The result is blunt. Nothing an expert said beforehand predicted the score afterwards. The overall score before execution told you almost nothing; feasibility came closest, and even that could be chance.</p><p>The idea is to stop guessing the weights in an idea rubric and fit them to outcomes, wherever before-and-after pairs exist.</p></div></details>
+
+<h2><span class="num">01</span>Why now</h2>
+
+<p class="fact"><b>The data are public and small enough to check by hand.</b> 337 reviews of 147 ideas before execution, and 181 reviews of the 43 executed ideas, 24 written by a language model and 19 by experts <button class="cite" data-c="sireviewsrepo">idea reviews repo</button>. The counts are the AI drafter’s, from the files.</p>
+
+<p class="fact"><b>The known result.</b> By the paper’s abstract, seen as an excerpt, the model’s ideas lost more after execution on every metric <button class="cite" data-c="siexecution2025">Si ’25 execution</button>. In the files, the model’s ideas fell from a mean overall score of 5.38 to 3.41 and the experts’ from 4.60 to 3.97.</p>
+
+<p class="fact"><b>The test, fixed first, run once by the AI drafter and unchecked.</b> Each score was centred on its condition, so that gap cannot drive a correlation. Rank correlations with the overall score after execution: novelty −0.04, feasibility +0.18, expected effectiveness +0.04, excitement +0.04, overall +0.03. Every interval spans zero; a typical one runs from about −0.3 to +0.35.</p>
+
+<p class="fact"><b>The four predictions.</b> Feasibility predicts the outcome: not met (+0.18, interval −0.15 to +0.48). Novelty does not predict it: met (−0.04). Disagreement among reviewers predicts how far the score moves: not met (−0.09). Feasibility plus effectiveness beats the overall score: met only as a point estimate (+0.22 against +0.03; the difference could be chance).</p>
+
+<p class="fact"><b>It is not a new question.</b> The paper’s contents list, seen as an excerpt, includes an appendix on the correlation between scores before and after execution <button class="cite" data-c="siexecution2025">Si ’25 execution</button>. What was added here is the cross-check from feasibility, the disagreement test and the centring.</p>
+
+<p class="fact nolead">The earlier study behind the ideas involved 104 researchers and found the model’s ideas rated more novel than the experts’ <button class="cite" data-c="siideation2024">Si ’24 ideation</button>. Novelty is the judgment this test found least useful.</p>
+
+<p class="fact"><b>It bears on this sprint.</b> Its scores are opinions of the same kind, given before anything was run. We conjecture that they deserve about as much weight.</p>
+
+<h2><span class="num">02</span>The first two weeks</h2>
+
+<p class="note">Mostly a plan: only the first look described on this page has been run, once, by the AI drafter. The rest has not been done, and each duration is an expectation.</p>
+
+<p class="step"><b>Day 0</b> Done this hour, unchecked. One test, four predictions written first. Script and printed output are published with this page.</p>
+
+<p class="step"><b>Days 1 to 4</b> Find more before-and-after pairs. Candidates: registered reports with open reviews of the plan and a later result, grant scores with later output, and automated research systems that score an idea and then run it. This search has not been done.</p>
+
+<p class="step"><b>Days 5 to 10</b> Fit one rubric to all pairs: which judgment made beforehand, in which field, predicts the outcome, and by how much.</p>
+
+<p class="step"><b>Days 11 to 14</b> Publish the fitted weights with intervals, and re-rank this sprint’s ideas with them beside the original scores.</p>
+
+<h2><span class="num">03</span>If it works</h2>
+
+<p class="win nolead">Weights for an idea rubric that come from outcomes, with honest intervals, in place of taste.</p>
+
+<p class="win nolead">A measured discount on any ranking of untested ideas, human or AI.</p>
+
+<p class="win nolead">A public ledger of before-and-after pairs that idea-ranking systems can be tested against.</p>
+
+<h2><span class="num">04</span>How it dies</h2>
+
+<p class="kill"><b>Forty-three ideas.</b> An interval of about ±0.3 cannot tell no relation from a moderate one.</p>
+
+<p class="kill"><b>The authors asked the central question already.</b> Only the feasibility cross-check, the disagreement test and the centring are additions.</p>
+
+<p class="kill nolead">Different people scored before and after, on forms that differ; the score after also reflects whoever carried the idea out.</p>
+
+<p class="kill"><b>One field: prompting research in language technology.</b> Nothing here says it holds elsewhere.</p>
+
+<p class="kill nolead">Most ideas had only two reviewers before execution, so each score before is noisy, which pulls any correlation toward zero.</p>
+
+<p class="kill"><b>More before-and-after pairs may not exist in public.</b> That search has not been done.</p>
+
+<p class="kill nolead">Everything was run by the AI drafter, once, and checked by nobody.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that a rubric fitted to before-and-after pairs is expected to weight feasibility above novelty and excitement is a conjecture; the one test run found no relation distinguishable from zero. It is claim <span class="mono">I54-C</span> in the public ledger. The test’s numbers are claim <span class="mono">I54-D1</span>, computed once by the AI drafter and unchecked. That the feasibility cross-check and the disagreement test are new is claim <span class="mono">I54-N</span>, true only to our knowledge after one search. <b>The first person to confirm or refute any of these gets named credit in the next version.</b>
+</div>
+
+<h2><span class="num">05</span>What lost this hour</h2>
+
+<p class="note">Six candidates were sketched this hour, three of them about making AI better at research. None reached an upside of 4 with a total of 16, so nothing cleared the bar. This one won because its test could be run within the hour on real expert reviews. The others were dropped as follows.</p>
+
+<p class="lost"><b>The taken rate: of the candidates an AI proposes, what share is already published, field by field, counted on this sprint’s own log.</b> The second survivor; not run. The question has been asked: one expert study had participants hunt for existing sources behind research documents written by a language model <button class="cite" data-c="glitters2025">plagiarism study ’25</button>. It lost on upside. About 14 of 20.</p>
+
+<p class="lost"><b>Novelty by dataset: check who has already analysed the same data before calling an idea new.</b> The plumbing exists: one group mines the sentences around citations to link research questions to datasets <button class="cite" data-c="datasetcontexts2026">dataset contexts ’26</button>. It lost on upside.</p>
+
+<p class="lost"><b>Are exoplanet error bars honest, read from the edit history of an open catalogue.</b> Taken in part: one catalogue paper found 494 planets whose radius is quoted more precisely than their star’s <button class="cite" data-c="gaiaexo2025">Gaia exoplanet catalogue ’25</button>.</p>
+
+<p class="lost"><b>Reports of unidentified objects as a census of rocket launches.</b> Taken: a study traced a rise in reports to the start of regular satellite launches <button class="cite" data-c="ufostarlink2023">sighting reports ’23</button>.</p>
+
+<p class="lost"><b>A century of sky brightness from variable-star observers’ records of stars they could not see, read against the Moon.</b> No such use was found in one search. Dropped as a close sibling of the last four hours’ ideas; it belongs in the plan of the Moon method, not on the list.</p>
+
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 54 of the 72-hour idea sprint, in ai for research; ranking and backtesting ideas, proposed Saturday 19 December 2026, 16:00 PT. This page is a working draft produced by an AI system inside one hour. The idea is a proposal with one first look, run once by the AI drafter and checked by nobody; it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 3, novelty 2, data speed 5, solo fit 5; total 15 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I54-E</span> in the ledger, and the author has not signed them. Upside 3: a calibration of how ideas are ranked, not a discovery; it would be 4 if enough before-and-after pairs exist to fit a rubric that works across fields, which is unknown. Novelty 2: the authors of the data asked the central question. Data speed 5: tested within the hour. Solo fit 5: public files and a laptop. Total 15, below the bar.</p><p>A laptop. The reviews are public. Not priced.</p></div></details>
+
+<p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
+<!--/slot:body-->
+<!--slot:head_extra-->
+
+  /* MODERN-LOOK:START (written by tools/build_ideas.py; edit MODERN_CSS there) */
+  :root{--paper:#f6f7f9;--ink:#0d1117;--ink2:#5b6472;--card:#ffffff;--line:rgba(13,17,23,.09);
+        --accent:#4f46e5;--accent-soft:#eef0ff;--teal:#4f46e5;--teal-soft:#eef0ff;--teal-glow:rgba(79,70,229,.28);
+        --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+        --serif:var(--display)}
+  body::after{display:none}
+  body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  header{background-color:#0d1117;color:#fff;border-bottom:none;padding:26px 0 46px;
+         background-image:radial-gradient(900px 380px at 88% -12%,rgba(99,102,241,.50),transparent 60%),radial-gradient(700px 340px at -5% 115%,rgba(20,184,166,.26),transparent 60%)}
+  .eyebrow{color:rgba(255,255,255,.60);letter-spacing:.12em;font-size:11.5px}
+  .eyebrow b{color:#a5b4fc}
+  h1{font-family:var(--display);font-weight:800;letter-spacing:-.032em;line-height:1.04;font-size:clamp(30px,5.6vw,54px);margin:.75em 0 .38em;color:#fff;text-wrap:balance}
+  .byline{font-family:var(--display);font-style:normal;color:rgba(255,255,255,.74);font-size:15px}
+  .byline-updated,.byline-status{color:rgba(255,255,255,.50)}
+  header .btn{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-family:var(--display);font-weight:600;font-size:13.5px;padding:8px 15px;box-shadow:none}
+  header .btn.primary,header .btn.primary:hover{background:#fff;color:#0d1117;border-color:#fff;box-shadow:none}
+  .provenance{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px}
+  .provenance .pv-item{color:#fff;border-right-color:rgba(255,255,255,.12)}
+  .provenance .pv-k{color:rgba(255,255,255,.52)}
+  .provenance a.pv-item .pv-v{color:#a5b4fc}
+  .provenance a.pv-item:hover{background:rgba(255,255,255,.07)}
+  .lineage-strip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
+  .lineage-strip b{color:#fff}.lineage-strip a{color:#a5b4fc}
+  h2{font-family:var(--display);font-weight:750;font-size:29px;letter-spacing:-.022em;line-height:1.15;margin:58px 0 8px}
+  h2 .num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 9px;margin-right:12px;vertical-align:6px}
+  h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.015em;line-height:1.25;margin:36px 0 4px}
+  .abstract{font-family:var(--display);font-size:17px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 34px rgba(13,17,23,.06);max-width:none}
+  .abstract b{color:var(--ink)}
+  .abstract b:first-child{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .kicker{letter-spacing:.1em}
+  .kicker.teal{color:var(--accent)}
+  .punch{font-family:var(--display);font-style:normal;font-weight:700;font-size:21px;line-height:1.3;letter-spacing:-.015em;border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0 22px;max-width:46ch}
+  .openclaim,.forecast,.reported{border-radius:14px;border-width:1px;border-left-width:4px}
+  .cite{border-radius:999px;border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+  .popcard{border-radius:12px;border-left-width:3px;box-shadow:0 6px 22px rgba(13,17,23,.06)}
+  .popcard.citecard{border-left-color:var(--accent)}
+  .howto{border:1px solid var(--line);border-radius:14px}
+  .av-card{border-radius:16px;border:1px solid var(--line);border-top:1px solid var(--line);box-shadow:0 6px 24px rgba(13,17,23,.05)}
+  .av-card.t-open,.av-card.t-est,.av-card.t-forecast,.av-card.t-reported{border-top-color:var(--line)}
+  .av-card .av-name{font-family:var(--display);font-weight:700;letter-spacing:-.012em}
+  .s-chip{border-radius:999px}
+  .console{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  button#run{border-radius:999px;background:var(--accent)}
+  .tally{border-top:1px solid var(--line)}
+  .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
+  .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
+  footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
+  /* MODERN-LOOK:END */
+
+  .kicker:first-child{margin-top:34px}
+  .kicker + .punch{font-size:clamp(28px,4.8vw,42px);font-weight:800;letter-spacing:-.032em;line-height:1.08;border-left:none;padding:0;margin:10px 0 18px;max-width:20ch;text-wrap:balance}
+  .scores{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 26px;max-width:none}
+  .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+  .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
+  .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
+  h2 + .punch{margin-top:12px}
+  @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
+<!--/slot:head_extra-->
+<!--slot:cites-->
+<!-- GENERATED by tools/build_ideas.py from ideas/idea-054.json. Edit the JSON, not this file. -->
+<script type="application/json" id="cites-data">
+{
+ "sireviewsrepo": {
+  "who": "The authors of two studies of research ideas written by a language model and by experts (repository, read 19 December 2026)",
+  "what": "The released reviews of both studies: 337 expert reviews of 147 ideas before execution, with scores for novelty, feasibility, expected effectiveness, excitement and overall, and 181 reviews of the 43 ideas that were carried out, with reviewer names removed. The repository also holds the authors’ own scripts, one of which correlates scores before and after execution. Counted by the AI drafter from the files.",
+  "src": "NoviScl/AI-Researcher, folders reviews_ideation and reviews_execution, GitHub, commit e5dd05a"
+ },
+ "siexecution2025": {
+  "who": "Si, Hashimoto and Yang (2025)",
+  "what": "An execution study: 43 expert researchers each carried out one randomly assigned idea, written either by experts or by a language model, and the projects were reviewed blind. Comparing scores before and after execution, the model’s ideas decreased significantly more on novelty, excitement, effectiveness and overall. Its contents list includes an appendix on the correlation between ideation and execution scores. Seen only as search-engine excerpts.",
+  "src": "‘The Ideation-Execution Gap: Execution Outcomes of LLM-Generated versus Human Research Ideas’, arXiv:2506.20803"
+ },
+ "siideation2024": {
+  "who": "Si, Yang and Hashimoto (2024)",
+  "what": "A blind study with 104 researchers in language technology: 49 wrote research ideas and 79 reviewed ideas written by experts and by a language-model agent. Reviewers rated the model’s ideas as more novel; they scored slightly lower on feasibility, a gap the paper does not call conclusive.",
+  "src": "‘Can LLMs Generate Novel Research Ideas? A Large-Scale Human Study with 100+ NLP Researchers’, arXiv:2409.04109"
+ },
+ "glitters2025": {
+  "who": "Authors not captured (2025)",
+  "what": "An expert-led evaluation in which experts were asked to look for similarities between research documents generated by a language model and existing work, instead of rating novelty. Seen only as a search-engine excerpt.",
+  "src": "‘All That Glitters is Not Novel: Plagiarism in AI Generated Research’, arXiv:2502.16487"
+ },
+ "datasetcontexts2026": {
+  "who": "Tan, Duan and colleagues (2026)",
+  "what": "Finds datasets for a research question by mining the text around citations, recognising dataset mentions with language models, so that discovery rests on actual research use. Seen only as a search-engine excerpt.",
+  "src": "‘Multi-Disciplinary Dataset Discovery from Citation-Verified Literature Contexts’, arXiv:2601.05099"
+ },
+ "gaiaexo2025": {
+  "who": "Authors not captured (2025)",
+  "what": "A catalogue of exoplanets and host stars that reports no fewer than 494 cases where the relative error on a planet’s radius is smaller than that on its star’s radius, and 1,157 where the planet’s mass error is under two thirds of the star’s. Seen only as a search-engine excerpt.",
+  "src": "‘The Gaia spectroscopic catalogue of exoplanets and host stars’, arXiv:2505.22205"
+ },
+ "ufostarlink2023": {
+  "who": "A science news site reporting a journal study (2023)",
+  "what": "A study of weekly counts of reports to a national sighting centre from 1994 to 2020 found no link between the 2020 rise and pandemic measures, and identified the start of regular satellite launches in late 2019 as a cause. Seen only as a search-engine excerpt.",
+  "src": "phys.org, ‘New study investigates the impact of the COVID-19 pandemic on UFO reporting’, 17 March 2023"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Idea 54 of Dossier Ideas-001, on its own page. It is a living page: it stays open, can be amended, and carries no DOI. The list of every idea, with the console that recomputes each score total, is <a href="index.html">the front page</a>, which is Chapter 1. How each source was read, and what has not been reviewed, is on the <a href="dossier.html">audit trail</a>. All chapters are listed <a href="lineage.html">here</a>.
+  <br><br><a href="idea-053.html">← Idea 53</a> &nbsp;·&nbsp; <a href="lineage.html">All ideas</a>
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. Ideas 49, 50, 51, 52, 53 and 54 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried.</span>
+</footer>
+
+<!--/slot:foot-->

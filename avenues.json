@@ -599,6 +599,18 @@
    ]
   },
   {
+   "name": "Idea 54 · What an opinion about an untested idea is worth: fitting the idea rubric to before-and-after expert reviews",
+   "thesis": "43 research ideas were scored by experts, then carried out, then scored again. The score before predicted the score after with a correlation of +0.03. Untested conjecture, scored 15 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "sireviewsrepo",
+    "siexecution2025",
+    "siideation2024"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1439,6 +1451,30 @@
     "expr": "(21.30 - 20.75) / (21.60 - 20.58)",
     "lo": 0.5,
     "hi": 0.58
+   },
+   {
+    "label": "Idea 54 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
+    "expr": "3 + 2 + 5 + 5",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 54: 24 ideas written by a language model plus 19 by experts make 43 executed ideas",
+    "expr": "24 + 19",
+    "lo": 43,
+    "hi": 43
+   },
+   {
+    "label": "Idea 54: the model’s ideas fell from 5.38 to 3.41, about 2.0 points",
+    "expr": "(538 - 341) / 100",
+    "lo": 1.9,
+    "hi": 2.05
+   },
+   {
+    "label": "Idea 54: the experts’ ideas fell from 4.60 to 3.97, about 0.6 points",
+    "expr": "(460 - 397) / 100",
+    "lo": 0.6,
+    "hi": 0.66
    }
   ]
  }

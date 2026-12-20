@@ -1,0 +1,24 @@
+executed ideas 43 {'AI': 24, 'Human': 19} | reviews before 100 after 181
+mean overall before / after by condition:
+           overall_score  post_overall_score  move
+condition                                         
+AI                  5.38                3.41 -1.98
+Human               4.60                3.97 -0.63
+== rank correlation of each before-execution score with the overall score after execution (condition-centred, 43 ideas)
+novelty_score          rho -0.04 (95% -0.33 to +0.26)
+feasibility_score      rho +0.18 (95% -0.15 to +0.48)
+effectiveness_score    rho +0.04 (95% -0.32 to +0.36)
+excitement_score       rho +0.04 (95% -0.27 to +0.35)
+overall_score          rho +0.03 (95% -0.29 to +0.35)
+feas_plus_eff          rho +0.22 (95% -0.12 to +0.51)
+sd_overall             rho +0.05 (95% -0.30 to +0.39)
+P1 feasibility predicts the outcome (rho > 0, interval excludes zero): NOT MET
+P2 novelty does not (rho <= +0.10): MET
+P3 disagreement before vs absolute move: rho -0.09 (95% -0.39 to +0.22): NOT MET
+P4 feasibility+effectiveness minus overall-before, difference in rho: +0.19 (95% -0.24 to +0.58): MET
+== not predictions, printed for the record
+disagreement before vs signed move: rho +0.19 (95% -0.13 to +0.47)
+AI ideas 24 novelty +0.12 feasibility +0.24 effectiveness -0.09 excitement -0.19 overall -0.09
+Human ideas 19 novelty -0.19 feasibility +0.18 effectiveness +0.21 excitement +0.28 overall +0.12
+uncentred, all 43: novelty -0.10 feasibility +0.19 effectiveness -0.04 excitement -0.09 overall -0.06
+before-execution reviews per executed idea: {2: 30, 3: 12, 4: 1}

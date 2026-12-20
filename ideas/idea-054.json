@@ -1,0 +1,206 @@
+{
+ "n": 54,
+ "name": "What an opinion about an untested idea is worth: fitting the idea rubric to before-and-after expert reviews",
+ "field": "AI for research; ranking and backtesting ideas",
+ "slot": "Saturday 19 December 2026, 16:00 PT",
+ "scores": {
+  "upside": 3,
+  "novelty": 2,
+  "data": 5,
+  "solo": 5
+ },
+ "tried": "One test with four predictions written down first was run once by the AI drafter on public expert reviews: two predictions were met in the weak sense written, two were not, and no correlation was distinguishable from zero. Nobody has checked it.",
+ "thesis": "The bet, tested once: every idea generator, human or AI, ranks untested ideas by opinion. One public dataset holds expert scores for the same 43 research ideas before and after someone spent about a hundred hours carrying each out. We conjectured that some judgments made before execution, feasibility above all, would predict the rating after it. The predictions were written first. The test, run once by the AI drafter and unchecked, found nothing distinguishable from zero: the overall score before execution had a rank correlation of +0.03 with the overall score after (interval −0.29 to +0.35), and feasibility +0.18 (−0.15 to +0.48). We conjecture that a rubric fitted to outcomes across many such before-and-after pairs is expected to weight feasibility above novelty and excitement.",
+ "summary": "A public repository holds expert reviews of the same research ideas before and after they were carried out [[sireviewsrepo]]. By its abstract, seen as an excerpt, the scores of ideas written by a language model fell further after execution than those of ideas written by experts [[siexecution2025]]; the earlier study had found the model’s ideas judged more novel [[siideation2024]]. In a test fixed in advance, run once and unchecked, no score given before execution predicted the overall score after it across the 43 ideas; feasibility came closest at +0.18. We conjecture that a rubric fitted to outcomes is expected to weight feasibility above novelty.",
+ "pitch": [
+  "Every list of research ideas is ranked by opinion. This sprint’s list is too. The question nobody can skip is how much those opinions are worth.",
+  "One dataset can say. A hundred-odd researchers scored research ideas on paper. Then 43 of the ideas were actually carried out, about a hundred hours each, and scored again by other experts.",
+  "This hour the two sets of scores were put side by side, with four predictions written first. The result is blunt. Nothing an expert said beforehand predicted the score afterwards. The overall score before execution told you almost nothing; feasibility came closest, and even that could be chance.",
+  "The idea is to stop guessing the weights in an idea rubric and fit them to outcomes, wherever before-and-after pairs exist."
+ ],
+ "pitch_punch": "43 research ideas were scored by experts, then carried out, then scored again. The score before predicted the score after with a correlation of +0.03.",
+ "why_now": [
+  "The data are public and small enough to check by hand: 337 reviews of 147 ideas before execution, and 181 reviews of the 43 executed ideas, 24 written by a language model and 19 by experts [[sireviewsrepo]]. The counts are the AI drafter’s, from the files.",
+  "The known result: by the paper’s abstract, seen as an excerpt, the model’s ideas lost more after execution on every metric [[siexecution2025]]. In the files, the model’s ideas fell from a mean overall score of 5.38 to 3.41 and the experts’ from 4.60 to 3.97.",
+  "The test, fixed first, run once by the AI drafter and unchecked. Each score was centred on its condition, so that gap cannot drive a correlation. Rank correlations with the overall score after execution: novelty −0.04, feasibility +0.18, expected effectiveness +0.04, excitement +0.04, overall +0.03. Every interval spans zero; a typical one runs from about −0.3 to +0.35.",
+  "The four predictions. Feasibility predicts the outcome: not met (+0.18, interval −0.15 to +0.48). Novelty does not predict it: met (−0.04). Disagreement among reviewers predicts how far the score moves: not met (−0.09). Feasibility plus effectiveness beats the overall score: met only as a point estimate (+0.22 against +0.03; the difference could be chance).",
+  "It is not a new question. The paper’s contents list, seen as an excerpt, includes an appendix on the correlation between scores before and after execution [[siexecution2025]]. What was added here is the cross-check from feasibility, the disagreement test and the centring.",
+  "The earlier study behind the ideas involved 104 researchers and found the model’s ideas rated more novel than the experts’ [[siideation2024]]. Novelty is the judgment this test found least useful.",
+  "It bears on this sprint. Its scores are opinions of the same kind, given before anything was run. We conjecture that they deserve about as much weight."
+ ],
+ "why_punch": "Run this hour: across 43 executed ideas, no score given beforehand predicted the score afterwards. Feasibility came closest at +0.18, and that could be chance.",
+ "experiment": [
+  "Day 0: done this hour, unchecked. One test, four predictions written first. Script and printed output are published with this page.",
+  "Days 1 to 4: find more before-and-after pairs. Candidates: registered reports with open reviews of the plan and a later result, grant scores with later output, and automated research systems that score an idea and then run it. This search has not been done.",
+  "Days 5 to 10: fit one rubric to all pairs: which judgment made beforehand, in which field, predicts the outcome, and by how much.",
+  "Days 11 to 14: publish the fitted weights with intervals, and re-rank this sprint’s ideas with them beside the original scores."
+ ],
+ "exp_punch": "Run once: nothing distinguishable from zero. Next, pool every public before-and-after pair and fit the rubric to outcomes.",
+ "breakthrough": [
+  "Weights for an idea rubric that come from outcomes, with honest intervals, in place of taste.",
+  "A measured discount on any ranking of untested ideas, human or AI.",
+  "A public ledger of before-and-after pairs that idea-ranking systems can be tested against."
+ ],
+ "risks": [
+  "Forty-three ideas. An interval of about ±0.3 cannot tell no relation from a moderate one.",
+  "The authors asked the central question already. Only the feasibility cross-check, the disagreement test and the centring are additions.",
+  "Different people scored before and after, on forms that differ; the score after also reflects whoever carried the idea out.",
+  "One field: prompting research in language technology. Nothing here says it holds elsewhere.",
+  "Most ideas had only two reviewers before execution, so each score before is noisy, which pulls any correlation toward zero.",
+  "More before-and-after pairs may not exist in public. That search has not been done.",
+  "Everything was run by the AI drafter, once, and checked by nobody."
+ ],
+ "open": "that a rubric fitted to before-and-after pairs is expected to weight feasibility above novelty and excitement is a conjecture; the one test run found no relation distinguishable from zero. It is claim <span class=\"mono\">I54-C</span> in the public ledger. The test’s numbers are claim <span class=\"mono\">I54-D1</span>, computed once by the AI drafter and unchecked. That the feasibility cross-check and the disagreement test are new is claim <span class=\"mono\">I54-N</span>, true only to our knowledge after one search. <b>The first person to confirm or refute any of these gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: no more before-and-after pairs exist in public, and 43 ideas can never say more than this.",
+ "rejected": [
+  "Six candidates were sketched this hour, three of them about making AI better at research. None reached an upside of 4 with a total of 16, so nothing cleared the bar. This one won because its test could be run within the hour on real expert reviews. The others were dropped as follows.",
+  "The taken rate: of the candidates an AI proposes, what share is already published, field by field, counted on this sprint’s own log. The second survivor; not run. The question has been asked: one expert study had participants hunt for existing sources behind research documents written by a language model [[glitters2025]]. It lost on upside. About 14 of 20.",
+  "Novelty by dataset: check who has already analysed the same data before calling an idea new. The plumbing exists: one group mines the sentences around citations to link research questions to datasets [[datasetcontexts2026]]. It lost on upside.",
+  "Are exoplanet error bars honest, read from the edit history of an open catalogue. Taken in part: one catalogue paper found 494 planets whose radius is quoted more precisely than their star’s [[gaiaexo2025]].",
+  "Reports of unidentified objects as a census of rocket launches. Taken: a study traced a rise in reports to the start of regular satellite launches [[ufostarlink2023]].",
+  "A century of sky brightness from variable-star observers’ records of stars they could not see, read against the Moon. No such use was found in one search. Dropped as a close sibling of the last four hours’ ideas; it belongs in the plan of the Moon method, not on the list."
+ ],
+ "score_note": "Upside 3: a calibration of how ideas are ranked, not a discovery; it would be 4 if enough before-and-after pairs exist to fit a rubric that works across fields, which is unknown. Novelty 2: the authors of the data asked the central question. Data speed 5: tested within the hour. Solo fit 5: public files and a laptop. Total 15, below the bar.",
+ "cost": "A laptop. The reviews are public. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 54: 24 ideas written by a language model plus 19 by experts make 43 executed ideas",
+   "expr": "24 + 19",
+   "lo": 43,
+   "hi": 43
+  },
+  {
+   "label": "Idea 54: the model’s ideas fell from 5.38 to 3.41, about 2.0 points",
+   "expr": "(538 - 341) / 100",
+   "lo": 1.9,
+   "hi": 2.05
+  },
+  {
+   "label": "Idea 54: the experts’ ideas fell from 4.60 to 3.97, about 0.6 points",
+   "expr": "(460 - 397) / 100",
+   "lo": 0.6,
+   "hi": 0.66
+  }
+ ],
+ "card_cites": [
+  "sireviewsrepo",
+  "siexecution2025",
+  "siideation2024"
+ ],
+ "cites": {
+  "sireviewsrepo": {
+   "chip": "idea reviews repo",
+   "who": "The authors of two studies of research ideas written by a language model and by experts (repository, read 19 December 2026)",
+   "what": "The released reviews of both studies: 337 expert reviews of 147 ideas before execution, with scores for novelty, feasibility, expected effectiveness, excitement and overall, and 181 reviews of the 43 ideas that were carried out, with reviewer names removed. The repository also holds the authors’ own scripts, one of which correlates scores before and after execution. Counted by the AI drafter from the files.",
+   "src": "NoviScl/AI-Researcher, folders reviews_ideation and reviews_execution, GitHub, commit e5dd05a",
+   "kind": "repo",
+   "read": "page"
+  },
+  "siexecution2025": {
+   "chip": "Si ’25 execution",
+   "who": "Si, Hashimoto and Yang (2025)",
+   "what": "An execution study: 43 expert researchers each carried out one randomly assigned idea, written either by experts or by a language model, and the projects were reviewed blind. Comparing scores before and after execution, the model’s ideas decreased significantly more on novelty, excitement, effectiveness and overall. Its contents list includes an appendix on the correlation between ideation and execution scores. Seen only as search-engine excerpts.",
+   "src": "‘The Ideation-Execution Gap: Execution Outcomes of LLM-Generated versus Human Research Ideas’, arXiv:2506.20803",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "siideation2024": {
+   "chip": "Si ’24 ideation",
+   "who": "Si, Yang and Hashimoto (2024)",
+   "what": "A blind study with 104 researchers in language technology: 49 wrote research ideas and 79 reviewed ideas written by experts and by a language-model agent. Reviewers rated the model’s ideas as more novel; they scored slightly lower on feasibility, a gap the paper does not call conclusive.",
+   "src": "‘Can LLMs Generate Novel Research Ideas? A Large-Scale Human Study with 100+ NLP Researchers’, arXiv:2409.04109",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "glitters2025": {
+   "chip": "plagiarism study ’25",
+   "who": "Authors not captured (2025)",
+   "what": "An expert-led evaluation in which experts were asked to look for similarities between research documents generated by a language model and existing work, instead of rating novelty. Seen only as a search-engine excerpt.",
+   "src": "‘All That Glitters is Not Novel: Plagiarism in AI Generated Research’, arXiv:2502.16487",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "datasetcontexts2026": {
+   "chip": "dataset contexts ’26",
+   "who": "Tan, Duan and colleagues (2026)",
+   "what": "Finds datasets for a research question by mining the text around citations, recognising dataset mentions with language models, so that discovery rests on actual research use. Seen only as a search-engine excerpt.",
+   "src": "‘Multi-Disciplinary Dataset Discovery from Citation-Verified Literature Contexts’, arXiv:2601.05099",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "gaiaexo2025": {
+   "chip": "Gaia exoplanet catalogue ’25",
+   "who": "Authors not captured (2025)",
+   "what": "A catalogue of exoplanets and host stars that reports no fewer than 494 cases where the relative error on a planet’s radius is smaller than that on its star’s radius, and 1,157 where the planet’s mass error is under two thirds of the star’s. Seen only as a search-engine excerpt.",
+   "src": "‘The Gaia spectroscopic catalogue of exoplanets and host stars’, arXiv:2505.22205",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "ufostarlink2023": {
+   "chip": "sighting reports ’23",
+   "who": "A science news site reporting a journal study (2023)",
+   "what": "A study of weekly counts of reports to a national sighting centre from 1994 to 2020 found no link between the 2020 rise and pandemic measures, and identified the start of regular satellite launches in late 2019 as a cause. Seen only as a search-engine excerpt.",
+   "src": "phys.org, ‘New study investigates the impact of the COVID-19 pandemic on UFO reporting’, 17 March 2023",
+   "kind": "press",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I54-C",
+   "Idea 54 conjecture: a rubric fitted to before-and-after pairs of expert reviews weights feasibility above novelty and excitement, and scores given to untested ideas deserve a measured discount",
+   "EST",
+   "one test on 43 ideas run once by the AI drafter (I54-D1), nothing distinguishable from zero; proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I54-N",
+   "No earlier test of feasibility before execution, or of reviewer disagreement, against scores after execution on these reviews was found; the authors report a correlation of scores before and after",
+   "NOVEL",
+   "prior-art web search 2026-12-19 (AI, 2 standard queries, 1 page read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I54-E",
+   "Idea 54 scores: upside 3, novelty 2, data speed 5, solo fit 5; total 15, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I54-D1",
+   "Before-and-after test, 43 executed ideas (24 model-written, 19 expert-written; 100 reviews before, 181 after), scores centred on condition, rank correlation with the overall score after execution: novelty -0.04 (95 percent interval -0.33 to +0.26), feasibility +0.18 (-0.15 to +0.48), effectiveness +0.04 (-0.32 to +0.36), excitement +0.04 (-0.27 to +0.35), overall +0.03 (-0.29 to +0.35), feasibility plus effectiveness +0.22 (-0.12 to +0.51); disagreement before against absolute move -0.09 (-0.39 to +0.22); predictions: feasibility predicts NOT met, novelty does not predict met, disagreement predicts the move NOT met, feasibility plus effectiveness beats overall met as a point estimate only (+0.19, -0.24 to +0.58); mean overall before and after 5.38 and 3.41 (model), 4.60 and 3.97 (experts)",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-054-before-and-after-test.py, printed output beside it), with the predictions written in the script before it was run; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I54-N1",
+   "Sums only: 24 + 19 is 43; 5.38 - 3.41 is 1.97; 4.60 - 3.97 is 0.63",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I54-S1",
+   "A blind study with 104 researchers found research ideas from a language-model agent rated more novel than experts' (arXiv:2409.04109)",
+   "CITE",
+   "arXiv abstract page fetched once by an automated reader (stored copy, first 100,000 characters); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I54-S2",
+   "Released expert reviews of research ideas before and after execution (GitHub NoviScl/AI-Researcher, commit e5dd05a)",
+   "REPORTED",
+   "repository README and both review files read once by an automated reader; no person opened them",
+   "REPORTED"
+  ],
+  [
+   "I54-S3",
+   "Model-written ideas lose more after execution, and an appendix correlates scores before and after (arXiv:2506.20803); experts hunting sources of model-written research documents (arXiv:2502.16487); dataset discovery from citation contexts (arXiv:2601.05099); 494 planets with a radius error smaller than the star's (arXiv:2505.22205); satellite launches and sighting reports (phys.org, 2023)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

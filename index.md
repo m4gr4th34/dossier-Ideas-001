@@ -4,7 +4,7 @@ An Open Dossier · **Ideas-001**
 
 *Irfan Ali-Khan — Independent Researcher*
 
-**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52 and 53 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
+**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53 and 54 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
 
 ## Avenues
 
@@ -60,6 +60,7 @@ An Open Dossier · **Ideas-001**
 | Idea 42 · The launch dent | Every launch eats a hole in the ionosphere. Nobody has checked what that does to radio since 1979. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | chou2018, sarrazin1982, wsprposter2024 |
 | Idea 51 · Reach first | In 48 hours this sprint tested nothing. Then it started from data it could reach and ran three analyses in three hours. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | autodiscovery2025, rdatasetsindex, metfnsdata |
 | Idea 53 · The sky atlas against five thousand pairs of eyes: checking a satellite-based map of sky brightness with Moon-calibrated star counts | The light-pollution maps are models. Five thousand stargazers under the Moon give a second opinion. They agree in the middle and part ways at both ends. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | lorenzatlas, metfnsdata, kyba2013 |
+| Idea 54 · What an opinion about an untested idea is worth: fitting the idea rubric to before-and-after expert reviews | 43 research ideas were scored by experts, then carried out, then scored again. The score before predicted the score after with a correlation of +0.03. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | sireviewsrepo, siexecution2025, siideation2024 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 | Idea 37 · The tide test | One fault fell into step with the tides before it broke. Check every other fault we have the data for. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | beauce2023, qtmpage, glasgow2025 |
 | Idea 34 · The eye as a detector | Can you see a single photon? Decades on, the answer is still disputed. Be the detector. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | tinsley2016, holmes2018, vdreep2023 |
@@ -204,8 +205,12 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 53: darkest group at 21.00 less brightest group at 20.45 is 0.55 magnitudes per square arcsecond
 - [PASS] Idea 53: at the darkest sites the atlas median 21.89 less the Moon-inferred 21.00 is 0.89
 - [PASS] Idea 53: across the three middle groups the Moon-inferred range is about half the atlas range
+- [PASS] Idea 54 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
+- [PASS] Idea 54: 24 ideas written by a language model plus 19 by experts make 43 executed ideas
+- [PASS] Idea 54: the model’s ideas fell from 5.38 to 3.41, about 2.0 points
+- [PASS] Idea 54: the experts’ ideas fell from 4.60 to 3.97, about 0.6 points
 
-**TOTAL: 136 checks · 136 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 140 checks · 140 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -215,7 +220,7 @@ The earlier dossiers in this series were desk research: surveys, error budgets a
 
 So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.
 
-The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52 and 53 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
+The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53 and 54 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
 
 *An idea without a first measurement does not make the list.*
 
@@ -231,9 +236,9 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 53 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 54 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
-> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52 and 53 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
+> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53 and 54 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -765,6 +770,16 @@ The light-pollution maps are models. Five thousand stargazers under the Moon giv
 
 A widely used atlas of night-sky brightness is, by its author’s account, not based on direct measurements but computed from satellite images of ground lights [Lorenz atlas]. An old software package ships 27 years of meteor observers’ star counts, with places given to a tenth of a degree [MetFns tables]. An earlier check of the first such atlas used naked-eye reports made after the Moon had set [Kyba ’13]. In a test fixed in advance, run once and unchecked, Moon-inferred sky brightness agreed with the atlas within 0.3 magnitudes per square arcsecond in the middle of the range and missed by about 1 at both ends. We conjecture that exact coordinates are expected to narrow the gap.
 
+### Idea 54 — What an opinion about an untested idea is worth: fitting the idea rubric to before-and-after expert reviews
+
+43 research ideas were scored by experts, then carried out, then scored again. The score before predicted the score after with a correlation of +0.03.
+
+`15 of 20 · below the bar · untested: claims I54-C, I54-N, I54-E · chapter idea-054.html`
+
+**The case in one paragraph, with sources**
+
+A public repository holds expert reviews of the same research ideas before and after they were carried out [idea reviews repo]. By its abstract, seen as an excerpt, the scores of ideas written by a language model fell further after execution than those of ideas written by experts [Si ’25 execution]; the earlier study had found the model’s ideas judged more novel [Si ’24 ideation]. In a test fixed in advance, run once and unchecked, no score given before execution predicted the overall score after it across the 43 ideas; feasibility came closest at +0.18. We conjecture that a rubric fitted to outcomes is expected to weight feasibility above novelty.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -1070,3 +1085,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Lorenz atlas** — The author of a public light pollution atlas (pages and data read 19 December 2026). A world atlas of artificial night-sky brightness at the zenith, described by its author as a re-calculation of an earlier atlas with recent satellite data: not based on direct measurements, but estimated with a model of light transfer, extinction and scattering from satellite images of ground lights, at a resolution of 1/120 degree. Data tiles for 2016 to 2025 sit in the author’s repository; the AI drafter decoded the 2016 tiles with the formula in the page’s own code. *D. Lorenz, Light Pollution Atlas, GitHub repository djlorenz/djlorenz.github.io, commit afb94a2*
 
 - **Kyba ’13** — Kyba, Wagner, Kuechly and colleagues (2013). Tests naked-eye citizen reports of star visibility from 2009 to 2012 against a satellite map and the 2001 world atlas. A single report has a standard deviation of 1.2 magnitudes; the atlas overestimates sky brightness in the very centre of large cities, and observed skies were somewhat darker than it predicted. Reports were limited to times when the Moon had set. *‘Citizen Science Provides Valuable Data for Monitoring Global Night Sky Luminance’, Scientific Reports 3, 1835 (2013), doi:10.1038/srep01835*
+
+- **idea reviews repo** — The authors of two studies of research ideas written by a language model and by experts (repository, read 19 December 2026). The released reviews of both studies: 337 expert reviews of 147 ideas before execution, with scores for novelty, feasibility, expected effectiveness, excitement and overall, and 181 reviews of the 43 ideas that were carried out, with reviewer names removed. The repository also holds the authors’ own scripts, one of which correlates scores before and after execution. Counted by the AI drafter from the files. *NoviScl/AI-Researcher, folders reviews_ideation and reviews_execution, GitHub, commit e5dd05a*
+
+- **Si ’25 execution** — Si, Hashimoto and Yang (2025). An execution study: 43 expert researchers each carried out one randomly assigned idea, written either by experts or by a language model, and the projects were reviewed blind. Comparing scores before and after execution, the model’s ideas decreased significantly more on novelty, excitement, effectiveness and overall. Its contents list includes an appendix on the correlation between ideation and execution scores. Seen only as search-engine excerpts. *‘The Ideation-Execution Gap: Execution Outcomes of LLM-Generated versus Human Research Ideas’, arXiv:2506.20803*
+
+- **Si ’24 ideation** — Si, Yang and Hashimoto (2024). A blind study with 104 researchers in language technology: 49 wrote research ideas and 79 reviewed ideas written by experts and by a language-model agent. Reviewers rated the model’s ideas as more novel; they scored slightly lower on feasibility, a gap the paper does not call conclusive. *‘Can LLMs Generate Novel Research Ideas? A Large-Scale Human Study with 100+ NLP Researchers’, arXiv:2409.04109*
