@@ -4,7 +4,7 @@ An Open Dossier · **Ideas-001**
 
 *Irfan Ali-Khan — Independent Researcher*
 
-**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53 and 54 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
+**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54 and 55 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
 
 ## Avenues
 
@@ -61,6 +61,7 @@ An Open Dossier · **Ideas-001**
 | Idea 51 · Reach first | In 48 hours this sprint tested nothing. Then it started from data it could reach and ran three analyses in three hours. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | autodiscovery2025, rdatasetsindex, metfnsdata |
 | Idea 53 · The sky atlas against five thousand pairs of eyes: checking a satellite-based map of sky brightness with Moon-calibrated star counts | The light-pollution maps are models. Five thousand stargazers under the Moon give a second opinion. They agree in the middle and part ways at both ends. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | lorenzatlas, metfnsdata, kyba2013 |
 | Idea 54 · What an opinion about an untested idea is worth: fitting the idea rubric to before-and-after expert reviews | 43 research ideas were scored by experts, then carried out, then scored again. The score before predicted the score after with a correlation of +0.03. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | sireviewsrepo, siexecution2025, siideation2024 |
+| Idea 55 · The honest ledger | A chess engine’s thirteen-year ledger of accepted improvements adds up to 2,900 rating points. Its own yardstick measured 850. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | sfrepo, sfregression, winnerscurse2026 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 | Idea 37 · The tide test | One fault fell into step with the tides before it broke. Check every other fault we have the data for. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | beauce2023, qtmpage, glasgow2025 |
 | Idea 34 · The eye as a detector | Can you see a single photon? Decades on, the answer is still disputed. Be the detector. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | tinsley2016, holmes2018, vdreep2023 |
@@ -209,8 +210,12 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 54: 24 ideas written by a language model plus 19 by experts make 43 executed ideas
 - [PASS] Idea 54: the model’s ideas fell from 5.38 to 3.41, about 2.0 points
 - [PASS] Idea 54: the experts’ ideas fell from 4.60 to 3.97, about 0.6 points
+- [PASS] Idea 55 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
+- [PASS] Idea 55: recorded gains of 2,906.5 rating points over measured progress of 849.9 is about 3.4
+- [PASS] Idea 55: gains-only recorded 2,272.9 over measured 849.9 is about 2.7
+- [PASS] Idea 55: 331 yardstick matches less 294 matched leaves 37 unmatched
 
-**TOTAL: 140 checks · 140 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 144 checks · 144 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -220,7 +225,7 @@ The earlier dossiers in this series were desk research: surveys, error budgets a
 
 So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.
 
-The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53 and 54 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
+The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54 and 55 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
 
 *An idea without a first measurement does not make the list.*
 
@@ -236,9 +241,9 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 54 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 55 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
-> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53 and 54 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
+> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54 and 55 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -780,6 +785,16 @@ A widely used atlas of night-sky brightness is, by its author’s account, not b
 
 A public repository holds expert reviews of the same research ideas before and after they were carried out [idea reviews repo]. By its abstract, seen as an excerpt, the scores of ideas written by a language model fell further after execution than those of ideas written by experts [Si ’25 execution]; the earlier study had found the model’s ideas judged more novel [Si ’24 ideation]. In a test fixed in advance, run once and unchecked, no score given before execution predicted the overall score after it across the 43 ideas; feasibility came closest at +0.18. We conjecture that a rubric fitted to outcomes is expected to weight feasibility above novelty.
 
+### Idea 55 — The honest ledger: how much of a propose-test-accept loop’s recorded progress is real, read from a chess engine’s thirteen years of tests
+
+A chess engine’s thirteen-year ledger of accepted improvements adds up to 2,900 rating points. Its own yardstick measured 850.
+
+`15 of 20 · below the bar · untested: claims I55-C, I55-N, I55-E · chapter idea-055.html`
+
+**The case in one paragraph, with sources**
+
+Each accepted change to one chess engine carries, in its commit message, the result of the sequential tests it passed [engine commit log], and the project separately measures the development version against its last release in fixed matches of tens of thousands of games [engine regression tests]. By one preprint, seen as an excerpt, language-model loops that keep a change when it scores better overstate their gains through selection under noise [winner’s curse in loops ’26]. In a test fixed in advance and unchecked, the engine’s recorded gains summed to 3.4 times its measured progress. We conjecture that the record can calibrate a correction for AI research loops.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -1091,3 +1106,9 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **Si ’25 execution** — Si, Hashimoto and Yang (2025). An execution study: 43 expert researchers each carried out one randomly assigned idea, written either by experts or by a language model, and the projects were reviewed blind. Comparing scores before and after execution, the model’s ideas decreased significantly more on novelty, excitement, effectiveness and overall. Its contents list includes an appendix on the correlation between ideation and execution scores. Seen only as search-engine excerpts. *‘The Ideation-Execution Gap: Execution Outcomes of LLM-Generated versus Human Research Ideas’, arXiv:2506.20803*
 
 - **Si ’24 ideation** — Si, Yang and Hashimoto (2024). A blind study with 104 researchers in language technology: 49 wrote research ideas and 79 reviewed ideas written by experts and by a language-model agent. Reviewers rated the model’s ideas as more novel; they scored slightly lower on feasibility, a gap the paper does not call conclusive. *‘Can LLMs Generate Novel Research Ideas? A Large-Scale Human Study with 100+ NLP Researchers’, arXiv:2409.04109*
+
+- **engine commit log** — The developers of an open-source chess engine (repository, read 19 December 2026). The commit history of the engine: 7,297 commits on the main line since 2008. Accepted changes to playing strength carry in their messages the results of the tests they passed: the stopping statistic, its bounds, and the wins, losses and draws, usually for a short and a long time control. Parsed by the AI drafter from the messages; no source file was read. *official-stockfish/Stockfish, GitHub, commit a7af0dc*
+
+- **engine regression tests** — The developers of an open-source chess engine (wiki page, read 19 December 2026). A table of progression and regression tests: the development version against the last release, one thread, 60 seconds plus 0.6 per move, 60,000 games since late 2019 and 20,000 to 40,000 before, with the rating difference and its error for each date and the title of the commit tested. The page also lists the opening books used over the years. *official-stockfish/Stockfish wiki, ‘Progression / Regression Tests’ (Regression-Tests.md), GitHub*
+
+- **winner’s curse in loops ’26** — Hu and Tang (2026). Treats the keep-if-better step of self-improving language-model systems as selection under measurement noise. In a preregistered study the final score on the selection set exceeded held-out accuracy by 13 to 20 points with 16 selection items and by 1 to 5 with 256. Seen only as a search-engine excerpt. *‘The Winner’s Curse in LLM Self-Improvement Loops: Selection Noise, Lock-in, and Acceptance Rules’, arXiv:2610.09239*

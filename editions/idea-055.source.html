@@ -1,0 +1,273 @@
+<!--edition
+eyebrow: An Open Dossier · <b>Ideas-001</b> · Idea 55
+title: The honest ledger: how much of a propose-test-accept loop’s recorded progress is real, read from a chess engine’s thirteen years of tests
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<div class="kicker teal">IDEA 55 · AI FOR RESEARCH; EXPERIMENT-RUNNING LOOPS</div>
+
+<p class="punch">A chess engine’s thirteen-year ledger of accepted improvements adds up to 2,900 rating points. Its own yardstick measured 850.</p>
+
+<p class="scores"><span class="mono"><b>15</b> of 20</span> <span class="mono"><b>3</b> upside</span> <span class="mono"><b>2</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>5</b> solo fit</span> <span class="mono pill no">below the bar</span></p>
+
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> Run this hour on 7,297 commits: recorded gains 2,907 rating points, measured progress 850. The ledger overstates by 3.4 times. Four predictions written first, four met.</p><p class="glance g-test"><b>First test</b> Already run: the ledger overstates by 3.4 times, unchecked. Next, isolate the part due to selection and fit a correction on half the record.</p><p class="glance g-kill"><b>How it dies</b> Once the test conditions are matched, most of the gap turns out to be mismatched rating scales, not selection.</p></div>
+
+<p class="abstract"><b>The bet · first look run, unchecked.</b> Automated research is becoming a loop: propose a change, test it, keep it if it passes. Every such loop keeps a ledger of the gains it accepted, and the ledger flatters it, because a noisy test is passed most easily by a lucky run. One human-run loop has kept its ledger in public for thirteen years, with an independent yardstick beside it. In a test fixed in advance, run by the AI drafter and unchecked, the gains recorded for the accepted changes summed to 3.4 times the progress the yardstick measured (interval 2.8 to 4.2). We conjecture that the same accounting, applied to AI research loops, is expected to show a comparable overstatement, and that this record can calibrate a correction. <b>One test with four predictions written down first was run by the AI drafter on a chess engine’s public commit history. The first run counted some changes twice; the error was corrected and the script run again, and both outputs are published. In the corrected run all four predictions were met. Nobody has checked it.</b> Drafted by an AI system and not yet reviewed by the author.</p>
+
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>Automated research is turning into a loop. Propose a change, test it, keep it if it passes, repeat. Each kept change comes with a number: how much it helped.</p><p>Add those numbers up and you get the loop’s own account of its progress. That account is too rosy. A noisy test is passed most easily by a change that got lucky, so the recorded gain of a winner overstates what it is worth.</p><p>One loop has run in public for thirteen years. The chess engine Stockfish accepts a change only after it passes a statistical test, and writes the result into the change itself. Separately, the project keeps measuring the engine against its last release in long fixed matches.</p><p>This hour the two were compared, with the predictions written first. The ledger says about 2,900 rating points. The yardstick says about 850.</p></div></details>
+
+<h2><span class="num">01</span>Why now</h2>
+
+<p class="fact"><b>The record is public and machine-readable.</b> Of 7,297 commits, 1,918 carry a passed long test, 1,019 of them tested as gains <button class="cite" data-c="sfrepo">engine commit log</button>. Changes are tested in two stages by a sequential test that stops as soon as it is confident <button class="cite" data-c="fishtestfaq">fishtest FAQ</button>; that excerpt is all that was read of the testing rules.</p>
+
+<p class="fact"><b>The yardstick is separate.</b> Matches of 60,000 games at a fixed time control against the last release, repeated every few weeks, 331 of them since 2013 <button class="cite" data-c="sfregression">engine regression tests</button>.</p>
+
+<p class="fact"><b>The test, fixed first, run by the AI drafter and unchecked.</b> Across 275 intervals between consecutive yardstick matches, measured progress summed to 850 rating points. The recorded gains of the changes accepted in those intervals summed to 2,907: a ratio of 3.4 (interval 2.8 to 4.2). Counting only changes tested as gains, 2.7. The pass mark was 1.5.</p>
+
+<p class="fact"><b>It varies by period.</b> 2.1 in 2013 to 2016, 3.6 in 2017 to 2020, 5.7 in 2021 to 2023 and 4.4 in 2024 to 2026.</p>
+
+<p class="fact"><b>Not all of the gap is luck.</b> The opening positions and time controls of the two kinds of test were not always the same, rating differences against one fixed release shrink as the gap grows, and changes tested one at a time need not add up. The ratio is an upper bound on what selection alone did.</p>
+
+<p class="fact"><b>Three more predictions, all met.</b> The mean recorded gain of a change tested as a gain fell from 3.05 in the earlier half of the record to 1.95 in the later half. The top tenth of authors, 15 of 146, hold 56.5 percent of the summed recorded gain. The first, short test of a change reads 0.36 higher than its second, long test.</p>
+
+<p class="fact"><b>The question is live for AI.</b> Two 2026 papers, seen only as excerpts, report selection alone manufacturing apparent gains in loops where language models improve themselves or run machine-learning research <button class="cite" data-c="winnerscurse2026">winner’s curse in loops ’26</button> <button class="cite" data-c="luckyruns2026">lucky runs ’26</button>. Chess programmers saw the same in their own numbers in 2019: one forum post, seen as an excerpt, put the framework’s recorded gains at more than 20 rating points a month if the regression tests were ignored <button class="cite" data-c="talkchess2019">chess forum ’19</button>.</p>
+
+<h2><span class="num">02</span>The first two weeks</h2>
+
+<p class="note">Mostly a plan: only the first look described on this page has been run, once, by the AI drafter. The rest has not been done, and each duration is an expectation.</p>
+
+<p class="step"><b>Day 0</b> Done this hour, unchecked. One test, four predictions written first, all met after one corrected error. Script and both printed outputs are published with this page.</p>
+
+<p class="step"><b>Days 1 to 4</b> Separate luck from the rest. Restrict to periods where both kinds of test used the same opening positions and time control, and model the shrinkage of rating differences, to isolate what selection alone did.</p>
+
+<p class="step"><b>Days 5 to 9</b> Fit a correction: shrink each recorded gain toward zero by an amount learned on the first half of the record, and check that the corrected ledger matches the yardstick on the second half.</p>
+
+<p class="step"><b>Days 10 to 14</b> Apply the same accounting to a public AI research loop that reports per-step gains and a held-out score, and publish both ledgers.</p>
+
+<h2><span class="num">03</span>If it works</h2>
+
+<p class="win nolead">A measured exchange rate between what a research loop says it gained and what it gained, from thirteen years of real tests.</p>
+
+<p class="win nolead">A correction rule that can be tested on held-out years before anyone applies it to an AI loop.</p>
+
+<p class="win"><b>A long, clean record of one research programme.</b> Thousands of ideas, each with a measured effect, an author and a date.</p>
+
+<h2><span class="num">04</span>How it dies</h2>
+
+<p class="kill"><b>The ratio mixes several causes.</b> Selection is one; mismatched test conditions, shrinking rating scales and changes that do not add up are others. It has not been separated.</p>
+
+<p class="kill"><b>It is known where it happens.</b> Chess programmers discussed the gap years ago, and selection in AI self-improvement loops has several 2026 papers. Only the thirteen-year measurement with a yardstick was not found.</p>
+
+<p class="kill"><b>Only accepted changes are in the record.</b> Failed tests live on a server that was not read.</p>
+
+<p class="kill"><b>A chess engine is one objective with a cheap test.</b> Research loops with slower, vaguer tests may behave differently.</p>
+
+<p class="kill"><b>The first run of the script was wrong, and was caught only because a count was impossible.</b> Other errors may remain.</p>
+
+<p class="kill nolead">37 of 331 yardstick matches could not be matched to a commit and were left out.</p>
+
+<p class="kill nolead">Everything was run by the AI drafter and checked by nobody.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that the accounting gap measured in one chess engine’s record carries over to AI research loops, and that a correction fitted on that record is expected to hold out of sample, is a conjecture. It is claim <span class="mono">I55-C</span> in the public ledger. The measured numbers are claim <span class="mono">I55-D1</span>, computed by the AI drafter in a second run after a corrected error and checked by nobody. That no thirteen-year comparison of this ledger with its yardstick has been published is claim <span class="mono">I55-N</span>, true only to our knowledge after one search. <b>The first person to confirm or refute any of these gets named credit in the next version.</b>
+</div>
+
+<h2><span class="num">05</span>What lost this hour</h2>
+
+<p class="note">Five candidates were sketched this hour, three of them about making AI better at research. None reached an upside of 4, so nothing cleared the bar. This one won because its test could be run within the hour on a long public record. The others were dropped as follows.</p>
+
+<p class="lost"><b>Ideas getting harder to find, measured in one closed research programme.</b> The second survivor, folded into this idea as its second prediction: the mean recorded gain of an accepted change fell by about a third. On its own it is what the programmers already say.</p>
+
+<p class="lost"><b>Regression tests for self-improving agents: measure each new agent against a frozen release under a fixed budget.</b> Taken: one 2026 study of agents that improve research agents already evaluates every agent it produces under a fixed evaluation budget and on tasks not used for selection <button class="cite" data-c="rsiagents2026">self-improving agents ’26</button>.</p>
+
+<p class="lost"><b>A referee that recomputes a paper’s headline number from its public raw data.</b> Taken: a benchmark of 270 tasks from 90 papers already tests whether agents can reproduce results from the authors’ code and data <button class="cite" data-c="corebench2024">CORE-Bench ’24</button>.</p>
+
+<p class="lost"><b>A cosmic-ray telescope made of cloud quantum computers.</b> Taken at the source: a 2022 conference talk describes the maker using its own multi-qubit processors as radiation detectors by watching for correlated decays <button class="cite" data-c="ibmcosmic2022">qubits and radiation ’22</button>.</p>
+
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 55 of the 72-hour idea sprint, in ai for research; experiment-running loops, proposed Saturday 19 December 2026, 17:00 PT. This page is a working draft produced by an AI system inside one hour. The idea is a proposal with one first look, run once by the AI drafter and checked by nobody; it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 3, novelty 2, data speed 5, solo fit 5; total 15 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I55-E</span> in the ledger, and the author has not signed them. Upside 3: a calibration of how loops keep score, not a discovery; the effect is expected in kind. Novelty 2: the gap is known to chess programmers and selection in AI loops is studied; only the long measurement against a yardstick was not found. Data speed 5: run within the hour. Solo fit 5: a public repository and a laptop. Total 15, below the bar.</p><p>A laptop. The repository and its wiki are public. Not priced.</p></div></details>
+
+<p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
+<!--/slot:body-->
+<!--slot:head_extra-->
+
+  /* MODERN-LOOK:START (written by tools/build_ideas.py; edit MODERN_CSS there) */
+  :root{--paper:#f6f7f9;--ink:#0d1117;--ink2:#5b6472;--card:#ffffff;--line:rgba(13,17,23,.09);
+        --accent:#4f46e5;--accent-soft:#eef0ff;--teal:#4f46e5;--teal-soft:#eef0ff;--teal-glow:rgba(79,70,229,.28);
+        --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+        --serif:var(--display)}
+  body::after{display:none}
+  body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  header{background-color:#0d1117;color:#fff;border-bottom:none;padding:26px 0 46px;
+         background-image:radial-gradient(900px 380px at 88% -12%,rgba(99,102,241,.50),transparent 60%),radial-gradient(700px 340px at -5% 115%,rgba(20,184,166,.26),transparent 60%)}
+  .eyebrow{color:rgba(255,255,255,.60);letter-spacing:.12em;font-size:11.5px}
+  .eyebrow b{color:#a5b4fc}
+  h1{font-family:var(--display);font-weight:800;letter-spacing:-.032em;line-height:1.04;font-size:clamp(30px,5.6vw,54px);margin:.75em 0 .38em;color:#fff;text-wrap:balance}
+  .byline{font-family:var(--display);font-style:normal;color:rgba(255,255,255,.74);font-size:15px}
+  .byline-updated,.byline-status{color:rgba(255,255,255,.50)}
+  header .btn{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-family:var(--display);font-weight:600;font-size:13.5px;padding:8px 15px;box-shadow:none}
+  header .btn.primary,header .btn.primary:hover{background:#fff;color:#0d1117;border-color:#fff;box-shadow:none}
+  .provenance{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px}
+  .provenance .pv-item{color:#fff;border-right-color:rgba(255,255,255,.12)}
+  .provenance .pv-k{color:rgba(255,255,255,.52)}
+  .provenance a.pv-item .pv-v{color:#a5b4fc}
+  .provenance a.pv-item:hover{background:rgba(255,255,255,.07)}
+  .lineage-strip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
+  .lineage-strip b{color:#fff}.lineage-strip a{color:#a5b4fc}
+  h2{font-family:var(--display);font-weight:750;font-size:29px;letter-spacing:-.022em;line-height:1.15;margin:58px 0 8px}
+  h2 .num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 9px;margin-right:12px;vertical-align:6px}
+  h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.015em;line-height:1.25;margin:36px 0 4px}
+  .abstract{font-family:var(--display);font-size:17px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 34px rgba(13,17,23,.06);max-width:none}
+  .abstract b{color:var(--ink)}
+  .abstract b:first-child{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .kicker{letter-spacing:.1em}
+  .kicker.teal{color:var(--accent)}
+  .punch{font-family:var(--display);font-style:normal;font-weight:700;font-size:21px;line-height:1.3;letter-spacing:-.015em;border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0 22px;max-width:46ch}
+  .openclaim,.forecast,.reported{border-radius:14px;border-width:1px;border-left-width:4px}
+  .cite{border-radius:999px;border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+  .popcard{border-radius:12px;border-left-width:3px;box-shadow:0 6px 22px rgba(13,17,23,.06)}
+  .popcard.citecard{border-left-color:var(--accent)}
+  .howto{border:1px solid var(--line);border-radius:14px}
+  .av-card{border-radius:16px;border:1px solid var(--line);border-top:1px solid var(--line);box-shadow:0 6px 24px rgba(13,17,23,.05)}
+  .av-card.t-open,.av-card.t-est,.av-card.t-forecast,.av-card.t-reported{border-top-color:var(--line)}
+  .av-card .av-name{font-family:var(--display);font-weight:700;letter-spacing:-.012em}
+  .s-chip{border-radius:999px}
+  .console{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  button#run{border-radius:999px;background:var(--accent)}
+  .tally{border-top:1px solid var(--line)}
+  .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
+  .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
+  footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
+  /* MODERN-LOOK:END */
+
+  .kicker:first-child{margin-top:34px}
+  .kicker + .punch{font-size:clamp(28px,4.8vw,42px);font-weight:800;letter-spacing:-.032em;line-height:1.08;border-left:none;padding:0;margin:10px 0 18px;max-width:20ch;text-wrap:balance}
+  .scores{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 26px;max-width:none}
+  .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+  .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
+  .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
+  h2 + .punch{margin-top:12px}
+  @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
+<!--/slot:head_extra-->
+<!--slot:cites-->
+<!-- GENERATED by tools/build_ideas.py from ideas/idea-055.json. Edit the JSON, not this file. -->
+<script type="application/json" id="cites-data">
+{
+ "sfrepo": {
+  "who": "The developers of an open-source chess engine (repository, read 19 December 2026)",
+  "what": "The commit history of the engine: 7,297 commits on the main line since 2008. Accepted changes to playing strength carry in their messages the results of the tests they passed: the stopping statistic, its bounds, and the wins, losses and draws, usually for a short and a long time control. Parsed by the AI drafter from the messages; no source file was read.",
+  "src": "official-stockfish/Stockfish, GitHub, commit a7af0dc"
+ },
+ "sfregression": {
+  "who": "The developers of an open-source chess engine (wiki page, read 19 December 2026)",
+  "what": "A table of progression and regression tests: the development version against the last release, one thread, 60 seconds plus 0.6 per move, 60,000 games since late 2019 and 20,000 to 40,000 before, with the rating difference and its error for each date and the title of the commit tested. The page also lists the opening books used over the years.",
+  "src": "official-stockfish/Stockfish wiki, ‘Progression / Regression Tests’ (Regression-Tests.md), GitHub"
+ },
+ "fishtestfaq": {
+  "who": "Maintainers of a chess engine’s distributed testing framework (wiki, undated)",
+  "what": "Volunteers’ computers play games to test each proposed change to the engine; sequential probability ratio tests are by far the most common type, and four or five tries of a change is described as the limit. Seen only as a search-engine excerpt.",
+  "src": "official-stockfish/fishtest wiki, ‘Fishtest FAQ’, GitHub"
+ },
+ "winnerscurse2026": {
+  "who": "Hu and Tang (2026)",
+  "what": "Treats the keep-if-better step of self-improving language-model systems as selection under measurement noise. In a preregistered study the final score on the selection set exceeded held-out accuracy by 13 to 20 points with 16 selection items and by 1 to 5 with 256. Seen only as a search-engine excerpt.",
+  "src": "‘The Winner’s Curse in LLM Self-Improvement Loops: Selection Noise, Lock-in, and Acceptance Rules’, arXiv:2610.09239"
+ },
+ "luckyruns2026": {
+  "who": "Authors not captured (2026)",
+  "what": "For autonomous machine-learning research agents that propose many changes and keep the strongest observed result: selecting the best of 32 runs produces an apparent improvement 2.7 times a preregistered meaningful threshold, produced entirely by selection. Seen only as a search-engine excerpt.",
+  "src": "‘Separating Real Improvements from Lucky Runs in Autonomous ML Research’, NeurIPS 2026 abstract page"
+ },
+ "talkchess2019": {
+  "who": "A poster on a chess programming forum (2019)",
+  "what": "A forum thread on the engine’s patches in which one post adds up the framework’s rating estimates for a month’s accepted changes and remarks that the developers would claim more than 20 rating points a month if their regression tests were ignored. A forum post, not a study. Seen only as a search-engine excerpt.",
+  "src": "talkchess.com, thread ‘Stockfish patches’, July 2019"
+ },
+ "rsiagents2026": {
+  "who": "Authors not captured (2026)",
+  "what": "A study of recursive self-improvement of AI research agents that evaluates every agent produced under a fixed evaluation budget, tests for repeated improvements, and checks that improvements hold on tasks not used for selection. Seen only as a search-engine excerpt.",
+  "src": "‘Recursive self-improvement of AI research agents’, arXiv:2609.26457"
+ },
+ "corebench2024": {
+  "who": "Siegel, Kapoor, Nagdir, Stroebl and Narayanan (2024)",
+  "what": "A benchmark of 270 tasks based on 90 papers in computer science, social science and medicine that measures whether AI agents can reproduce a study’s results from its code and data. Seen only as a search-engine excerpt.",
+  "src": "‘CORE-Bench: Fostering the Credibility of Published Research Through a Computational Reproducibility Agent Benchmark’, arXiv:2409.11363"
+ },
+ "ibmcosmic2022": {
+  "who": "Authors not captured (conference talk, 2022)",
+  "what": "A talk abstract describing the use of a maker’s multi-qubit quantum processors as detectors of incident radiation, by monitoring the qubits for correlated decays and charge jumps attributable to cosmic rays and background gamma radiation. Seen only as a search-engine excerpt.",
+  "src": "American Physical Society March Meeting 2022, session M41, ‘Experimental characterization of correlated qubit decays in IBM Quantum processors attributable to cosmic rays and background gamma radiation’"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Idea 55 of Dossier Ideas-001, on its own page. It is a living page: it stays open, can be amended, and carries no DOI. The list of every idea, with the console that recomputes each score total, is <a href="index.html">the front page</a>, which is Chapter 1. How each source was read, and what has not been reviewed, is on the <a href="dossier.html">audit trail</a>. All chapters are listed <a href="lineage.html">here</a>.
+  <br><br><a href="idea-054.html">← Idea 54</a> &nbsp;·&nbsp; <a href="lineage.html">All ideas</a>
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. Ideas 49, 50, 51, 52, 53, 54 and 55 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried.</span>
+</footer>
+
+<!--/slot:foot-->

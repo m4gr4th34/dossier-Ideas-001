@@ -611,6 +611,18 @@
    ]
   },
   {
+   "name": "Idea 55 · The honest ledger",
+   "thesis": "A chess engine’s thirteen-year ledger of accepted improvements adds up to 2,900 rating points. Its own yardstick measured 850. Untested conjecture, scored 15 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "sfrepo",
+    "sfregression",
+    "winnerscurse2026"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1475,6 +1487,30 @@
     "expr": "(460 - 397) / 100",
     "lo": 0.6,
     "hi": 0.66
+   },
+   {
+    "label": "Idea 55 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
+    "expr": "3 + 2 + 5 + 5",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 55: recorded gains of 2,906.5 rating points over measured progress of 849.9 is about 3.4",
+    "expr": "2906.5 / 849.9",
+    "lo": 3.35,
+    "hi": 3.5
+   },
+   {
+    "label": "Idea 55: gains-only recorded 2,272.9 over measured 849.9 is about 2.7",
+    "expr": "2272.9 / 849.9",
+    "lo": 2.6,
+    "hi": 2.75
+   },
+   {
+    "label": "Idea 55: 331 yardstick matches less 294 matched leaves 37 unmatched",
+    "expr": "331 - 294",
+    "lo": 37,
+    "hi": 37
    }
   ]
  }

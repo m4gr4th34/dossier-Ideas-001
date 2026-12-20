@@ -1,0 +1,21 @@
+commits 7297 | with a passed long-time-control test 1918 | of which tested as gains 1019 | with both tests 1743
+regression tests 331 | matched to a commit by title and date 294
+overlap check: changes counted 1738 of 1918 that exist
+intervals 275 from 2013-03-04 to 2026-11-29 | changes with a long test inside them 1738
+measured progress, summed: 849.9 Elo | recorded gains, all tested changes: 2906.5 | changes tested as gains only: 2272.9
+P1 recorded / measured, all tested changes: 3.42 (95% 2.81 to 4.15): MET
+   recorded / measured, changes tested as gains only: 2.67 (95% 2.19 to 3.24)
+         measured  rec_all  rec_gain  n_ltc  ratio_all
+era                                                   
+2013-16    312.13   662.55    553.00    229       2.12
+2017-20    308.76  1106.47    843.58    572       3.58
+2021-23     96.05   547.54    456.37    394       5.70
+2024-26    132.93   589.91    419.95    543       4.44
+P2 mean recorded gain, earlier half 3.05 (to 2020-11-28), later half 1.95; later minus earlier -1.11 (95% -1.36 to -0.84): MET
+P3 authors of changes tested as gains: 146; top tenth (15) hold 56.5% of the summed recorded gain: MET
+P4 short minus long estimate, 917 changes: +0.36 (95% +0.23 to +0.51); means 2.82 and 2.46: MET
+== by year, for the record: changes tested as gains, their mean recorded gain, distinct authors of any commit
+year      2013   2014   2015   2016  2017   2018   2019    2020    2021  2022   2023    2024   2025   2026
+size     27.00  45.00  42.00  44.00  41.0  93.00  76.00  152.00  109.00  56.0  76.00  113.00  92.00  53.00
+mean      5.18   3.88   3.75   3.29   2.5   3.58   2.38    2.27    2.34   1.9   1.72    1.91   1.58   2.25
+authors  38.00  47.00  25.00  48.00  42.0  66.00  43.00   60.00   56.00  42.0  58.00   48.00  63.00  97.00
