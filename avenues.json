@@ -634,6 +634,17 @@
    ]
   },
   {
+   "name": "Idea 57 · Do a quantum computer’s errors keep to themselves? An outsider’s check of error independence from the maker’s own shot records",
+   "thesis": "We bet a quantum computer’s errors travel together. In 175,200 public shot records from four machines, they do not. An outsider can now check that, any time. Untested conjecture, scored 15 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "qtmspecrepo",
+    "qccd2020"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1540,6 +1551,30 @@
     "expr": "(500 - 485) / 1000",
     "lo": 0.015,
     "hi": 0.015
+   },
+   {
+    "label": "Idea 57 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
+    "expr": "3 + 2 + 5 + 5",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 57: 21,218 failures in 175,200 zone-shots is about 12 percent",
+    "expr": "21218 / 175200 * 100",
+    "lo": 12,
+    "hi": 12.2
+   },
+   {
+    "label": "Idea 57: a ratio of at most 1.003 with about 4.5 zones leaves an average pairwise correlation of roughly one in a thousand",
+    "expr": "(1.003 - 1) / (4.5 - 1) * 1000",
+    "lo": 0.8,
+    "hi": 0.9
+   },
+   {
+    "label": "Idea 57: fifteen files less three unreadable leaves twelve",
+    "expr": "15 - 3",
+    "lo": 12,
+    "hi": 12
    }
   ]
  }

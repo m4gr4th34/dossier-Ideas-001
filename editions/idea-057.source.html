@@ -1,0 +1,273 @@
+<!--edition
+eyebrow: An Open Dossier · <b>Ideas-001</b> · Idea 57
+title: Do a quantum computer’s errors keep to themselves? An outsider’s check of error independence from the maker’s own shot records
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<div class="kicker teal">IDEA 57 · QUANTUM COMPUTING; HARDWARE CHARACTERISATION</div>
+
+<p class="punch">We bet a quantum computer’s errors travel together. In 175,200 public shot records from four machines, they do not. An outsider can now check that, any time.</p>
+
+<p class="scores"><span class="mono"><b>15</b> of 20</span> <span class="mono"><b>3</b> upside</span> <span class="mono"><b>2</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>5</b> solo fit</span> <span class="mono pill no">below the bar</span></p>
+
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> Run this hour on 392 circuits: failed zones per shot vary 0.987 times as much as independence predicts, and failures do not follow failures. Two predictions written first, both failed.</p><p class="glance g-test"><b>First test</b> Run once: independence held and our predictions failed. Next, measure how small a correlation the test could have caught, and repeat on a second maker.</p><p class="glance g-kill"><b>How it dies</b> An injected correlation large enough to matter for error correction also slips through, and the null says nothing.</p></div>
+
+<p class="abstract"><b>The bet · first look run, unchecked.</b> Error correction assumes that errors in different places and at different times are independent. The makers of quantum computers say theirs nearly are, on the strength of their own analyses. One maker publishes the outcome of every shot of its benchmark runs, in order, with several gate zones running at once. We bet an outsider would find errors that go together. The predictions were written first. The test, run once by the AI drafter and unchecked, found none: across 392 circuits the number of failed zones per shot varied 0.987 times as much as independence predicts (interval 0.973 to 1.003), and a failure made a failure in the next shot no more likely (excess +0.001, interval −0.005 to +0.007). We conjecture that such public shot records are expected to give anyone a standing, independent check on hardware claims. <b>One test with two predictions written down first was run once by the AI drafter on a quantum-computer maker’s public shot records. Both predictions failed: the errors looked independent across gate zones and across consecutive shots. Nobody has checked it.</b> Drafted by an AI system and not yet reviewed by the author.</p>
+
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>A quantum computer only scales if its errors are independent. Error correction can mop up scattered mistakes. It cannot cope with mistakes that arrive together, in several places at once or in bursts.</p><p>Makers say their errors are independent, and they test it themselves. Almost nobody outside checks.</p><p>One maker makes that possible. It publishes the raw record of its benchmark runs: every shot, in order, with four or five gate zones running the same kind of circuit side by side.</p><p>We bet that an outsider would find errors travelling together. The predictions were written first. Both failed. As far as these records can show, the errors keep to themselves.</p></div></details>
+
+<h2><span class="num">01</span>Why now</h2>
+
+<p class="fact"><b>The worry is old and reasonable.</b> By one group’s account, seen as an excerpt, the assumption of statistically independent errors is at odds with real laboratories, where noise is often correlated in time and space <button class="cite" data-c="edmunds2020">Edmunds ’20</button>.</p>
+
+<p class="fact"><b>The records exist.</b> The repository holds two-qubit benchmark runs for five machines on fifteen dates from 2022 to 2025, with the ordered outcome of every shot and the maker’s own survival counts beside them <button class="cite" data-c="qtmspecrepo">maker’s spec data</button>. Twelve files could be read, and ten of those, from four machines, reproduced the stored counts at 99 percent or better and were used.</p>
+
+<p class="fact"><b>The test, fixed first, run once by the AI drafter and unchecked.</b> In space: the variance of the number of failed zones per shot, over what independence gives, is 0.987 (interval 0.973 to 1.003). A shuffled version of the data gives 1.000. The prediction was a value above 1. Not met.</p>
+
+<p class="fact"><b>In time: the chance that a failure is followed by another, beyond what shuffled shot order gives, is +0.001 (interval −0.005 to +0.007).</b> Not met.</p>
+
+<p class="fact"><b>What that rules out, roughly.</b> With four or five zones, a ratio no higher than 1.003 leaves room for an average correlation between two zones of about one part in a thousand. That arithmetic assumes the zones are alike.</p>
+
+<p class="fact"><b>One wrinkle, not to be leaned on.</b> Taken alone, one machine of the four shows a small positive time effect (+0.012, interval 0.003 to 0.022), and one shows a ratio below 1. With four machines and two tests, one or two such results are expected by chance.</p>
+
+<p class="fact"><b>It agrees with the maker.</b> Its 2020 paper on the architecture, seen as an excerpt, reported that simultaneous two-qubit benchmarking indicated minimal correlation errors <button class="cite" data-c="qccd2020">QCCD paper ’20</button>, and its 2025 paper on a larger machine describes a formal search for correlated errors between simultaneous benchmarks <button class="cite" data-c="helios2025">Helios paper ’25</button>. A similar count of errors per shot has been published for neutral-atom gates <button class="cite" data-c="evered2023">neutral-atom gates ’23</button>.</p>
+
+<h2><span class="num">02</span>The first two weeks</h2>
+
+<p class="note">Mostly a plan: only the first look described on this page has been run, once, by the AI drafter. The rest has not been done, and each duration is an expectation.</p>
+
+<p class="step"><b>Day 0</b> Done this hour, unchecked. One test, two predictions written first, neither met. Script and printed output are published with this page.</p>
+
+<p class="step"><b>Days 1 to 4</b> Widen it. Apply the same two tests to the single-qubit, memory and measurement-crosstalk records in the same repository, and to the three files that could not be read.</p>
+
+<p class="step"><b>Days 5 to 9</b> Say what the nulls exclude. Inject correlated errors of known size into shuffled copies of the data and find the smallest that the tests would have caught.</p>
+
+<p class="step"><b>Days 10 to 14</b> Do the same for a second maker, using shot records from a free cloud allowance, and publish both as a standing check that is rerun whenever new records appear.</p>
+
+<h2><span class="num">03</span>If it works</h2>
+
+<p class="win nolead">An independent, repeatable check of one of the central claims behind scalable quantum computing, from public records.</p>
+
+<p class="win nolead">A stated upper limit on correlated errors that anyone can recompute.</p>
+
+<p class="win nolead">A steady stream of real hardware data for arguments about quantum roadmaps that otherwise rest on announcements.</p>
+
+<h2><span class="num">04</span>How it dies</h2>
+
+<p class="kill"><b>It confirms what the maker already says.</b> The news is that an outsider can check it, not what was found.</p>
+
+<p class="kill"><b>Benchmark sequences are not an algorithm.</b> Errors that correlate only in deep circuits, during transport or across long idle times would not show here.</p>
+
+<p class="kill"><b>One hundred shots per circuit.</b> A slow drift over hours, or rare large events, would be missed.</p>
+
+<p class="kill"><b>The limit of about one in a thousand is arithmetic on a ratio and assumes the zones are alike.</b> The proper test, injecting known correlations, has not been run.</p>
+
+<p class="kill nolead">Three of fifteen files could not be read and two more were set aside because the stored counts were not reproduced closely enough.</p>
+
+<p class="kill nolead">The maker chose what to publish.</p>
+
+<p class="kill nolead">Everything was run by the AI drafter, once, and checked by nobody.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that public shot records are expected to support a standing, independent check of hardware claims is a conjecture; one such check has been run. It is claim <span class="mono">I57-C</span> in the public ledger. The test’s numbers are claim <span class="mono">I57-D1</span>, computed once by the AI drafter and unchecked. That no outside analysis of these shot records for correlated errors has been published is claim <span class="mono">I57-N</span>, true only to our knowledge after one search. <b>The first person to confirm or refute any of these gets named credit in the next version.</b>
+</div>
+
+<h2><span class="num">05</span>What lost this hour</h2>
+
+<p class="note">Five candidates were sketched this hour, three of them about making AI better at research. None reached an upside of 4, so nothing cleared the bar. This one won because its test could be run within the hour on real hardware records. The others were dropped as follows.</p>
+
+<p class="lost"><b>An AI experimenter that hunts for anomalies on free cloud quantum computers.</b> The second survivor. Taken in kind: one group’s language-model agents already planned and ran experiments on a superconducting processor for hours <button class="cite" data-c="kagents2024">k-agents ’24</button>. About 14 of 20.</p>
+
+<p class="lost"><b>Power first: make an AI analyst compute the smallest effect its data could detect before it runs a test.</b> Standard practice: a paper on evaluating language models gives the formula and suggests using it to decide whether a test is worth running <button class="cite" data-c="errorbars2024">error bars for evals ’24</button>.</p>
+
+<p class="lost"><b>Shuffled copies as a default check for AI analysts, as used in this hour’s test.</b> Taken: checks that perturb the data to see whether an analysis agent can tell signal from noise have been proposed <button class="cite" data-c="sanitychecks2026">sanity checks ’26</button>.</p>
+
+<p class="lost"><b>Hardware learning curves as dated forecasts: fit each machine’s error rates against time and publish the next year’s prediction.</b> Taken in part: an independent platform already publishes benchmark results across machines over time <button class="cite" data-c="metriq2026">Metriq ’26</button>.</p>
+
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 57 of the 72-hour idea sprint, in quantum computing; hardware characterisation, proposed Saturday 19 December 2026, 19:00 PT. This page is a working draft produced by an AI system inside one hour. The idea is a proposal with one first look, run once by the AI drafter and checked by nobody; it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 3, novelty 2, data speed 5, solo fit 5; total 15 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I57-E</span> in the ledger, and the author has not signed them. Upside 3: an independent check that confirmed the maker; valuable as a method and a data stream, not as a finding. Novelty 2: the maker runs the same kind of analysis itself, and a similar per-shot count is published for another platform. Data speed 5: run within the hour. Solo fit 5: a public repository and a laptop. Total 15, below the bar.</p><p>A laptop. The repository is public. A second maker’s records would need a free cloud account. Not priced.</p></div></details>
+
+<p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
+<!--/slot:body-->
+<!--slot:head_extra-->
+
+  /* MODERN-LOOK:START (written by tools/build_ideas.py; edit MODERN_CSS there) */
+  :root{--paper:#f6f7f9;--ink:#0d1117;--ink2:#5b6472;--card:#ffffff;--line:rgba(13,17,23,.09);
+        --accent:#4f46e5;--accent-soft:#eef0ff;--teal:#4f46e5;--teal-soft:#eef0ff;--teal-glow:rgba(79,70,229,.28);
+        --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+        --serif:var(--display)}
+  body::after{display:none}
+  body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  header{background-color:#0d1117;color:#fff;border-bottom:none;padding:26px 0 46px;
+         background-image:radial-gradient(900px 380px at 88% -12%,rgba(99,102,241,.50),transparent 60%),radial-gradient(700px 340px at -5% 115%,rgba(20,184,166,.26),transparent 60%)}
+  .eyebrow{color:rgba(255,255,255,.60);letter-spacing:.12em;font-size:11.5px}
+  .eyebrow b{color:#a5b4fc}
+  h1{font-family:var(--display);font-weight:800;letter-spacing:-.032em;line-height:1.04;font-size:clamp(30px,5.6vw,54px);margin:.75em 0 .38em;color:#fff;text-wrap:balance}
+  .byline{font-family:var(--display);font-style:normal;color:rgba(255,255,255,.74);font-size:15px}
+  .byline-updated,.byline-status{color:rgba(255,255,255,.50)}
+  header .btn{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-family:var(--display);font-weight:600;font-size:13.5px;padding:8px 15px;box-shadow:none}
+  header .btn.primary,header .btn.primary:hover{background:#fff;color:#0d1117;border-color:#fff;box-shadow:none}
+  .provenance{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px}
+  .provenance .pv-item{color:#fff;border-right-color:rgba(255,255,255,.12)}
+  .provenance .pv-k{color:rgba(255,255,255,.52)}
+  .provenance a.pv-item .pv-v{color:#a5b4fc}
+  .provenance a.pv-item:hover{background:rgba(255,255,255,.07)}
+  .lineage-strip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
+  .lineage-strip b{color:#fff}.lineage-strip a{color:#a5b4fc}
+  h2{font-family:var(--display);font-weight:750;font-size:29px;letter-spacing:-.022em;line-height:1.15;margin:58px 0 8px}
+  h2 .num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 9px;margin-right:12px;vertical-align:6px}
+  h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.015em;line-height:1.25;margin:36px 0 4px}
+  .abstract{font-family:var(--display);font-size:17px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 34px rgba(13,17,23,.06);max-width:none}
+  .abstract b{color:var(--ink)}
+  .abstract b:first-child{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .kicker{letter-spacing:.1em}
+  .kicker.teal{color:var(--accent)}
+  .punch{font-family:var(--display);font-style:normal;font-weight:700;font-size:21px;line-height:1.3;letter-spacing:-.015em;border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0 22px;max-width:46ch}
+  .openclaim,.forecast,.reported{border-radius:14px;border-width:1px;border-left-width:4px}
+  .cite{border-radius:999px;border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+  .popcard{border-radius:12px;border-left-width:3px;box-shadow:0 6px 22px rgba(13,17,23,.06)}
+  .popcard.citecard{border-left-color:var(--accent)}
+  .howto{border:1px solid var(--line);border-radius:14px}
+  .av-card{border-radius:16px;border:1px solid var(--line);border-top:1px solid var(--line);box-shadow:0 6px 24px rgba(13,17,23,.05)}
+  .av-card.t-open,.av-card.t-est,.av-card.t-forecast,.av-card.t-reported{border-top-color:var(--line)}
+  .av-card .av-name{font-family:var(--display);font-weight:700;letter-spacing:-.012em}
+  .s-chip{border-radius:999px}
+  .console{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  button#run{border-radius:999px;background:var(--accent)}
+  .tally{border-top:1px solid var(--line)}
+  .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
+  .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
+  footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
+  /* MODERN-LOOK:END */
+
+  .kicker:first-child{margin-top:34px}
+  .kicker + .punch{font-size:clamp(28px,4.8vw,42px);font-weight:800;letter-spacing:-.032em;line-height:1.08;border-left:none;padding:0;margin:10px 0 18px;max-width:20ch;text-wrap:balance}
+  .scores{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 26px;max-width:none}
+  .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+  .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
+  .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
+  h2 + .punch{margin-top:12px}
+  @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
+<!--/slot:head_extra-->
+<!--slot:cites-->
+<!-- GENERATED by tools/build_ideas.py from ideas/idea-057.json. Edit the JSON, not this file. -->
+<script type="application/json" id="cites-data">
+{
+ "qtmspecrepo": {
+  "who": "A maker of trapped-ion quantum computers (repository, read 19 December 2026)",
+  "what": "The data referenced in the maker’s product data sheets for its machines: for each machine and date, files for single- and two-qubit randomized benchmarking, memory, state preparation and measurement, and crosstalk, each with the circuits, the expected outputs, the survival counts and the raw outcome of every shot. A seller’s own data. Parsed by the AI drafter.",
+  "src": "CQCL/quantinuum-hardware-specifications, GitHub, commit 59e68bb"
+ },
+ "qccd2020": {
+  "who": "Authors not captured (2020)",
+  "what": "The paper demonstrating the trapped-ion architecture with several gate zones. It runs randomized benchmarking in two zones separately and simultaneously, and reports that simultaneous two-qubit benchmarking strongly indicates that addressability and correlation errors are minimal, while noting that the method does not capture all possible crosstalk. Seen only as a search-engine excerpt.",
+  "src": "‘Demonstration of the trapped-ion quantum-CCD computer architecture’, arXiv:2003.01293"
+ },
+ "helios2025": {
+  "who": "Authors not captured (2025)",
+  "what": "A paper on a 98-qubit trapped-ion computer whose appendix describes a method for finding correlated errors between simultaneous benchmarking experiments in different zones, using the polarisations of the subsystems and a family-wise error rate of 5 percent. The sentence stating its result was cut off in the excerpt. Seen only as a search-engine excerpt.",
+  "src": "‘Helios: A 98-qubit trapped-ion quantum computer’, arXiv:2511.05465"
+ },
+ "edmunds2020": {
+  "who": "Edmunds, Hempel, Harris, Frey, Stace and Biercuk (2020)",
+  "what": "Trapped-ion experiments showing that dynamically corrected gates suppress error correlations in space and time as measured by randomized benchmarking; the paper notes that the assumption of statistically independent errors is at odds with realistic environments where error sources may be strongly correlated. Seen only as search-engine excerpts.",
+  "src": "‘Dynamically corrected gates suppressing spatiotemporal error correlations as measured by randomized benchmarking’, Physical Review Research (2020), arXiv:1909.10727"
+ },
+ "evered2023": {
+  "who": "Authors not captured (2023)",
+  "what": "A neutral-atom paper that counts the number of errors in each experimental shot of global randomized benchmarking on 20 and 60 atoms, finds a Poisson model approximates the data and concludes that large-scale correlated errors are not common. Seen only as a search-engine excerpt.",
+  "src": "‘High-fidelity parallel entangling gates on a neutral atom quantum computer’, arXiv:2304.05420"
+ },
+ "kagents2024": {
+  "who": "Cao, Zhang, Alghadeer, Fasciati, Piscitelli, Bakr, Leek and Aspuru-Guzik (2024)",
+  "what": "A framework of language-model agents that hold laboratory knowledge and automate experiments; applied to a superconducting quantum processor, the agents planned and executed experiments for hours and produced and characterised entangled states at the level of human scientists. Seen only as search-engine excerpts.",
+  "src": "‘Agents for self-driving laboratories applied to quantum computing’, arXiv:2412.07978"
+ },
+ "errorbars2024": {
+  "who": "Authors not captured (2024)",
+  "what": "A statistical treatment of language-model evaluations that gives a formula for the minimum detectable effect of an evaluation with a fixed number of questions and suggests using it to decide whether the evaluation is worth running. Seen only as a search-engine excerpt.",
+  "src": "‘Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations’, arXiv:2411.00640"
+ },
+ "sanitychecks2026": {
+  "who": "Authors not captured (2026)",
+  "what": "Proposes perturbation-based checks of whether an agentic data-science pipeline can tell signal from noise, validated on synthetic data with controlled signal strength. Seen only as a search-engine excerpt.",
+  "src": "‘Sanity Checks for Agentic Data Science’, Microsoft Research publication page (arXiv:2604.11003)"
+ },
+ "metriq2026": {
+  "who": "A non-profit foundation and collaborators (2026)",
+  "what": "An open, vendor-independent platform for benchmarking quantum computers, with a runner that executes benchmarks across providers; the authors collect and release results from more than ten machines from several makers. Seen only as search-engine excerpts.",
+  "src": "‘Metriq: A Collaborative Platform for Benchmarking Quantum Computers’, arXiv:2603.08680"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Idea 57 of Dossier Ideas-001, on its own page. It is a living page: it stays open, can be amended, and carries no DOI. The list of every idea, with the console that recomputes each score total, is <a href="index.html">the front page</a>, which is Chapter 1. How each source was read, and what has not been reviewed, is on the <a href="dossier.html">audit trail</a>. All chapters are listed <a href="lineage.html">here</a>.
+  <br><br><a href="idea-056.html">← Idea 56</a> &nbsp;·&nbsp; <a href="lineage.html">All ideas</a>
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. Ideas 49, 50, 51, 52, 53, 54, 55, 56 and 57 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried.</span>
+</footer>
+
+<!--/slot:foot-->

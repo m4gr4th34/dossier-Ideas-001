@@ -4,7 +4,7 @@ An Open Dossier · **Ideas-001**
 
 *Irfan Ali-Khan — Independent Researcher*
 
-**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55 and 56 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
+**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56 and 57 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
 
 ## Avenues
 
@@ -63,6 +63,7 @@ An Open Dossier · **Ideas-001**
 | Idea 53 · The sky atlas against five thousand pairs of eyes: checking a satellite-based map of sky brightness with Moon-calibrated star counts | The light-pollution maps are models. Five thousand stargazers under the Moon give a second opinion. They agree in the middle and part ways at both ends. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | lorenzatlas, metfnsdata, kyba2013 |
 | Idea 54 · What an opinion about an untested idea is worth: fitting the idea rubric to before-and-after expert reviews | 43 research ideas were scored by experts, then carried out, then scored again. The score before predicted the score after with a correlation of +0.03. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | sireviewsrepo, siexecution2025, siideation2024 |
 | Idea 55 · The honest ledger | A chess engine’s thirteen-year ledger of accepted improvements adds up to 2,900 rating points. Its own yardstick measured 850. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | sfrepo, sfregression, winnerscurse2026 |
+| Idea 57 · Do a quantum computer’s errors keep to themselves? An outsider’s check of error independence from the maker’s own shot records | We bet a quantum computer’s errors travel together. In 175,200 public shot records from four machines, they do not. An outsider can now check that, any time. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | qtmspecrepo, qccd2020 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 | Idea 37 · The tide test | One fault fell into step with the tides before it broke. Check every other fault we have the data for. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | beauce2023, qtmpage, glasgow2025 |
 | Idea 34 · The eye as a detector | Can you see a single photon? Decades on, the answer is still disputed. Be the detector. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | tinsley2016, holmes2018, vdreep2023 |
@@ -218,8 +219,12 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 56 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
 - [PASS] Idea 56: 61 of 146 contributors, about 42 percent, have exactly one accepted gain
 - [PASS] Idea 56: the largest gain sits at 0.485, which is 0.015 short of the 0.5 chance gives
+- [PASS] Idea 57 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
+- [PASS] Idea 57: 21,218 failures in 175,200 zone-shots is about 12 percent
+- [PASS] Idea 57: a ratio of at most 1.003 with about 4.5 zones leaves an average pairwise correlation of roughly one in a thousand
+- [PASS] Idea 57: fifteen files less three unreadable leaves twelve
 
-**TOTAL: 147 checks · 147 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 151 checks · 151 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -229,7 +234,7 @@ The earlier dossiers in this series were desk research: surveys, error budgets a
 
 So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.
 
-The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55 and 56 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
+The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56 and 57 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
 
 *An idea without a first measurement does not make the list.*
 
@@ -245,9 +250,9 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 56 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 57 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
-> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55 and 56 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
+> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56 and 57 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -809,6 +814,16 @@ We bet that newcomers bring the biggest ideas. On 1,019 measured ideas from 146 
 
 A 2016 study, seen as excerpts, found that a scientist’s highest-impact paper falls at random within their sequence of papers, measured by citations [Sinatra ’16]. A chess engine’s commit history records each accepted idea with the result of the test it passed, its author and its date [engine commit log]. In a test fixed in advance, run once and unchecked, the first accepted ideas of 68 contributors were no larger than their later ones, and the largest idea of each of 42 contributors fell at 0.485 of the way through their sequence, against 0.5 for chance. We conjecture that the rule is expected to hold wherever impact is measured directly.
 
+### Idea 57 — Do a quantum computer’s errors keep to themselves? An outsider’s check of error independence from the maker’s own shot records
+
+We bet a quantum computer’s errors travel together. In 175,200 public shot records from four machines, they do not. An outsider can now check that, any time.
+
+`15 of 20 · below the bar · untested: claims I57-C, I57-N, I57-E · chapter idea-057.html`
+
+**The case in one paragraph, with sources**
+
+A maker of trapped-ion quantum computers publishes the data behind its product data sheets, including every shot of benchmark circuits run in several gate zones at once [maker’s spec data]. By excerpts of its own papers, simultaneous benchmarking showed correlation errors between zones to be minimal [QCCD paper ’20]. In a test fixed in advance, run once and unchecked, 175,200 zone-shots with 21,218 failures showed no excess of shots in which several zones fail together, and no tendency for failures to follow failures. We conjecture that these records are expected to support a standing outside check of hardware claims.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -1128,3 +1143,7 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **winner’s curse in loops ’26** — Hu and Tang (2026). Treats the keep-if-better step of self-improving language-model systems as selection under measurement noise. In a preregistered study the final score on the selection set exceeded held-out accuracy by 13 to 20 points with 16 selection items and by 1 to 5 with 256. Seen only as a search-engine excerpt. *‘The Winner’s Curse in LLM Self-Improvement Loops: Selection Noise, Lock-in, and Acceptance Rules’, arXiv:2610.09239*
 
 - **Sinatra ’16** — Sinatra, Wang, Deville, Song and Barabási (2016). Finds that impact, measured by citations, is distributed randomly within a scientist’s sequence of publications: the highest-impact work can be anywhere in the sequence with the same probability. A model with one stable quality factor per scientist times a random potential per project then predicts career impact. Seen only as search-engine excerpts of the paper and its press coverage. *‘Quantifying the evolution of individual scientific impact’, Science 354, aaf5239 (2016), doi:10.1126/science.aaf5239*
+
+- **maker’s spec data** — A maker of trapped-ion quantum computers (repository, read 19 December 2026). The data referenced in the maker’s product data sheets for its machines: for each machine and date, files for single- and two-qubit randomized benchmarking, memory, state preparation and measurement, and crosstalk, each with the circuits, the expected outputs, the survival counts and the raw outcome of every shot. A seller’s own data. Parsed by the AI drafter. *CQCL/quantinuum-hardware-specifications, GitHub, commit 59e68bb*
+
+- **QCCD paper ’20** — Authors not captured (2020). The paper demonstrating the trapped-ion architecture with several gate zones. It runs randomized benchmarking in two zones separately and simultaneously, and reports that simultaneous two-qubit benchmarking strongly indicates that addressability and correlation errors are minimal, while noting that the method does not capture all possible crosstalk. Seen only as a search-engine excerpt. *‘Demonstration of the trapped-ion quantum-CCD computer architecture’, arXiv:2003.01293*

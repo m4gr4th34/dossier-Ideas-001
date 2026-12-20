@@ -1,0 +1,41 @@
+H1-1 2022_06_09 could not be read: KeyError
+H1-1 2023_01_20: circuits 40, zones 5, shots per circuit 100, stored survival counts reproduced 199/200, failures 2733 of 20000 zone-shots
+H1-1 2023_07_17: circuits 32, zones 5, shots per circuit 100, stored survival counts reproduced 160/160, failures 1601 of 16000 zone-shots
+H1-1 2024_04_10: circuits 80, zones 5, shots per circuit 100, stored survival counts reproduced 400/400, failures 4270 of 40000 zone-shots
+H1-1 2025_05_02: circuits 16, zones 5, shots per circuit 100, stored survival counts reproduced 80/80, failures 1124 of 8000 zone-shots
+H1-2 2022_06_09 could not be read: KeyError
+H1-2 2023_08_21: circuits 32, zones 5, shots per circuit 100, stored survival counts reproduced 157/160, failures 2910 of 16000 zone-shots
+H2-1 2023_03_10: circuits 120, zones 4, shots per circuit 100, stored survival counts reproduced 480/480, failures 6136 of 48000 zone-shots
+H2-1 2024_05_20: circuits 24, zones 4, shots per circuit 100, stored survival counts reproduced 96/96, failures 934 of 9600 zone-shots
+H2-1 2025_04_30: circuits 16, zones 4, shots per circuit 100, stored survival counts reproduced 64/64, failures 947 of 6400 zone-shots
+H2-2 2024_12_06 could not be read: KeyError
+H2-2 2025_05_29: circuits 16, zones 4, shots per circuit 100, stored survival counts reproduced 64/64, failures 537 of 6400 zone-shots
+H2-2 2025_08_28: circuits 32, zones 4, shots per circuit 100, stored survival counts reproduced 128/128, failures 1387 of 12800 zone-shots
+REIMEI 2025_01_26: circuits 16, zones 5, shots per circuit 100, stored survival counts reproduced 80/80, failures 1549 of 8000 zone-shots
+REIMEI 2025_06_18: circuits 16, zones 5, shots per circuit 100, stored survival counts reproduced 79/80, failures 1344 of 8000 zone-shots
+circuits used (files whose stored counts are reproduced at 99% or better): 392 | zone-shots 175200 | failures 21218
+ALL machines and dates: circuits 392
+   space R = 0.987 (bootstrap 95% 0.973 to 1.003); shuffled null mean 1.000, 97.5th percentile 1.017
+   time  excess lag-1 autocorrelation = +0.0010 (bootstrap 95% -0.0050 to +0.0071); shuffled null 97.5th percentile +0.0055
+P1 (space): NOT MET
+P2 (time): NOT MET
+== by machine, for the record
+H1-1: circuits 168
+   space R = 0.980 (bootstrap 95% 0.958 to 1.002); shuffled null mean 1.001, 97.5th percentile 1.027
+   time  excess lag-1 autocorrelation = -0.0063 (bootstrap 95% -0.0145 to +0.0024); shuffled null 97.5th percentile +0.0079
+H2-1: circuits 160
+   space R = 1.000 (bootstrap 95% 0.977 to 1.024); shuffled null mean 1.000, 97.5th percentile 1.022
+   time  excess lag-1 autocorrelation = +0.0122 (bootstrap 95% +0.0025 to +0.0219); shuffled null 97.5th percentile +0.0085
+H2-2: circuits 48
+   space R = 1.006 (bootstrap 95% 0.962 to 1.051); shuffled null mean 1.000, 97.5th percentile 1.044
+   time  excess lag-1 autocorrelation = -0.0016 (bootstrap 95% -0.0194 to +0.0160); shuffled null 97.5th percentile +0.0178
+REIMEI: circuits 16
+   space R = 0.936 (bootstrap 95% 0.883 to 0.991); shuffled null mean 1.003, 97.5th percentile 1.083
+   time  excess lag-1 autocorrelation = -0.0046 (bootstrap 95% -0.0208 to +0.0183); shuffled null 97.5th percentile +0.0233
+== by sequence length (two shortest against the rest), for the record
+short sequences (length up to 8): circuits 118
+   space R = 0.982 (bootstrap 95% 0.959 to 1.004); shuffled null mean 0.999, 97.5th percentile 1.024
+   time  excess lag-1 autocorrelation = +0.0008 (bootstrap 95% -0.0077 to +0.0097); shuffled null 97.5th percentile +0.0096
+longer sequences: circuits 274
+   space R = 0.988 (bootstrap 95% 0.972 to 1.004); shuffled null mean 1.001, 97.5th percentile 1.018
+   time  excess lag-1 autocorrelation = +0.0012 (bootstrap 95% -0.0046 to +0.0077); shuffled null 97.5th percentile +0.0063
