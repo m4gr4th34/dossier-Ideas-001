@@ -1,0 +1,176 @@
+{
+ "n": 71,
+ "name": "The open-row sweep: give every testable unverified claim in the earlier dossiers a one-hour look at real data",
+ "field": "AI for research; claim checking",
+ "slot": "Sunday 20 December 2026, 09:00 PT",
+ "scores": {
+  "upside": 3,
+  "novelty": 2,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet, partly tested: this sprint began from a complaint that earlier dossiers had drifted toward argument without data. The sprint’s own best habit answers it: write a prediction and a pass mark, run one test on public data within the hour, publish whatever comes out. Those dossiers keep ledgers in which every claim carries a status, so the unverified ones can be listed by machine. In a first look run once by the AI drafter, 498 of 1,222 rows are still open. Reading 30 of them, the drafter judged only 4 testable within an hour on public data; most open rows are the dossiers’ own derivations, which need re-deriving, not data. We conjecture that sweeping the testable rows, one hour each, is expected to turn several dozen open claims into tested ones, and to show which dossier is cheapest to feed with data.",
+ "summary": "In a first look run once by the AI drafter on the claim ledgers of the author’s 15 earlier public dossiers [[ownledgers]], 498 of 1,222 rows carry an open status; of 30 open rows read by the drafter, 4 could be tested within an hour on public data, fewer than predicted; nobody has checked it. Automated testing of stated hypotheses against data already exists as a method [[popper2025]]. We conjecture that a sweep of the testable rows is expected to turn several dozen open claims into tested ones.",
+ "pitch": [
+  "A claim ledger is a to-do list that already knows its own gaps. Every row says what it claims and how well it is backed.",
+  "Count the gaps across fifteen dossiers: 1,222 rows, 498 still open. One dossier alone, the lithography one, holds 219 of them.",
+  "Not every gap can be closed with data. Reading 30 open rows at random, the drafter found 4 that a public dataset could test within an hour: a claim about industry concentration, one about top income shares, one about inequality and growth, one about robot installations. The rest were mostly the dossiers’ own design arithmetic.",
+  "So the sweep is smaller than hoped and more pointed. Scaled up, about 66 rows are worth an hour each. The economics dossier is where they cluster: its open rows are cited empirical claims, and the data behind them are public."
+ ],
+ "pitch_punch": "Fifteen earlier dossiers hold 1,222 claims; 498 are still open. About one open claim in eight could be tested on public data within an hour. Sweep those, one hour each.",
+ "why_now": [
+  "The first look, run once by the AI drafter: 1,222 ledger rows in 15 dossiers, 498 open, 40.8 percent; the prediction of at least 25 percent was met. By dossier the open share runs from none to all; the lithography dossier has 219 open rows of 288.",
+  "The second prediction failed. Of 30 open rows drawn at random, the drafter judged 4 testable within an hour on public, free data, against a predicted 8; two more are borderline. Three of the four are in the economics dossier.",
+  "If the sample is typical, 4 in 30 of 498 rows is about 66 claims. That is one reader’s judgment on a small sample.",
+  "The method is not new. A 2025 system, seen as an excerpt, has agents design and run falsification tests of a stated hypothesis against data [[popper2025]]. What is new here is only the target: a person’s own ledgers, where each claim already carries an honest label.",
+  "This sprint has run the one-hour, prediction-first test more than a dozen times on public records, so the habit is practised."
+ ],
+ "why_punch": "The ledgers already list what is unverified. This sprint has run the one-hour, prediction-first test more than a dozen times. Point it at the old claims.",
+ "experiment": [
+  "Day 0, done once by the AI drafter and unchecked: the count across 15 ledgers and a reading of 30 open rows. One prediction met, one not.",
+  "Days 1 to 2: read all 498 open rows and sort them: testable on public data, needs re-derivation, forecast still running, not testable.",
+  "Days 3 to 10: the sweep. Each testable row gets one hour: a prediction and pass mark written first, one run, everything published, the row’s status changed only if the label stays true. Start with the economics dossier.",
+  "Days 11 to 12: for the rows that need re-derivation, a separate pass: an independent re-derivation by a fresh agent that has not seen the original working.",
+  "Days 13 to 14: publish the tally: how many open rows moved, in which direction, and how many of the dossiers’ own claims failed their test."
+ ],
+ "exp_punch": "Sort all 498 open rows, then give each testable one an hour: prediction and pass mark first, one run on public data, everything published. Start with the economics dossier.",
+ "breakthrough": [
+  "Several dozen open claims in real dossiers moved to tested, with the misses published.",
+  "A measured answer to which dossier is cheapest to feed with data.",
+  "A routine that keeps a living document honest: no row stays open if an hour could test it."
+ ],
+ "risks": [
+  "The yield is small and the estimate rough: 4 of 30, by one reader.",
+  "An hour is enough for a first look, not a verdict. A row’s label should move only as far as the test supports.",
+  "Three quarters of the largest dossier’s rows are open because they are its own derivations. Data cannot close those.",
+  "Cited empirical claims are already backed by their papers; a one-hour look can only agree, or raise a doubt.",
+  "The same model that drafted many of these rows would be testing them. A fresh agent or a person should run the tests.",
+  "Changing a dossier’s ledger is the author’s decision, row by row."
+ ],
+ "open": "that sweeping the testable open rows of the earlier dossiers with one-hour tests is expected to turn several dozen open claims into tested ones is a conjecture: the count was run once and no row has been tested. It is claim <span class=\"mono\">I71-C</span> in the public ledger. That this has not been done for these dossiers is claim <span class=\"mono\">I71-N</span>, true only to our knowledge. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: sorted in full, the open rows that data can test turn out to be the ones already well backed by their sources, and the rows that matter are derivations no dataset can reach.",
+ "rejected": [
+  "Five candidates were sketched this hour, three of them about AI and research; only one of the losers was searched, which is short of the rule. Nothing cleared the bar. The others were dropped as follows.",
+  "Do thirsty plants click: a home replication with an ultrasonic recorder. It survived its search, which found the 2023 report of airborne sounds from stressed tomato and tobacco plants and no replication [[khait2023]], and lost on score: new kit, and a smaller prize.",
+  "The referee’s wish list for physics journals. An extension of an earlier idea in this log, not a new one. Not searched.",
+  "A benchmark made from this sprint’s own rejected candidates and the prior art that sank them. A self-audit, dropped before for that reason. Not searched."
+ ],
+ "score_note": "Upside 3: it would put data under real claims in real dossiers; it is a clean-up, not a discovery. Novelty 2: the method exists; only the target is new. Data speed 5: tested within the hour. Solo fit 5: the author’s own repositories and a laptop. Total 15, below the bar.",
+ "cost": "Nothing but time and model usage. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 71: 498 open rows of 1,222 is 40.8 percent",
+   "expr": "498 / 1222",
+   "lo": 0.407,
+   "hi": 0.408
+  },
+  {
+   "label": "Idea 71: 219 open rows of 288 in one dossier is 76 percent",
+   "expr": "219 / 288",
+   "lo": 0.76,
+   "hi": 0.761
+  },
+  {
+   "label": "Idea 71: 4 in 30 of 498 open rows is about 66",
+   "expr": "498 * 4 / 30",
+   "lo": 66.4,
+   "hi": 66.4
+  }
+ ],
+ "card_cites": [
+  "ownledgers",
+  "popper2025"
+ ],
+ "tried": "One count with two predictions written down first was run once by the AI drafter on the claim ledgers of the author’s 15 earlier public dossiers. One was met: 498 of 1,222 rows are open. One was not: of 30 open rows read by the drafter, 4 could be tested within an hour on public data, against a predicted 8. No row was tested. Nobody has checked it.",
+ "cites": {
+  "ownledgers": {
+   "chip": "the earlier dossiers’ ledgers",
+   "who": "Fifteen public dossier repositories by the same author (fetched 20 December 2026)",
+   "what": "The claim ledgers of the author’s earlier dossiers, one file per repository, each row carrying a claim, a type and a status. The drafter’s script read 1,222 rows with a status and counted 498 as open. Read by a script; no person opened them for this count.",
+   "src": "github.com/m4gr4th34, fifteen dossier repositories, file claim_ledger.csv in each, latest commits on 20 December 2026",
+   "kind": "repo",
+   "read": "page"
+  },
+  "popper2025": {
+   "chip": "POPPER ’25",
+   "who": "Huang, Jin, Li, Li, Candès and Leskovec (2025)",
+   "what": "An agentic framework that validates free-form hypotheses by designing and running a sequence of falsification experiments with control of the false-positive rate, demonstrated in six domains. Seen only as search-engine excerpts.",
+   "src": "‘Automated Hypothesis Validation with Agentic Sequential Falsifications’, arXiv:2502.09858",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "khait2023": {
+   "chip": "plant sounds ’23",
+   "who": "Khait and colleagues (2023)",
+   "what": "Stressed tomato and tobacco plants emit airborne ultrasonic sounds that can be recorded from a distance and classified, recorded in an acoustic chamber and in a greenhouse. Seen only as search-engine excerpts.",
+   "src": "‘Sounds emitted by plants under stress are airborne and informative’, Cell 186, 1328 (2023), doi:10.1016/j.cell.2023.03.009",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I71-C",
+   "Idea 71 conjecture: giving each testable open row of the earlier dossiers a one-hour, prediction-first test on public data turns several dozen open claims into tested ones",
+   "EST",
+   "one count run once by the AI drafter (I71-D1, I71-D2); no row has been tested; proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I71-N",
+   "No such sweep has been run on these dossiers; the method itself exists",
+   "NOVEL",
+   "the drafter's knowledge of this project; no web search for this claim",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I71-E",
+   "Idea 71 scores: upside 3, novelty 2, data speed 5, solo fit 5; total 15, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I71-D1",
+   "Ledger count, 15 dossiers, 1,222 rows with a status: 498 open (40.8 percent), prediction of at least 25 percent met; 219 of 288 rows open in the lithography dossier; open statuses mostly OPEN-UNVERIFIED (289) and OPEN-CAVEATED (140)",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-071-open-row-sweep.py, printed summary beside it), with the predictions written in the script before the ledgers were read; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I71-D2",
+   "Reading of 30 random open rows: 4 testable within an hour on public, free data (2 more borderline), prediction of at least 8 NOT met; three of the four are in the economics dossier; most rows judged not testable are the dossiers' own derivations and design positions",
+   "EST",
+   "rows read once by the AI drafter only; one reader's judgment; the verdict for each row id is in the printed summary",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I71-X1",
+   "Assumptions: the sample of 30 is typical of the 498; an hour is enough for a useful first look; public data exist for the rows judged testable",
+   "EST",
+   "none; drafter's assumptions",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I71-N1",
+   "Sums only: 498 / 1,222 is 0.408; 219 / 288 is 0.760; 498 x 4 / 30 is 66.4",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I71-S1",
+   "The earlier dossiers' claim ledgers (github.com/m4gr4th34, fifteen repositories)",
+   "REPORTED",
+   "repository files read once by the drafter's script; no person opened them for this count",
+   "REPORTED"
+  ],
+  [
+   "I71-S2",
+   "Agents that test a stated hypothesis against data (the 2025 system cited); airborne sounds from stressed plants (Cell 186, 1328)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

@@ -4,7 +4,7 @@ An Open Dossier · **Ideas-001**
 
 *Irfan Ali-Khan — Independent Researcher*
 
-**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69 and 70 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
+**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70 and 71 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
 
 ## Avenues
 
@@ -76,6 +76,7 @@ An Open Dossier · **Ideas-001**
 | Idea 60 · Fading or nose-blind? Telling a perfume’s evaporation from the wearer’s adaptation with a hobby gas sensor | Your perfume ‘faded’ after half an hour. Did it evaporate, or did your nose stop reporting it? A hobby gas sensor is the one witness that does not adapt. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | dalton2000, scentoblog |
 | Idea 63 · Does every plastic remember? A bench test of the contact-history rule of static electricity | Silicone remembers how often it has been touched, and charges negative for it. One material was tested. A press, a metal can and a charge amplifier could say whether rubber, latex and polyurethane remember too. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | sobarzo2025full, sobarzoreview |
 | Idea 70 · The encyclopedia that checks itself | If an entry is named ‘Partial sums of’ another, add up the other’s terms and compare. Of 1,500 such entries, nine did not match, and three of the nine cannot both be right. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | oeisdataself, consistencywiki |
+| Idea 71 · The open-row sweep | Fifteen earlier dossiers hold 1,222 claims; 498 are still open. About one open claim in eight could be tested on public data within an hour. Sweep those, one hour each. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | ownledgers, popper2025 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 | Idea 37 · The tide test | One fault fell into step with the tides before it broke. Check every other fault we have the data for. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | beauce2023, qtmpage, glasgow2025 |
 | Idea 34 · The eye as a detector | Can you see a single photon? Decades on, the answer is still disputed. Be the detector. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | tinsley2016, holmes2018, vdreep2023 |
@@ -300,8 +301,12 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 70: 1,359 matches of 1,500 testable entries is 90.6 percent
 - [PASS] Idea 70: 1,359 plus 132 of 1,500 is 99.4 percent
 - [PASS] Idea 70: 1,359 + 132 + 9 is 1,500
+- [PASS] Idea 71 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
+- [PASS] Idea 71: 498 open rows of 1,222 is 40.8 percent
+- [PASS] Idea 71: 219 open rows of 288 in one dossier is 76 percent
+- [PASS] Idea 71: 4 in 30 of 498 open rows is about 66
 
-**TOTAL: 215 checks · 215 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 219 checks · 219 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -311,7 +316,7 @@ The earlier dossiers in this series were desk research: surveys, error budgets a
 
 So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.
 
-The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69 and 70 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
+The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70 and 71 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
 
 *An idea without a first measurement does not make the list.*
 
@@ -327,9 +332,9 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 70 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 71 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
-> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69 and 70 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
+> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70 and 71 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -1031,6 +1036,16 @@ If an entry is named ‘Partial sums of’ another, add up the other’s terms a
 
 In a first look run once by the AI drafter on the encyclopedia’s public files [sequence data repository, names and terms], 1,500 entries whose whole name is ‘Partial sums of’ or ‘First differences of’ another entry were recomputed from that entry: 1,359 matched, 132 matched after a shift, and 9 did not; nobody has checked it. The encyclopedia’s own pages, seen as excerpts, already list consistency searches run by an editor [editor’s consistency page]. We conjecture that widening the check to every entry defined over other entries is expected to give editors a short list worth a second look.
 
+### Idea 71 — The open-row sweep: give every testable unverified claim in the earlier dossiers a one-hour look at real data
+
+Fifteen earlier dossiers hold 1,222 claims; 498 are still open. About one open claim in eight could be tested on public data within an hour. Sweep those, one hour each.
+
+`15 of 20 · below the bar · untested: claims I71-C, I71-N, I71-E · chapter idea-071.html`
+
+**The case in one paragraph, with sources**
+
+In a first look run once by the AI drafter on the claim ledgers of the author’s 15 earlier public dossiers [the earlier dossiers’ ledgers], 498 of 1,222 rows carry an open status; of 30 open rows read by the drafter, 4 could be tested within an hour on public data, fewer than predicted; nobody has checked it. Automated testing of stated hypotheses against data already exists as a method [POPPER ’25]. We conjecture that a sweep of the testable rows is expected to turn several dozen open claims into tested ones.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -1396,3 +1411,7 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **sequence data repository, names and terms** — The OEIS data repository (commit of 19 December 2026). The public repository of the encyclopedia’s entries, one text file per sequence, with each entry’s name and displayed terms. All files were read by the drafter’s script, which found 1,509 entries, outside three development directories, whose whole name is ‘Partial sums of’ or ‘First differences of’ another entry. Read by a script; no person opened it. *oeis/oeisdata, GitHub, commit 8946454, all of seq/, names and displayed terms*
 
 - **editor’s consistency page** — An OEIS editor’s wiki page (undated). A list of database searches that suggest changes of some sort, such as misspellings and missing keywords, with a section on semi-automated tests run on a copy of the database. A page on the site’s own wiki. Seen only as a search-engine excerpt. *oeis.org/wiki, a user page titled ‘Consistency’*
+
+- **the earlier dossiers’ ledgers** — Fifteen public dossier repositories by the same author (fetched 20 December 2026). The claim ledgers of the author’s earlier dossiers, one file per repository, each row carrying a claim, a type and a status. The drafter’s script read 1,222 rows with a status and counted 498 as open. Read by a script; no person opened them for this count. *github.com/m4gr4th34, fifteen dossier repositories, file claim_ledger.csv in each, latest commits on 20 December 2026*
+
+- **POPPER ’25** — Huang, Jin, Li, Li, Candès and Leskovec (2025). An agentic framework that validates free-form hypotheses by designing and running a sequence of falsification experiments with control of the false-positive rate, demonstrated in six domains. Seen only as search-engine excerpts. *‘Automated Hypothesis Validation with Agentic Sequential Falsifications’, arXiv:2502.09858*

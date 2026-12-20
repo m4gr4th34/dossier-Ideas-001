@@ -775,6 +775,17 @@
    ]
   },
   {
+   "name": "Idea 71 · The open-row sweep",
+   "thesis": "Fifteen earlier dossiers hold 1,222 claims; 498 are still open. About one open claim in eight could be tested on public data within an hour. Sweep those, one hour each. Untested conjecture, scored 15 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "ownledgers",
+    "popper2025"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -2099,6 +2110,30 @@
     "expr": "1359 + 132 + 9",
     "lo": 1500,
     "hi": 1500
+   },
+   {
+    "label": "Idea 71 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
+    "expr": "3 + 2 + 5 + 5",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 71: 498 open rows of 1,222 is 40.8 percent",
+    "expr": "498 / 1222",
+    "lo": 0.407,
+    "hi": 0.408
+   },
+   {
+    "label": "Idea 71: 219 open rows of 288 in one dossier is 76 percent",
+    "expr": "219 / 288",
+    "lo": 0.76,
+    "hi": 0.761
+   },
+   {
+    "label": "Idea 71: 4 in 30 of 498 open rows is about 66",
+    "expr": "498 * 4 / 30",
+    "lo": 66.4,
+    "hi": 66.4
    }
   ]
  }

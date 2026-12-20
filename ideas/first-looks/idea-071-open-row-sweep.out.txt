@@ -1,0 +1,32 @@
+dossier  rows  open  share
+dossier-001                                     18    6  33.3%
+dossier-BTC-001                                120   41  34.2%
+dossier-China-vs-US-001                        294    0   0.0%
+dossier-EUV-001                                288  219  76.0%
+dossier-Econ-Renewal-002                       110   57  51.8%
+dossier-Econ-Renewal                            37   16  43.2%
+dossier-HD-001                                 107   25  23.4%
+dossier-QC-003                                  77   26  33.8%
+dossier-QC-Accelerate-002                       29   17  58.6%
+dossier-QC-Accelerate                            9    6  66.7%
+dossier-UAP-propulsion                          28   11  39.3%
+dossier-US-electricity-001                      39   14  35.9%
+dossier-energy-not-conserved                     3    3 100.0%
+dossier-futurism-UBI-001                        19   13  68.4%
+dossier-quantum-computing-general-overview      44   44 100.0%
+P1 all dossiers: 498 OPEN of 1222 rows (40.8%)
+OPEN rows by status: [('OPEN-UNVERIFIED', 289), ('OPEN-CAVEATED', 140), ('OPEN', 39), ('EXPLORATORY-CONJECTURE', 11), ('OPEN-ARGUMENT', 8), ('TO-OUR-KNOWLEDGE', 7), ('FORECAST', 3), ('', 1)]
+
+== notes added after the run (not printed by the script)
+P1 MET: 40.8% of rows are OPEN (pass mark 25%).
+P2 NOT MET: of 30 OPEN rows drawn at random, the AI drafter judged 4 testable within an hour on public, free data
+   (pass mark 8); 2 more are borderline.
+The 30 rows are in the author's own public ledgers and are not copied here; run the script with an argument of 30 (seed 71).
+The drafter's reading, by dossier and row id (Y = testable on public data within an hour; b = borderline; - = no):
+ EUV-001: E43 - | K3 - | K8 - | E27 - | V18 - | H5 - | E24 - | V14 - | E53 - | G36 - | E32 - | E41 -
+ Econ-Renewal-002: A1 Y | H11 - | H16 b | H17 - | M13b Y | H8b Y      Econ-Renewal: C27 - | C33 -
+ BTC-001: D8 - | Q8 - | X1 -      HD-001: M3 -      QC-003: CP1 b
+ QC-Accelerate-002: C16 -      QC-Accelerate: C03 -      quantum-computing-general-overview: FW3 Y
+ futurism-UBI-001: C06 - | C10 -
+Most of the rows judged not testable are the dossiers' own derivations and design positions, which need re-derivation, not data.
+Computed once by the AI drafter; P2 is one reader's judgment; not re-run or checked by any person.
