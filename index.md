@@ -45,6 +45,7 @@ An Open Dossier · **Ideas-001**
 | Idea 50 · The solar cycle, seen by eye | The sky’s own glow follows the sunspot cycle. If meteor watchers’ star counts can see the sky change, they should see that. Tested within the hour: they barely do. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | krisciunas1997, imoobs, metfnsdata |
 | Idea 56 · No fresh-eyes bonus | We bet that newcomers bring the biggest ideas. On 1,019 measured ideas from 146 contributors, they do not: a contributor’s best idea comes at a random point in their run. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | sinatra2016, sfrepo |
 | Idea 58 · Does ‘not worse’ add up to worse? Non-inferiority creep, measured where the truth is known | Medicine fears that accepting ‘not worse’ again and again ends in worse. In the one place the truth is known, 820 such acceptances cost nothing measurable. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | biocreepsim2015, sfrepo, sfregression |
+| Idea 59 · The house that does physics | An AI can propose a thousand experiments and run none. A smart home is a lab it could run today: real switches, real sensors, a few dozen experiments a day. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | simuhome2026, claudelight2025 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | A currency rule is a claim about how people will behave. People can be asked. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half | The literature records what worked. The corridor remembers what did not. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -228,8 +229,11 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 58: 500.2 rating points predicted over 393.7 measured is a ratio of about 1.27
 - [PASS] Idea 58: a loss of 0.082 per simplification over 820 simplifications would be about 67 rating points
 - [PASS] Idea 58: 1,019 gains plus 899 simplifications make 1,918 changes with a long test
+- [PASS] Idea 59 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20
+- [PASS] Idea 59: a ten-minute experiment gives about 144 slots in a day
+- [PASS] Idea 59: 600 test episodes in 12 categories is 50 in each
 
-**TOTAL: 155 checks · 155 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 158 checks · 158 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -255,7 +259,7 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 58 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 59 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
 > **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57 and 58 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
@@ -839,6 +843,16 @@ Medicine fears that accepting ‘not worse’ again and again ends in worse. In 
 
 A simulation study in medicine, seen as an excerpt, warns that serial use of non-inferiority trials may approve treatments with meaningfully less benefit [bio-creep simulation ’15]. A chess engine’s record holds 899 accepted simplifications, each tested as not worse than a small margin [engine commit log], and regression tests that measure the engine’s true progress [engine regression tests]. In a test fixed in advance, run once and unchecked, each simplification changed the engine’s strength by +0.10 rating points (interval −0.08 to +0.28): no creep. We conjecture that creep is expected to depend on what is proposed, not on the test.
 
+### Idea 59 — The house that does physics: a home already wired with sensors and switches as a self-driving lab for an AI experimenter
+
+An AI can propose a thousand experiments and run none. A smart home is a lab it could run today: real switches, real sensors, a few dozen experiments a day.
+
+`16 of 20 · cleared the bar · untested: claims I59-C, I59-N, I59-E · chapter idea-059.html`
+
+**The case in one paragraph, with sources**
+
+A leading test for smart-home AI agents runs entirely in a simulator and reports no real-world trial [SimuHome ’26]. A small real instrument for practising laboratory automation exists, with one lamp and one light sensor [Claude-Light ’25]. We conjecture that an AI agent given a short list of safe switches in a home with an open automation hub is expected to run real experiments on the house itself, such as how fast a room clears humidity with its fan on and off, and to predict the results better as the days go by.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -1164,3 +1178,7 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **QCCD paper ’20** — Authors not captured (2020). The paper demonstrating the trapped-ion architecture with several gate zones. It runs randomized benchmarking in two zones separately and simultaneously, and reports that simultaneous two-qubit benchmarking strongly indicates that addressability and correlation errors are minimal, while noting that the method does not capture all possible crosstalk. Seen only as a search-engine excerpt. *‘Demonstration of the trapped-ion quantum-CCD computer architecture’, arXiv:2003.01293*
 
 - **bio-creep simulation ’15** — Odem-Davis and Fleming (2015). A simulation study of serial non-inferiority trials: an experimental treatment is accepted by ruling out a defined loss against an active control, and serial use may lead to approved therapies with meaningfully reduced benefit, called bio-creep; the risk may be great even when the standard’s effect is constant across trials. Seen only as a search-engine excerpt. *‘A simulation study evaluating bio-creep risk in serial non-inferiority clinical trials for preservation of effect’, PubMed Central PMC4454354*
+
+- **SimuHome ’26** — Seo, Yang, Pyo, Kim, Lee and Jo (2026). A smart-home simulator built on an industry device standard: agents control devices through its interface and see how the actions change temperature, humidity and other variables over time. Its benchmark has 600 episodes in 12 categories. Evaluation runs entirely in the simulator; no test in a real home is reported. *‘SimuHome: A Temporal- and Environment-Aware Benchmark for Smart Home LLM Agents’, arXiv:2509.24282*
+
+- **Claude-Light ’25** — Kitchin (2025). Describes a small, remotely accessible instrument for practising laboratory automation: a three-colour light whose levels are set over the web and a photometer that returns ten channels. It is meant for learning scripting, design of experiments and optimisation on a real device with real noise before moving to larger self-driving laboratories. *‘The Evolving Role of Programming and LLMs in the Development of Self-Driving Laboratories’, arXiv:2504.13870*

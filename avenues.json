@@ -418,6 +418,17 @@
    ]
   },
   {
+   "name": "Idea 59 · The house that does physics",
+   "thesis": "An AI can propose a thousand experiments and run none. A smart home is a lab it could run today: real switches, real sensors, a few dozen experiments a day. Untested conjecture, scored 16 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "simuhome2026",
+    "claudelight2025"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1611,6 +1622,24 @@
     "expr": "1019 + 899",
     "lo": 1918,
     "hi": 1918
+   },
+   {
+    "label": "Idea 59 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20",
+    "expr": "4 + 3 + 4 + 5",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 59: a ten-minute experiment gives about 144 slots in a day",
+    "expr": "24 * 60 / 10",
+    "lo": 144,
+    "hi": 144
+   },
+   {
+    "label": "Idea 59: 600 test episodes in 12 categories is 50 in each",
+    "expr": "600 / 12",
+    "lo": 50,
+    "hi": 50
    }
   ]
  }

@@ -1,0 +1,197 @@
+{
+ "n": 59,
+ "name": "The house that does physics: a home already wired with sensors and switches as a self-driving lab for an AI experimenter",
+ "field": "AI for research; experiment-running agents",
+ "slot": "Saturday 19 December 2026, 21:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 4,
+  "solo": 5
+ },
+ "thesis": "The bet, untested: an AI that proposes experiments mostly cannot run them. Self-driving laboratories can, but they are expensive, and simulated ones never surprise anyone. A home that runs an open automation hub is a third option: fans, lights and valves that software can switch, and sensors for humidity, temperature, motion, water flow and power that log every second. We conjecture that an AI agent given a short list of safe switches in such a home is expected to plan, run and analyse real experiments on the house itself, a few dozen a day, and that its predictions about those experiments are expected to improve with the feedback.",
+ "summary": "A leading test for smart-home AI agents runs entirely in a simulator and reports no real-world trial [[simuhome2026]]. A small real instrument for practising laboratory automation exists, with one lamp and one light sensor [[claudelight2025]]. We conjecture that an AI agent given a short list of safe switches in a home with an open automation hub is expected to run real experiments on the house itself, such as how fast a room clears humidity with its fan on and off, and to predict the results better as the days go by.",
+ "pitch": [
+  "An AI can propose a thousand experiments before breakfast. It cannot run one. The laboratories that could let it are expensive, slow to book and few.",
+  "Millions of homes already hold what a small laboratory needs. A fan that software can switch. A humidity sensor in the same room. A meter on the water pipe. A hub that records all of it and takes commands.",
+  "Give an AI agent a short list of harmless switches and the sensor feed. Ask it to learn the house: how fast each room clears steam, how long a wall holds heat, how a tap upstairs shows up at the meter. It writes its prediction first, runs the experiment, and reads the answer.",
+  "The physics is modest. The loop is real: a few dozen experiments a day, with data nobody has seen and a truth that cannot be looked up."
+ ],
+ "pitch_punch": "An AI can propose a thousand experiments and run none. A smart home is a lab it could run today: real switches, real sensors, a few dozen experiments a day.",
+ "why_now": [
+  "The agents exist and are tested only in simulation. One benchmark for smart-home agents is a simulator in which device actions change temperature and humidity over time; it has 600 episodes and reports no test in a real home [[simuhome2026]]. A second, seen as an excerpt, is also built on a simulated home [[smhbench2026]].",
+  "Experiment-running agents are also mostly tested on simulated systems. One paper builds a simulated optics bench because, by its account seen as an excerpt, robotic laboratories take minutes to days per step, too slow for evaluation at scale [[opticslab2026]]. Others let agents explore simulated physical systems [[sciexplorer2025]] or fit models to benchmark data [[asia2026]]; both seen as excerpts.",
+  "Real, cheap and remote has been done for one lamp: a small instrument with a three-colour light and a ten-channel light sensor, reachable over the web, built for practising automation before moving to larger laboratories [[claudelight2025]].",
+  "A home is the next step up: many sensors, several kinds of physics and experiments that take minutes. A fan step and the humidity decay that follows take about ten minutes; at that length a day holds about 144 slots, of which a household might allow a few dozen.",
+  "There is a first experiment with a known method to check against. Building scientists measure how fast a room exchanges air from the decay of carbon dioxide, a method described as widely used in an excerpt [[co2decay]]; one paper, seen as an excerpt, infers the rate from carbon dioxide and humidity trends together [[lowcostiaq2023]].",
+  "No use of a real home as a laboratory for an AI experimenter was found in one search."
+ ],
+ "why_punch": "Smart-home AI agents are tested in simulators, and AI experimenters on simulated benches. A real house with a hub offers a few dozen real experiments a day at no extra cost.",
+ "experiment": [
+  "Days 1 to 3: read only. Give the agent two months of the hub’s logs and no switches. It writes dated predictions about the house, such as how fast each bathroom clears humidity with its fan on and off, each with a pass mark.",
+  "Days 4 to 7: a short list of safe switches: lights and fans only, in set hours, with a person able to stop it. The agent runs step tests it designs itself, one variable at a time, and scores its own predictions.",
+  "Days 8 to 11: compare. Half the experiments are chosen by the agent, half at random from the same list. Which half teaches a simple model of the house more, measured on experiments held back from both?",
+  "Days 12 to 14: publish the log: every prediction, every run and every miss, and one physical number per room with its interval, checked against a hand measurement."
+ ],
+ "exp_punch": "Give an AI agent the hub’s logs, then a short list of safe switches, and score its written predictions about the house against the experiments it runs.",
+ "breakthrough": [
+  "A physical experiment loop for AI agents that costs nothing extra and exists in millions of homes.",
+  "A test of whether an agent’s predictions improve with real feedback, on a system whose answers cannot be looked up.",
+  "A practical by-product: measured ventilation, heat loss and water use for each room of an ordinary house."
+ ],
+ "risks": [
+  "One house is not a benchmark. Every home differs, so results will not compare across homes without a common protocol.",
+  "The sensors may be too poor. Cheap humidity sensors are slow and drift, and surfaces soak up moisture, which blurs the decay the first experiment relies on.",
+  "It is slow next to a simulator. Thermal experiments take hours; only the quick ones give dozens of runs a day.",
+  "Safety and privacy. An agent that can switch things in a home must be held to a short list, set hours and a person who can stop it; locks, valves and cameras stay off the list. The logs describe how people live.",
+  "The physics is ordinary building science. The contribution is the loop, not the numbers.",
+  "People live there. Doors, showers and cooking are uncontrolled inputs that the agent must detect or avoid.",
+  "One search cannot show that nobody has done this."
+ ],
+ "open": "that an AI agent given safe switches in a real home can plan, run and analyse experiments on the house, and that its predictions improve with the feedback, is a conjecture: nobody has tested it. It is claim <span class=\"mono\">I59-C</span> in the public ledger. That no real home has been used as a laboratory for an AI experimenter is claim <span class=\"mono\">I59-N</span>, true only to our knowledge after one search. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the home’s sensors are too slow and noisy for any prediction to be scored, so the agent learns nothing.",
+ "rejected": [
+  "Five candidates were sketched this hour, four of them about making AI better at research. This one cleared the bar and won on upside. The others were dropped as follows.",
+  "Simulated homes as a test for experiment-running agents. Taken: one simulator already models how device actions change temperature and humidity over time, with 600 test episodes [[simuhome2026]].",
+  "A simulated laboratory bench for agents. Taken: a simulated optics bench was built for exactly this [[opticslab2026]].",
+  "An agent that identifies a system from data it is handed. Taken: one agent closes the loop between hypothesis, implementation and evaluation on system-identification benchmarks [[asia2026]].",
+  "Bathroom ventilation from shower flow and humidity, as building science on its own. The second survivor, folded into this idea as its first experiment: the decay method is standard with carbon dioxide [[co2decay]], and humidity has been used alongside it [[lowcostiaq2023]]."
+ ],
+ "score_note": "Upside 4: if it works, any home with a hub becomes a place where an AI can run real experiments and learn from the results. Novelty 3: no real home used this way was found in one search, and 3 is the most one search can support. Data speed 4: the logs exist already and the first step tests take minutes, but nothing has been run. Solo fit 5: a home that already has the hub, the sensors and the switches. Total 16, with an upside of 4: cleared the bar.",
+ "cost": "Nothing beyond a home that already runs an automation hub, and paid access to an AI system. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 59: a ten-minute experiment gives about 144 slots in a day",
+   "expr": "24 * 60 / 10",
+   "lo": 144,
+   "hi": 144
+  },
+  {
+   "label": "Idea 59: 600 test episodes in 12 categories is 50 in each",
+   "expr": "600 / 12",
+   "lo": 50,
+   "hi": 50
+  }
+ ],
+ "card_cites": [
+  "simuhome2026",
+  "claudelight2025"
+ ],
+ "cites": {
+  "simuhome2026": {
+   "chip": "SimuHome ’26",
+   "who": "Seo, Yang, Pyo, Kim, Lee and Jo (2026)",
+   "what": "A smart-home simulator built on an industry device standard: agents control devices through its interface and see how the actions change temperature, humidity and other variables over time. Its benchmark has 600 episodes in 12 categories. Evaluation runs entirely in the simulator; no test in a real home is reported.",
+   "src": "‘SimuHome: A Temporal- and Environment-Aware Benchmark for Smart Home LLM Agents’, arXiv:2509.24282",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "claudelight2025": {
+   "chip": "Claude-Light ’25",
+   "who": "Kitchin (2025)",
+   "what": "Describes a small, remotely accessible instrument for practising laboratory automation: a three-colour light whose levels are set over the web and a photometer that returns ten channels. It is meant for learning scripting, design of experiments and optimisation on a real device with real noise before moving to larger self-driving laboratories.",
+   "src": "‘The Evolving Role of Programming and LLMs in the Development of Self-Driving Laboratories’, arXiv:2504.13870",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "smhbench2026": {
+   "chip": "SMH-Bench ’26",
+   "who": "Authors not captured (2026)",
+   "what": "A benchmark of language-model agents for reasoning and action in smart homes, built on a home simulation with interactive evaluation. Seen only as a search-engine excerpt.",
+   "src": "‘SMH-Bench: Benchmarking LLM Agents for Environment-Grounded Reasoning and Action in Smart Homes’, arXiv:2606.01912",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "opticslab2026": {
+   "chip": "OpticsLab ’26",
+   "who": "OpticsLab authors (2026); author list not captured",
+   "what": "A benchmark that asks whether language-model agents can run laboratory experiments, organised as 20 simulated optics laboratories in which the agent sees only what an experimenter would: a viewing card and detector readings. Seen only as search-engine excerpts.",
+   "src": "‘OpticsLab: Can LLM Agents Run Laboratory Experiments?’, arXiv:2612.13082",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "sciexplorer2025": {
+   "chip": "SciExplorer ’25",
+   "who": "Authors not captured (2025)",
+   "what": "An agent that explores physical systems unknown to it by choosing experiments on a simulator, analysing the results and forming hypotheses, tested on simulated mechanical, wave and quantum systems. Seen only as a search-engine excerpt.",
+   "src": "arXiv:2509.24978 (title not captured)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "asia2026": {
+   "chip": "ASIA ’26",
+   "who": "Authors not captured (2026)",
+   "what": "An autonomous system-identification agent that closes the loop between hypothesis, implementation and evaluation from a plain-English description of the problem, studied on two system-identification benchmarks. Seen only as a search-engine excerpt.",
+   "src": "‘ASIA: an Autonomous System Identification Agent’, arXiv:2605.10480",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "co2decay": {
+   "chip": "CO2 decay method",
+   "who": "Authors not captured (year not captured)",
+   "what": "A study of flats that estimates ventilation rates from the decay of carbon dioxide during unoccupied times, and describes the tracer decay method as widely used for measuring ventilation. Seen only as a search-engine excerpt.",
+   "src": "University College London repository, item 10159931 (title not captured)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "lowcostiaq2023": {
+   "chip": "low-cost air sensors ’23",
+   "who": "Authors not captured (2023)",
+   "what": "A paper on low-cost indoor air sensors that cites an inverse-modelling approach which estimates the air change rate by finding the rate that best explains the indoor carbon dioxide and relative humidity trends, and notes that such sensors lack absolute accuracy and drift. Seen only as a search-engine excerpt.",
+   "src": "PubMed Central PMC10339722 (title not captured)",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I59-C",
+   "Idea 59 conjecture: an AI agent given a short list of safe switches in a home with an open automation hub can plan, run and analyse real experiments on the house, and its written predictions improve with the feedback",
+   "EST",
+   "none; nothing has been run; proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I59-N",
+   "No use of a real home as a laboratory for an AI experimenter was found",
+   "NOVEL",
+   "prior-art web search 2026-12-19 (AI, 3 standard queries, 2 pages read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I59-E",
+   "Idea 59 scores: upside 4, novelty 3, data speed 4, solo fit 5; total 16, cleared the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I59-X1",
+   "Assumptions: a fan step and the humidity decay that follows take about ten minutes; a household would allow a few dozen such experiments a day; lights and fans can be switched without risk in set hours",
+   "EST",
+   "none; drafter's assumptions",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I59-N1",
+   "Sums only: 24 x 60 / 10 is 144; 600 / 12 is 50",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I59-S1",
+   "A smart-home agent benchmark that runs entirely in a simulator, with 600 episodes (arXiv:2509.24282); a small remote instrument for practising laboratory automation (arXiv:2504.13870)",
+   "CITE",
+   "arXiv abstract pages fetched once by an automated reader (stored copies); no person opened them",
+   "VERIFIED"
+  ],
+  [
+   "I59-S2",
+   "A second simulated smart-home benchmark (arXiv:2606.01912); a simulated optics laboratory for agents (arXiv:2612.13082); an agent exploring simulated physical systems (arXiv:2509.24978); a system-identification agent (arXiv:2605.10480); the carbon dioxide decay method for ventilation (UCL repository item 10159931); air change rate from carbon dioxide and humidity trends (PMC10339722)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}
