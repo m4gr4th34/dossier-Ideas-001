@@ -43,7 +43,7 @@
   "A direct test, on the complete files, of whether dark sites have brightened as fast as naked-eye reports from towns suggest."
  ],
  "risks": [
-  "A first comparison with a model atlas was mixed: agreement within 0.3 across the middle of the range, off by about 1 at both ends. No instrument has been compared.",
+  "A first comparison with a model atlas was mixed: agreement within 0.3 across the middle of the range, off by about 1 at both ends. No instrument has been compared. A follow-up that gave each place the darkest atlas point nearby did not close the gap: the method reads a narrower range than the atlas at both ends.",
   "Observers know when the Moon is up, and expectation could shape what they write. The one blind control, the solar cycle, gave only a weak response.",
   "The slope is borrowed. The inferred brightness moves by 0.2 magnitudes per square arcsecond between the two published slopes, and the true response of these observers may differ from both.",
   "The Moon model is one 1991 model with one assumed haze level, and the zenith is assumed where no viewing direction was recorded, which is 38 percent of periods.",

@@ -4,7 +4,7 @@ An Open Dossier · **Ideas-001**
 
 *Irfan Ali-Khan — Independent Researcher*
 
-**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56 and 57 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
+**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57 and 58 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
 
 ## Avenues
 
@@ -44,6 +44,7 @@ An Open Dossier · **Ideas-001**
 | Idea 48 · Every photo is a light reading | Every phone photo of a wild plant records how bright it was where the plant grew. Nobody reads that number. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | tichy2023, shadeindex, inatforum2022 |
 | Idea 50 · The solar cycle, seen by eye | The sky’s own glow follows the sunspot cycle. If meteor watchers’ star counts can see the sky change, they should see that. Tested within the hour: they barely do. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | krisciunas1997, imoobs, metfnsdata |
 | Idea 56 · No fresh-eyes bonus | We bet that newcomers bring the biggest ideas. On 1,019 measured ideas from 146 contributors, they do not: a contributor’s best idea comes at a random point in their run. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | sinatra2016, sfrepo |
+| Idea 58 · Does ‘not worse’ add up to worse? Non-inferiority creep, measured where the truth is known | Medicine fears that accepting ‘not worse’ again and again ends in worse. In the one place the truth is known, 820 such acceptances cost nothing measurable. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | biocreepsim2015, sfrepo, sfregression |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | A currency rule is a claim about how people will behave. People can be asked. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half | The literature records what worked. The corridor remembers what did not. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -223,8 +224,12 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 57: 21,218 failures in 175,200 zone-shots is about 12 percent
 - [PASS] Idea 57: a ratio of at most 1.003 with about 4.5 zones leaves an average pairwise correlation of roughly one in a thousand
 - [PASS] Idea 57: fifteen files less three unreadable leaves twelve
+- [PASS] Idea 58 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 58: 500.2 rating points predicted over 393.7 measured is a ratio of about 1.27
+- [PASS] Idea 58: a loss of 0.082 per simplification over 820 simplifications would be about 67 rating points
+- [PASS] Idea 58: 1,019 gains plus 899 simplifications make 1,918 changes with a long test
 
-**TOTAL: 151 checks · 151 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 155 checks · 155 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -234,7 +239,7 @@ The earlier dossiers in this series were desk research: surveys, error budgets a
 
 So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.
 
-The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56 and 57 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
+The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57 and 58 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
 
 *An idea without a first measurement does not make the list.*
 
@@ -250,9 +255,9 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 57 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 58 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
-> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56 and 57 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
+> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57 and 58 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -824,6 +829,16 @@ We bet a quantum computer’s errors travel together. In 175,200 public shot rec
 
 A maker of trapped-ion quantum computers publishes the data behind its product data sheets, including every shot of benchmark circuits run in several gate zones at once [maker’s spec data]. By excerpts of its own papers, simultaneous benchmarking showed correlation errors between zones to be minimal [QCCD paper ’20]. In a test fixed in advance, run once and unchecked, 175,200 zone-shots with 21,218 failures showed no excess of shots in which several zones fail together, and no tendency for failures to follow failures. We conjecture that these records are expected to support a standing outside check of hardware claims.
 
+### Idea 58 — Does ‘not worse’ add up to worse? Non-inferiority creep, measured where the truth is known
+
+Medicine fears that accepting ‘not worse’ again and again ends in worse. In the one place the truth is known, 820 such acceptances cost nothing measurable.
+
+`16 of 20 · below the bar on upside · untested: claims I58-C, I58-N, I58-E · chapter idea-058.html`
+
+**The case in one paragraph, with sources**
+
+A simulation study in medicine, seen as an excerpt, warns that serial use of non-inferiority trials may approve treatments with meaningfully less benefit [bio-creep simulation ’15]. A chess engine’s record holds 899 accepted simplifications, each tested as not worse than a small margin [engine commit log], and regression tests that measure the engine’s true progress [engine regression tests]. In a test fixed in advance, run once and unchecked, each simplification changed the engine’s strength by +0.10 rating points (interval −0.08 to +0.28): no creep. We conjecture that creep is expected to depend on what is proposed, not on the test.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -1147,3 +1162,5 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **maker’s spec data** — A maker of trapped-ion quantum computers (repository, read 19 December 2026). The data referenced in the maker’s product data sheets for its machines: for each machine and date, files for single- and two-qubit randomized benchmarking, memory, state preparation and measurement, and crosstalk, each with the circuits, the expected outputs, the survival counts and the raw outcome of every shot. A seller’s own data. Parsed by the AI drafter. *CQCL/quantinuum-hardware-specifications, GitHub, commit 59e68bb*
 
 - **QCCD paper ’20** — Authors not captured (2020). The paper demonstrating the trapped-ion architecture with several gate zones. It runs randomized benchmarking in two zones separately and simultaneously, and reports that simultaneous two-qubit benchmarking strongly indicates that addressability and correlation errors are minimal, while noting that the method does not capture all possible crosstalk. Seen only as a search-engine excerpt. *‘Demonstration of the trapped-ion quantum-CCD computer architecture’, arXiv:2003.01293*
+
+- **bio-creep simulation ’15** — Odem-Davis and Fleming (2015). A simulation study of serial non-inferiority trials: an experimental treatment is accepted by ruling out a defined loss against an active control, and serial use may lead to approved therapies with meaningfully reduced benefit, called bio-creep; the risk may be great even when the standard’s effect is constant across trials. Seen only as a search-engine excerpt. *‘A simulation study evaluating bio-creep risk in serial non-inferiority clinical trials for preservation of effect’, PubMed Central PMC4454354*

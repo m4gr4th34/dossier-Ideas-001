@@ -9,7 +9,7 @@
   "data": 5,
   "solo": 5
  },
- "tried": "One test with four predictions written down first was run by the AI drafter on a chess engine’s public commit history. The first run counted some changes twice; the error was corrected and the script run again, and both outputs are published. In the corrected run all four predictions were met. Nobody has checked it.",
+ "tried": "One test with four predictions written down first was run by the AI drafter on a chess engine’s public commit history. The first run counted some changes twice; the error was corrected and the script run again, and both outputs are published. In the corrected run all four predictions were met. Nobody has checked it. A later fit of a correction to the same record, with its own predictions written first, is reported on the page of idea 58 and summarised here.",
  "thesis": "The bet, partly tested: automated research is becoming a loop: propose a change, test it, keep it if it passes. Every such loop keeps a ledger of the gains it accepted, and the ledger flatters it, because a noisy test is passed most easily by a lucky run. One human-run loop has kept its ledger in public for thirteen years, with an independent yardstick beside it. In a test fixed in advance, run by the AI drafter and unchecked, the gains recorded for the accepted changes summed to 3.4 times the progress the yardstick measured (interval 2.8 to 4.2). We conjecture that the same accounting, applied to AI research loops, is expected to show a comparable overstatement, and that this record can calibrate a correction.",
  "summary": "Each accepted change to one chess engine carries, in its commit message, the result of the sequential tests it passed [[sfrepo]], and the project separately measures the development version against its last release in fixed matches of tens of thousands of games [[sfregression]]. By one preprint, seen as an excerpt, language-model loops that keep a change when it scores better overstate their gains through selection under noise [[winnerscurse2026]]. In a test fixed in advance and unchecked, the engine’s recorded gains summed to 3.4 times its measured progress. We conjecture that the record can calibrate a correction for AI research loops.",
  "pitch": [
@@ -26,7 +26,8 @@
   "It varies by period: 2.1 in 2013 to 2016, 3.6 in 2017 to 2020, 5.7 in 2021 to 2023 and 4.4 in 2024 to 2026.",
   "Not all of the gap is luck. The opening positions and time controls of the two kinds of test were not always the same, rating differences against one fixed release shrink as the gap grows, and changes tested one at a time need not add up. The ratio is an upper bound on what selection alone did.",
   "Three more predictions, all met. The mean recorded gain of a change tested as a gain fell from 3.05 in the earlier half of the record to 1.95 in the later half. The top tenth of authors, 15 of 146, hold 56.5 percent of the summed recorded gain. The first, short test of a change reads 0.36 higher than its second, long test.",
-  "The question is live for AI. Two 2026 papers, seen only as excerpts, report selection alone manufacturing apparent gains in loops where language models improve themselves or run machine-learning research [[winnerscurse2026]] [[luckyruns2026]]. Chess programmers saw the same in their own numbers in 2019: one forum post, seen as an excerpt, put the framework’s recorded gains at more than 20 rating points a month if the regression tests were ignored [[talkchess2019]]."
+  "The question is live for AI. Two 2026 papers, seen only as excerpts, report selection alone manufacturing apparent gains in loops where language models improve themselves or run machine-learning research [[winnerscurse2026]] [[luckyruns2026]]. Chess programmers saw the same in their own numbers in 2019: one forum post, seen as an excerpt, put the framework’s recorded gains at more than 20 rating points a month if the regression tests were ignored [[talkchess2019]].",
+  "A correction was then fitted, with predictions written first, run once and unchecked. A recorded rating point is worth 0.27 of a real one (interval 0.19 to 0.36). Fitted on the years before 2020, the rule predicted 500 rating points of progress from 2020 on, against 394 measured: within 27 percent. The 820 accepted simplifications cost nothing measurable."
  ],
  "why_punch": "Run this hour on 7,297 commits: recorded gains 2,907 rating points, measured progress 850. The ledger overstates by 3.4 times. Four predictions written first, four met.",
  "experiment": [
@@ -187,6 +188,13 @@
    "Ledger test, 7,297 commits, 1,918 with a passed long test (1,019 tested as gains), 294 of 331 regression tests matched, 275 intervals from 2013 to 2026: measured progress 849.9 Elo, recorded gains 2,906.5 (ratio 3.42, 95 percent interval 2.81 to 4.15, pass mark 1.5 met), gains only 2,272.9 (2.67, 2.19 to 3.24); by period 2.12, 3.58, 5.70, 4.44; mean recorded gain 3.05 in the earlier half and 1.95 in the later half (difference -1.11, -1.36 to -0.84, met); top 15 of 146 authors hold 56.5 percent (met); short minus long estimate +0.36 (0.23 to 0.51, met)",
    "EST",
    "computed by the AI drafter's script (ideas/first-looks/idea-055-loop-ledger-test.py, printed output beside it), with the predictions written in the script before it was run; the first run counted some changes twice because of a matching error, which was corrected, and this is the second run, with the first output kept beside it; not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I55-D2",
+   "Correction fitted to the same record: measured progress per interval = 0.267 x recorded gains (95 percent interval 0.187 to 0.363) + 0.104 per accepted simplification (-0.082 to +0.283); fitted before 2020 and applied from 2020 on it predicts 500.2 rating points against 393.7 measured (ratio 1.27)",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-058-creep-test.py, printed output beside it), with the predictions written in the script before it was run; not re-run or checked by any person",
    "OPEN-UNVERIFIED"
   ],
   [

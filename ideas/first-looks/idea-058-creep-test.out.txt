@@ -1,0 +1,11 @@
+changes tested as gains 1019 | accepted simplifications 899 | mean recorded estimate of a simplification 0.77
+intervals 275 | measured total 849.9 | recorded gains total 2272.9 | simplifications 820 | correlation between the two predictors 0.25
+a (worth of one recorded rating point) = 0.267 (95% 0.187 to 0.363)
+b (rating change per accepted simplification) = +0.104 (95% -0.082 to +0.283)
+P1 creep (b below zero, interval excludes zero): NOT MET
+P2 shrinkage (a between 0.2 and 0.7): MET
+fit before 2020: a = 0.253, b = +0.372 (153 intervals); from 2020: predicted 500.2, measured 393.7, ratio 1.27 (122 intervals)
+P3 out of sample (within 30 percent): MET
+== for the record
+gains alone, no simplification term: a = 0.291
+implied total cost of simplifications at the fitted b: 85.3 rating points over 820 simplifications; implied worth of the gains: 606.0

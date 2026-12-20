@@ -9,7 +9,7 @@
   "data": 5,
   "solo": 5
  },
- "tried": "One test with three predictions written down first was run once by the AI drafter: one prediction was met and two were not. Nobody has checked it. No instrument has been compared.",
+ "tried": "One test with three predictions written down first was run once by the AI drafter: one prediction was met and two were not. A follow-up with two predictions, using the darkest point near each place, was run once later: neither was met. Nobody has checked either. No instrument has been compared.",
  "thesis": "The bet, tested once: maps of night-sky brightness are computed from satellite images of lights on the ground, not measured from below. We conjectured that the fall of meteor observers’ star counts under moonlight, which gives the brightness of their moonless sky, would agree with such a map at their sites. The predictions were written first. The test, run once by the AI drafter and unchecked, was mixed: the two agreed within 0.3 magnitudes per square arcsecond across the middle of the range, and disagreed by about 1 at the darkest and the brightest sites. One prediction of three was met. We conjecture that exact site coordinates are expected to close part of the gap.",
  "summary": "A widely used atlas of night-sky brightness is, by its author’s account, not based on direct measurements but computed from satellite images of ground lights [[lorenzatlas]]. An old software package ships 27 years of meteor observers’ star counts, with places given to a tenth of a degree [[metfnsdata]]. An earlier check of the first such atlas used naked-eye reports made after the Moon had set [[kyba2013]]. In a test fixed in advance, run once and unchecked, Moon-inferred sky brightness agreed with the atlas within 0.3 magnitudes per square arcsecond in the middle of the range and missed by about 1 at both ends. We conjecture that exact coordinates are expected to narrow the gap.",
  "pitch": [
@@ -26,12 +26,13 @@
   "What passed: the darkest group came out 0.55 darker than the brightest (interval 0.20 to 1.00), against a pass mark of 0.5. What failed: the values do not fall step by step, and the two end groups miss the atlas by 0.89 and 1.01, against a tolerance of 0.5. The three middle groups are within 0.30.",
   "The plain star count agrees in direction. With the Moon down, the median reported limit falls step by step with atlas brightness: 6.25, 6.14, 6.10, 6.00 and 5.70.",
   "The miss in towns has a precedent. An earlier study that checked the first world atlas against naked-eye reports found that it overestimates sky brightness in the very centre of large cities, and that a single report scatters by 1.2 magnitudes; its reports were made with the Moon down [[kyba2013]].",
-  "The miss at dark sites has candidates. The atlas fixes the natural sky at one value; by one account, seen only as an excerpt, natural airglow can vary by more than half a magnitude [[falchi2016]]. The reports are from 1984 to 2011 and the atlas from 2016. Places are rounded to a tenth of a degree, about ten kilometres, which blurs any grouping and pulls both ends toward the middle."
+  "The miss at dark sites has candidates. The atlas fixes the natural sky at one value; by one account, seen only as an excerpt, natural airglow can vary by more than half a magnitude [[falchi2016]]. The reports are from 1984 to 2011 and the atlas from 2016. Places are rounded to a tenth of a degree, about ten kilometres, which blurs any grouping and pulls both ends toward the middle.",
+  "A follow-up tested the rounding explanation in the one way the data allow. Observers pick the darkest spot they can reach, so each place was given the darkest atlas value in its tenth-of-a-degree cell. The predictions, written first, were that the gap in towns would fall below 0.5 and the values would fall step by step. Neither was met: the gap in towns went from 1.01 to 0.88, and the darkest sites still read 0.71 too bright. Run once by the AI drafter, unchecked. The Moon method reads a narrower range than the atlas at both ends."
  ],
  "why_punch": "Run this hour at 2,516 places: within 0.3 magnitudes of the atlas in the middle, 0.9 too bright at the darkest sites, 1.0 too dark in towns. One prediction of three met.",
  "experiment": [
   "Day 0: done this hour, unchecked. One test, three predictions written first, one met. Script and printed output are published with this page.",
-  "Days 1 to 4: get exact site coordinates from the observers’ organisation and repeat the test unchanged. If rounding caused the compression, the ends are expected to move toward the atlas.",
+  "Days 1 to 4: get exact site coordinates from the observers’ organisation and repeat the test unchanged. A first stand-in, the darkest atlas point near each rounded place, did not close the gap.",
   "Days 5 to 9: repeat with the complete files through 2025 against the atlas year by year, so that reports and atlas come from the same years.",
   "Days 10 to 14: compare both with sky-meter readings at the same places, which neither the atlas nor the eyes can argue with."
  ],
@@ -204,6 +205,13 @@
    "Atlas comparison, 2,516 places in five groups by 2016 atlas brightness (medians 21.89, 21.60, 21.25, 20.58, 19.44 mag/arcsec2): Moon-inferred 21.00 (95 percent interval 20.75 to 21.33), 21.30 (21.15 to 21.45), 21.30 (21.15 to 21.45), 20.75 (20.60 to 20.90), 20.45 (20.20 to 20.70); step-by-step fall NOT met; darkest minus brightest +0.55 (+0.20 to +1.00), pass mark +0.5 met; within 0.5 of the atlas in every group NOT met (-0.89, -0.30, +0.05, +0.17, +1.01); Moon-down median limits 6.25, 6.14, 6.10, 6.00, 5.70",
    "EST",
    "computed once by the AI drafter's script (ideas/first-looks/idea-053-atlas-comparison.py, printed output beside it), with the predictions written in the script before it was run; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I53-D2",
+   "Follow-up with the atlas value taken as the darkest point in each place's 0.1-degree cell (medians 21.91, 21.65, 21.28, 20.60, 19.57 mag/arcsec2): Moon-inferred 21.20, 21.35, 21.00, 20.60, 20.45; differences -0.71, -0.30, -0.28, 0.00, +0.88; prediction that the brightest-bin gap falls below 0.5 NOT met; prediction of a step-by-step fall NOT met",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-053-darkest-point-follow-up.py, printed output beside it), with the predictions written in the script before it was run; not re-run or checked by any person",
    "OPEN-UNVERIFIED"
   ],
   [

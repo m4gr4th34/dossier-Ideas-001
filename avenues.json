@@ -406,6 +406,18 @@
    ]
   },
   {
+   "name": "Idea 58 · Does ‘not worse’ add up to worse? Non-inferiority creep, measured where the truth is known",
+   "thesis": "Medicine fears that accepting ‘not worse’ again and again ends in worse. In the one place the truth is known, 820 such acceptances cost nothing measurable. Untested conjecture, scored 16 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "biocreepsim2015",
+    "sfrepo",
+    "sfregression"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1575,6 +1587,30 @@
     "expr": "15 - 3",
     "lo": 12,
     "hi": 12
+   },
+   {
+    "label": "Idea 58 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20",
+    "expr": "3 + 3 + 5 + 5",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 58: 500.2 rating points predicted over 393.7 measured is a ratio of about 1.27",
+    "expr": "500.2 / 393.7",
+    "lo": 1.26,
+    "hi": 1.28
+   },
+   {
+    "label": "Idea 58: a loss of 0.082 per simplification over 820 simplifications would be about 67 rating points",
+    "expr": "0.082 * 820",
+    "lo": 66,
+    "hi": 68
+   },
+   {
+    "label": "Idea 58: 1,019 gains plus 899 simplifications make 1,918 changes with a long test",
+    "expr": "1019 + 899",
+    "lo": 1918,
+    "hi": 1918
    }
   ]
  }
