@@ -1,0 +1,17 @@
+branching-fraction properties with a limit published before the first measurement: 455
+90% limits, exceeded: 65 of 847 = 7.7% (95% interval 5.6 to 9.9)
+90% limits, clearly exceeded: 26 of 847 = 3.1% (95% interval 1.9 to 4.3)
+90% limits, last limit before the first measurement, exceeded: 51 of 431 = 11.8% (95% interval 8.9 to 15.2)
+90% limits, last limit before the first measurement, clearly exceeded: 21 of 431 = 4.9% (95% interval 2.9 to 6.9)
+95% limits, exceeded: 3 of 34 = 8.8% (95% interval 0.0 to 20.0)
+95% limits, clearly exceeded: 2 of 34 = 5.9% (95% interval 0.0 to 16.0)
+95% limits, last limit before the first measurement, exceeded: 3 of 28 = 10.7% (95% interval 0.0 to 23.8)
+95% limits, last limit before the first measurement, clearly exceeded: 2 of 28 = 7.1% (95% interval 0.0 to 18.5)
+last 90% limit divided by today's best value, 431 properties: median 2.95; within a factor 2 above: 95; within a factor 2 above or below 1: 125
+of the 146 last limits no more than twice today's value, exceeded: 51 = 34.9%
+
+== notes added after the run (not printed by the script)
+NOT BLIND: written after the first run and after the exceeded limits had been listed. No pass marks.
+The last line conditions on the limit lying close to today's value, which by itself selects limits that came out
+low; it describes where the misses are, it is not a coverage estimate.
+Computed once by the AI drafter; not re-run or checked by any person.

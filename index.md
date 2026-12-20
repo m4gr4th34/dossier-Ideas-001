@@ -4,7 +4,7 @@ An Open Dossier · **Ideas-001**
 
 *Irfan Ali-Khan — Independent Researcher*
 
-**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71 and 72 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
+**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72 and 73 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
 
 ## Avenues
 
@@ -54,6 +54,7 @@ An Open Dossier · **Ideas-001**
 | Idea 67 · The floor is rising | A data centre runs all night. So the quietest hour of the year in a grid region is where its power shows up undiluted. Read the rise of that floor, region by region, from public hourly data. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | eiava2026 |
 | Idea 68 · Half is not the limit | A Bell measurement with beam splitters works half the time; spare photons raise that. A 2018 optimiser stalled at six photons and lost to a hand-built scheme. Search over schemes written as programs instead. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | olivo2018 |
 | Idea 72 · The watch list | Nearly one new particle measurement in five misses the earlier average by more than two errors. Which values will move is partly predictable. Publish the list, dated, and let the next data book grade it. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | pdgdb2026, notnormal2016 |
+| Idea 73 · Did the limit hold? Grading physics’ ‘nothing found’ claims by what was found later | Physics’ ‘nothing found’ claims can be graded: the thing was often found later. In a first look, 90 percent limits on decay rates were later exceeded about 8 percent of the time. The label roughly holds. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | pdgdb2026, lhcmeta2026 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | A currency rule is a claim about how people will behave. People can be asked. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half | The literature records what worked. The corridor remembers what did not. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -313,8 +314,17 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 72: 68 of 312 is 21.8 percent
 - [PASS] Idea 72: the ratio of those two shares is 1.60
 - [PASS] Idea 72: single-technique ratio, 9 of 45 against 123 of 443, is 0.72
+- [PASS] Idea 73 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 73: 122 of 958 limits is 12.7 percent
+- [PASS] Idea 73: 56 of 463 is 12.1 percent
+- [PASS] Idea 73: 80 of 958 is 8.4 percent
+- [PASS] Idea 73: 78 of 222 is 35.1 percent
+- [PASS] Idea 73: 65 of 847 is 7.7 percent
+- [PASS] Idea 73: 51 of 431 is 11.8 percent
+- [PASS] Idea 73: 26 of 847 is 3.1 percent
+- [PASS] Idea 73: 21 of 431 is 4.9 percent
 
-**TOTAL: 226 checks · 226 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 235 checks · 235 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE LIST**
 
@@ -324,7 +334,7 @@ The earlier dossiers in this series were desk research: surveys, error budgets a
 
 So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.
 
-The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71 and 72 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
+The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72 and 73 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
 
 *An idea without a first measurement does not make the list.*
 
@@ -340,9 +350,9 @@ Each idea then gets four scores from 1 to 5. **Upside** is how large the result 
 
 ## 03 The ideas so far
 
-There are 72 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+There are 73 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
 
-> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71 and 72 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
+> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72 and 73 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -1064,6 +1074,16 @@ Nearly one new particle measurement in five misses the earlier average by more t
 
 In a first look run once by the AI drafter on the Particle Data Group’s own database [PDG database ’26], 18.1 percent of 9,779 new measurements sat more than two combined errors from the average of the earlier ones, and properties in tension before 2001 moved 1.6 times as often as the rest; a guess about single-method properties failed; nobody has checked it. That scientific error bars have heavy tails is known from an all-pairs study [Not Normal ’16]. We conjecture that a dated, backtested watch list of today’s values is expected to pick out those most likely to move.
 
+### Idea 73 — Did the limit hold? Grading physics’ ‘nothing found’ claims by what was found later
+
+Physics’ ‘nothing found’ claims can be graded: the thing was often found later. In a first look, 90 percent limits on decay rates were later exceeded about 8 percent of the time. The label roughly holds.
+
+`16 of 20 · below the bar on upside · untested: claims I73-C, I73-N, I73-E · chapter idea-073.html`
+
+**The case in one paragraph, with sources**
+
+In a first look run once by the AI drafter on the Particle Data Group’s own database [PDG database ’26], three of four written predictions failed, partly because search tables were miscounted; in a second run that was not blind, 7.7 percent of 847 branching-fraction limits at 90 percent confidence were later exceeded by the measured value; nobody has checked it. A 2026 study grades limits at the Large Hadron Collider against their own expected bands, not against later measurements [LHC limits meta-analysis ’26]. We conjecture that a survival table by kind of claim is expected to improve an AI referee’s calibration.
+
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
 ## 04 How far to trust this
@@ -1437,3 +1457,5 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 - **PDG database ’26** — Particle Data Group, 2026 edition (package fetched 20 December 2026). The database file shipped inside the group’s own Python package: every listed measurement of each particle property with its value, error bars, reference year, technique code and whether today’s average uses it. The drafter’s script read 26,478 measurements with error bars in 8,932 properties. Read by a script; no person opened it. *Python package pdg, version 2026.0, from the Python Package Index; file pdg.sqlite; licence CC BY 4.0; pdg.lbl.gov/api*
 
 - **Not Normal ’16** — Not Normal: the uncertainties of scientific measurements (preprint, 2016). A study of about 41,000 measurements of 3,200 quantities from medicine, nuclear and particle physics and interlaboratory comparisons. It compares every pair of measurements of the same quantity and finds the error-normalised differences consistent with heavy-tailed Student-t distributions, often almost Cauchy, far from normal. In the part read, it compares pairs, not new measurements against earlier averages, and does not rank which quantities will shift. *arXiv:1612.00778*
+
+- **LHC limits meta-analysis ’26** — Sahin and Özcan (2026). A test of whether the expected-limit bands on exclusion plots from searches at the Large Hadron Collider are calibrated: 55 publications from 2020 to 2025 with nearly 400 plots. One experiment agrees with the nominal coverage; the other’s observed limits fall inside the bands more often than stated. It does not compare limits with later measurements of the same quantity. *‘An Updated Meta-Analysis of LHC Exotic Physics Results’, arXiv:2611.24065*

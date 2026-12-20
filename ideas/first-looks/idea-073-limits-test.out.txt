@@ -1,0 +1,20 @@
+properties with an upper limit and a measurement: 597; dropped for mixed units: 0; with a limit published before the first measurement: 510
+90% limits, exceeded: 122 of 958 = 12.7% (95% interval 6.5 to 22.1)
+90% limits, clearly exceeded: 80 of 958 = 8.4% (95% interval 2.5 to 17.8)
+90% limits, last limit before the first measurement, exceeded: 56 of 463 = 12.1% (95% interval 9.4 to 15.1)
+90% limits, last limit before the first measurement, clearly exceeded: 24 of 463 = 5.2% (95% interval 3.2 to 7.3)
+95% limits, exceeded: 78 of 222 = 35.1% (95% interval 5.7 to 49.2)
+95% limits, clearly exceeded: 67 of 222 = 30.2% (95% interval 2.1 to 44.3)
+95% limits, last limit before the first measurement, exceeded: 7 of 61 = 11.5% (95% interval 3.8 to 20.0)
+95% limits, last limit before the first measurement, clearly exceeded: 5 of 61 = 8.2% (95% interval 1.8 to 15.6)
+
+== notes added after the run (not printed by the script)
+P1 NOT MET: 12.7% of 90% limits exceeded (pass mark: at most 10%); the interval, 6.5 to 22.1, includes 10.
+P2 MET: the last 90% limit before the first measurement was exceeded in 12.1% of properties (pass mark: more than 10%);
+   the interval, 9.4 to 15.1, includes 10.
+P3 NOT MET: 8.4% clearly exceeded (pass mark: at most 3%).
+P4 NOT MET: 95% limits were exceeded more often than 90% limits (35.1% against 12.7%).
+A look at the exceeded limits AFTER this run showed that search tables (axion couplings, hidden photons, sterile
+neutrinos, the photon mass) are counted as if their rows were one quantity: 74 of the 78 exceeded 95% limits
+come from four such tables. The follow-up script, not blind, keeps only branching fractions.
+Computed once by the AI drafter; not re-run or checked by any person.

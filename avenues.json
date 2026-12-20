@@ -514,6 +514,17 @@
    ]
   },
   {
+   "name": "Idea 73 · Did the limit hold? Grading physics’ ‘nothing found’ claims by what was found later",
+   "thesis": "Physics’ ‘nothing found’ claims can be graded: the thing was often found later. In a first look, 90 percent limits on decay rates were later exceeded about 8 percent of the time. The label roughly holds. Untested conjecture, scored 16 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "pdgdb2026",
+    "lhcmeta2026"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -2187,6 +2198,60 @@
     "expr": "(9 / 45) / (123 / 443)",
     "lo": 0.72,
     "hi": 0.73
+   },
+   {
+    "label": "Idea 73 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20",
+    "expr": "3 + 3 + 5 + 5",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 73: 122 of 958 limits is 12.7 percent",
+    "expr": "122 / 958",
+    "lo": 0.127,
+    "hi": 0.128
+   },
+   {
+    "label": "Idea 73: 56 of 463 is 12.1 percent",
+    "expr": "56 / 463",
+    "lo": 0.12,
+    "hi": 0.121
+   },
+   {
+    "label": "Idea 73: 80 of 958 is 8.4 percent",
+    "expr": "80 / 958",
+    "lo": 0.083,
+    "hi": 0.084
+   },
+   {
+    "label": "Idea 73: 78 of 222 is 35.1 percent",
+    "expr": "78 / 222",
+    "lo": 0.351,
+    "hi": 0.352
+   },
+   {
+    "label": "Idea 73: 65 of 847 is 7.7 percent",
+    "expr": "65 / 847",
+    "lo": 0.076,
+    "hi": 0.077
+   },
+   {
+    "label": "Idea 73: 51 of 431 is 11.8 percent",
+    "expr": "51 / 431",
+    "lo": 0.118,
+    "hi": 0.119
+   },
+   {
+    "label": "Idea 73: 26 of 847 is 3.1 percent",
+    "expr": "26 / 847",
+    "lo": 0.03,
+    "hi": 0.031
+   },
+   {
+    "label": "Idea 73: 21 of 431 is 4.9 percent",
+    "expr": "21 / 431",
+    "lo": 0.048,
+    "hi": 0.049
    }
   ]
  }

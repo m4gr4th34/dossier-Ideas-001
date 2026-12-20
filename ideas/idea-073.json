@@ -1,0 +1,248 @@
+{
+ "n": 73,
+ "name": "Did the limit hold? Grading physics’ ‘nothing found’ claims by what was found later",
+ "field": "AI for research; calibration; particle physics",
+ "slot": "Sunday 20 December 2026, 11:00 PT",
+ "scores": {
+  "upside": 3,
+  "novelty": 3,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet, tested once: an AI referee needs to know how far to trust a null result, and physics has kept the receipts. An upper limit says: with 90 percent confidence the effect is smaller than this. Years later the effect is often measured, so the limit can be graded. In a first look run once by the AI drafter on the Particle Data Group’s database, the first count looked bad and was partly an artefact. Kept to branching fractions, in a second run that was not blind, 7.7 percent of 90 percent limits were later exceeded, inside the 10 percent they allow, and the last limit before detection was exceeded 11.8 percent of the time. We conjecture that a table of how often each kind of published claim survives, built from such receipts, is expected to make an AI referee better calibrated than one that reads every claim alike.",
+ "summary": "In a first look run once by the AI drafter on the Particle Data Group’s own database [[pdgdb2026]], three of four written predictions failed, partly because search tables were miscounted; in a second run that was not blind, 7.7 percent of 847 branching-fraction limits at 90 percent confidence were later exceeded by the measured value; nobody has checked it. A 2026 study grades limits at the Large Hadron Collider against their own expected bands, not against later measurements [[lhcmeta2026]]. We conjecture that a survival table by kind of claim is expected to improve an AI referee’s calibration.",
+ "pitch": [
+  "A null result is a claim too. ‘Less than this, at 90 percent confidence’ can be wrong, and for hundreds of particle decays we now know whether it was: the decay was later seen and measured.",
+  "The particle data book lists both. In its database 510 properties have an upper limit published before their first measurement.",
+  "First run, with four predictions written down: 12.7 percent of 90 percent limits exceeded, and 95 percent limits exceeded far more often. Three predictions failed. Listing the misses showed why: tables of searches for axions, hidden photons and sterile neutrinos were being counted as if each were one quantity.",
+  "Second run, branching fractions only, not blind: 65 of 847 limits exceeded, 7.7 percent. The label holds. The last limit before detection does worse, 51 of 431, 11.8 percent, and 21 of those are exceeded by more than two errors.",
+  "So in this database a ‘nothing found’ comes out close to its label. That is the kind of fact a referee, human or machine, should carry: how often each kind of claim survives."
+ ],
+ "pitch_punch": "Physics’ ‘nothing found’ claims can be graded: the thing was often found later. In a first look, 90 percent limits on decay rates were later exceeded about 8 percent of the time. The label roughly holds.",
+ "why_now": [
+  "The receipts are one file: the Particle Data Group’s Python package ships every listed limit and measurement with its year and confidence level [[pdgdb2026]].",
+  "First run, by the AI drafter, four predictions written first. Not met: at most 10 percent of 90 percent limits exceeded (12.7 percent, interval 6.5 to 22.1). Met: the last limit before the first measurement exceeded more than 10 percent of the time (12.1 percent, interval 9.4 to 15.1). Not met: at most 3 percent clearly exceeded (8.4 percent). Not met: 95 percent limits exceeded less often than 90 percent limits (35.1 against 12.7 percent).",
+  "The failure was partly the drafter’s parsing. Of the 78 exceeded 95 percent limits, 74 come from four search tables whose rows are not one quantity.",
+  "Second run, not blind, branching fractions only, 455 properties: 7.7 percent of 847 limits exceeded (interval 5.6 to 9.9), 3.1 percent clearly; the last limit before detection 11.8 percent (8.9 to 15.2), 4.9 percent clearly.",
+  "Why the last limit should do worse is textbook: choosing after seeing the data whether to publish a limit or a measurement breaks the stated coverage, a problem named in 1997, seen here as an excerpt [[fc1998]].",
+  "The nearest study found grades limits differently: about 400 exclusion plots from 55 publications at the Large Hadron Collider, checked against their own expected bands, with one experiment’s limits falling inside the bands more often than stated. It does not compare limits with later measurements [[lhcmeta2026]]."
+ ],
+ "why_punch": "The data book lists the old limits and the later measurements side by side. Nobody we found has simply compared them.",
+ "experiment": [
+  "Day 0, done once by the AI drafter and unchecked: the two runs above.",
+  "Days 1 to 3: fix the parsing with rules written before the re-run: which tables hold one quantity, limits on absolute values, units. Re-run blind on a held-out half.",
+  "Days 4 to 7: the survival table. For each kind of claim in the database, limits at 90 and 95 percent, measurements with error bars, by decade and by kind of quantity: how often it held against what came later.",
+  "Days 8 to 11: the referee test. Give a model old claims with and without the table and ask for the chance each survives; score against what happened. Pass mark: a lower Brier score with the table on held-out properties.",
+  "Days 12 to 14: publish the table and the misses: the limits that were clearly exceeded, each traced to its paper."
+ ],
+ "exp_punch": "Fix the parsing by rules written first, re-run blind on a held-out half, then build the survival table by kind of claim and test whether it improves a model’s forecasts of which old claims held.",
+ "breakthrough": [
+  "A measured survival rate for null results, to set beside the one for error bars.",
+  "A calibration table an AI referee can carry: how often each kind of claim held.",
+  "A list of clearly broken limits, each a small case study in what went wrong."
+ ],
+ "risks": [
+  "The clean number comes from a second run that was not blind. It needs a blind re-run on held-out properties.",
+  "Selection: only limits later followed by a measurement can be graded. Limits on things that do not exist are never tested.",
+  "Today’s best value can itself be wrong, and a limit and a later measurement may not define the quantity the same way.",
+  "The result is reassuring, not surprising. A table that says ‘limits hold’ changes few decisions.",
+  "Particle physics may be the best case. Other fields keep no such receipts.",
+  "A model already knows the famous cases. The referee test has to use obscure properties or wait for new editions."
+ ],
+ "open": "that a survival table by kind of claim improves an AI referee’s calibration is a conjecture: no model was tested. It is claim <span class=\"mono\">I73-C</span> in the public ledger. That limits have not been graded against later measurements in this way is claim <span class=\"mono\">I73-N</span>, true only to our knowledge. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the blind re-run confirms that limits simply hold, the table tells a referee nothing it would not assume, and the model’s forecasts do not improve.",
+ "rejected": [
+  "Five candidates were sketched and all five were searched; three were about AI and research. Nothing cleared the bar. The others were dropped as follows.",
+  "A batting average for research agents from their own written predictions. Taken: a 2026 preprint, seen as an excerpt, reports an agent’s pre-registered ranges holding only 32 to 61 percent of the time [[littlesci2026]].",
+  "Language-model search for mass formulas in the particle tables, refereed by held-out particles. Taken: a 2026 preprint, seen as an excerpt, recovers the classic baryon mass relations by symbolic regression [[kangmo2026]].",
+  "How much of quantum-gate error is not decoherence, across public device calibration snapshots. Survived its search, with the snapshots in hand, and lost on novelty: a 2023 paper already sets measured two-qubit errors against the coherence limit on one device and finds them poorly correlated [[offres2023]]. Not tested this hour.",
+  "A discovery calendar from the rate at which limits improve. Each experiment already publishes its own sensitivity projection, as one design report seen as an excerpt does [[megii2018]], and the theory floors are not in the data."
+ ],
+ "score_note": "Upside 3: a calibration, and a reassuring one. Novelty 3: two searches found the theory and a different grading of limits, not this comparison. Data speed 5: tested within the hour. Solo fit 5: one file and a laptop. Total 16, below the bar because upside is 3.",
+ "cost": "Nothing but time. The data are free under a CC BY 4.0 licence. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 73: 122 of 958 limits is 12.7 percent",
+   "expr": "122 / 958",
+   "lo": 0.127,
+   "hi": 0.128
+  },
+  {
+   "label": "Idea 73: 56 of 463 is 12.1 percent",
+   "expr": "56 / 463",
+   "lo": 0.12,
+   "hi": 0.121
+  },
+  {
+   "label": "Idea 73: 80 of 958 is 8.4 percent",
+   "expr": "80 / 958",
+   "lo": 0.083,
+   "hi": 0.084
+  },
+  {
+   "label": "Idea 73: 78 of 222 is 35.1 percent",
+   "expr": "78 / 222",
+   "lo": 0.351,
+   "hi": 0.352
+  },
+  {
+   "label": "Idea 73: 65 of 847 is 7.7 percent",
+   "expr": "65 / 847",
+   "lo": 0.076,
+   "hi": 0.077
+  },
+  {
+   "label": "Idea 73: 51 of 431 is 11.8 percent",
+   "expr": "51 / 431",
+   "lo": 0.118,
+   "hi": 0.119
+  },
+  {
+   "label": "Idea 73: 26 of 847 is 3.1 percent",
+   "expr": "26 / 847",
+   "lo": 0.03,
+   "hi": 0.031
+  },
+  {
+   "label": "Idea 73: 21 of 431 is 4.9 percent",
+   "expr": "21 / 431",
+   "lo": 0.048,
+   "hi": 0.049
+  }
+ ],
+ "card_cites": [
+  "pdgdb2026",
+  "lhcmeta2026"
+ ],
+ "tried": "One test with four predictions written down first was run once by the AI drafter on the Particle Data Group’s 2026 database, then a second run that was not blind. First run: one prediction met, three not, partly because search tables were miscounted. Second run, branching fractions only: 7.7 percent of 90 percent limits were later exceeded, and 11.8 percent of the last limits before detection. Nobody has checked it.",
+ "cites": {
+  "pdgdb2026": {
+   "chip": "PDG database ’26",
+   "who": "Particle Data Group, 2026 edition (package fetched 20 December 2026)",
+   "what": "The database file shipped inside the group’s own Python package: every listed measurement of each particle property with its value, error bars, reference year, technique code and whether today’s average uses it. The drafter’s script read 26,478 measurements with error bars in 8,932 properties. Read by a script; no person opened it.",
+   "src": "Python package pdg, version 2026.0, from the Python Package Index; file pdg.sqlite; licence CC BY 4.0; pdg.lbl.gov/api",
+   "kind": "repo",
+   "read": "page"
+  },
+  "lhcmeta2026": {
+   "chip": "LHC limits meta-analysis ’26",
+   "who": "Sahin and Özcan (2026)",
+   "what": "A test of whether the expected-limit bands on exclusion plots from searches at the Large Hadron Collider are calibrated: 55 publications from 2020 to 2025 with nearly 400 plots. One experiment agrees with the nominal coverage; the other’s observed limits fall inside the bands more often than stated. It does not compare limits with later measurements of the same quantity.",
+   "src": "‘An Updated Meta-Analysis of LHC Exotic Physics Results’, arXiv:2611.24065",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "fc1998": {
+   "chip": "unified intervals ’97",
+   "who": "A 1997 preprint on classical confidence intervals",
+   "what": "A construction that unifies upper limits for null results with two-sided intervals for non-null results, and the observation that choosing between a limit and an interval on the basis of the data gives intervals that are not confidence intervals. Seen only as search-engine excerpts.",
+   "src": "arXiv:physics/9711021",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "littlesci2026": {
+   "chip": "Little Scientist ’26",
+   "who": "The Little Scientist: What Does the Scientific Method Buy an LLM Agent? (preprint, 2026)",
+   "what": "A study of an agent scaffold that asks the agent for pre-registered prediction ranges; realised scores landed inside the ranges 32 to 61 percent of the time, and calibration did not improve over a run. Seen only as search-engine excerpts.",
+   "src": "arXiv:2608.16951",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "kangmo2026": {
+   "chip": "mass formula by KAN ’26",
+   "who": "He, Chen, Zhu and Luo (2026)",
+   "what": "Symbolic regression with Kolmogorov–Arnold networks on baryon masses from the particle tables, recovering the Gell-Mann–Okubo mass relations. Seen only as search-engine excerpts.",
+   "src": "‘Discovering the Gell-Mann–Okubo Formula with Kolmogorov-Arnold Networks’, arXiv:2601.01495",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "offres2023": {
+   "chip": "off-resonant errors ’23",
+   "who": "Characterizing non-Markovian Off-Resonant Errors in Quantum Gates (preprint, 2023)",
+   "what": "On one 27-qubit superconducting device, measured two-qubit error rates are set against the coherence limit computed from gate time and coherence times and found not well correlated with it; the remaining discrepancy is attributed to off-resonant, non-Markovian errors. No comparison across device generations in the part read.",
+   "src": "arXiv:2302.10881",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "megii2018": {
+   "chip": "MEG II design ’18",
+   "who": "The design of the MEG II experiment (preprint, 2018)",
+   "what": "A design report that includes the experiment’s own projection of its sensitivity to a rare muon decay as a function of running time. Seen only as search-engine excerpts.",
+   "src": "arXiv:1801.04688",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I73-C",
+   "Idea 73 conjecture: a table of how often each kind of published claim held against later results improves an AI referee's calibration",
+   "EST",
+   "no model tested; two counts run once by the AI drafter (I73-D1, I73-D2); proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I73-N",
+   "Published upper limits have not been graded against later measurements of the same quantity in this way; the theory of coverage and a grading of limits against expected bands exist",
+   "NOVEL",
+   "two web searches by an AI reader on 20 December 2026; not a systematic review",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I73-E",
+   "Idea 73 scores: upside 3, novelty 3, data speed 5, solo fit 5; total 16, below the sprint's bar on upside",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I73-D1",
+   "First run, PDG 2026 database, 510 properties with an upper limit published before the first measurement: 90 percent limits exceeded 122 of 958 (12.7 percent; prediction of at most 10 NOT met), clearly exceeded 80 of 958 (8.4 percent; prediction of at most 3 NOT met), last limit before the first measurement exceeded 56 of 463 (12.1 percent; prediction of more than 10 met), 95 percent limits exceeded 78 of 222 (35.1 percent; prediction of fewer than at 90 percent NOT met); 74 of those 78 come from four search tables that are not one quantity",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-073-limits-test.py, printed output beside it), with the predictions written in the script before any result was computed; the note on search tables comes from a listing made after the run; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I73-D2",
+   "Second run, NOT BLIND, branching fractions only, 455 properties: 90 percent limits exceeded 65 of 847 (7.7 percent, interval 5.6 to 9.9), clearly exceeded 26 of 847 (3.1 percent); last limit before the first measurement exceeded 51 of 431 (11.8 percent, interval 8.9 to 15.2), clearly 21 of 431 (4.9 percent)",
+   "EST",
+   "computed once by the AI drafter's follow-up script (ideas/first-looks/idea-073-limits-follow-up.py), written after the first run was seen; no pass marks; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I73-X1",
+   "Assumptions: today's weighted average is the truth; a limit and a later measurement under one identifier define the same quantity; the reference year dates the result",
+   "EST",
+   "none; drafter's assumptions, the second shown false for search tables",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I73-N1",
+   "Sums only: 122 / 958 is 0.127; 56 / 463 is 0.121; 80 / 958 is 0.084; 78 / 222 is 0.351; 65 / 847 is 0.077; 51 / 431 is 0.118; 26 / 847 is 0.031; 21 / 431 is 0.049",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I73-S1",
+   "The Particle Data Group's 2026 database lists limits and measurements with year and confidence level (Python package pdg 2026.0)",
+   "REPORTED",
+   "package file read once by the drafter's script; no person opened it",
+   "REPORTED"
+  ],
+  [
+   "I73-S2",
+   "Limits at the Large Hadron Collider graded against their expected bands, not later measurements (arXiv:2611.24065); two-qubit errors against the coherence limit on one device (arXiv:2302.10881)",
+   "CITE",
+   "arXiv pages fetched once by an automated reader (stored copies, abstract and part of the body); no person opened them",
+   "VERIFIED"
+  ],
+  [
+   "I73-S3",
+   "Choosing limit or interval from the data breaks coverage (arXiv:physics/9711021); an agent's pre-registered ranges held 32 to 61 percent of the time (arXiv:2608.16951); baryon mass relations by symbolic regression (arXiv:2601.01495); an experiment's own sensitivity projection (arXiv:1801.04688)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}
