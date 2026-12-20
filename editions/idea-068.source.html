@@ -1,0 +1,249 @@
+<!--edition
+eyebrow: An Open Dossier · <b>Ideas-001</b> · Idea 68
+title: Half is not the limit: a program search for better Bell measurements with spare single photons
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<div class="kicker teal">IDEA 68 · AI FOR RESEARCH; QUANTUM OPTICS</div>
+
+<p class="punch">A Bell measurement with beam splitters works half the time; spare photons raise that. A 2018 optimiser stalled at six photons and lost to a hand-built scheme. Search over schemes written as programs instead.</p>
+
+<p class="scores"><span class="mono"><b>16</b> of 20</span> <span class="mono"><b>4</b> upside</span> <span class="mono"><b>3</b> novelty</span> <span class="mono"><b>4</b> data speed</span> <span class="mono"><b>5</b> solo fit</span> <span class="mono pill ok">cleared the bar</span></p>
+
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> A 2018 optimiser reached 3/4 with four spare photons, stalled there with six, could not compute eight, and lost to a hand-built scheme. A laptop can now compute eight.</p><p class="glance g-test"><b>First test</b> Build an exact scorer, reproduce 5/8 and 3/4, then run a language-model search over schemes written as programs: beat the hand-built 7/12 first, then go after six and eight spare photons.</p><p class="glance g-kill"><b>How it dies</b> The extended scorer reproduces 5/8 and 3/4, and then every search with six photons returns 3/4 again, which is a null and not a proof.</p></div>
+
+<p class="abstract"><b>The bet · first look run, unchecked.</b> Photonic quantum computers and quantum networks run on one operation, the Bell measurement, and with mirrors and beam splitters alone it works only half the time. Extra photons raise the odds. How far is not known. A 2018 study put a numerical optimiser on the problem and reported where it stopped: six spare single photons gave no more than four did, eight were out of reach of its computer, and for one kind of helper state a scheme built by hand beat the optimiser. The score of any proposed scheme can be computed exactly. We conjecture that a search over structured schemes written as programs, proposed by a language model and scored exactly, is expected to settle the six-photon case and reach the eight-photon one on a laptop. <b>A check of the scorer in its smallest case, four modes and two photons with no spare photons, was run once by the AI drafter with three predictions written first, all met. It tests the referee, not the idea. Nobody has checked it.</b> Drafted by an AI system and not yet reviewed by the author.</p>
+
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>To join two photonic qubits you measure them together in the Bell basis. With beam splitters and detectors the measurement succeeds half the time, and that half is a proven ceiling.</p><p>Feed in spare photons and the ceiling lifts: five-eighths with two, three-quarters with four. Every point gained lowers the photon loss a photonic quantum computer can survive on.</p><p>Past four single photons the map is blank. The 2018 optimiser tried six and stayed at three-quarters. It could not compute eight. And it searched by starting from random mirrors, which is the wrong way to look: a random setup scores exactly zero, because success needs outcomes that only one Bell state can produce.</p><p>Good schemes are built from parts: a beam splitter here, a helper state there. That is a program. So let a language model write schemes as programs, score each one exactly, and keep what works.</p></div></details>
+
+<h2><span class="num">01</span>Why now</h2>
+
+<p class="fact"><b>The stall is on record.</b> With two spare single photons the 2018 optimiser found 5/8, with four 3/4, and with six still 3/4 after more than 10,000 runs; a known construction gives 25/32 with twelve <button class="cite" data-c="olivo2018">Olivo ’18</button>.</p>
+
+<p class="fact"><b>Eight was beyond its computer.</b> The study says larger single-photon cases, where 49/64 is predicted, were computationally out of reach, and that cost grows exponentially <button class="cite" data-c="olivo2018">Olivo ’18</button>. Eight spare photons with two signal photons in 20 modes give about 20 million detection patterns, which a laptop can now enumerate.</p>
+
+<p class="fact"><b>The search method had a known weakness.</b> For one three-photon helper state the optimiser reached 5/9 while a scheme built by hand reaches 7/12, and the study says its figure of merit is not reliably aligned with the true success probability <button class="cite" data-c="olivo2018">Olivo ’18</button>.</p>
+
+<p class="fact"><b>The drafter’s own check shows why.</b> A referee for the smallest case scores the textbook scheme at exactly 0.5 and scores every one of 1,000 random setups at exactly zero: there is no slope for an optimiser to climb. Run once, unchecked.</p>
+
+<p class="fact"><b>The number matters.</b> An experiment with entangled helper photons, seen as an excerpt, reports 69.3 percent and a tolerable photon loss of 1.4 percent, against 0.45 percent with the standard measurement <button class="cite" data-c="boosted2024">boosted Bell measurement ’24</button>. Another, with single photons, reports 57.9 percent against a theoretical 62.5 <button class="cite" data-c="bayerbach2022">Bayerbach ’22</button>.</p>
+
+<p class="fact nolead">No program search over such schemes was found in one search; the 2018 optimiser is the nearest thing.</p>
+
+<h2><span class="num">02</span>The first two weeks</h2>
+
+<p class="note">Mostly a plan: only the first look described on this page has been run, once, by the AI drafter. The rest has not been done, and each duration is an expectation.</p>
+
+<p class="step"><b>Day 0, done once by the AI drafter and unchecked: a referee for the smallest case.</b> Three predictions written first, all met: the textbook scheme scores exactly 0.5; no random setup beats it; all 1,000 random setups score zero.</p>
+
+<p class="step"><b>Days 1 to 3</b> Extend the referee to spare photons. Reproduce the published values first: 5/8 with two single photons and 3/4 with four. If these do not come out, stop.</p>
+
+<p class="step"><b>Days 4 to 6</b> Write a scheme as a short program built from beam splitters, phase shifts and helper states. Run three searches on the same budget: random programs, hill climbing, language-model proposals. First target, with the number to beat written down: the hand-built 7/12 for the three-photon helper state.</p>
+
+<p class="step"><b>Days 7 to 11</b> Six single photons. Either a scheme above 3/4, with its exact score, or a search that keeps returning 3/4. Then eight: reach 49/64 or beat it.</p>
+
+<p class="step"><b>Days 12 to 14</b> Publish every scheme found, each with its exact score and the code to recompute it.</p>
+
+<h2><span class="num">03</span>If it works</h2>
+
+<p class="win nolead">A scheme that beats 3/4 with six single photons, or solid evidence that none exists.</p>
+
+<p class="win nolead">The first computed answer for eight.</p>
+
+<p class="win nolead">Each point of success probability is photon loss a photonic quantum computer can afford.</p>
+
+<h2><span class="num">04</span>How it dies</h2>
+
+<p class="kill"><b>Three-quarters with six photons may simply be the optimum.</b> Then the search returns a null, and a null from a search proves nothing.</p>
+
+<p class="kill"><b>Someone may have settled this since 2018.</b> One search found experiments and the 2018 optimiser, nothing later.</p>
+
+<p class="kill"><b>The count of detection patterns grows fast.</b> Eight photons is feasible; ten and twelve may not be.</p>
+
+<p class="kill"><b>An exact score assumes perfect photons and detectors that count.</b> Real schemes lose to loss and to detectors that cannot count.</p>
+
+<p class="kill nolead">A language model may only rediscover the known constructions.</p>
+
+<p class="kill nolead">The referee has been checked only in its smallest case.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that a language-model search over structured schemes, scored exactly, is expected to settle the six-photon case and reach the eight-photon one is a conjecture: only the scorer’s smallest case has been run. It is claim <span class="mono">I68-C</span> in the public ledger. That no such search has been published is claim <span class="mono">I68-N</span>, true only to our knowledge after one search. <b>The first person to confirm or refute either gets named credit in the next version.</b>
+</div>
+
+<h2><span class="num">05</span>What lost this hour</h2>
+
+<p class="note">Four candidates were sketched this hour, one fewer than the rule asks for, three of them about making AI better at research. The others were dropped as follows.</p>
+
+<p class="lost"><b>A machine hunt for a fourth mutually unbiased basis in dimension six, a decades-old open problem.</b> The swing, and already searched to exhaustion: three independent numerical methods converge on the same four bases, short of unbiased <button class="cite" data-c="mubthree2022">unbiased bases, three methods ’22</button>.</p>
+
+<p class="lost"><b>A scored ledger of quantum vendors’ dated promises against what shipped, as base rates for forecasts.</b> Taken: a public tracker already lists every dated promise and a delivery rate for each vendor <button class="cite" data-c="roadmaptracker2026">vendor roadmap tracker</button>.</p>
+
+<p class="lost"><b>A hunt for better Bell measurements with entangled helper photons.</b> Narrower and further along: an experiment already reports 69.3 percent that way <button class="cite" data-c="boosted2024">boosted Bell measurement ’24</button>.</p>
+
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 68 of the 72-hour idea sprint, in ai for research; quantum optics, proposed Sunday 20 December 2026, 06:00 PT. This page is a working draft produced by an AI system inside one hour. The idea is a proposal with one first look, run once by the AI drafter and checked by nobody; it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 4, novelty 3, data speed 4, solo fit 5; total 16 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I68-E</span> in the ledger, and the author has not signed them. Upside 4: a better Bell measurement with plain single photons would lower the loss photonic quantum computers must reach. Novelty 3: the nearest work found is a 2018 optimiser, and no program search was found in one search; 3 is the most one search can support. Data speed 4: results are computed, and only the scorer’s smallest case has been run. Solo fit 5: a laptop and the author’s own field. Total 16, cleared.</p><p>A laptop and model usage. Not priced.</p></div></details>
+
+<p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
+<!--/slot:body-->
+<!--slot:head_extra-->
+
+  /* MODERN-LOOK:START (written by tools/build_ideas.py; edit MODERN_CSS there) */
+  :root{--paper:#f6f7f9;--ink:#0d1117;--ink2:#5b6472;--card:#ffffff;--line:rgba(13,17,23,.09);
+        --accent:#4f46e5;--accent-soft:#eef0ff;--teal:#4f46e5;--teal-soft:#eef0ff;--teal-glow:rgba(79,70,229,.28);
+        --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+        --serif:var(--display)}
+  body::after{display:none}
+  body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  header{background-color:#0d1117;color:#fff;border-bottom:none;padding:26px 0 46px;
+         background-image:radial-gradient(900px 380px at 88% -12%,rgba(99,102,241,.50),transparent 60%),radial-gradient(700px 340px at -5% 115%,rgba(20,184,166,.26),transparent 60%)}
+  .eyebrow{color:rgba(255,255,255,.60);letter-spacing:.12em;font-size:11.5px}
+  .eyebrow b{color:#a5b4fc}
+  h1{font-family:var(--display);font-weight:800;letter-spacing:-.032em;line-height:1.04;font-size:clamp(30px,5.6vw,54px);margin:.75em 0 .38em;color:#fff;text-wrap:balance}
+  .byline{font-family:var(--display);font-style:normal;color:rgba(255,255,255,.74);font-size:15px}
+  .byline-updated,.byline-status{color:rgba(255,255,255,.50)}
+  header .btn{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-family:var(--display);font-weight:600;font-size:13.5px;padding:8px 15px;box-shadow:none}
+  header .btn.primary,header .btn.primary:hover{background:#fff;color:#0d1117;border-color:#fff;box-shadow:none}
+  .provenance{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px}
+  .provenance .pv-item{color:#fff;border-right-color:rgba(255,255,255,.12)}
+  .provenance .pv-k{color:rgba(255,255,255,.52)}
+  .provenance a.pv-item .pv-v{color:#a5b4fc}
+  .provenance a.pv-item:hover{background:rgba(255,255,255,.07)}
+  .lineage-strip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
+  .lineage-strip b{color:#fff}.lineage-strip a{color:#a5b4fc}
+  h2{font-family:var(--display);font-weight:750;font-size:29px;letter-spacing:-.022em;line-height:1.15;margin:58px 0 8px}
+  h2 .num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 9px;margin-right:12px;vertical-align:6px}
+  h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.015em;line-height:1.25;margin:36px 0 4px}
+  .abstract{font-family:var(--display);font-size:17px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 34px rgba(13,17,23,.06);max-width:none}
+  .abstract b{color:var(--ink)}
+  .abstract b:first-child{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .kicker{letter-spacing:.1em}
+  .kicker.teal{color:var(--accent)}
+  .punch{font-family:var(--display);font-style:normal;font-weight:700;font-size:21px;line-height:1.3;letter-spacing:-.015em;border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0 22px;max-width:46ch}
+  .openclaim,.forecast,.reported{border-radius:14px;border-width:1px;border-left-width:4px}
+  .cite{border-radius:999px;border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+  .popcard{border-radius:12px;border-left-width:3px;box-shadow:0 6px 22px rgba(13,17,23,.06)}
+  .popcard.citecard{border-left-color:var(--accent)}
+  .howto{border:1px solid var(--line);border-radius:14px}
+  .av-card{border-radius:16px;border:1px solid var(--line);border-top:1px solid var(--line);box-shadow:0 6px 24px rgba(13,17,23,.05)}
+  .av-card.t-open,.av-card.t-est,.av-card.t-forecast,.av-card.t-reported{border-top-color:var(--line)}
+  .av-card .av-name{font-family:var(--display);font-weight:700;letter-spacing:-.012em}
+  .s-chip{border-radius:999px}
+  .console{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  button#run{border-radius:999px;background:var(--accent)}
+  .tally{border-top:1px solid var(--line)}
+  .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
+  .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
+  footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
+  /* MODERN-LOOK:END */
+
+  .kicker:first-child{margin-top:34px}
+  .kicker + .punch{font-size:clamp(28px,4.8vw,42px);font-weight:800;letter-spacing:-.032em;line-height:1.08;border-left:none;padding:0;margin:10px 0 18px;max-width:20ch;text-wrap:balance}
+  .scores{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 26px;max-width:none}
+  .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+  .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
+  .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
+  h2 + .punch{margin-top:12px}
+  @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
+<!--/slot:head_extra-->
+<!--slot:cites-->
+<!-- GENERATED by tools/build_ideas.py from ideas/idea-068.json. Edit the JSON, not this file. -->
+<script type="application/json" id="cites-data">
+{
+ "olivo2018": {
+  "who": "Olivo and Grosshans (2018)",
+  "what": "A study of how well extra photons can help a linear-optical Bell measurement. It proves an upper bound for one class of interferometers and reports a numerical optimiser started from random unitaries: 1/2 with no extra photons, 5/8 with two single photons, 3/4 with four, still 3/4 with six after more than 10,000 runs, and 5/9 for one three-photon helper state where a hand-built scheme gives 7/12. It notes a known construction giving 25/32 with twelve single photons, says eight single photons (predicted 49/64) were computationally out of reach, and says its figure of merit is not reliably aligned with the true success probability.",
+  "src": "‘Investigating the optimality of ancilla-assisted linear optical Bell measurements’, arXiv:1806.01243 (2018)"
+ },
+ "boosted2024": {
+  "who": "Authors not captured (2024)",
+  "what": "An experiment using entangled helper photon pairs reaches an average Bell-measurement success of 69.3 percent, and estimates that photonic quantum computation could then tolerate a photon loss of 1.4 percent against 0.45 percent with the standard measurement. Seen only as a search-engine excerpt.",
+  "src": "‘Boosted Bell-state measurements for photonic quantum computation’, arXiv:2410.16380 (2024)"
+ },
+ "bayerbach2022": {
+  "who": "Bayerbach, D’Aurelio, van Loock and Barz (2022)",
+  "what": "An experiment adding single helper photons to the standard scheme: a theoretical success of 62.5 percent and a measured 57.9 percent, using 48 single-photon detectors to approximate counting. Seen only as search-engine excerpts.",
+  "src": "‘Bell-state measurement exceeding 50% success probability with linear optics’, arXiv:2208.02271 (2022)"
+ },
+ "mubthree2022": {
+  "who": "Authors not captured (2022)",
+  "what": "Three numerical methods for finding mutually unbiased bases all recover the known cases in low dimensions and all suggest that four such bases do not exist in dimension six, converging on the same set of four bases found by an earlier search. Seen only as search-engine excerpts.",
+  "src": "‘Three numerical approaches to find mutually unbiased bases using Bell inequalities’, arXiv:2203.09429 (2022)"
+ },
+ "roadmaptracker2026": {
+  "who": "An independent website (last verified May 2026)",
+  "what": "A tracker of every dated roadmap promise from major quantum-computing vendors against what shipped, with counts of delivered, late, missed and softened claims and a delivery rate for each vendor. A self-published page. Seen only as a search-engine excerpt.",
+  "src": "quantumoutpost.pages.dev, ‘Vendor Roadmap Tracker’"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Idea 68 of Dossier Ideas-001, on its own page. It is a living page: it stays open, can be amended, and carries no DOI. The list of every idea, with the console that recomputes each score total, is <a href="index.html">the front page</a>, which is Chapter 1. How each source was read, and what has not been reviewed, is on the <a href="dossier.html">audit trail</a>. All chapters are listed <a href="lineage.html">here</a>.
+  <br><br><a href="idea-067.html">← Idea 67</a> &nbsp;·&nbsp; <a href="lineage.html">All ideas</a>
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64 and 68 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried.</span>
+</footer>
+
+<!--/slot:foot-->

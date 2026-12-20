@@ -482,6 +482,16 @@
    ]
   },
   {
+   "name": "Idea 68 · Half is not the limit",
+   "thesis": "A Bell measurement with beam splitters works half the time; spare photons raise that. A 2018 optimiser stalled at six photons and lost to a hand-built scheme. Search over schemes written as programs instead. Untested conjecture, scored 16 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "olivo2018"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1959,6 +1969,36 @@
     "expr": "25413 - 25413 / 1.45",
     "lo": 7886,
     "hi": 7888
+   },
+   {
+    "label": "Idea 68 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20",
+    "expr": "4 + 3 + 4 + 5",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 68: ten photons in 20 modes give 20,030,010 detection patterns",
+    "expr": "29*28*27*26*25*24*23*22*21*20 / (10*9*8*7*6*5*4*3*2)",
+    "lo": 20030010,
+    "hi": 20030010
+   },
+   {
+    "label": "Idea 68: 49/64 is 0.766",
+    "expr": "49 / 64",
+    "lo": 0.765,
+    "hi": 0.766
+   },
+   {
+    "label": "Idea 68: 25/32 is 0.781",
+    "expr": "25 / 32",
+    "lo": 0.781,
+    "hi": 0.782
+   },
+   {
+    "label": "Idea 68: 7/12 is 0.583 and 5/9 is 0.556, a gap of 0.028",
+    "expr": "7 / 12 - 5 / 9",
+    "lo": 0.027,
+    "hi": 0.028
    }
   ]
  }

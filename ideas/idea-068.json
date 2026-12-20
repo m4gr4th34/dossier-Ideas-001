@@ -1,0 +1,191 @@
+{
+ "n": 68,
+ "name": "Half is not the limit: a program search for better Bell measurements with spare single photons",
+ "field": "AI for research; quantum optics",
+ "slot": "Sunday 20 December 2026, 06:00 PT",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 4,
+  "solo": 5
+ },
+ "thesis": "The bet, untested: photonic quantum computers and quantum networks run on one operation, the Bell measurement, and with mirrors and beam splitters alone it works only half the time. Extra photons raise the odds. How far is not known. A 2018 study put a numerical optimiser on the problem and reported where it stopped: six spare single photons gave no more than four did, eight were out of reach of its computer, and for one kind of helper state a scheme built by hand beat the optimiser. The score of any proposed scheme can be computed exactly. We conjecture that a search over structured schemes written as programs, proposed by a language model and scored exactly, is expected to settle the six-photon case and reach the eight-photon one on a laptop.",
+ "summary": "A 2018 study of Bell measurements helped by extra photons reports that its optimiser reached a success probability of 3/4 with four single photons, still 3/4 with six after more than 10,000 runs, could not reach eight photons, and for one helper state was beaten by a hand-built scheme, 7/12 against 5/9 [[olivo2018]]. We conjecture that a language-model search over structured schemes, each scored exactly, is expected to settle the six-photon case and reach the eight-photon one.",
+ "pitch": [
+  "To join two photonic qubits you measure them together in the Bell basis. With beam splitters and detectors the measurement succeeds half the time, and that half is a proven ceiling.",
+  "Feed in spare photons and the ceiling lifts: five-eighths with two, three-quarters with four. Every point gained lowers the photon loss a photonic quantum computer can survive on.",
+  "Past four single photons the map is blank. The 2018 optimiser tried six and stayed at three-quarters. It could not compute eight. And it searched by starting from random mirrors, which is the wrong way to look: a random setup scores exactly zero, because success needs outcomes that only one Bell state can produce.",
+  "Good schemes are built from parts: a beam splitter here, a helper state there. That is a program. So let a language model write schemes as programs, score each one exactly, and keep what works."
+ ],
+ "pitch_punch": "A Bell measurement with beam splitters works half the time; spare photons raise that. A 2018 optimiser stalled at six photons and lost to a hand-built scheme. Search over schemes written as programs instead.",
+ "why_now": [
+  "The stall is on record. With two spare single photons the 2018 optimiser found 5/8, with four 3/4, and with six still 3/4 after more than 10,000 runs; a known construction gives 25/32 with twelve [[olivo2018]].",
+  "Eight was beyond its computer. The study says larger single-photon cases, where 49/64 is predicted, were computationally out of reach, and that cost grows exponentially [[olivo2018]]. Eight spare photons with two signal photons in 20 modes give about 20 million detection patterns, which a laptop can now enumerate.",
+  "The search method had a known weakness. For one three-photon helper state the optimiser reached 5/9 while a scheme built by hand reaches 7/12, and the study says its figure of merit is not reliably aligned with the true success probability [[olivo2018]].",
+  "The drafter’s own check shows why. A referee for the smallest case scores the textbook scheme at exactly 0.5 and scores every one of 1,000 random setups at exactly zero: there is no slope for an optimiser to climb. Run once, unchecked.",
+  "The number matters. An experiment with entangled helper photons, seen as an excerpt, reports 69.3 percent and a tolerable photon loss of 1.4 percent, against 0.45 percent with the standard measurement [[boosted2024]]. Another, with single photons, reports 57.9 percent against a theoretical 62.5 [[bayerbach2022]].",
+  "No program search over such schemes was found in one search; the 2018 optimiser is the nearest thing."
+ ],
+ "why_punch": "A 2018 optimiser reached 3/4 with four spare photons, stalled there with six, could not compute eight, and lost to a hand-built scheme. A laptop can now compute eight.",
+ "experiment": [
+  "Day 0, done once by the AI drafter and unchecked: a referee for the smallest case. Three predictions written first, all met: the textbook scheme scores exactly 0.5; no random setup beats it; all 1,000 random setups score zero.",
+  "Days 1 to 3: extend the referee to spare photons. Reproduce the published values first: 5/8 with two single photons and 3/4 with four. If these do not come out, stop.",
+  "Days 4 to 6: write a scheme as a short program built from beam splitters, phase shifts and helper states. Run three searches on the same budget: random programs, hill climbing, language-model proposals. First target, with the number to beat written down: the hand-built 7/12 for the three-photon helper state.",
+  "Days 7 to 11: six single photons. Either a scheme above 3/4, with its exact score, or a search that keeps returning 3/4. Then eight: reach 49/64 or beat it.",
+  "Days 12 to 14: publish every scheme found, each with its exact score and the code to recompute it."
+ ],
+ "exp_punch": "Build an exact scorer, reproduce 5/8 and 3/4, then run a language-model search over schemes written as programs: beat the hand-built 7/12 first, then go after six and eight spare photons.",
+ "breakthrough": [
+  "A scheme that beats 3/4 with six single photons, or solid evidence that none exists.",
+  "The first computed answer for eight.",
+  "Each point of success probability is photon loss a photonic quantum computer can afford."
+ ],
+ "risks": [
+  "Three-quarters with six photons may simply be the optimum. Then the search returns a null, and a null from a search proves nothing.",
+  "Someone may have settled this since 2018. One search found experiments and the 2018 optimiser, nothing later.",
+  "The count of detection patterns grows fast. Eight photons is feasible; ten and twelve may not be.",
+  "An exact score assumes perfect photons and detectors that count. Real schemes lose to loss and to detectors that cannot count.",
+  "A language model may only rediscover the known constructions.",
+  "The referee has been checked only in its smallest case."
+ ],
+ "open": "that a language-model search over structured schemes, scored exactly, is expected to settle the six-photon case and reach the eight-photon one is a conjecture: only the scorer’s smallest case has been run. It is claim <span class=\"mono\">I68-C</span> in the public ledger. That no such search has been published is claim <span class=\"mono\">I68-N</span>, true only to our knowledge after one search. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the extended scorer reproduces 5/8 and 3/4, and then every search with six photons returns 3/4 again, which is a null and not a proof.",
+ "rejected": [
+  "Four candidates were sketched this hour, one fewer than the rule asks for, three of them about making AI better at research. The others were dropped as follows.",
+  "A machine hunt for a fourth mutually unbiased basis in dimension six, a decades-old open problem. The swing, and already searched to exhaustion: three independent numerical methods converge on the same four bases, short of unbiased [[mubthree2022]].",
+  "A scored ledger of quantum vendors’ dated promises against what shipped, as base rates for forecasts. Taken: a public tracker already lists every dated promise and a delivery rate for each vendor [[roadmaptracker2026]].",
+  "A hunt for better Bell measurements with entangled helper photons. Narrower and further along: an experiment already reports 69.3 percent that way [[boosted2024]]."
+ ],
+ "score_note": "Upside 4: a better Bell measurement with plain single photons would lower the loss photonic quantum computers must reach. Novelty 3: the nearest work found is a 2018 optimiser, and no program search was found in one search; 3 is the most one search can support. Data speed 4: results are computed, and only the scorer’s smallest case has been run. Solo fit 5: a laptop and the author’s own field. Total 16, cleared.",
+ "cost": "A laptop and model usage. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 68: ten photons in 20 modes give 20,030,010 detection patterns",
+   "expr": "29*28*27*26*25*24*23*22*21*20 / (10*9*8*7*6*5*4*3*2)",
+   "lo": 20030010,
+   "hi": 20030010
+  },
+  {
+   "label": "Idea 68: 49/64 is 0.766",
+   "expr": "49 / 64",
+   "lo": 0.765,
+   "hi": 0.766
+  },
+  {
+   "label": "Idea 68: 25/32 is 0.781",
+   "expr": "25 / 32",
+   "lo": 0.781,
+   "hi": 0.782
+  },
+  {
+   "label": "Idea 68: 7/12 is 0.583 and 5/9 is 0.556, a gap of 0.028",
+   "expr": "7 / 12 - 5 / 9",
+   "lo": 0.027,
+   "hi": 0.028
+  }
+ ],
+ "card_cites": [
+  "olivo2018"
+ ],
+ "tried": "A check of the scorer in its smallest case, four modes and two photons with no spare photons, was run once by the AI drafter with three predictions written first, all met. It tests the referee, not the idea. Nobody has checked it.",
+ "cites": {
+  "olivo2018": {
+   "chip": "Olivo ’18",
+   "who": "Olivo and Grosshans (2018)",
+   "what": "A study of how well extra photons can help a linear-optical Bell measurement. It proves an upper bound for one class of interferometers and reports a numerical optimiser started from random unitaries: 1/2 with no extra photons, 5/8 with two single photons, 3/4 with four, still 3/4 with six after more than 10,000 runs, and 5/9 for one three-photon helper state where a hand-built scheme gives 7/12. It notes a known construction giving 25/32 with twelve single photons, says eight single photons (predicted 49/64) were computationally out of reach, and says its figure of merit is not reliably aligned with the true success probability.",
+   "src": "‘Investigating the optimality of ancilla-assisted linear optical Bell measurements’, arXiv:1806.01243 (2018)",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "boosted2024": {
+   "chip": "boosted Bell measurement ’24",
+   "who": "Authors not captured (2024)",
+   "what": "An experiment using entangled helper photon pairs reaches an average Bell-measurement success of 69.3 percent, and estimates that photonic quantum computation could then tolerate a photon loss of 1.4 percent against 0.45 percent with the standard measurement. Seen only as a search-engine excerpt.",
+   "src": "‘Boosted Bell-state measurements for photonic quantum computation’, arXiv:2410.16380 (2024)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "bayerbach2022": {
+   "chip": "Bayerbach ’22",
+   "who": "Bayerbach, D’Aurelio, van Loock and Barz (2022)",
+   "what": "An experiment adding single helper photons to the standard scheme: a theoretical success of 62.5 percent and a measured 57.9 percent, using 48 single-photon detectors to approximate counting. Seen only as search-engine excerpts.",
+   "src": "‘Bell-state measurement exceeding 50% success probability with linear optics’, arXiv:2208.02271 (2022)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "mubthree2022": {
+   "chip": "unbiased bases, three methods ’22",
+   "who": "Authors not captured (2022)",
+   "what": "Three numerical methods for finding mutually unbiased bases all recover the known cases in low dimensions and all suggest that four such bases do not exist in dimension six, converging on the same set of four bases found by an earlier search. Seen only as search-engine excerpts.",
+   "src": "‘Three numerical approaches to find mutually unbiased bases using Bell inequalities’, arXiv:2203.09429 (2022)",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "roadmaptracker2026": {
+   "chip": "vendor roadmap tracker",
+   "who": "An independent website (last verified May 2026)",
+   "what": "A tracker of every dated roadmap promise from major quantum-computing vendors against what shipped, with counts of delivered, late, missed and softened claims and a delivery rate for each vendor. A self-published page. Seen only as a search-engine excerpt.",
+   "src": "quantumoutpost.pages.dev, ‘Vendor Roadmap Tracker’",
+   "kind": "press",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I68-C",
+   "Idea 68 conjecture: a language-model search over Bell-measurement schemes written as programs, each scored exactly, settles the case of six spare single photons and reaches the case of eight on a laptop",
+   "EST",
+   "only the scorer's smallest case has been run (I68-D1); the search is untested; proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I68-N",
+   "No program search over ancilla-assisted Bell-measurement schemes was found; the nearest work found is a 2018 numerical optimiser",
+   "NOVEL",
+   "prior-art web search 2026-12-20 (AI, 1 standard query, 1 page read)",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I68-E",
+   "Idea 68 scores: upside 4, novelty 3, data speed 4, solo fit 5; total 16, clears the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I68-D1",
+   "Referee check, four modes and two photons with no spare photons: the textbook scheme scores exactly 0.5, prediction met; the largest score among 1,000 Haar-random unitaries is 0, prediction of none above 0.5 met; 0 of 1,000 score above zero, prediction of at most 10 met",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-068-referee-check.py, printed output beside it), with the predictions written in the script before it was run; it tests the scorer, not the idea; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I68-X1",
+   "Assumptions: the scorer extends correctly to spare photons; enumerating about 20 million detection patterns per scheme is practical on a laptop; good schemes are short programs; perfect photons and counting detectors are a fair first referee",
+   "EST",
+   "none; drafter's assumptions",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I68-N1",
+   "Sums only: 29 choose 10 is 20,030,010; 49 / 64 is 0.766; 25 / 32 is 0.781; 7 / 12 - 5 / 9 is 0.028",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I68-S1",
+   "A numerical optimiser reaching 5/8, 3/4 and 3/4 with two, four and six single photons; eight out of reach; 5/9 against a hand-built 7/12 for one helper state (arXiv:1806.01243)",
+   "CITE",
+   "arXiv file fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I68-S2",
+   "69.3 percent with entangled helper pairs and loss thresholds (arXiv:2410.16380); 57.9 percent measured with single photons (arXiv:2208.02271); three numerical methods on unbiased bases in dimension six (arXiv:2203.09429); a vendor roadmap tracker (quantumoutpost.pages.dev)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}
