@@ -148,6 +148,13 @@ function renderEdition(skinPath = SKIN, sourcePath = SOURCE, machinery = null, r
   out = sub(out, '{{eyebrow}}', front.eyebrow, 'eyebrow');
   out = sub(out, '{{title}}', front.title, 'title');
   out = sub(out, '{{byline}}', front.byline, 'byline');
+  // Share-preview (Open Graph) tags: OPTIONAL skin tokens, filled per edition so a shared link
+  // previews with its own title and address. A skin without the tokens renders unchanged.
+  const ogTitle = String(front.title).replace(/<[^>]*>/g, '')
+    .replace(/&(?![a-z#0-9]+;)/gi, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const ogPath = path.basename(sourcePath).replace('.source.html', '.html');
+  out = out.split('{{og_title}}').join(ogTitle);
+  out = out.split('{{og_path}}').join(ogPath === 'index.html' ? '' : ogPath);
   out = sub(out, '{{body}}', body, 'body');
   // Landscape kicker/lede: optional source slots (mirror {{head_extra}}) so a chapter whose
   // apparatus is NOT a survey can label it honestly. Defaults = today's verbatim text, so every
