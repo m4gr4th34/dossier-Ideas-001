@@ -78,6 +78,16 @@
   "sinatra2016",
   "sfrepo"
  ],
+ "card": {
+  "order": 8,
+  "topic": "Science of science",
+  "ask": "Do newcomers bring the biggest ideas? Checked on 1,019 measured ideas from 146 contributors to a chess engine.",
+  "answer": "No",
+  "big": "0.49",
+  "says": "is where a contributor’s biggest idea fell in their run, on a scale where 0.5 is pure chance (interval 0.40 to 0.58). First ideas were no bigger than later ones.",
+  "met": 0,
+  "of": 3
+ },
  "cites": {
   "sinatra2016": {
    "chip": "Sinatra ’16",

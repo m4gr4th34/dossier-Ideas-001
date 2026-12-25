@@ -87,6 +87,16 @@
   "siexecution2025",
   "siideation2024"
  ],
+ "card": {
+  "order": 3,
+  "topic": "AI for research",
+  "ask": "Experts scored 43 research ideas, the ideas were carried out, and experts scored them again. Did the score before predict the score after?",
+  "answer": "No",
+  "big": "+0.03",
+  "says": "correlation between the score before and the score after. No correlation in the test could be told from zero.",
+  "met": 2,
+  "of": 4
+ },
  "cites": {
   "sireviewsrepo": {
    "chip": "idea reviews repo",

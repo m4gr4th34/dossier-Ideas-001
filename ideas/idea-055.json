@@ -87,6 +87,16 @@
   "sfregression",
   "winnerscurse2026"
  ],
+ "card": {
+  "order": 1,
+  "topic": "AI for research",
+  "ask": "A chess engine’s ledger of accepted improvements adds up to about 2,900 rating points over thirteen years. Did the engine really gain that much?",
+  "answer": "No",
+  "big": "850",
+  "says": "rating points by the engine’s own yardstick: the ledger records 3.4 times what was measured (interval 2.8 to 4.2). The first run counted some changes twice; this is the corrected run.",
+  "met": 4,
+  "of": 4
+ },
  "cites": {
   "sfrepo": {
    "chip": "engine commit log",

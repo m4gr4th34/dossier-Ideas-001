@@ -81,6 +81,16 @@
   "imoobs",
   "metfnsdata"
  ],
+ "card": {
+  "order": 15,
+  "topic": "Astronomy",
+  "ask": "The night sky’s own glow brightens when the Sun is active. Do meteor watchers’ star counts pick that up?",
+  "answer": "No",
+  "big": "−0.02",
+  "says": "magnitudes per 100 units of solar radio flux, with an interval from −0.05 to +0.01 that includes zero. The record did not show a change the sky is known to make.",
+  "met": 0,
+  "of": 1
+ },
  "cites": {
   "krisciunas1997": {
    "chip": "Krisciunas ’97",

@@ -103,6 +103,22 @@ def load():
                 die("%s: card cite %s not in cites" % (os.path.basename(p), k))
             if "[[%s]]" % k not in d["summary"]:
                 die("%s: card cite %s is not cited in the summary (its card would be missing from the markdown edition)" % (os.path.basename(p), k))
+        if d.get("tried"):
+            k = d.get("card")
+            if not isinstance(k, dict):
+                die(os.path.basename(p) + ": a tested idea needs a card block (see tools/README.md)")
+            for f in ["order", "topic", "ask", "answer", "big", "says", "met", "of"]:
+                if f not in k:
+                    die("%s: card missing %s" % (os.path.basename(p), f))
+            if k["answer"] not in ("Yes", "No"):
+                die(os.path.basename(p) + ": card answer must be Yes or No")
+            if not (isinstance(k["met"], int) and isinstance(k["of"], int) and 0 <= k["met"] <= k["of"]):
+                die(os.path.basename(p) + ": card met and of must be integers with met <= of")
+            for f in ["topic", "ask", "big", "says"]:
+                if '"' in k[f] or "<" in k[f] or ">" in k[f] or "[[" in k[f]:
+                    die("%s: card field %s must be plain text" % (os.path.basename(p), f))
+        elif "card" in d:
+            die(os.path.basename(p) + ": card given but the idea has no tried field")
         used = set(re.findall(r"\[\[([a-z0-9_]+)\]\]", json.dumps(d, ensure_ascii=False)))
         for k in used:
             if k not in d["cites"]:
@@ -113,6 +129,9 @@ def load():
         ideas.append(d)
     if not ideas:
         die("no ideas found")
+    orders = [d["card"]["order"] for d in ideas if d.get("tried")]
+    if len(set(orders)) != len(orders):
+        die("two cards share an order number")
     ns = [d["n"] for d in ideas]
     if ns != list(range(1, len(ideas) + 1)):
         die("idea numbers must run 1..N without gaps: " + repr(ns))
@@ -411,24 +430,122 @@ def idea_source(d, ideas):
 
 
 # ---------------------------------------------------------------- Chapter 1: the list
+# The front page leads with the ideas that met real data, one card each: a yes/no question, then the
+# answer behind a tap. Without script the cards read as a plain run of headings and paragraphs; the
+# script in the foot slot groups each one into a card, adds the two guess buttons and keeps the score.
+INDEX_CSS = MODERN_CSS + """
+  h3.tq{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:30px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+  h3.tq a{color:inherit;text-decoration:none}
+  p.ask{font-weight:750;font-size:23px;line-height:1.22;letter-spacing:-.018em;margin:8px 0 12px;max-width:none;text-wrap:pretty}
+  details.reveal{margin:8px 0}
+  details.reveal .body{font-size:16.5px;line-height:1.5;color:var(--ink)}
+  details.reveal .body b:nth-of-type(1){display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:4px 11px;border-radius:999px;background:var(--ink);color:#fff}
+  details.reveal .body b:nth-of-type(2){display:block;font-size:clamp(40px,13vw,58px);font-weight:800;letter-spacing:-.035em;line-height:1.02;color:var(--accent);margin:12px 0 6px}
+  details.reveal .body .mono{display:block;margin-top:12px;font-size:12.5px;color:var(--ink)}
+  details.reveal .body em{display:block;margin-top:6px;font-style:normal;font-size:13px;color:var(--ink2)}
+  details.case{margin:6px 0}
+  .calls{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:18px 0 0;min-height:22px;max-width:none;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .calls button{font:inherit;color:var(--accent);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+  .deck{display:flex;gap:14px;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:10px -20px 6px;padding:6px 20px 22px;scroll-padding:0 20px}
+  .deck::-webkit-scrollbar{display:none}
+  .tcard{flex:0 0 88%;box-sizing:border-box;scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 34px rgba(13,17,23,.08);padding:18px 20px 14px;min-height:460px;min-height:min(64svh,520px);display:flex;flex-direction:column}
+  .tcard h3.tq{margin:0;padding:0;border:0;display:flex;justify-content:space-between;gap:10px}
+  .tcard h3.tq .count{color:var(--ink2);font-weight:500;white-space:nowrap}
+  .tcard p.ask{font-size:clamp(22px,6.2vw,26px);margin:12px 0 16px}
+  .guess{display:flex;gap:10px;margin-top:auto}
+  .guess[hidden]{display:none}
+  .guess button{flex:1;min-height:56px;border-radius:16px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font-family:var(--display);font-size:18px;font-weight:700;cursor:pointer}
+  .guess button:active{background:var(--ink);color:#fff}
+  .called{font-weight:700;font-size:15px;margin:0 0 6px;max-width:none}
+  .called.ok{color:#047857}
+  .called.miss{color:#b45309}
+  .tcard details.reveal{border:0;background:transparent;margin:6px 0 0}
+  .tcard details.reveal summary{padding:10px 0 2px;font-family:var(--display);font-size:13.5px;font-weight:500;color:var(--ink2)}
+  .tcard details.reveal[open] summary{display:none}
+  .tcard details.reveal .body{padding:0}
+  .tcard details.case{border:0;border-top:1px solid var(--line);border-radius:0;margin:14px 0 0;background:transparent}
+  .tcard details.case summary{padding:12px 0 6px}
+  .tcard details.case .body{padding:0 0 8px}
+  .tcard p.meta{margin:6px 0 0;line-height:1.45}
+  .tcard p.meta .mono{font-size:11px}
+  .tcard details.deeper{box-shadow:none}
+  .tcard h3.tq a{flex:1}
+  @media(min-width:760px){.deck{display:grid;grid-template-columns:1fr 1fr;overflow:visible;margin:10px 0 6px;padding:6px 0 10px}.tcard{min-height:340px}}
+"""
+
+
+def dots(k):
+    """The prediction scoreboard of a card: one filled dot per prediction met, one hollow per miss."""
+    if not k["of"]:
+        return "No prediction was written before this look"
+    if k["of"] == 1:
+        return "%s The one prediction written first was %s" % ("●" if k["met"] else "○", "met" if k["met"] else "not met")
+    return "%s%s %d of %d predictions written first were met" % ("●" * k["met"], "○" * (k["of"] - k["met"]), k["met"], k["of"])
+
+
+def card_blocks(d, allc):
+    k = d["card"]
+    return ['<h3 class="tq">Idea %d · %s</h3>' % (d["n"], k["topic"]),
+            '<p class="ask">%s</p>' % k["ask"],
+            '<details class="deeper reveal"><summary>See what happened</summary><div class="body"><b>%s.</b> <b>%s</b> %s '
+            '<span class="mono">%s</span> <em>First look, run once by the AI drafter. Nobody has checked it.</em></div></details>'
+            % (k["answer"], k["big"], k["says"], dots(k)),
+            '<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">'
+            + chips(d["summary"], allc) + "</div></details>",
+            '<p class="meta"><span class="mono">%d of 20 · %s · one unchecked first look · claims I%d-C, I%d-N, I%d-E · chapter %s</span></p>'
+            % (d["total"], bar_word(d), d["n"], d["n"], d["n"], page(d))]
+
+
 def index_source(ideas):
     allc = {}
     for d in ideas:
         for k in d["card_cites"]:
             allc[k] = d["cites"][k]
     n = len(ideas)
+    tested = sorted(tried_list(ideas), key=lambda d: d["card"]["order"])
+    rest = [d for d in ideas if not d.get("tried")]
     b = []
-    b.append(('<p class="abstract"><b>One idea an hour, for 72 hours. %s</b> Since %s an AI system has '
+    abstract = (('<p class="abstract"><b>One idea an hour, for 72 hours. %s</b> Since %s an AI system has '
              'proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to '
              'return real data within about two weeks on what one person can afford. Every idea is a conjecture, '
              'labelled OPEN-UNVERIFIED. %s The scores are the AI drafter’s judgments, and the author has not reviewed the '
              'list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. '
              '<b>Don\'t trust this paper — run it.</b></p>')
-             % ("All of them untested." if not tried_list(ideas) else "Almost all of them untested.", SPRINT_START,
+             % ("All of them untested." if not tested else "Almost all of them untested.", SPRINT_START,
                 tried_sentence(ideas)))
-    b.append("<!--mount:landscape-->\n\n<!--mount:console-->\n\n<!--mount:howto-->")
     b.append('<div class="kicker teal">CHAPTER 1 · THE LIST</div>')
-    b.append('<h2><span class="num">01</span>Why a sprint</h2>')
+    if tested:
+        b.append('<h2><span class="num">01</span>Guess first, then look</h2>')
+        b.append("<p>%d of the %d ideas had a first test on public data. Each card asks what its test asked: make your call, "
+                 "then look. Every result was computed once by an AI system, and nobody has checked it.</p>" % (len(tested), n))
+        for d in tested:
+            b += card_blocks(d, allc)
+        b.append('<div class="openclaim">\n<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> every result in these '
+                 'cards was computed once by the AI system that proposed the idea, usually within the hour and usually with predictions '
+                 'written down before the numbers came in, and nobody has checked it. A card reports a '
+                 'first look, not a finding. Its headline is one number from that look; the idea’s own page gives the rest, '
+                 'including what failed. The scripts and their printed outputs are in the repository, in '
+                 '<span class="mono">ideas/first-looks</span>. That these looks were run once and are unchecked is claim '
+                 '<span class="mono">G3</span> in the public ledger.\n</div>')
+        b.append('<p class="punch">Each card is one run by one machine. Rerun one, and the next version names you.</p>')
+    b.append(abstract)
+    b.append('<h2><span class="num">02</span>The other %d: proposed, not tested</h2>' % len(rest))
+    b.append("<p>These %d ideas were written up and nothing in them has been tried. They are in the order they were proposed. "
+             "Each has its own chapter page with the full argument and its sources.</p>" % len(rest))
+    b.append('<div class="openclaim">\n<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> every idea on this page is a '
+             'proposal. ' + tried_sentence(ideas) + ' For each one, feasibility, novelty and scores are separate claims in the public '
+             'ledger, named on the idea’s own line: <span class="mono">C</span> for feasibility, <span class="mono">N</span> '
+             'for novelty, <span class="mono">E</span> for the scores. <b>The first person to confirm or refute one of them '
+             'gets named credit in the next version.</b>\n</div>')
+    for d in rest:
+        b.append('<h3 class="entry">Idea %d — %s</h3>' % (d["n"], d["name"]))
+        b.append('<p class="hook">' + d["pitch_punch"] + "</p>")
+        b.append('<p class="meta"><span class="mono">%d of 20 · %s · untested: claims I%d-C, I%d-N, I%d-E · chapter %s</span></p>'
+                 % (d["total"], bar_word(d), d["n"], d["n"], d["n"], page(d)))
+        b.append('<details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">'
+                 + chips(d["summary"], allc) + "</div></details>")
+    b.append('<p class="punch">Every entry above is a bet. The first experiment is how each one gets settled.</p>')
+    b.append('<h2><span class="num">03</span>Why a sprint</h2>')
     b.append("<p>The earlier dossiers in this series were desk research: surveys, error budgets and attempted blueprints, all "
              "assembled from what is public. They kept arriving at the same wall. Without measurements coming back, each further "
              "round was argument about argument. The author’s verdict was that research without a steady stream of experimental "
@@ -440,7 +557,7 @@ def index_source(ideas):
              "%s Most of it will not survive contact with a first experiment. The point of the "
              "list is to find the few ideas that deserve one.</p>" % (tried_sentence(ideas).replace("No idea here has been tried.", "Nothing here has been tried.")))
     b.append('<p class="punch">An idea without a first measurement does not make the list.</p>')
-    b.append('<h2><span class="num">02</span>How an idea is built and scored</h2>')
+    b.append('<h2><span class="num">04</span>How an idea is built and scored</h2>')
     b.append("<p>Each hour the AI system searches the web, settles on one idea, checks whether someone has already done it, and "
              "writes it up in a fixed shape: the idea, why it may be timely, the first experiment, what would make it matter, and "
              "what would kill it. When the check finds the ground already taken, the idea is dropped or narrowed, and the "
@@ -448,30 +565,13 @@ def index_source(ideas):
     b.append("<p>Each idea then gets four scores from 1 to 5. <b>Upside</b> is how large the result would be if it worked. "
              "<b>Novelty</b> is how unoccupied the ground looked after the check. <b>Data speed</b> is how soon real measurements "
              "are expected. <b>Solo fit</b> is how feasible it is for one physicist with an AI system, a laptop and a small "
-             "budget. The four are added to a total out of 20, and the console above recomputes every total.</p>")
+             "budget. The four are added to a total out of 20, and the console at the foot of this page recomputes every total.</p>")
     b.append('<div class="openclaim">\n<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> every score on this page is '
              'a judgment made by the AI system that drafted it, in minutes, from a web search. None is a measurement and the '
              'author has not signed any of them. This is claim <span class="mono">G2</span> in the public ledger. The console '
              'checks only that each total is the sum of its four parts.\n</div>')
     b.append('<p class="punch">The scores are opinions. The labels are promises.</p>')
-    b.append('<h2><span class="num">03</span>The ideas so far</h2>')
-    b.append("<p>There are %d so far, in the order they were proposed. The cards at the top of the page show the same ideas "
-             "ranked by total score. Each idea has its own chapter page with the full argument and its sources.</p>" % n)
-    b.append('<div class="openclaim">\n<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> every idea below is a '
-             'proposal. ' + tried_sentence(ideas) + ' For each one, feasibility, novelty and scores are separate claims in the public '
-             'ledger, named on the idea’s own line: <span class="mono">C</span> for feasibility, <span class="mono">N</span> '
-             'for novelty, <span class="mono">E</span> for the scores. <b>The first person to confirm or refute one of them '
-             'gets named credit in the next version.</b>\n</div>')
-    for d in ideas:
-        b.append('<h3 class="entry">Idea %d — %s</h3>' % (d["n"], d["name"]))
-        b.append('<p class="hook">' + d["pitch_punch"] + "</p>")
-        sc = d["scores"]
-        b.append('<p class="meta"><span class="mono">%d of 20 · %s · untested: claims I%d-C, I%d-N, I%d-E · chapter %s</span></p>'
-                 % (d["total"], bar_word(d), d["n"], d["n"], d["n"], page(d)))
-        b.append('<details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">'
-                 + chips(d["summary"], allc) + "</div></details>")
-    b.append('<p class="punch">Every entry above is a bet. The first experiment is how each one gets settled.</p>')
-    b.append('<h2><span class="num">04</span>How far to trust this</h2>')
+    b.append('<h2><span class="num">05</span>How far to trust this</h2>')
     b.append("<p>Not far yet. Every idea was researched and written by an AI system inside one hour. Its sources were fetched "
              "by an automated reader, most of them once and many only as an abstract page; a few were seen only as search-engine "
              "excerpts, and the audit trail says which. No person has opened any of them.</p>")
@@ -479,29 +579,72 @@ def index_source(ideas):
              "finding published. The novelty checks are short web searches, so an idea called new here is new only to our "
              "knowledge. The author has not reviewed the list.</p>")
     b.append('<p class="punch">Read this as a notebook kept in public, not as a set of results.</p>')
+    b.append('<h2><span class="num">06</span>Every idea, ranked, and the checks</h2>')
+    b.append("<p>The cards below show all %d ideas ranked by the AI drafter’s total score. Under them, the console recomputes "
+             "each total from its four parts.</p>" % n)
+    b.append("<!--mount:landscape-->\n\n<!--mount:console-->\n\n<!--mount:howto-->")
     links = " &nbsp;·&nbsp; ".join('<a href="%s">Idea %d</a>' % (page(d), d["n"]) for d in ideas)
     foot = ('<div class="publish-cta">\n  <div class="pc-text">\n    <p class="pc-h">Want to publish like this?</p>\n'
             '    <p class="pc-sub">You just read a survey that explains itself. You can publish one too — Open Dossier is a free '
             'template, and an AI agent does the drafting, typesetting, citations, and verification. Idea to live publication in an '
             'afternoon.</p>\n  </div>\n'
             '  <a class="pc-btn" href="https://github.com/m4gr4th34/open-dossier-template/blob/main/GETTING-STARTED.md">Publish your own →</a>\n</div>\n\n'
-            '<footer>\n  <b>About this edition:</b> this page is Chapter 1 of the dossier, the list, in self-explaining form — the idea '
-            '<a href="#landscape">landscape</a> and the consistency console up top, the narrative below. Each idea is a chapter on its '
+            '<footer>\n  <b>About this edition:</b> this page is Chapter 1 of the dossier, the list, in self-explaining form — the '
+            'tested ideas first, then the rest of the list and the narrative, and at the foot the ranked '
+            '<a href="#landscape">landscape</a> and the consistency console. Each idea is a chapter on its '
             'own page: %s. All chapters are listed <a href="lineage.html">here</a>. The <a href="dossier.html">audit trail</a> says '
             'how each source was read and what has not been reviewed. The pages are living: none is sealed and none carries a DOI.'
             '\n  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · %s · every verification label is true</span>\n</footer>\n'
             % (links, ai_note(ideas)))
-    foot += ("<script>\n// Enhancement only: make each idea card and list heading open its chapter. The footer links work without it.\n"
-             "(function(){function u(n){return 'idea-'+('00'+n).slice(-3)+'.html';}\n"
-             "document.querySelectorAll('.av-card').forEach(function(c){var n=c.querySelector('.av-name');"
-             "var m=n&&n.textContent.match(/^Idea (\\d+)/);if(!m)return;c.classList.add('go');"
-             "n.innerHTML='<a href=\"'+u(m[1])+'\">'+n.innerHTML+'</a>';"
-             "var t=c.querySelector('.av-thesis'),k=t&&t.textContent.match(/^(.*) Untested conjecture, scored (\\d+) of 20\\.$/);"
-             "if(k){t.textContent=k[1];var g=document.createElement('div');g.className='av-score';"
-             "g.innerHTML='<b>'+k[2]+'</b><span>of 20 · untested</span>';c.insertBefore(g,c.firstChild);}"
-             "c.addEventListener('click',function(e){if(e.target.closest('a,button'))return;location.href=u(m[1]);});});\n"
-             "document.querySelectorAll('h3.entry').forEach(function(h){var m=h.textContent.match(/^Idea (\\d+)/);if(!m)return;"
-             "h.innerHTML='<a href=\"'+u(m[1])+'\">'+h.innerHTML+' →</a>';});})();\n</script>\n")
+    foot += r"""<script>
+// Enhancement only. Without it every card is still readable in order and the footer links reach every chapter.
+(function(){function u(n){return 'idea-'+('00'+n).slice(-3)+'.html';}
+// 1. The tested ideas: group each run of blocks into a card, add the two guess buttons, keep the score.
+var hs=[].slice.call(document.querySelectorAll('h3.tq'));
+if(hs.length){
+  var KEY='ideas001-calls',store={};
+  try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){store={};}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+  var deck=document.createElement('div');deck.className='deck';
+  var bar=document.createElement('p');bar.className='calls';
+  hs[0].parentNode.insertBefore(bar,hs[0]);hs[0].parentNode.insertBefore(deck,hs[0]);
+  function tally(){var n=0,r=0,k;for(k in store){n++;if(store[k].ok)r++;}
+    bar.textContent=n?('Your calls: '+r+' right of '+n):(hs.length+' cards · make your call, then look');
+    if(n){var x=document.createElement('button');x.type='button';x.textContent='start over';
+      x.addEventListener('click',function(){store={};save();location.reload();});bar.appendChild(x);}}
+  hs.forEach(function(h,i){
+    var card=document.createElement('section');card.className='tcard';var el=h,nx;
+    while(el){nx=el.nextElementSibling;card.appendChild(el);if(el.classList.contains('meta'))break;el=nx;}
+    deck.appendChild(card);
+    var m=h.textContent.match(/^Idea (\d+)/),id=m?m[1]:String(i);
+    var rev=card.querySelector('details.reveal'),first=rev&&rev.querySelector('.body b');
+    if(m){h.innerHTML='<a href="'+u(id)+'">'+h.innerHTML+' →</a><span class="count">'+(i+1)+' / '+hs.length+'</span>';}
+    if(!rev||!first)return;
+    var truth=first.textContent.replace('.','').trim();
+    var row=document.createElement('div');row.className='guess';
+    var note=document.createElement('p');note.className='called';
+    function show(v){row.hidden=true;note.textContent=(v===truth?'You called it.':'Not what you guessed.');
+      note.classList.add(v===truth?'ok':'miss');rev.parentNode.insertBefore(note,rev);rev.open=true;}
+    ['Yes','No'].forEach(function(v){var bt=document.createElement('button');bt.type='button';bt.textContent=v;
+      bt.addEventListener('click',function(){store[id]={g:v,ok:v===truth};save();show(v);tally();});row.appendChild(bt);});
+    card.insertBefore(row,rev);
+    rev.addEventListener('toggle',function(){if(rev.open)row.hidden=true;});
+    if(store[id])show(store[id].g);
+  });
+  tally();
+}
+// 2. The ranked cards and the list headings open their chapters.
+document.querySelectorAll('.av-card').forEach(function(c){var n=c.querySelector('.av-name');
+var m=n&&n.textContent.match(/^Idea (\d+)/);if(!m)return;c.classList.add('go');
+n.innerHTML='<a href="'+u(m[1])+'">'+n.innerHTML+'</a>';
+var t=c.querySelector('.av-thesis'),k=t&&t.textContent.match(/^(.*) (Untested conjecture|Conjecture with one unchecked first look), scored (\d+) of 20\.$/);
+if(k){t.textContent=k[1];var g=document.createElement('div');g.className='av-score';
+g.innerHTML='<b>'+k[3]+'</b><span>of 20 · '+(k[2]==='Untested conjecture'?'untested':'one unchecked first look')+'</span>';c.insertBefore(g,c.firstChild);}
+c.addEventListener('click',function(e){if(e.target.closest('a,button'))return;location.href=u(m[1]);});});
+document.querySelectorAll('h3.entry').forEach(function(h){var m=h.textContent.match(/^Idea (\d+)/);if(!m)return;
+h.innerHTML='<a href="'+u(m[1])+'">'+h.innerHTML+' →</a>';});})();
+</script>
+"""
     lede = (("%d ideas so far, ranked by total score. Every card is this dossier’s own conjecture and wears the same label, "
              "OPEN-UNVERIFIED. " % n) + tried_sentence(ideas) + " The score in each card is the AI drafter’s judgment. "
             '<span class="mono">The console below recomputes each total from its four parts.</span>')
@@ -511,7 +654,7 @@ def index_source(ideas):
             "<!--slot:body-->\n%s\n<!--/slot:body-->\n<!--slot:head_extra-->\n%s<!--/slot:head_extra-->\n<!--slot:cites-->\n"
             "<!-- GENERATED by tools/build_ideas.py from ideas/*.json. Edit the JSON or the script, not this file. -->\n"
             '<script type="application/json" id="cites-data">\n%s\n</script>\n<!--/slot:cites-->\n<!--slot:foot-->\n\n%s\n<!--/slot:foot-->\n'
-            % (BYLINE, lede, "\n\n".join(b), MODERN_CSS, cites_json(allc), foot))
+            % (BYLINE, lede, "\n\n".join(b), INDEX_CSS, cites_json(allc), foot))
 
 
 # ---------------------------------------------------------------- avenues.json + ledger
@@ -524,7 +667,8 @@ def short_name(d):
 def avenues(ideas):
     ranked = sorted(ideas, key=lambda d: (-d["total"], d["n"]))
     av = [{"name": "Idea %d · %s" % (d["n"], short_name(d)),
-           "thesis": "%s Untested conjecture, scored %d of 20." % (d["pitch_punch"], d["total"]), "status": "OPEN-UNVERIFIED",
+           "thesis": "%s %s, scored %d of 20." % (d["pitch_punch"], "Conjecture with one unchecked first look" if d.get("tried")
+                                                          else "Untested conjecture", d["total"]), "status": "OPEN-UNVERIFIED",
            "forecast": None, "signpost": None, "cites": d["card_cites"]} for d in ranked]
     numeric = []
     for d in ideas:

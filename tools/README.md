@@ -15,6 +15,12 @@ One file per idea: `ideas/idea-NNN.json`. Everything a reader sees is generated 
    - Optional: `tried` (one sentence saying exactly what first look was run, by whom and that it is unchecked). When present,
      the idea page, the list, the lineage and the audit trail stop saying that nothing has been tried. Put the script and its
      printed output under `ideas/first-looks/`.
+   - Required when `tried` is present: `card`, the idea's card at the top of the front page. Fields: `order` (position in the
+     deck, unique), `topic` (two or three words), `ask` (a yes/no question that the first look answered), `answer` (`Yes` or
+     `No`), `big` (the one headline number), `says` (the sentence that follows that number), `met` and `of` (predictions
+     written first that were met, and how many were written; `0` and `0` when none was written). Plain text only, and every
+     number must already be on the idea's own page or in its printed output. The card states a first look, not a finding;
+     the build adds the line saying it was run once and is unchecked.
 2. Labels must be true. The idea, its feasibility and its scores are OPEN-UNVERIFIED and written as conjecture
    ("is expected to", "we conjecture"). Seller, press, agency and self-published pages are REPORTED. A source seen only
    as a search-engine excerpt has `read: excerpt` and its ledger row is OPEN-UNVERIFIED. State what was not verified.

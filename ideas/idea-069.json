@@ -119,6 +119,16 @@
   "oeisaipolicy"
  ],
  "tried": "One count with three predictions written down first was run once by the AI drafter on the encyclopedia’s public files, and all three were met: in 2026 the notes recording newly computed terms nearly doubled and the number of people signing them rose to 2.75 times the recent mean. A follow-up, not blind to the first count, found that 69 percent of the 2026 signers were new. A control run an hour later found that comments and formulas rose too, by smaller multiples; both of its precise predictions failed, so a site-wide wave of attention is not ruled out. The count shows a rise, not its cause. Nobody has checked it.",
+ "card": {
+  "order": 4,
+  "topic": "Science of science",
+  "ask": "For fifteen years about 170 people a year signed a newly computed term of a hard integer sequence. Was 2026 like the others?",
+  "answer": "No",
+  "big": "462",
+  "says": "people signed in 2026, 2.75 times the recent mean, and 321 of them were new. A control found that comments and formulas rose too, so the count shows a rise, not its cause.",
+  "met": 3,
+  "of": 5
+ },
  "cites": {
   "oeisdataext": {
    "chip": "sequence data repository, extension notes",

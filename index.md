@@ -4,355 +4,289 @@ An Open Dossier · **Ideas-001**
 
 *Irfan Ali-Khan — Independent Researcher*
 
-**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72 and 73 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
-
-## Avenues
-
-| Avenue | Thesis | Status | Forecast | Sources |
-|---|---|---|---|---|
-| Idea 8 · Comment and Reply | Experts have been writing the answer key for decades, one dispute at a time. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | apscomments, son2025, huang2026 |
-| Idea 13 · The kitchen loop | Ten real experiments a week, each one a lesson the model cannot have memorised. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | sehwag2026, feng2025, qian2026 |
-| Idea 18 · Nature keeps running the experiment | The data stream did not stop when the paper was published. Neither did the experiment. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | homola2023, mclean2016, kohler2026 |
-| Idea 19 · The scorekeeper | Every prediction that was later measured is a completed experiment on the method that made it. Nobody has collected the results. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | albright2006, dayabay2012, kronfeld2005 |
-| Idea 33 · The optics netlist | Every optics paper draws its experiment. No machine can read the drawing. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | uddin2025methods, omnisch2026 |
-| Idea 49 · How faint can you see | Meteor watchers have written down the faintest star they could see, at every watch, since 1984. Nobody has read it as a record of the sky. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | imoobs, kybapress, metfnsdata |
-| Idea 52 · The Moon as a standard lamp | The Moon is a lamp of known brightness. Watch how a stargazer’s limit falls under it and you can read the brightness of their sky. Five predictions written first, five met. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | imolmtables, specsimks, metfnsdata |
-| Idea 69 · Count the newcomers | New terms of hard integer sequences must be computed and pass an editor. For fifteen years about 170 people a year signed such a note. In 2026, 462 did, and 321 of them were new. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | oeisdataext, oeisaipolicy |
-| Idea 1 · An AI physicist with real photons in the loop | The agent does not stop at a design. It is told what the photons did. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | arlt2025, quandela2026, dalyac2026 |
-| Idea 5 · Graded by the sky | Ask the model what the sky will say, then ask the sky. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | sehwag2026, agarwal2025, gaiadr4 |
-| Idea 6 · Problems with a referee built in | Pick problems where being right can be checked by a machine, then let the machines try. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | chen2026, kanitschar2024 |
-| Idea 9 · The unperformed-experiments ledger | These are ideas that already passed peer review. They are waiting only for someone to notice the price dropped. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | zamecnik2026, arlt2025, giergiel2018 |
-| Idea 10 · The logbook exam | Some of the best experimentalists in the world set a new problem every day and post the answer a few days later. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | ligoalog, mukund2026, qian2026 |
-| Idea 11 · Instrument-first ideas | Start from what can be measured this month, and let the ideas come from there. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | zhou2026, awsbraket2026, pearce2020 |
-| Idea 14 · Every laptop is a laboratory | Real waves, real noise, a ruler for an answer key, and no laboratory. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | qian2026, hellesund2019, marmaroli2026 |
-| Idea 20 · The lost-and-found office | The discoveries are already written down, by the people who made them, in threads nobody was assigned to read. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | pnas2019, chasingtails2022, mantha2024 |
-| Idea 22 · Finish the abandoned experiment | The idea passed review, the telescope did its part, and the data are public. Only the answer is missing. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | patat2018, stoehr2026, spitzer2022 |
-| Idea 24 · Try again | A failed experiment with a dated reason is a proposal waiting for the reason to expire. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | esrfreports, tan2026, esrfupgrade |
-| Idea 25 · Experiments that never happened | One experiment in six in these patents was never run. The question is how many of them an AI will vouch for. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | sciencepolicy2019, freilich2019, jianggoetz2024 |
-| Idea 26 · What made it convincing | A grade, a list of requests, a reply, a new grade. That is one worked example of how evidence gets stronger, and there are hundreds. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | adamson2026, elifeeditorial2022, hardwicke2024 |
-| Idea 27 · Recall notices for science | The bug is public, the fix is public and the research code is public. Only the letter to the authors is missing. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | numbugs2017, crossproject2020, fuschneider2020 |
-| Idea 28 · Snow, timed | The laboratory proved the physics. The phone industry built the detector. Nobody has introduced them. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | henley2024, mu2024, plastics2023 |
-| Idea 31 · Proof on trial | Three proofs checked by machine in ten weeks. Each one coughed up an assumption nobody had written down. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | benshahar2026, deng2026, niu2016 |
-| Idea 35 · The nasty bench | AI aces the simulated lab and flunks the real one. Build the bench that shows which fault does it. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | aisle2026, baird2023, testbed2026 |
-| Idea 38 · The next STEVE | The last new auroral forms were already sitting in amateurs’ photos. The next one probably is too. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | grandin2025, grandin2026, palmroth2020 |
-| Idea 40 · The blind analyst | Tell an AI analyst the expected answer and it drifts there. Physics has a cure for that: don’t let it see. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | allen2026, maccoun2017, cuccarese2026 |
-| Idea 41 · The hum overhead | Satellites hum. A network built to watch the Sun has been recording that hum for years, in the open. Nobody has stacked it. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | bassa2024, grigg2025, singh2019 |
-| Idea 43 · Noise wanted | Every observatory keeps a list of what ruins its data. Each entry is a detection of something. Read the lists. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | larsonprofile, glanzer2023, mao2026sources |
-| Idea 44 · The radar knows | A wind farm shows on weather radar while its blades turn and fades when they stop. The archive goes back years. Nobody reads it that way. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | rocturbines, frech2026 |
-| Idea 45 · The bugs in the blanks | Wildlife cameras flash the night air millions of times a year. The insects in those frames get thrown away with the blanks. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | cameratrapmanual, swanson2015, insectreview2021 |
-| Idea 46 · Dim stars | A thousand meteor cameras measure how dim the stars are, every night. They file the answer under calibration. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | roman2025, gmnreport2025, gmnflux2022 |
-| Idea 47 · Taken for granted | Every instrument’s code is full of numbers somebody typed in because they could not be measured. Each one is a sensor nobody named. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | rtklibcode, pyartcode, rmscode, bevis1992 |
-| Idea 48 · Every photo is a light reading | Every phone photo of a wild plant records how bright it was where the plant grew. Nobody reads that number. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | tichy2023, shadeindex, inatforum2022 |
-| Idea 50 · The solar cycle, seen by eye | The sky’s own glow follows the sunspot cycle. If meteor watchers’ star counts can see the sky change, they should see that. Tested within the hour: they barely do. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | krisciunas1997, imoobs, metfnsdata |
-| Idea 56 · No fresh-eyes bonus | We bet that newcomers bring the biggest ideas. On 1,019 measured ideas from 146 contributors, they do not: a contributor’s best idea comes at a random point in their run. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | sinatra2016, sfrepo |
-| Idea 58 · Does ‘not worse’ add up to worse? Non-inferiority creep, measured where the truth is known | Medicine fears that accepting ‘not worse’ again and again ends in worse. In the one place the truth is known, 820 such acceptances cost nothing measurable. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | biocreepsim2015, sfrepo, sfregression |
-| Idea 59 · The house that does physics | An AI can propose a thousand experiments and run none. A smart home is a lab it could run today: real switches, real sensors, a few dozen experiments a day. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | simuhome2026, claudelight2025 |
-| Idea 61 · How often is a pattern wrong? The conjecture ledger inside the integer-sequence encyclopedia | People have signed and dated their guesses in the integer-sequence encyclopedia for decades, and others have signed the proofs and the counterexamples. First look: about one recorded outcome in four is a refutation. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | oeisopen2026, oeisdata |
-| Idea 62 · How many terms is enough? Laplace’s rule of succession, measured on integer sequences | Two sequences agree on twenty terms. Laplace’s rule says they part next with chance 1 in 22. Measured on the integer-sequence encyclopedia, it is nearer 1 in 5 by pairs and 1 in 10 by groups. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | pisot2016, oeisdatafull |
-| Idea 64 · The referee’s wish list | ‘That is beyond the scope of this paper.’ Every time authors write it, a referee’s specific request stays on the page, undone. One journal publishes thousands of them as text a program can read. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | eliferepo, commitcheck2026 |
-| Idea 66 · Evolve the protocol | Let a language model evolve quantum key distribution protocols as programs, scored by a solver whose every answer is a guaranteed lower bound. The scorer can be pessimistic; it cannot be fooled upward. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | winick2018 |
-| Idea 67 · The floor is rising | A data centre runs all night. So the quietest hour of the year in a grid region is where its power shows up undiluted. Read the rise of that floor, region by region, from public hourly data. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | eiava2026 |
-| Idea 68 · Half is not the limit | A Bell measurement with beam splitters works half the time; spare photons raise that. A 2018 optimiser stalled at six photons and lost to a hand-built scheme. Search over schemes written as programs instead. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | olivo2018 |
-| Idea 72 · The watch list | Nearly one new particle measurement in five misses the earlier average by more than two errors. Which values will move is partly predictable. Publish the list, dated, and let the next data book grade it. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | pdgdb2026, notnormal2016 |
-| Idea 73 · Did the limit hold? Grading physics’ ‘nothing found’ claims by what was found later | Physics’ ‘nothing found’ claims can be graded: the thing was often found later. In a first look, 90 percent limits on decay rates were later exceeded about 8 percent of the time. The label roughly holds. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | pdgdb2026, lhcmeta2026 |
-| Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
-| Idea 4 · A lab economy for a basic-income currency | A currency rule is a claim about how people will behave. People can be asked. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
-| Idea 7 · The unwritten half | The literature records what worked. The corridor remembers what did not. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
-| Idea 12 · The language blind spot | New to our knowledge has so far meant new in English. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | liuzhao2026, shahid2025, robakiewicz2026 |
-| Idea 15 · Listening for falling satellites | The method was proved on one falling spacecraft. Nobody has yet counted the rest. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | imperial2026, spacecom2026, pishake2024 |
-| Idea 16 · Scores you can lose | A score is an opinion. A sealed prediction is a bet the drafter can lose in public. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, vaccaro2026, hypstudy2026 |
-| Idea 17 · The pattern nobody has shaken | The drive is a sound file. The detector is a webcam. The search is thirteen settings wide, which is too many for a hand and few enough for a program. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | topaz2004, rucklidge2007, pedersen2023 |
-| Idea 21 · Beat the errata page | The answer key has not been written yet, and the people who will write it are not taking part. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | gaiadr3issues, gaiadr4page, doctests2026 |
-| Idea 23 · Enter the blind test | Engineers already built the exam and already sat it. The agent only has to turn up. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | kramer2019, flemisch2023, tu2026 |
-| Idea 29 · Entanglement on a stargazer’s budget | The paradox has been photographed with a lab camera. Nobody was found to have tried the one from the telescope shop. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | mcfadden2025, camerareview, cameron2024 |
-| Idea 30 · The lithium flash | The sky has a lithium line. Rockets are adding to it. One laser is watching. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | leedsproject, gerding2026, physicsworld2026, shelyakkit |
-| Idea 32 · The butterfly test | A lake cannot be copied. An agent can. Kick one copy and watch. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | ord2025, jaca2026, zhao2026 |
-| Idea 36 · The unlabelled sentence | Label the shaky claims, and readers may quietly promote everything else to fact. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | pennycook2020, zhangpdi2026, dingtrust2025 |
-| Idea 39 · The reject bin | Errors are lonely. Real storms have neighbours. Some of the weather record’s rejects were real. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | durre2008, durre2010 |
-| Idea 42 · The launch dent | Every launch eats a hole in the ionosphere. Nobody has checked what that does to radio since 1979. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | chou2018, sarrazin1982, wsprposter2024 |
-| Idea 51 · Reach first | In 48 hours this sprint tested nothing. Then it started from data it could reach and ran three analyses in three hours. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | autodiscovery2025, rdatasetsindex, metfnsdata |
-| Idea 53 · The sky atlas against five thousand pairs of eyes: checking a satellite-based map of sky brightness with Moon-calibrated star counts | The light-pollution maps are models. Five thousand stargazers under the Moon give a second opinion. They agree in the middle and part ways at both ends. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | lorenzatlas, metfnsdata, kyba2013 |
-| Idea 54 · What an opinion about an untested idea is worth: fitting the idea rubric to before-and-after expert reviews | 43 research ideas were scored by experts, then carried out, then scored again. The score before predicted the score after with a correlation of +0.03. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | sireviewsrepo, siexecution2025, siideation2024 |
-| Idea 55 · The honest ledger | A chess engine’s thirteen-year ledger of accepted improvements adds up to 2,900 rating points. Its own yardstick measured 850. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | sfrepo, sfregression, winnerscurse2026 |
-| Idea 57 · Do a quantum computer’s errors keep to themselves? An outsider’s check of error independence from the maker’s own shot records | We bet a quantum computer’s errors travel together. In 175,200 public shot records from four machines, they do not. An outsider can now check that, any time. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | qtmspecrepo, qccd2020 |
-| Idea 60 · Fading or nose-blind? Telling a perfume’s evaporation from the wearer’s adaptation with a hobby gas sensor | Your perfume ‘faded’ after half an hour. Did it evaporate, or did your nose stop reporting it? A hobby gas sensor is the one witness that does not adapt. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | dalton2000, scentoblog |
-| Idea 63 · Does every plastic remember? A bench test of the contact-history rule of static electricity | Silicone remembers how often it has been touched, and charges negative for it. One material was tested. A press, a metal can and a charge amplifier could say whether rubber, latex and polyurethane remember too. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | sobarzo2025full, sobarzoreview |
-| Idea 70 · The encyclopedia that checks itself | If an entry is named ‘Partial sums of’ another, add up the other’s terms and compare. Of 1,500 such entries, nine did not match, and three of the nine cannot both be right. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | oeisdataself, consistencywiki |
-| Idea 71 · The open-row sweep | Fifteen earlier dossiers hold 1,222 claims; 498 are still open. About one open claim in eight could be tested on public data within an hour. Sweep those, one hour each. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | ownledgers, popper2025 |
-| Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
-| Idea 37 · The tide test | One fault fell into step with the tides before it broke. Check every other fault we have the data for. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | beauce2023, qtmpage, glasgow2025 |
-| Idea 34 · The eye as a detector | Can you see a single photon? Decades on, the answer is still disputed. Be the detector. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | tinsley2016, holmes2018, vdreep2023 |
-| Idea 65 · Can your brain feel north? A home replication of the human magnetic-sense brainwave result | A 2019 lab reported that human brainwaves drop when the Earth-strength field around the head is swung counter-clockwise, and not when it is swung clockwise. The mirror-image swing is a free control. Two coil pairs and a hobby brainwave recorder can look for it. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | wangmagneto2019full |
-
-## Consistency checks
-
-Results from `verification/verify_numbers.py` — the same checks the in-page console runs; CI reruns them on every commit.
-
-- [PASS] Consistency: at least one avenue in the landscape
-- [PASS] Consistency: every FORECAST has a dated signpost
-- [PASS] Consistency: all forecast probabilities lie in [0,100]
-- [PASS] Idea 1 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
-- [PASS] Idea 2 total: upside 4 + novelty 2 + data speed 5 + solo fit 3 = 14 of 20
-- [PASS] Idea 2: 255 of 1196 epoch measurements flagged as outliers is about 21%
-- [PASS] Idea 3 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
-- [PASS] Idea 4 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20
-- [PASS] Idea 4: 30 minutes at $12 an hour is a $6 reward
-- [PASS] Idea 4: 100 participants at $6 reward plus $3 average bonus, with a 42.8% fee on both, cost about $1,285
-- [PASS] Idea 5 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
-- [PASS] Idea 6 total: upside 4 + novelty 2 + data speed 5 + solo fit 5 = 16 of 20
-- [PASS] Idea 6: 263 of 316 flagged issues confirmed is about 83%
-- [PASS] Idea 6: 30 of 41 open problems advanced is about 73%
-- [PASS] Idea 7 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
-- [PASS] Idea 7 (rejected candidate): 500 configurations at $0.30 per task plus 100 shots at $0.01 cost $650
-- [PASS] Idea 8 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
-- [PASS] Idea 8: 85 of 88 critiques is 96.6 percent
-- [PASS] Idea 9 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20
-- [PASS] Idea 10 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
-- [PASS] Idea 11 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
-- [PASS] Idea 12 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20
-- [PASS] Idea 13 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
-- [PASS] Idea 14 total: upside 4 + novelty 2 + data speed 5 + solo fit 5 = 16 of 20
-- [PASS] Idea 15 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
-- [PASS] Idea 16 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
-- [PASS] Idea 17 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
-- [PASS] Idea 17: seven amplitudes and six relative phases make thirteen settings
-- [PASS] Idea 18 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
-- [PASS] Idea 18: a window of 1675 days in five-day steps is 335 steps
-- [PASS] Idea 18: April 2014 plus 10.63 years falls in late 2024
-- [PASS] Idea 18: from late 2024 to mid-December 2026 is roughly 150 five-day steps
-- [PASS] Idea 18: a 1675-day window opening in late 2024 closes in the middle of 2029
-- [PASS] Idea 19 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
-- [PASS] Idea 19: a measured 0.092 for the doubled angle is about 0.024 for the single angle
-- [PASS] Idea 19: 0.092 is about six times the 0.015 threshold
-- [PASS] Idea 19: the two conventions differ by a factor of about four at this angle
-- [PASS] Idea 20 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
-- [PASS] Idea 20: about 3,000 of some 200,000 images discussed is 1.5 percent
-- [PASS] Idea 21 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
-- [PASS] Idea 21: five of fourteen listed issues is about 36 percent
-- [PASS] Idea 22 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
-- [PASS] Idea 22: 1,278 of 2,716 programmes is about 47 percent
-- [PASS] Idea 22: 12.2 percent against 100 is about one in eight
-- [PASS] Idea 22: 965 replies from 1,278 programmes is about 75.5 percent
-- [PASS] Idea 23 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
-- [PASS] Idea 24 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
-- [PASS] Idea 24: 209 of 5,384 proposals is about 4 percent
-- [PASS] Idea 25 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
-- [PASS] Idea 25: 17 percent is about one in six
-- [PASS] Idea 26 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
-- [PASS] Idea 26: 899 of 2,051 articles is about 43.8 percent
-- [PASS] Idea 26: 364 improved papers at 76.6 percent implies about 475 that started as incomplete
-- [PASS] Idea 27 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
-- [PASS] Idea 27: 49 of 1,132 affected modules is about 4 percent
-- [PASS] Idea 28 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20
-- [PASS] Idea 29 total: upside 3 + novelty 3 + data speed 4 + solo fit 5 = 15 of 20
-- [PASS] Idea 30 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
-- [PASS] Idea 30: a lithium atom in full sunlight is expected to scatter about 15 photons a second at 670.8 nm, from the stated inputs
-- [PASS] Idea 30: a column of 5 million lithium atoms per square centimetre is expected to glow at about 75 rayleighs
-- [PASS] Idea 31 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
-- [PASS] Idea 32 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20
-- [PASS] Idea 33 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
-- [PASS] Idea 34 total: upside 4 + novelty 2 + data speed 3 + solo fit 4 = 13 of 20
-- [PASS] Idea 34: one 500 nm photon carries about 4 × 10^-19 joules (value in units of 10^-19 J)
-- [PASS] Idea 34: 5,000 trials at one every three seconds take a little over four hours
-- [PASS] Idea 35 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
-- [PASS] Idea 35: 55 of 63 simulated runs is about 87 percent
-- [PASS] Idea 35: 3 of 42 real runs is about 7 percent
-- [PASS] Idea 35: three models, three dials at four levels, ten repeats, two conditions and twelve tries make 8,640 model calls
-- [PASS] Idea 36 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20
-- [PASS] Idea 36: detecting an effect of a quarter of a standard deviation with 80 percent power needs about 251 readers per version
-- [PASS] Idea 36: 753 readers at eight minutes each and twelve dollars an hour cost about 1,200 dollars
-- [PASS] Idea 37 total: upside 4 + novelty 3 + data speed 4 + solo fit 3 = 14 of 20
-- [PASS] Idea 37: the lunar half-day tide beats against the solar half-day every 14.8 days
-- [PASS] Idea 37: 1.81 million earthquakes in ten years is about 500 a day
-- [PASS] Idea 38 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
-- [PASS] Idea 39 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20
-- [PASS] Idea 39: 3.6 million flagged values out of 1.5 billion is 0.24 percent
-- [PASS] Idea 39: one percent of 3.6 million flagged values is 36,000
-- [PASS] Idea 39: two percent of 3.6 million flagged values is 72,000
-- [PASS] Idea 40 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
-- [PASS] Idea 40: 4 dataset families, 3 hints, 4 arms and 30 runs make 1,440 runs per model
-- [PASS] Idea 40: 18 treated and 32 control hospitals make 50
-- [PASS] Idea 41 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
-- [PASS] Idea 41: an antenna with gain 4 at 5 m wavelength has an effective area of about 8 square metres
-- [PASS] Idea 41: 1,000 Jy on 8 square metres gives an antenna temperature of about 2.9 K
-- [PASS] Idea 41: one sample of 300 kHz for 1 ms has a relative noise of about 0.058
-- [PASS] Idea 41: a 1,000 Jy pass over a 5,000 K system, 33 channels and 400 spectra, is about 1.1 standard deviations
-- [PASS] Idea 41: a 100 Jy average needs roughly 1,900 passes for five standard deviations
-- [PASS] Idea 42 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20
-- [PASS] Idea 42: 3 million receptions a day is about 35,000 times the 86 paths of 1979
-- [PASS] Idea 42: two launches a week is 104 a year
-- [PASS] Idea 43 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
-- [PASS] Idea 43: 233,981 and 379,805 classified glitches make 613,786
-- [PASS] Idea 43: twenty facilities at about ten classes each make about 200 rows
-- [PASS] Idea 44 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
-- [PASS] Idea 44: −25 dB is 25 dB above −50 dB
-- [PASS] Idea 44: at 50 km the centre of a 0.5 degree beam is about 580 m up, with standard bending
-- [PASS] Idea 44: and its lower edge, half a degree below, is about 150 m up
-- [PASS] Idea 45 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
-- [PASS] Idea 45: animals in 322,653 of about 1.2 million image sets leaves roughly 73 percent empty
-- [PASS] Idea 45: three-quarters of 7 million images is about 5 million blanks
-- [PASS] Idea 45: 500 hand labels are 2.5 percent of 20,000 frames
-- [PASS] Idea 46 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
-- [PASS] Idea 46: a change of 0.1 in optical depth at an air mass of 1.5 dims a star by about 0.16 magnitudes
-- [PASS] Idea 46: the software’s sea-level aerosol term of 0.120 times the default scale of 0.6 is 0.072 magnitudes per unit air mass
-- [PASS] Idea 46: 0.072 magnitudes per unit air mass is an optical depth of about 0.066
-- [PASS] Idea 46: one magnitude of dimming is an optical depth of about 0.92 along the line of sight
-- [PASS] Idea 46: 1,365 cameras against about five star photometers is 273 to one
-- [PASS] Idea 47 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
-- [PASS] Idea 47: four-thirds of an Earth radius of 6,371 km is about 8,495 km
-- [PASS] Idea 47: a hand-checked sample of 200 pins a proportion to within about 7 percentage points at worst
-- [PASS] Idea 48 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
-- [PASS] Idea 48: 8,168 of 8,908 species in the table have a light value, about 92 percent
-- [PASS] Idea 48: 300 species at up to 100 photos each is up to 30,000 photos
-- [PASS] Idea 48: three steps on the exposure scale are a factor of eight
-- [PASS] Idea 49 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
-- [PASS] Idea 49: at 9.6 percent a year the sky doubles in about eight years
-- [PASS] Idea 49: 9.6 percent a year held for 27 years is about a twelvefold brightening
-- [PASS] Idea 49: 7,650 of 42,539 site-nights is about 18 percent
-- [PASS] Idea 49: 25 of 48 totals is about 52 percent
-- [PASS] Idea 50 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
-- [PASS] Idea 50: yearly average sky brightness from 21.287 to 21.906 is a span of about 0.6 magnitudes
-- [PASS] Idea 50: an upper bound of 0.053 per 100 flux units over a range of 68 to 240 units is about 0.09 magnitudes
-- [PASS] Idea 51 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
-- [PASS] Idea 51: 813 of 3,648 indexed datasets have at least 1,000 rows, about 22 percent
-- [PASS] Idea 51: one first look and two pre-specified analyses make three analyses in hours 49 to 51
-- [PASS] Idea 52 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
-- [PASS] Idea 52: 9.6 percent a year for ten years multiplies sky brightness by about 2.5
-- [PASS] Idea 52: 70,448 of 184,580 night periods, about 38 percent, have no usable viewing direction
-- [PASS] Idea 52: dark sites at 21.50 less bright sites at 20.25 is 1.25 magnitudes per square arcsecond
-- [PASS] Idea 53 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
-- [PASS] Idea 53: darkest group at 21.00 less brightest group at 20.45 is 0.55 magnitudes per square arcsecond
-- [PASS] Idea 53: at the darkest sites the atlas median 21.89 less the Moon-inferred 21.00 is 0.89
-- [PASS] Idea 53: across the three middle groups the Moon-inferred range is about half the atlas range
-- [PASS] Idea 54 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
-- [PASS] Idea 54: 24 ideas written by a language model plus 19 by experts make 43 executed ideas
-- [PASS] Idea 54: the model’s ideas fell from 5.38 to 3.41, about 2.0 points
-- [PASS] Idea 54: the experts’ ideas fell from 4.60 to 3.97, about 0.6 points
-- [PASS] Idea 55 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
-- [PASS] Idea 55: recorded gains of 2,906.5 rating points over measured progress of 849.9 is about 3.4
-- [PASS] Idea 55: gains-only recorded 2,272.9 over measured 849.9 is about 2.7
-- [PASS] Idea 55: 331 yardstick matches less 294 matched leaves 37 unmatched
-- [PASS] Idea 56 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
-- [PASS] Idea 56: 61 of 146 contributors, about 42 percent, have exactly one accepted gain
-- [PASS] Idea 56: the largest gain sits at 0.485, which is 0.015 short of the 0.5 chance gives
-- [PASS] Idea 57 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
-- [PASS] Idea 57: 21,218 failures in 175,200 zone-shots is about 12 percent
-- [PASS] Idea 57: a ratio of at most 1.003 with about 4.5 zones leaves an average pairwise correlation of roughly one in a thousand
-- [PASS] Idea 57: fifteen files less three unreadable leaves twelve
-- [PASS] Idea 58 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
-- [PASS] Idea 58: 500.2 rating points predicted over 393.7 measured is a ratio of about 1.27
-- [PASS] Idea 58: a loss of 0.082 per simplification over 820 simplifications would be about 67 rating points
-- [PASS] Idea 58: 1,019 gains plus 899 simplifications make 1,918 changes with a long test
-- [PASS] Idea 59 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20
-- [PASS] Idea 59: a ten-minute experiment gives about 144 slots in a day
-- [PASS] Idea 59: 600 test episodes in 12 categories is 50 in each
-- [PASS] Idea 60 total: upside 3 + novelty 3 + data speed 4 + solo fit 5 = 15 of 20
-- [PASS] Idea 60: a rating every 15 minutes for eight hours is 32 ratings
-- [PASS] Idea 60: one reading a minute for 24 hours on ten fragrances is 14,400 readings
-- [PASS] Idea 61 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
-- [PASS] Idea 61: 96 refuted of 424 recorded outcomes is 22.6 percent
-- [PASS] Idea 61: 122 outcomes dated 2026 against 33 dated 2025 is a ratio of 3.7
-- [PASS] Idea 61: 424 outcome lines of 6,392 conjecture lines is 6.6 percent
-- [PASS] Idea 61: refuted share in comments, 87 of 289, is 30.1 percent
-- [PASS] Idea 61: refuted share in formulas, 7 of 131, is 5.3 percent
-- [PASS] Idea 61: 147 of 492 conjectures settled is about 30 percent
-- [PASS] Idea 62 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
-- [PASS] Idea 62: Laplace’s rule after 20 agreements is 1 in 22, 4.5 percent
-- [PASS] Idea 62: a pair break rate of 0.208 at 20 terms is 4.6 times the rule
-- [PASS] Idea 62: a group break rate of 0.0962 at 20 terms is 2.1 times the rule
-- [PASS] Idea 62: 4,792 of 1,208,639 pairs still agreeing at 40 terms is 0.4 percent
-- [PASS] Idea 62: the rule’s survival from 10 to 40 terms, 11 in 41, is 27 percent
-- [PASS] Idea 62: late break rate over early break rate, 0.0647 over 0.3976, is 0.16
-- [PASS] Idea 63 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
-- [PASS] Idea 63: 45 kilopascals on one square centimetre is 4.5 newtons
-- [PASS] Idea 63: 4.5 newtons is the weight of about 0.46 kilograms
-- [PASS] Idea 63: four touched squares against four untouched is 16 pairings
-- [PASS] Idea 63: 13 or more of 16 by chance is 697 in 65,536, about 1 in 94
-- [PASS] Idea 64 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
-- [PASS] Idea 64: 587 of 1,272 articles with a reply is 46 percent
-- [PASS] Idea 64: 1,279 marker sentences in 1,400 articles scale to about 18,084 in 19,795
-- [PASS] Idea 64: 14 in 30 of those is about 8,439
-- [PASS] Idea 64: 4 in 30 of those is about 2,411
-- [PASS] Idea 64: 50 of 66 articles in 2026 is 76 percent
-- [PASS] Idea 65 total: upside 4 + novelty 3 + data speed 3 + solo fit 3 = 13 of 20
-- [PASS] Idea 65: coils of half a metre radius with 20 turns and half an ampere give about 18 microtesla
-- [PASS] Idea 65: a quarter-turn swing of a 25 microtesla field needs about 17.7 microtesla sideways
-- [PASS] Idea 65: eight runs of 100 trials is 800 trials
-- [PASS] Idea 66 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20
-- [PASS] Idea 66: four states, two settings and two outcomes give 16 observable frequencies
-- [PASS] Idea 66: eight states, two settings and four outcomes give 64 observable frequencies
-- [PASS] Idea 67 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20
-- [PASS] Idea 67: 30.0 million megawatt-hours over a year of 8,760 hours is about 3,425 megawatts
-- [PASS] Idea 67: a summer peak of 23,905 megawatts that is 23 percent above 2019 has risen by about 4,470 megawatts
-- [PASS] Idea 67: a winter peak of 25,413 megawatts that is 45 percent above has risen by about 7,887 megawatts
-- [PASS] Idea 68 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20
-- [PASS] Idea 68: ten photons in 20 modes give 20,030,010 detection patterns
-- [PASS] Idea 68: 49/64 is 0.766
-- [PASS] Idea 68: 25/32 is 0.781
-- [PASS] Idea 68: 7/12 is 0.583 and 5/9 is 0.556, a gap of 0.028
-- [PASS] Idea 69 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
-- [PASS] Idea 69: the 2021 to 2024 yearly mean of extension notes is 2,651
-- [PASS] Idea 69: 5,173 notes in 2026 is 1.95 times that mean
-- [PASS] Idea 69: for hard entries, 2,722 against a mean of 1,148 is 2.37 times
-- [PASS] Idea 69: 462 signers against a mean of 168 is 2.75 times
-- [PASS] Idea 69: 321 newcomers of 462 signers is 69 percent
-- [PASS] Idea 69: 1,144 notes by newcomers of 5,173 is 22 percent
-- [PASS] Idea 69: 16,127 signed comments and formulas in 2026 is 1.69 times their 2021 to 2024 mean of 9,565
-- [PASS] Idea 69: 878 signers of comments and formulas in 2026 is 1.85 times their mean of 475
-- [PASS] Idea 70 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
-- [PASS] Idea 70: 1,359 matches of 1,500 testable entries is 90.6 percent
-- [PASS] Idea 70: 1,359 plus 132 of 1,500 is 99.4 percent
-- [PASS] Idea 70: 1,359 + 132 + 9 is 1,500
-- [PASS] Idea 71 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
-- [PASS] Idea 71: 498 open rows of 1,222 is 40.8 percent
-- [PASS] Idea 71: 219 open rows of 288 in one dossier is 76 percent
-- [PASS] Idea 71: 4 in 30 of 498 open rows is about 66
-- [PASS] Idea 72 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
-- [PASS] Idea 72: 18.1 percent is about four times the 4.55 percent a normal distribution gives
-- [PASS] Idea 72: 143 of 527 properties moved, 27.1 percent
-- [PASS] Idea 72: 75 of 215 is 34.9 percent
-- [PASS] Idea 72: 68 of 312 is 21.8 percent
-- [PASS] Idea 72: the ratio of those two shares is 1.60
-- [PASS] Idea 72: single-technique ratio, 9 of 45 against 123 of 443, is 0.72
-- [PASS] Idea 73 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
-- [PASS] Idea 73: 122 of 958 limits is 12.7 percent
-- [PASS] Idea 73: 56 of 463 is 12.1 percent
-- [PASS] Idea 73: 80 of 958 is 8.4 percent
-- [PASS] Idea 73: 78 of 222 is 35.1 percent
-- [PASS] Idea 73: 65 of 847 is 7.7 percent
-- [PASS] Idea 73: 51 of 431 is 11.8 percent
-- [PASS] Idea 73: 26 of 847 is 3.1 percent
-- [PASS] Idea 73: 21 of 431 is 4.9 percent
-
-**TOTAL: 235 checks · 235 pass · 0 fail** — All checks pass — the survey is internally consistent.
-
 **CHAPTER 1 · THE LIST**
 
-## 01 Why a sprint
+## 01 Guess first, then look
 
-The earlier dossiers in this series were desk research: surveys, error budgets and attempted blueprints, all assembled from what is public. They kept arriving at the same wall. Without measurements coming back, each further round was argument about argument. The author’s verdict was that research without a steady stream of experimental feedback is close to philosophy.
+19 of the 73 ideas had a first test on public data. Each card asks what its test asked: make your call, then look. Every result was computed once by an AI system, and nobody has checked it.
 
-So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.
+### Idea 55 · AI for research
 
-The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72 and 73 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
+A chess engine’s ledger of accepted improvements adds up to about 2,900 rating points over thirteen years. Did the engine really gain that much?
 
-*An idea without a first measurement does not make the list.*
+**See what happened**
 
-## 02 How an idea is built and scored
+**No.** **850** rating points by the engine’s own yardstick: the ledger records 3.4 times what was measured (interval 2.8 to 4.2). The first run counted some changes twice; this is the corrected run. `●●●● 4 of 4 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
 
-Each hour the AI system searches the web, settles on one idea, checks whether someone has already done it, and writes it up in a fixed shape: the idea, why it may be timely, the first experiment, what would make it matter, and what would kill it. When the check finds the ground already taken, the idea is dropped or narrowed, and the chapter says so.
+**The idea behind it, with sources**
 
-Each idea then gets four scores from 1 to 5. **Upside** is how large the result would be if it worked. **Novelty** is how unoccupied the ground looked after the check. **Data speed** is how soon real measurements are expected. **Solo fit** is how feasible it is for one physicist with an AI system, a laptop and a small budget. The four are added to a total out of 20, and the console above recomputes every total.
+Each accepted change to one chess engine carries, in its commit message, the result of the sequential tests it passed [engine commit log], and the project separately measures the development version against its last release in fixed matches of tens of thousands of games [engine regression tests]. By one preprint, seen as an excerpt, language-model loops that keep a change when it scores better overstate their gains through selection under noise [winner’s curse in loops ’26]. In a test fixed in advance and unchecked, the engine’s recorded gains summed to 3.4 times its measured progress. We conjecture that the record can calibrate a correction for AI research loops.
 
-> **OPEN-UNVERIFIED** — **Honest label:** every score on this page is a judgment made by the AI system that drafted it, in minutes, from a web search. None is a measurement and the author has not signed any of them. This is claim `G2` in the public ledger. The console checks only that each total is the sum of its four parts.
+`15 of 20 · below the bar · one unchecked first look · claims I55-C, I55-N, I55-E · chapter idea-055.html`
 
-*The scores are opinions. The labels are promises.*
+### Idea 72 · Particle physics
 
-## 03 The ideas so far
+When physicists measure a particle property again, do fewer than 1 new value in 10 miss the earlier average by more than two error bars?
 
-There are 73 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.
+**See what happened**
 
-> **OPEN-UNVERIFIED** — **Honest label:** every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72 and 73 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
+**No.** **18.1%** of 9,779 new measurements sat more than two combined errors from the earlier average, and 9.0 percent more than three. `●●●○ 3 of 4 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+In a first look run once by the AI drafter on the Particle Data Group’s own database [PDG database ’26], 18.1 percent of 9,779 new measurements sat more than two combined errors from the average of the earlier ones, and properties in tension before 2001 moved 1.6 times as often as the rest; a guess about single-method properties failed; nobody has checked it. That scientific error bars have heavy tails is known from an all-pairs study [Not Normal ’16]. We conjecture that a dated, backtested watch list of today’s values is expected to pick out those most likely to move.
+
+`16 of 20 · below the bar on upside · one unchecked first look · claims I72-C, I72-N, I72-E · chapter idea-072.html`
+
+### Idea 54 · AI for research
+
+Experts scored 43 research ideas, the ideas were carried out, and experts scored them again. Did the score before predict the score after?
+
+**See what happened**
+
+**No.** **+0.03** correlation between the score before and the score after. No correlation in the test could be told from zero. `●●○○ 2 of 4 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+A public repository holds expert reviews of the same research ideas before and after they were carried out [idea reviews repo]. By its abstract, seen as an excerpt, the scores of ideas written by a language model fell further after execution than those of ideas written by experts [Si ’25 execution]; the earlier study had found the model’s ideas judged more novel [Si ’24 ideation]. In a test fixed in advance, run once and unchecked, no score given before execution predicted the overall score after it across the 43 ideas; feasibility came closest at +0.18. We conjecture that a rubric fitted to outcomes is expected to weight feasibility above novelty.
+
+`15 of 20 · below the bar · one unchecked first look · claims I54-C, I54-N, I54-E · chapter idea-054.html`
+
+### Idea 69 · Science of science
+
+For fifteen years about 170 people a year signed a newly computed term of a hard integer sequence. Was 2026 like the others?
+
+**See what happened**
+
+**No.** **462** people signed in 2026, 2.75 times the recent mean, and 321 of them were new. A control found that comments and formulas rose too, so the count shows a rise, not its cause. `●●●○○ 3 of 5 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+In a first look run once by the AI drafter on the encyclopedia’s public files [sequence data repository, extension notes], signed notes recording newly computed terms numbered 5,173 in 2026 against a yearly mean of 2,651 over 2021 to 2024, and 462 people signed them against a mean of 168; 321 of the 462 had never signed one before; nobody has checked it. The encyclopedia’s own page, seen as an excerpt, forbids text-generating AI in submissions [encyclopedia’s AI rule]. We conjecture that AI coding help lies behind the rise, which the count alone does not show.
+
+`17 of 20 · cleared the bar · one unchecked first look · claims I69-C, I69-N, I69-E · chapter idea-069.html`
+
+### Idea 61 · Mathematics
+
+People sign their guesses in the integer-sequence encyclopedia, and others sign the proofs and the counterexamples. Is a settled guess wrong more than one time in ten?
+
+**See what happened**
+
+**Yes.** **22.6%** of recorded outcomes were refutations: 96 of 424, in a quarter of the encyclopedia’s files (interval 18.6 to 26.7 percent). The sorting is crude: reading 30 lines of each kind, the drafter judged 25 clearly right. `●●●● 4 of 4 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+A benchmark of 492 open conjectures from the integer-sequence encyclopedia reports that language models settled 147 of them at 50 dollars an attempt [OEIS Open ’26]. In a first look run once by the AI drafter on a quarter of the encyclopedia’s public files [sequence data repository], 424 conjecture lines carry a recorded outcome and 96 of them, 23 percent, are refutations; nobody has checked it. We conjecture that this ledger is expected to give AI systems a dated exam in knowing which patterns will break.
+
+`16 of 20 · below the bar on upside · one unchecked first look · claims I61-C, I61-N, I61-E · chapter idea-061.html`
+
+### Idea 57 · Quantum computing
+
+Error correction assumes a quantum computer’s errors are independent. In 175,200 public shot records from four machines, did errors travel together?
+
+**See what happened**
+
+**No.** **0.987** times the spread that independence predicts (interval 0.973 to 1.003), across 392 circuits. A failure made a failure in the next shot no more likely. `○○ 0 of 2 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+A maker of trapped-ion quantum computers publishes the data behind its product data sheets, including every shot of benchmark circuits run in several gate zones at once [maker’s spec data]. By excerpts of its own papers, simultaneous benchmarking showed correlation errors between zones to be minimal [QCCD paper ’20]. In a test fixed in advance, run once and unchecked, 175,200 zone-shots with 21,218 failures showed no excess of shots in which several zones fail together, and no tendency for failures to follow failures. We conjecture that these records are expected to support a standing outside check of hardware claims.
+
+`15 of 20 · below the bar · one unchecked first look · claims I57-C, I57-N, I57-E · chapter idea-057.html`
+
+### Idea 58 · Research methods
+
+Medicine fears that accepting ‘not worse’ again and again adds up to worse. A chess engine accepted 820 simplifications on exactly that test. Did it get weaker?
+
+**See what happened**
+
+**No.** **+0.10** rating points per accepted simplification (interval −0.08 to +0.28): no measurable cost. `●●○ 2 of 3 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+A simulation study in medicine, seen as an excerpt, warns that serial use of non-inferiority trials may approve treatments with meaningfully less benefit [bio-creep simulation ’15]. A chess engine’s record holds 899 accepted simplifications, each tested as not worse than a small margin [engine commit log], and regression tests that measure the engine’s true progress [engine regression tests]. In a test fixed in advance, run once and unchecked, each simplification changed the engine’s strength by +0.10 rating points (interval −0.08 to +0.28): no creep. We conjecture that creep is expected to depend on what is proposed, not on the test.
+
+`16 of 20 · below the bar on upside · one unchecked first look · claims I58-C, I58-N, I58-E · chapter idea-058.html`
+
+### Idea 56 · Science of science
+
+Do newcomers bring the biggest ideas? Checked on 1,019 measured ideas from 146 contributors to a chess engine.
+
+**See what happened**
+
+**No.** **0.49** is where a contributor’s biggest idea fell in their run, on a scale where 0.5 is pure chance (interval 0.40 to 0.58). First ideas were no bigger than later ones. `○○○ 0 of 3 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+A 2016 study, seen as excerpts, found that a scientist’s highest-impact paper falls at random within their sequence of papers, measured by citations [Sinatra ’16]. A chess engine’s commit history records each accepted idea with the result of the test it passed, its author and its date [engine commit log]. In a test fixed in advance, run once and unchecked, the first accepted ideas of 68 contributors were no larger than their later ones, and the largest idea of each of 42 contributors fell at 0.485 of the way through their sequence, against 0.5 for chance. We conjecture that the rule is expected to hold wherever impact is measured directly.
+
+`16 of 20 · below the bar on upside · one unchecked first look · claims I56-C, I56-N, I56-E · chapter idea-056.html`
+
+### Idea 52 · Astronomy
+
+The Moon is a lamp of known brightness. Does the faintest star a stargazer can see fall in step with how bright the Moon is?
+
+**See what happened**
+
+**Yes.** **−0.68** magnitudes with a bright Moon up, falling step by step as the Moon fills (150,789 watch periods, 5,140 observers). All five predictions about the Moon were met; a later comparison with a satellite atlas met one of three. `●●●●●●○○ 6 of 8 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+Meteor observers find the faintest star they can see by counting stars in set fields, several times a watch [IMO star-count tables]. A published model gives the light the Moon adds to any patch of sky [moonlight model code]. An old software package ships 27 years of these reports [MetFns tables]. In tests fixed in advance, run once and unchecked, the reported limit fell by 0.40 magnitudes for each magnitude per square arcsecond of predicted moonlight, and the response put the darkest sites 1.25 magnitudes per square arcsecond darker than the brightest. We conjecture that the method is expected to give sky brightness histories in physical units back to 1984.
+
+`17 of 20 · cleared the bar · one unchecked first look · claims I52-C, I52-N, I52-E · chapter idea-052.html`
+
+### Idea 62 · Mathematics
+
+Two number sequences agree on their first twenty terms. Laplace’s rule says they part at the next term 1 time in 22. Is the rule about right?
+
+**See what happened**
+
+**No.** **1 in 5** is nearer the measured rate by pairs in the integer-sequence encyclopedia, and 1 in 10 by groups: sequences part far more often than the rule says. `●●○○ 2 of 4 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+A 2016 paper on look-alike sequences records pairs that agree for thousands of terms before parting, and by an automated reader’s account gives no statistics on how often or how late that happens [Pisot sequences ’16]. In a first look run once by the AI drafter on the encyclopedia’s public files [sequence data repository, all files], two entries that agree on 20 terms part at the next one about one time in five counted by pairs and one in ten counted by groups, against Laplace’s 1 in 22; nobody has checked it. We conjecture that a measured break rate is expected to serve as the prior an AI conjecturer lacks.
+
+`16 of 20 · below the bar on upside · one unchecked first look · claims I62-C, I62-N, I62-E · chapter idea-062.html`
+
+### Idea 73 · Particle physics
+
+‘Not found, at 90 percent confidence.’ If the label is honest, the limit should later be broken at most 1 time in 10. On decay rates, did the label hold?
+
+**See what happened**
+
+**Yes.** **7.7%** of 90 percent limits on decay rates were later exceeded, in a second run that was not blind. The first, blind run met one prediction of four, partly because search tables were miscounted. `●○○○ 1 of 4 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+In a first look run once by the AI drafter on the Particle Data Group’s own database [PDG database ’26], three of four written predictions failed, partly because search tables were miscounted; in a second run that was not blind, 7.7 percent of 847 branching-fraction limits at 90 percent confidence were later exceeded by the measured value; nobody has checked it. A 2026 study grades limits at the Large Hadron Collider against their own expected bands, not against later measurements [LHC limits meta-analysis ’26]. We conjecture that a survival table by kind of claim is expected to improve an AI referee’s calibration.
+
+`16 of 20 · below the bar on upside · one unchecked first look · claims I73-C, I73-N, I73-E · chapter idea-073.html`
+
+### Idea 70 · Mathematics
+
+When an encyclopedia entry is defined as the running total or the step-by-step difference of another entry, a program can compute and compare. Among 1,500 such entries, did every one match?
+
+**See what happened**
+
+**No.** **9** did not match; 1,359 matched and 132 matched after a shift. The drafter’s reading of the nine is unchecked, and nothing was reported to the encyclopedia. `●●● 3 of 3 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+In a first look run once by the AI drafter on the encyclopedia’s public files [sequence data repository, names and terms], 1,500 entries whose whole name is ‘Partial sums of’ or ‘First differences of’ another entry were recomputed from that entry: 1,359 matched, 132 matched after a shift, and 9 did not; nobody has checked it. The encyclopedia’s own pages, seen as excerpts, already list consistency searches run by an editor [editor’s consistency page]. We conjecture that widening the check to every entry defined over other entries is expected to give editors a short list worth a second look.
+
+`15 of 20 · below the bar · one unchecked first look · claims I70-C, I70-N, I70-E · chapter idea-070.html`
+
+### Idea 64 · Peer review
+
+‘That is beyond the scope of this paper.’ Do authors answer referees that way in more than a quarter of the articles that publish their reply?
+
+**See what happened**
+
+**Yes.** **46%** of articles with an author reply contain one of the ‘beyond the scope’ kind (1,400 articles of one journal). Of 30 such passages read by the drafter, 14 name a concrete request left undone. `●○○ 1 of 3 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+One journal publishes its articles with the reviews and the authors’ replies as machine-readable text in a public repository [journal article repository]. In a first look run once by the AI drafter on 1,400 of those articles, 46 percent of the ones with an author reply contain a reply of the kind ‘beyond the scope’ or ‘future work’; by the drafter’s own reading of 30 such passages, 14 name a concrete piece of work that was asked for and not done, and 4 need no laboratory; nobody has checked it. A 2026 study audits the promises authors make to reviewers and, by an automated reader’s account, does not look at what they decline [author promises ’26]. We conjecture that the declined, analysis-only requests are expected to form a queue an AI can work through.
+
+`16 of 20 · cleared the bar · one unchecked first look · claims I64-C, I64-N, I64-E · chapter idea-064.html`
+
+### Idea 53 · Astronomy
+
+Maps of light pollution are computed from satellite images, not measured from the ground. Do five thousand stargazers under the Moon agree with the map across its whole range?
+
+**See what happened**
+
+**No.** **about 1** magnitude per square arcsecond apart at the darkest and at the brightest sites, and within 0.3 across the middle. A follow-up using the darkest point near each place did not close the gap. `●○○○○ 1 of 5 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+A widely used atlas of night-sky brightness is, by its author’s account, not based on direct measurements but computed from satellite images of ground lights [Lorenz atlas]. An old software package ships 27 years of meteor observers’ star counts, with places given to a tenth of a degree [MetFns tables]. An earlier check of the first such atlas used naked-eye reports made after the Moon had set [Kyba ’13]. In a test fixed in advance, run once and unchecked, Moon-inferred sky brightness agreed with the atlas within 0.3 magnitudes per square arcsecond in the middle of the range and missed by about 1 at both ends. We conjecture that exact coordinates are expected to narrow the gap.
+
+`15 of 20 · below the bar · one unchecked first look · claims I53-C, I53-N, I53-E · chapter idea-053.html`
+
+### Idea 50 · Astronomy
+
+The night sky’s own glow brightens when the Sun is active. Do meteor watchers’ star counts pick that up?
+
+**See what happened**
+
+**No.** **−0.02** magnitudes per 100 units of solar radio flux, with an interval from −0.05 to +0.01 that includes zero. The record did not show a change the sky is known to make. `○ The one prediction written first was not met` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+Above a mountain observatory the yearly average night-sky brightness ranged over 0.6 magnitudes per square arcsecond across one sunspot cycle, the airglow part changing 4.5-fold [Krisciunas ’97]. Meteor observers log the faintest star they can see at every watch [IMO observing page], and 27 years of those logs ship with an old software package [MetFns tables]. We conjectured that the logs would show the cycle. A test fixed in advance, run once and unchecked, did not pass.
+
+`16 of 20 · below the bar on upside · one unchecked first look · claims I50-C, I50-N, I50-E · chapter idea-050.html`
+
+### Idea 49 · Astronomy
+
+Meteor watchers have written down the faintest star they could see at every watch since 1984. Does that record show one clear trend in sky brightness up to 2011?
+
+**See what happened**
+
+**No.** **−0.17 to +0.03** magnitudes per decade, depending on how the observers’ growing experience is handled. 185,410 reports from 5,387 observers, and no single answer. `No prediction was written before this look` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+Visual meteor observers must log the faintest star they can see, found by counting stars in set fields, throughout every watch [IMO observing page]. By a research centre’s account, a citizen-science study found the night sky brightening by about 9.6 percent a year from 2011 to 2022 while satellites saw a slight fall [GFZ press ’23]. An old software package ships 27 years of the meteor reports [MetFns tables]; a first look at them, unchecked, found trends between −0.17 and +0.03 magnitudes per decade, depending on the controls. We conjecture that the full record is expected to test the brightening at dark sites.
+
+`17 of 20 · cleared the bar · one unchecked first look · claims I49-C, I49-N, I49-E · chapter idea-049.html`
+
+### Idea 71 · Claim checking
+
+Fifteen earlier dossiers hold 1,222 claims. Are more than a quarter of them still open?
+
+**See what happened**
+
+**Yes.** **498** of 1,222 rows are open, 40.8 percent. Of 30 open rows read by the drafter, 4 could be tested within an hour on public data, against a predicted 8. `●○ 1 of 2 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+In a first look run once by the AI drafter on the claim ledgers of the author’s 15 earlier public dossiers [the earlier dossiers’ ledgers], 498 of 1,222 rows carry an open status; of 30 open rows read by the drafter, 4 could be tested within an hour on public data, fewer than predicted; nobody has checked it. Automated testing of stated hypotheses against data already exists as a method [POPPER ’25]. We conjecture that a sweep of the testable rows is expected to turn several dozen open claims into tested ones.
+
+`15 of 20 · below the bar · one unchecked first look · claims I71-C, I71-N, I71-E · chapter idea-071.html`
+
+### Idea 51 · AI for research
+
+For 48 hours this sprint proposed ideas and tested none. When it started from data it could reach, did tests follow?
+
+**See what happened**
+
+**Yes.** **3 in 3 hours** one first look and two analyses in hours 49 to 51, after none in the first 48. The comparison of two idea generators, which would test the idea itself, has not been run. `No prediction was written before this look` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+A published discovery system chooses its own questions over datasets it is handed, and was evaluated on 21; it does not find its own data [AutoDiscovery ’25]. One public index lists 3,648 datasets that ship inside 104 software packages, with a median of 150 rows [Rdatasets index], and it does not list the 27 years of observer records this sprint found inside another package [MetFns tables]. We conjecture that an idea generator started from an index of reachable data is expected to turn out tested ideas at a rate the sprint’s first 48 hours never reached.
+
+`15 of 20 · below the bar · one unchecked first look · claims I51-C, I51-N, I51-E · chapter idea-051.html`
+
+### Idea 68 · Quantum optics
+
+A Bell measurement built from beam splitters alone succeeds half the time. Does the program that will score new schemes get that right?
+
+**See what happened**
+
+**Yes.** **0.5** exactly, for the textbook scheme, and none of 1,000 random schemes scored above zero. This checks the referee, not the idea. `●●● 3 of 3 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+A 2018 study of Bell measurements helped by extra photons reports that its optimiser reached a success probability of 3/4 with four single photons, still 3/4 with six after more than 10,000 runs, could not reach eight photons, and for one helper state was beaten by a hand-built scheme, 7/12 against 5/9 [Olivo ’18]. We conjecture that a language-model search over structured schemes, each scored exactly, is expected to settle the six-photon case and reach the eight-photon one.
+
+`16 of 20 · cleared the bar · one unchecked first look · claims I68-C, I68-N, I68-E · chapter idea-068.html`
+
+> **OPEN-UNVERIFIED** — **Honest label:** every result in these cards was computed once by the AI system that proposed the idea, usually within the hour and usually with predictions written down before the numbers came in, and nobody has checked it. A card reports a first look, not a finding. Its headline is one number from that look; the idea’s own page gives the rest, including what failed. The scripts and their printed outputs are in the repository, in `ideas/first-looks`. That these looks were run once and are unchecked is claim `G3` in the public ledger.
+
+*Each card is one run by one machine. Rerun one, and the next version names you.*
+
+**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72 and 73 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
+
+## 02 The other 54: proposed, not tested
+
+These 54 ideas were written up and nothing in them has been tried. They are in the order they were proposed. Each has its own chapter page with the full argument and its sources.
+
+> **OPEN-UNVERIFIED** — **Honest label:** every idea on this page is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72 and 73 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -834,106 +768,6 @@ Every phone photo of a wild plant records how bright it was where the plant grew
 
 Botanists score how much light a plant needs on a nine-step scale, and a harmonised table gives that score for 8,168 European species [Tichý ’23]. Elsewhere such values are thin: one North American index covers 347 understory species, seen as an excerpt [shade index, N. America]. On a large nature-photo site the exposure data are stripped from downloads but shown on each photo’s page [photo-site forum ’22]. We conjecture that those settings are expected to work as a light meter for where each species grows.
 
-### Idea 49 — How faint can you see: meteor watchers’ star counts as a forty-year naked-eye record of sky brightness
-
-Meteor watchers have written down the faintest star they could see, at every watch, since 1984. Nobody has read it as a record of the sky.
-
-`17 of 20 · cleared the bar · untested: claims I49-C, I49-N, I49-E · chapter idea-049.html`
-
-**The case in one paragraph, with sources**
-
-Visual meteor observers must log the faintest star they can see, found by counting stars in set fields, throughout every watch [IMO observing page]. By a research centre’s account, a citizen-science study found the night sky brightening by about 9.6 percent a year from 2011 to 2022 while satellites saw a slight fall [GFZ press ’23]. An old software package ships 27 years of the meteor reports [MetFns tables]; a first look at them, unchecked, found trends between −0.17 and +0.03 magnitudes per decade, depending on the controls. We conjecture that the full record is expected to test the brightening at dark sites.
-
-### Idea 50 — The solar cycle, seen by eye: a positive control for the naked-eye sky record, run and not passed
-
-The sky’s own glow follows the sunspot cycle. If meteor watchers’ star counts can see the sky change, they should see that. Tested within the hour: they barely do.
-
-`16 of 20 · below the bar on upside · untested: claims I50-C, I50-N, I50-E · chapter idea-050.html`
-
-**The case in one paragraph, with sources**
-
-Above a mountain observatory the yearly average night-sky brightness ranged over 0.6 magnitudes per square arcsecond across one sunspot cycle, the airglow part changing 4.5-fold [Krisciunas ’97]. Meteor observers log the faintest star they can see at every watch [IMO observing page], and 27 years of those logs ship with an old software package [MetFns tables]. We conjectured that the logs would show the cycle. A test fixed in advance, run once and unchecked, did not pass.
-
-### Idea 51 — Reach first: let the idea generator start from the data it can touch within the hour
-
-In 48 hours this sprint tested nothing. Then it started from data it could reach and ran three analyses in three hours.
-
-`15 of 20 · below the bar · untested: claims I51-C, I51-N, I51-E · chapter idea-051.html`
-
-**The case in one paragraph, with sources**
-
-A published discovery system chooses its own questions over datasets it is handed, and was evaluated on 21; it does not find its own data [AutoDiscovery ’25]. One public index lists 3,648 datasets that ship inside 104 software packages, with a median of 150 rows [Rdatasets index], and it does not list the 27 years of observer records this sprint found inside another package [MetFns tables]. We conjecture that an idea generator started from an index of reachable data is expected to turn out tested ideas at a rate the sprint’s first 48 hours never reached.
-
-### Idea 52 — The Moon as a standard lamp: reading the brightness of the night sky from naked-eye star counts
-
-The Moon is a lamp of known brightness. Watch how a stargazer’s limit falls under it and you can read the brightness of their sky. Five predictions written first, five met.
-
-`17 of 20 · cleared the bar · untested: claims I52-C, I52-N, I52-E · chapter idea-052.html`
-
-**The case in one paragraph, with sources**
-
-Meteor observers find the faintest star they can see by counting stars in set fields, several times a watch [IMO star-count tables]. A published model gives the light the Moon adds to any patch of sky [moonlight model code]. An old software package ships 27 years of these reports [MetFns tables]. In tests fixed in advance, run once and unchecked, the reported limit fell by 0.40 magnitudes for each magnitude per square arcsecond of predicted moonlight, and the response put the darkest sites 1.25 magnitudes per square arcsecond darker than the brightest. We conjecture that the method is expected to give sky brightness histories in physical units back to 1984.
-
-### Idea 53 — The sky atlas against five thousand pairs of eyes: checking a satellite-based map of sky brightness with Moon-calibrated star counts
-
-The light-pollution maps are models. Five thousand stargazers under the Moon give a second opinion. They agree in the middle and part ways at both ends.
-
-`15 of 20 · below the bar · untested: claims I53-C, I53-N, I53-E · chapter idea-053.html`
-
-**The case in one paragraph, with sources**
-
-A widely used atlas of night-sky brightness is, by its author’s account, not based on direct measurements but computed from satellite images of ground lights [Lorenz atlas]. An old software package ships 27 years of meteor observers’ star counts, with places given to a tenth of a degree [MetFns tables]. An earlier check of the first such atlas used naked-eye reports made after the Moon had set [Kyba ’13]. In a test fixed in advance, run once and unchecked, Moon-inferred sky brightness agreed with the atlas within 0.3 magnitudes per square arcsecond in the middle of the range and missed by about 1 at both ends. We conjecture that exact coordinates are expected to narrow the gap.
-
-### Idea 54 — What an opinion about an untested idea is worth: fitting the idea rubric to before-and-after expert reviews
-
-43 research ideas were scored by experts, then carried out, then scored again. The score before predicted the score after with a correlation of +0.03.
-
-`15 of 20 · below the bar · untested: claims I54-C, I54-N, I54-E · chapter idea-054.html`
-
-**The case in one paragraph, with sources**
-
-A public repository holds expert reviews of the same research ideas before and after they were carried out [idea reviews repo]. By its abstract, seen as an excerpt, the scores of ideas written by a language model fell further after execution than those of ideas written by experts [Si ’25 execution]; the earlier study had found the model’s ideas judged more novel [Si ’24 ideation]. In a test fixed in advance, run once and unchecked, no score given before execution predicted the overall score after it across the 43 ideas; feasibility came closest at +0.18. We conjecture that a rubric fitted to outcomes is expected to weight feasibility above novelty.
-
-### Idea 55 — The honest ledger: how much of a propose-test-accept loop’s recorded progress is real, read from a chess engine’s thirteen years of tests
-
-A chess engine’s thirteen-year ledger of accepted improvements adds up to 2,900 rating points. Its own yardstick measured 850.
-
-`15 of 20 · below the bar · untested: claims I55-C, I55-N, I55-E · chapter idea-055.html`
-
-**The case in one paragraph, with sources**
-
-Each accepted change to one chess engine carries, in its commit message, the result of the sequential tests it passed [engine commit log], and the project separately measures the development version against its last release in fixed matches of tens of thousands of games [engine regression tests]. By one preprint, seen as an excerpt, language-model loops that keep a change when it scores better overstate their gains through selection under noise [winner’s curse in loops ’26]. In a test fixed in advance and unchecked, the engine’s recorded gains summed to 3.4 times its measured progress. We conjecture that the record can calibrate a correction for AI research loops.
-
-### Idea 56 — No fresh-eyes bonus: the random impact rule, checked against a yardstick that is not citations
-
-We bet that newcomers bring the biggest ideas. On 1,019 measured ideas from 146 contributors, they do not: a contributor’s best idea comes at a random point in their run.
-
-`16 of 20 · below the bar on upside · untested: claims I56-C, I56-N, I56-E · chapter idea-056.html`
-
-**The case in one paragraph, with sources**
-
-A 2016 study, seen as excerpts, found that a scientist’s highest-impact paper falls at random within their sequence of papers, measured by citations [Sinatra ’16]. A chess engine’s commit history records each accepted idea with the result of the test it passed, its author and its date [engine commit log]. In a test fixed in advance, run once and unchecked, the first accepted ideas of 68 contributors were no larger than their later ones, and the largest idea of each of 42 contributors fell at 0.485 of the way through their sequence, against 0.5 for chance. We conjecture that the rule is expected to hold wherever impact is measured directly.
-
-### Idea 57 — Do a quantum computer’s errors keep to themselves? An outsider’s check of error independence from the maker’s own shot records
-
-We bet a quantum computer’s errors travel together. In 175,200 public shot records from four machines, they do not. An outsider can now check that, any time.
-
-`15 of 20 · below the bar · untested: claims I57-C, I57-N, I57-E · chapter idea-057.html`
-
-**The case in one paragraph, with sources**
-
-A maker of trapped-ion quantum computers publishes the data behind its product data sheets, including every shot of benchmark circuits run in several gate zones at once [maker’s spec data]. By excerpts of its own papers, simultaneous benchmarking showed correlation errors between zones to be minimal [QCCD paper ’20]. In a test fixed in advance, run once and unchecked, 175,200 zone-shots with 21,218 failures showed no excess of shots in which several zones fail together, and no tendency for failures to follow failures. We conjecture that these records are expected to support a standing outside check of hardware claims.
-
-### Idea 58 — Does ‘not worse’ add up to worse? Non-inferiority creep, measured where the truth is known
-
-Medicine fears that accepting ‘not worse’ again and again ends in worse. In the one place the truth is known, 820 such acceptances cost nothing measurable.
-
-`16 of 20 · below the bar on upside · untested: claims I58-C, I58-N, I58-E · chapter idea-058.html`
-
-**The case in one paragraph, with sources**
-
-A simulation study in medicine, seen as an excerpt, warns that serial use of non-inferiority trials may approve treatments with meaningfully less benefit [bio-creep simulation ’15]. A chess engine’s record holds 899 accepted simplifications, each tested as not worse than a small margin [engine commit log], and regression tests that measure the engine’s true progress [engine regression tests]. In a test fixed in advance, run once and unchecked, each simplification changed the engine’s strength by +0.10 rating points (interval −0.08 to +0.28): no creep. We conjecture that creep is expected to depend on what is proposed, not on the test.
-
 ### Idea 59 — The house that does physics: a home already wired with sensors and switches as a self-driving lab for an AI experimenter
 
 An AI can propose a thousand experiments and run none. A smart home is a lab it could run today: real switches, real sensors, a few dozen experiments a day.
@@ -954,26 +788,6 @@ Your perfume ‘faded’ after half an hour. Did it evaporate, or did your nose 
 
 A review of fragrance perception reports that makers often hear a product’s scent fades quickly, and attributes this to olfactory adaptation: continued exposure lowers an odour’s perceived intensity [Dalton ’00]. By a perfume seller’s summary of the research, seen as an excerpt, more than half of the adaptation can occur within two minutes [perfume seller’s blog]. We conjecture that a hobby gas sensor above a scented strip, logged beside the wearer’s ratings and a rested nose, is expected to show how much of the fading is the perfume and how much is the wearer.
 
-### Idea 61 — How often is a pattern wrong? The conjecture ledger inside the integer-sequence encyclopedia
-
-People have signed and dated their guesses in the integer-sequence encyclopedia for decades, and others have signed the proofs and the counterexamples. First look: about one recorded outcome in four is a refutation.
-
-`16 of 20 · below the bar on upside · untested: claims I61-C, I61-N, I61-E · chapter idea-061.html`
-
-**The case in one paragraph, with sources**
-
-A benchmark of 492 open conjectures from the integer-sequence encyclopedia reports that language models settled 147 of them at 50 dollars an attempt [OEIS Open ’26]. In a first look run once by the AI drafter on a quarter of the encyclopedia’s public files [sequence data repository], 424 conjecture lines carry a recorded outcome and 96 of them, 23 percent, are refutations; nobody has checked it. We conjecture that this ledger is expected to give AI systems a dated exam in knowing which patterns will break.
-
-### Idea 62 — How many terms is enough? Laplace’s rule of succession, measured on integer sequences
-
-Two sequences agree on twenty terms. Laplace’s rule says they part next with chance 1 in 22. Measured on the integer-sequence encyclopedia, it is nearer 1 in 5 by pairs and 1 in 10 by groups.
-
-`16 of 20 · below the bar on upside · untested: claims I62-C, I62-N, I62-E · chapter idea-062.html`
-
-**The case in one paragraph, with sources**
-
-A 2016 paper on look-alike sequences records pairs that agree for thousands of terms before parting, and by an automated reader’s account gives no statistics on how often or how late that happens [Pisot sequences ’16]. In a first look run once by the AI drafter on the encyclopedia’s public files [sequence data repository, all files], two entries that agree on 20 terms part at the next one about one time in five counted by pairs and one in ten counted by groups, against Laplace’s 1 in 22; nobody has checked it. We conjecture that a measured break rate is expected to serve as the prior an AI conjecturer lacks.
-
 ### Idea 63 — Does every plastic remember? A bench test of the contact-history rule of static electricity
 
 Silicone remembers how often it has been touched, and charges negative for it. One material was tested. A press, a metal can and a charge amplifier could say whether rubber, latex and polyurethane remember too.
@@ -983,16 +797,6 @@ Silicone remembers how often it has been touched, and charges negative for it. O
 **The case in one paragraph, with sources**
 
 A 2025 paper reports that identical silicone samples order themselves into a triboelectric series, the more-contacted sample charging negative; only that material was tested, and the authors leave open whether the effect is widespread across polymers [Sobarzo ’25, full article]. A referee, in the published review file seen as an excerpt, made the same point [referee report ’25]. We conjecture that a tapping rig on a home bench is expected to show within two weeks whether other soft polymers carry the same memory.
-
-### Idea 64 — The referee’s wish list: what reviewers asked for and authors declined, as a queue an AI can work through
-
-‘That is beyond the scope of this paper.’ Every time authors write it, a referee’s specific request stays on the page, undone. One journal publishes thousands of them as text a program can read.
-
-`16 of 20 · cleared the bar · untested: claims I64-C, I64-N, I64-E · chapter idea-064.html`
-
-**The case in one paragraph, with sources**
-
-One journal publishes its articles with the reviews and the authors’ replies as machine-readable text in a public repository [journal article repository]. In a first look run once by the AI drafter on 1,400 of those articles, 46 percent of the ones with an author reply contain a reply of the kind ‘beyond the scope’ or ‘future work’; by the drafter’s own reading of 30 such passages, 14 name a concrete piece of work that was asked for and not done, and 4 need no laboratory; nobody has checked it. A 2026 study audits the promises authors make to reviewers and, by an automated reader’s account, does not look at what they decline [author promises ’26]. We conjecture that the declined, analysis-only requests are expected to form a queue an AI can work through.
 
 ### Idea 65 — Can your brain feel north? A home replication of the human magnetic-sense brainwave result
 
@@ -1024,69 +828,29 @@ A data centre runs all night. So the quietest hour of the year in a grid region 
 
 A national energy agency reports that commercial electricity sales in Virginia rose by nearly 30.0 million megawatt-hours between 2019 and 2025, driven largely by data centres, and that the zone’s summer peak in 2025 was 23 percent above 2019; by an automated reader’s account the article reports no minimum loads and does not estimate data-centre load from the hourly shape [energy agency, Virginia ’26]. We conjecture that the rise of the floor of hourly demand is expected to work as a public meter for always-on load, region by region.
 
-### Idea 68 — Half is not the limit: a program search for better Bell measurements with spare single photons
-
-A Bell measurement with beam splitters works half the time; spare photons raise that. A 2018 optimiser stalled at six photons and lost to a hand-built scheme. Search over schemes written as programs instead.
-
-`16 of 20 · cleared the bar · untested: claims I68-C, I68-N, I68-E · chapter idea-068.html`
-
-**The case in one paragraph, with sources**
-
-A 2018 study of Bell measurements helped by extra photons reports that its optimiser reached a success probability of 3/4 with four single photons, still 3/4 with six after more than 10,000 runs, could not reach eight photons, and for one helper state was beaten by a hand-built scheme, 7/12 against 5/9 [Olivo ’18]. We conjecture that a language-model search over structured schemes, each scored exactly, is expected to settle the six-photon case and reach the eight-photon one.
-
-### Idea 69 — Count the newcomers: a meter of what AI adds to real research output, read from who extends the hard integer sequences
-
-New terms of hard integer sequences must be computed and pass an editor. For fifteen years about 170 people a year signed such a note. In 2026, 462 did, and 321 of them were new.
-
-`17 of 20 · cleared the bar · untested: claims I69-C, I69-N, I69-E · chapter idea-069.html`
-
-**The case in one paragraph, with sources**
-
-In a first look run once by the AI drafter on the encyclopedia’s public files [sequence data repository, extension notes], signed notes recording newly computed terms numbered 5,173 in 2026 against a yearly mean of 2,651 over 2021 to 2024, and 462 people signed them against a mean of 168; 321 of the 462 had never signed one before; nobody has checked it. The encyclopedia’s own page, seen as an excerpt, forbids text-generating AI in submissions [encyclopedia’s AI rule]. We conjecture that AI coding help lies behind the rise, which the count alone does not show.
-
-### Idea 70 — The encyclopedia that checks itself: an automatic referee built from entries that are defined by other entries
-
-If an entry is named ‘Partial sums of’ another, add up the other’s terms and compare. Of 1,500 such entries, nine did not match, and three of the nine cannot both be right.
-
-`15 of 20 · below the bar · untested: claims I70-C, I70-N, I70-E · chapter idea-070.html`
-
-**The case in one paragraph, with sources**
-
-In a first look run once by the AI drafter on the encyclopedia’s public files [sequence data repository, names and terms], 1,500 entries whose whole name is ‘Partial sums of’ or ‘First differences of’ another entry were recomputed from that entry: 1,359 matched, 132 matched after a shift, and 9 did not; nobody has checked it. The encyclopedia’s own pages, seen as excerpts, already list consistency searches run by an editor [editor’s consistency page]. We conjecture that widening the check to every entry defined over other entries is expected to give editors a short list worth a second look.
-
-### Idea 71 — The open-row sweep: give every testable unverified claim in the earlier dossiers a one-hour look at real data
-
-Fifteen earlier dossiers hold 1,222 claims; 498 are still open. About one open claim in eight could be tested on public data within an hour. Sweep those, one hour each.
-
-`15 of 20 · below the bar · untested: claims I71-C, I71-N, I71-E · chapter idea-071.html`
-
-**The case in one paragraph, with sources**
-
-In a first look run once by the AI drafter on the claim ledgers of the author’s 15 earlier public dossiers [the earlier dossiers’ ledgers], 498 of 1,222 rows carry an open status; of 30 open rows read by the drafter, 4 could be tested within an hour on public data, fewer than predicted; nobody has checked it. Automated testing of stated hypotheses against data already exists as a method [POPPER ’25]. We conjecture that a sweep of the testable rows is expected to turn several dozen open claims into tested ones.
-
-### Idea 72 — The watch list: which numbers in the particle data book will move next?
-
-Nearly one new particle measurement in five misses the earlier average by more than two errors. Which values will move is partly predictable. Publish the list, dated, and let the next data book grade it.
-
-`16 of 20 · below the bar on upside · untested: claims I72-C, I72-N, I72-E · chapter idea-072.html`
-
-**The case in one paragraph, with sources**
-
-In a first look run once by the AI drafter on the Particle Data Group’s own database [PDG database ’26], 18.1 percent of 9,779 new measurements sat more than two combined errors from the average of the earlier ones, and properties in tension before 2001 moved 1.6 times as often as the rest; a guess about single-method properties failed; nobody has checked it. That scientific error bars have heavy tails is known from an all-pairs study [Not Normal ’16]. We conjecture that a dated, backtested watch list of today’s values is expected to pick out those most likely to move.
-
-### Idea 73 — Did the limit hold? Grading physics’ ‘nothing found’ claims by what was found later
-
-Physics’ ‘nothing found’ claims can be graded: the thing was often found later. In a first look, 90 percent limits on decay rates were later exceeded about 8 percent of the time. The label roughly holds.
-
-`16 of 20 · below the bar on upside · untested: claims I73-C, I73-N, I73-E · chapter idea-073.html`
-
-**The case in one paragraph, with sources**
-
-In a first look run once by the AI drafter on the Particle Data Group’s own database [PDG database ’26], three of four written predictions failed, partly because search tables were miscounted; in a second run that was not blind, 7.7 percent of 847 branching-fraction limits at 90 percent confidence were later exceeded by the measured value; nobody has checked it. A 2026 study grades limits at the Large Hadron Collider against their own expected bands, not against later measurements [LHC limits meta-analysis ’26]. We conjecture that a survival table by kind of claim is expected to improve an AI referee’s calibration.
-
 *Every entry above is a bet. The first experiment is how each one gets settled.*
 
-## 04 How far to trust this
+## 03 Why a sprint
+
+The earlier dossiers in this series were desk research: surveys, error budgets and attempted blueprints, all assembled from what is public. They kept arriving at the same wall. Without measurements coming back, each further round was argument about argument. The author’s verdict was that research without a steady stream of experimental feedback is close to philosophy.
+
+So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.
+
+The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72 and 73 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
+
+*An idea without a first measurement does not make the list.*
+
+## 04 How an idea is built and scored
+
+Each hour the AI system searches the web, settles on one idea, checks whether someone has already done it, and writes it up in a fixed shape: the idea, why it may be timely, the first experiment, what would make it matter, and what would kill it. When the check finds the ground already taken, the idea is dropped or narrowed, and the chapter says so.
+
+Each idea then gets four scores from 1 to 5. **Upside** is how large the result would be if it worked. **Novelty** is how unoccupied the ground looked after the check. **Data speed** is how soon real measurements are expected. **Solo fit** is how feasible it is for one physicist with an AI system, a laptop and a small budget. The four are added to a total out of 20, and the console at the foot of this page recomputes every total.
+
+> **OPEN-UNVERIFIED** — **Honest label:** every score on this page is a judgment made by the AI system that drafted it, in minutes, from a web search. None is a measurement and the author has not signed any of them. This is claim `G2` in the public ledger. The console checks only that each total is the sum of its four parts.
+
+*The scores are opinions. The labels are promises.*
+
+## 05 How far to trust this
 
 Not far yet. Every idea was researched and written by an AI system inside one hour. Its sources were fetched by an automated reader, most of them once and many only as an abstract page; a few were seen only as search-engine excerpts, and the audit trail says which. No person has opened any of them.
 
@@ -1094,7 +858,403 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 
 *Read this as a notebook kept in public, not as a set of results.*
 
+## 06 Every idea, ranked, and the checks
+
+The cards below show all 73 ideas ranked by the AI drafter’s total score. Under them, the console recomputes each total from its four parts.
+
+## Avenues
+
+| Avenue | Thesis | Status | Forecast | Sources |
+|---|---|---|---|---|
+| Idea 8 · Comment and Reply | Experts have been writing the answer key for decades, one dispute at a time. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | apscomments, son2025, huang2026 |
+| Idea 13 · The kitchen loop | Ten real experiments a week, each one a lesson the model cannot have memorised. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | sehwag2026, feng2025, qian2026 |
+| Idea 18 · Nature keeps running the experiment | The data stream did not stop when the paper was published. Neither did the experiment. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | homola2023, mclean2016, kohler2026 |
+| Idea 19 · The scorekeeper | Every prediction that was later measured is a completed experiment on the method that made it. Nobody has collected the results. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | albright2006, dayabay2012, kronfeld2005 |
+| Idea 33 · The optics netlist | Every optics paper draws its experiment. No machine can read the drawing. Untested conjecture, scored 17 of 20. | OPEN-UNVERIFIED | — | uddin2025methods, omnisch2026 |
+| Idea 49 · How faint can you see | Meteor watchers have written down the faintest star they could see, at every watch, since 1984. Nobody has read it as a record of the sky. Conjecture with one unchecked first look, scored 17 of 20. | OPEN-UNVERIFIED | — | imoobs, kybapress, metfnsdata |
+| Idea 52 · The Moon as a standard lamp | The Moon is a lamp of known brightness. Watch how a stargazer’s limit falls under it and you can read the brightness of their sky. Five predictions written first, five met. Conjecture with one unchecked first look, scored 17 of 20. | OPEN-UNVERIFIED | — | imolmtables, specsimks, metfnsdata |
+| Idea 69 · Count the newcomers | New terms of hard integer sequences must be computed and pass an editor. For fifteen years about 170 people a year signed such a note. In 2026, 462 did, and 321 of them were new. Conjecture with one unchecked first look, scored 17 of 20. | OPEN-UNVERIFIED | — | oeisdataext, oeisaipolicy |
+| Idea 1 · An AI physicist with real photons in the loop | The agent does not stop at a design. It is told what the photons did. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | arlt2025, quandela2026, dalyac2026 |
+| Idea 5 · Graded by the sky | Ask the model what the sky will say, then ask the sky. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | sehwag2026, agarwal2025, gaiadr4 |
+| Idea 6 · Problems with a referee built in | Pick problems where being right can be checked by a machine, then let the machines try. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | chen2026, kanitschar2024 |
+| Idea 9 · The unperformed-experiments ledger | These are ideas that already passed peer review. They are waiting only for someone to notice the price dropped. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | zamecnik2026, arlt2025, giergiel2018 |
+| Idea 10 · The logbook exam | Some of the best experimentalists in the world set a new problem every day and post the answer a few days later. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | ligoalog, mukund2026, qian2026 |
+| Idea 11 · Instrument-first ideas | Start from what can be measured this month, and let the ideas come from there. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | zhou2026, awsbraket2026, pearce2020 |
+| Idea 14 · Every laptop is a laboratory | Real waves, real noise, a ruler for an answer key, and no laboratory. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | qian2026, hellesund2019, marmaroli2026 |
+| Idea 20 · The lost-and-found office | The discoveries are already written down, by the people who made them, in threads nobody was assigned to read. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | pnas2019, chasingtails2022, mantha2024 |
+| Idea 22 · Finish the abandoned experiment | The idea passed review, the telescope did its part, and the data are public. Only the answer is missing. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | patat2018, stoehr2026, spitzer2022 |
+| Idea 24 · Try again | A failed experiment with a dated reason is a proposal waiting for the reason to expire. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | esrfreports, tan2026, esrfupgrade |
+| Idea 25 · Experiments that never happened | One experiment in six in these patents was never run. The question is how many of them an AI will vouch for. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | sciencepolicy2019, freilich2019, jianggoetz2024 |
+| Idea 26 · What made it convincing | A grade, a list of requests, a reply, a new grade. That is one worked example of how evidence gets stronger, and there are hundreds. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | adamson2026, elifeeditorial2022, hardwicke2024 |
+| Idea 27 · Recall notices for science | The bug is public, the fix is public and the research code is public. Only the letter to the authors is missing. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | numbugs2017, crossproject2020, fuschneider2020 |
+| Idea 28 · Snow, timed | The laboratory proved the physics. The phone industry built the detector. Nobody has introduced them. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | henley2024, mu2024, plastics2023 |
+| Idea 31 · Proof on trial | Three proofs checked by machine in ten weeks. Each one coughed up an assumption nobody had written down. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | benshahar2026, deng2026, niu2016 |
+| Idea 35 · The nasty bench | AI aces the simulated lab and flunks the real one. Build the bench that shows which fault does it. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | aisle2026, baird2023, testbed2026 |
+| Idea 38 · The next STEVE | The last new auroral forms were already sitting in amateurs’ photos. The next one probably is too. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | grandin2025, grandin2026, palmroth2020 |
+| Idea 40 · The blind analyst | Tell an AI analyst the expected answer and it drifts there. Physics has a cure for that: don’t let it see. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | allen2026, maccoun2017, cuccarese2026 |
+| Idea 41 · The hum overhead | Satellites hum. A network built to watch the Sun has been recording that hum for years, in the open. Nobody has stacked it. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | bassa2024, grigg2025, singh2019 |
+| Idea 43 · Noise wanted | Every observatory keeps a list of what ruins its data. Each entry is a detection of something. Read the lists. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | larsonprofile, glanzer2023, mao2026sources |
+| Idea 44 · The radar knows | A wind farm shows on weather radar while its blades turn and fades when they stop. The archive goes back years. Nobody reads it that way. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | rocturbines, frech2026 |
+| Idea 45 · The bugs in the blanks | Wildlife cameras flash the night air millions of times a year. The insects in those frames get thrown away with the blanks. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | cameratrapmanual, swanson2015, insectreview2021 |
+| Idea 46 · Dim stars | A thousand meteor cameras measure how dim the stars are, every night. They file the answer under calibration. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | roman2025, gmnreport2025, gmnflux2022 |
+| Idea 47 · Taken for granted | Every instrument’s code is full of numbers somebody typed in because they could not be measured. Each one is a sensor nobody named. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | rtklibcode, pyartcode, rmscode, bevis1992 |
+| Idea 48 · Every photo is a light reading | Every phone photo of a wild plant records how bright it was where the plant grew. Nobody reads that number. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | tichy2023, shadeindex, inatforum2022 |
+| Idea 50 · The solar cycle, seen by eye | The sky’s own glow follows the sunspot cycle. If meteor watchers’ star counts can see the sky change, they should see that. Tested within the hour: they barely do. Conjecture with one unchecked first look, scored 16 of 20. | OPEN-UNVERIFIED | — | krisciunas1997, imoobs, metfnsdata |
+| Idea 56 · No fresh-eyes bonus | We bet that newcomers bring the biggest ideas. On 1,019 measured ideas from 146 contributors, they do not: a contributor’s best idea comes at a random point in their run. Conjecture with one unchecked first look, scored 16 of 20. | OPEN-UNVERIFIED | — | sinatra2016, sfrepo |
+| Idea 58 · Does ‘not worse’ add up to worse? Non-inferiority creep, measured where the truth is known | Medicine fears that accepting ‘not worse’ again and again ends in worse. In the one place the truth is known, 820 such acceptances cost nothing measurable. Conjecture with one unchecked first look, scored 16 of 20. | OPEN-UNVERIFIED | — | biocreepsim2015, sfrepo, sfregression |
+| Idea 59 · The house that does physics | An AI can propose a thousand experiments and run none. A smart home is a lab it could run today: real switches, real sensors, a few dozen experiments a day. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | simuhome2026, claudelight2025 |
+| Idea 61 · How often is a pattern wrong? The conjecture ledger inside the integer-sequence encyclopedia | People have signed and dated their guesses in the integer-sequence encyclopedia for decades, and others have signed the proofs and the counterexamples. First look: about one recorded outcome in four is a refutation. Conjecture with one unchecked first look, scored 16 of 20. | OPEN-UNVERIFIED | — | oeisopen2026, oeisdata |
+| Idea 62 · How many terms is enough? Laplace’s rule of succession, measured on integer sequences | Two sequences agree on twenty terms. Laplace’s rule says they part next with chance 1 in 22. Measured on the integer-sequence encyclopedia, it is nearer 1 in 5 by pairs and 1 in 10 by groups. Conjecture with one unchecked first look, scored 16 of 20. | OPEN-UNVERIFIED | — | pisot2016, oeisdatafull |
+| Idea 64 · The referee’s wish list | ‘That is beyond the scope of this paper.’ Every time authors write it, a referee’s specific request stays on the page, undone. One journal publishes thousands of them as text a program can read. Conjecture with one unchecked first look, scored 16 of 20. | OPEN-UNVERIFIED | — | eliferepo, commitcheck2026 |
+| Idea 66 · Evolve the protocol | Let a language model evolve quantum key distribution protocols as programs, scored by a solver whose every answer is a guaranteed lower bound. The scorer can be pessimistic; it cannot be fooled upward. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | winick2018 |
+| Idea 67 · The floor is rising | A data centre runs all night. So the quietest hour of the year in a grid region is where its power shows up undiluted. Read the rise of that floor, region by region, from public hourly data. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | eiava2026 |
+| Idea 68 · Half is not the limit | A Bell measurement with beam splitters works half the time; spare photons raise that. A 2018 optimiser stalled at six photons and lost to a hand-built scheme. Search over schemes written as programs instead. Conjecture with one unchecked first look, scored 16 of 20. | OPEN-UNVERIFIED | — | olivo2018 |
+| Idea 72 · The watch list | Nearly one new particle measurement in five misses the earlier average by more than two errors. Which values will move is partly predictable. Publish the list, dated, and let the next data book grade it. Conjecture with one unchecked first look, scored 16 of 20. | OPEN-UNVERIFIED | — | pdgdb2026, notnormal2016 |
+| Idea 73 · Did the limit hold? Grading physics’ ‘nothing found’ claims by what was found later | Physics’ ‘nothing found’ claims can be graded: the thing was often found later. In a first look, 90 percent limits on decay rates were later exceeded about 8 percent of the time. The label roughly holds. Conjecture with one unchecked first look, scored 16 of 20. | OPEN-UNVERIFIED | — | pdgdb2026, lhcmeta2026 |
+| Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
+| Idea 4 · A lab economy for a basic-income currency | A currency rule is a claim about how people will behave. People can be asked. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
+| Idea 7 · The unwritten half | The literature records what worked. The corridor remembers what did not. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
+| Idea 12 · The language blind spot | New to our knowledge has so far meant new in English. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | liuzhao2026, shahid2025, robakiewicz2026 |
+| Idea 15 · Listening for falling satellites | The method was proved on one falling spacecraft. Nobody has yet counted the rest. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | imperial2026, spacecom2026, pishake2024 |
+| Idea 16 · Scores you can lose | A score is an opinion. A sealed prediction is a bet the drafter can lose in public. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, vaccaro2026, hypstudy2026 |
+| Idea 17 · The pattern nobody has shaken | The drive is a sound file. The detector is a webcam. The search is thirteen settings wide, which is too many for a hand and few enough for a program. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | topaz2004, rucklidge2007, pedersen2023 |
+| Idea 21 · Beat the errata page | The answer key has not been written yet, and the people who will write it are not taking part. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | gaiadr3issues, gaiadr4page, doctests2026 |
+| Idea 23 · Enter the blind test | Engineers already built the exam and already sat it. The agent only has to turn up. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | kramer2019, flemisch2023, tu2026 |
+| Idea 29 · Entanglement on a stargazer’s budget | The paradox has been photographed with a lab camera. Nobody was found to have tried the one from the telescope shop. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | mcfadden2025, camerareview, cameron2024 |
+| Idea 30 · The lithium flash | The sky has a lithium line. Rockets are adding to it. One laser is watching. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | leedsproject, gerding2026, physicsworld2026, shelyakkit |
+| Idea 32 · The butterfly test | A lake cannot be copied. An agent can. Kick one copy and watch. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | ord2025, jaca2026, zhao2026 |
+| Idea 36 · The unlabelled sentence | Label the shaky claims, and readers may quietly promote everything else to fact. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | pennycook2020, zhangpdi2026, dingtrust2025 |
+| Idea 39 · The reject bin | Errors are lonely. Real storms have neighbours. Some of the weather record’s rejects were real. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | durre2008, durre2010 |
+| Idea 42 · The launch dent | Every launch eats a hole in the ionosphere. Nobody has checked what that does to radio since 1979. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | chou2018, sarrazin1982, wsprposter2024 |
+| Idea 51 · Reach first | In 48 hours this sprint tested nothing. Then it started from data it could reach and ran three analyses in three hours. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | autodiscovery2025, rdatasetsindex, metfnsdata |
+| Idea 53 · The sky atlas against five thousand pairs of eyes: checking a satellite-based map of sky brightness with Moon-calibrated star counts | The light-pollution maps are models. Five thousand stargazers under the Moon give a second opinion. They agree in the middle and part ways at both ends. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | lorenzatlas, metfnsdata, kyba2013 |
+| Idea 54 · What an opinion about an untested idea is worth: fitting the idea rubric to before-and-after expert reviews | 43 research ideas were scored by experts, then carried out, then scored again. The score before predicted the score after with a correlation of +0.03. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | sireviewsrepo, siexecution2025, siideation2024 |
+| Idea 55 · The honest ledger | A chess engine’s thirteen-year ledger of accepted improvements adds up to 2,900 rating points. Its own yardstick measured 850. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | sfrepo, sfregression, winnerscurse2026 |
+| Idea 57 · Do a quantum computer’s errors keep to themselves? An outsider’s check of error independence from the maker’s own shot records | We bet a quantum computer’s errors travel together. In 175,200 public shot records from four machines, they do not. An outsider can now check that, any time. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | qtmspecrepo, qccd2020 |
+| Idea 60 · Fading or nose-blind? Telling a perfume’s evaporation from the wearer’s adaptation with a hobby gas sensor | Your perfume ‘faded’ after half an hour. Did it evaporate, or did your nose stop reporting it? A hobby gas sensor is the one witness that does not adapt. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | dalton2000, scentoblog |
+| Idea 63 · Does every plastic remember? A bench test of the contact-history rule of static electricity | Silicone remembers how often it has been touched, and charges negative for it. One material was tested. A press, a metal can and a charge amplifier could say whether rubber, latex and polyurethane remember too. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | sobarzo2025full, sobarzoreview |
+| Idea 70 · The encyclopedia that checks itself | If an entry is named ‘Partial sums of’ another, add up the other’s terms and compare. Of 1,500 such entries, nine did not match, and three of the nine cannot both be right. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | oeisdataself, consistencywiki |
+| Idea 71 · The open-row sweep | Fifteen earlier dossiers hold 1,222 claims; 498 are still open. About one open claim in eight could be tested on public data within an hour. Sweep those, one hour each. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | ownledgers, popper2025 |
+| Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
+| Idea 37 · The tide test | One fault fell into step with the tides before it broke. Check every other fault we have the data for. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | beauce2023, qtmpage, glasgow2025 |
+| Idea 34 · The eye as a detector | Can you see a single photon? Decades on, the answer is still disputed. Be the detector. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | tinsley2016, holmes2018, vdreep2023 |
+| Idea 65 · Can your brain feel north? A home replication of the human magnetic-sense brainwave result | A 2019 lab reported that human brainwaves drop when the Earth-strength field around the head is swung counter-clockwise, and not when it is swung clockwise. The mirror-image swing is a free control. Two coil pairs and a hobby brainwave recorder can look for it. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | wangmagneto2019full |
+
+## Consistency checks
+
+Results from `verification/verify_numbers.py` — the same checks the in-page console runs; CI reruns them on every commit.
+
+- [PASS] Consistency: at least one avenue in the landscape
+- [PASS] Consistency: every FORECAST has a dated signpost
+- [PASS] Consistency: all forecast probabilities lie in [0,100]
+- [PASS] Idea 1 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 2 total: upside 4 + novelty 2 + data speed 5 + solo fit 3 = 14 of 20
+- [PASS] Idea 2: 255 of 1196 epoch measurements flagged as outliers is about 21%
+- [PASS] Idea 3 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
+- [PASS] Idea 4 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20
+- [PASS] Idea 4: 30 minutes at $12 an hour is a $6 reward
+- [PASS] Idea 4: 100 participants at $6 reward plus $3 average bonus, with a 42.8% fee on both, cost about $1,285
+- [PASS] Idea 5 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 6 total: upside 4 + novelty 2 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 6: 263 of 316 flagged issues confirmed is about 83%
+- [PASS] Idea 6: 30 of 41 open problems advanced is about 73%
+- [PASS] Idea 7 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
+- [PASS] Idea 7 (rejected candidate): 500 configurations at $0.30 per task plus 100 shots at $0.01 cost $650
+- [PASS] Idea 8 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
+- [PASS] Idea 8: 85 of 88 critiques is 96.6 percent
+- [PASS] Idea 9 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20
+- [PASS] Idea 10 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 11 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 12 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20
+- [PASS] Idea 13 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
+- [PASS] Idea 14 total: upside 4 + novelty 2 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 15 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
+- [PASS] Idea 16 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
+- [PASS] Idea 17 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
+- [PASS] Idea 17: seven amplitudes and six relative phases make thirteen settings
+- [PASS] Idea 18 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
+- [PASS] Idea 18: a window of 1675 days in five-day steps is 335 steps
+- [PASS] Idea 18: April 2014 plus 10.63 years falls in late 2024
+- [PASS] Idea 18: from late 2024 to mid-December 2026 is roughly 150 five-day steps
+- [PASS] Idea 18: a 1675-day window opening in late 2024 closes in the middle of 2029
+- [PASS] Idea 19 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
+- [PASS] Idea 19: a measured 0.092 for the doubled angle is about 0.024 for the single angle
+- [PASS] Idea 19: 0.092 is about six times the 0.015 threshold
+- [PASS] Idea 19: the two conventions differ by a factor of about four at this angle
+- [PASS] Idea 20 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 20: about 3,000 of some 200,000 images discussed is 1.5 percent
+- [PASS] Idea 21 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
+- [PASS] Idea 21: five of fourteen listed issues is about 36 percent
+- [PASS] Idea 22 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 22: 1,278 of 2,716 programmes is about 47 percent
+- [PASS] Idea 22: 12.2 percent against 100 is about one in eight
+- [PASS] Idea 22: 965 replies from 1,278 programmes is about 75.5 percent
+- [PASS] Idea 23 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
+- [PASS] Idea 24 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 24: 209 of 5,384 proposals is about 4 percent
+- [PASS] Idea 25 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 25: 17 percent is about one in six
+- [PASS] Idea 26 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 26: 899 of 2,051 articles is about 43.8 percent
+- [PASS] Idea 26: 364 improved papers at 76.6 percent implies about 475 that started as incomplete
+- [PASS] Idea 27 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 27: 49 of 1,132 affected modules is about 4 percent
+- [PASS] Idea 28 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20
+- [PASS] Idea 29 total: upside 3 + novelty 3 + data speed 4 + solo fit 5 = 15 of 20
+- [PASS] Idea 30 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
+- [PASS] Idea 30: a lithium atom in full sunlight is expected to scatter about 15 photons a second at 670.8 nm, from the stated inputs
+- [PASS] Idea 30: a column of 5 million lithium atoms per square centimetre is expected to glow at about 75 rayleighs
+- [PASS] Idea 31 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 32 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20
+- [PASS] Idea 33 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
+- [PASS] Idea 34 total: upside 4 + novelty 2 + data speed 3 + solo fit 4 = 13 of 20
+- [PASS] Idea 34: one 500 nm photon carries about 4 × 10^-19 joules (value in units of 10^-19 J)
+- [PASS] Idea 34: 5,000 trials at one every three seconds take a little over four hours
+- [PASS] Idea 35 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 35: 55 of 63 simulated runs is about 87 percent
+- [PASS] Idea 35: 3 of 42 real runs is about 7 percent
+- [PASS] Idea 35: three models, three dials at four levels, ten repeats, two conditions and twelve tries make 8,640 model calls
+- [PASS] Idea 36 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20
+- [PASS] Idea 36: detecting an effect of a quarter of a standard deviation with 80 percent power needs about 251 readers per version
+- [PASS] Idea 36: 753 readers at eight minutes each and twelve dollars an hour cost about 1,200 dollars
+- [PASS] Idea 37 total: upside 4 + novelty 3 + data speed 4 + solo fit 3 = 14 of 20
+- [PASS] Idea 37: the lunar half-day tide beats against the solar half-day every 14.8 days
+- [PASS] Idea 37: 1.81 million earthquakes in ten years is about 500 a day
+- [PASS] Idea 38 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 39 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20
+- [PASS] Idea 39: 3.6 million flagged values out of 1.5 billion is 0.24 percent
+- [PASS] Idea 39: one percent of 3.6 million flagged values is 36,000
+- [PASS] Idea 39: two percent of 3.6 million flagged values is 72,000
+- [PASS] Idea 40 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 40: 4 dataset families, 3 hints, 4 arms and 30 runs make 1,440 runs per model
+- [PASS] Idea 40: 18 treated and 32 control hospitals make 50
+- [PASS] Idea 41 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 41: an antenna with gain 4 at 5 m wavelength has an effective area of about 8 square metres
+- [PASS] Idea 41: 1,000 Jy on 8 square metres gives an antenna temperature of about 2.9 K
+- [PASS] Idea 41: one sample of 300 kHz for 1 ms has a relative noise of about 0.058
+- [PASS] Idea 41: a 1,000 Jy pass over a 5,000 K system, 33 channels and 400 spectra, is about 1.1 standard deviations
+- [PASS] Idea 41: a 100 Jy average needs roughly 1,900 passes for five standard deviations
+- [PASS] Idea 42 total: upside 3 + novelty 3 + data speed 5 + solo fit 4 = 15 of 20
+- [PASS] Idea 42: 3 million receptions a day is about 35,000 times the 86 paths of 1979
+- [PASS] Idea 42: two launches a week is 104 a year
+- [PASS] Idea 43 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 43: 233,981 and 379,805 classified glitches make 613,786
+- [PASS] Idea 43: twenty facilities at about ten classes each make about 200 rows
+- [PASS] Idea 44 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 44: −25 dB is 25 dB above −50 dB
+- [PASS] Idea 44: at 50 km the centre of a 0.5 degree beam is about 580 m up, with standard bending
+- [PASS] Idea 44: and its lower edge, half a degree below, is about 150 m up
+- [PASS] Idea 45 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 45: animals in 322,653 of about 1.2 million image sets leaves roughly 73 percent empty
+- [PASS] Idea 45: three-quarters of 7 million images is about 5 million blanks
+- [PASS] Idea 45: 500 hand labels are 2.5 percent of 20,000 frames
+- [PASS] Idea 46 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 46: a change of 0.1 in optical depth at an air mass of 1.5 dims a star by about 0.16 magnitudes
+- [PASS] Idea 46: the software’s sea-level aerosol term of 0.120 times the default scale of 0.6 is 0.072 magnitudes per unit air mass
+- [PASS] Idea 46: 0.072 magnitudes per unit air mass is an optical depth of about 0.066
+- [PASS] Idea 46: one magnitude of dimming is an optical depth of about 0.92 along the line of sight
+- [PASS] Idea 46: 1,365 cameras against about five star photometers is 273 to one
+- [PASS] Idea 47 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 47: four-thirds of an Earth radius of 6,371 km is about 8,495 km
+- [PASS] Idea 47: a hand-checked sample of 200 pins a proportion to within about 7 percentage points at worst
+- [PASS] Idea 48 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 48: 8,168 of 8,908 species in the table have a light value, about 92 percent
+- [PASS] Idea 48: 300 species at up to 100 photos each is up to 30,000 photos
+- [PASS] Idea 48: three steps on the exposure scale are a factor of eight
+- [PASS] Idea 49 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
+- [PASS] Idea 49: at 9.6 percent a year the sky doubles in about eight years
+- [PASS] Idea 49: 9.6 percent a year held for 27 years is about a twelvefold brightening
+- [PASS] Idea 49: 7,650 of 42,539 site-nights is about 18 percent
+- [PASS] Idea 49: 25 of 48 totals is about 52 percent
+- [PASS] Idea 50 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 50: yearly average sky brightness from 21.287 to 21.906 is a span of about 0.6 magnitudes
+- [PASS] Idea 50: an upper bound of 0.053 per 100 flux units over a range of 68 to 240 units is about 0.09 magnitudes
+- [PASS] Idea 51 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
+- [PASS] Idea 51: 813 of 3,648 indexed datasets have at least 1,000 rows, about 22 percent
+- [PASS] Idea 51: one first look and two pre-specified analyses make three analyses in hours 49 to 51
+- [PASS] Idea 52 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
+- [PASS] Idea 52: 9.6 percent a year for ten years multiplies sky brightness by about 2.5
+- [PASS] Idea 52: 70,448 of 184,580 night periods, about 38 percent, have no usable viewing direction
+- [PASS] Idea 52: dark sites at 21.50 less bright sites at 20.25 is 1.25 magnitudes per square arcsecond
+- [PASS] Idea 53 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
+- [PASS] Idea 53: darkest group at 21.00 less brightest group at 20.45 is 0.55 magnitudes per square arcsecond
+- [PASS] Idea 53: at the darkest sites the atlas median 21.89 less the Moon-inferred 21.00 is 0.89
+- [PASS] Idea 53: across the three middle groups the Moon-inferred range is about half the atlas range
+- [PASS] Idea 54 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
+- [PASS] Idea 54: 24 ideas written by a language model plus 19 by experts make 43 executed ideas
+- [PASS] Idea 54: the model’s ideas fell from 5.38 to 3.41, about 2.0 points
+- [PASS] Idea 54: the experts’ ideas fell from 4.60 to 3.97, about 0.6 points
+- [PASS] Idea 55 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
+- [PASS] Idea 55: recorded gains of 2,906.5 rating points over measured progress of 849.9 is about 3.4
+- [PASS] Idea 55: gains-only recorded 2,272.9 over measured 849.9 is about 2.7
+- [PASS] Idea 55: 331 yardstick matches less 294 matched leaves 37 unmatched
+- [PASS] Idea 56 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 56: 61 of 146 contributors, about 42 percent, have exactly one accepted gain
+- [PASS] Idea 56: the largest gain sits at 0.485, which is 0.015 short of the 0.5 chance gives
+- [PASS] Idea 57 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
+- [PASS] Idea 57: 21,218 failures in 175,200 zone-shots is about 12 percent
+- [PASS] Idea 57: a ratio of at most 1.003 with about 4.5 zones leaves an average pairwise correlation of roughly one in a thousand
+- [PASS] Idea 57: fifteen files less three unreadable leaves twelve
+- [PASS] Idea 58 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 58: 500.2 rating points predicted over 393.7 measured is a ratio of about 1.27
+- [PASS] Idea 58: a loss of 0.082 per simplification over 820 simplifications would be about 67 rating points
+- [PASS] Idea 58: 1,019 gains plus 899 simplifications make 1,918 changes with a long test
+- [PASS] Idea 59 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20
+- [PASS] Idea 59: a ten-minute experiment gives about 144 slots in a day
+- [PASS] Idea 59: 600 test episodes in 12 categories is 50 in each
+- [PASS] Idea 60 total: upside 3 + novelty 3 + data speed 4 + solo fit 5 = 15 of 20
+- [PASS] Idea 60: a rating every 15 minutes for eight hours is 32 ratings
+- [PASS] Idea 60: one reading a minute for 24 hours on ten fragrances is 14,400 readings
+- [PASS] Idea 61 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 61: 96 refuted of 424 recorded outcomes is 22.6 percent
+- [PASS] Idea 61: 122 outcomes dated 2026 against 33 dated 2025 is a ratio of 3.7
+- [PASS] Idea 61: 424 outcome lines of 6,392 conjecture lines is 6.6 percent
+- [PASS] Idea 61: refuted share in comments, 87 of 289, is 30.1 percent
+- [PASS] Idea 61: refuted share in formulas, 7 of 131, is 5.3 percent
+- [PASS] Idea 61: 147 of 492 conjectures settled is about 30 percent
+- [PASS] Idea 62 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 62: Laplace’s rule after 20 agreements is 1 in 22, 4.5 percent
+- [PASS] Idea 62: a pair break rate of 0.208 at 20 terms is 4.6 times the rule
+- [PASS] Idea 62: a group break rate of 0.0962 at 20 terms is 2.1 times the rule
+- [PASS] Idea 62: 4,792 of 1,208,639 pairs still agreeing at 40 terms is 0.4 percent
+- [PASS] Idea 62: the rule’s survival from 10 to 40 terms, 11 in 41, is 27 percent
+- [PASS] Idea 62: late break rate over early break rate, 0.0647 over 0.3976, is 0.16
+- [PASS] Idea 63 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20
+- [PASS] Idea 63: 45 kilopascals on one square centimetre is 4.5 newtons
+- [PASS] Idea 63: 4.5 newtons is the weight of about 0.46 kilograms
+- [PASS] Idea 63: four touched squares against four untouched is 16 pairings
+- [PASS] Idea 63: 13 or more of 16 by chance is 697 in 65,536, about 1 in 94
+- [PASS] Idea 64 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20
+- [PASS] Idea 64: 587 of 1,272 articles with a reply is 46 percent
+- [PASS] Idea 64: 1,279 marker sentences in 1,400 articles scale to about 18,084 in 19,795
+- [PASS] Idea 64: 14 in 30 of those is about 8,439
+- [PASS] Idea 64: 4 in 30 of those is about 2,411
+- [PASS] Idea 64: 50 of 66 articles in 2026 is 76 percent
+- [PASS] Idea 65 total: upside 4 + novelty 3 + data speed 3 + solo fit 3 = 13 of 20
+- [PASS] Idea 65: coils of half a metre radius with 20 turns and half an ampere give about 18 microtesla
+- [PASS] Idea 65: a quarter-turn swing of a 25 microtesla field needs about 17.7 microtesla sideways
+- [PASS] Idea 65: eight runs of 100 trials is 800 trials
+- [PASS] Idea 66 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20
+- [PASS] Idea 66: four states, two settings and two outcomes give 16 observable frequencies
+- [PASS] Idea 66: eight states, two settings and four outcomes give 64 observable frequencies
+- [PASS] Idea 67 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20
+- [PASS] Idea 67: 30.0 million megawatt-hours over a year of 8,760 hours is about 3,425 megawatts
+- [PASS] Idea 67: a summer peak of 23,905 megawatts that is 23 percent above 2019 has risen by about 4,470 megawatts
+- [PASS] Idea 67: a winter peak of 25,413 megawatts that is 45 percent above has risen by about 7,887 megawatts
+- [PASS] Idea 68 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20
+- [PASS] Idea 68: ten photons in 20 modes give 20,030,010 detection patterns
+- [PASS] Idea 68: 49/64 is 0.766
+- [PASS] Idea 68: 25/32 is 0.781
+- [PASS] Idea 68: 7/12 is 0.583 and 5/9 is 0.556, a gap of 0.028
+- [PASS] Idea 69 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
+- [PASS] Idea 69: the 2021 to 2024 yearly mean of extension notes is 2,651
+- [PASS] Idea 69: 5,173 notes in 2026 is 1.95 times that mean
+- [PASS] Idea 69: for hard entries, 2,722 against a mean of 1,148 is 2.37 times
+- [PASS] Idea 69: 462 signers against a mean of 168 is 2.75 times
+- [PASS] Idea 69: 321 newcomers of 462 signers is 69 percent
+- [PASS] Idea 69: 1,144 notes by newcomers of 5,173 is 22 percent
+- [PASS] Idea 69: 16,127 signed comments and formulas in 2026 is 1.69 times their 2021 to 2024 mean of 9,565
+- [PASS] Idea 69: 878 signers of comments and formulas in 2026 is 1.85 times their mean of 475
+- [PASS] Idea 70 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
+- [PASS] Idea 70: 1,359 matches of 1,500 testable entries is 90.6 percent
+- [PASS] Idea 70: 1,359 plus 132 of 1,500 is 99.4 percent
+- [PASS] Idea 70: 1,359 + 132 + 9 is 1,500
+- [PASS] Idea 71 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
+- [PASS] Idea 71: 498 open rows of 1,222 is 40.8 percent
+- [PASS] Idea 71: 219 open rows of 288 in one dossier is 76 percent
+- [PASS] Idea 71: 4 in 30 of 498 open rows is about 66
+- [PASS] Idea 72 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 72: 18.1 percent is about four times the 4.55 percent a normal distribution gives
+- [PASS] Idea 72: 143 of 527 properties moved, 27.1 percent
+- [PASS] Idea 72: 75 of 215 is 34.9 percent
+- [PASS] Idea 72: 68 of 312 is 21.8 percent
+- [PASS] Idea 72: the ratio of those two shares is 1.60
+- [PASS] Idea 72: single-technique ratio, 9 of 45 against 123 of 443, is 0.72
+- [PASS] Idea 73 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 73: 122 of 958 limits is 12.7 percent
+- [PASS] Idea 73: 56 of 463 is 12.1 percent
+- [PASS] Idea 73: 80 of 958 is 8.4 percent
+- [PASS] Idea 73: 78 of 222 is 35.1 percent
+- [PASS] Idea 73: 65 of 847 is 7.7 percent
+- [PASS] Idea 73: 51 of 431 is 11.8 percent
+- [PASS] Idea 73: 26 of 847 is 3.1 percent
+- [PASS] Idea 73: 21 of 431 is 4.9 percent
+
+**TOTAL: 235 checks · 235 pass · 0 fail** — All checks pass — the survey is internally consistent.
+
 ## References
+
+- **engine commit log** — The developers of an open-source chess engine (repository, read 19 December 2026). The commit history of the engine: 7,297 commits on the main line since 2008. Accepted changes to playing strength carry in their messages the results of the tests they passed: the stopping statistic, its bounds, and the wins, losses and draws, usually for a short and a long time control. Parsed by the AI drafter from the messages; no source file was read. *official-stockfish/Stockfish, GitHub, commit a7af0dc*
+
+- **engine regression tests** — The developers of an open-source chess engine (wiki page, read 19 December 2026). A table of progression and regression tests: the development version against the last release, one thread, 60 seconds plus 0.6 per move, 60,000 games since late 2019 and 20,000 to 40,000 before, with the rating difference and its error for each date and the title of the commit tested. The page also lists the opening books used over the years. *official-stockfish/Stockfish wiki, ‘Progression / Regression Tests’ (Regression-Tests.md), GitHub*
+
+- **winner’s curse in loops ’26** — Hu and Tang (2026). Treats the keep-if-better step of self-improving language-model systems as selection under measurement noise. In a preregistered study the final score on the selection set exceeded held-out accuracy by 13 to 20 points with 16 selection items and by 1 to 5 with 256. Seen only as a search-engine excerpt. *‘The Winner’s Curse in LLM Self-Improvement Loops: Selection Noise, Lock-in, and Acceptance Rules’, arXiv:2610.09239*
+
+- **PDG database ’26** — Particle Data Group, 2026 edition (package fetched 20 December 2026). The database file shipped inside the group’s own Python package: every listed measurement of each particle property with its value, error bars, reference year, technique code and whether today’s average uses it. The drafter’s script read 26,478 measurements with error bars in 8,932 properties. Read by a script; no person opened it. *Python package pdg, version 2026.0, from the Python Package Index; file pdg.sqlite; licence CC BY 4.0; pdg.lbl.gov/api*
+
+- **Not Normal ’16** — Not Normal: the uncertainties of scientific measurements (preprint, 2016). A study of about 41,000 measurements of 3,200 quantities from medicine, nuclear and particle physics and interlaboratory comparisons. It compares every pair of measurements of the same quantity and finds the error-normalised differences consistent with heavy-tailed Student-t distributions, often almost Cauchy, far from normal. In the part read, it compares pairs, not new measurements against earlier averages, and does not rank which quantities will shift. *arXiv:1612.00778*
+
+- **idea reviews repo** — The authors of two studies of research ideas written by a language model and by experts (repository, read 19 December 2026). The released reviews of both studies: 337 expert reviews of 147 ideas before execution, with scores for novelty, feasibility, expected effectiveness, excitement and overall, and 181 reviews of the 43 ideas that were carried out, with reviewer names removed. The repository also holds the authors’ own scripts, one of which correlates scores before and after execution. Counted by the AI drafter from the files. *NoviScl/AI-Researcher, folders reviews_ideation and reviews_execution, GitHub, commit e5dd05a*
+
+- **Si ’25 execution** — Si, Hashimoto and Yang (2025). An execution study: 43 expert researchers each carried out one randomly assigned idea, written either by experts or by a language model, and the projects were reviewed blind. Comparing scores before and after execution, the model’s ideas decreased significantly more on novelty, excitement, effectiveness and overall. Its contents list includes an appendix on the correlation between ideation and execution scores. Seen only as search-engine excerpts. *‘The Ideation-Execution Gap: Execution Outcomes of LLM-Generated versus Human Research Ideas’, arXiv:2506.20803*
+
+- **Si ’24 ideation** — Si, Yang and Hashimoto (2024). A blind study with 104 researchers in language technology: 49 wrote research ideas and 79 reviewed ideas written by experts and by a language-model agent. Reviewers rated the model’s ideas as more novel; they scored slightly lower on feasibility, a gap the paper does not call conclusive. *‘Can LLMs Generate Novel Research Ideas? A Large-Scale Human Study with 100+ NLP Researchers’, arXiv:2409.04109*
+
+- **sequence data repository, extension notes** — The OEIS data repository (commit of 19 December 2026). The public repository of the encyclopedia’s entries, one text file per sequence, including signed, dated notes that record when new terms were added and by whom. All 402,964 files were read by the drafter’s script, which found 64,393 such notes. Read by a script; no person opened it. *oeis/oeisdata, GitHub, commit 8946454, all of seq/, lines of type E*
+
+- **encyclopedia’s AI rule** — The OEIS wiki (page undated). A page titled ‘Use of AI for OEIS Submissions is Forbidden’: the use of text-generating AI programs such as large language models in creating submissions is forbidden, as are bulk or serial submissions generated by an automated process. The site’s own rule. Seen only as a search-engine excerpt. *oeis.org/wiki, ‘Use of AI for OEIS Submissions is Forbidden’*
+
+- **OEIS Open ’26** — Adamczewski (2026). A benchmark of 492 open conjectures about integer sequences from the OEIS, formalised in Lean by an earlier team; a model must prove a conjecture or its negation. With a cap of 50 dollars per attempt and minimal tools, the best model settled 147 of 492, about 30 percent; on a random subset of 100 with a cap of 200 dollars the best reached about 44 percent. Access to 476,000 arXiv papers and a more elaborate agent loop did not help. The author says the conjectures are of uncertain significance: one contributor proposed 37 percent of them and 47 percent of the sequences have no links or references. *‘OEIS Open: How many conjectures can language models turn into theorems?’, arXiv:2608.11941 (2026)*
+
+- **sequence data repository** — The OEIS data repository (commit of 19 December 2026). The public repository of the encyclopedia’s entries, one text file per sequence, with comments, formulas and signed, dated notes. Every fourth directory was read by the drafter’s script: 100,921 sequences, of which 97,921 form the test set. Read by a script; no person opened it. *oeis/oeisdata, GitHub, commit 8946454*
+
+- **maker’s spec data** — A maker of trapped-ion quantum computers (repository, read 19 December 2026). The data referenced in the maker’s product data sheets for its machines: for each machine and date, files for single- and two-qubit randomized benchmarking, memory, state preparation and measurement, and crosstalk, each with the circuits, the expected outputs, the survival counts and the raw outcome of every shot. A seller’s own data. Parsed by the AI drafter. *CQCL/quantinuum-hardware-specifications, GitHub, commit 59e68bb*
+
+- **QCCD paper ’20** — Authors not captured (2020). The paper demonstrating the trapped-ion architecture with several gate zones. It runs randomized benchmarking in two zones separately and simultaneously, and reports that simultaneous two-qubit benchmarking strongly indicates that addressability and correlation errors are minimal, while noting that the method does not capture all possible crosstalk. Seen only as a search-engine excerpt. *‘Demonstration of the trapped-ion quantum-CCD computer architecture’, arXiv:2003.01293*
+
+- **bio-creep simulation ’15** — Odem-Davis and Fleming (2015). A simulation study of serial non-inferiority trials: an experimental treatment is accepted by ruling out a defined loss against an active control, and serial use may lead to approved therapies with meaningfully reduced benefit, called bio-creep; the risk may be great even when the standard’s effect is constant across trials. Seen only as a search-engine excerpt. *‘A simulation study evaluating bio-creep risk in serial non-inferiority clinical trials for preservation of effect’, PubMed Central PMC4454354*
+
+- **Sinatra ’16** — Sinatra, Wang, Deville, Song and Barabási (2016). Finds that impact, measured by citations, is distributed randomly within a scientist’s sequence of publications: the highest-impact work can be anywhere in the sequence with the same probability. A model with one stable quality factor per scientist times a random potential per project then predicts career impact. Seen only as search-engine excerpts of the paper and its press coverage. *‘Quantifying the evolution of individual scientific impact’, Science 354, aaf5239 (2016), doi:10.1126/science.aaf5239*
+
+- **IMO star-count tables** — An international organisation of meteor observers (document undated). Instructions and tables for finding the limiting magnitude. Observers count the stars inside set fields and convert the count with a table, at the start of a watch and every 30 to 45 minutes, using at least two fields above 40 degrees elevation. The document says the value is specific to each observer and tells each person to record only their own. It does not mention the Moon. *International Meteor Organization, ‘Determination of the limiting magnitude’, file LM_Tables.pdf*
+
+- **moonlight model code** — Developers of an open simulator for a spectrograph survey (repository, read 19 December 2026). A function that codes the 1991 model of scattered moonlight by Krisciunas and Schaefer: the brightness the Moon adds to a patch of sky, from the Moon’s phase, its height, the height of the patch, the angle between them and the atmospheric extinction. The AI drafter read the function and used the same formula. *desihub/specsim, file specsim/atmosphere.py, function krisciunas_schaefer, GitHub*
+
+- **MetFns tables** — The author of an R package for visual meteor data (2014 and 2018). Version 1.0 of the package ships yearly rate tables from the Visual Meteor Database for 27 years between 1984 and 2011, with 2003 absent; each row has an observer code, a site code, a date, a limiting magnitude and meteor counts. Version 3.2.2 ships one table for 2015. The tables were loaded and analysed once by the AI drafter. *MetFns, ‘Analysis of Visual Meteor Data’, GitHub mirror cran/MetFns, tags 1.0 (27 September 2014) and 3.2.2 (13 October 2018)*
+
+- **Pisot sequences ’16** — Ekhad, Sloane and Zeilberger (2016). A decision method, with software, that searches for a linear recurrence for a Pisot sequence and then proves or disproves that it holds for all terms. It credits Guy’s strong law of small numbers, records a recurrence that holds from term 4 to term 15,888 and fails at 15,889, and cites a pair of sequences that agree for more than 777 trillion terms. By the automated reader’s account it gives no statistics on how often or how late look-alike sequences part. *‘Automated Proofs (or Disproofs) of Linear Recurrences Satisfied by Pisot Sequences’ (2016), author’s copy at neilsloane.com/doc/pisot.pdf, read from a web archive*
+
+- **sequence data repository, all files** — The OEIS data repository (commit of 19 December 2026). The public repository of the encyclopedia’s entries, one text file per sequence, with its displayed terms. Every file was read by the drafter’s script: 402,964 files, of which 335,709 entries form the test fold. Read by a script; no person opened it. *oeis/oeisdata, GitHub, commit 8946454, all of seq/*
+
+- **LHC limits meta-analysis ’26** — Sahin and Özcan (2026). A test of whether the expected-limit bands on exclusion plots from searches at the Large Hadron Collider are calibrated: 55 publications from 2020 to 2025 with nearly 400 plots. One experiment agrees with the nominal coverage; the other’s observed limits fall inside the bands more often than stated. It does not compare limits with later measurements of the same quantity. *‘An Updated Meta-Analysis of LHC Exotic Physics Results’, arXiv:2611.24065*
+
+- **sequence data repository, names and terms** — The OEIS data repository (commit of 19 December 2026). The public repository of the encyclopedia’s entries, one text file per sequence, with each entry’s name and displayed terms. All files were read by the drafter’s script, which found 1,509 entries, outside three development directories, whose whole name is ‘Partial sums of’ or ‘First differences of’ another entry. Read by a script; no person opened it. *oeis/oeisdata, GitHub, commit 8946454, all of seq/, names and displayed terms*
+
+- **editor’s consistency page** — An OEIS editor’s wiki page (undated). A list of database searches that suggest changes of some sort, such as misspellings and missing keywords, with a section on semi-automated tests run on a copy of the database. A page on the site’s own wiki. Seen only as a search-engine excerpt. *oeis.org/wiki, a user page titled ‘Consistency’*
+
+- **journal article repository** — The eLife article repository (commit of 18 December 2026). The public repository of the journal’s articles, one file per article version, with decision letters, referee reports and author replies marked as separate parts. It lists 19,795 articles; 1,500 drawn at random were read by the drafter’s script. Read by a script; no person opened it. *elifesciences/elife-article-xml, GitHub, commit bd45458*
+
+- **author promises ’26** — Chen and Gurevych (2026). An audit of the promises authors make to reviewers at two computing conferences: 84,739 promises in 7,192 papers at one and 4,320 in 1,050 at the other. About 24 and 27 percent were not kept; missing experiments or comparisons were the largest group of unkept promises. A language-model pipeline found and checked them. By the automated reader’s account the paper tracks only what authors promised: it does not analyse requests they declined or treat reviews as a source of open questions. *‘Commitment Checklist: Auditing Author Commitments in Peer Review’, arXiv:2603.00003 (2026)*
+
+- **Lorenz atlas** — The author of a public light pollution atlas (pages and data read 19 December 2026). A world atlas of artificial night-sky brightness at the zenith, described by its author as a re-calculation of an earlier atlas with recent satellite data: not based on direct measurements, but estimated with a model of light transfer, extinction and scattering from satellite images of ground lights, at a resolution of 1/120 degree. Data tiles for 2016 to 2025 sit in the author’s repository; the AI drafter decoded the 2016 tiles with the formula in the page’s own code. *D. Lorenz, Light Pollution Atlas, GitHub repository djlorenz/djlorenz.github.io, commit afb94a2*
+
+- **Kyba ’13** — Kyba, Wagner, Kuechly and colleagues (2013). Tests naked-eye citizen reports of star visibility from 2009 to 2012 against a satellite map and the 2001 world atlas. A single report has a standard deviation of 1.2 magnitudes; the atlas overestimates sky brightness in the very centre of large cities, and observed skies were somewhat darker than it predicted. Reports were limited to times when the Moon had set. *‘Citizen Science Provides Valuable Data for Monitoring Global Night Sky Luminance’, Scientific Reports 3, 1835 (2013), doi:10.1038/srep01835*
+
+- **Krisciunas ’97** — Krisciunas (1997). Night-sky brightness measured at Mauna Kea from September 1985 to August 1996, spread over a whole sunspot cycle. Yearly averages in the visual band ranged from 21.287 to 21.906 magnitudes per square arcsecond, and after correction to the zenith the airglow component varied by a factor of about 4.5 over the cycle. *‘Optical Night-Sky Brightness at Mauna Kea over the Course of a Complete Sunspot Cycle’, arXiv:astro-ph/9706111*
+
+- **IMO observing page** — An international organisation of meteor observers (page undated). Instructions for visual meteor observers. An observer must record the limiting magnitude and any change to it, defined as the faintest star near the zenith visible to the naked eye and found by counting stars in predefined fields, at the start of a watch and every 30 to 45 minutes. The page calls it a quantity specific to the observer and says other observers at the same site will often get different values. *International Meteor Organization, ‘The Observation’, visual observation of major showers*
+
+- **GFZ press ’23** — A research centre’s press office (January 2023). A news item on a 2023 study in Science. It reports 51,351 naked-eye observations from 19,262 locations between 2011 and 2022, a rise in sky brightness of about 9.6 percent a year overall, 6.5 percent in Europe and 10.4 percent in North America, and satellite measurements at the same locations falling by 0.3 and 0.8 percent a year. Most participants were in North America and Europe. *GFZ German Research Centre for Geosciences, news item on ‘Citizen scientists report global rapid reductions in the visibility of stars from 2011 to 2022’, Science (2023), doi:10.1126/science.abq7781*
+
+- **the earlier dossiers’ ledgers** — Fifteen public dossier repositories by the same author (fetched 20 December 2026). The claim ledgers of the author’s earlier dossiers, one file per repository, each row carrying a claim, a type and a status. The drafter’s script read 1,222 rows with a status and counted 498 as open. Read by a script; no person opened them for this count. *github.com/m4gr4th34, fifteen dossier repositories, file claim_ledger.csv in each, latest commits on 20 December 2026*
+
+- **POPPER ’25** — Huang, Jin, Li, Li, Candès and Leskovec (2025). An agentic framework that validates free-form hypotheses by designing and running a sequence of falsification experiments with control of the false-positive rate, demonstrated in six domains. Seen only as search-engine excerpts. *‘Automated Hypothesis Validation with Agentic Sequential Falsifications’, arXiv:2502.09858*
+
+- **AutoDiscovery ’25** — Agarwal, Majumder, Adamson, Chakravorty, Gavireddy, Parashar and colleagues (2025). A system for open-ended discovery that is given a collection of datasets and no research question, and chooses what to explore by how much a result shifts a language model’s beliefs. It was evaluated on 21 real-world datasets, all drawn from existing benchmarks; the agent does not find its own data. *‘AutoDiscovery: Open-ended Scientific Discovery via Bayesian Surprise’, arXiv:2507.00310*
+
+- **Rdatasets index** — The maintainer of a public collection of datasets from R packages (2026). An index file listing 3,648 datasets from 104 R packages, with rows and columns for each: 813 have at least 1,000 rows, 187 at least 10,000 and 24 at least 100,000; the median is 150 rows. The package holding the meteor observers’ tables is not listed. The file was loaded and counted once by the AI drafter. *Rdatasets, file datasets.csv, GitHub repository vincentarelbundock/Rdatasets, commit 1dcc2bf (read 19 December 2026)*
+
+- **Olivo ’18** — Olivo and Grosshans (2018). A study of how well extra photons can help a linear-optical Bell measurement. It proves an upper bound for one class of interferometers and reports a numerical optimiser started from random unitaries: 1/2 with no extra photons, 5/8 with two single photons, 3/4 with four, still 3/4 with six after more than 10,000 runs, and 5/9 for one three-photon helper state where a hand-built scheme gives 7/12. It notes a known construction giving 25/32 with twelve single photons, says eight single photons (predicted 49/64) were computationally out of reach, and says its figure of merit is not reliably aligned with the true success probability. *‘Investigating the optimality of ancilla-assisted linear optical Bell measurements’, arXiv:1806.01243 (2018)*
 
 - **Arlt ’25** — Arlt, Gu and Krenn (2025). Describes AI-Mandel, an LLM agent that forms quantum-physics ideas from the literature and turns them into experiment designs with a domain-specific design tool. Its abstract reports ideas and follow-up papers but no laboratory run, which is the gap this idea aims at. *‘Towards autonomous quantum physics research using LLM agents with access to intelligent tools’, arXiv:2511.11752, submitted 13 Nov 2025 (preprint)*
 
@@ -1370,46 +1530,6 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 
 - **photo-site forum ’22** — Users of a nature-photo site’s community forum (June 2022). A forum thread. A user reports that a downloaded photo has no exposure metadata while the photo’s information page shows it, and asks for it through the programming interface. Replies say reading the photo page is the only practical route for regular users and that adding it to the interface is unlikely. *iNaturalist Community Forum, ‘Can I, through the API, readout the stripped EXIF information of Photos?’, 25 June 2022*
 
-- **IMO observing page** — An international organisation of meteor observers (page undated). Instructions for visual meteor observers. An observer must record the limiting magnitude and any change to it, defined as the faintest star near the zenith visible to the naked eye and found by counting stars in predefined fields, at the start of a watch and every 30 to 45 minutes. The page calls it a quantity specific to the observer and says other observers at the same site will often get different values. *International Meteor Organization, ‘The Observation’, visual observation of major showers*
-
-- **GFZ press ’23** — A research centre’s press office (January 2023). A news item on a 2023 study in Science. It reports 51,351 naked-eye observations from 19,262 locations between 2011 and 2022, a rise in sky brightness of about 9.6 percent a year overall, 6.5 percent in Europe and 10.4 percent in North America, and satellite measurements at the same locations falling by 0.3 and 0.8 percent a year. Most participants were in North America and Europe. *GFZ German Research Centre for Geosciences, news item on ‘Citizen scientists report global rapid reductions in the visibility of stars from 2011 to 2022’, Science (2023), doi:10.1126/science.abq7781*
-
-- **MetFns tables** — The author of an R package for visual meteor data (2014 and 2018). Version 1.0 of the package ships yearly rate tables from the Visual Meteor Database for 27 years between 1984 and 2011, with 2003 absent; each row has an observer code, a site code, a date, a limiting magnitude and meteor counts. Version 3.2.2 ships one table for 2015. The tables were loaded and analysed once by the AI drafter. *MetFns, ‘Analysis of Visual Meteor Data’, GitHub mirror cran/MetFns, tags 1.0 (27 September 2014) and 3.2.2 (13 October 2018)*
-
-- **Krisciunas ’97** — Krisciunas (1997). Night-sky brightness measured at Mauna Kea from September 1985 to August 1996, spread over a whole sunspot cycle. Yearly averages in the visual band ranged from 21.287 to 21.906 magnitudes per square arcsecond, and after correction to the zenith the airglow component varied by a factor of about 4.5 over the cycle. *‘Optical Night-Sky Brightness at Mauna Kea over the Course of a Complete Sunspot Cycle’, arXiv:astro-ph/9706111*
-
-- **AutoDiscovery ’25** — Agarwal, Majumder, Adamson, Chakravorty, Gavireddy, Parashar and colleagues (2025). A system for open-ended discovery that is given a collection of datasets and no research question, and chooses what to explore by how much a result shifts a language model’s beliefs. It was evaluated on 21 real-world datasets, all drawn from existing benchmarks; the agent does not find its own data. *‘AutoDiscovery: Open-ended Scientific Discovery via Bayesian Surprise’, arXiv:2507.00310*
-
-- **Rdatasets index** — The maintainer of a public collection of datasets from R packages (2026). An index file listing 3,648 datasets from 104 R packages, with rows and columns for each: 813 have at least 1,000 rows, 187 at least 10,000 and 24 at least 100,000; the median is 150 rows. The package holding the meteor observers’ tables is not listed. The file was loaded and counted once by the AI drafter. *Rdatasets, file datasets.csv, GitHub repository vincentarelbundock/Rdatasets, commit 1dcc2bf (read 19 December 2026)*
-
-- **IMO star-count tables** — An international organisation of meteor observers (document undated). Instructions and tables for finding the limiting magnitude. Observers count the stars inside set fields and convert the count with a table, at the start of a watch and every 30 to 45 minutes, using at least two fields above 40 degrees elevation. The document says the value is specific to each observer and tells each person to record only their own. It does not mention the Moon. *International Meteor Organization, ‘Determination of the limiting magnitude’, file LM_Tables.pdf*
-
-- **moonlight model code** — Developers of an open simulator for a spectrograph survey (repository, read 19 December 2026). A function that codes the 1991 model of scattered moonlight by Krisciunas and Schaefer: the brightness the Moon adds to a patch of sky, from the Moon’s phase, its height, the height of the patch, the angle between them and the atmospheric extinction. The AI drafter read the function and used the same formula. *desihub/specsim, file specsim/atmosphere.py, function krisciunas_schaefer, GitHub*
-
-- **Lorenz atlas** — The author of a public light pollution atlas (pages and data read 19 December 2026). A world atlas of artificial night-sky brightness at the zenith, described by its author as a re-calculation of an earlier atlas with recent satellite data: not based on direct measurements, but estimated with a model of light transfer, extinction and scattering from satellite images of ground lights, at a resolution of 1/120 degree. Data tiles for 2016 to 2025 sit in the author’s repository; the AI drafter decoded the 2016 tiles with the formula in the page’s own code. *D. Lorenz, Light Pollution Atlas, GitHub repository djlorenz/djlorenz.github.io, commit afb94a2*
-
-- **Kyba ’13** — Kyba, Wagner, Kuechly and colleagues (2013). Tests naked-eye citizen reports of star visibility from 2009 to 2012 against a satellite map and the 2001 world atlas. A single report has a standard deviation of 1.2 magnitudes; the atlas overestimates sky brightness in the very centre of large cities, and observed skies were somewhat darker than it predicted. Reports were limited to times when the Moon had set. *‘Citizen Science Provides Valuable Data for Monitoring Global Night Sky Luminance’, Scientific Reports 3, 1835 (2013), doi:10.1038/srep01835*
-
-- **idea reviews repo** — The authors of two studies of research ideas written by a language model and by experts (repository, read 19 December 2026). The released reviews of both studies: 337 expert reviews of 147 ideas before execution, with scores for novelty, feasibility, expected effectiveness, excitement and overall, and 181 reviews of the 43 ideas that were carried out, with reviewer names removed. The repository also holds the authors’ own scripts, one of which correlates scores before and after execution. Counted by the AI drafter from the files. *NoviScl/AI-Researcher, folders reviews_ideation and reviews_execution, GitHub, commit e5dd05a*
-
-- **Si ’25 execution** — Si, Hashimoto and Yang (2025). An execution study: 43 expert researchers each carried out one randomly assigned idea, written either by experts or by a language model, and the projects were reviewed blind. Comparing scores before and after execution, the model’s ideas decreased significantly more on novelty, excitement, effectiveness and overall. Its contents list includes an appendix on the correlation between ideation and execution scores. Seen only as search-engine excerpts. *‘The Ideation-Execution Gap: Execution Outcomes of LLM-Generated versus Human Research Ideas’, arXiv:2506.20803*
-
-- **Si ’24 ideation** — Si, Yang and Hashimoto (2024). A blind study with 104 researchers in language technology: 49 wrote research ideas and 79 reviewed ideas written by experts and by a language-model agent. Reviewers rated the model’s ideas as more novel; they scored slightly lower on feasibility, a gap the paper does not call conclusive. *‘Can LLMs Generate Novel Research Ideas? A Large-Scale Human Study with 100+ NLP Researchers’, arXiv:2409.04109*
-
-- **engine commit log** — The developers of an open-source chess engine (repository, read 19 December 2026). The commit history of the engine: 7,297 commits on the main line since 2008. Accepted changes to playing strength carry in their messages the results of the tests they passed: the stopping statistic, its bounds, and the wins, losses and draws, usually for a short and a long time control. Parsed by the AI drafter from the messages; no source file was read. *official-stockfish/Stockfish, GitHub, commit a7af0dc*
-
-- **engine regression tests** — The developers of an open-source chess engine (wiki page, read 19 December 2026). A table of progression and regression tests: the development version against the last release, one thread, 60 seconds plus 0.6 per move, 60,000 games since late 2019 and 20,000 to 40,000 before, with the rating difference and its error for each date and the title of the commit tested. The page also lists the opening books used over the years. *official-stockfish/Stockfish wiki, ‘Progression / Regression Tests’ (Regression-Tests.md), GitHub*
-
-- **winner’s curse in loops ’26** — Hu and Tang (2026). Treats the keep-if-better step of self-improving language-model systems as selection under measurement noise. In a preregistered study the final score on the selection set exceeded held-out accuracy by 13 to 20 points with 16 selection items and by 1 to 5 with 256. Seen only as a search-engine excerpt. *‘The Winner’s Curse in LLM Self-Improvement Loops: Selection Noise, Lock-in, and Acceptance Rules’, arXiv:2610.09239*
-
-- **Sinatra ’16** — Sinatra, Wang, Deville, Song and Barabási (2016). Finds that impact, measured by citations, is distributed randomly within a scientist’s sequence of publications: the highest-impact work can be anywhere in the sequence with the same probability. A model with one stable quality factor per scientist times a random potential per project then predicts career impact. Seen only as search-engine excerpts of the paper and its press coverage. *‘Quantifying the evolution of individual scientific impact’, Science 354, aaf5239 (2016), doi:10.1126/science.aaf5239*
-
-- **maker’s spec data** — A maker of trapped-ion quantum computers (repository, read 19 December 2026). The data referenced in the maker’s product data sheets for its machines: for each machine and date, files for single- and two-qubit randomized benchmarking, memory, state preparation and measurement, and crosstalk, each with the circuits, the expected outputs, the survival counts and the raw outcome of every shot. A seller’s own data. Parsed by the AI drafter. *CQCL/quantinuum-hardware-specifications, GitHub, commit 59e68bb*
-
-- **QCCD paper ’20** — Authors not captured (2020). The paper demonstrating the trapped-ion architecture with several gate zones. It runs randomized benchmarking in two zones separately and simultaneously, and reports that simultaneous two-qubit benchmarking strongly indicates that addressability and correlation errors are minimal, while noting that the method does not capture all possible crosstalk. Seen only as a search-engine excerpt. *‘Demonstration of the trapped-ion quantum-CCD computer architecture’, arXiv:2003.01293*
-
-- **bio-creep simulation ’15** — Odem-Davis and Fleming (2015). A simulation study of serial non-inferiority trials: an experimental treatment is accepted by ruling out a defined loss against an active control, and serial use may lead to approved therapies with meaningfully reduced benefit, called bio-creep; the risk may be great even when the standard’s effect is constant across trials. Seen only as a search-engine excerpt. *‘A simulation study evaluating bio-creep risk in serial non-inferiority clinical trials for preservation of effect’, PubMed Central PMC4454354*
-
 - **SimuHome ’26** — Seo, Yang, Pyo, Kim, Lee and Jo (2026). A smart-home simulator built on an industry device standard: agents control devices through its interface and see how the actions change temperature, humidity and other variables over time. Its benchmark has 600 episodes in 12 categories. Evaluation runs entirely in the simulator; no test in a real home is reported. *‘SimuHome: A Temporal- and Environment-Aware Benchmark for Smart Home LLM Agents’, arXiv:2509.24282*
 
 - **Claude-Light ’25** — Kitchin (2025). Describes a small, remotely accessible instrument for practising laboratory automation: a three-colour light whose levels are set over the web and a photometer that returns ten channels. It is meant for learning scripting, design of experiments and optimisation on a real device with real noise before moving to larger self-driving laboratories. *‘The Evolving Role of Programming and LLMs in the Development of Self-Driving Laboratories’, arXiv:2504.13870*
@@ -1418,44 +1538,12 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 
 - **perfume seller’s blog** — A perfume seller (blog, undated). A blog article on why people stop smelling their own perfume. It cites a 1970 laboratory study in which more than half of adaptation often occurred within the first two minutes, a 1996 study of reduced sensitivity lasting up to two weeks, and a 2015 study in which 34 percent of 99 people could not smell at least one of 20 odours. A seller’s summary. Seen only as search-engine excerpts. *scento.com, ‘Why Can’t I Smell My Own Perfume? What the Science Says’*
 
-- **OEIS Open ’26** — Adamczewski (2026). A benchmark of 492 open conjectures about integer sequences from the OEIS, formalised in Lean by an earlier team; a model must prove a conjecture or its negation. With a cap of 50 dollars per attempt and minimal tools, the best model settled 147 of 492, about 30 percent; on a random subset of 100 with a cap of 200 dollars the best reached about 44 percent. Access to 476,000 arXiv papers and a more elaborate agent loop did not help. The author says the conjectures are of uncertain significance: one contributor proposed 37 percent of them and 47 percent of the sequences have no links or references. *‘OEIS Open: How many conjectures can language models turn into theorems?’, arXiv:2608.11941 (2026)*
-
-- **sequence data repository** — The OEIS data repository (commit of 19 December 2026). The public repository of the encyclopedia’s entries, one text file per sequence, with comments, formulas and signed, dated notes. Every fourth directory was read by the drafter’s script: 100,921 sequences, of which 97,921 form the test set. Read by a script; no person opened it. *oeis/oeisdata, GitHub, commit 8946454*
-
-- **Pisot sequences ’16** — Ekhad, Sloane and Zeilberger (2016). A decision method, with software, that searches for a linear recurrence for a Pisot sequence and then proves or disproves that it holds for all terms. It credits Guy’s strong law of small numbers, records a recurrence that holds from term 4 to term 15,888 and fails at 15,889, and cites a pair of sequences that agree for more than 777 trillion terms. By the automated reader’s account it gives no statistics on how often or how late look-alike sequences part. *‘Automated Proofs (or Disproofs) of Linear Recurrences Satisfied by Pisot Sequences’ (2016), author’s copy at neilsloane.com/doc/pisot.pdf, read from a web archive*
-
-- **sequence data repository, all files** — The OEIS data repository (commit of 19 December 2026). The public repository of the encyclopedia’s entries, one text file per sequence, with its displayed terms. Every file was read by the drafter’s script: 402,964 files, of which 335,709 entries form the test fold. Read by a script; no person opened it. *oeis/oeisdata, GitHub, commit 8946454, all of seq/*
-
 - **Sobarzo ’25, full article** — Sobarzo, Pertl, Balazs, Costanzo, Sauer, Foelske, Ostermann, Pichler, Wang, Nagata, Bonn and Waitukaitis (2025). Eight identical squares of silicone rubber (PDMS), one square centimetre each, pressed together at about 45 kilopascals, with charge read by an electrometer and a Faraday cup after discharging with photoionizers. Pristine sets formed a perfect triboelectric series around the fifth attempt, after about 175 contacts; the more-contacted sample charges negative. Contacted surfaces were smoother at the finest scales; composition was unchanged; ordinary humidity history did not matter. Only this material was tested; the authors conjecture the effect occurs in other polymers and say more experiments are needed. *‘Spontaneous ordering of identical materials into a triboelectric series’, Nature 638, 664–669 (2025), doi:10.1038/s41586-024-08530-6*
 
 - **referee report ’25** — A referee of the 2025 paper (published review file). The published peer-review file of the paper on identical silicone samples: one referee notes that the self-ordering and memory effect are shown for a single polymer and that it is not known whether this is a general trend for all polymers. Seen only as a search-engine excerpt. *Peer Review File, ‘Spontaneous Ordering of Identical Materials into a Triboelectric Series’, Nature (2025), supplementary file to doi:10.1038/s41586-024-08530-6*
-
-- **journal article repository** — The eLife article repository (commit of 18 December 2026). The public repository of the journal’s articles, one file per article version, with decision letters, referee reports and author replies marked as separate parts. It lists 19,795 articles; 1,500 drawn at random were read by the drafter’s script. Read by a script; no person opened it. *elifesciences/elife-article-xml, GitHub, commit bd45458*
-
-- **author promises ’26** — Chen and Gurevych (2026). An audit of the promises authors make to reviewers at two computing conferences: 84,739 promises in 7,192 papers at one and 4,320 in 1,050 at the other. About 24 and 27 percent were not kept; missing experiments or comparisons were the largest group of unkept promises. A language-model pipeline found and checked them. By the automated reader’s account the paper tracks only what authors promised: it does not analyse requests they declined or treat reviews as a source of open questions. *‘Commitment Checklist: Auditing Author Commitments in Peer Review’, arXiv:2603.00003 (2026)*
 
 - **Wang ’19, magnetic sense** — Wang, Hilburn, Wu, Mizuhara, Cousté, Abrahams, Bernstein, Matani, Shimojo and Kirschvink (2019). Thirty-six adults sat in darkness inside a shielded cage while three-axis coils about two metres across rotated a field of about 35 microtesla over a tenth of a second, more than 100 trials a run. Alpha brainwave power began to fall about a tenth of a second after a rotation, dropped by up to about 50 percent and recovered within about a second. With a downward field, counter-clockwise swings gave about three times the response of clockwise swings, which did not differ from no rotation; upward-field rotations gave no response; sham runs with double-wrapped coils showed no major change. Saline and melon phantoms showed the induced artefact but no alpha drop. Four strong responders were retested weeks to months later with similar results. *‘Transduction of the Geomagnetic Field as Evidenced from alpha-Band Activity in the Human Brain’, eNeuro 6(2), ENEURO.0483-18.2019 (2019), doi:10.1523/ENEURO.0483-18.2019*
 
 - **Winick ’18** — Winick, Lütkenhaus and Coles (2018). A numerical method for the asymptotic secret key rate of finite-dimensional key distribution protocols. Step one approximately finds the best attack; step two linearises about it and solves a dual problem, so that every output is a valid lower bound on the key rate even if step one misses the optimum. In three examples, a detector with mismatched efficiencies, a Trojan-horse attack and a phase-coherent protocol, it gave higher key rates than earlier analyses. Finite key lengths are left for future work, and very large problems may take days. *‘Reliable numerical key rates for quantum key distribution’, Quantum (2018), arXiv:1710.05511*
 
 - **energy agency, Virginia ’26** — U.S. Energy Information Administration (May 2026). Commercial electricity sales in Virginia rose by nearly 30.0 million megawatt-hours between 2019 and 2025, faster than in any state but Texas, driven largely by data centres. In the Dominion zone the summer 2025 peak was 23,905 megawatts, 23 percent above 2019, and the winter 2025 to 2026 peak was 25,413 megawatts, 45 percent above; 47 of the 50 highest hourly loads since 2019 fell in 2024 or 2025. By the automated reader’s account the article reports no minimum or overnight loads, gives no figure for data-centre load, and does not estimate it from the hourly shape. An agency’s own analysis. *eia.gov, Today in Energy, ‘Commercial electricity sales have soared in Virginia, driven by data centers’, 5 May 2026*
-
-- **Olivo ’18** — Olivo and Grosshans (2018). A study of how well extra photons can help a linear-optical Bell measurement. It proves an upper bound for one class of interferometers and reports a numerical optimiser started from random unitaries: 1/2 with no extra photons, 5/8 with two single photons, 3/4 with four, still 3/4 with six after more than 10,000 runs, and 5/9 for one three-photon helper state where a hand-built scheme gives 7/12. It notes a known construction giving 25/32 with twelve single photons, says eight single photons (predicted 49/64) were computationally out of reach, and says its figure of merit is not reliably aligned with the true success probability. *‘Investigating the optimality of ancilla-assisted linear optical Bell measurements’, arXiv:1806.01243 (2018)*
-
-- **sequence data repository, extension notes** — The OEIS data repository (commit of 19 December 2026). The public repository of the encyclopedia’s entries, one text file per sequence, including signed, dated notes that record when new terms were added and by whom. All 402,964 files were read by the drafter’s script, which found 64,393 such notes. Read by a script; no person opened it. *oeis/oeisdata, GitHub, commit 8946454, all of seq/, lines of type E*
-
-- **encyclopedia’s AI rule** — The OEIS wiki (page undated). A page titled ‘Use of AI for OEIS Submissions is Forbidden’: the use of text-generating AI programs such as large language models in creating submissions is forbidden, as are bulk or serial submissions generated by an automated process. The site’s own rule. Seen only as a search-engine excerpt. *oeis.org/wiki, ‘Use of AI for OEIS Submissions is Forbidden’*
-
-- **sequence data repository, names and terms** — The OEIS data repository (commit of 19 December 2026). The public repository of the encyclopedia’s entries, one text file per sequence, with each entry’s name and displayed terms. All files were read by the drafter’s script, which found 1,509 entries, outside three development directories, whose whole name is ‘Partial sums of’ or ‘First differences of’ another entry. Read by a script; no person opened it. *oeis/oeisdata, GitHub, commit 8946454, all of seq/, names and displayed terms*
-
-- **editor’s consistency page** — An OEIS editor’s wiki page (undated). A list of database searches that suggest changes of some sort, such as misspellings and missing keywords, with a section on semi-automated tests run on a copy of the database. A page on the site’s own wiki. Seen only as a search-engine excerpt. *oeis.org/wiki, a user page titled ‘Consistency’*
-
-- **the earlier dossiers’ ledgers** — Fifteen public dossier repositories by the same author (fetched 20 December 2026). The claim ledgers of the author’s earlier dossiers, one file per repository, each row carrying a claim, a type and a status. The drafter’s script read 1,222 rows with a status and counted 498 as open. Read by a script; no person opened them for this count. *github.com/m4gr4th34, fifteen dossier repositories, file claim_ledger.csv in each, latest commits on 20 December 2026*
-
-- **POPPER ’25** — Huang, Jin, Li, Li, Candès and Leskovec (2025). An agentic framework that validates free-form hypotheses by designing and running a sequence of falsification experiments with control of the false-positive rate, demonstrated in six domains. Seen only as search-engine excerpts. *‘Automated Hypothesis Validation with Agentic Sequential Falsifications’, arXiv:2502.09858*
-
-- **PDG database ’26** — Particle Data Group, 2026 edition (package fetched 20 December 2026). The database file shipped inside the group’s own Python package: every listed measurement of each particle property with its value, error bars, reference year, technique code and whether today’s average uses it. The drafter’s script read 26,478 measurements with error bars in 8,932 properties. Read by a script; no person opened it. *Python package pdg, version 2026.0, from the Python Package Index; file pdg.sqlite; licence CC BY 4.0; pdg.lbl.gov/api*
-
-- **Not Normal ’16** — Not Normal: the uncertainties of scientific measurements (preprint, 2016). A study of about 41,000 measurements of 3,200 quantities from medicine, nuclear and particle physics and interlaboratory comparisons. It compares every pair of measurements of the same quantity and finds the error-normalised differences consistent with heavy-tailed Student-t distributions, often almost Cauchy, far from normal. In the part read, it compares pairs, not new measurements against earlier averages, and does not rank which quantities will shift. *arXiv:1612.00778*
-
-- **LHC limits meta-analysis ’26** — Sahin and Özcan (2026). A test of whether the expected-limit bands on exclusion plots from searches at the Large Hadron Collider are calibrated: 55 publications from 2020 to 2025 with nearly 400 plots. One experiment agrees with the nominal coverage; the other’s observed limits fall inside the bands more often than stated. It does not compare limits with later measurements of the same quantity. *‘An Updated Meta-Analysis of LHC Exotic Physics Results’, arXiv:2611.24065*

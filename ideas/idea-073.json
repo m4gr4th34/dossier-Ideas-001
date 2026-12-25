@@ -115,6 +115,16 @@
   "lhcmeta2026"
  ],
  "tried": "One test with four predictions written down first was run once by the AI drafter on the Particle Data Group’s 2026 database, then a second run that was not blind. First run: one prediction met, three not, partly because search tables were miscounted. Second run, branching fractions only: 7.7 percent of 90 percent limits were later exceeded, and 11.8 percent of the last limits before detection. Nobody has checked it.",
+ "card": {
+  "order": 11,
+  "topic": "Particle physics",
+  "ask": "‘Not found, at 90 percent confidence.’ If the label is honest, the limit should later be broken at most 1 time in 10. On decay rates, did the label hold?",
+  "answer": "Yes",
+  "big": "7.7%",
+  "says": "of 90 percent limits on decay rates were later exceeded, in a second run that was not blind. The first, blind run met one prediction of four, partly because search tables were miscounted.",
+  "met": 1,
+  "of": 4
+ },
  "cites": {
   "pdgdb2026": {
    "chip": "PDG database ’26",

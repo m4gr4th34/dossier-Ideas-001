@@ -82,6 +82,16 @@
   "popper2025"
  ],
  "tried": "One count with two predictions written down first was run once by the AI drafter on the claim ledgers of the author’s 15 earlier public dossiers. One was met: 498 of 1,222 rows are open. One was not: of 30 open rows read by the drafter, 4 could be tested within an hour on public data, against a predicted 8. No row was tested. Nobody has checked it.",
+ "card": {
+  "order": 17,
+  "topic": "Claim checking",
+  "ask": "Fifteen earlier dossiers hold 1,222 claims. Are more than a quarter of them still open?",
+  "answer": "Yes",
+  "big": "498",
+  "says": "of 1,222 rows are open, 40.8 percent. Of 30 open rows read by the drafter, 4 could be tested within an hour on public data, against a predicted 8.",
+  "met": 1,
+  "of": 2
+ },
  "cites": {
   "ownledgers": {
    "chip": "the earlier dossiers’ ledgers",

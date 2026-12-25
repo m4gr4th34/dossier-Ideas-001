@@ -104,6 +104,16 @@
   "oeisdatafull"
  ],
  "tried": "One test with four predictions written down first was run once by the AI drafter on the encyclopedia’s public files. Two predictions were met and two failed: the break rate falls steeply as more terms match, but it sits well above Laplace’s rule, and far fewer pairs survive from 10 to 40 terms than the rule says. A follow-up with two other weightings, not blind to the first run, agrees. Nobody has checked it.",
+ "card": {
+  "order": 10,
+  "topic": "Mathematics",
+  "ask": "Two number sequences agree on their first twenty terms. Laplace’s rule says they part at the next term 1 time in 22. Is the rule about right?",
+  "answer": "No",
+  "big": "1 in 5",
+  "says": "is nearer the measured rate by pairs in the integer-sequence encyclopedia, and 1 in 10 by groups: sequences part far more often than the rule says.",
+  "met": 2,
+  "of": 4
+ },
  "cites": {
   "pisot2016": {
    "chip": "Pisot sequences ’16",

@@ -78,6 +78,16 @@
   "rdatasetsindex",
   "metfnsdata"
  ],
+ "card": {
+  "order": 18,
+  "topic": "AI for research",
+  "ask": "For 48 hours this sprint proposed ideas and tested none. When it started from data it could reach, did tests follow?",
+  "answer": "Yes",
+  "big": "3 in 3 hours",
+  "says": "one first look and two analyses in hours 49 to 51, after none in the first 48. The comparison of two idea generators, which would test the idea itself, has not been run.",
+  "met": 0,
+  "of": 0
+ },
  "cites": {
   "autodiscovery2025": {
    "chip": "AutoDiscovery ’25",

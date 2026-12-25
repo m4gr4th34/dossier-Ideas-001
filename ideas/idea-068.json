@@ -88,6 +88,16 @@
   "olivo2018"
  ],
  "tried": "A check of the scorer in its smallest case, four modes and two photons with no spare photons, was run once by the AI drafter with three predictions written first, all met. It tests the referee, not the idea. Nobody has checked it.",
+ "card": {
+  "order": 19,
+  "topic": "Quantum optics",
+  "ask": "A Bell measurement built from beam splitters alone succeeds half the time. Does the program that will score new schemes get that right?",
+  "answer": "Yes",
+  "big": "0.5",
+  "says": "exactly, for the textbook scheme, and none of 1,000 random schemes scored above zero. This checks the referee, not the idea.",
+  "met": 3,
+  "of": 3
+ },
  "cites": {
   "olivo2018": {
    "chip": "Olivo ’18",

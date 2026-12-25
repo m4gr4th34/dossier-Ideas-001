@@ -83,6 +83,16 @@
   "consistencywiki"
  ],
  "tried": "One check with three predictions written down first was run once by the AI drafter on the encyclopedia’s public files, and all three were met: of 1,500 entries defined as partial sums or first differences of another entry, 1,359 matched, 132 matched after a shift and 9 did not. The drafter’s reading of the nine is unchecked. Nobody has checked any of it, and nothing was reported to the encyclopedia.",
+ "card": {
+  "order": 12,
+  "topic": "Mathematics",
+  "ask": "When an encyclopedia entry is defined as the running total or the step-by-step difference of another entry, a program can compute and compare. Among 1,500 such entries, did every one match?",
+  "answer": "No",
+  "big": "9",
+  "says": "did not match; 1,359 matched and 132 matched after a shift. The drafter’s reading of the nine is unchecked, and nothing was reported to the encyclopedia.",
+  "met": 3,
+  "of": 3
+ },
  "cites": {
   "oeisdataself": {
    "chip": "sequence data repository, names and terms",

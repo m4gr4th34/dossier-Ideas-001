@@ -92,6 +92,16 @@
   "kybapress",
   "metfnsdata"
  ],
+ "card": {
+  "order": 16,
+  "topic": "Astronomy",
+  "ask": "Meteor watchers have written down the faintest star they could see at every watch since 1984. Does that record show one clear trend in sky brightness up to 2011?",
+  "answer": "No",
+  "big": "−0.17 to +0.03",
+  "says": "magnitudes per decade, depending on how the observers’ growing experience is handled. 185,410 reports from 5,387 observers, and no single answer.",
+  "met": 0,
+  "of": 0
+ },
  "cites": {
   "imoobs": {
    "chip": "IMO observing page",

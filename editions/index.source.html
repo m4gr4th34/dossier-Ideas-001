@@ -11,44 +11,216 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 73 ideas so far, ranked by total score. Every card is this dossier’s own conjecture and wears the same label, OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72 and 73 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The score in each card is the AI drafter’s judgment. <span class="mono">The console below recomputes each total from its four parts.</span>
 <!--/slot:landscape_lede-->
 <!--slot:body-->
-<p class="abstract"><b>One idea an hour, for 72 hours. Almost all of them untested.</b> Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72 and 73 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. <b>Don't trust this paper — run it.</b></p>
-
-<!--mount:landscape-->
-
-<!--mount:console-->
-
-<!--mount:howto-->
-
 <div class="kicker teal">CHAPTER 1 · THE LIST</div>
 
-<h2><span class="num">01</span>Why a sprint</h2>
+<h2><span class="num">01</span>Guess first, then look</h2>
 
-<p>The earlier dossiers in this series were desk research: surveys, error budgets and attempted blueprints, all assembled from what is public. They kept arriving at the same wall. Without measurements coming back, each further round was argument about argument. The author’s verdict was that research without a steady stream of experimental feedback is close to philosophy.</p>
+<p>19 of the 73 ideas had a first test on public data. Each card asks what its test asked: make your call, then look. Every result was computed once by an AI system, and nobody has checked it.</p>
 
-<p>So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.</p>
+<h3 class="tq">Idea 55 · AI for research</h3>
 
-<p>The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72 and 73 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.</p>
+<p class="ask">A chess engine’s ledger of accepted improvements adds up to about 2,900 rating points over thirteen years. Did the engine really gain that much?</p>
 
-<p class="punch">An idea without a first measurement does not make the list.</p>
+<details class="deeper reveal"><summary>See what happened</summary><div class="body"><b>No.</b> <b>850</b> rating points by the engine’s own yardstick: the ledger records 3.4 times what was measured (interval 2.8 to 4.2). The first run counted some changes twice; this is the corrected run. <span class="mono">●●●● 4 of 4 predictions written first were met</span> <em>First look, run once by the AI drafter. Nobody has checked it.</em></div></details>
 
-<h2><span class="num">02</span>How an idea is built and scored</h2>
+<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">Each accepted change to one chess engine carries, in its commit message, the result of the sequential tests it passed <button class="cite" data-c="sfrepo">engine commit log</button>, and the project separately measures the development version against its last release in fixed matches of tens of thousands of games <button class="cite" data-c="sfregression">engine regression tests</button>. By one preprint, seen as an excerpt, language-model loops that keep a change when it scores better overstate their gains through selection under noise <button class="cite" data-c="winnerscurse2026">winner’s curse in loops ’26</button>. In a test fixed in advance and unchecked, the engine’s recorded gains summed to 3.4 times its measured progress. We conjecture that the record can calibrate a correction for AI research loops.</div></details>
 
-<p>Each hour the AI system searches the web, settles on one idea, checks whether someone has already done it, and writes it up in a fixed shape: the idea, why it may be timely, the first experiment, what would make it matter, and what would kill it. When the check finds the ground already taken, the idea is dropped or narrowed, and the chapter says so.</p>
+<p class="meta"><span class="mono">15 of 20 · below the bar · one unchecked first look · claims I55-C, I55-N, I55-E · chapter idea-055.html</span></p>
 
-<p>Each idea then gets four scores from 1 to 5. <b>Upside</b> is how large the result would be if it worked. <b>Novelty</b> is how unoccupied the ground looked after the check. <b>Data speed</b> is how soon real measurements are expected. <b>Solo fit</b> is how feasible it is for one physicist with an AI system, a laptop and a small budget. The four are added to a total out of 20, and the console above recomputes every total.</p>
+<h3 class="tq">Idea 72 · Particle physics</h3>
+
+<p class="ask">When physicists measure a particle property again, do fewer than 1 new value in 10 miss the earlier average by more than two error bars?</p>
+
+<details class="deeper reveal"><summary>See what happened</summary><div class="body"><b>No.</b> <b>18.1%</b> of 9,779 new measurements sat more than two combined errors from the earlier average, and 9.0 percent more than three. <span class="mono">●●●○ 3 of 4 predictions written first were met</span> <em>First look, run once by the AI drafter. Nobody has checked it.</em></div></details>
+
+<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">In a first look run once by the AI drafter on the Particle Data Group’s own database <button class="cite" data-c="pdgdb2026">PDG database ’26</button>, 18.1 percent of 9,779 new measurements sat more than two combined errors from the average of the earlier ones, and properties in tension before 2001 moved 1.6 times as often as the rest; a guess about single-method properties failed; nobody has checked it. That scientific error bars have heavy tails is known from an all-pairs study <button class="cite" data-c="notnormal2016">Not Normal ’16</button>. We conjecture that a dated, backtested watch list of today’s values is expected to pick out those most likely to move.</div></details>
+
+<p class="meta"><span class="mono">16 of 20 · below the bar on upside · one unchecked first look · claims I72-C, I72-N, I72-E · chapter idea-072.html</span></p>
+
+<h3 class="tq">Idea 54 · AI for research</h3>
+
+<p class="ask">Experts scored 43 research ideas, the ideas were carried out, and experts scored them again. Did the score before predict the score after?</p>
+
+<details class="deeper reveal"><summary>See what happened</summary><div class="body"><b>No.</b> <b>+0.03</b> correlation between the score before and the score after. No correlation in the test could be told from zero. <span class="mono">●●○○ 2 of 4 predictions written first were met</span> <em>First look, run once by the AI drafter. Nobody has checked it.</em></div></details>
+
+<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">A public repository holds expert reviews of the same research ideas before and after they were carried out <button class="cite" data-c="sireviewsrepo">idea reviews repo</button>. By its abstract, seen as an excerpt, the scores of ideas written by a language model fell further after execution than those of ideas written by experts <button class="cite" data-c="siexecution2025">Si ’25 execution</button>; the earlier study had found the model’s ideas judged more novel <button class="cite" data-c="siideation2024">Si ’24 ideation</button>. In a test fixed in advance, run once and unchecked, no score given before execution predicted the overall score after it across the 43 ideas; feasibility came closest at +0.18. We conjecture that a rubric fitted to outcomes is expected to weight feasibility above novelty.</div></details>
+
+<p class="meta"><span class="mono">15 of 20 · below the bar · one unchecked first look · claims I54-C, I54-N, I54-E · chapter idea-054.html</span></p>
+
+<h3 class="tq">Idea 69 · Science of science</h3>
+
+<p class="ask">For fifteen years about 170 people a year signed a newly computed term of a hard integer sequence. Was 2026 like the others?</p>
+
+<details class="deeper reveal"><summary>See what happened</summary><div class="body"><b>No.</b> <b>462</b> people signed in 2026, 2.75 times the recent mean, and 321 of them were new. A control found that comments and formulas rose too, so the count shows a rise, not its cause. <span class="mono">●●●○○ 3 of 5 predictions written first were met</span> <em>First look, run once by the AI drafter. Nobody has checked it.</em></div></details>
+
+<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">In a first look run once by the AI drafter on the encyclopedia’s public files <button class="cite" data-c="oeisdataext">sequence data repository, extension notes</button>, signed notes recording newly computed terms numbered 5,173 in 2026 against a yearly mean of 2,651 over 2021 to 2024, and 462 people signed them against a mean of 168; 321 of the 462 had never signed one before; nobody has checked it. The encyclopedia’s own page, seen as an excerpt, forbids text-generating AI in submissions <button class="cite" data-c="oeisaipolicy">encyclopedia’s AI rule</button>. We conjecture that AI coding help lies behind the rise, which the count alone does not show.</div></details>
+
+<p class="meta"><span class="mono">17 of 20 · cleared the bar · one unchecked first look · claims I69-C, I69-N, I69-E · chapter idea-069.html</span></p>
+
+<h3 class="tq">Idea 61 · Mathematics</h3>
+
+<p class="ask">People sign their guesses in the integer-sequence encyclopedia, and others sign the proofs and the counterexamples. Is a settled guess wrong more than one time in ten?</p>
+
+<details class="deeper reveal"><summary>See what happened</summary><div class="body"><b>Yes.</b> <b>22.6%</b> of recorded outcomes were refutations: 96 of 424, in a quarter of the encyclopedia’s files (interval 18.6 to 26.7 percent). The sorting is crude: reading 30 lines of each kind, the drafter judged 25 clearly right. <span class="mono">●●●● 4 of 4 predictions written first were met</span> <em>First look, run once by the AI drafter. Nobody has checked it.</em></div></details>
+
+<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">A benchmark of 492 open conjectures from the integer-sequence encyclopedia reports that language models settled 147 of them at 50 dollars an attempt <button class="cite" data-c="oeisopen2026">OEIS Open ’26</button>. In a first look run once by the AI drafter on a quarter of the encyclopedia’s public files <button class="cite" data-c="oeisdata">sequence data repository</button>, 424 conjecture lines carry a recorded outcome and 96 of them, 23 percent, are refutations; nobody has checked it. We conjecture that this ledger is expected to give AI systems a dated exam in knowing which patterns will break.</div></details>
+
+<p class="meta"><span class="mono">16 of 20 · below the bar on upside · one unchecked first look · claims I61-C, I61-N, I61-E · chapter idea-061.html</span></p>
+
+<h3 class="tq">Idea 57 · Quantum computing</h3>
+
+<p class="ask">Error correction assumes a quantum computer’s errors are independent. In 175,200 public shot records from four machines, did errors travel together?</p>
+
+<details class="deeper reveal"><summary>See what happened</summary><div class="body"><b>No.</b> <b>0.987</b> times the spread that independence predicts (interval 0.973 to 1.003), across 392 circuits. A failure made a failure in the next shot no more likely. <span class="mono">○○ 0 of 2 predictions written first were met</span> <em>First look, run once by the AI drafter. Nobody has checked it.</em></div></details>
+
+<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">A maker of trapped-ion quantum computers publishes the data behind its product data sheets, including every shot of benchmark circuits run in several gate zones at once <button class="cite" data-c="qtmspecrepo">maker’s spec data</button>. By excerpts of its own papers, simultaneous benchmarking showed correlation errors between zones to be minimal <button class="cite" data-c="qccd2020">QCCD paper ’20</button>. In a test fixed in advance, run once and unchecked, 175,200 zone-shots with 21,218 failures showed no excess of shots in which several zones fail together, and no tendency for failures to follow failures. We conjecture that these records are expected to support a standing outside check of hardware claims.</div></details>
+
+<p class="meta"><span class="mono">15 of 20 · below the bar · one unchecked first look · claims I57-C, I57-N, I57-E · chapter idea-057.html</span></p>
+
+<h3 class="tq">Idea 58 · Research methods</h3>
+
+<p class="ask">Medicine fears that accepting ‘not worse’ again and again adds up to worse. A chess engine accepted 820 simplifications on exactly that test. Did it get weaker?</p>
+
+<details class="deeper reveal"><summary>See what happened</summary><div class="body"><b>No.</b> <b>+0.10</b> rating points per accepted simplification (interval −0.08 to +0.28): no measurable cost. <span class="mono">●●○ 2 of 3 predictions written first were met</span> <em>First look, run once by the AI drafter. Nobody has checked it.</em></div></details>
+
+<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">A simulation study in medicine, seen as an excerpt, warns that serial use of non-inferiority trials may approve treatments with meaningfully less benefit <button class="cite" data-c="biocreepsim2015">bio-creep simulation ’15</button>. A chess engine’s record holds 899 accepted simplifications, each tested as not worse than a small margin <button class="cite" data-c="sfrepo">engine commit log</button>, and regression tests that measure the engine’s true progress <button class="cite" data-c="sfregression">engine regression tests</button>. In a test fixed in advance, run once and unchecked, each simplification changed the engine’s strength by +0.10 rating points (interval −0.08 to +0.28): no creep. We conjecture that creep is expected to depend on what is proposed, not on the test.</div></details>
+
+<p class="meta"><span class="mono">16 of 20 · below the bar on upside · one unchecked first look · claims I58-C, I58-N, I58-E · chapter idea-058.html</span></p>
+
+<h3 class="tq">Idea 56 · Science of science</h3>
+
+<p class="ask">Do newcomers bring the biggest ideas? Checked on 1,019 measured ideas from 146 contributors to a chess engine.</p>
+
+<details class="deeper reveal"><summary>See what happened</summary><div class="body"><b>No.</b> <b>0.49</b> is where a contributor’s biggest idea fell in their run, on a scale where 0.5 is pure chance (interval 0.40 to 0.58). First ideas were no bigger than later ones. <span class="mono">○○○ 0 of 3 predictions written first were met</span> <em>First look, run once by the AI drafter. Nobody has checked it.</em></div></details>
+
+<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">A 2016 study, seen as excerpts, found that a scientist’s highest-impact paper falls at random within their sequence of papers, measured by citations <button class="cite" data-c="sinatra2016">Sinatra ’16</button>. A chess engine’s commit history records each accepted idea with the result of the test it passed, its author and its date <button class="cite" data-c="sfrepo">engine commit log</button>. In a test fixed in advance, run once and unchecked, the first accepted ideas of 68 contributors were no larger than their later ones, and the largest idea of each of 42 contributors fell at 0.485 of the way through their sequence, against 0.5 for chance. We conjecture that the rule is expected to hold wherever impact is measured directly.</div></details>
+
+<p class="meta"><span class="mono">16 of 20 · below the bar on upside · one unchecked first look · claims I56-C, I56-N, I56-E · chapter idea-056.html</span></p>
+
+<h3 class="tq">Idea 52 · Astronomy</h3>
+
+<p class="ask">The Moon is a lamp of known brightness. Does the faintest star a stargazer can see fall in step with how bright the Moon is?</p>
+
+<details class="deeper reveal"><summary>See what happened</summary><div class="body"><b>Yes.</b> <b>−0.68</b> magnitudes with a bright Moon up, falling step by step as the Moon fills (150,789 watch periods, 5,140 observers). All five predictions about the Moon were met; a later comparison with a satellite atlas met one of three. <span class="mono">●●●●●●○○ 6 of 8 predictions written first were met</span> <em>First look, run once by the AI drafter. Nobody has checked it.</em></div></details>
+
+<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">Meteor observers find the faintest star they can see by counting stars in set fields, several times a watch <button class="cite" data-c="imolmtables">IMO star-count tables</button>. A published model gives the light the Moon adds to any patch of sky <button class="cite" data-c="specsimks">moonlight model code</button>. An old software package ships 27 years of these reports <button class="cite" data-c="metfnsdata">MetFns tables</button>. In tests fixed in advance, run once and unchecked, the reported limit fell by 0.40 magnitudes for each magnitude per square arcsecond of predicted moonlight, and the response put the darkest sites 1.25 magnitudes per square arcsecond darker than the brightest. We conjecture that the method is expected to give sky brightness histories in physical units back to 1984.</div></details>
+
+<p class="meta"><span class="mono">17 of 20 · cleared the bar · one unchecked first look · claims I52-C, I52-N, I52-E · chapter idea-052.html</span></p>
+
+<h3 class="tq">Idea 62 · Mathematics</h3>
+
+<p class="ask">Two number sequences agree on their first twenty terms. Laplace’s rule says they part at the next term 1 time in 22. Is the rule about right?</p>
+
+<details class="deeper reveal"><summary>See what happened</summary><div class="body"><b>No.</b> <b>1 in 5</b> is nearer the measured rate by pairs in the integer-sequence encyclopedia, and 1 in 10 by groups: sequences part far more often than the rule says. <span class="mono">●●○○ 2 of 4 predictions written first were met</span> <em>First look, run once by the AI drafter. Nobody has checked it.</em></div></details>
+
+<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">A 2016 paper on look-alike sequences records pairs that agree for thousands of terms before parting, and by an automated reader’s account gives no statistics on how often or how late that happens <button class="cite" data-c="pisot2016">Pisot sequences ’16</button>. In a first look run once by the AI drafter on the encyclopedia’s public files <button class="cite" data-c="oeisdatafull">sequence data repository, all files</button>, two entries that agree on 20 terms part at the next one about one time in five counted by pairs and one in ten counted by groups, against Laplace’s 1 in 22; nobody has checked it. We conjecture that a measured break rate is expected to serve as the prior an AI conjecturer lacks.</div></details>
+
+<p class="meta"><span class="mono">16 of 20 · below the bar on upside · one unchecked first look · claims I62-C, I62-N, I62-E · chapter idea-062.html</span></p>
+
+<h3 class="tq">Idea 73 · Particle physics</h3>
+
+<p class="ask">‘Not found, at 90 percent confidence.’ If the label is honest, the limit should later be broken at most 1 time in 10. On decay rates, did the label hold?</p>
+
+<details class="deeper reveal"><summary>See what happened</summary><div class="body"><b>Yes.</b> <b>7.7%</b> of 90 percent limits on decay rates were later exceeded, in a second run that was not blind. The first, blind run met one prediction of four, partly because search tables were miscounted. <span class="mono">●○○○ 1 of 4 predictions written first were met</span> <em>First look, run once by the AI drafter. Nobody has checked it.</em></div></details>
+
+<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">In a first look run once by the AI drafter on the Particle Data Group’s own database <button class="cite" data-c="pdgdb2026">PDG database ’26</button>, three of four written predictions failed, partly because search tables were miscounted; in a second run that was not blind, 7.7 percent of 847 branching-fraction limits at 90 percent confidence were later exceeded by the measured value; nobody has checked it. A 2026 study grades limits at the Large Hadron Collider against their own expected bands, not against later measurements <button class="cite" data-c="lhcmeta2026">LHC limits meta-analysis ’26</button>. We conjecture that a survival table by kind of claim is expected to improve an AI referee’s calibration.</div></details>
+
+<p class="meta"><span class="mono">16 of 20 · below the bar on upside · one unchecked first look · claims I73-C, I73-N, I73-E · chapter idea-073.html</span></p>
+
+<h3 class="tq">Idea 70 · Mathematics</h3>
+
+<p class="ask">When an encyclopedia entry is defined as the running total or the step-by-step difference of another entry, a program can compute and compare. Among 1,500 such entries, did every one match?</p>
+
+<details class="deeper reveal"><summary>See what happened</summary><div class="body"><b>No.</b> <b>9</b> did not match; 1,359 matched and 132 matched after a shift. The drafter’s reading of the nine is unchecked, and nothing was reported to the encyclopedia. <span class="mono">●●● 3 of 3 predictions written first were met</span> <em>First look, run once by the AI drafter. Nobody has checked it.</em></div></details>
+
+<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">In a first look run once by the AI drafter on the encyclopedia’s public files <button class="cite" data-c="oeisdataself">sequence data repository, names and terms</button>, 1,500 entries whose whole name is ‘Partial sums of’ or ‘First differences of’ another entry were recomputed from that entry: 1,359 matched, 132 matched after a shift, and 9 did not; nobody has checked it. The encyclopedia’s own pages, seen as excerpts, already list consistency searches run by an editor <button class="cite" data-c="consistencywiki">editor’s consistency page</button>. We conjecture that widening the check to every entry defined over other entries is expected to give editors a short list worth a second look.</div></details>
+
+<p class="meta"><span class="mono">15 of 20 · below the bar · one unchecked first look · claims I70-C, I70-N, I70-E · chapter idea-070.html</span></p>
+
+<h3 class="tq">Idea 64 · Peer review</h3>
+
+<p class="ask">‘That is beyond the scope of this paper.’ Do authors answer referees that way in more than a quarter of the articles that publish their reply?</p>
+
+<details class="deeper reveal"><summary>See what happened</summary><div class="body"><b>Yes.</b> <b>46%</b> of articles with an author reply contain one of the ‘beyond the scope’ kind (1,400 articles of one journal). Of 30 such passages read by the drafter, 14 name a concrete request left undone. <span class="mono">●○○ 1 of 3 predictions written first were met</span> <em>First look, run once by the AI drafter. Nobody has checked it.</em></div></details>
+
+<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">One journal publishes its articles with the reviews and the authors’ replies as machine-readable text in a public repository <button class="cite" data-c="eliferepo">journal article repository</button>. In a first look run once by the AI drafter on 1,400 of those articles, 46 percent of the ones with an author reply contain a reply of the kind ‘beyond the scope’ or ‘future work’; by the drafter’s own reading of 30 such passages, 14 name a concrete piece of work that was asked for and not done, and 4 need no laboratory; nobody has checked it. A 2026 study audits the promises authors make to reviewers and, by an automated reader’s account, does not look at what they decline <button class="cite" data-c="commitcheck2026">author promises ’26</button>. We conjecture that the declined, analysis-only requests are expected to form a queue an AI can work through.</div></details>
+
+<p class="meta"><span class="mono">16 of 20 · cleared the bar · one unchecked first look · claims I64-C, I64-N, I64-E · chapter idea-064.html</span></p>
+
+<h3 class="tq">Idea 53 · Astronomy</h3>
+
+<p class="ask">Maps of light pollution are computed from satellite images, not measured from the ground. Do five thousand stargazers under the Moon agree with the map across its whole range?</p>
+
+<details class="deeper reveal"><summary>See what happened</summary><div class="body"><b>No.</b> <b>about 1</b> magnitude per square arcsecond apart at the darkest and at the brightest sites, and within 0.3 across the middle. A follow-up using the darkest point near each place did not close the gap. <span class="mono">●○○○○ 1 of 5 predictions written first were met</span> <em>First look, run once by the AI drafter. Nobody has checked it.</em></div></details>
+
+<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">A widely used atlas of night-sky brightness is, by its author’s account, not based on direct measurements but computed from satellite images of ground lights <button class="cite" data-c="lorenzatlas">Lorenz atlas</button>. An old software package ships 27 years of meteor observers’ star counts, with places given to a tenth of a degree <button class="cite" data-c="metfnsdata">MetFns tables</button>. An earlier check of the first such atlas used naked-eye reports made after the Moon had set <button class="cite" data-c="kyba2013">Kyba ’13</button>. In a test fixed in advance, run once and unchecked, Moon-inferred sky brightness agreed with the atlas within 0.3 magnitudes per square arcsecond in the middle of the range and missed by about 1 at both ends. We conjecture that exact coordinates are expected to narrow the gap.</div></details>
+
+<p class="meta"><span class="mono">15 of 20 · below the bar · one unchecked first look · claims I53-C, I53-N, I53-E · chapter idea-053.html</span></p>
+
+<h3 class="tq">Idea 50 · Astronomy</h3>
+
+<p class="ask">The night sky’s own glow brightens when the Sun is active. Do meteor watchers’ star counts pick that up?</p>
+
+<details class="deeper reveal"><summary>See what happened</summary><div class="body"><b>No.</b> <b>−0.02</b> magnitudes per 100 units of solar radio flux, with an interval from −0.05 to +0.01 that includes zero. The record did not show a change the sky is known to make. <span class="mono">○ The one prediction written first was not met</span> <em>First look, run once by the AI drafter. Nobody has checked it.</em></div></details>
+
+<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">Above a mountain observatory the yearly average night-sky brightness ranged over 0.6 magnitudes per square arcsecond across one sunspot cycle, the airglow part changing 4.5-fold <button class="cite" data-c="krisciunas1997">Krisciunas ’97</button>. Meteor observers log the faintest star they can see at every watch <button class="cite" data-c="imoobs">IMO observing page</button>, and 27 years of those logs ship with an old software package <button class="cite" data-c="metfnsdata">MetFns tables</button>. We conjectured that the logs would show the cycle. A test fixed in advance, run once and unchecked, did not pass.</div></details>
+
+<p class="meta"><span class="mono">16 of 20 · below the bar on upside · one unchecked first look · claims I50-C, I50-N, I50-E · chapter idea-050.html</span></p>
+
+<h3 class="tq">Idea 49 · Astronomy</h3>
+
+<p class="ask">Meteor watchers have written down the faintest star they could see at every watch since 1984. Does that record show one clear trend in sky brightness up to 2011?</p>
+
+<details class="deeper reveal"><summary>See what happened</summary><div class="body"><b>No.</b> <b>−0.17 to +0.03</b> magnitudes per decade, depending on how the observers’ growing experience is handled. 185,410 reports from 5,387 observers, and no single answer. <span class="mono">No prediction was written before this look</span> <em>First look, run once by the AI drafter. Nobody has checked it.</em></div></details>
+
+<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">Visual meteor observers must log the faintest star they can see, found by counting stars in set fields, throughout every watch <button class="cite" data-c="imoobs">IMO observing page</button>. By a research centre’s account, a citizen-science study found the night sky brightening by about 9.6 percent a year from 2011 to 2022 while satellites saw a slight fall <button class="cite" data-c="kybapress">GFZ press ’23</button>. An old software package ships 27 years of the meteor reports <button class="cite" data-c="metfnsdata">MetFns tables</button>; a first look at them, unchecked, found trends between −0.17 and +0.03 magnitudes per decade, depending on the controls. We conjecture that the full record is expected to test the brightening at dark sites.</div></details>
+
+<p class="meta"><span class="mono">17 of 20 · cleared the bar · one unchecked first look · claims I49-C, I49-N, I49-E · chapter idea-049.html</span></p>
+
+<h3 class="tq">Idea 71 · Claim checking</h3>
+
+<p class="ask">Fifteen earlier dossiers hold 1,222 claims. Are more than a quarter of them still open?</p>
+
+<details class="deeper reveal"><summary>See what happened</summary><div class="body"><b>Yes.</b> <b>498</b> of 1,222 rows are open, 40.8 percent. Of 30 open rows read by the drafter, 4 could be tested within an hour on public data, against a predicted 8. <span class="mono">●○ 1 of 2 predictions written first were met</span> <em>First look, run once by the AI drafter. Nobody has checked it.</em></div></details>
+
+<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">In a first look run once by the AI drafter on the claim ledgers of the author’s 15 earlier public dossiers <button class="cite" data-c="ownledgers">the earlier dossiers’ ledgers</button>, 498 of 1,222 rows carry an open status; of 30 open rows read by the drafter, 4 could be tested within an hour on public data, fewer than predicted; nobody has checked it. Automated testing of stated hypotheses against data already exists as a method <button class="cite" data-c="popper2025">POPPER ’25</button>. We conjecture that a sweep of the testable rows is expected to turn several dozen open claims into tested ones.</div></details>
+
+<p class="meta"><span class="mono">15 of 20 · below the bar · one unchecked first look · claims I71-C, I71-N, I71-E · chapter idea-071.html</span></p>
+
+<h3 class="tq">Idea 51 · AI for research</h3>
+
+<p class="ask">For 48 hours this sprint proposed ideas and tested none. When it started from data it could reach, did tests follow?</p>
+
+<details class="deeper reveal"><summary>See what happened</summary><div class="body"><b>Yes.</b> <b>3 in 3 hours</b> one first look and two analyses in hours 49 to 51, after none in the first 48. The comparison of two idea generators, which would test the idea itself, has not been run. <span class="mono">No prediction was written before this look</span> <em>First look, run once by the AI drafter. Nobody has checked it.</em></div></details>
+
+<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">A published discovery system chooses its own questions over datasets it is handed, and was evaluated on 21; it does not find its own data <button class="cite" data-c="autodiscovery2025">AutoDiscovery ’25</button>. One public index lists 3,648 datasets that ship inside 104 software packages, with a median of 150 rows <button class="cite" data-c="rdatasetsindex">Rdatasets index</button>, and it does not list the 27 years of observer records this sprint found inside another package <button class="cite" data-c="metfnsdata">MetFns tables</button>. We conjecture that an idea generator started from an index of reachable data is expected to turn out tested ideas at a rate the sprint’s first 48 hours never reached.</div></details>
+
+<p class="meta"><span class="mono">15 of 20 · below the bar · one unchecked first look · claims I51-C, I51-N, I51-E · chapter idea-051.html</span></p>
+
+<h3 class="tq">Idea 68 · Quantum optics</h3>
+
+<p class="ask">A Bell measurement built from beam splitters alone succeeds half the time. Does the program that will score new schemes get that right?</p>
+
+<details class="deeper reveal"><summary>See what happened</summary><div class="body"><b>Yes.</b> <b>0.5</b> exactly, for the textbook scheme, and none of 1,000 random schemes scored above zero. This checks the referee, not the idea. <span class="mono">●●● 3 of 3 predictions written first were met</span> <em>First look, run once by the AI drafter. Nobody has checked it.</em></div></details>
+
+<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">A 2018 study of Bell measurements helped by extra photons reports that its optimiser reached a success probability of 3/4 with four single photons, still 3/4 with six after more than 10,000 runs, could not reach eight photons, and for one helper state was beaten by a hand-built scheme, 7/12 against 5/9 <button class="cite" data-c="olivo2018">Olivo ’18</button>. We conjecture that a language-model search over structured schemes, each scored exactly, is expected to settle the six-photon case and reach the eight-photon one.</div></details>
+
+<p class="meta"><span class="mono">16 of 20 · cleared the bar · one unchecked first look · claims I68-C, I68-N, I68-E · chapter idea-068.html</span></p>
 
 <div class="openclaim">
-<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> every score on this page is a judgment made by the AI system that drafted it, in minutes, from a web search. None is a measurement and the author has not signed any of them. This is claim <span class="mono">G2</span> in the public ledger. The console checks only that each total is the sum of its four parts.
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> every result in these cards was computed once by the AI system that proposed the idea, usually within the hour and usually with predictions written down before the numbers came in, and nobody has checked it. A card reports a first look, not a finding. Its headline is one number from that look; the idea’s own page gives the rest, including what failed. The scripts and their printed outputs are in the repository, in <span class="mono">ideas/first-looks</span>. That these looks were run once and are unchecked is claim <span class="mono">G3</span> in the public ledger.
 </div>
 
-<p class="punch">The scores are opinions. The labels are promises.</p>
+<p class="punch">Each card is one run by one machine. Rerun one, and the next version names you.</p>
 
-<h2><span class="num">03</span>The ideas so far</h2>
+<p class="abstract"><b>One idea an hour, for 72 hours. Almost all of them untested.</b> Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72 and 73 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. <b>Don't trust this paper — run it.</b></p>
 
-<p>There are 73 so far, in the order they were proposed. The cards at the top of the page show the same ideas ranked by total score. Each idea has its own chapter page with the full argument and its sources.</p>
+<h2><span class="num">02</span>The other 54: proposed, not tested</h2>
+
+<p>These 54 ideas were written up and nothing in them has been tried. They are in the order they were proposed. Each has its own chapter page with the full argument and its sources.</p>
 
 <div class="openclaim">
-<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> every idea below is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72 and 73 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: <span class="mono">C</span> for feasibility, <span class="mono">N</span> for novelty, <span class="mono">E</span> for the scores. <b>The first person to confirm or refute one of them gets named credit in the next version.</b>
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> every idea on this page is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72 and 73 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: <span class="mono">C</span> for feasibility, <span class="mono">N</span> for novelty, <span class="mono">E</span> for the scores. <b>The first person to confirm or refute one of them gets named credit in the next version.</b>
 </div>
 
 <h3 class="entry">Idea 1 — An AI physicist with real photons in the loop</h3>
@@ -435,86 +607,6 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 
 <details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">Botanists score how much light a plant needs on a nine-step scale, and a harmonised table gives that score for 8,168 European species <button class="cite" data-c="tichy2023">Tichý ’23</button>. Elsewhere such values are thin: one North American index covers 347 understory species, seen as an excerpt <button class="cite" data-c="shadeindex">shade index, N. America</button>. On a large nature-photo site the exposure data are stripped from downloads but shown on each photo’s page <button class="cite" data-c="inatforum2022">photo-site forum ’22</button>. We conjecture that those settings are expected to work as a light meter for where each species grows.</div></details>
 
-<h3 class="entry">Idea 49 — How faint can you see: meteor watchers’ star counts as a forty-year naked-eye record of sky brightness</h3>
-
-<p class="hook">Meteor watchers have written down the faintest star they could see, at every watch, since 1984. Nobody has read it as a record of the sky.</p>
-
-<p class="meta"><span class="mono">17 of 20 · cleared the bar · untested: claims I49-C, I49-N, I49-E · chapter idea-049.html</span></p>
-
-<details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">Visual meteor observers must log the faintest star they can see, found by counting stars in set fields, throughout every watch <button class="cite" data-c="imoobs">IMO observing page</button>. By a research centre’s account, a citizen-science study found the night sky brightening by about 9.6 percent a year from 2011 to 2022 while satellites saw a slight fall <button class="cite" data-c="kybapress">GFZ press ’23</button>. An old software package ships 27 years of the meteor reports <button class="cite" data-c="metfnsdata">MetFns tables</button>; a first look at them, unchecked, found trends between −0.17 and +0.03 magnitudes per decade, depending on the controls. We conjecture that the full record is expected to test the brightening at dark sites.</div></details>
-
-<h3 class="entry">Idea 50 — The solar cycle, seen by eye: a positive control for the naked-eye sky record, run and not passed</h3>
-
-<p class="hook">The sky’s own glow follows the sunspot cycle. If meteor watchers’ star counts can see the sky change, they should see that. Tested within the hour: they barely do.</p>
-
-<p class="meta"><span class="mono">16 of 20 · below the bar on upside · untested: claims I50-C, I50-N, I50-E · chapter idea-050.html</span></p>
-
-<details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">Above a mountain observatory the yearly average night-sky brightness ranged over 0.6 magnitudes per square arcsecond across one sunspot cycle, the airglow part changing 4.5-fold <button class="cite" data-c="krisciunas1997">Krisciunas ’97</button>. Meteor observers log the faintest star they can see at every watch <button class="cite" data-c="imoobs">IMO observing page</button>, and 27 years of those logs ship with an old software package <button class="cite" data-c="metfnsdata">MetFns tables</button>. We conjectured that the logs would show the cycle. A test fixed in advance, run once and unchecked, did not pass.</div></details>
-
-<h3 class="entry">Idea 51 — Reach first: let the idea generator start from the data it can touch within the hour</h3>
-
-<p class="hook">In 48 hours this sprint tested nothing. Then it started from data it could reach and ran three analyses in three hours.</p>
-
-<p class="meta"><span class="mono">15 of 20 · below the bar · untested: claims I51-C, I51-N, I51-E · chapter idea-051.html</span></p>
-
-<details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">A published discovery system chooses its own questions over datasets it is handed, and was evaluated on 21; it does not find its own data <button class="cite" data-c="autodiscovery2025">AutoDiscovery ’25</button>. One public index lists 3,648 datasets that ship inside 104 software packages, with a median of 150 rows <button class="cite" data-c="rdatasetsindex">Rdatasets index</button>, and it does not list the 27 years of observer records this sprint found inside another package <button class="cite" data-c="metfnsdata">MetFns tables</button>. We conjecture that an idea generator started from an index of reachable data is expected to turn out tested ideas at a rate the sprint’s first 48 hours never reached.</div></details>
-
-<h3 class="entry">Idea 52 — The Moon as a standard lamp: reading the brightness of the night sky from naked-eye star counts</h3>
-
-<p class="hook">The Moon is a lamp of known brightness. Watch how a stargazer’s limit falls under it and you can read the brightness of their sky. Five predictions written first, five met.</p>
-
-<p class="meta"><span class="mono">17 of 20 · cleared the bar · untested: claims I52-C, I52-N, I52-E · chapter idea-052.html</span></p>
-
-<details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">Meteor observers find the faintest star they can see by counting stars in set fields, several times a watch <button class="cite" data-c="imolmtables">IMO star-count tables</button>. A published model gives the light the Moon adds to any patch of sky <button class="cite" data-c="specsimks">moonlight model code</button>. An old software package ships 27 years of these reports <button class="cite" data-c="metfnsdata">MetFns tables</button>. In tests fixed in advance, run once and unchecked, the reported limit fell by 0.40 magnitudes for each magnitude per square arcsecond of predicted moonlight, and the response put the darkest sites 1.25 magnitudes per square arcsecond darker than the brightest. We conjecture that the method is expected to give sky brightness histories in physical units back to 1984.</div></details>
-
-<h3 class="entry">Idea 53 — The sky atlas against five thousand pairs of eyes: checking a satellite-based map of sky brightness with Moon-calibrated star counts</h3>
-
-<p class="hook">The light-pollution maps are models. Five thousand stargazers under the Moon give a second opinion. They agree in the middle and part ways at both ends.</p>
-
-<p class="meta"><span class="mono">15 of 20 · below the bar · untested: claims I53-C, I53-N, I53-E · chapter idea-053.html</span></p>
-
-<details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">A widely used atlas of night-sky brightness is, by its author’s account, not based on direct measurements but computed from satellite images of ground lights <button class="cite" data-c="lorenzatlas">Lorenz atlas</button>. An old software package ships 27 years of meteor observers’ star counts, with places given to a tenth of a degree <button class="cite" data-c="metfnsdata">MetFns tables</button>. An earlier check of the first such atlas used naked-eye reports made after the Moon had set <button class="cite" data-c="kyba2013">Kyba ’13</button>. In a test fixed in advance, run once and unchecked, Moon-inferred sky brightness agreed with the atlas within 0.3 magnitudes per square arcsecond in the middle of the range and missed by about 1 at both ends. We conjecture that exact coordinates are expected to narrow the gap.</div></details>
-
-<h3 class="entry">Idea 54 — What an opinion about an untested idea is worth: fitting the idea rubric to before-and-after expert reviews</h3>
-
-<p class="hook">43 research ideas were scored by experts, then carried out, then scored again. The score before predicted the score after with a correlation of +0.03.</p>
-
-<p class="meta"><span class="mono">15 of 20 · below the bar · untested: claims I54-C, I54-N, I54-E · chapter idea-054.html</span></p>
-
-<details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">A public repository holds expert reviews of the same research ideas before and after they were carried out <button class="cite" data-c="sireviewsrepo">idea reviews repo</button>. By its abstract, seen as an excerpt, the scores of ideas written by a language model fell further after execution than those of ideas written by experts <button class="cite" data-c="siexecution2025">Si ’25 execution</button>; the earlier study had found the model’s ideas judged more novel <button class="cite" data-c="siideation2024">Si ’24 ideation</button>. In a test fixed in advance, run once and unchecked, no score given before execution predicted the overall score after it across the 43 ideas; feasibility came closest at +0.18. We conjecture that a rubric fitted to outcomes is expected to weight feasibility above novelty.</div></details>
-
-<h3 class="entry">Idea 55 — The honest ledger: how much of a propose-test-accept loop’s recorded progress is real, read from a chess engine’s thirteen years of tests</h3>
-
-<p class="hook">A chess engine’s thirteen-year ledger of accepted improvements adds up to 2,900 rating points. Its own yardstick measured 850.</p>
-
-<p class="meta"><span class="mono">15 of 20 · below the bar · untested: claims I55-C, I55-N, I55-E · chapter idea-055.html</span></p>
-
-<details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">Each accepted change to one chess engine carries, in its commit message, the result of the sequential tests it passed <button class="cite" data-c="sfrepo">engine commit log</button>, and the project separately measures the development version against its last release in fixed matches of tens of thousands of games <button class="cite" data-c="sfregression">engine regression tests</button>. By one preprint, seen as an excerpt, language-model loops that keep a change when it scores better overstate their gains through selection under noise <button class="cite" data-c="winnerscurse2026">winner’s curse in loops ’26</button>. In a test fixed in advance and unchecked, the engine’s recorded gains summed to 3.4 times its measured progress. We conjecture that the record can calibrate a correction for AI research loops.</div></details>
-
-<h3 class="entry">Idea 56 — No fresh-eyes bonus: the random impact rule, checked against a yardstick that is not citations</h3>
-
-<p class="hook">We bet that newcomers bring the biggest ideas. On 1,019 measured ideas from 146 contributors, they do not: a contributor’s best idea comes at a random point in their run.</p>
-
-<p class="meta"><span class="mono">16 of 20 · below the bar on upside · untested: claims I56-C, I56-N, I56-E · chapter idea-056.html</span></p>
-
-<details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">A 2016 study, seen as excerpts, found that a scientist’s highest-impact paper falls at random within their sequence of papers, measured by citations <button class="cite" data-c="sinatra2016">Sinatra ’16</button>. A chess engine’s commit history records each accepted idea with the result of the test it passed, its author and its date <button class="cite" data-c="sfrepo">engine commit log</button>. In a test fixed in advance, run once and unchecked, the first accepted ideas of 68 contributors were no larger than their later ones, and the largest idea of each of 42 contributors fell at 0.485 of the way through their sequence, against 0.5 for chance. We conjecture that the rule is expected to hold wherever impact is measured directly.</div></details>
-
-<h3 class="entry">Idea 57 — Do a quantum computer’s errors keep to themselves? An outsider’s check of error independence from the maker’s own shot records</h3>
-
-<p class="hook">We bet a quantum computer’s errors travel together. In 175,200 public shot records from four machines, they do not. An outsider can now check that, any time.</p>
-
-<p class="meta"><span class="mono">15 of 20 · below the bar · untested: claims I57-C, I57-N, I57-E · chapter idea-057.html</span></p>
-
-<details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">A maker of trapped-ion quantum computers publishes the data behind its product data sheets, including every shot of benchmark circuits run in several gate zones at once <button class="cite" data-c="qtmspecrepo">maker’s spec data</button>. By excerpts of its own papers, simultaneous benchmarking showed correlation errors between zones to be minimal <button class="cite" data-c="qccd2020">QCCD paper ’20</button>. In a test fixed in advance, run once and unchecked, 175,200 zone-shots with 21,218 failures showed no excess of shots in which several zones fail together, and no tendency for failures to follow failures. We conjecture that these records are expected to support a standing outside check of hardware claims.</div></details>
-
-<h3 class="entry">Idea 58 — Does ‘not worse’ add up to worse? Non-inferiority creep, measured where the truth is known</h3>
-
-<p class="hook">Medicine fears that accepting ‘not worse’ again and again ends in worse. In the one place the truth is known, 820 such acceptances cost nothing measurable.</p>
-
-<p class="meta"><span class="mono">16 of 20 · below the bar on upside · untested: claims I58-C, I58-N, I58-E · chapter idea-058.html</span></p>
-
-<details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">A simulation study in medicine, seen as an excerpt, warns that serial use of non-inferiority trials may approve treatments with meaningfully less benefit <button class="cite" data-c="biocreepsim2015">bio-creep simulation ’15</button>. A chess engine’s record holds 899 accepted simplifications, each tested as not worse than a small margin <button class="cite" data-c="sfrepo">engine commit log</button>, and regression tests that measure the engine’s true progress <button class="cite" data-c="sfregression">engine regression tests</button>. In a test fixed in advance, run once and unchecked, each simplification changed the engine’s strength by +0.10 rating points (interval −0.08 to +0.28): no creep. We conjecture that creep is expected to depend on what is proposed, not on the test.</div></details>
-
 <h3 class="entry">Idea 59 — The house that does physics: a home already wired with sensors and switches as a self-driving lab for an AI experimenter</h3>
 
 <p class="hook">An AI can propose a thousand experiments and run none. A smart home is a lab it could run today: real switches, real sensors, a few dozen experiments a day.</p>
@@ -531,22 +623,6 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 
 <details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">A review of fragrance perception reports that makers often hear a product’s scent fades quickly, and attributes this to olfactory adaptation: continued exposure lowers an odour’s perceived intensity <button class="cite" data-c="dalton2000">Dalton ’00</button>. By a perfume seller’s summary of the research, seen as an excerpt, more than half of the adaptation can occur within two minutes <button class="cite" data-c="scentoblog">perfume seller’s blog</button>. We conjecture that a hobby gas sensor above a scented strip, logged beside the wearer’s ratings and a rested nose, is expected to show how much of the fading is the perfume and how much is the wearer.</div></details>
 
-<h3 class="entry">Idea 61 — How often is a pattern wrong? The conjecture ledger inside the integer-sequence encyclopedia</h3>
-
-<p class="hook">People have signed and dated their guesses in the integer-sequence encyclopedia for decades, and others have signed the proofs and the counterexamples. First look: about one recorded outcome in four is a refutation.</p>
-
-<p class="meta"><span class="mono">16 of 20 · below the bar on upside · untested: claims I61-C, I61-N, I61-E · chapter idea-061.html</span></p>
-
-<details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">A benchmark of 492 open conjectures from the integer-sequence encyclopedia reports that language models settled 147 of them at 50 dollars an attempt <button class="cite" data-c="oeisopen2026">OEIS Open ’26</button>. In a first look run once by the AI drafter on a quarter of the encyclopedia’s public files <button class="cite" data-c="oeisdata">sequence data repository</button>, 424 conjecture lines carry a recorded outcome and 96 of them, 23 percent, are refutations; nobody has checked it. We conjecture that this ledger is expected to give AI systems a dated exam in knowing which patterns will break.</div></details>
-
-<h3 class="entry">Idea 62 — How many terms is enough? Laplace’s rule of succession, measured on integer sequences</h3>
-
-<p class="hook">Two sequences agree on twenty terms. Laplace’s rule says they part next with chance 1 in 22. Measured on the integer-sequence encyclopedia, it is nearer 1 in 5 by pairs and 1 in 10 by groups.</p>
-
-<p class="meta"><span class="mono">16 of 20 · below the bar on upside · untested: claims I62-C, I62-N, I62-E · chapter idea-062.html</span></p>
-
-<details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">A 2016 paper on look-alike sequences records pairs that agree for thousands of terms before parting, and by an automated reader’s account gives no statistics on how often or how late that happens <button class="cite" data-c="pisot2016">Pisot sequences ’16</button>. In a first look run once by the AI drafter on the encyclopedia’s public files <button class="cite" data-c="oeisdatafull">sequence data repository, all files</button>, two entries that agree on 20 terms part at the next one about one time in five counted by pairs and one in ten counted by groups, against Laplace’s 1 in 22; nobody has checked it. We conjecture that a measured break rate is expected to serve as the prior an AI conjecturer lacks.</div></details>
-
 <h3 class="entry">Idea 63 — Does every plastic remember? A bench test of the contact-history rule of static electricity</h3>
 
 <p class="hook">Silicone remembers how often it has been touched, and charges negative for it. One material was tested. A press, a metal can and a charge amplifier could say whether rubber, latex and polyurethane remember too.</p>
@@ -554,14 +630,6 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 <p class="meta"><span class="mono">15 of 20 · below the bar · untested: claims I63-C, I63-N, I63-E · chapter idea-063.html</span></p>
 
 <details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">A 2025 paper reports that identical silicone samples order themselves into a triboelectric series, the more-contacted sample charging negative; only that material was tested, and the authors leave open whether the effect is widespread across polymers <button class="cite" data-c="sobarzo2025full">Sobarzo ’25, full article</button>. A referee, in the published review file seen as an excerpt, made the same point <button class="cite" data-c="sobarzoreview">referee report ’25</button>. We conjecture that a tapping rig on a home bench is expected to show within two weeks whether other soft polymers carry the same memory.</div></details>
-
-<h3 class="entry">Idea 64 — The referee’s wish list: what reviewers asked for and authors declined, as a queue an AI can work through</h3>
-
-<p class="hook">‘That is beyond the scope of this paper.’ Every time authors write it, a referee’s specific request stays on the page, undone. One journal publishes thousands of them as text a program can read.</p>
-
-<p class="meta"><span class="mono">16 of 20 · cleared the bar · untested: claims I64-C, I64-N, I64-E · chapter idea-064.html</span></p>
-
-<details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">One journal publishes its articles with the reviews and the authors’ replies as machine-readable text in a public repository <button class="cite" data-c="eliferepo">journal article repository</button>. In a first look run once by the AI drafter on 1,400 of those articles, 46 percent of the ones with an author reply contain a reply of the kind ‘beyond the scope’ or ‘future work’; by the drafter’s own reading of 30 such passages, 14 name a concrete piece of work that was asked for and not done, and 4 need no laboratory; nobody has checked it. A 2026 study audits the promises authors make to reviewers and, by an automated reader’s account, does not look at what they decline <button class="cite" data-c="commitcheck2026">author promises ’26</button>. We conjecture that the declined, analysis-only requests are expected to form a queue an AI can work through.</div></details>
 
 <h3 class="entry">Idea 65 — Can your brain feel north? A home replication of the human magnetic-sense brainwave result</h3>
 
@@ -587,63 +655,47 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 
 <details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">A national energy agency reports that commercial electricity sales in Virginia rose by nearly 30.0 million megawatt-hours between 2019 and 2025, driven largely by data centres, and that the zone’s summer peak in 2025 was 23 percent above 2019; by an automated reader’s account the article reports no minimum loads and does not estimate data-centre load from the hourly shape <button class="cite" data-c="eiava2026">energy agency, Virginia ’26</button>. We conjecture that the rise of the floor of hourly demand is expected to work as a public meter for always-on load, region by region.</div></details>
 
-<h3 class="entry">Idea 68 — Half is not the limit: a program search for better Bell measurements with spare single photons</h3>
-
-<p class="hook">A Bell measurement with beam splitters works half the time; spare photons raise that. A 2018 optimiser stalled at six photons and lost to a hand-built scheme. Search over schemes written as programs instead.</p>
-
-<p class="meta"><span class="mono">16 of 20 · cleared the bar · untested: claims I68-C, I68-N, I68-E · chapter idea-068.html</span></p>
-
-<details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">A 2018 study of Bell measurements helped by extra photons reports that its optimiser reached a success probability of 3/4 with four single photons, still 3/4 with six after more than 10,000 runs, could not reach eight photons, and for one helper state was beaten by a hand-built scheme, 7/12 against 5/9 <button class="cite" data-c="olivo2018">Olivo ’18</button>. We conjecture that a language-model search over structured schemes, each scored exactly, is expected to settle the six-photon case and reach the eight-photon one.</div></details>
-
-<h3 class="entry">Idea 69 — Count the newcomers: a meter of what AI adds to real research output, read from who extends the hard integer sequences</h3>
-
-<p class="hook">New terms of hard integer sequences must be computed and pass an editor. For fifteen years about 170 people a year signed such a note. In 2026, 462 did, and 321 of them were new.</p>
-
-<p class="meta"><span class="mono">17 of 20 · cleared the bar · untested: claims I69-C, I69-N, I69-E · chapter idea-069.html</span></p>
-
-<details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">In a first look run once by the AI drafter on the encyclopedia’s public files <button class="cite" data-c="oeisdataext">sequence data repository, extension notes</button>, signed notes recording newly computed terms numbered 5,173 in 2026 against a yearly mean of 2,651 over 2021 to 2024, and 462 people signed them against a mean of 168; 321 of the 462 had never signed one before; nobody has checked it. The encyclopedia’s own page, seen as an excerpt, forbids text-generating AI in submissions <button class="cite" data-c="oeisaipolicy">encyclopedia’s AI rule</button>. We conjecture that AI coding help lies behind the rise, which the count alone does not show.</div></details>
-
-<h3 class="entry">Idea 70 — The encyclopedia that checks itself: an automatic referee built from entries that are defined by other entries</h3>
-
-<p class="hook">If an entry is named ‘Partial sums of’ another, add up the other’s terms and compare. Of 1,500 such entries, nine did not match, and three of the nine cannot both be right.</p>
-
-<p class="meta"><span class="mono">15 of 20 · below the bar · untested: claims I70-C, I70-N, I70-E · chapter idea-070.html</span></p>
-
-<details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">In a first look run once by the AI drafter on the encyclopedia’s public files <button class="cite" data-c="oeisdataself">sequence data repository, names and terms</button>, 1,500 entries whose whole name is ‘Partial sums of’ or ‘First differences of’ another entry were recomputed from that entry: 1,359 matched, 132 matched after a shift, and 9 did not; nobody has checked it. The encyclopedia’s own pages, seen as excerpts, already list consistency searches run by an editor <button class="cite" data-c="consistencywiki">editor’s consistency page</button>. We conjecture that widening the check to every entry defined over other entries is expected to give editors a short list worth a second look.</div></details>
-
-<h3 class="entry">Idea 71 — The open-row sweep: give every testable unverified claim in the earlier dossiers a one-hour look at real data</h3>
-
-<p class="hook">Fifteen earlier dossiers hold 1,222 claims; 498 are still open. About one open claim in eight could be tested on public data within an hour. Sweep those, one hour each.</p>
-
-<p class="meta"><span class="mono">15 of 20 · below the bar · untested: claims I71-C, I71-N, I71-E · chapter idea-071.html</span></p>
-
-<details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">In a first look run once by the AI drafter on the claim ledgers of the author’s 15 earlier public dossiers <button class="cite" data-c="ownledgers">the earlier dossiers’ ledgers</button>, 498 of 1,222 rows carry an open status; of 30 open rows read by the drafter, 4 could be tested within an hour on public data, fewer than predicted; nobody has checked it. Automated testing of stated hypotheses against data already exists as a method <button class="cite" data-c="popper2025">POPPER ’25</button>. We conjecture that a sweep of the testable rows is expected to turn several dozen open claims into tested ones.</div></details>
-
-<h3 class="entry">Idea 72 — The watch list: which numbers in the particle data book will move next?</h3>
-
-<p class="hook">Nearly one new particle measurement in five misses the earlier average by more than two errors. Which values will move is partly predictable. Publish the list, dated, and let the next data book grade it.</p>
-
-<p class="meta"><span class="mono">16 of 20 · below the bar on upside · untested: claims I72-C, I72-N, I72-E · chapter idea-072.html</span></p>
-
-<details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">In a first look run once by the AI drafter on the Particle Data Group’s own database <button class="cite" data-c="pdgdb2026">PDG database ’26</button>, 18.1 percent of 9,779 new measurements sat more than two combined errors from the average of the earlier ones, and properties in tension before 2001 moved 1.6 times as often as the rest; a guess about single-method properties failed; nobody has checked it. That scientific error bars have heavy tails is known from an all-pairs study <button class="cite" data-c="notnormal2016">Not Normal ’16</button>. We conjecture that a dated, backtested watch list of today’s values is expected to pick out those most likely to move.</div></details>
-
-<h3 class="entry">Idea 73 — Did the limit hold? Grading physics’ ‘nothing found’ claims by what was found later</h3>
-
-<p class="hook">Physics’ ‘nothing found’ claims can be graded: the thing was often found later. In a first look, 90 percent limits on decay rates were later exceeded about 8 percent of the time. The label roughly holds.</p>
-
-<p class="meta"><span class="mono">16 of 20 · below the bar on upside · untested: claims I73-C, I73-N, I73-E · chapter idea-073.html</span></p>
-
-<details class="deeper"><summary>The case in one paragraph, with sources</summary><div class="body">In a first look run once by the AI drafter on the Particle Data Group’s own database <button class="cite" data-c="pdgdb2026">PDG database ’26</button>, three of four written predictions failed, partly because search tables were miscounted; in a second run that was not blind, 7.7 percent of 847 branching-fraction limits at 90 percent confidence were later exceeded by the measured value; nobody has checked it. A 2026 study grades limits at the Large Hadron Collider against their own expected bands, not against later measurements <button class="cite" data-c="lhcmeta2026">LHC limits meta-analysis ’26</button>. We conjecture that a survival table by kind of claim is expected to improve an AI referee’s calibration.</div></details>
-
 <p class="punch">Every entry above is a bet. The first experiment is how each one gets settled.</p>
 
-<h2><span class="num">04</span>How far to trust this</h2>
+<h2><span class="num">03</span>Why a sprint</h2>
+
+<p>The earlier dossiers in this series were desk research: surveys, error budgets and attempted blueprints, all assembled from what is public. They kept arriving at the same wall. Without measurements coming back, each further round was argument about argument. The author’s verdict was that research without a steady stream of experimental feedback is close to philosophy.</p>
+
+<p>So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.</p>
+
+<p>The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72 and 73 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.</p>
+
+<p class="punch">An idea without a first measurement does not make the list.</p>
+
+<h2><span class="num">04</span>How an idea is built and scored</h2>
+
+<p>Each hour the AI system searches the web, settles on one idea, checks whether someone has already done it, and writes it up in a fixed shape: the idea, why it may be timely, the first experiment, what would make it matter, and what would kill it. When the check finds the ground already taken, the idea is dropped or narrowed, and the chapter says so.</p>
+
+<p>Each idea then gets four scores from 1 to 5. <b>Upside</b> is how large the result would be if it worked. <b>Novelty</b> is how unoccupied the ground looked after the check. <b>Data speed</b> is how soon real measurements are expected. <b>Solo fit</b> is how feasible it is for one physicist with an AI system, a laptop and a small budget. The four are added to a total out of 20, and the console at the foot of this page recomputes every total.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> every score on this page is a judgment made by the AI system that drafted it, in minutes, from a web search. None is a measurement and the author has not signed any of them. This is claim <span class="mono">G2</span> in the public ledger. The console checks only that each total is the sum of its four parts.
+</div>
+
+<p class="punch">The scores are opinions. The labels are promises.</p>
+
+<h2><span class="num">05</span>How far to trust this</h2>
 
 <p>Not far yet. Every idea was researched and written by an AI system inside one hour. Its sources were fetched by an automated reader, most of them once and many only as an abstract page; a few were seen only as search-engine excerpts, and the audit trail says which. No person has opened any of them.</p>
 
 <p>No hostile referee has read any idea. The plan is one such pass a day on the highest-scoring ideas, with every finding published. The novelty checks are short web searches, so an idea called new here is new only to our knowledge. The author has not reviewed the list.</p>
 
 <p class="punch">Read this as a notebook kept in public, not as a set of results.</p>
+
+<h2><span class="num">06</span>Every idea, ranked, and the checks</h2>
+
+<p>The cards below show all 73 ideas ranked by the AI drafter’s total score. Under them, the console recomputes each total from its four parts.</p>
+
+<!--mount:landscape-->
+
+<!--mount:console-->
+
+<!--mount:howto-->
 <!--/slot:body-->
 <!--slot:head_extra-->
 
@@ -717,6 +769,44 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
   .av-card.go .av-top .s-chip{display:none}
   .av-card .av-thesis{font-weight:600}
   /* MODERN-LOOK:END */
+
+  h3.tq{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:30px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+  h3.tq a{color:inherit;text-decoration:none}
+  p.ask{font-weight:750;font-size:23px;line-height:1.22;letter-spacing:-.018em;margin:8px 0 12px;max-width:none;text-wrap:pretty}
+  details.reveal{margin:8px 0}
+  details.reveal .body{font-size:16.5px;line-height:1.5;color:var(--ink)}
+  details.reveal .body b:nth-of-type(1){display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:4px 11px;border-radius:999px;background:var(--ink);color:#fff}
+  details.reveal .body b:nth-of-type(2){display:block;font-size:clamp(40px,13vw,58px);font-weight:800;letter-spacing:-.035em;line-height:1.02;color:var(--accent);margin:12px 0 6px}
+  details.reveal .body .mono{display:block;margin-top:12px;font-size:12.5px;color:var(--ink)}
+  details.reveal .body em{display:block;margin-top:6px;font-style:normal;font-size:13px;color:var(--ink2)}
+  details.case{margin:6px 0}
+  .calls{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:18px 0 0;min-height:22px;max-width:none;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .calls button{font:inherit;color:var(--accent);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+  .deck{display:flex;gap:14px;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:10px -20px 6px;padding:6px 20px 22px;scroll-padding:0 20px}
+  .deck::-webkit-scrollbar{display:none}
+  .tcard{flex:0 0 88%;box-sizing:border-box;scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 34px rgba(13,17,23,.08);padding:18px 20px 14px;min-height:460px;min-height:min(64svh,520px);display:flex;flex-direction:column}
+  .tcard h3.tq{margin:0;padding:0;border:0;display:flex;justify-content:space-between;gap:10px}
+  .tcard h3.tq .count{color:var(--ink2);font-weight:500;white-space:nowrap}
+  .tcard p.ask{font-size:clamp(22px,6.2vw,26px);margin:12px 0 16px}
+  .guess{display:flex;gap:10px;margin-top:auto}
+  .guess[hidden]{display:none}
+  .guess button{flex:1;min-height:56px;border-radius:16px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font-family:var(--display);font-size:18px;font-weight:700;cursor:pointer}
+  .guess button:active{background:var(--ink);color:#fff}
+  .called{font-weight:700;font-size:15px;margin:0 0 6px;max-width:none}
+  .called.ok{color:#047857}
+  .called.miss{color:#b45309}
+  .tcard details.reveal{border:0;background:transparent;margin:6px 0 0}
+  .tcard details.reveal summary{padding:10px 0 2px;font-family:var(--display);font-size:13.5px;font-weight:500;color:var(--ink2)}
+  .tcard details.reveal[open] summary{display:none}
+  .tcard details.reveal .body{padding:0}
+  .tcard details.case{border:0;border-top:1px solid var(--line);border-radius:0;margin:14px 0 0;background:transparent}
+  .tcard details.case summary{padding:12px 0 6px}
+  .tcard details.case .body{padding:0 0 8px}
+  .tcard p.meta{margin:6px 0 0;line-height:1.45}
+  .tcard p.meta .mono{font-size:11px}
+  .tcard details.deeper{box-shadow:none}
+  .tcard h3.tq a{flex:1}
+  @media(min-width:760px){.deck{display:grid;grid-template-columns:1fr 1fr;overflow:visible;margin:10px 0 6px;padding:6px 0 10px}.tcard{min-height:340px}}
 <!--/slot:head_extra-->
 <!--slot:cites-->
 <!-- GENERATED by tools/build_ideas.py from ideas/*.json. Edit the JSON or the script, not this file. -->
@@ -1646,14 +1736,56 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 </div>
 
 <footer>
-  <b>About this edition:</b> this page is Chapter 1 of the dossier, the list, in self-explaining form — the idea <a href="#landscape">landscape</a> and the consistency console up top, the narrative below. Each idea is a chapter on its own page: <a href="idea-001.html">Idea 1</a> &nbsp;·&nbsp; <a href="idea-002.html">Idea 2</a> &nbsp;·&nbsp; <a href="idea-003.html">Idea 3</a> &nbsp;·&nbsp; <a href="idea-004.html">Idea 4</a> &nbsp;·&nbsp; <a href="idea-005.html">Idea 5</a> &nbsp;·&nbsp; <a href="idea-006.html">Idea 6</a> &nbsp;·&nbsp; <a href="idea-007.html">Idea 7</a> &nbsp;·&nbsp; <a href="idea-008.html">Idea 8</a> &nbsp;·&nbsp; <a href="idea-009.html">Idea 9</a> &nbsp;·&nbsp; <a href="idea-010.html">Idea 10</a> &nbsp;·&nbsp; <a href="idea-011.html">Idea 11</a> &nbsp;·&nbsp; <a href="idea-012.html">Idea 12</a> &nbsp;·&nbsp; <a href="idea-013.html">Idea 13</a> &nbsp;·&nbsp; <a href="idea-014.html">Idea 14</a> &nbsp;·&nbsp; <a href="idea-015.html">Idea 15</a> &nbsp;·&nbsp; <a href="idea-016.html">Idea 16</a> &nbsp;·&nbsp; <a href="idea-017.html">Idea 17</a> &nbsp;·&nbsp; <a href="idea-018.html">Idea 18</a> &nbsp;·&nbsp; <a href="idea-019.html">Idea 19</a> &nbsp;·&nbsp; <a href="idea-020.html">Idea 20</a> &nbsp;·&nbsp; <a href="idea-021.html">Idea 21</a> &nbsp;·&nbsp; <a href="idea-022.html">Idea 22</a> &nbsp;·&nbsp; <a href="idea-023.html">Idea 23</a> &nbsp;·&nbsp; <a href="idea-024.html">Idea 24</a> &nbsp;·&nbsp; <a href="idea-025.html">Idea 25</a> &nbsp;·&nbsp; <a href="idea-026.html">Idea 26</a> &nbsp;·&nbsp; <a href="idea-027.html">Idea 27</a> &nbsp;·&nbsp; <a href="idea-028.html">Idea 28</a> &nbsp;·&nbsp; <a href="idea-029.html">Idea 29</a> &nbsp;·&nbsp; <a href="idea-030.html">Idea 30</a> &nbsp;·&nbsp; <a href="idea-031.html">Idea 31</a> &nbsp;·&nbsp; <a href="idea-032.html">Idea 32</a> &nbsp;·&nbsp; <a href="idea-033.html">Idea 33</a> &nbsp;·&nbsp; <a href="idea-034.html">Idea 34</a> &nbsp;·&nbsp; <a href="idea-035.html">Idea 35</a> &nbsp;·&nbsp; <a href="idea-036.html">Idea 36</a> &nbsp;·&nbsp; <a href="idea-037.html">Idea 37</a> &nbsp;·&nbsp; <a href="idea-038.html">Idea 38</a> &nbsp;·&nbsp; <a href="idea-039.html">Idea 39</a> &nbsp;·&nbsp; <a href="idea-040.html">Idea 40</a> &nbsp;·&nbsp; <a href="idea-041.html">Idea 41</a> &nbsp;·&nbsp; <a href="idea-042.html">Idea 42</a> &nbsp;·&nbsp; <a href="idea-043.html">Idea 43</a> &nbsp;·&nbsp; <a href="idea-044.html">Idea 44</a> &nbsp;·&nbsp; <a href="idea-045.html">Idea 45</a> &nbsp;·&nbsp; <a href="idea-046.html">Idea 46</a> &nbsp;·&nbsp; <a href="idea-047.html">Idea 47</a> &nbsp;·&nbsp; <a href="idea-048.html">Idea 48</a> &nbsp;·&nbsp; <a href="idea-049.html">Idea 49</a> &nbsp;·&nbsp; <a href="idea-050.html">Idea 50</a> &nbsp;·&nbsp; <a href="idea-051.html">Idea 51</a> &nbsp;·&nbsp; <a href="idea-052.html">Idea 52</a> &nbsp;·&nbsp; <a href="idea-053.html">Idea 53</a> &nbsp;·&nbsp; <a href="idea-054.html">Idea 54</a> &nbsp;·&nbsp; <a href="idea-055.html">Idea 55</a> &nbsp;·&nbsp; <a href="idea-056.html">Idea 56</a> &nbsp;·&nbsp; <a href="idea-057.html">Idea 57</a> &nbsp;·&nbsp; <a href="idea-058.html">Idea 58</a> &nbsp;·&nbsp; <a href="idea-059.html">Idea 59</a> &nbsp;·&nbsp; <a href="idea-060.html">Idea 60</a> &nbsp;·&nbsp; <a href="idea-061.html">Idea 61</a> &nbsp;·&nbsp; <a href="idea-062.html">Idea 62</a> &nbsp;·&nbsp; <a href="idea-063.html">Idea 63</a> &nbsp;·&nbsp; <a href="idea-064.html">Idea 64</a> &nbsp;·&nbsp; <a href="idea-065.html">Idea 65</a> &nbsp;·&nbsp; <a href="idea-066.html">Idea 66</a> &nbsp;·&nbsp; <a href="idea-067.html">Idea 67</a> &nbsp;·&nbsp; <a href="idea-068.html">Idea 68</a> &nbsp;·&nbsp; <a href="idea-069.html">Idea 69</a> &nbsp;·&nbsp; <a href="idea-070.html">Idea 70</a> &nbsp;·&nbsp; <a href="idea-071.html">Idea 71</a> &nbsp;·&nbsp; <a href="idea-072.html">Idea 72</a> &nbsp;·&nbsp; <a href="idea-073.html">Idea 73</a>. All chapters are listed <a href="lineage.html">here</a>. The <a href="dossier.html">audit trail</a> says how each source was read and what has not been reviewed. The pages are living: none is sealed and none carries a DOI.
+  <b>About this edition:</b> this page is Chapter 1 of the dossier, the list, in self-explaining form — the tested ideas first, then the rest of the list and the narrative, and at the foot the ranked <a href="#landscape">landscape</a> and the consistency console. Each idea is a chapter on its own page: <a href="idea-001.html">Idea 1</a> &nbsp;·&nbsp; <a href="idea-002.html">Idea 2</a> &nbsp;·&nbsp; <a href="idea-003.html">Idea 3</a> &nbsp;·&nbsp; <a href="idea-004.html">Idea 4</a> &nbsp;·&nbsp; <a href="idea-005.html">Idea 5</a> &nbsp;·&nbsp; <a href="idea-006.html">Idea 6</a> &nbsp;·&nbsp; <a href="idea-007.html">Idea 7</a> &nbsp;·&nbsp; <a href="idea-008.html">Idea 8</a> &nbsp;·&nbsp; <a href="idea-009.html">Idea 9</a> &nbsp;·&nbsp; <a href="idea-010.html">Idea 10</a> &nbsp;·&nbsp; <a href="idea-011.html">Idea 11</a> &nbsp;·&nbsp; <a href="idea-012.html">Idea 12</a> &nbsp;·&nbsp; <a href="idea-013.html">Idea 13</a> &nbsp;·&nbsp; <a href="idea-014.html">Idea 14</a> &nbsp;·&nbsp; <a href="idea-015.html">Idea 15</a> &nbsp;·&nbsp; <a href="idea-016.html">Idea 16</a> &nbsp;·&nbsp; <a href="idea-017.html">Idea 17</a> &nbsp;·&nbsp; <a href="idea-018.html">Idea 18</a> &nbsp;·&nbsp; <a href="idea-019.html">Idea 19</a> &nbsp;·&nbsp; <a href="idea-020.html">Idea 20</a> &nbsp;·&nbsp; <a href="idea-021.html">Idea 21</a> &nbsp;·&nbsp; <a href="idea-022.html">Idea 22</a> &nbsp;·&nbsp; <a href="idea-023.html">Idea 23</a> &nbsp;·&nbsp; <a href="idea-024.html">Idea 24</a> &nbsp;·&nbsp; <a href="idea-025.html">Idea 25</a> &nbsp;·&nbsp; <a href="idea-026.html">Idea 26</a> &nbsp;·&nbsp; <a href="idea-027.html">Idea 27</a> &nbsp;·&nbsp; <a href="idea-028.html">Idea 28</a> &nbsp;·&nbsp; <a href="idea-029.html">Idea 29</a> &nbsp;·&nbsp; <a href="idea-030.html">Idea 30</a> &nbsp;·&nbsp; <a href="idea-031.html">Idea 31</a> &nbsp;·&nbsp; <a href="idea-032.html">Idea 32</a> &nbsp;·&nbsp; <a href="idea-033.html">Idea 33</a> &nbsp;·&nbsp; <a href="idea-034.html">Idea 34</a> &nbsp;·&nbsp; <a href="idea-035.html">Idea 35</a> &nbsp;·&nbsp; <a href="idea-036.html">Idea 36</a> &nbsp;·&nbsp; <a href="idea-037.html">Idea 37</a> &nbsp;·&nbsp; <a href="idea-038.html">Idea 38</a> &nbsp;·&nbsp; <a href="idea-039.html">Idea 39</a> &nbsp;·&nbsp; <a href="idea-040.html">Idea 40</a> &nbsp;·&nbsp; <a href="idea-041.html">Idea 41</a> &nbsp;·&nbsp; <a href="idea-042.html">Idea 42</a> &nbsp;·&nbsp; <a href="idea-043.html">Idea 43</a> &nbsp;·&nbsp; <a href="idea-044.html">Idea 44</a> &nbsp;·&nbsp; <a href="idea-045.html">Idea 45</a> &nbsp;·&nbsp; <a href="idea-046.html">Idea 46</a> &nbsp;·&nbsp; <a href="idea-047.html">Idea 47</a> &nbsp;·&nbsp; <a href="idea-048.html">Idea 48</a> &nbsp;·&nbsp; <a href="idea-049.html">Idea 49</a> &nbsp;·&nbsp; <a href="idea-050.html">Idea 50</a> &nbsp;·&nbsp; <a href="idea-051.html">Idea 51</a> &nbsp;·&nbsp; <a href="idea-052.html">Idea 52</a> &nbsp;·&nbsp; <a href="idea-053.html">Idea 53</a> &nbsp;·&nbsp; <a href="idea-054.html">Idea 54</a> &nbsp;·&nbsp; <a href="idea-055.html">Idea 55</a> &nbsp;·&nbsp; <a href="idea-056.html">Idea 56</a> &nbsp;·&nbsp; <a href="idea-057.html">Idea 57</a> &nbsp;·&nbsp; <a href="idea-058.html">Idea 58</a> &nbsp;·&nbsp; <a href="idea-059.html">Idea 59</a> &nbsp;·&nbsp; <a href="idea-060.html">Idea 60</a> &nbsp;·&nbsp; <a href="idea-061.html">Idea 61</a> &nbsp;·&nbsp; <a href="idea-062.html">Idea 62</a> &nbsp;·&nbsp; <a href="idea-063.html">Idea 63</a> &nbsp;·&nbsp; <a href="idea-064.html">Idea 64</a> &nbsp;·&nbsp; <a href="idea-065.html">Idea 65</a> &nbsp;·&nbsp; <a href="idea-066.html">Idea 66</a> &nbsp;·&nbsp; <a href="idea-067.html">Idea 67</a> &nbsp;·&nbsp; <a href="idea-068.html">Idea 68</a> &nbsp;·&nbsp; <a href="idea-069.html">Idea 69</a> &nbsp;·&nbsp; <a href="idea-070.html">Idea 70</a> &nbsp;·&nbsp; <a href="idea-071.html">Idea 71</a> &nbsp;·&nbsp; <a href="idea-072.html">Idea 72</a> &nbsp;·&nbsp; <a href="idea-073.html">Idea 73</a>. All chapters are listed <a href="lineage.html">here</a>. The <a href="dossier.html">audit trail</a> says how each source was read and what has not been reviewed. The pages are living: none is sealed and none carries a DOI.
   <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026; not yet reviewed by the author. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72 and 73 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. · every verification label is true</span>
 </footer>
 <script>
-// Enhancement only: make each idea card and list heading open its chapter. The footer links work without it.
+// Enhancement only. Without it every card is still readable in order and the footer links reach every chapter.
 (function(){function u(n){return 'idea-'+('00'+n).slice(-3)+'.html';}
-document.querySelectorAll('.av-card').forEach(function(c){var n=c.querySelector('.av-name');var m=n&&n.textContent.match(/^Idea (\d+)/);if(!m)return;c.classList.add('go');n.innerHTML='<a href="'+u(m[1])+'">'+n.innerHTML+'</a>';var t=c.querySelector('.av-thesis'),k=t&&t.textContent.match(/^(.*) Untested conjecture, scored (\d+) of 20\.$/);if(k){t.textContent=k[1];var g=document.createElement('div');g.className='av-score';g.innerHTML='<b>'+k[2]+'</b><span>of 20 · untested</span>';c.insertBefore(g,c.firstChild);}c.addEventListener('click',function(e){if(e.target.closest('a,button'))return;location.href=u(m[1]);});});
-document.querySelectorAll('h3.entry').forEach(function(h){var m=h.textContent.match(/^Idea (\d+)/);if(!m)return;h.innerHTML='<a href="'+u(m[1])+'">'+h.innerHTML+' →</a>';});})();
+// 1. The tested ideas: group each run of blocks into a card, add the two guess buttons, keep the score.
+var hs=[].slice.call(document.querySelectorAll('h3.tq'));
+if(hs.length){
+  var KEY='ideas001-calls',store={};
+  try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){store={};}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+  var deck=document.createElement('div');deck.className='deck';
+  var bar=document.createElement('p');bar.className='calls';
+  hs[0].parentNode.insertBefore(bar,hs[0]);hs[0].parentNode.insertBefore(deck,hs[0]);
+  function tally(){var n=0,r=0,k;for(k in store){n++;if(store[k].ok)r++;}
+    bar.textContent=n?('Your calls: '+r+' right of '+n):(hs.length+' cards · make your call, then look');
+    if(n){var x=document.createElement('button');x.type='button';x.textContent='start over';
+      x.addEventListener('click',function(){store={};save();location.reload();});bar.appendChild(x);}}
+  hs.forEach(function(h,i){
+    var card=document.createElement('section');card.className='tcard';var el=h,nx;
+    while(el){nx=el.nextElementSibling;card.appendChild(el);if(el.classList.contains('meta'))break;el=nx;}
+    deck.appendChild(card);
+    var m=h.textContent.match(/^Idea (\d+)/),id=m?m[1]:String(i);
+    var rev=card.querySelector('details.reveal'),first=rev&&rev.querySelector('.body b');
+    if(m){h.innerHTML='<a href="'+u(id)+'">'+h.innerHTML+' →</a><span class="count">'+(i+1)+' / '+hs.length+'</span>';}
+    if(!rev||!first)return;
+    var truth=first.textContent.replace('.','').trim();
+    var row=document.createElement('div');row.className='guess';
+    var note=document.createElement('p');note.className='called';
+    function show(v){row.hidden=true;note.textContent=(v===truth?'You called it.':'Not what you guessed.');
+      note.classList.add(v===truth?'ok':'miss');rev.parentNode.insertBefore(note,rev);rev.open=true;}
+    ['Yes','No'].forEach(function(v){var bt=document.createElement('button');bt.type='button';bt.textContent=v;
+      bt.addEventListener('click',function(){store[id]={g:v,ok:v===truth};save();show(v);tally();});row.appendChild(bt);});
+    card.insertBefore(row,rev);
+    rev.addEventListener('toggle',function(){if(rev.open)row.hidden=true;});
+    if(store[id])show(store[id].g);
+  });
+  tally();
+}
+// 2. The ranked cards and the list headings open their chapters.
+document.querySelectorAll('.av-card').forEach(function(c){var n=c.querySelector('.av-name');
+var m=n&&n.textContent.match(/^Idea (\d+)/);if(!m)return;c.classList.add('go');
+n.innerHTML='<a href="'+u(m[1])+'">'+n.innerHTML+'</a>';
+var t=c.querySelector('.av-thesis'),k=t&&t.textContent.match(/^(.*) (Untested conjecture|Conjecture with one unchecked first look), scored (\d+) of 20\.$/);
+if(k){t.textContent=k[1];var g=document.createElement('div');g.className='av-score';
+g.innerHTML='<b>'+k[3]+'</b><span>of 20 · '+(k[2]==='Untested conjecture'?'untested':'one unchecked first look')+'</span>';c.insertBefore(g,c.firstChild);}
+c.addEventListener('click',function(e){if(e.target.closest('a,button'))return;location.href=u(m[1]);});});
+document.querySelectorAll('h3.entry').forEach(function(h){var m=h.textContent.match(/^Idea (\d+)/);if(!m)return;
+h.innerHTML='<a href="'+u(m[1])+'">'+h.innerHTML+' →</a>';});})();
 </script>
 
 <!--/slot:foot-->

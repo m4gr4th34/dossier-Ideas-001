@@ -88,6 +88,16 @@
   "metfnsdata",
   "kyba2013"
  ],
+ "card": {
+  "order": 14,
+  "topic": "Astronomy",
+  "ask": "Maps of light pollution are computed from satellite images, not measured from the ground. Do five thousand stargazers under the Moon agree with the map across its whole range?",
+  "answer": "No",
+  "big": "about 1",
+  "says": "magnitude per square arcsecond apart at the darkest and at the brightest sites, and within 0.3 across the middle. A follow-up using the darkest point near each place did not close the gap.",
+  "met": 1,
+  "of": 5
+ },
  "cites": {
   "lorenzatlas": {
    "chip": "Lorenz atlas",

@@ -102,6 +102,16 @@
   "notnormal2016"
  ],
  "tried": "Two tests with four predictions written down first were run once by the AI drafter on the Particle Data Group’s 2026 database. Three were met: 18.1 percent of new measurements sat more than two combined errors from the earlier average, 9.0 percent more than three, and properties in tension before 2001 moved 1.6 times as often as the rest. One was not: single-technique properties did not move more often. Nobody has checked it.",
+ "card": {
+  "order": 2,
+  "topic": "Particle physics",
+  "ask": "When physicists measure a particle property again, do fewer than 1 new value in 10 miss the earlier average by more than two error bars?",
+  "answer": "No",
+  "big": "18.1%",
+  "says": "of 9,779 new measurements sat more than two combined errors from the earlier average, and 9.0 percent more than three.",
+  "met": 3,
+  "of": 4
+ },
  "cites": {
   "pdgdb2026": {
    "chip": "PDG database ’26",

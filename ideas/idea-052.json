@@ -89,6 +89,16 @@
   "specsimks",
   "metfnsdata"
  ],
+ "card": {
+  "order": 9,
+  "topic": "Astronomy",
+  "ask": "The Moon is a lamp of known brightness. Does the faintest star a stargazer can see fall in step with how bright the Moon is?",
+  "answer": "Yes",
+  "big": "−0.68",
+  "says": "magnitudes with a bright Moon up, falling step by step as the Moon fills (150,789 watch periods, 5,140 observers). All five predictions about the Moon were met; a later comparison with a satellite atlas met one of three.",
+  "met": 6,
+  "of": 8
+ },
  "cites": {
   "imolmtables": {
    "chip": "IMO star-count tables",

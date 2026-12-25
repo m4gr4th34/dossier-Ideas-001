@@ -96,6 +96,16 @@
   "commitcheck2026"
  ],
  "tried": "One count with three predictions written down first was run once by the AI drafter on 1,400 articles of one journal. One prediction was met: 46 percent of articles with an author reply contain a reply of the ‘beyond the scope’ kind. Two failed narrowly: of 30 such passages read by the drafter, 14 name a concrete request left undone and 4 need only data. Nobody has checked it.",
+ "card": {
+  "order": 13,
+  "topic": "Peer review",
+  "ask": "‘That is beyond the scope of this paper.’ Do authors answer referees that way in more than a quarter of the articles that publish their reply?",
+  "answer": "Yes",
+  "big": "46%",
+  "says": "of articles with an author reply contain one of the ‘beyond the scope’ kind (1,400 articles of one journal). Of 30 such passages read by the drafter, 14 name a concrete request left undone.",
+  "met": 1,
+  "of": 3
+ },
  "cites": {
   "eliferepo": {
    "chip": "journal article repository",

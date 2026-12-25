@@ -61,7 +61,7 @@
   },
   {
    "name": "Idea 49 · How faint can you see",
-   "thesis": "Meteor watchers have written down the faintest star they could see, at every watch, since 1984. Nobody has read it as a record of the sky. Untested conjecture, scored 17 of 20.",
+   "thesis": "Meteor watchers have written down the faintest star they could see, at every watch, since 1984. Nobody has read it as a record of the sky. Conjecture with one unchecked first look, scored 17 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -73,7 +73,7 @@
   },
   {
    "name": "Idea 52 · The Moon as a standard lamp",
-   "thesis": "The Moon is a lamp of known brightness. Watch how a stargazer’s limit falls under it and you can read the brightness of their sky. Five predictions written first, five met. Untested conjecture, scored 17 of 20.",
+   "thesis": "The Moon is a lamp of known brightness. Watch how a stargazer’s limit falls under it and you can read the brightness of their sky. Five predictions written first, five met. Conjecture with one unchecked first look, scored 17 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -85,7 +85,7 @@
   },
   {
    "name": "Idea 69 · Count the newcomers",
-   "thesis": "New terms of hard integer sequences must be computed and pass an editor. For fifteen years about 170 people a year signed such a note. In 2026, 462 did, and 321 of them were new. Untested conjecture, scored 17 of 20.",
+   "thesis": "New terms of hard integer sequences must be computed and pass an editor. For fifteen years about 170 people a year signed such a note. In 2026, 462 did, and 321 of them were new. Conjecture with one unchecked first look, scored 17 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -395,7 +395,7 @@
   },
   {
    "name": "Idea 50 · The solar cycle, seen by eye",
-   "thesis": "The sky’s own glow follows the sunspot cycle. If meteor watchers’ star counts can see the sky change, they should see that. Tested within the hour: they barely do. Untested conjecture, scored 16 of 20.",
+   "thesis": "The sky’s own glow follows the sunspot cycle. If meteor watchers’ star counts can see the sky change, they should see that. Tested within the hour: they barely do. Conjecture with one unchecked first look, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -407,7 +407,7 @@
   },
   {
    "name": "Idea 56 · No fresh-eyes bonus",
-   "thesis": "We bet that newcomers bring the biggest ideas. On 1,019 measured ideas from 146 contributors, they do not: a contributor’s best idea comes at a random point in their run. Untested conjecture, scored 16 of 20.",
+   "thesis": "We bet that newcomers bring the biggest ideas. On 1,019 measured ideas from 146 contributors, they do not: a contributor’s best idea comes at a random point in their run. Conjecture with one unchecked first look, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -418,7 +418,7 @@
   },
   {
    "name": "Idea 58 · Does ‘not worse’ add up to worse? Non-inferiority creep, measured where the truth is known",
-   "thesis": "Medicine fears that accepting ‘not worse’ again and again ends in worse. In the one place the truth is known, 820 such acceptances cost nothing measurable. Untested conjecture, scored 16 of 20.",
+   "thesis": "Medicine fears that accepting ‘not worse’ again and again ends in worse. In the one place the truth is known, 820 such acceptances cost nothing measurable. Conjecture with one unchecked first look, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -441,7 +441,7 @@
   },
   {
    "name": "Idea 61 · How often is a pattern wrong? The conjecture ledger inside the integer-sequence encyclopedia",
-   "thesis": "People have signed and dated their guesses in the integer-sequence encyclopedia for decades, and others have signed the proofs and the counterexamples. First look: about one recorded outcome in four is a refutation. Untested conjecture, scored 16 of 20.",
+   "thesis": "People have signed and dated their guesses in the integer-sequence encyclopedia for decades, and others have signed the proofs and the counterexamples. First look: about one recorded outcome in four is a refutation. Conjecture with one unchecked first look, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -452,7 +452,7 @@
   },
   {
    "name": "Idea 62 · How many terms is enough? Laplace’s rule of succession, measured on integer sequences",
-   "thesis": "Two sequences agree on twenty terms. Laplace’s rule says they part next with chance 1 in 22. Measured on the integer-sequence encyclopedia, it is nearer 1 in 5 by pairs and 1 in 10 by groups. Untested conjecture, scored 16 of 20.",
+   "thesis": "Two sequences agree on twenty terms. Laplace’s rule says they part next with chance 1 in 22. Measured on the integer-sequence encyclopedia, it is nearer 1 in 5 by pairs and 1 in 10 by groups. Conjecture with one unchecked first look, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -463,7 +463,7 @@
   },
   {
    "name": "Idea 64 · The referee’s wish list",
-   "thesis": "‘That is beyond the scope of this paper.’ Every time authors write it, a referee’s specific request stays on the page, undone. One journal publishes thousands of them as text a program can read. Untested conjecture, scored 16 of 20.",
+   "thesis": "‘That is beyond the scope of this paper.’ Every time authors write it, a referee’s specific request stays on the page, undone. One journal publishes thousands of them as text a program can read. Conjecture with one unchecked first look, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -494,7 +494,7 @@
   },
   {
    "name": "Idea 68 · Half is not the limit",
-   "thesis": "A Bell measurement with beam splitters works half the time; spare photons raise that. A 2018 optimiser stalled at six photons and lost to a hand-built scheme. Search over schemes written as programs instead. Untested conjecture, scored 16 of 20.",
+   "thesis": "A Bell measurement with beam splitters works half the time; spare photons raise that. A 2018 optimiser stalled at six photons and lost to a hand-built scheme. Search over schemes written as programs instead. Conjecture with one unchecked first look, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -504,7 +504,7 @@
   },
   {
    "name": "Idea 72 · The watch list",
-   "thesis": "Nearly one new particle measurement in five misses the earlier average by more than two errors. Which values will move is partly predictable. Publish the list, dated, and let the next data book grade it. Untested conjecture, scored 16 of 20.",
+   "thesis": "Nearly one new particle measurement in five misses the earlier average by more than two errors. Which values will move is partly predictable. Publish the list, dated, and let the next data book grade it. Conjecture with one unchecked first look, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -515,7 +515,7 @@
   },
   {
    "name": "Idea 73 · Did the limit hold? Grading physics’ ‘nothing found’ claims by what was found later",
-   "thesis": "Physics’ ‘nothing found’ claims can be graded: the thing was often found later. In a first look, 90 percent limits on decay rates were later exceeded about 8 percent of the time. The label roughly holds. Untested conjecture, scored 16 of 20.",
+   "thesis": "Physics’ ‘nothing found’ claims can be graded: the thing was often found later. In a first look, 90 percent limits on decay rates were later exceeded about 8 percent of the time. The label roughly holds. Conjecture with one unchecked first look, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -706,7 +706,7 @@
   },
   {
    "name": "Idea 51 · Reach first",
-   "thesis": "In 48 hours this sprint tested nothing. Then it started from data it could reach and ran three analyses in three hours. Untested conjecture, scored 15 of 20.",
+   "thesis": "In 48 hours this sprint tested nothing. Then it started from data it could reach and ran three analyses in three hours. Conjecture with one unchecked first look, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -718,7 +718,7 @@
   },
   {
    "name": "Idea 53 · The sky atlas against five thousand pairs of eyes: checking a satellite-based map of sky brightness with Moon-calibrated star counts",
-   "thesis": "The light-pollution maps are models. Five thousand stargazers under the Moon give a second opinion. They agree in the middle and part ways at both ends. Untested conjecture, scored 15 of 20.",
+   "thesis": "The light-pollution maps are models. Five thousand stargazers under the Moon give a second opinion. They agree in the middle and part ways at both ends. Conjecture with one unchecked first look, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -730,7 +730,7 @@
   },
   {
    "name": "Idea 54 · What an opinion about an untested idea is worth: fitting the idea rubric to before-and-after expert reviews",
-   "thesis": "43 research ideas were scored by experts, then carried out, then scored again. The score before predicted the score after with a correlation of +0.03. Untested conjecture, scored 15 of 20.",
+   "thesis": "43 research ideas were scored by experts, then carried out, then scored again. The score before predicted the score after with a correlation of +0.03. Conjecture with one unchecked first look, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -742,7 +742,7 @@
   },
   {
    "name": "Idea 55 · The honest ledger",
-   "thesis": "A chess engine’s thirteen-year ledger of accepted improvements adds up to 2,900 rating points. Its own yardstick measured 850. Untested conjecture, scored 15 of 20.",
+   "thesis": "A chess engine’s thirteen-year ledger of accepted improvements adds up to 2,900 rating points. Its own yardstick measured 850. Conjecture with one unchecked first look, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -754,7 +754,7 @@
   },
   {
    "name": "Idea 57 · Do a quantum computer’s errors keep to themselves? An outsider’s check of error independence from the maker’s own shot records",
-   "thesis": "We bet a quantum computer’s errors travel together. In 175,200 public shot records from four machines, they do not. An outsider can now check that, any time. Untested conjecture, scored 15 of 20.",
+   "thesis": "We bet a quantum computer’s errors travel together. In 175,200 public shot records from four machines, they do not. An outsider can now check that, any time. Conjecture with one unchecked first look, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -787,7 +787,7 @@
   },
   {
    "name": "Idea 70 · The encyclopedia that checks itself",
-   "thesis": "If an entry is named ‘Partial sums of’ another, add up the other’s terms and compare. Of 1,500 such entries, nine did not match, and three of the nine cannot both be right. Untested conjecture, scored 15 of 20.",
+   "thesis": "If an entry is named ‘Partial sums of’ another, add up the other’s terms and compare. Of 1,500 such entries, nine did not match, and three of the nine cannot both be right. Conjecture with one unchecked first look, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -798,7 +798,7 @@
   },
   {
    "name": "Idea 71 · The open-row sweep",
-   "thesis": "Fifteen earlier dossiers hold 1,222 claims; 498 are still open. About one open claim in eight could be tested on public data within an hour. Sweep those, one hour each. Untested conjecture, scored 15 of 20.",
+   "thesis": "Fifteen earlier dossiers hold 1,222 claims; 498 are still open. About one open claim in eight could be tested on public data within an hour. Sweep those, one hour each. Conjecture with one unchecked first look, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,

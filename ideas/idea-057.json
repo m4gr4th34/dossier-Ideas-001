@@ -85,6 +85,16 @@
   "qtmspecrepo",
   "qccd2020"
  ],
+ "card": {
+  "order": 6,
+  "topic": "Quantum computing",
+  "ask": "Error correction assumes a quantum computer’s errors are independent. In 175,200 public shot records from four machines, did errors travel together?",
+  "answer": "No",
+  "big": "0.987",
+  "says": "times the spread that independence predicts (interval 0.973 to 1.003), across 392 circuits. A failure made a failure in the next shot no more likely.",
+  "met": 0,
+  "of": 2
+ },
  "cites": {
   "qtmspecrepo": {
    "chip": "maker’s spec data",

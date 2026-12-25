@@ -86,6 +86,16 @@
   "sfrepo",
   "sfregression"
  ],
+ "card": {
+  "order": 7,
+  "topic": "Research methods",
+  "ask": "Medicine fears that accepting ‘not worse’ again and again adds up to worse. A chess engine accepted 820 simplifications on exactly that test. Did it get weaker?",
+  "answer": "No",
+  "big": "+0.10",
+  "says": "rating points per accepted simplification (interval −0.08 to +0.28): no measurable cost.",
+  "met": 2,
+  "of": 3
+ },
  "cites": {
   "biocreepsim2015": {
    "chip": "bio-creep simulation ’15",
