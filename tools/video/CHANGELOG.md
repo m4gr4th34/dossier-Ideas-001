@@ -75,6 +75,7 @@ and search excerpts only.
 
 44. A power-waveform scene (`wave`): demand over time as a ribbon of grains scrolling past a "now" line above a row of racks; `ideal` gives a tidy square wave, `stack` sums racks that are out of step. Made for a paper on data-centre power.
 45. First four episodes made directly in the house look: the daily recap (violet) and three paper recaps (amber). In the agent paper's result scene the share of figures picked out runs from 19 to 86 percent, the paper's reported figures.
+46. First two episodes from the daily idea engine (ideas 74 and 75, teal): three scenes each, the caveat spoken inside the last scene instead of a separate trust scene. In idea 75 the chart is the listed record by year against the line fitted to 2011 to 2023; the hourglass is placed by hand under it.
 
 Known rough edges: the worlds are stylised (boards, crowds, sheets and the lattice are not maps of real data except where 41 says
 so). The ledger episode's two columns stand partly off the frame. The three chess-engine episodes share one board. A 90-second
