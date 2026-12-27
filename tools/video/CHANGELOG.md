@@ -47,5 +47,14 @@ themselves are made appealing, and a 2016 meta-analysis (Berney and Betrancourt,
 doi:10.1016/j.compedu.2016.06.005) reports a small gain for animation over stills, larger with spoken commentary. Read as abstracts
 and search excerpts only.
 
-Known rough edges: several drawings are still symbols for a scene's role (a magnifier for "how sure") and not a picture of its
-exact content; motion and sound are judged only on sampled frames by the maker.
+## 26 December 2026, night: quieter sound, and a first "particles" look
+
+29. Sound: the tick on every new line is gone. One low, slow breath marks a scene change, at under half the old level. Reason: the narration is listened to like a podcast, and a repeated ping grates.
+30. A second look, `"look": "particles"` on an episode (`viz3.py`): one cloud of about 27,000 glowing points that reshapes itself from scene to scene, drawn as light with a soft glow. The inner loop is a small C routine, compiled on first use (needs gcc).
+31. First scenes built for it: a lit Moon in a star field whose phase runs, and a turning globe with observers and an orbiting satellite. Tried on idea 52 (`episodes/idea-052-particles.json`); each scene sets `"viz": {...}`.
+32. In the Moon scenes the faint stars go out as the Moon fills by the amounts the idea-52 test measured (0.14, 0.29, 0.49 and 0.78 magnitudes over its four steps); the readout beside the Moon shows those figures. In the "guess first" scene the stars do not change, so the answer is not given away.
+33. The globe is a stylised sphere: its land shapes and the observers' places are invented for the picture and are not a map of where anyone watched. It carries 5,140 points, one per observer in the test.
+
+Known rough edges: the particles look exists for two kinds of scene only; its files are about five times larger (30 MB for 93
+seconds), which matters for the 100 MB nightly limit; the other twelve episodes still use line drawings; motion and sound are
+judged only on sampled frames and measured levels by the maker.

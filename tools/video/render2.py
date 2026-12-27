@@ -263,7 +263,7 @@ def icon_sprite(el, p, ph=0.0):
 
 # ---- timeline: scene lengths, when each picture state starts, where every element sits ----
 LEFT_T = ('title', 'tag', 'chips', 'bar', 'src'); STAGE_T = ('big', 'bars', 'dots', 'curve', 'icon')
-ICON_LIST = scenes[0].get('icons', []); icon_n = 0
+ICON_LIST = scenes[0].get('icons', []); icon_n = 0; LOOK = scenes[0].get('look') == 'particles'
 plan, t_at = [], 0.0
 for sc in scenes:
     tm = T[sc['id']]; D = round((LEAD + tm['duration'] + TAIL) * FPS) / FPS; cuts = []
@@ -278,16 +278,16 @@ for sc in scenes:
     if sc is scenes[-1]:
         els.append({'t': 'tag', 'text': 'FULL WRITE-UP: LINK IN THE DESCRIPTION', 'st': cuts[-1][1]})
     moved = [e for k, e in enumerate(els) if e['t'] == 'tag' and k + 1 < len(els) and els[k + 1]['t'] in ('bars', 'curve')]
-    has = [e for e in els if e['t'] in ('big', 'bars', 'dots', 'curve')]; ic = sc.get('icon')
-    if not ic and ICON_LIST and not has: ic = ICON_LIST[icon_n % len(ICON_LIST)]; icon_n += 1
+    has = [e for e in els if e['t'] in ('big', 'bars', 'dots', 'curve')]; ic = None if LOOK else sc.get('icon')
+    if not ic and ICON_LIST and not has and not LOOK: ic = ICON_LIST[icon_n % len(ICON_LIST)]; icon_n += 1
     if ic and not has: els.append({'t': 'icon', 'name': ic, 'st': cuts[0][1]})                                   # alone on the stage, large
     elif ic and all(e['t'] == 'dots' for e in has): els.insert(els.index(has[0]), {'t': 'icon', 'name': ic, 'size': 380, 'st': cuts[0][1]})
     elif ic: els.insert(0, {'t': 'icon', 'name': ic, 'size': 230, 'small': True, 'st': cuts[0][1]})              # beside numbers and bars: small, above the title
     stage = [e for e in els if (e['t'] in STAGE_T and not e.get('small')) or any(e is m_ for m_ in moved)]; left = [e for e in els if not any(e is s_ for s_ in stage)]
-    LW = 880 if stage else 1500; SW = 720; items = []
+    LW = 880 if (stage or LOOK) else 1500; SW = 720; items = []
     for pane, group, x0, mw, gap in (('left', left, 110, LW, 26), ('stage', stage, 1090, SW, 34)):
         sp = [sprite(e, mw, 1.0, big_title=not stage) for e in group]; hsum = sum(s.height for s in sp) + gap * max(0, len(sp) - 1)
-        y = max(170, (170 + 880 - hsum) // 2) if pane == 'left' else max(170, (150 + 900 - hsum) // 2)
+        y = max(170, (170 + 880 - hsum) // 2) if pane == 'left' else (190 if LOOK else max(170, (150 + 900 - hsum) // 2))
         if hsum > 720: print('TALL', sc['id'], pane, hsum)
         for e, s in zip(group, sp):
             r = when(e.get('st', 0)); rows = [when(q[4] if len(q) > 4 else e.get('st', 0)) for q in e['rows']] if e['t'] == 'bars' else None
@@ -304,6 +304,9 @@ for sc in scenes:
         if cur: chunks.append(cur)
     plan.append(dict(sc=sc, t0=t_at, D=D, cuts=cuts, items=items, chunks=chunks, tm=tm)); t_at += D
 TOTAL = t_at
+VIZ = None
+if LOOK:
+    import viz3; VIZ = viz3.Viz([p['sc'].get('viz') for p in plan], [p['D'] for p in plan], (0, 0, 0), None)
 
 # ---- the background: a deep gradient with two soft lights that drift ----
 g = np.linspace(0, 1, H)[:, None, None]; BASE = Image.fromarray((np.array(INK1) * (1 - g) + np.array(INK2) * g).astype('uint8').repeat(W, 1), 'RGB')
@@ -323,6 +326,7 @@ def frame(t):
     fr = BASE.copy()
     fr.paste(B1, (int(1380 + 150 * math.sin(t * 0.21) - 560), int(300 + 90 * math.cos(t * 0.17) - 560)), B1)
     fr.paste(B2, (int(360 + 160 * math.sin(t * 0.13 + 2) - 460), int(840 + 70 * math.cos(t * 0.19) - 460)), B2)
+    if VIZ: VIZ.acc, VIZ.mono = np.array(ACC, 'float32') / 255, mono; fr = VIZ.layer(fr, i, tau, t)
     d = ImageDraw.Draw(fr); q = clamp((tau - (P['D'] - 0.30)) / 0.26) if i < len(plan) - 1 else 0.0; out = 1 - ease(q)
     for it in P['items']:
         if it['r'] is None or tau < it['r2']: continue
@@ -364,11 +368,9 @@ for P in plan:
 voice = np.concatenate(track); cue = np.zeros(len(voice), 'float32'); rng = np.random.default_rng(7)
 def add(t, y):
     i = int(t * sr); y = y[:max(0, len(cue) - i)]; cue[i:i + len(y)] += y
-tt = np.arange(int(0.09 * sr)) / sr; TICK = (0.030 * np.sin(2 * np.pi * 1320 * tt) + 0.020 * np.sin(2 * np.pi * 660 * tt)) * np.exp(-tt / 0.022)
-nn = int(0.34 * sr); AIR = np.convolve(rng.standard_normal(nn), np.ones(40) / 40, 'same') * np.hanning(nn) * 0.05
+nn = int(0.60 * sr); AIR = np.convolve(rng.standard_normal(nn), np.ones(160) / 160, 'same') * np.hanning(nn) * 0.045      # a low, slow breath; no tick on each line
 for k, P in enumerate(plan):
-    if k: add(P['t0'] - 0.10, AIR.astype('float32'))
-    for c0, st in P['cuts'][1:]: add(P['t0'] + c0, TICK.astype('float32'))
+    if k: add(P['t0'] - 0.22, AIR.astype('float32'))
 sf.write(O + 'narration.wav', voice, sr); sf.write(O + 'cues.wav', cue, sr)
 stamp = lambda t: '%02d:%02d:%02d,%03d' % (t // 3600, t % 3600 // 60, t % 60, round(t % 1 * 1000) % 1000)
 open(O + name + '.srt', 'w').write(''.join('%d\n%s --> %s\n%s\n\n' % (i + 1, stamp(a), stamp(b), txt) for i, (a, b, txt) in enumerate(srt)))
@@ -388,10 +390,11 @@ subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', O + 'silent2.mp4', '
 os.replace(O + name + '.tmp.mp4', O + name + '.mp4')
 th = BASE.copy(); th.paste(B1, (1380 - 560, 300 - 560), B1); th.paste(B2, (360 - 460, 840 - 460), B2); dth = ImageDraw.Draw(th)
 q_ = next((e['text'] for e in scenes[0]['screen'] if e['t'] == 'title'), name); fz = 132
-while len(wrap(q_, serif(fz), 1120 if (ICON_LIST or scenes[0].get('icon')) else 1640)) > 4 and fz > 70: fz -= 8
-for k_, l_ in enumerate(wrap(q_, serif(fz), 1120 if (ICON_LIST or scenes[0].get('icon')) else 1640)): dth.text((110, 540 - fz * 1.12 * len(wrap(q_, serif(fz), 1120 if (ICON_LIST or scenes[0].get('icon')) else 1640)) / 2 + k_ * fz * 1.12), l_, font=serif(fz), fill=WHITE)
+while len(wrap(q_, serif(fz), 1120 if (ICON_LIST or scenes[0].get('icon') or LOOK) else 1640)) > 4 and fz > 70: fz -= 8
+for k_, l_ in enumerate(wrap(q_, serif(fz), 1120 if (ICON_LIST or scenes[0].get('icon') or LOOK) else 1640)): dth.text((110, 540 - fz * 1.12 * len(wrap(q_, serif(fz), 1120 if (ICON_LIST or scenes[0].get('icon') or LOOK) else 1640)) / 2 + k_ * fz * 1.12), l_, font=serif(fz), fill=WHITE)
 spaced(dth, (110, 92), 'RESEARCH LOG', mono(30), ACC, 5); dth.rectangle([0, 0, W, 8], fill=ACC)
-TH_ = scenes[0].get('icon') or (ICON_LIST[0] if ICON_LIST else None)
+if VIZ: th = VIZ.layer(th, 0, plan[0]['D'] * 0.7, plan[0]['D'] * 0.7); dth = ImageDraw.Draw(th)
+TH_ = None if LOOK else (scenes[0].get('icon') or (ICON_LIST[0] if ICON_LIST else None))
 if TH_: ic = icon_sprite({'name': TH_, 'size': 560}, 1.0, 0.3); th.paste(ic, (1290, 260), ic)
 th.resize((1280, 720), Image.LANCZOS).save(O + name + '.thumb.jpg', quality=90)
 print('built', name, '%.1fs' % TOTAL)
