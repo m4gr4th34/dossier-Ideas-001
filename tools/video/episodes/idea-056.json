@@ -1,0 +1,277 @@
+[
+ {
+  "id": "s1",
+  "label": "WHY IT MATTERS",
+  "parts": [
+   [
+    "Do newcomers bring the biggest ideas?",
+    1
+   ],
+   [
+    "It feels true: fresh eyes, no baggage. But a famous study of scientists found that a career's best paper can come at any point, first or last, with equal chance.",
+    2
+   ],
+   [
+    "That study counted citations, though, and citations reward fame as well as merit.",
+    3
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Do newcomers bring the biggest ideas?",
+    "st": 1,
+    "size": 78
+   },
+   {
+    "t": "para",
+    "text": "A famous study: a career’s best paper can come at any point, with equal chance.",
+    "st": 2,
+    "col": "soft",
+    "size": 46,
+    "font": "body"
+   },
+   {
+    "t": "gap",
+    "h": 16
+   },
+   {
+    "t": "bar",
+    "text": "But it counted citations, and citations reward fame as well as merit.",
+    "st": 3,
+    "col": "teal",
+    "size": 46
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "label": "GUESS FIRST",
+  "parts": [
+   [
+    "So I looked for a place where an idea's size is measured directly. A chess engine's public record has it: over a thousand accepted ideas, each with its measured gain, from a hundred and forty-six contributors.",
+    0
+   ],
+   [
+    "Guess first: were people's first ideas their biggest?",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Ideas with a measured size",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "big",
+    "text": "1,019",
+    "cap": [
+     "ACCEPTED IDEAS,",
+     "146 CONTRIBUTORS"
+    ],
+    "st": 0,
+    "col": "white",
+    "size": 180
+   },
+   {
+    "t": "para",
+    "text": "A chess engine’s public record.",
+    "st": 0,
+    "col": "soft",
+    "size": 44,
+    "font": "body"
+   },
+   {
+    "t": "rule",
+    "st": 1
+   },
+   {
+    "t": "tag",
+    "text": "GUESS FIRST",
+    "st": 1,
+    "col": "coral"
+   },
+   {
+    "t": "para",
+    "text": "Were people’s first ideas their biggest?",
+    "st": 1,
+    "col": "coral",
+    "size": 50,
+    "font": "serif"
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "label": "THE BET",
+  "parts": [
+   [
+    "I bet yes. Three predictions, written first.",
+    0
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "My bet, written down first",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "gap",
+    "h": 30
+   },
+   {
+    "t": "bar",
+    "text": "Newcomers arrive with a stock of good ideas. First ideas will be bigger.",
+    "st": 0,
+    "col": "coral",
+    "size": 58
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "label": "THE RESULT",
+  "parts": [
+   [
+    "All three failed.",
+    0
+   ],
+   [
+    "First ideas were no bigger than later ones. And a contributor's biggest idea fell, on average, zero point four nine of the way through their run. Pure chance gives zero point five.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "All three failed.",
+    "st": 0,
+    "size": 78
+   },
+   {
+    "t": "big",
+    "text": "0.49",
+    "cap": [
+     "WHERE THE BIGGEST",
+     "IDEA FELL IN A RUN"
+    ],
+    "st": 1,
+    "col": "coral",
+    "size": 190
+   },
+   {
+    "t": "src",
+    "text": "PURE CHANCE GIVES 0.5  ·  INTERVAL 0.40 TO 0.58",
+    "st": 1
+   },
+   {
+    "t": "gap",
+    "h": 10
+   },
+   {
+    "t": "para",
+    "text": "First ideas were no bigger than later ones.",
+    "st": 1,
+    "col": "white",
+    "size": 46,
+    "font": "serif"
+   }
+  ]
+ },
+ {
+  "id": "s5",
+  "label": "HOW SURE",
+  "parts": [
+   [
+    "How far to trust this? The record only shows ideas that passed. If newcomers simply need fewer tries, this cannot see it.",
+    0
+   ],
+   [
+    "Run once, checked by no one.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "How far to trust this?",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "para",
+    "text": "The record shows only ideas that passed. If newcomers need fewer tries, it cannot see that.",
+    "st": 0,
+    "col": "soft",
+    "size": 44,
+    "font": "body"
+   },
+   {
+    "t": "gap",
+    "h": 16
+   },
+   {
+    "t": "para",
+    "text": "Run once, checked by no one.",
+    "st": 1,
+    "col": "coral",
+    "size": 58,
+    "font": "serif"
+   }
+  ]
+ },
+ {
+  "id": "s6",
+  "label": "WHAT IT MEANS",
+  "parts": [
+   [
+    "So the famous rule survived a yardstick that is not citations.",
+    0
+   ],
+   [
+    "Does that change how you would treat a newcomer's idea?",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "The famous rule survived",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "para",
+    "text": "on a yardstick that is not citations.",
+    "st": 0,
+    "col": "white",
+    "size": 50,
+    "font": "serif"
+   },
+   {
+    "t": "gap",
+    "h": 50
+   },
+   {
+    "t": "bar",
+    "text": "Does that change how you would treat a newcomer’s idea?",
+    "st": 1,
+    "col": "teal",
+    "size": 58
+   },
+   {
+    "t": "gap",
+    "h": 30
+   },
+   {
+    "t": "src",
+    "text": "IDEA 56 OF 73, FROM A 72-HOUR IDEA SPRINT",
+    "st": 0
+   }
+  ]
+ }
+]

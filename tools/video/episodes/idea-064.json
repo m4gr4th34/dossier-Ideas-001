@@ -1,0 +1,276 @@
+[
+ {
+  "id": "s1",
+  "label": "WHY IT MATTERS",
+  "parts": [
+   [
+    "'That is beyond the scope of this paper.'",
+    1
+   ],
+   [
+    "Many scientists have written that sentence to a referee. It means: good idea, and we are not doing it.",
+    2
+   ],
+   [
+    "So each one marks a specific experiment that an expert wanted, and nobody ran.",
+    3
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "‘That is beyond the scope of this paper.’",
+    "st": 1,
+    "size": 74
+   },
+   {
+    "t": "para",
+    "text": "What authors tell a referee. It means: good idea, and we are not doing it.",
+    "st": 2,
+    "col": "soft",
+    "size": 46,
+    "font": "body"
+   },
+   {
+    "t": "gap",
+    "h": 16
+   },
+   {
+    "t": "bar",
+    "text": "Each one marks an experiment an expert wanted, and nobody ran.",
+    "st": 3,
+    "col": "teal",
+    "size": 48
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "label": "GUESS FIRST",
+  "parts": [
+   [
+    "One journal publishes these exchanges between referees and authors as readable text.",
+    0
+   ],
+   [
+    "Guess first: in how many articles do the authors give that kind of answer? More than a quarter?",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "One journal publishes the exchange",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "big",
+    "text": "1,400",
+    "cap": [
+     "ARTICLES WITH",
+     "THE AUTHORS’ REPLY"
+    ],
+    "st": 0,
+    "col": "white",
+    "size": 180
+   },
+   {
+    "t": "rule",
+    "st": 1
+   },
+   {
+    "t": "tag",
+    "text": "GUESS FIRST",
+    "st": 1,
+    "col": "coral"
+   },
+   {
+    "t": "para",
+    "text": "In how many do the authors answer that way? More than a quarter?",
+    "st": 1,
+    "col": "coral",
+    "size": 50,
+    "font": "serif"
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "label": "THE RESULT",
+  "parts": [
+   [
+    "Nearly half.",
+    0
+   ],
+   [
+    "Forty-six percent, across fourteen hundred articles.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Nearly half.",
+    "st": 0,
+    "size": 84
+   },
+   {
+    "t": "big",
+    "text": "46%",
+    "cap": [
+     "OF ARTICLES CARRY A",
+     "‘BEYOND THE SCOPE’ REPLY"
+    ],
+    "st": 1,
+    "col": "coral",
+    "size": 200
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "label": "THE CATCH",
+  "parts": [
+   [
+    "But when I read thirty of those passages myself, the picture shrank.",
+    0
+   ],
+   [
+    "Fourteen named a concrete request left undone. And only four needed nothing but data.",
+    1
+   ],
+   [
+    "Two of my three predictions failed, narrowly.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Then I read thirty of them",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "bars",
+    "rows": [
+     [
+      "PASSAGES READ",
+      30,
+      "teal",
+      "30"
+     ],
+     [
+      "NAME A CONCRETE REQUEST LEFT UNDONE",
+      14,
+      "coral",
+      "14"
+     ],
+     [
+      "NEED ONLY DATA, NO LABORATORY",
+      4,
+      "coral",
+      "4"
+     ]
+    ],
+    "st": 1
+   },
+   {
+    "t": "dots",
+    "met": 1,
+    "of": 3,
+    "text": "1 OF 3 PREDICTIONS MET",
+    "st": 2
+   }
+  ]
+ },
+ {
+  "id": "s5",
+  "label": "HOW SURE",
+  "parts": [
+   [
+    "How far to trust this? One journal, one count, and thirty passages read by an AI. No person has checked it.",
+    0
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "How far to trust this?",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "para",
+    "text": "One journal, one count, and thirty passages read by an AI.",
+    "st": 0,
+    "col": "soft",
+    "size": 44,
+    "font": "body"
+   },
+   {
+    "t": "gap",
+    "h": 16
+   },
+   {
+    "t": "para",
+    "text": "No person has checked it.",
+    "st": 0,
+    "col": "coral",
+    "size": 58,
+    "font": "serif"
+   }
+  ]
+ },
+ {
+  "id": "s6",
+  "label": "THE IDEA",
+  "parts": [
+   [
+    "The idea still stands: referees have been writing a to-do list for years, and an AI could work through the part that needs only data.",
+    0
+   ],
+   [
+    "Should an AI pick up what authors turned down?",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "The idea: a to-do list",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "para",
+    "text": "Referees have been writing one for years. An AI could work through the part that needs only data.",
+    "st": 0,
+    "col": "white",
+    "size": 50,
+    "font": "serif"
+   },
+   {
+    "t": "gap",
+    "h": 40
+   },
+   {
+    "t": "bar",
+    "text": "Should an AI pick up what authors turned down?",
+    "st": 1,
+    "col": "teal",
+    "size": 60
+   },
+   {
+    "t": "gap",
+    "h": 30
+   },
+   {
+    "t": "src",
+    "text": "IDEA 64 OF 73, FROM A 72-HOUR IDEA SPRINT",
+    "st": 0
+   }
+  ]
+ }
+]

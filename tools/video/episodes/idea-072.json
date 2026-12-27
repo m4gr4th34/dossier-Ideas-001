@@ -1,0 +1,48 @@
+[
+ {"id":"s1","label":"WHY IT MATTERS","parts":[
+   ["When a scientist says plus or minus, how much should you believe it?",1],
+   ["An error bar is a promise. Measure again, and the new value should land within two error bars about ninety-five times in a hundred.",2],
+   ["Particle physics keeps the receipts: every measurement of every particle property, in one public file.",3]],
+  "screen":[{"t":"title","text":"How far can you trust an error bar?","size":78,"st":1},
+   {"t":"tag","text":"THE PROMISE: MEASURE AGAIN, LAND WITHIN TWO ERROR BARS","col":"teal","st":2},{"t":"gap","h":6},
+   {"t":"big","text":"95","cap":["TIMES IN","A HUNDRED"],"size":200,"st":2},
+   {"t":"gap","h":20},{"t":"bar","text":"Particle physics keeps the receipts: every measurement, in one public file.","col":"teal","size":46,"st":3}]},
+ {"id":"s2","label":"GUESS FIRST","parts":[
+   ["So I checked the promise against nearly ten thousand repeat measurements.",0],
+   ["Guess first: how often did the new value miss by more than two error bars? The textbook says about one time in twenty.",1]],
+  "screen":[{"t":"title","text":"Checking the promise"},
+   {"t":"big","text":"9,779","cap":["REPEAT","MEASUREMENTS"],"size":200},
+   {"t":"rule","st":1},{"t":"tag","text":"GUESS FIRST","col":"coral","st":1},
+   {"t":"para","text":"How often did the new value miss by more than two error bars?","font":"serif","col":"coral","size":50,"st":1},
+   {"t":"chips","items":[["THE TEXTBOOK SAYS: ABOUT 1 TIME IN 20","soft"]],"st":1}]},
+ {"id":"s3","label":"THE RESULT","parts":[
+   ["Eighteen percent.",0],
+   ["Almost one in five, about four times the textbook rate.",1],
+   ["And nine percent missed by more than three error bars. That should happen about three times in a thousand.",2]],
+  "screen":[{"t":"title","text":"Almost one in five"},
+   {"t":"tag","text":"MISSED BY MORE THAN TWO ERROR BARS","col":"teal"},
+   {"t":"bars","rows":[["MEASURED",18.1,"coral","18.1%",0],["TEXTBOOK",4.6,"teal","4.6%",1]]},
+   {"t":"rule","st":2},{"t":"tag","text":"MISSED BY MORE THAN THREE","col":"teal","st":2},
+   {"t":"bars","rows":[["MEASURED",9.0,"coral","9.0%"],["TEXTBOOK",0.27,"teal","0.3%"]],"st":2}]},
+ {"id":"s4","label":"THE TWIST","parts":[
+   ["But here is the useful part: the misses were partly predictable.",0],
+   ["Properties whose early measurements disagreed with each other went on to move one point six times as often.",1]],
+  "screen":[{"t":"title","text":"The misses were partly predictable"},
+   {"t":"gap","h":10},{"t":"big","text":"1.6\u00d7","cap":["AS LIKELY","TO MOVE"],"col":"coral","st":1},
+   {"t":"para","text":"when a property\u2019s early measurements disagreed with each other.","size":46,"st":1}]},
+ {"id":"s5","label":"HOW SURE","parts":[
+   ["How far to trust this? I wrote four predictions first, and one failed.",0],
+   ["Heavy tails like these have been reported before, so the miss rate is not news. And this was run once, and checked by no one.",1]],
+  "screen":[{"t":"title","text":"How far to trust this?"},
+   {"t":"dots","met":3,"of":4,"text":"3 OF 4 PREDICTIONS MET"},
+   {"t":"gap","h":10},{"t":"para","text":"Heavy tails like these have been reported before. The miss rate is not news.","st":1},
+   {"t":"gap","h":10},{"t":"para","text":"Run once, checked by no one.","font":"serif","col":"coral","size":58,"st":1},
+   {"t":"gap","h":20},{"t":"src","text":"DATA: PARTICLE DATA GROUP, 2026 EDITION | EARLIER STUDY OF HEAVY TAILS: ARXIV 1612.00778"}]},
+ {"id":"s6","label":"THE IDEA","parts":[
+   ["So here is the idea: publish a dated watch list of the values most likely to move, and let the next edition of the data book grade it.",0],
+   ["Would you bet on that list?",1]],
+  "screen":[{"t":"title","text":"The idea: a watch list"},
+   {"t":"para","text":"Publish, with a date, the values most likely to move. Let the next edition of the data book grade it.","font":"serif","col":"white","size":50},
+   {"t":"gap","h":50},{"t":"bar","text":"Would you bet on that list?","col":"teal","size":72,"st":1},
+   {"t":"gap","h":30},{"t":"src","text":"IDEA 72 OF 73, FROM A 72-HOUR IDEA SPRINT"}]}
+]

@@ -1,0 +1,283 @@
+[
+ {
+  "id": "s1",
+  "label": "WHY IT MATTERS",
+  "parts": [
+   [
+    "Does 'not worse' add up to worse?",
+    1
+   ],
+   [
+    "Medicine has a name for the fear: bio-creep. Approve each new drug because it is not worse than the last, and step by step you may drift down to something no better than a placebo.",
+    2
+   ],
+   [
+    "It is hard to check, because a drug's true effect is never known exactly.",
+    3
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Does ‘not worse’ add up to worse?",
+    "st": 1,
+    "size": 78
+   },
+   {
+    "t": "tag",
+    "text": "MEDICINE CALLS THE FEAR BIO-CREEP",
+    "st": 2,
+    "col": "teal"
+   },
+   {
+    "t": "para",
+    "text": "Approve each drug because it is not worse than the last, and you may drift down to a placebo.",
+    "st": 2,
+    "col": "soft",
+    "size": 46,
+    "font": "body"
+   },
+   {
+    "t": "gap",
+    "h": 10
+   },
+   {
+    "t": "bar",
+    "text": "Hard to check: a drug’s true effect is never known exactly.",
+    "st": 3,
+    "col": "teal",
+    "size": 46
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "label": "GUESS FIRST",
+  "parts": [
+   [
+    "But one long-running project accepts changes on exactly that test, and also measures the truth: a chess engine. It accepted eight hundred and twenty simplifications, because each was 'not worse'.",
+    0
+   ],
+   [
+    "So guess: did the engine get weaker?",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Where the truth is measured",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "big",
+    "text": "820",
+    "cap": [
+     "SIMPLIFICATIONS ACCEPTED",
+     "AS ‘NOT WORSE’"
+    ],
+    "st": 0,
+    "col": "white",
+    "size": 200
+   },
+   {
+    "t": "para",
+    "text": "A chess engine’s public record.",
+    "st": 0,
+    "col": "soft",
+    "size": 44,
+    "font": "body"
+   },
+   {
+    "t": "rule",
+    "st": 1
+   },
+   {
+    "t": "tag",
+    "text": "GUESS FIRST",
+    "st": 1,
+    "col": "coral"
+   },
+   {
+    "t": "para",
+    "text": "Did the engine get weaker?",
+    "st": 1,
+    "col": "coral",
+    "size": 50,
+    "font": "serif"
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "label": "THE BET",
+  "parts": [
+   [
+    "I bet it did, a little with every step.",
+    0
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "My bet, written down first",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "gap",
+    "h": 30
+   },
+   {
+    "t": "bar",
+    "text": "Each accepted simplification costs a little strength.",
+    "st": 0,
+    "col": "coral",
+    "size": 64
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "label": "THE RESULT",
+  "parts": [
+   [
+    "It did not.",
+    0
+   ],
+   [
+    "Each accepted simplification went with a tenth of a rating point gained, not lost. The interval runs from slightly negative to slightly positive: no measurable cost.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "It did not.",
+    "st": 0,
+    "size": 84
+   },
+   {
+    "t": "big",
+    "text": "+0.10",
+    "cap": [
+     "RATING POINTS PER",
+     "SIMPLIFICATION"
+    ],
+    "st": 1,
+    "col": "coral",
+    "size": 180
+   },
+   {
+    "t": "src",
+    "text": "INTERVAL −0.08 TO +0.28",
+    "st": 1
+   },
+   {
+    "t": "gap",
+    "h": 10
+   },
+   {
+    "t": "para",
+    "text": "No measurable cost.",
+    "st": 1,
+    "col": "white",
+    "size": 54,
+    "font": "serif"
+   }
+  ]
+ },
+ {
+  "id": "s5",
+  "label": "HOW SURE",
+  "parts": [
+   [
+    "How far to trust this? A creep of a few hundredths of a point per step would be too small for this record to see.",
+    0
+   ],
+   [
+    "And it was run once, and checked by no one.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "How far to trust this?",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "para",
+    "text": "A creep of a few hundredths of a point per step is too small for this record to see.",
+    "st": 0,
+    "col": "soft",
+    "size": 44,
+    "font": "body"
+   },
+   {
+    "t": "gap",
+    "h": 16
+   },
+   {
+    "t": "para",
+    "text": "Run once, checked by no one.",
+    "st": 1,
+    "col": "coral",
+    "size": 58,
+    "font": "serif"
+   }
+  ]
+ },
+ {
+  "id": "s6",
+  "label": "WHAT IT MEANS",
+  "parts": [
+   [
+    "My guess now: creep depends on what is being proposed, not on the test itself.",
+    0
+   ],
+   [
+    "Would you still worry about 'not worse'?",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "My guess now",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "para",
+    "text": "Creep depends on what is being proposed, not on the test itself.",
+    "st": 0,
+    "col": "white",
+    "size": 50,
+    "font": "serif"
+   },
+   {
+    "t": "gap",
+    "h": 50
+   },
+   {
+    "t": "bar",
+    "text": "Would you still worry about ‘not worse’?",
+    "st": 1,
+    "col": "teal",
+    "size": 64
+   },
+   {
+    "t": "gap",
+    "h": 30
+   },
+   {
+    "t": "src",
+    "text": "IDEA 58 OF 73, FROM A 72-HOUR IDEA SPRINT",
+    "st": 0
+   }
+  ]
+ }
+]

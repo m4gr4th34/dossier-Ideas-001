@@ -1,0 +1,285 @@
+[
+ {
+  "id": "s1",
+  "label": "WHY IT MATTERS",
+  "parts": [
+   [
+    "When physicists say 'not found', how often are they later proved wrong?",
+    1
+   ],
+   [
+    "An upper limit is a careful sentence: with ninety percent confidence, the effect is smaller than this. If the label is honest, later measurements should break it at most one time in ten.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "‘Not found.’ How often is that later proved wrong?",
+    "st": 1,
+    "size": 72
+   },
+   {
+    "t": "tag",
+    "text": "AN UPPER LIMIT: 90 PERCENT SURE THE EFFECT IS SMALLER THAN THIS",
+    "st": 2,
+    "col": "teal"
+   },
+   {
+    "t": "para",
+    "text": "If the label is honest, later measurements break it at most 1 time in 10.",
+    "st": 2,
+    "col": "soft",
+    "size": 48,
+    "font": "body"
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "label": "GUESS FIRST",
+  "parts": [
+   [
+    "The particle data book lists old limits beside later measurements. So the label can be graded.",
+    0
+   ],
+   [
+    "Guess first: did the ninety percent label hold?",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "The label can be graded",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "para",
+    "text": "The particle data book lists old limits beside later measurements.",
+    "st": 0,
+    "col": "soft",
+    "size": 48,
+    "font": "body"
+   },
+   {
+    "t": "rule",
+    "st": 1
+   },
+   {
+    "t": "tag",
+    "text": "GUESS FIRST",
+    "st": 1,
+    "col": "coral"
+   },
+   {
+    "t": "para",
+    "text": "Did the 90 percent label hold?",
+    "st": 1,
+    "col": "coral",
+    "size": 50,
+    "font": "serif"
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "label": "THE STUMBLE",
+  "parts": [
+   [
+    "My first run said no, and it looked bad for physics.",
+    0
+   ],
+   [
+    "But it was partly my own mistake: I had miscounted the search tables. Only one of my four predictions held.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "First run: it looked bad",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "dots",
+    "met": 1,
+    "of": 4,
+    "text": "1 OF 4 PREDICTIONS MET",
+    "st": 1
+   },
+   {
+    "t": "gap",
+    "h": 10
+   },
+   {
+    "t": "bar",
+    "text": "Partly my own mistake: I had miscounted the search tables.",
+    "st": 1,
+    "col": "coral",
+    "size": 54
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "label": "THE RESULT",
+  "parts": [
+   [
+    "So I ran it again, on decay rates only, and this time not blind.",
+    0
+   ],
+   [
+    "Seven point seven percent of the limits were later exceeded. That is inside the ten percent the label allows.",
+    1
+   ],
+   [
+    "The last limit before a discovery was exceeded about twelve percent of the time.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Second run, decay rates only",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "tag",
+    "text": "90 PERCENT LIMITS LATER EXCEEDED",
+    "st": 1,
+    "col": "teal"
+   },
+   {
+    "t": "bars",
+    "rows": [
+     [
+      "THE LABEL ALLOWS",
+      10,
+      "teal",
+      "10%"
+     ],
+     [
+      "MEASURED",
+      7.7,
+      "coral",
+      "7.7%"
+     ],
+     [
+      "LAST LIMIT BEFORE A DISCOVERY",
+      11.8,
+      "coral",
+      "11.8%",
+      2
+     ]
+    ],
+    "st": 1
+   },
+   {
+    "t": "src",
+    "text": "THE SECOND RUN WAS NOT BLIND",
+    "st": 0
+   }
+  ]
+ },
+ {
+  "id": "s5",
+  "label": "HOW SURE",
+  "parts": [
+   [
+    "How far to trust this? A second run that is not blind is weaker evidence than the first would have been. And no person has checked either.",
+    0
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "How far to trust this?",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "para",
+    "text": "A second run that is not blind is weaker evidence than the first would have been.",
+    "st": 0,
+    "col": "soft",
+    "size": 44,
+    "font": "body"
+   },
+   {
+    "t": "gap",
+    "h": 16
+   },
+   {
+    "t": "para",
+    "text": "No person has checked either run.",
+    "st": 0,
+    "col": "coral",
+    "size": 58,
+    "font": "serif"
+   },
+   {
+    "t": "gap",
+    "h": 30
+   },
+   {
+    "t": "src",
+    "text": "DATA: PARTICLE DATA GROUP, 2026 EDITION",
+    "st": 0
+   }
+  ]
+ },
+ {
+  "id": "s6",
+  "label": "YOUR CALL",
+  "parts": [
+   [
+    "Still, the first headline was wrong, and the boring answer looks right: the limits mostly hold.",
+    0
+   ],
+   [
+    "Would you have published the first run?",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "The boring answer looks right",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "para",
+    "text": "The limits mostly hold. The first headline was wrong.",
+    "st": 0,
+    "col": "white",
+    "size": 50,
+    "font": "serif"
+   },
+   {
+    "t": "gap",
+    "h": 50
+   },
+   {
+    "t": "bar",
+    "text": "Would you have published the first run?",
+    "st": 1,
+    "col": "teal",
+    "size": 66
+   },
+   {
+    "t": "gap",
+    "h": 30
+   },
+   {
+    "t": "src",
+    "text": "IDEA 73 OF 73, FROM A 72-HOUR IDEA SPRINT",
+    "st": 0
+   }
+  ]
+ }
+]

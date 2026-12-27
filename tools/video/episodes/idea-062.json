@@ -1,0 +1,290 @@
+[
+ {
+  "id": "s1",
+  "label": "WHY IT MATTERS",
+  "parts": [
+   [
+    "Two number sequences agree on their first twenty terms. Are they the same sequence?",
+    1
+   ],
+   [
+    "Every pattern spotted in data rests on a hunch about that. And nobody had measured it.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Two sequences agree on their first twenty terms. Are they the same?",
+    "st": 1,
+    "size": 68
+   },
+   {
+    "t": "gap",
+    "h": 10
+   },
+   {
+    "t": "para",
+    "text": "Every pattern spotted in data rests on a hunch about that. Nobody had measured it.",
+    "st": 2,
+    "col": "soft",
+    "size": 48,
+    "font": "body"
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "label": "GUESS FIRST",
+  "parts": [
+   [
+    "Laplace gave a rule two centuries ago. After twenty agreements, the chance of a break at the next step is one in twenty-two.",
+    0
+   ],
+   [
+    "The encyclopedia of integer sequences holds hundreds of thousands of entries, and many start alike and then part. So guess: is Laplace about right?",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Laplace’s rule",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "big",
+    "text": "1 in 22",
+    "cap": [
+     "CHANCE OF A BREAK",
+     "AFTER 20 MATCHES"
+    ],
+    "st": 0,
+    "col": "white",
+    "size": 150
+   },
+   {
+    "t": "rule",
+    "st": 1
+   },
+   {
+    "t": "tag",
+    "text": "GUESS FIRST",
+    "st": 1,
+    "col": "coral"
+   },
+   {
+    "t": "para",
+    "text": "Checked against hundreds of thousands of sequences: is Laplace about right?",
+    "st": 1,
+    "col": "coral",
+    "size": 50,
+    "font": "serif"
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "label": "THE RUN",
+  "parts": [
+   [
+    "Four predictions written first, one run.",
+    0
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "The run",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "gap",
+    "h": 20
+   },
+   {
+    "t": "tag",
+    "text": "4 PREDICTIONS WRITTEN FIRST, ONE RUN",
+    "st": 0,
+    "col": "teal"
+   },
+   {
+    "t": "gap",
+    "h": 10
+   },
+   {
+    "t": "para",
+    "text": "Pairs of entries in the encyclopedia of integer sequences that start alike and then part.",
+    "st": 0,
+    "col": "soft",
+    "size": 48,
+    "font": "body"
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "label": "THE RESULT",
+  "parts": [
+   [
+    "No. Sequences part far more often.",
+    0
+   ],
+   [
+    "At twenty matching terms, the measured rate is nearer one in five when counted by pairs, and one in ten when counted by groups. Not one in twenty-two.",
+    1
+   ],
+   [
+    "The break rate does fall steeply as more terms match, but it stays two to five times above the rule until about forty terms.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "No. They part far more often.",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "tag",
+    "text": "CHANCE OF A BREAK AFTER 20 MATCHING TERMS",
+    "st": 1,
+    "col": "teal"
+   },
+   {
+    "t": "bars",
+    "rows": [
+     [
+      "MEASURED, BY PAIRS",
+      20,
+      "coral",
+      "1 in 5"
+     ],
+     [
+      "MEASURED, BY GROUPS",
+      10,
+      "coral",
+      "1 in 10"
+     ],
+     [
+      "LAPLACE’S RULE",
+      4.5,
+      "teal",
+      "1 in 22"
+     ]
+    ],
+    "st": 1
+   },
+   {
+    "t": "para",
+    "text": "Two to five times above the rule until about forty terms.",
+    "st": 2,
+    "col": "soft",
+    "size": 44,
+    "font": "body"
+   }
+  ]
+ },
+ {
+  "id": "s5",
+  "label": "HOW SURE",
+  "parts": [
+   [
+    "How far to trust this? Two of my four predictions failed. And editors chose which terms to show, which may inflate the rate.",
+    0
+   ],
+   [
+    "Run once, checked by no one.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "How far to trust this?",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "dots",
+    "met": 2,
+    "of": 4,
+    "text": "2 OF 4 PREDICTIONS MET",
+    "st": 0
+   },
+   {
+    "t": "para",
+    "text": "Editors chose which terms to show. That may inflate the rate.",
+    "st": 0,
+    "col": "soft",
+    "size": 44,
+    "font": "body"
+   },
+   {
+    "t": "gap",
+    "h": 10
+   },
+   {
+    "t": "para",
+    "text": "Run once, checked by no one.",
+    "st": 1,
+    "col": "coral",
+    "size": 58,
+    "font": "serif"
+   }
+  ]
+ },
+ {
+  "id": "s6",
+  "label": "WHAT IT MEANS",
+  "parts": [
+   [
+    "So a match of twenty terms is worth much less than it feels.",
+    0
+   ],
+   [
+    "Would you have believed the pattern at twenty?",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Twenty matching terms",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "para",
+    "text": "are worth much less than they feel.",
+    "st": 0,
+    "col": "white",
+    "size": 50,
+    "font": "serif"
+   },
+   {
+    "t": "gap",
+    "h": 50
+   },
+   {
+    "t": "bar",
+    "text": "Would you have believed the pattern at twenty?",
+    "st": 1,
+    "col": "teal",
+    "size": 62
+   },
+   {
+    "t": "gap",
+    "h": 30
+   },
+   {
+    "t": "src",
+    "text": "IDEA 62 OF 73, FROM A 72-HOUR IDEA SPRINT",
+    "st": 0
+   }
+  ]
+ }
+]

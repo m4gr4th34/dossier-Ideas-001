@@ -1,0 +1,287 @@
+[
+ {
+  "id": "s1",
+  "label": "WHY IT MATTERS",
+  "parts": [
+   [
+    "Do a quantum computer's errors keep to themselves?",
+    1
+   ],
+   [
+    "Error correction, the whole plan for making these machines useful, assumes they do: that one error does not bring friends.",
+    2
+   ],
+   [
+    "The makers say so. But that is the makers grading their own work.",
+    3
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Do a quantum computer’s errors keep to themselves?",
+    "st": 1,
+    "size": 72
+   },
+   {
+    "t": "para",
+    "text": "Error correction assumes they do: one error does not bring friends.",
+    "st": 2,
+    "col": "soft",
+    "size": 46,
+    "font": "body"
+   },
+   {
+    "t": "gap",
+    "h": 20
+   },
+   {
+    "t": "bar",
+    "text": "The makers say so. That is the makers grading their own work.",
+    "st": 3,
+    "col": "teal",
+    "size": 48
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "label": "GUESS FIRST",
+  "parts": [
+   [
+    "One maker publishes the outcome of every single shot of its benchmark runs, in order. So an outsider can check.",
+    0
+   ],
+   [
+    "Guess first: across a hundred and seventy-five thousand shots, did the errors travel together?",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Every shot, in public",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "big",
+    "text": "175,200",
+    "cap": [
+     "SHOT RECORDS,",
+     "4 MACHINES"
+    ],
+    "st": 0,
+    "col": "white",
+    "size": 170
+   },
+   {
+    "t": "rule",
+    "st": 1
+   },
+   {
+    "t": "tag",
+    "text": "GUESS FIRST",
+    "st": 1,
+    "col": "coral"
+   },
+   {
+    "t": "para",
+    "text": "Did the errors travel together?",
+    "st": 1,
+    "col": "coral",
+    "size": 50,
+    "font": "serif"
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "label": "THE BET",
+  "parts": [
+   [
+    "I bet they would. I wrote down two predictions saying so.",
+    0
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "My bet, written down first",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "gap",
+    "h": 30
+   },
+   {
+    "t": "bar",
+    "text": "An outsider will find errors that go together.",
+    "st": 0,
+    "col": "coral",
+    "size": 64
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "label": "THE RESULT",
+  "parts": [
+   [
+    "Both failed.",
+    0
+   ],
+   [
+    "The errors spread out almost exactly as independence predicts: zero point nine eight seven of the expected spread.",
+    1
+   ],
+   [
+    "And a failure made a failure in the next shot no more likely.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Both predictions failed.",
+    "st": 0,
+    "size": 78
+   },
+   {
+    "t": "big",
+    "text": "0.987",
+    "cap": [
+     "OF THE SPREAD",
+     "INDEPENDENCE PREDICTS"
+    ],
+    "st": 1,
+    "col": "coral",
+    "size": 170
+   },
+   {
+    "t": "src",
+    "text": "INTERVAL 0.973 TO 1.003  ·  392 CIRCUITS",
+    "st": 1
+   },
+   {
+    "t": "rule",
+    "st": 2
+   },
+   {
+    "t": "para",
+    "text": "A failure made the next shot no more likely to fail.",
+    "st": 2,
+    "col": "white",
+    "size": 46,
+    "font": "serif"
+   },
+   {
+    "t": "src",
+    "text": "EXCESS +0.001, INTERVAL −0.005 TO +0.007",
+    "st": 2
+   }
+  ]
+ },
+ {
+  "id": "s5",
+  "label": "HOW SURE",
+  "parts": [
+   [
+    "How far to trust this? I have not yet shown that this test would catch a link big enough to matter. That check comes next.",
+    0
+   ],
+   [
+    "And it was run once, and checked by no one.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "How far to trust this?",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "para",
+    "text": "Not yet shown: that this test would catch a link big enough to matter.",
+    "st": 0,
+    "col": "soft",
+    "size": 44,
+    "font": "body"
+   },
+   {
+    "t": "gap",
+    "h": 16
+   },
+   {
+    "t": "para",
+    "text": "Run once, checked by no one.",
+    "st": 1,
+    "col": "coral",
+    "size": 58,
+    "font": "serif"
+   },
+   {
+    "t": "gap",
+    "h": 30
+   },
+   {
+    "t": "src",
+    "text": "DATA: ONE MAKER’S PUBLIC HARDWARE SPECIFICATIONS REPOSITORY",
+    "st": 0
+   }
+  ]
+ },
+ {
+  "id": "s6",
+  "label": "WHAT IT MEANS",
+  "parts": [
+   [
+    "Still, I went looking for a crack in a hardware claim, using the maker's own public data, and did not find one.",
+    0
+   ],
+   [
+    "Should every maker publish its shots like this?",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "I went looking for a crack",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "para",
+    "text": "in a hardware claim, with the maker’s own data. I did not find one.",
+    "st": 0,
+    "col": "white",
+    "size": 52,
+    "font": "serif"
+   },
+   {
+    "t": "gap",
+    "h": 50
+   },
+   {
+    "t": "bar",
+    "text": "Should every maker publish its shots like this?",
+    "st": 1,
+    "col": "teal",
+    "size": 62
+   },
+   {
+    "t": "gap",
+    "h": 30
+   },
+   {
+    "t": "src",
+    "text": "IDEA 57 OF 73, FROM A 72-HOUR IDEA SPRINT",
+    "st": 0
+   }
+  ]
+ }
+]

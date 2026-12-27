@@ -1,0 +1,291 @@
+[
+ {
+  "id": "s1",
+  "label": "WHY IT MATTERS",
+  "parts": [
+   [
+    "How often is a pattern wrong?",
+    1
+   ],
+   [
+    "A good researcher's most useful instinct is knowing which patterns will break. And there is almost nowhere to measure it.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "How often is a pattern wrong?",
+    "st": 1,
+    "size": 82
+   },
+   {
+    "t": "gap",
+    "h": 20
+   },
+   {
+    "t": "para",
+    "text": "Knowing which patterns will break is a researcher’s most useful instinct. There is almost nowhere to measure it.",
+    "st": 2,
+    "col": "soft",
+    "size": 48,
+    "font": "body"
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "label": "GUESS FIRST",
+  "parts": [
+   [
+    "Except one place. In the encyclopedia of integer sequences, people have signed and dated their guesses for decades. And later, someone else writes underneath: proved. Or: fails at this term.",
+    0
+   ],
+   [
+    "So guess: of the guesses that got settled, were more than one in ten wrong?",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "A ledger of guesses",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "para",
+    "text": "In the encyclopedia of integer sequences, guesses are signed and dated.",
+    "st": 0,
+    "col": "soft",
+    "size": 44,
+    "font": "body"
+   },
+   {
+    "t": "chips",
+    "items": [
+     [
+      "LATER: PROVED",
+      "soft"
+     ],
+     [
+      "OR: FAILS AT THIS TERM",
+      "soft"
+     ]
+    ],
+    "st": 0
+   },
+   {
+    "t": "rule",
+    "st": 1
+   },
+   {
+    "t": "tag",
+    "text": "GUESS FIRST",
+    "st": 1,
+    "col": "coral"
+   },
+   {
+    "t": "para",
+    "text": "Of the guesses that got settled, were more than one in ten wrong?",
+    "st": 1,
+    "col": "coral",
+    "size": 50,
+    "font": "serif"
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "label": "THE RUN",
+  "parts": [
+   [
+    "I wrote four predictions first, then counted a quarter of the encyclopedia's files.",
+    0
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "The run",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "tag",
+    "text": "4 PREDICTIONS WRITTEN FIRST",
+    "st": 0,
+    "col": "teal"
+   },
+   {
+    "t": "gap",
+    "h": 10
+   },
+   {
+    "t": "big",
+    "text": "¼",
+    "cap": [
+     "OF THE ENCYCLOPEDIA’S",
+     "FILES COUNTED"
+    ],
+    "st": 0,
+    "col": "white",
+    "size": 200
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "label": "THE RESULT",
+  "parts": [
+   [
+    "Yes. More than twice that.",
+    0
+   ],
+   [
+    "Ninety-six of four hundred and twenty-four settled guesses were refuted. That is twenty-three percent, nearly one in four.",
+    1
+   ],
+   [
+    "And the outcomes are speeding up: this year holds three point seven times as many as last year.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Yes. More than twice that.",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "big",
+    "text": "23%",
+    "cap": [
+     "OF SETTLED GUESSES",
+     "WERE REFUTED"
+    ],
+    "st": 1,
+    "col": "coral",
+    "size": 190
+   },
+   {
+    "t": "src",
+    "text": "96 OF 424  ·  INTERVAL 18.6 TO 26.7 PERCENT",
+    "st": 1
+   },
+   {
+    "t": "rule",
+    "st": 2
+   },
+   {
+    "t": "para",
+    "text": "2026 holds 3.7 times as many dated outcomes as 2025.",
+    "st": 2,
+    "col": "white",
+    "size": 46,
+    "font": "serif"
+   }
+  ]
+ },
+ {
+  "id": "s5",
+  "label": "HOW SURE",
+  "parts": [
+   [
+    "How far to trust this? My sorting was crude. When I read thirty lines of each kind myself, twenty-five were clearly right.",
+    0
+   ],
+   [
+    "And wrong guesses may get deleted instead of marked, which would hide the true rate. No person has checked it.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "How far to trust this?",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "para",
+    "text": "The sorting was crude: of 30 lines read of each kind, 25 were clearly right.",
+    "st": 0,
+    "col": "soft",
+    "size": 44,
+    "font": "body"
+   },
+   {
+    "t": "para",
+    "text": "Wrong guesses may be deleted, not marked. That would hide the true rate.",
+    "st": 1,
+    "col": "soft",
+    "size": 44,
+    "font": "body"
+   },
+   {
+    "t": "gap",
+    "h": 10
+   },
+   {
+    "t": "para",
+    "text": "No person has checked it.",
+    "st": 1,
+    "col": "coral",
+    "size": 58,
+    "font": "serif"
+   }
+  ]
+ },
+ {
+  "id": "s6",
+  "label": "THE IDEA",
+  "parts": [
+   [
+    "But here is the idea: a ledger like this is an exam. Ask an AI today which open guesses will break, and let the record grade it.",
+    0
+   ],
+   [
+    "Would you trust an AI that passed it?",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "The idea: an exam",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "para",
+    "text": "Ask an AI today which open guesses will break. Let the record grade it.",
+    "st": 0,
+    "col": "white",
+    "size": 50,
+    "font": "serif"
+   },
+   {
+    "t": "gap",
+    "h": 50
+   },
+   {
+    "t": "bar",
+    "text": "Would you trust an AI that passed it?",
+    "st": 1,
+    "col": "teal",
+    "size": 66
+   },
+   {
+    "t": "gap",
+    "h": 30
+   },
+   {
+    "t": "src",
+    "text": "IDEA 61 OF 73, FROM A 72-HOUR IDEA SPRINT",
+    "st": 0
+   }
+  ]
+ }
+]

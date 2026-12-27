@@ -1,0 +1,302 @@
+[
+ {
+  "id": "s1",
+  "label": "WHY IT MATTERS",
+  "parts": [
+   [
+    "Is AI really speeding up research?",
+    1
+   ],
+   [
+    "Most answers count things that are easy to pad: papers, lines of code.",
+    2
+   ],
+   [
+    "A better meter would count work that cannot be padded.",
+    3
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Is AI really speeding up research?",
+    "st": 1,
+    "size": 78
+   },
+   {
+    "t": "para",
+    "text": "Most answers count what is easy to pad:",
+    "st": 2,
+    "col": "soft",
+    "size": 46,
+    "font": "body"
+   },
+   {
+    "t": "chips",
+    "items": [
+     [
+      "PAPERS",
+      "soft"
+     ],
+     [
+      "LINES OF CODE",
+      "soft"
+     ]
+    ],
+    "st": 2
+   },
+   {
+    "t": "bar",
+    "text": "A better meter counts work that cannot be padded.",
+    "st": 3,
+    "col": "teal",
+    "size": 50
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "label": "GUESS FIRST",
+  "parts": [
+   [
+    "The encyclopedia of integer sequences has one. When someone computes terms of a hard sequence that nobody had before, an editor checks them, and a signed, dated note goes in.",
+    0
+   ],
+   [
+    "For fifteen years, about a hundred and seventy people a year signed such a note. So guess: was 2026 like the others?",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "A meter that is hard to pad",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "para",
+    "text": "New terms of a hard integer sequence: checked by an editor, then signed and dated.",
+    "st": 0,
+    "col": "soft",
+    "size": 44,
+    "font": "body"
+   },
+   {
+    "t": "big",
+    "text": "170",
+    "cap": [
+     "PEOPLE A YEAR,",
+     "FOR 15 YEARS"
+    ],
+    "st": 0,
+    "col": "white",
+    "size": 170
+   },
+   {
+    "t": "rule",
+    "st": 1
+   },
+   {
+    "t": "tag",
+    "text": "GUESS FIRST",
+    "st": 1,
+    "col": "coral"
+   },
+   {
+    "t": "para",
+    "text": "Was 2026 like the others?",
+    "st": 1,
+    "col": "coral",
+    "size": 50,
+    "font": "serif"
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "label": "THE RESULT",
+  "parts": [
+   [
+    "No.",
+    0
+   ],
+   [
+    "Four hundred and sixty-two people signed this year, nearly three times the usual number. And about seven in ten of them were new.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "No.",
+    "st": 0,
+    "size": 96
+   },
+   {
+    "t": "bars",
+    "rows": [
+     [
+      "A USUAL YEAR",
+      170,
+      "teal",
+      "about 170"
+     ],
+     [
+      "2026",
+      462,
+      "coral",
+      "462"
+     ]
+    ],
+    "st": 1
+   },
+   {
+    "t": "para",
+    "text": "About seven in ten of them were new.",
+    "st": 1,
+    "col": "white",
+    "size": 50,
+    "font": "serif"
+   },
+   {
+    "t": "src",
+    "text": "321 OF 462  ·  2.75 TIMES THE RECENT MEAN",
+    "st": 1
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "label": "THE CATCH",
+  "parts": [
+   [
+    "But here is the catch.",
+    0
+   ],
+   [
+    "A control count found that ordinary comments and formulas rose too, by smaller amounts. So this could be a wave of attention to the site, and not new computing power.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "The catch",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "para",
+    "text": "Ordinary comments and formulas rose too, by smaller amounts.",
+    "st": 1,
+    "col": "soft",
+    "size": 48,
+    "font": "body"
+   },
+   {
+    "t": "gap",
+    "h": 16
+   },
+   {
+    "t": "bar",
+    "text": "It could be a wave of attention to the site, and not new computing power.",
+    "st": 1,
+    "col": "coral",
+    "size": 52
+   }
+  ]
+ },
+ {
+  "id": "s5",
+  "label": "HOW SURE",
+  "parts": [
+   [
+    "How far to trust this? The count shows a rise. It does not show a cause.",
+    0
+   ],
+   [
+    "My bet is that AI coding help let the newcomers in. That is a guess, and no person has checked the count.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "How far to trust this?",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "para",
+    "text": "The count shows a rise, not a cause.",
+    "st": 0,
+    "col": "white",
+    "size": 54,
+    "font": "serif"
+   },
+   {
+    "t": "para",
+    "text": "My bet: AI coding help let the newcomers in. That is a guess.",
+    "st": 1,
+    "col": "soft",
+    "size": 44,
+    "font": "body"
+   },
+   {
+    "t": "gap",
+    "h": 10
+   },
+   {
+    "t": "para",
+    "text": "No person has checked the count.",
+    "st": 1,
+    "col": "coral",
+    "size": 54,
+    "font": "serif"
+   }
+  ]
+ },
+ {
+  "id": "s6",
+  "label": "YOUR CALL",
+  "parts": [
+   [
+    "So is this a meter of what AI adds, or just a crowd?",
+    0
+   ],
+   [
+    "Would you count it as evidence?",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "A meter of what AI adds, or just a crowd?",
+    "st": 0,
+    "size": 66
+   },
+   {
+    "t": "gap",
+    "h": 50
+   },
+   {
+    "t": "bar",
+    "text": "Would you count it as evidence?",
+    "st": 1,
+    "col": "teal",
+    "size": 68
+   },
+   {
+    "t": "gap",
+    "h": 30
+   },
+   {
+    "t": "src",
+    "text": "IDEA 69 OF 73, FROM A 72-HOUR IDEA SPRINT",
+    "st": 0
+   }
+  ]
+ }
+]
