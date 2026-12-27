@@ -17,9 +17,9 @@ while i < last:
     else: i += 1
 norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
 parts = [(sc['id'], p[0], p[1]) for sc in scenes for p in sc['parts']]
-stok, pstart = [], []
+stok, pstart, sorig = [], [], []
 for _, text, _ in parts:
-    pstart.append(len(stok)); stok += [norm(w) for w in text.split() if norm(w)]
+    pstart.append(len(stok)); stok += [norm(w) for w in text.split() if norm(w)]; sorig += [w for w in text.split() if norm(w)]
 atok = [norm(w['text']) for w in W]
 m = {}
 for a, b, size in difflib.SequenceMatcher(None, stok, atok, autojunk=False).get_matching_blocks():
@@ -51,12 +51,28 @@ def f0(seg):
         k = lo + int(np.argmax(ac[lo:hi]))
         if ac[k] / ac[0] > 0.45: out.append(sr / k)
     return float(np.median(out)) if out else float('nan')
+tw = [(W[m[i]]['start_ms'] / 1000, W[m[i]]['end_ms'] / 1000) if i in m else None for i in range(len(stok))]
+def word_times(lo, hi, a, b):
+    out = [tw[i] for i in range(lo, hi)]; n = len(out); i = 0
+    while i < n:
+        if out[i] is None:
+            j = i
+            while j < n and out[j] is None: j += 1
+            t0 = out[i - 1][1] if i > 0 else a; t1 = out[j][0] if j < n else b; step = max(0.0, t1 - t0) / (j - i)
+            for q in range(i, j): out[q] = (t0 + (q - i) * step, t0 + (q - i + 1) * step)
+            i = j
+        else: i += 1
+    return [(min(max(s0, a), b), min(max(e0, a), b)) for s0, e0 in out]
 T, k, bad = {}, 0, 0
 for sc in scenes:
     mm = len(sc['parts']); a0 = max(0.0, starts[k] - 0.04); b0 = min(len(x) / sr, ends[k + mm - 1] + 0.06); seg = x[int(a0 * sr):int(b0 * sr)]
     sf.write(O + sc['id'] + '.wav', seg, sr); p = f0(seg); flag = '' if 145 <= p <= 230 else '  <-- OUTSIDE THE NARRATOR RANGE'; bad += bool(flag)
     T[sc['id']] = {'parts': [[round(starts[k + q] - a0, 3), sc['parts'][q][1]] for q in range(mm)],
                    'sentences': [[round(starts[k + q] - a0, 3), round(ends[k + q] - a0, 3), sc['parts'][q][0]] for q in range(mm)], 'duration': round(b0 - a0, 3)}
+    T[sc['id']]['t0'] = round(a0, 3); T[sc['id']]['words'] = []
+    for q in range(mm):
+        lo = pstart[k + q]; hi = pstart[k + q + 1] if k + q + 1 < len(pstart) else len(stok)
+        T[sc['id']]['words'].append([[sorig[lo + z], round(s0 - a0, 3), round(e0 - a0, 3)] for z, (s0, e0) in enumerate(word_times(lo, hi, starts[k + q], ends[k + q]))])
     print('%s  pitch %.0f Hz%s' % (sc['id'], p, flag))
     for q in range(mm):
         s2 = x[int(max(0, starts[k + q] - 0.05) * sr):int((ends[k + q] + 0.08) * sr)]

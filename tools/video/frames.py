@@ -110,7 +110,7 @@ def element(d, el, y, cur, p=1.0, prev=None):
             w = max(10 * S, full * r[1] / top * grow); dd.rounded_rectangle([M, y + 36 * S, M + w, y + 82 * S], radius=8 * S, fill=COL[r[2]])
             dd.text((M + w + 18 * S, y + 26 * S), r[3], font=serif(46), fill=WHITE); y += 112 * S
         return y + 6 * S
-    raise ValueError(t)
+    return y                                                  # element types only the second renderer knows are skipped here
 
 T = 9                                                   # in-between frames per change of picture (0.3 s at 30 frames a second)
 def render(i, sc, st, prev, p, y0):

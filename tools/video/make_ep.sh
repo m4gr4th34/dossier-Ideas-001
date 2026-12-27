@@ -1,8 +1,6 @@
 #!/bin/bash
-# make_ep.sh <episode id> <output name>: stills, cuts, checks and build for one episode from /tmp/recap/eps/<id>.{json,wav,words.json}
-set -e; cd /tmp/recap/src; e=$1
-cp /tmp/recap/eps/$e.json script.json; cp /tmp/recap/eps/$e.wav /tmp/recap/out/take.wav
-rm -f /tmp/recap/out/frames/*.png; python3 frames.py; cp /tmp/recap/out/sheet.png /tmp/recap/eps/sheet_$e.png
-for try in 1 2 3; do python3 split_words.py /tmp/recap/eps/$e.words.json 2>/dev/null > /tmp/recap/eps/$e.check.txt && break || echo "cutter crashed on $e, try $try"; done
-grep -q 'take pitch' /tmp/recap/eps/$e.check.txt; python3 build.py $2
-cp /tmp/recap/out/$2.mp4 /tmp/recap/out/$2.srt /home/claude/
+# make_ep.sh <episode id> <output name>: builds with the second renderer (widescreen, every frame drawn);
+# if that fails, falls back to the first renderer (square stills with short transitions).
+cd /tmp/recap/src
+if ./make_ep2.sh "$1" "$2"; then exit 0; fi
+echo "renderer 2 failed on $1: falling back to renderer 1"; exec ./make_ep1.sh "$1" "$2"

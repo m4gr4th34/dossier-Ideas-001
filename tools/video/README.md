@@ -15,6 +15,14 @@ reaches its `st`). Element types, all in `frames.py`: `title`, `para`, `tag`, `c
 Put `"theme": "amber"` (or `violet`, `blue`, `rose`; default teal) in the first scene to change the accent colour.
 `episodes/batch_2026-12-26.py` shows ten episodes written compactly.
 
+## Two renderers
+
+`make_ep.sh` builds with renderer 2 (`render2.py`: widescreen, every frame drawn, captions that follow the voice, charts that draw
+themselves, sound cues) and falls back to renderer 1 (`frames.py` and `build.py`: square stills with short transitions) if that
+fails. Both read the same episode file. Renderer 2 does not draw plain `para` elements; a `para` with `"font": "serif"` or
+`"keep": true` stays. It adds a `curve` element for real data: `{"t": "curve", "series": [{"name", "col", "pts": [[x, y], ...]}],
+"logy": true, "xticks": [...], "yticks": [...], "xlabel": "..."}`. Every change is listed in `CHANGELOG.md`.
+
 ## Motion
 
 Every change of picture inside a scene is carried by nine in-between frames (0.3 seconds): the new part rises into place as it
