@@ -407,7 +407,7 @@ th = BASE.copy(); th.paste(B1, (1380 - 560, 300 - 560), B1); th.paste(B2, (360 -
 q_ = next((e['text'] for e in scenes[0]['screen'] if e['t'] == 'title'), name); fz = 132
 while len(wrap(q_, serif(fz), 1120 if (ICON_LIST or scenes[0].get('icon') or LOOK) else 1640)) > 4 and fz > 70: fz -= 8
 for k_, l_ in enumerate(wrap(q_, serif(fz), 1120 if (ICON_LIST or scenes[0].get('icon') or LOOK) else 1640)): dth.text((110, 540 - fz * 1.12 * len(wrap(q_, serif(fz), 1120 if (ICON_LIST or scenes[0].get('icon') or LOOK) else 1640)) / 2 + k_ * fz * 1.12), l_, font=serif(fz), fill=WHITE)
-spaced(dth, (110, 92), 'RESEARCH LOG', mono(30), ACC, 5); dth.rectangle([0, 0, W, 8], fill=ACC)
+spaced(dth, (110, 92), scenes[0].get('series', 'RESEARCH LOG'), mono(30), ACC, 5); dth.rectangle([0, 0, W, 8], fill=ACC)
 if VIZ: th = VIZ.layer(th, 0, plan[0]['D'] * 0.7, plan[0]['D'] * 0.7); dth = ImageDraw.Draw(th)
 TH_ = None if LOOK else (scenes[0].get('icon') or (ICON_LIST[0] if ICON_LIST else None))
 if TH_: ic = icon_sprite({'name': TH_, 'size': 560}, 1.0, 0.3); th.paste(ic, (1290, 260), ic)
