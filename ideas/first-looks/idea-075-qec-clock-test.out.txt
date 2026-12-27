@@ -1,0 +1,47 @@
+Idea 75 first look: could a straight line drawn at the end of 2023 have predicted the size of 2026's quantum error-correction experiments?
+
+Written BEFORE any result was seen (only the column names, the row count and the number of rows per year had been looked at).
+One run. Everything printed is reported.
+
+Data: data/qec_exp.csv from the public list "Awesome Quantum Computing Experiments" (GitHub, MIT licence), commit 629fd87 of
+23 December 2026: 95 experiments from 1998 to 2026, each with the year, the code parameters [n,k,d] and, where reported, the
+total number of qubits involved. The list is curated by hand and may be incomplete; no person's name is printed.
+
+Method: the record for a year is the largest "total number of qubits involved" in any listed experiment up to and including
+that year. A straight line is fitted by least squares to log2(record) against year for 2011 to 2023 (thirteen points), and
+extended to 2026. The same is done for the record code distance d (linear in d, not in its logarithm).
+
+Predictions and pass marks:
+  P1  The 2023 line predicts the 2026 qubit record to within a factor of 2 (ratio actual/forecast between 0.5 and 2).
+  P2  The actual 2026 qubit record is above the line's forecast (progress faster than the old trend).
+  P3  The doubling time of the qubit record on the 2011 to 2023 line is between 1.5 and 3.0 years.
+  P4  The 2023 line for code distance predicts the 2026 distance record to within 2 (absolute difference at most 2).
+
+rows read: 95; with a qubit count: 51; with a code distance: 94
+year, qubit record, distance record:
+   2011  3  3
+   2012  3  3
+   2013  4  3
+   2014  5  3
+   2015  5  3
+   2016  5  3
+   2017  5  3
+   2018  5  3
+   2019  7  3
+   2020  7  3
+   2021  19  3
+   2022  49  3
+   2023  49  3
+   2024  49  3
+   2025  97  7
+   2026  97  7
+qubit record: line gives a doubling time of 3.26 years; forecast for 2026 = 50.9 qubits; actual 2026 record = 97; ratio actual/forecast = 1.91
+distance record: line gives +0.00 per year; forecast for 2026 = 3.0; actual 2026 record = 7; difference = 4.0
+   2024: 0 of 6 experiments with a count used more qubits than the line allows for that year
+   2025: 2 of 10 experiments with a count used more qubits than the line allows for that year
+   2026: 2 of 13 experiments with a count used more qubits than the line allows for that year
+
+P1 within a factor of 2:                  MET
+P2 actual above the forecast:             MET
+P3 doubling time between 1.5 and 3 years: NOT MET
+P4 distance within 2 of the forecast:     NOT MET

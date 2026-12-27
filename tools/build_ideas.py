@@ -26,7 +26,7 @@ REPO = "m4gr4th34/dossier-Ideas-001"
 BYLINE = "Irfan Ali-Khan — Independent Researcher"
 SPRINT_START = "17 December 2026"
 AI_NOTE_BASE = ("AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint "
-                "that began on 17 December 2026; not yet reviewed by the author. ")
+                "that began on 17 December 2026 and, from idea 74, the daily engine that continues it; not yet reviewed by the author. ")
 
 
 def tried_list(ideas):
@@ -401,10 +401,12 @@ def idea_source(d, ideas):
         b.append('<p class="note">%s</p>' % chips(d["rejected"][0], c))
         b += [L("lost", t) for t in d["rejected"][1:]]
     b.append(drawer("The fine print: labels, scores and cost", [
-        "Idea %d of the 72-hour idea sprint, in %s, proposed %s. This page is a working draft produced by an AI "
-        "system inside one hour. %s "
+        (("Idea %d of the 72-hour idea sprint, in %s, proposed %s. This page is a working draft produced by an AI "
+         "system inside one hour. %s " if d["n"] <= 73 else
+         "Idea %d, from the daily idea engine that continues the 72-hour idea sprint, in %s, proposed %s. This page is a "
+         "working draft produced by an AI system in one run of that engine. %s ") +
         "What other people have published is cited; what only a seller or a press office says is marked REPORTED. "
-        "No hostile review has been run on this page." % (d["n"], d["field"].lower(), d["slot"],
+        "No hostile review has been run on this page.") % (d["n"], d["field"].lower(), d["slot"],
            ("The idea is a proposal with one first look, run once by the AI drafter and checked by nobody; it is labelled OPEN-UNVERIFIED."
             if d.get("tried") else
             "The idea itself is a proposal that nobody has tried, and it is labelled OPEN-UNVERIFIED.")),
@@ -505,8 +507,9 @@ def index_source(ideas):
     tested = sorted(tried_list(ideas), key=lambda d: d["card"]["order"])
     rest = [d for d in ideas if not d.get("tried")]
     b = []
-    abstract = (('<p class="abstract"><b>One idea an hour, for 72 hours. %s</b> Since %s an AI system has '
-             'proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to '
+    abstract = (('<p class="abstract"><b>One idea an hour, for 72 hours. %s</b> For 72 hours from %s an AI system '
+             'proposed one research idea an hour, from any discipline; that sprint ended at idea 73. By the author’s direction of '
+             '26 December 2026 a daily engine continues from idea 74, a few tested ideas a day. Each has to name a first experiment that is expected to '
              'return real data within about two weeks on what one person can afford. Every idea is a conjecture, '
              'labelled OPEN-UNVERIFIED. %s The scores are the AI drafter’s judgments, and the author has not reviewed the '
              'list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. '
@@ -719,7 +722,8 @@ def lineage_main(ideas):
                      ("A conjecture with one unchecked first look" if d.get("tried") else "A conjecture nobody has tried"),
                      page(d), d["n"]))
     return ('<main>\n  <p class="intro">This dossier is written one chapter at a time, and each chapter is its own page. Chapter 1 is '
-            'the list; every later chapter is one idea from a 72-hour sprint that began on %s, one idea an hour. By the author’s '
+            'the list; every later chapter is one idea: ideas 1 to 73 from a 72-hour sprint that began on %s, one idea an hour, and ideas from 74 on '
+            'from the daily engine that continues it by the author’s direction of 26 December 2026. By the author’s '
             'direction the chapters are living pages: none is sealed and none carries a DOI. All of them are working drafts '
             'produced by an AI system and not yet reviewed by the author. Every change is in the repository’s history.</p>\n'
             '  <ol class="lineage" id="living">\n%s\n  </ol>\n  <ol class="lineage" id="lineage"></ol>\n</main>'

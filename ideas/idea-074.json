@@ -1,0 +1,210 @@
+{
+ "n": 74,
+ "name": "Same budget or just more spending? Counting the missing control in papers about AI research agents",
+ "field": "AI for research; evaluation practice",
+ "slot": "Sunday 27 December 2026, 10:10 PT (daily engine)",
+ "scores": {
+  "upside": 3,
+  "novelty": 2,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet, tested once: when a system that does research with AI claims a gain, the first question a referee should ask is whether the comparison had the same budget. In a first look run once by the AI drafter on 610 abstracts from 2026, 326 claimed a gain and 20 of those (6.1 percent) named a control at matched budget. If abstracts reflect papers, most gains are not yet separable from more spending; we conjecture that an AI referee that always asks for the matched control would catch the commonest weakness in this literature.",
+ "summary": "In a first look run once by the AI drafter on arXiv’s public listing [[arxivapi2026]], 326 of 610 abstracts about AI research agents posted in 2026 claimed a gain, and 20 of those 326 (6.1 percent) named a control given the same budget; 158 of 610 (25.9 percent) mentioned cost or budget at all. All four predictions written first were met. It is a count of words in abstracts, not a reading of the papers. A preprint posted this week shows what the control looks like: beside its headline gain it reports a plain variant given equal steps [[ras2026]].",
+ "pitch": [
+  "A research agent that searches longer, samples more or calls a bigger model will usually score higher. So a gain means little until it is set beside a control that spent the same.",
+  "A preprint posted on 20 December does this in its abstract: beside its headline result it reports a plain variant given equal steps, which reached a lower score [[ras2026]]. How common is that?",
+  "The drafter counted. The arXiv listing returned 610 abstracts posted in 2026 that mention AI scientists or research agents [[arxivapi2026]]. 326 claim a gain. 20 of those name a control at matched budget: 6.1 percent.",
+  "Audits by hand exist, on dozens of papers. One of 41 self-improving agent papers, seen as an excerpt, reports that 39 fail at least two of five checks, a budget control among them [[siaudit2026]]. Another, also an excerpt, reports that none of eight agent benchmark papers disclosed inference cost [[twelve2026]].",
+  "We conjecture that the cheapest useful rule for an AI referee, and for an AI drafter, is one line: no gain without the matched control."
+ ],
+ "pitch_punch": "Most abstracts that claim a gain for an AI research agent do not say the comparison had the same budget. In a first count, 6.1 percent did.",
+ "why_now": [
+  "The whole literature is one query away: arXiv’s interface returns every abstract with its date [[arxivapi2026]].",
+  "First run, by the AI drafter, four predictions written first, all met: at least 50 percent claim a gain (53.4 percent, 326 of 610); at most 10 percent of those name a matched control (6.1 percent, 20 of 326); fewer than 40 percent mention cost or budget at all (25.9 percent, 158 of 610); the matched share is higher in July to December (5.0 percent, 18 of 357) than in January to June (2.4 percent, 6 of 253).",
+  "The phrases found were of the kind intended: same rollout budget, equal steps, budget-matched, matched training budgets. Some, such as fixed budget, may describe the agent’s own allowance and not a control, so 6.1 percent is more likely too high than too low.",
+  "The share doubled within the year, from a low base. A survey seen as an excerpt argues that budget accounting is part of the claim [[survgap2026]]."
+ ],
+ "why_punch": "Every abstract is one query away, hand audits of a few dozen papers already point the same way, and the share naming the control doubled within 2026.",
+ "experiment": [
+  "Day 0, done once by the AI drafter and unchecked: the count above.",
+  "Days 1 to 3: read the full text of a random 60 of the 326 by rules written first: is there a matched control anywhere in the paper? This measures how much abstracts under-report.",
+  "Days 4 to 7: for the papers with a matched control, record how much of the headline gain survives it.",
+  "Days 8 to 14: give a language model the one-line rule and the 60 papers; score how often it finds the missing control against the hand reading."
+ ],
+ "exp_punch": "Read 60 full papers by rules written first, record how much of each gain survives a matched control, then test whether a model given the one-line rule finds the gap.",
+ "breakthrough": [
+  "A measured rate for the commonest gap in papers about research agents.",
+  "A number for how much of a typical gain survives equal spending.",
+  "A one-line referee rule with a measured hit rate."
+ ],
+ "risks": [
+  "Abstracts are not papers: a matched control can be in the body and absent from the abstract. The count measures what authors choose to headline.",
+  "The patterns are crude. Fixed budget can mean the agent’s allowance, and a word such as improve matches many sentences that are not a claim about the paper’s own system.",
+  "The query takes any abstract that mentions the phrases, including surveys and benchmarks that claim no gain of their own.",
+  "Hand audits already exist on dozens of papers; this adds breadth, not depth.",
+  "One run, no hand check of any abstract, and no person has looked."
+ ],
+ "open": "that a referee rule demanding the matched control improves the reliability of this literature is a conjecture: no paper was read and no model was tested. It is claim <span class=\"mono\">I74-C</span> in the public ledger. That such a count across a year of abstracts has not been published is claim <span class=\"mono\">I74-N</span>, true only to our knowledge after one search.",
+ "risk_punch": "The cheapest way this dies: the full-text reading finds the matched control in most papers, and the gap is only in how abstracts are written.",
+ "rejected": [
+  "One candidate was sketched for this slot and searched once. It is below the sprint’s bar on novelty and is published as a tested first look, by the author’s direction of 26 December 2026 to keep a daily engine running after the sprint.",
+  "A count of how often agent papers disclose inference cost. Taken: a pilot audit, seen as an excerpt, already reports that none of eight agent benchmark papers did [[twelve2026]]."
+ ],
+ "score_note": "Upside 3: a referee rule with a number behind it. Novelty 2: hand audits of dozens of papers exist; the breadth and the trend are new to our knowledge. Data speed 5: tested within the hour. Solo fit 5: one query and a laptop. Total 15, below the bar.",
+ "cost": "Nothing but time. The listing is free to query. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 74: 326 of 610 abstracts is 53.4 percent",
+   "expr": "326 / 610",
+   "lo": 0.534,
+   "hi": 0.535
+  },
+  {
+   "label": "Idea 74: 20 of 326 is 6.1 percent",
+   "expr": "20 / 326",
+   "lo": 0.061,
+   "hi": 0.062
+  },
+  {
+   "label": "Idea 74: 158 of 610 is 25.9 percent",
+   "expr": "158 / 610",
+   "lo": 0.259,
+   "hi": 0.26
+  },
+  {
+   "label": "Idea 74: 18 of 357 is 5.0 percent",
+   "expr": "18 / 357",
+   "lo": 0.05,
+   "hi": 0.051
+  },
+  {
+   "label": "Idea 74: 6 of 253 is 2.4 percent",
+   "expr": "6 / 253",
+   "lo": 0.023,
+   "hi": 0.024
+  }
+ ],
+ "card_cites": [
+  "arxivapi2026",
+  "ras2026"
+ ],
+ "tried": "One count with four predictions written down first was run once by the AI drafter on 27 December 2026 over 610 abstracts posted on arXiv in 2026: 326 claimed a gain, 20 of those (6.1 percent) named a control at matched budget, and all four predictions were met. It counts words in abstracts, not what the papers did; no abstract was read by a person and nothing was checked.",
+ "card": {
+  "order": 20,
+  "topic": "AI research agents",
+  "ask": "When a paper about AI research agents claims a gain, does its abstract usually say the comparison had the same budget?",
+  "answer": "No",
+  "big": "6.1%",
+  "says": "of 326 abstracts claiming a gain named a control at matched budget. A count of words in 610 abstracts from 2026, not a reading of the papers.",
+  "met": 4,
+  "of": 4
+ },
+ "cites": {
+  "arxivapi2026": {
+   "chip": "arXiv listing ’26",
+   "who": "arXiv’s public query interface, queried 27 December 2026",
+   "what": "Every abstract whose text contains AI scientist, research agent, research agents, autonomous research, automated scientific discovery or autonomous scientific discovery, with its date of first posting. The drafter’s script kept the 610 first posted in 2026 and counted fixed word patterns in them. Read by a script; no person read any abstract.",
+   "src": "export.arxiv.org/api/query, abstracts only; script and printed output in ideas/first-looks",
+   "kind": "repo",
+   "read": "page"
+  },
+  "ras2026": {
+   "chip": "self-editing agents ’26",
+   "who": "Wen and colleagues (2026)",
+   "what": "A method in which research agents edit their own prompts, skills and code and keep an edit only when separate runs confirm the gain. The abstract reports a rise in the share of benchmark tasks resolved and, beside it, a flat control given equal steps that reached a lower share. Cited here as an example of a matched control stated in an abstract.",
+   "src": "‘Recursive Autonomous Science through Self-Improving Agent Harnessing’, arXiv:2612.33746",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "siaudit2026": {
+   "chip": "41-paper audit ’26",
+   "who": "A methods audit of self-improving agent papers (preprint, September 2026)",
+   "what": "An audit of 41 papers on self-improving language-model agents against five written checks, one of them a control at matched tokens, queries, steps or dollars; it reports that 39 of 41 fail at least two applicable checks. Seen only as search-engine excerpts.",
+   "src": "‘Most Self-Improving LLM-Agent Papers Fail Two or More Evaluation Traps’, preprint listed on alphaxiv.org, September 2026",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "twelve2026": {
+   "chip": "12-paper audit ’26",
+   "who": "A pilot audit of agent benchmark papers (preprint, May 2026)",
+   "what": "A reading of twelve well-known benchmark papers against a disclosure schema; it reports that none of the eight agent benchmark papers disclose inference cost in any form. Seen only as search-engine excerpts.",
+   "src": "‘What Twelve LLM Agent Benchmark Papers Disclose About Themselves’, arXiv:2605.21404",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "survgap2026": {
+   "chip": "verification gap ’26",
+   "who": "A survey of AI scientists and their verification (preprint, 2026)",
+   "what": "A survey arguing that cost and inference-budget accounting is part of a claim, because without a disclosed and matched budget an improvement cannot be told apart from more spending. Seen only as search-engine excerpts.",
+   "src": "‘Autonomous Research Agents: A Survey of AI Scientists and the Verification Gap’, arXiv:2608.05179",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I74-C",
+   "Idea 74 conjecture: a referee rule that demands a control at matched budget would catch the commonest weakness in papers about AI research agents",
+   "EST",
+   "no paper read and no model tested; one count run once by the AI drafter (I74-D1); proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I74-N",
+   "A count across a year of abstracts of how often a gain is stated with a matched-budget control has not been published; hand audits of dozens of papers exist",
+   "NOVEL",
+   "one web search by an AI reader on 27 December 2026; not a systematic review",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I74-E",
+   "Idea 74 scores: upside 3, novelty 2, data speed 5, solo fit 5; total 15, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I74-D1",
+   "One run over 610 arXiv abstracts first posted in 2026 that mention AI scientists or research agents: 326 claim a gain (53.4 percent; prediction of at least 50 met); 20 of those 326 name a matched-budget control (6.1 percent; prediction of at most 10 met); 158 of 610 mention cost or budget (25.9 percent; prediction of fewer than 40 met); matched share 6 of 253 in January to June (2.4 percent) against 18 of 357 in July to December (5.0 percent; prediction of a rise met)",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-074-equal-budget-test.py), pass marks written before the run; word patterns in abstracts only; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I74-X1",
+   "Assumptions: the six search phrases find the literature; the word patterns mark a claimed gain and a matched control; an abstract reflects its paper",
+   "EST",
+   "none; drafter's assumptions, the third known to be loose",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I74-N1",
+   "Sums only: 326 / 610 is 0.534; 20 / 326 is 0.061; 158 / 610 is 0.259; 18 / 357 is 0.050; 6 / 253 is 0.024",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I74-S1",
+   "arXiv's public query interface returns abstracts with their date of first posting (export.arxiv.org)",
+   "REPORTED",
+   "queried once by the drafter's script; no person read the abstracts",
+   "REPORTED"
+  ],
+  [
+   "I74-S2",
+   "A preprint reports, beside its headline gain, a flat control given equal steps that reached a lower share (arXiv:2612.33746)",
+   "CITE",
+   "arXiv abstract page fetched once by an automated reader (stored copy); no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I74-S3",
+   "39 of 41 self-improving agent papers fail at least two of five checks (preprint, September 2026); none of eight agent benchmark papers disclose inference cost (arXiv:2605.21404); budget accounting is part of the claim (arXiv:2608.05179)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

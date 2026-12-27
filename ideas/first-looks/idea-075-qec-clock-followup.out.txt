@@ -1,0 +1,10 @@
+rows listing more than one code: 29 of 95
+distance record by year (largest distance in any row): 2011: 3, 2012: 3, 2013: 3, 2014: 5, 2015: 5, 2016: 5, 2017: 8, 2018: 8, 2019: 8, 2020: 22, 2021: 22, 2022: 25, 2023: 25, 2024: 29, 2025: 29, 2026: 29
+line 2011 to 2023: +2.08 per year; forecast for 2026 = 29.6; actual 2026 record = 29; difference = -0.6
+largest distances listed (year, distance, code, platform):
+   2024  d=29  Repetition Code  Superconducting circuit
+   2022  d=25  Repetition Code  Superconducting circuit
+   2020  d=22  Repetition Code  Superconducting circuit
+   2021  d=11  Repetition Code  Superconducting circuit
+   2025  d=9  Repetition Code  Neutral atoms
+   2026  d=9  Repetition Code  Semiconductor spins

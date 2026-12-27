@@ -808,6 +808,17 @@
    ]
   },
   {
+   "name": "Idea 74 · Same budget or just more spending? Counting the missing control in papers about AI research agents",
+   "thesis": "Most abstracts that claim a gain for an AI research agent do not say the comparison had the same budget. In a first count, 6.1 percent did. Conjecture with one unchecked first look, scored 15 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "arxivapi2026",
+    "ras2026"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -829,6 +840,17 @@
     "beauce2023",
     "qtmpage",
     "glasgow2025"
+   ]
+  },
+  {
+   "name": "Idea 75 · Was 2026 on the line? A straight line from 2023 against this year’s quantum error-correction record",
+   "thesis": "A straight line drawn at the end of 2023 said 51 qubits for 2026’s largest error-correction experiment. The list says 97. Inside a factor of two, just. Conjecture with one unchecked first look, scored 14 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "aqce2026",
+    "aqcepaper2025"
    ]
   },
   {
@@ -2252,6 +2274,60 @@
     "expr": "21 / 431",
     "lo": 0.048,
     "hi": 0.049
+   },
+   {
+    "label": "Idea 74 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
+    "expr": "3 + 2 + 5 + 5",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 74: 326 of 610 abstracts is 53.4 percent",
+    "expr": "326 / 610",
+    "lo": 0.534,
+    "hi": 0.535
+   },
+   {
+    "label": "Idea 74: 20 of 326 is 6.1 percent",
+    "expr": "20 / 326",
+    "lo": 0.061,
+    "hi": 0.062
+   },
+   {
+    "label": "Idea 74: 158 of 610 is 25.9 percent",
+    "expr": "158 / 610",
+    "lo": 0.259,
+    "hi": 0.26
+   },
+   {
+    "label": "Idea 74: 18 of 357 is 5.0 percent",
+    "expr": "18 / 357",
+    "lo": 0.05,
+    "hi": 0.051
+   },
+   {
+    "label": "Idea 74: 6 of 253 is 2.4 percent",
+    "expr": "6 / 253",
+    "lo": 0.023,
+    "hi": 0.024
+   },
+   {
+    "label": "Idea 75 total: upside 2 + novelty 2 + data speed 5 + solo fit 5 = 14 of 20",
+    "expr": "2 + 2 + 5 + 5",
+    "lo": 14,
+    "hi": 14
+   },
+   {
+    "label": "Idea 75: 97 qubits over a forecast of 50.9 is a ratio of 1.91",
+    "expr": "97 / 50.9",
+    "lo": 1.9,
+    "hi": 1.91
+   },
+   {
+    "label": "Idea 75: 95 rows less 51 with a qubit count is 44",
+    "expr": "95 - 51",
+    "lo": 44,
+    "hi": 44
    }
   ]
  }

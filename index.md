@@ -8,7 +8,7 @@ An Open Dossier · **Ideas-001**
 
 ## 01 Guess first, then look
 
-19 of the 73 ideas had a first test on public data. Each card asks what its test asked: make your call, then look. Every result was computed once by an AI system, and nobody has checked it.
+21 of the 75 ideas had a first test on public data. Each card asks what its test asked: make your call, then look. Every result was computed once by an AI system, and nobody has checked it.
 
 ### Idea 55 · AI for research
 
@@ -276,17 +276,45 @@ A 2018 study of Bell measurements helped by extra photons reports that its optim
 
 `16 of 20 · cleared the bar · one unchecked first look · claims I68-C, I68-N, I68-E · chapter idea-068.html`
 
+### Idea 74 · AI research agents
+
+When a paper about AI research agents claims a gain, does its abstract usually say the comparison had the same budget?
+
+**See what happened**
+
+**No.** **6.1%** of 326 abstracts claiming a gain named a control at matched budget. A count of words in 610 abstracts from 2026, not a reading of the papers. `●●●● 4 of 4 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+In a first look run once by the AI drafter on arXiv’s public listing [arXiv listing ’26], 326 of 610 abstracts about AI research agents posted in 2026 claimed a gain, and 20 of those 326 (6.1 percent) named a control given the same budget; 158 of 610 (25.9 percent) mentioned cost or budget at all. All four predictions written first were met. It is a count of words in abstracts, not a reading of the papers. A preprint posted this week shows what the control looks like: beside its headline gain it reports a plain variant given equal steps [self-editing agents ’26].
+
+`15 of 20 · below the bar · one unchecked first look · claims I74-C, I74-N, I74-E · chapter idea-074.html`
+
+### Idea 75 · Quantum forecasting
+
+Could a straight line drawn at the end of 2023 have predicted the size of 2026’s largest quantum error-correction experiment to within a factor of two?
+
+**See what happened**
+
+**Yes.** **1.91×** is how far the listed 2026 record of 97 qubits sits above the 50.9 the line predicted. Inside the factor of two written first; two of four predictions met. `●●○○ 2 of 4 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+In a first look run once by the AI drafter on a public list of error-correction experiments [QEC experiments list ’26], a straight line fitted to the record number of qubits in one experiment for 2011 to 2023 predicted 50.9 qubits for 2026; the listed record is 97, a ratio of 1.91, inside the factor of 2 written first. Two of four predictions were met: the doubling time on the line was 3.26 years, outside the predicted 1.5 to 3, and the code-distance forecast missed because the script read only the first code in each row. The list’s own paper fits such trends by platform [QEC progress review ’25]; in the excerpt seen it does not hold years out.
+
+`14 of 20 · below the bar · one unchecked first look · claims I75-C, I75-N, I75-E · chapter idea-075.html`
+
 > **OPEN-UNVERIFIED** — **Honest label:** every result in these cards was computed once by the AI system that proposed the idea, usually within the hour and usually with predictions written down before the numbers came in, and nobody has checked it. A card reports a first look, not a finding. Its headline is one number from that look; the idea’s own page gives the rest, including what failed. The scripts and their printed outputs are in the repository, in `ideas/first-looks`. That these looks were run once and are unchecked is claim `G3` in the public ledger.
 
 *Each card is one run by one machine. Rerun one, and the next version names you.*
 
-**One idea an hour, for 72 hours. Almost all of them untested.** Since 17 December 2026 an AI system has proposed one research idea an hour, from any discipline. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72 and 73 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
+**One idea an hour, for 72 hours. Almost all of them untested.** For 72 hours from 17 December 2026 an AI system proposed one research idea an hour, from any discipline; that sprint ended at idea 73. By the author’s direction of 26 December 2026 a daily engine continues from idea 74, a few tested ideas a day. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74 and 75 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
 
 ## 02 The other 54: proposed, not tested
 
 These 54 ideas were written up and nothing in them has been tried. They are in the order they were proposed. Each has its own chapter page with the full argument and its sources.
 
-> **OPEN-UNVERIFIED** — **Honest label:** every idea on this page is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72 and 73 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
+> **OPEN-UNVERIFIED** — **Honest label:** every idea on this page is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74 and 75 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -836,7 +864,7 @@ The earlier dossiers in this series were desk research: surveys, error budgets a
 
 So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.
 
-The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72 and 73 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
+The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74 and 75 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
 
 *An idea without a first measurement does not make the list.*
 
@@ -860,7 +888,7 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 
 ## 06 Every idea, ranked, and the checks
 
-The cards below show all 73 ideas ranked by the AI drafter’s total score. Under them, the console recomputes each total from its four parts.
+The cards below show all 75 ideas ranked by the AI drafter’s total score. Under them, the console recomputes each total from its four parts.
 
 ## Avenues
 
@@ -935,8 +963,10 @@ The cards below show all 73 ideas ranked by the AI drafter’s total score. Unde
 | Idea 63 · Does every plastic remember? A bench test of the contact-history rule of static electricity | Silicone remembers how often it has been touched, and charges negative for it. One material was tested. A press, a metal can and a charge amplifier could say whether rubber, latex and polyurethane remember too. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | sobarzo2025full, sobarzoreview |
 | Idea 70 · The encyclopedia that checks itself | If an entry is named ‘Partial sums of’ another, add up the other’s terms and compare. Of 1,500 such entries, nine did not match, and three of the nine cannot both be right. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | oeisdataself, consistencywiki |
 | Idea 71 · The open-row sweep | Fifteen earlier dossiers hold 1,222 claims; 498 are still open. About one open claim in eight could be tested on public data within an hour. Sweep those, one hour each. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | ownledgers, popper2025 |
+| Idea 74 · Same budget or just more spending? Counting the missing control in papers about AI research agents | Most abstracts that claim a gain for an AI research agent do not say the comparison had the same budget. In a first count, 6.1 percent did. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | arxivapi2026, ras2026 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 | Idea 37 · The tide test | One fault fell into step with the tides before it broke. Check every other fault we have the data for. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | beauce2023, qtmpage, glasgow2025 |
+| Idea 75 · Was 2026 on the line? A straight line from 2023 against this year’s quantum error-correction record | A straight line drawn at the end of 2023 said 51 qubits for 2026’s largest error-correction experiment. The list says 97. Inside a factor of two, just. Conjecture with one unchecked first look, scored 14 of 20. | OPEN-UNVERIFIED | — | aqce2026, aqcepaper2025 |
 | Idea 34 · The eye as a detector | Can you see a single photon? Decades on, the answer is still disputed. Be the detector. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | tinsley2016, holmes2018, vdreep2023 |
 | Idea 65 · Can your brain feel north? A home replication of the human magnetic-sense brainwave result | A 2019 lab reported that human brainwaves drop when the Earth-strength field around the head is swung counter-clockwise, and not when it is swung clockwise. The mirror-image swing is a free control. Two coil pairs and a hobby brainwave recorder can look for it. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | wangmagneto2019full |
 
@@ -1179,8 +1209,17 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 73: 51 of 431 is 11.8 percent
 - [PASS] Idea 73: 26 of 847 is 3.1 percent
 - [PASS] Idea 73: 21 of 431 is 4.9 percent
+- [PASS] Idea 74 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
+- [PASS] Idea 74: 326 of 610 abstracts is 53.4 percent
+- [PASS] Idea 74: 20 of 326 is 6.1 percent
+- [PASS] Idea 74: 158 of 610 is 25.9 percent
+- [PASS] Idea 74: 18 of 357 is 5.0 percent
+- [PASS] Idea 74: 6 of 253 is 2.4 percent
+- [PASS] Idea 75 total: upside 2 + novelty 2 + data speed 5 + solo fit 5 = 14 of 20
+- [PASS] Idea 75: 97 qubits over a forecast of 50.9 is a ratio of 1.91
+- [PASS] Idea 75: 95 rows less 51 with a qubit count is 44
 
-**TOTAL: 235 checks · 235 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 244 checks · 244 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 ## References
 
@@ -1255,6 +1294,14 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - **Rdatasets index** — The maintainer of a public collection of datasets from R packages (2026). An index file listing 3,648 datasets from 104 R packages, with rows and columns for each: 813 have at least 1,000 rows, 187 at least 10,000 and 24 at least 100,000; the median is 150 rows. The package holding the meteor observers’ tables is not listed. The file was loaded and counted once by the AI drafter. *Rdatasets, file datasets.csv, GitHub repository vincentarelbundock/Rdatasets, commit 1dcc2bf (read 19 December 2026)*
 
 - **Olivo ’18** — Olivo and Grosshans (2018). A study of how well extra photons can help a linear-optical Bell measurement. It proves an upper bound for one class of interferometers and reports a numerical optimiser started from random unitaries: 1/2 with no extra photons, 5/8 with two single photons, 3/4 with four, still 3/4 with six after more than 10,000 runs, and 5/9 for one three-photon helper state where a hand-built scheme gives 7/12. It notes a known construction giving 25/32 with twelve single photons, says eight single photons (predicted 49/64) were computationally out of reach, and says its figure of merit is not reliably aligned with the true success probability. *‘Investigating the optimality of ancilla-assisted linear optical Bell measurements’, arXiv:1806.01243 (2018)*
+
+- **arXiv listing ’26** — arXiv’s public query interface, queried 27 December 2026. Every abstract whose text contains AI scientist, research agent, research agents, autonomous research, automated scientific discovery or autonomous scientific discovery, with its date of first posting. The drafter’s script kept the 610 first posted in 2026 and counted fixed word patterns in them. Read by a script; no person read any abstract. *export.arxiv.org/api/query, abstracts only; script and printed output in ideas/first-looks*
+
+- **self-editing agents ’26** — Wen and colleagues (2026). A method in which research agents edit their own prompts, skills and code and keep an edit only when separate runs confirm the gain. The abstract reports a rise in the share of benchmark tasks resolved and, beside it, a flat control given equal steps that reached a lower share. Cited here as an example of a matched control stated in an abstract. *‘Recursive Autonomous Science through Self-Improving Agent Harnessing’, arXiv:2612.33746*
+
+- **QEC experiments list ’26** — Awesome Quantum Computing Experiments, public list (state of 23 December 2026). A hand-curated table of 95 quantum error-correction experiments from 1998 to 2026 with year, code parameters, platform and, for 51 rows, the total number of qubits involved. The drafter’s script took the running record by year and fitted a line to 2011 to 2023. Read by a script; no person checked the rows. *github.com/francois-marie/awesome-quantum-computing-experiments, file data/qec_exp.csv, commit 629fd87, MIT licence*
+
+- **QEC progress review ’25** — Le Régent (2025). The review behind the public list. It fits exponential trends to the largest qubit counts by platform and gives approximate doubling times of 1.4 years for neutral atoms, 2.6 for superconducting circuits and 5.0 for ion traps. Seen only as search-engine excerpts; no held-out test appears in the part seen. *‘Awesome Quantum Computing Experiments: Benchmarking Experimental Progress Towards Fault-Tolerant Quantum Computation’, arXiv:2507.03678*
 
 - **Arlt ’25** — Arlt, Gu and Krenn (2025). Describes AI-Mandel, an LLM agent that forms quantum-physics ideas from the literature and turns them into experiment designs with a domain-specific design tool. Its abstract reports ideas and follow-up papers but no laboratory run, which is the gap this idea aims at. *‘Towards autonomous quantum physics research using LLM agents with access to intelligent tools’, arXiv:2511.11752, submitted 13 Nov 2025 (preprint)*
 

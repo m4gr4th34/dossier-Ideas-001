@@ -1,0 +1,48 @@
+Idea 74 first look: when a 2026 paper about AI research agents claims a gain, does its abstract name a control given the same budget?
+
+Written BEFORE any result was seen. One run. Everything printed is reported.
+
+Data: the arXiv API (export.arxiv.org), abstracts only. Query: abstracts containing any of "AI scientist", "research agent",
+"research agents", "autonomous research", "automated scientific discovery", "autonomous scientific discovery". Kept: first
+versions published in 2026. This is a count of words in abstracts, not a reading of the papers: a paper can run a matched
+control and not say so in its abstract.
+
+Definitions (regular expressions, case-insensitive, fixed before the run):
+  GAIN    = the abstract claims its system does better: outperform, surpass, exceed, improv, state-of-the-art, beats,
+            higher than, gains over
+  MATCHED = the abstract names a control or comparison at equal budget: same/equal/matched/fixed/identical followed within
+            three words by budget, compute, cost, steps, tokens, calls, or iterations; or budget-matched, cost-matched,
+            compute-matched, iso-cost, iso-compute, "equal steps", "at equal cost"
+  COST    = the abstract mentions cost or budget at all: cost, budget, token usage/consumption, dollar sign, cheaper,
+            compute budget, API calls
+
+Predictions and pass marks:
+  P1  At least 50 percent of the abstracts claim a gain (GAIN).
+  P2  Among abstracts that claim a gain, at most 10 percent name a matched control (MATCHED).
+  P3  Fewer than 40 percent of all abstracts mention cost or budget at all (COST).
+  P4  The share naming a matched control is higher among abstracts published July to December than January to June.
+
+fetched 800 abstracts; first versions published in 2026: 610 (from 2026-01-03 to 2026-12-24)
+abstracts claiming a gain: 326 of 610 = 53.4 percent
+of those, naming a matched control: 20 of 326 = 6.1 percent
+all abstracts naming a matched control: 24 of 610 = 3.9 percent
+all abstracts mentioning cost or budget: 158 of 610 = 25.9 percent
+matched control, January to June: 6 of 253 = 2.4 percent; July to December: 18 of 357 = 5.0 percent
+matched phrases found (phrase only, first 12):
+   "same rollout budget"
+   "equal steps"
+   "fixed budget"
+   "fixed budget"
+   "same model and budget"
+   "fixed resource budget"
+   "matched training budgets"
+   "fixed selection budget"
+   "fixed budgets"
+   "equal fit budgets"
+   "budget-matched"
+   "same iteration budget"
+
+P1 at least 50 percent claim a gain:            MET
+P2 at most 10 percent of gain claims matched:   MET
+P3 fewer than 40 percent mention cost at all:   MET
+P4 matched share higher in July to December:    MET

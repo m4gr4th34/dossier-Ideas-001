@@ -1,0 +1,177 @@
+{
+ "n": 75,
+ "name": "Was 2026 on the line? A straight line from 2023 against this year’s quantum error-correction record",
+ "field": "Quantum computing; forecasting; calibration",
+ "slot": "Sunday 27 December 2026, 10:10 PT (daily engine)",
+ "scores": {
+  "upside": 2,
+  "novelty": 2,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet, tested once: forecasts of quantum computing lean on straight lines through records, and an AI forecaster needs to know how far such a line can be trusted. In a first look run once by the AI drafter on a public list of 95 error-correction experiments, a line fitted to the record size through 2023 predicted 50.9 qubits for 2026; the listed record is 97, a ratio of 1.91. Two of four written predictions were met. We conjecture that held-out tests of this kind, run on every public progress list, give a forecaster an error bar that the line itself does not.",
+ "summary": "In a first look run once by the AI drafter on a public list of error-correction experiments [[aqce2026]], a straight line fitted to the record number of qubits in one experiment for 2011 to 2023 predicted 50.9 qubits for 2026; the listed record is 97, a ratio of 1.91, inside the factor of 2 written first. Two of four predictions were met: the doubling time on the line was 3.26 years, outside the predicted 1.5 to 3, and the code-distance forecast missed because the script read only the first code in each row. The list’s own paper fits such trends by platform [[aqcepaper2025]]; in the excerpt seen it does not hold years out.",
+ "pitch": [
+  "Roadmaps for quantum computers are straight lines on a log plot. The honest question about any such line is what it would have said three years ago about today.",
+  "A public list records 95 error-correction experiments from 1998 to 2026, each with its year, its code and, for 51 of them, the number of qubits involved [[aqce2026]].",
+  "The drafter fitted a line to the record size for 2011 to 2023 and extended it. Forecast for 2026: 50.9 qubits. Listed record: 97. The line was low by a factor of 1.91.",
+  "The record sat at 49 from 2022 to 2024 and then jumped. A line cannot see a step coming; it can only be roughly right on average.",
+  "The list’s own paper, seen as an excerpt, fits exponential trends to qubit counts by platform, with doubling times from 1.4 to 5.0 years [[aqcepaper2025]]. An earlier forecasting paper, also an excerpt, validates its model by holding data out [[sevilla2020]]."
+ ],
+ "pitch_punch": "A straight line drawn at the end of 2023 said 51 qubits for 2026’s largest error-correction experiment. The list says 97. Inside a factor of two, just.",
+ "why_now": [
+  "The list is one file, kept current: its last change before this run was on 23 December 2026 [[aqce2026]].",
+  "First run, by the AI drafter, four predictions written first. Met: the forecast within a factor of 2 (ratio 1.91). Met: the record above the forecast. Not met: a doubling time between 1.5 and 3 years (3.26 years). Not met: the code-distance record within 2 of its line (forecast 3.0, record read as 7).",
+  "The distance miss was partly the drafter’s parsing: 29 of the 95 rows list more than one code and the script read only the first.",
+  "Second run, not blind: taking the largest distance in each row, the record is 25 by 2023 and 29 by 2026, and the 2011 to 2023 line gives 29.6. That record is set by repetition codes, which guard against one kind of error only.",
+  "Of the experiments with a qubit count, 0 of 6 in 2024, 2 of 10 in 2025 and 2 of 13 in 2026 are above the line for their year: most work sits well under the record."
+ ],
+ "why_punch": "The list is public and current, the test takes seconds, and nobody we found has asked what yesterday’s line said about today.",
+ "experiment": [
+  "Day 0, done once by the AI drafter and unchecked: the two runs above.",
+  "Days 1 to 3: fix the parsing by rules written first (every code in a row; repetition codes apart from full codes) and re-run blind with other cut-off years, 2019 to 2024.",
+  "Days 4 to 7: do the same on the list’s other tables (qubit counts, entangling errors) and on two other public progress lists.",
+  "Days 8 to 14: turn the misses into an error bar: how far off is a three-year line, typically? Test whether giving that error bar to a model improves its forecasts on held-out years."
+ ],
+ "exp_punch": "Re-run blind with every cut-off year, repeat on other progress lists, and turn the misses into the error bar a three-year line deserves.",
+ "breakthrough": [
+  "An error bar for straight-line forecasts of quantum hardware, measured on held-out years.",
+  "A reusable test for any public progress list.",
+  "A calibration table an AI forecaster can carry."
+ ],
+ "risks": [
+  "One cut-off year and one target year. A different cut-off could give a very different ratio.",
+  "The list is curated by hand: 44 of 95 rows have no qubit count, and a missing experiment would change the record.",
+  "The record is a step function. Thirteen points, most of them flat, make a weak fit.",
+  "The distance result in the first run rests on a parsing error; the corrected figure comes from a run that was not blind and mixes repetition codes with full codes.",
+  "Trend fits of this kind are published; holding years out is a small step, and no person has checked any of it."
+ ],
+ "open": "that held-out tests on public progress lists give an AI forecaster a usable error bar is a conjecture: one list, one cut-off, no model tested. It is claim <span class=\"mono\">I75-C</span> in the public ledger. That this list has not been tested this way is claim <span class=\"mono\">I75-N</span>, true only to our knowledge after one search.",
+ "risk_punch": "The cheapest way this dies: with other cut-off years the ratio swings from a fifth to five, and the only lesson is that three-year lines for this field carry no information.",
+ "rejected": [
+  "One candidate was sketched for this slot and searched once. It is below the sprint’s bar and is published as a tested first look, by the author’s direction of 26 December 2026 to keep a daily engine running after the sprint.",
+  "Fitting trend lines to qubit counts by platform. Taken: the list’s own paper, seen as an excerpt, does it [[aqcepaper2025]]."
+ ],
+ "score_note": "Upside 2: an error bar for one kind of forecast, on one list. Novelty 2: trend fits and held-out validation both exist; this pairing on this list is new to our knowledge. Data speed 5: tested within the hour. Solo fit 5: one file and a laptop. Total 14, below the bar.",
+ "cost": "Nothing but time. The list is free under an MIT licence. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 75: 97 qubits over a forecast of 50.9 is a ratio of 1.91",
+   "expr": "97 / 50.9",
+   "lo": 1.9,
+   "hi": 1.91
+  },
+  {
+   "label": "Idea 75: 95 rows less 51 with a qubit count is 44",
+   "expr": "95 - 51",
+   "lo": 44,
+   "hi": 44
+  }
+ ],
+ "card_cites": [
+  "aqce2026",
+  "aqcepaper2025"
+ ],
+ "tried": "One test with four predictions written down first was run once by the AI drafter on 27 December 2026 on a public list of 95 quantum error-correction experiments, then a second run that was not blind. First run: a line fitted to 2011 to 2023 predicted a record of 50.9 qubits for 2026 against a listed 97 (ratio 1.91); two predictions met, two not, one because the script read only the first code in each row. Second run: the corrected code-distance line gives 29.6 against a listed 29. Nothing was checked by a person.",
+ "card": {
+  "order": 21,
+  "topic": "Quantum forecasting",
+  "ask": "Could a straight line drawn at the end of 2023 have predicted the size of 2026’s largest quantum error-correction experiment to within a factor of two?",
+  "answer": "Yes",
+  "big": "1.91×",
+  "says": "is how far the listed 2026 record of 97 qubits sits above the 50.9 the line predicted. Inside the factor of two written first; two of four predictions met.",
+  "met": 2,
+  "of": 4
+ },
+ "cites": {
+  "aqce2026": {
+   "chip": "QEC experiments list ’26",
+   "who": "Awesome Quantum Computing Experiments, public list (state of 23 December 2026)",
+   "what": "A hand-curated table of 95 quantum error-correction experiments from 1998 to 2026 with year, code parameters, platform and, for 51 rows, the total number of qubits involved. The drafter’s script took the running record by year and fitted a line to 2011 to 2023. Read by a script; no person checked the rows.",
+   "src": "github.com/francois-marie/awesome-quantum-computing-experiments, file data/qec_exp.csv, commit 629fd87, MIT licence",
+   "kind": "repo",
+   "read": "page"
+  },
+  "aqcepaper2025": {
+   "chip": "QEC progress review ’25",
+   "who": "Le Régent (2025)",
+   "what": "The review behind the public list. It fits exponential trends to the largest qubit counts by platform and gives approximate doubling times of 1.4 years for neutral atoms, 2.6 for superconducting circuits and 5.0 for ion traps. Seen only as search-engine excerpts; no held-out test appears in the part seen.",
+   "src": "‘Awesome Quantum Computing Experiments: Benchmarking Experimental Progress Towards Fault-Tolerant Quantum Computation’, arXiv:2507.03678",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "sevilla2020": {
+   "chip": "QC timelines ’20",
+   "who": "Sevilla and Riedel (2020)",
+   "what": "A forecast of quantum computing progress from a dataset of systems, with a section that validates the extrapolation by fitting part of the data and predicting the rest. Seen only as search-engine excerpts.",
+   "src": "‘Forecasting timelines of quantum computing’, arXiv:2009.05045",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I75-C",
+   "Idea 75 conjecture: held-out tests of straight-line forecasts on public progress lists give an AI forecaster a usable error bar",
+   "EST",
+   "no model tested; one list and one cut-off, two runs by the AI drafter (I75-D1, I75-D2); proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I75-N",
+   "This public list of error-correction experiments has not been tested by fitting a line to earlier years and scoring it on later ones; trend fits by platform and held-out validation on another dataset exist",
+   "NOVEL",
+   "one web search by an AI reader on 27 December 2026; not a systematic review",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I75-E",
+   "Idea 75 scores: upside 2, novelty 2, data speed 5, solo fit 5; total 14, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I75-D1",
+   "First run on the public list (95 rows, 51 with a qubit count): record qubits per experiment 49 in 2023 and 97 in 2026; the line fitted to 2011 to 2023 has a doubling time of 3.26 years (prediction of 1.5 to 3 NOT met) and forecasts 50.9 for 2026, ratio 1.91 (prediction of within a factor of 2 met; prediction of record above forecast met); code-distance line forecasts 3.0 against a record read as 7 (prediction of within 2 NOT met; the script read only the first code in each row); above the line for their year: 0 of 6 in 2024, 2 of 10 in 2025, 2 of 13 in 2026",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-075-qec-clock-test.py), pass marks written before the run; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I75-D2",
+   "Second run, NOT BLIND, largest code distance in each row (29 of 95 rows list more than one code): record 25 by 2023 and 29 by 2026; the 2011 to 2023 line forecasts 29.6; the record is set by repetition codes",
+   "EST",
+   "computed once by the AI drafter's follow-up script (ideas/first-looks/idea-075-qec-clock-followup.py), written after the first run was seen; no pass marks; not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I75-X1",
+   "Assumptions: the list is complete enough that its largest entry is the record; the year column dates the result; a record across all platforms and codes is a meaningful quantity",
+   "EST",
+   "none; drafter's assumptions",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I75-N1",
+   "Sums only: 97 / 50.9 is 1.91; 95 - 51 is 44",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I75-S1",
+   "A public hand-curated list gives 95 error-correction experiments with year, code and qubit count (GitHub, commit 629fd87)",
+   "REPORTED",
+   "file read once by the drafter's script; no person opened it",
+   "REPORTED"
+  ],
+  [
+   "I75-S2",
+   "The list's review fits doubling times by platform (arXiv:2507.03678); a 2020 forecast validates its extrapolation on held-out data (arXiv:2009.05045)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

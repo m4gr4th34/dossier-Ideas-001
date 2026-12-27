@@ -136,6 +136,9 @@ verification script, and its claim ledger all live here.
 - **What it is.** A 72-hour sprint that began 17 December 2026 at 11:00 PT: an AI system proposes one idea an hour
   (experiment, theory project or product, any discipline). Rule: each idea names a first experiment expected to return
   real data within about two weeks on a solo budget. Speed over DOI: no releases, no tags, no Zenodo.
+- **Daily engine (author's direction, 2026-12-26).** The 72-hour sprint ended at idea 73. A daily idea engine continues from
+  idea 74: a few tested ideas a day, each with predictions and pass marks written before one run, published whatever comes out.
+  Same labels and rules as the sprint. Ideas below the sprint's bar are published as tested first looks and say so.
 - **DOSSIER-LOCAL structure (author's direction, 2026-12-17).** Chapter 1 is `index.html`, the list. Every idea is its own
   living chapter page `idea-<number>.html`. All of these are GENERATED: the single source is `ideas/idea-<number>.json`, and
   `tools/build_ideas.py` writes the idea sources under `editions/`, `editions/index.source.html`, the `<main>` of

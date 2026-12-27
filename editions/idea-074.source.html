@@ -1,0 +1,237 @@
+<!--edition
+eyebrow: An Open Dossier · <b>Ideas-001</b> · Idea 74
+title: Same budget or just more spending? Counting the missing control in papers about AI research agents
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<div class="kicker teal">IDEA 74 · AI FOR RESEARCH; EVALUATION PRACTICE</div>
+
+<p class="punch">Most abstracts that claim a gain for an AI research agent do not say the comparison had the same budget. In a first count, 6.1 percent did.</p>
+
+<p class="scores"><span class="mono"><b>15</b> of 20</span> <span class="mono"><b>3</b> upside</span> <span class="mono"><b>2</b> novelty</span> <span class="mono"><b>5</b> data speed</span> <span class="mono"><b>5</b> solo fit</span> <span class="mono pill no">below the bar</span></p>
+
+<div class="glance-row"><p class="glance g-why"><b>Why now</b> Every abstract is one query away, hand audits of a few dozen papers already point the same way, and the share naming the control doubled within 2026.</p><p class="glance g-test"><b>First test</b> Read 60 full papers by rules written first, record how much of each gain survives a matched control, then test whether a model given the one-line rule finds the gap.</p><p class="glance g-kill"><b>How it dies</b> The full-text reading finds the matched control in most papers, and the gap is only in how abstracts are written.</p></div>
+
+<p class="abstract"><b>The bet · first look run, unchecked.</b> When a system that does research with AI claims a gain, the first question a referee should ask is whether the comparison had the same budget. In a first look run once by the AI drafter on 610 abstracts from 2026, 326 claimed a gain and 20 of those (6.1 percent) named a control at matched budget. If abstracts reflect papers, most gains are not yet separable from more spending; we conjecture that an AI referee that always asks for the matched control would catch the commonest weakness in this literature. <b>One count with four predictions written down first was run once by the AI drafter on 27 December 2026 over 610 abstracts posted on arXiv in 2026: 326 claimed a gain, 20 of those (6.1 percent) named a control at matched budget, and all four predictions were met. It counts words in abstracts, not what the papers did; no abstract was read by a person and nothing was checked.</b> Drafted by an AI system and not yet reviewed by the author.</p>
+
+<details class="deeper"><summary>The full pitch</summary><div class="body"><p>A research agent that searches longer, samples more or calls a bigger model will usually score higher. So a gain means little until it is set beside a control that spent the same.</p><p>A preprint posted on 20 December does this in its abstract: beside its headline result it reports a plain variant given equal steps, which reached a lower score <button class="cite" data-c="ras2026">self-editing agents ’26</button>. How common is that?</p><p>The drafter counted. The arXiv listing returned 610 abstracts posted in 2026 that mention AI scientists or research agents <button class="cite" data-c="arxivapi2026">arXiv listing ’26</button>. 326 claim a gain. 20 of those name a control at matched budget: 6.1 percent.</p><p>Audits by hand exist, on dozens of papers. One of 41 self-improving agent papers, seen as an excerpt, reports that 39 fail at least two of five checks, a budget control among them <button class="cite" data-c="siaudit2026">41-paper audit ’26</button>. Another, also an excerpt, reports that none of eight agent benchmark papers disclosed inference cost <button class="cite" data-c="twelve2026">12-paper audit ’26</button>.</p><p>We conjecture that the cheapest useful rule for an AI referee, and for an AI drafter, is one line: no gain without the matched control.</p></div></details>
+
+<h2><span class="num">01</span>Why now</h2>
+
+<p class="fact"><b>The whole literature is one query away.</b> ArXiv’s interface returns every abstract with its date <button class="cite" data-c="arxivapi2026">arXiv listing ’26</button>.</p>
+
+<p class="fact"><b>First run, by the AI drafter, four predictions written first, all met.</b> At least 50 percent claim a gain (53.4 percent, 326 of 610); at most 10 percent of those name a matched control (6.1 percent, 20 of 326); fewer than 40 percent mention cost or budget at all (25.9 percent, 158 of 610); the matched share is higher in July to December (5.0 percent, 18 of 357) than in January to June (2.4 percent, 6 of 253).</p>
+
+<p class="fact"><b>The phrases found were of the kind intended: same rollout budget, equal steps, budget-matched, matched training budgets.</b> Some, such as fixed budget, may describe the agent’s own allowance and not a control, so 6.1 percent is more likely too high than too low.</p>
+
+<p class="fact"><b>The share doubled within the year, from a low base.</b> A survey seen as an excerpt argues that budget accounting is part of the claim <button class="cite" data-c="survgap2026">verification gap ’26</button>.</p>
+
+<h2><span class="num">02</span>The first two weeks</h2>
+
+<p class="note">Mostly a plan: only the first look described on this page has been run, once, by the AI drafter. The rest has not been done, and each duration is an expectation.</p>
+
+<p class="step"><b>Day 0, done once by the AI drafter and unchecked.</b> The count above.</p>
+
+<p class="step"><b>Days 1 to 3</b> Read the full text of a random 60 of the 326 by rules written first: is there a matched control anywhere in the paper? This measures how much abstracts under-report.</p>
+
+<p class="step"><b>Days 4 to 7</b> For the papers with a matched control, record how much of the headline gain survives it.</p>
+
+<p class="step"><b>Days 8 to 14</b> Give a language model the one-line rule and the 60 papers; score how often it finds the missing control against the hand reading.</p>
+
+<h2><span class="num">03</span>If it works</h2>
+
+<p class="win nolead">A measured rate for the commonest gap in papers about research agents.</p>
+
+<p class="win nolead">A number for how much of a typical gain survives equal spending.</p>
+
+<p class="win nolead">A one-line referee rule with a measured hit rate.</p>
+
+<h2><span class="num">04</span>How it dies</h2>
+
+<p class="kill"><b>Abstracts are not papers: a matched control can be in the body and absent from the abstract.</b> The count measures what authors choose to headline.</p>
+
+<p class="kill"><b>The patterns are crude.</b> Fixed budget can mean the agent’s allowance, and a word such as improve matches many sentences that are not a claim about the paper’s own system.</p>
+
+<p class="kill nolead">The query takes any abstract that mentions the phrases, including surveys and benchmarks that claim no gain of their own.</p>
+
+<p class="kill nolead">Hand audits already exist on dozens of papers; this adds breadth, not depth.</p>
+
+<p class="kill nolead">One run, no hand check of any abstract, and no person has looked.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> that a referee rule demanding the matched control improves the reliability of this literature is a conjecture: no paper was read and no model was tested. It is claim <span class="mono">I74-C</span> in the public ledger. That such a count across a year of abstracts has not been published is claim <span class="mono">I74-N</span>, true only to our knowledge after one search.
+</div>
+
+<h2><span class="num">05</span>What lost this hour</h2>
+
+<p class="note">One candidate was sketched for this slot and searched once. It is below the sprint’s bar on novelty and is published as a tested first look, by the author’s direction of 26 December 2026 to keep a daily engine running after the sprint.</p>
+
+<p class="lost"><b>A count of how often agent papers disclose inference cost.</b> Taken: a pilot audit, seen as an excerpt, already reports that none of eight agent benchmark papers did <button class="cite" data-c="twelve2026">12-paper audit ’26</button>.</p>
+
+<details class="deeper"><summary>The fine print: labels, scores and cost</summary><div class="body"><p>Idea 74, from the daily idea engine that continues the 72-hour idea sprint, in ai for research; evaluation practice, proposed Sunday 27 December 2026, 10:10 PT (daily engine). This page is a working draft produced by an AI system in one run of that engine. The idea is a proposal with one first look, run once by the AI drafter and checked by nobody; it is labelled OPEN-UNVERIFIED. What other people have published is cited; what only a seller or a press office says is marked REPORTED. No hostile review has been run on this page.</p><p>The drafter scored this idea <b>upside 3, novelty 2, data speed 5, solo fit 5; total 15 of 20</b>. These are judgments by the AI system that wrote the page, claim <span class="mono">I74-E</span> in the ledger, and the author has not signed them. Upside 3: a referee rule with a number behind it. Novelty 2: hand audits of dozens of papers exist; the breadth and the trend are new to our knowledge. Data speed 5: tested within the hour. Solo fit 5: one query and a laptop. Total 15, below the bar.</p><p>Nothing but time. The listing is free to query. Not priced.</p></div></details>
+
+<p class="punch">High or low, the score is an opinion until the first experiment is run.</p>
+<!--/slot:body-->
+<!--slot:head_extra-->
+
+  /* MODERN-LOOK:START (written by tools/build_ideas.py; edit MODERN_CSS there) */
+  :root{--paper:#f6f7f9;--ink:#0d1117;--ink2:#5b6472;--card:#ffffff;--line:rgba(13,17,23,.09);
+        --accent:#4f46e5;--accent-soft:#eef0ff;--teal:#4f46e5;--teal-soft:#eef0ff;--teal-glow:rgba(79,70,229,.28);
+        --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+        --serif:var(--display)}
+  body::after{display:none}
+  body{background:var(--paper);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  header{background-color:#0d1117;color:#fff;border-bottom:none;padding:26px 0 46px;
+         background-image:radial-gradient(900px 380px at 88% -12%,rgba(99,102,241,.50),transparent 60%),radial-gradient(700px 340px at -5% 115%,rgba(20,184,166,.26),transparent 60%)}
+  .eyebrow{color:rgba(255,255,255,.60);letter-spacing:.12em;font-size:11.5px}
+  .eyebrow b{color:#a5b4fc}
+  h1{font-family:var(--display);font-weight:800;letter-spacing:-.032em;line-height:1.04;font-size:clamp(30px,5.6vw,54px);margin:.75em 0 .38em;color:#fff;text-wrap:balance}
+  .byline{font-family:var(--display);font-style:normal;color:rgba(255,255,255,.74);font-size:15px}
+  .byline-updated,.byline-status{color:rgba(255,255,255,.50)}
+  header .btn{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-family:var(--display);font-weight:600;font-size:13.5px;padding:8px 15px;box-shadow:none}
+  header .btn.primary,header .btn.primary:hover{background:#fff;color:#0d1117;border-color:#fff;box-shadow:none}
+  .provenance{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px}
+  .provenance .pv-item{color:#fff;border-right-color:rgba(255,255,255,.12)}
+  .provenance .pv-k{color:rgba(255,255,255,.52)}
+  .provenance a.pv-item .pv-v{color:#a5b4fc}
+  .provenance a.pv-item:hover{background:rgba(255,255,255,.07)}
+  .lineage-strip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
+  .lineage-strip b{color:#fff}.lineage-strip a{color:#a5b4fc}
+  h2{font-family:var(--display);font-weight:750;font-size:29px;letter-spacing:-.022em;line-height:1.15;margin:58px 0 8px}
+  h2 .num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 9px;margin-right:12px;vertical-align:6px}
+  h3{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.015em;line-height:1.25;margin:36px 0 4px}
+  .abstract{font-family:var(--display);font-size:17px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 10px 34px rgba(13,17,23,.06);max-width:none}
+  .abstract b{color:var(--ink)}
+  .abstract b:first-child{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .kicker{letter-spacing:.1em}
+  .kicker.teal{color:var(--accent)}
+  .punch{font-family:var(--display);font-style:normal;font-weight:700;font-size:21px;line-height:1.3;letter-spacing:-.015em;border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0 22px;max-width:46ch}
+  .openclaim,.forecast,.reported{border-radius:14px;border-width:1px;border-left-width:4px}
+  .cite{border-radius:999px;border-color:transparent;background:var(--accent-soft);color:var(--accent)}
+  .popcard{border-radius:12px;border-left-width:3px;box-shadow:0 6px 22px rgba(13,17,23,.06)}
+  .popcard.citecard{border-left-color:var(--accent)}
+  .howto{border:1px solid var(--line);border-radius:14px}
+  .av-card{border-radius:16px;border:1px solid var(--line);border-top:1px solid var(--line);box-shadow:0 6px 24px rgba(13,17,23,.05)}
+  .av-card.t-open,.av-card.t-est,.av-card.t-forecast,.av-card.t-reported{border-top-color:var(--line)}
+  .av-card .av-name{font-family:var(--display);font-weight:700;letter-spacing:-.012em}
+  .s-chip{border-radius:999px}
+  .console{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  button#run{border-radius:999px;background:var(--accent)}
+  .tally{border-top:1px solid var(--line)}
+  .publish-cta{border:1px solid var(--line);background:var(--card);border-radius:18px}
+  .publish-cta .pc-h{font-family:var(--display);letter-spacing:-.012em}
+  footer{border-top:1px solid var(--line);color:var(--ink2);font-size:13.5px}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:10px 0 14px}
+  details.deeper summary{font-family:var(--display);font-size:14px;font-weight:650;color:var(--accent);padding:11px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  .av-card{transition:transform .15s ease,box-shadow .15s ease}
+  .av-card.go:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(13,17,23,.10);cursor:pointer}
+  .av-card .av-name{font-size:19px;line-height:1.2}
+  .av-card .av-name a,h3 a{color:inherit;text-decoration:none}
+  .av-card .av-name a:hover,h3 a:hover{color:var(--accent)}
+  .av-card .av-thesis{font-size:15.5px;line-height:1.4;color:var(--ink)}
+  .hook{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.012em;margin:4px 0 8px;max-width:none}
+  .meta{margin:0 0 6px;max-width:none}
+  .meta .mono{font-size:12px;color:var(--ink2)}
+  h3.entry{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .av-card .srcs{display:none}
+  .av-card .av-score{display:flex;align-items:baseline;gap:7px}
+  .av-card .av-score b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1}
+  .av-card .av-score span{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .av-card.go .av-top .s-chip{display:none}
+  .av-card .av-thesis{font-weight:600}
+  /* MODERN-LOOK:END */
+
+  .kicker:first-child{margin-top:34px}
+  .kicker + .punch{font-size:clamp(28px,4.8vw,42px);font-weight:800;letter-spacing:-.032em;line-height:1.08;border-left:none;padding:0;margin:10px 0 18px;max-width:20ch;text-wrap:balance}
+  .scores{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 26px;max-width:none}
+  .scores .mono{white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+  .scores b{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--ink);margin-right:5px}
+  .scores .mono:first-child b{font-size:44px;color:var(--accent)}
+  .scores .pill{align-self:center;padding:5px 11px;border-radius:999px;font-weight:600;background:#eceef1;color:var(--ink2)}
+  .scores .pill.ok{background:#e3f8ee;color:#047857}
+  .glance-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+  .glance{margin:0;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 26px rgba(13,17,23,.05);font-weight:650;font-size:16.5px;line-height:1.32;letter-spacing:-.01em;max-width:none}
+  .glance b{display:block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .g-why{border-top:4px solid #4f46e5}.g-why b{color:#4f46e5}
+  .g-test{border-top:4px solid #0d9488}.g-test b{color:#0d9488}
+  .g-kill{border-top:4px solid #e2553a}.g-kill b{color:#e2553a}
+  .abstract{font-size:19px;line-height:1.5;margin-top:14px}
+  .note{font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:6px 0 18px}
+  .fact,.win,.kill,.lost,.step{font-size:15.5px;line-height:1.55;color:var(--ink2);max-width:none;margin:0}
+  .fact b,.win b,.kill b,.lost b{display:block;color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;letter-spacing:-.012em;margin-bottom:5px}
+  .fact{padding:16px 0 16px 20px;border-left:3px solid #4f46e5;margin:0 0 4px}
+  .fact + .fact{border-top:0}
+  .step{position:relative;padding:0 0 22px 30px;border-left:2px solid #99e0d7;margin-left:7px}
+  .step::before{content:"";position:absolute;left:-8px;top:3px;width:14px;height:14px;border-radius:50%;background:#0d9488;box-shadow:0 0 0 4px var(--paper)}
+  .step b{display:block;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0d9488;margin-bottom:4px}
+  .step:last-of-type{padding-bottom:4px}
+  .win{background:linear-gradient(180deg,#ecfdf5,#f6fffb);border:1px solid #c7efdd;border-radius:16px;padding:18px 20px;margin:0 0 12px}
+  .win b{color:#065f46}
+  .kill{position:relative;padding:14px 0 14px 38px;border-bottom:1px solid var(--line)}
+  .kill::before{content:"×";position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:#fde8e3;color:#e2553a;font-weight:800;font-size:17px;line-height:26px;text-align:center}
+  .kill + .openclaim{margin-top:22px}
+  .lost{padding:12px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .lost b{font-size:16px;font-weight:650;color:var(--ink)}
+  .nolead{color:var(--ink);font-size:16.5px}
+  .openclaim,.reported{font-size:14.5px}
+  h2:nth-of-type(1) .num{color:#4f46e5;background:#eef0ff}
+  h2:nth-of-type(2) .num{color:#0d9488;background:#e0f5f2}
+  h2:nth-of-type(3) .num{color:#047857;background:#e3f8ee}
+  h2:nth-of-type(4) .num{color:#e2553a;background:#fde8e3}
+  h2:nth-of-type(5) .num{color:var(--ink2);background:#eceef1}
+  details.deeper{border:1px solid var(--line);border-radius:14px;background:transparent;margin:14px 0}
+  details.deeper summary{font-family:var(--display);font-size:14.5px;font-weight:650;color:var(--accent);padding:13px 16px}
+  details.deeper summary::before{color:var(--accent)}
+  details.deeper[open]{background:var(--card)}
+  details.deeper .body{font-size:15.5px;line-height:1.6;color:var(--ink2);padding:0 16px 16px}
+  @media(max-width:700px){.glance-row{grid-template-columns:1fr}.abstract{font-size:17.5px}}
+  details.deeper .body p{margin:0 0 12px;max-width:none}
+  h2 + .punch{margin-top:12px}
+  @media(max-width:560px){.scores{gap:4px 16px}.scores b{font-size:24px}.scores .mono:first-child b{font-size:38px}}
+<!--/slot:head_extra-->
+<!--slot:cites-->
+<!-- GENERATED by tools/build_ideas.py from ideas/idea-074.json. Edit the JSON, not this file. -->
+<script type="application/json" id="cites-data">
+{
+ "arxivapi2026": {
+  "who": "arXiv’s public query interface, queried 27 December 2026",
+  "what": "Every abstract whose text contains AI scientist, research agent, research agents, autonomous research, automated scientific discovery or autonomous scientific discovery, with its date of first posting. The drafter’s script kept the 610 first posted in 2026 and counted fixed word patterns in them. Read by a script; no person read any abstract.",
+  "src": "export.arxiv.org/api/query, abstracts only; script and printed output in ideas/first-looks"
+ },
+ "ras2026": {
+  "who": "Wen and colleagues (2026)",
+  "what": "A method in which research agents edit their own prompts, skills and code and keep an edit only when separate runs confirm the gain. The abstract reports a rise in the share of benchmark tasks resolved and, beside it, a flat control given equal steps that reached a lower share. Cited here as an example of a matched control stated in an abstract.",
+  "src": "‘Recursive Autonomous Science through Self-Improving Agent Harnessing’, arXiv:2612.33746"
+ },
+ "siaudit2026": {
+  "who": "A methods audit of self-improving agent papers (preprint, September 2026)",
+  "what": "An audit of 41 papers on self-improving language-model agents against five written checks, one of them a control at matched tokens, queries, steps or dollars; it reports that 39 of 41 fail at least two applicable checks. Seen only as search-engine excerpts.",
+  "src": "‘Most Self-Improving LLM-Agent Papers Fail Two or More Evaluation Traps’, preprint listed on alphaxiv.org, September 2026"
+ },
+ "twelve2026": {
+  "who": "A pilot audit of agent benchmark papers (preprint, May 2026)",
+  "what": "A reading of twelve well-known benchmark papers against a disclosure schema; it reports that none of the eight agent benchmark papers disclose inference cost in any form. Seen only as search-engine excerpts.",
+  "src": "‘What Twelve LLM Agent Benchmark Papers Disclose About Themselves’, arXiv:2605.21404"
+ },
+ "survgap2026": {
+  "who": "A survey of AI scientists and their verification (preprint, 2026)",
+  "what": "A survey arguing that cost and inference-budget accounting is part of a claim, because without a disclosed and matched budget an improvement cannot be told apart from more spending. Seen only as search-engine excerpts.",
+  "src": "‘Autonomous Research Agents: A Survey of AI Scientists and the Verification Gap’, arXiv:2608.05179"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Idea 74 of Dossier Ideas-001, on its own page. It is a living page: it stays open, can be amended, and carries no DOI. The list of every idea, with the console that recomputes each score total, is <a href="index.html">the front page</a>, which is Chapter 1. How each source was read, and what has not been reviewed, is on the <a href="dossier.html">audit trail</a>. All chapters are listed <a href="lineage.html">here</a>.
+  <br><br><a href="idea-073.html">← Idea 73</a> &nbsp;·&nbsp; <a href="lineage.html">All ideas</a> &nbsp;·&nbsp; <a href="idea-075.html">Idea 75 →</a>
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) during a 72-hour sprint that began on 17 December 2026 and, from idea 74, the daily engine that continues it; not yet reviewed by the author. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74 and 75 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried.</span>
+</footer>
+
+<!--/slot:foot-->
