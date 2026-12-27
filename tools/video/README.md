@@ -15,6 +15,12 @@ reaches its `st`). Element types, all in `frames.py`: `title`, `para`, `tag`, `c
 Put `"theme": "amber"` (or `violet`, `blue`, `rose`; default teal) in the first scene to change the accent colour.
 `episodes/batch_2026-12-26.py` shows ten episodes written compactly.
 
+## Motion
+
+Every change of picture inside a scene is carried by nine in-between frames (0.3 seconds): the new part rises into place as it
+fades in, a bar grows to its length, a large number counts up to its value and prediction dots fill one by one. `frames.py` draws
+them; `build.py` plays them before holding the still. Pictures used so far are drawn by the pipeline itself: no stock or copied images.
+
 ## Steps
 
 1. Write the script and screen (`<id>.json`). Join the narration into one text, one paragraph per scene.

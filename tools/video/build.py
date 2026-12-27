@@ -1,6 +1,6 @@
 # Assembles the recap: one encoded file per scene, joined without re-encoding, then the narration added.
 # Picture changes and captions use the measured sentence timings from tts.py.
-import json, subprocess, os, sys, numpy as np, soundfile as sf
+import json, subprocess, os, sys, glob, numpy as np, soundfile as sf
 O = '/tmp/recap/out/'; FPS = 30; LEAD, TAIL = 0.40, 0.70
 name = sys.argv[1] if len(sys.argv) > 1 else 'recap'
 scenes = json.load(open('/tmp/recap/src/script.json')); T = json.load(open(O + 'timings.json')); track, files, srt, t0 = [], [], [], 0.0
@@ -16,7 +16,11 @@ for sc in scenes:
     with open(lst, 'w') as f:
         for k, (c0, st) in enumerate(cuts):
             c1 = cuts[k + 1][0] if k + 1 < len(cuts) else D
-            f.write("file '%sframes/%s_%d.png'\nduration %.4f\n" % (O, sc['id'], st, c1 - c0))
+            dur = c1 - c0; tr = sorted(glob.glob(O + 'frames/%s_%d_a*.png' % (sc['id'], st))) if k > 0 else []
+            if tr and dur > len(tr) / FPS + 0.1:              # the in-between frames that carry the new part of the picture in
+                for t in tr: f.write("file '%s'\nduration %.4f\n" % (t, 1 / FPS))
+                dur -= len(tr) / FPS
+            f.write("file '%sframes/%s_%d.png'\nduration %.4f\n" % (O, sc['id'], st, dur))
         f.write("file '%sframes/%s_%d.png'\n" % (O, sc['id'], cuts[-1][1]))
     tmp = O + sc['id'] + '.tmp.mp4'
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-vf',

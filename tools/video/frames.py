@@ -1,7 +1,7 @@
 # Draws every still of an episode at 1080x1080 (drawn at 2x, then reduced) from the "screen" lists in script.json.
 # Each scene's screen is a list of elements laid out top to bottom; an element appears once the scene reaches its "st".
 from PIL import Image, ImageDraw, ImageFont
-import json
+import json, re
 S = 2; W = H = 1080 * S; M = 76 * S; MW = W - 2 * M
 INK1, INK2 = (27, 46, 53), (15, 27, 32)
 TEAL, TEALB, CORAL, AMBER = (12, 143, 134), (54, 196, 184), (236, 150, 118), (224, 178, 92)
@@ -49,7 +49,15 @@ def base(i, label):
     chip(d, (M, 996 * S), 'AI-NARRATED  ·  NOT CHECKED BY A PERSON', CORAL)
     return im, d
 
-def element(d, el, y, cur):
+ease = lambda p: 1 - (1 - p) ** 3
+def counted(text, p):
+    # a number counts up to its value while it arrives: '+0.10', '18.1%', '7,297', '1.6\u00d7'
+    m = re.match(r'^([+\-\u2212]?)(\d[\d,]*)(\.\d+)?(\D*)$', text)
+    if not m or p >= 1: return text
+    v = float((m.group(2) + (m.group(3) or '')).replace(',', '')) * ease(p); dec = len(m.group(3) or '.') - 1
+    body = ('{:,.%df}' % dec).format(v) if ',' in m.group(2) else ('%%.%df' % dec) % v
+    return m.group(1) + body + m.group(4)
+def element(d, el, y, cur, p=1.0, prev=None):
     t = el['t']; c = COL[el.get('col', 'white')]
     if t == 'title':
         sz = el.get('size', 70); return para(d, (M, y), el['text'], serif(sz), c, MW, sz * 1.17) + 34 * S
@@ -66,7 +74,7 @@ def element(d, el, y, cur):
             chip(d, (x, y), text, COL[col], 20); x += w + 16 * S
         return y + 68 * S
     if t == 'big':
-        sz = el.get('size', 220); f = serif(sz); d.text((M, y - 0.24 * sz * S), el['text'], font=f, fill=c); w = d.textlength(el['text'], font=f)
+        sz = el.get('size', 220); f = serif(sz); d.text((M, y - 0.24 * sz * S), counted(el['text'], p), font=f, fill=c); w = d.textlength(el['text'], font=f)
         cap = el.get('cap', []); cw = max([swidth(d, s, mono(24), 2) for s in cap] or [0]); x = M + w + 44 * S
         if x + cw <= W - M:
             y0 = y + 0.46 * sz * S - len(cap) * 20 * S
@@ -85,7 +93,7 @@ def element(d, el, y, cur):
         r = 15 * S; x = M
         for k in range(el['of']):
             box = [x, y, x + 2 * r, y + 2 * r]
-            if k < el['met']: d.ellipse(box, fill=TEALB)
+            if k < el['met'] and (k + 1) / max(1, el['met']) <= ease(p) + 1e-9: d.ellipse(box, fill=TEALB)
             else: d.ellipse(box, outline=SOFT, width=2 * S)
             x += 2 * r + 12 * S
         spaced(d, (x + 14 * S, y + 4 * S), el['text'], mono(20), SOFT, 2); return y + 62 * S
@@ -96,22 +104,37 @@ def element(d, el, y, cur):
     if t == 'bars':
         top = max(r[1] for r in el['rows']); full = MW - 230 * S
         for r in el['rows']:
-            dd = d if (len(r) < 5 or r[4] <= cur) else SCRATCH
+            rst = r[4] if len(r) > 4 else el.get('st', 0); dd = d if rst <= cur else SCRATCH
+            grow = ease(p) if (prev is not None and rst > prev) else 1.0          # a bar that has just arrived grows to its length
             spaced(dd, (M, y), r[0], mono(20), SOFT, 2)
-            w = max(10 * S, full * r[1] / top); dd.rounded_rectangle([M, y + 36 * S, M + w, y + 82 * S], radius=8 * S, fill=COL[r[2]])
+            w = max(10 * S, full * r[1] / top * grow); dd.rounded_rectangle([M, y + 36 * S, M + w, y + 82 * S], radius=8 * S, fill=COL[r[2]])
             dd.text((M + w + 18 * S, y + 26 * S), r[3], font=serif(46), fill=WHITE); y += 112 * S
         return y + 6 * S
     raise ValueError(t)
 
+T = 9                                                   # in-between frames per change of picture (0.3 s at 30 frames a second)
+def render(i, sc, st, prev, p, y0):
+    im, d = base(i, sc['label']); y = y0
+    for el in sc['screen']:
+        est = el.get('st', 0)
+        if est > st: y = element(SCRATCH, el, y, st); continue
+        arriving = prev is not None and est > prev and p < 1
+        if arriving and el['t'] != 'bars':                 # rises into place while it fades in; numbers count up, dots fill
+            layer = Image.new('RGBA', (W, H), (0, 0, 0, 0)); y = element(ImageDraw.Draw(layer), el, y, st, p, prev)
+            e = ease(p); layer.putalpha(layer.split()[3].point(lambda v: int(v * e))); im.paste(layer, (0, int((1 - e) * 22 * S)), layer)
+        else: y = element(d, el, y, st, p, prev)
+    return im, y
 for i, sc in enumerate(scenes):
-    for st in sorted({p[1] for p in sc['parts']}):
-        im, d = base(i, sc['label']); y = 170 * S
-        for el in sc['screen']: y = element(SCRATCH, el, y, 99)                 # measure the full scene, then centre it a little
-        y = 170 * S + min(120 * S, max(0, (930 * S - y) // 2))
-        for el in sc['screen']:
-            y = element(d if el.get('st', 0) <= st else SCRATCH, el, y, st)
+    y = 170 * S
+    for el in sc['screen']: y = element(SCRATCH, el, y, 99)                     # measure the full scene, then centre it a little
+    y0 = 170 * S + min(120 * S, max(0, (930 * S - y) // 2)); prev = None
+    for st in sorted({q[1] for q in sc['parts']}):
+        if prev is not None:
+            for k in range(T):
+                render(i, sc, st, prev, (k + 1) / (T + 1), y0)[0].resize((1080, 1080), Image.LANCZOS).save('/tmp/recap/out/frames/%s_%d_a%d.png' % (sc['id'], st, k))
+        im, y = render(i, sc, st, prev, 1.0, y0)
         if y > 962 * S: print('OVERFLOW', sc['id'], st, y / S)
-        im.resize((1080, 1080), Image.LANCZOS).save('/tmp/recap/out/frames/%s_%d.png' % (sc['id'], st))
+        im.resize((1080, 1080), Image.LANCZOS).save('/tmp/recap/out/frames/%s_%d.png' % (sc['id'], st)); prev = st
 sheet = Image.new('RGB', (1620, 1080))
 for i, sc in enumerate(scenes):
     st = max(p[1] for p in sc['parts'])
