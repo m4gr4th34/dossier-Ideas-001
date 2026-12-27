@@ -89,6 +89,28 @@ class Viz:
     # ---- built scenes: each returns every grain's place in a small 3-D world, its colour and size, and the camera's turn and tilt ----
     def base(s): n = s.N; return n, s.rnd, s.gau, np.zeros((n, 3), 'float32'), np.zeros((n, 3), 'float32'), np.full(n, 1.1, 'float32')
     CORAL = np.array([1.0, 0.55, 0.38], 'float32'); WARM = np.array([1.0, 0.9, 0.74], 'float32'); BLUE = np.array([0.45, 0.7, 1.0], 'float32')
+    def k_mirror(s, cfg, u, tau, t):
+        """Quantum systems as glowing spheres joined by threads of shared information. 'only': 3 shows three of them. 'spares' lights small spare copies,
+        'mirror' brings up the mirror image of the whole state, 'glue' lights the threads that join spares to their images."""
+        n, r, g, P, C, S = s.base(); mir = s.kf(cfg, 'mirror', u, [0, 0]); glue = s.kf(cfg, 'glue', u, [0, 0]); spv = s.kf(cfg, 'spares', u, [0, 0]); only = cfg.get('only', 4); glue = max(0.0, glue * 1.8 - 0.8)
+        main = np.array([[-0.85, 0.42, -0.1], [-0.40, 0.55, 0.15], [-0.80, -0.20, 0.12], [-0.38, -0.32, -0.12]], 'float32')
+        spare = np.array([[-0.20, 0.12, 0.22], [-0.20, -0.10, 0.22], [-0.18, -0.55, -0.2], [-0.18, -0.77, -0.2]], 'float32'); flip = np.array([-1, 1, 1], 'float32')
+        if only == 3: main = main + np.array([0.62, -0.15, 0], 'float32')
+        ice = np.array([0.7, 0.85, 1.0], 'float32')
+        a = slice(0, 12000); k = np.arange(12000) // 1500; side = k // 4; j = k % 4; cen = main[j] * np.where(side[:, None] == 1, flip, 1)
+        P[a] = cen + s.gn[a] * (0.15 * (1 + 0.06 * np.sin(t * 1.1 + j * 1.7)))[:, None]; vis = (j < only) * np.where(side == 1, mir, 1.0)
+        C[a] = np.where(side[:, None] == 1, ice * 0.8, s.acc * 0.9) * vis[:, None]; S[a] = 1.1
+        a = slice(12000, 16000); k = np.arange(4000) // 500; side = k // 4; j = k % 4; P[a] = spare[j] * np.where(side[:, None] == 1, flip, 1) + s.gn[a] * 0.07
+        C[a] = s.WARM[None, :] * (1.2 * spv * np.where(side == 1, mir, 1.0))[:, None]; S[a] = 1.0
+        prs = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]; A = np.array([q[0] for q in prs]); B = np.array([q[1] for q in prs])
+        a = slice(16000, 20800); k = np.arange(4800) // 400; side = k // 6; pj = k % 6; f = r[a, 0]; pos = main[A[pj]] + f[:, None] * (main[B[pj]] - main[A[pj]]) + g[a] * 0.006
+        P[a] = pos * np.where(side[:, None] == 1, flip, 1); ok = (A[pj] < only) & (B[pj] < only); pul = 0.5 + 0.5 * np.sin(6.2832 * (f * 2 - t * 0.4) + pj)
+        C[a] = s.acc[None, :] * (0.4 * ok * np.where(side == 1, mir, 1.0) * (0.5 + 0.9 * pul))[:, None]; S[a] = 0.9
+        a = slice(20800, 24800); k = np.arange(4000) // 1000; f = r[a, 0]; pos = spare[k] + f[:, None] * (spare[k] * flip - spare[k]); pos[:, 2] += 0.10 * np.sin(np.pi * f); P[a] = pos + g[a] * 0.008
+        pul = np.exp(-((((f - (t * 0.5 + k * 0.25)) % 1) - 0.5) / 0.12) ** 2); C[a] = s.CORAL[None, :] * (glue * (0.9 + 3 * pul))[:, None]; S[a] = 1.1 + 0.6 * pul
+        a = slice(24800, n); P[a, 0] = g[a, 0] * 0.004; P[a, 1] = (r[a, 0] * 2 - 1) * 0.95; P[a, 2] = (r[a, 1] * 2 - 1) * 0.6
+        C[a] = ice[None, :] * (0.45 * mir * (0.5 + 0.5 * np.sin(t * 1.3 + r[a, 2] * 6.2832)))[:, None]; S[a] = 0.8
+        return P, C, S, 0.35 * math.sin(0.3 * t) + cfg.get('yaw', 0.0), 0.18
     def k_board(s, cfg, u, tau, t):
         """A chessboard seen from above and slowly turning, pieces standing on it, one of them moving as a knight does."""
         n, r, g, P, C, S = s.base(); a = slice(0, 12000); x = r[a, 0] * 2 - 1; z = r[a, 1] * 2 - 1; par = (np.floor((x + 1) * 4) + np.floor((z + 1) * 4)) % 2

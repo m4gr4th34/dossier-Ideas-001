@@ -75,3 +75,5 @@ them; `build.py` plays them before holding the still. Pictures used so far are d
   Say on screen how a paper was read (abstract only, or full text through an automated reader).
 - **No personal names** from data, and no byline. Authors are named only as a citation.
 - **Written for a stranger**, not for the author of this repository.
+
+Added 27 December: scene kind `mirror` (options `only`, `spares`, `mirror`, `glue`) and screen element `{"t": "step", "pt": 13, "text": ...}` for a descending run of type sizes in the left pane (rungs 15, 14, 13, 12, 11, 10, 9, 8). Keep a ladder to a title and three rungs so it stays clear of the captions.

@@ -37,6 +37,7 @@ def swidth(text, font, sp): return sum(SCR.textlength(c, font=font) + sp for c i
 def spaced(d, xy, text, font, fill, sp):
     x, y = xy
     for ch in text: d.text((x, y), ch, font=font, fill=fill); x += SCR.textlength(ch, font=font) + sp
+STEPS = {15: (66, 75, 0, 872), 14: (62, 73, 0, 864), 13: (57, 70, 25, 805), 12: (53, 64, 59, 746), 11: (48, 59, 92, 687), 10: (44, 53, 117, 637), 9: (40, 51, 151, 578), 8: (35, 46, 159, 536)}   # point size: pixel size, line step, inset, block width
 def canvas(w, h): im = Image.new('RGBA', (int(w * Z) + 8, int(h * Z) + 8), (0, 0, 0, 0)); return im, ImageDraw.Draw(im)
 def fin(im): return im.resize((max(1, im.width // Z), max(1, im.height // Z)), Image.LANCZOS)
 
@@ -50,6 +51,10 @@ def sprite(el, maxw, p=1.0, big_title=False):
         lines = wrap(el['text'], f, (maxw - ind) * Z); im, d = canvas(maxw, lh * len(lines) + 12)
         for k, l in enumerate(lines): d.text((ind * Z, k * lh * Z), l, font=f, fill=col)
         if t == 'bar': d.rounded_rectangle([0, 10 * Z, 6 * Z, (lh * len(lines) + 2) * Z], radius=3 * Z, fill=col)
+        return fin(im)
+    if t == 'step':                                              # one rung of a type ladder: each rung is smaller, closer set, narrower and further in from the left
+        sz, lh, ind, wd = STEPS[el['pt']]; f = serif(sz * Z); lines = wrap(el['text'], f, wd * Z); im, d = canvas(maxw, lh * len(lines) + 10)
+        for k, l in enumerate(lines): d.text((ind * Z, k * lh * Z), l, font=f, fill=c if el.get('col') else WHITE)
         return fin(im)
     if t == 'tag':
         f = mono(21 * Z); lines = wrap(el['text'], f, maxw * Z * 0.82); im, d = canvas(maxw, 34 * len(lines))
@@ -262,7 +267,7 @@ def icon_sprite(el, p, ph=0.0):
     return fin(im)
 
 # ---- timeline: scene lengths, when each picture state starts, where every element sits ----
-LEFT_T = ('title', 'tag', 'chips', 'bar', 'src'); STAGE_T = ('big', 'bars', 'dots', 'curve', 'icon')
+LEFT_T = ('title', 'tag', 'chips', 'bar', 'src', 'step'); STAGE_T = ('big', 'bars', 'dots', 'curve', 'icon')
 ICON_LIST = scenes[0].get('icons', []); icon_n = 0; LOOK = scenes[0].get('look') == 'particles'
 plan, t_at = [], 0.0
 for sc in scenes:
