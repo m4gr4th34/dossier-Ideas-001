@@ -63,7 +63,15 @@ and search excerpts only.
 37. All thirteen queued episodes carry `"look": "particles"`. Numbers, bars and charts stay crisp type on top of the points.
 38. Files in this look are encoded smaller (about 17 MB for 90 seconds).
 
-Known rough edges: only the Moon episode has scenes built for its subject (Moon, globe, satellite); the others show their drawings
-made of grains. Digits inside a drawing (the number-sequence one) blur into dots. A 90-second episode is about 17 MB, so one night's
-100 MB upload holds about ten episodes after a second, smaller encode, not the whole queue. Motion and sound are judged only on
-sampled frames and measured levels by the maker.
+## 27 December 2026, before dawn: a built scene for every subject
+
+39. Eight more scenes made of glowing points, each a small 3-D world the camera turns around: a chessboard with a piece moving as a knight does (`board`), a five-by-five qubit lattice whose errors flash alone or spread to neighbours (`lattice`), a bell-shaped pile of grains with the two-error-bar lines marked (`bell`), a nucleus with electron shells inside a detector sphere (`atom`), pairs of number sequences that run together and then part (`lanes`), rows of figures (`crowd`), an hourglass (`sand`), and written sheets turning past (`pages`).
+40. Every scene of all thirteen episodes now names one of these (`"viz": {"kind": ...}`), chosen for what the scene says. Fireflies and stars are gone except where the sky is the subject.
+41. Where the test gave a number, the picture uses it: in the error-bar episode the share of grains outside the lines goes from 4.6 to 18.1 percent; in the sequence episode 1 lane in 20 parts for Laplace's rule and 4 in 20 for the measured rate; in the ledger episode two columns stand in the ratio 2,907 to 850.
+42. `"scan": true` sweeps a sheet of light across any scene (used for "how sure").
+43. The picture is large and sits behind the numbers; if the stage is full it goes faint.
+
+Known rough edges: the worlds are stylised (boards, crowds, sheets and the lattice are not maps of real data except where 41 says
+so). The ledger episode's two columns stand partly off the frame. The three chess-engine episodes share one board. A 90-second
+episode is about 15 MB; the connector that uploads to YouTube takes 100 MB at most. Motion and sound are judged only on sampled
+frames and measured levels by the maker.

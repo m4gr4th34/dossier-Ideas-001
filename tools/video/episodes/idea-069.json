@@ -59,7 +59,10 @@
    "chart"
   ],
   "icon": "robot",
-  "look": "particles"
+  "look": "particles",
+  "viz": {
+   "kind": "pages"
+  }
  },
  {
   "id": "s2",
@@ -119,7 +122,14 @@
     "font": "serif"
    }
   ],
-  "icon": "gauge"
+  "icon": "gauge",
+  "viz": {
+   "kind": "crowd",
+   "new": [
+    0,
+    0.3
+   ]
+  }
  },
  {
   "id": "s3",
@@ -173,7 +183,14 @@
     "st": 1
    }
   ],
-  "icon": "chart"
+  "icon": "chart",
+  "viz": {
+   "kind": "crowd",
+   "new": [
+    0.3,
+    0.3
+   ]
+  }
  },
  {
   "id": "s4",
@@ -215,7 +232,15 @@
     "size": 52
    }
   ],
-  "icon": "people"
+  "icon": "people",
+  "viz": {
+   "kind": "crowd",
+   "new": [
+    0.3,
+    0.3
+   ],
+   "scan": true
+  }
  },
  {
   "id": "s5",
@@ -266,7 +291,11 @@
     "font": "serif"
    }
   ],
-  "icon": "magnifier"
+  "icon": "magnifier",
+  "viz": {
+   "kind": "pages",
+   "scan": true
+  }
  },
  {
   "id": "s6",
@@ -309,6 +338,13 @@
     "st": 0
    }
   ],
-  "icon": "scales"
+  "icon": "scales",
+  "viz": {
+   "kind": "crowd",
+   "new": [
+    0.3,
+    0.3
+   ]
+  }
  }
 ]

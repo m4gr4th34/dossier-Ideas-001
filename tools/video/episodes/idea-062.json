@@ -38,7 +38,11 @@
    "chart"
   ],
   "icon": "sequence",
-  "look": "particles"
+  "look": "particles",
+  "viz": {
+   "kind": "lanes",
+   "lanes": 1
+  }
  },
  {
   "id": "s2",
@@ -90,7 +94,19 @@
     "font": "serif"
    }
   ],
-  "icon": "dice"
+  "icon": "dice",
+  "viz": {
+   "kind": "lanes",
+   "lanes": 20,
+   "breaks": [
+    0,
+    1
+   ],
+   "at": [
+    0.5,
+    0.8
+   ]
+  }
  },
  {
   "id": "s3",
@@ -131,7 +147,11 @@
     "font": "body"
    }
   ],
-  "icon": "gears"
+  "icon": "gears",
+  "viz": {
+   "kind": "lanes",
+   "lanes": 20
+  }
  },
  {
   "id": "s4",
@@ -341,7 +361,19 @@
     ]
    }
   ],
-  "icon": "fork"
+  "icon": "fork",
+  "viz": {
+   "kind": "lanes",
+   "lanes": 20,
+   "breaks": [
+    1,
+    4
+   ],
+   "at": [
+    0.15,
+    0.5
+   ]
+  }
  },
  {
   "id": "s5",
@@ -391,7 +423,16 @@
     "font": "serif"
    }
   ],
-  "icon": "magnifier"
+  "icon": "magnifier",
+  "viz": {
+   "kind": "lanes",
+   "lanes": 20,
+   "breaks": [
+    4,
+    4
+   ],
+   "scan": true
+  }
  },
  {
   "id": "s6",
@@ -442,6 +483,18 @@
     "st": 0
    }
   ],
-  "icon": "bulb"
+  "icon": "bulb",
+  "viz": {
+   "kind": "lanes",
+   "lanes": 1,
+   "breaks": [
+    0,
+    1
+   ],
+   "at": [
+    0.3,
+    0.7
+   ]
+  }
  }
 ]

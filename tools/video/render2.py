@@ -308,13 +308,13 @@ VIZ = None
 if LOOK:
     import viz3; VC = []
     for p in plan:                                                   # a scene without its own picture gets its drawing, made of grains, placed clear of the numbers
-        v = p['sc'].get('viz'); st_ = [it for it in p['items'] if it['pane'] == 'stage']
-        if not v:
+        v = dict(p['sc'].get('viz') or {'kind': 'draw'}); st_ = [it for it in p['items'] if it['pane'] == 'stage']
+        if 'c' not in v:
             bot = max([it['y'] + it['final'].height for it in st_], default=0); room = 985 - bot - 30
-            if not st_: v = {'kind': 'draw', 'c': [1420, 500], 'R': 300}
-            elif room >= 300: R_ = min(240, room // 2); v = {'kind': 'draw', 'c': [1600, bot + 30 + R_], 'R': R_}
-            else: v = {'kind': 'draw', 'c': [1500, 580], 'R': 360, 'dim': 0.16}
-            v['name'] = p['sc'].get('icon', 'bulb')
+            if not st_: v.update(c=[1420, 500], R=300)
+            elif room >= 300: v.update(c=[1500, 660], R=320)                    # the picture is the hero; numbers sit on top of it
+            else: v.update(c=[1480, 600], R=360, dim=0.3)
+        if v['kind'] == 'draw': v['name'] = p['sc'].get('icon', 'bulb')
         VC.append(v)
     VIZ = viz3.Viz(VC, [p['D'] for p in plan], (0, 0, 0), None, ICONS, serif)
 

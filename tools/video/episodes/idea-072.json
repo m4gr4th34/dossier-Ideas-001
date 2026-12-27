@@ -61,7 +61,10 @@
    "magnifier"
   ],
   "icon": "errorbar",
-  "look": "particles"
+  "look": "particles",
+  "viz": {
+   "kind": "bell"
+  }
  },
  {
   "id": "s2",
@@ -119,7 +122,10 @@
     "st": 1
    }
   ],
-  "icon": "database"
+  "icon": "database",
+  "viz": {
+   "kind": "pages"
+  }
  },
  {
   "id": "s3",
@@ -196,7 +202,18 @@
     "st": 2
    }
   ],
-  "icon": "miss"
+  "icon": "miss",
+  "viz": {
+   "kind": "bell",
+   "out": [
+    0.046,
+    0.181
+   ],
+   "at": [
+    0.2,
+    0.6
+   ]
+  }
  },
  {
   "id": "s4",
@@ -237,7 +254,22 @@
     "st": 1
    }
   ],
-  "icon": "fork"
+  "icon": "fork",
+  "viz": {
+   "kind": "bell",
+   "out": [
+    0.181,
+    0.181
+   ],
+   "split": [
+    0,
+    0.55
+   ],
+   "at": [
+    0.2,
+    0.7
+   ]
+  }
  },
  {
   "id": "s5",
@@ -293,7 +325,15 @@
     "text": "DATA: PARTICLE DATA GROUP, 2026 EDITION | EARLIER STUDY OF HEAVY TAILS: ARXIV 1612.00778"
    }
   ],
-  "icon": "magnifier"
+  "icon": "magnifier",
+  "viz": {
+   "kind": "bell",
+   "out": [
+    0.181,
+    0.181
+   ],
+   "scan": true
+  }
  },
  {
   "id": "s6",
@@ -340,6 +380,13 @@
     "text": "IDEA 72 OF 73, FROM A 72-HOUR IDEA SPRINT"
    }
   ],
-  "icon": "checklist"
+  "icon": "checklist",
+  "viz": {
+   "kind": "pages",
+   "mark": [
+    0,
+    0.25
+   ]
+  }
  }
 ]

@@ -49,7 +49,14 @@
    "chart"
   ],
   "icon": "people",
-  "look": "particles"
+  "look": "particles",
+  "viz": {
+   "kind": "crowd",
+   "new": [
+    0,
+    0.2
+   ]
+  }
  },
  {
   "id": "s2",
@@ -109,7 +116,10 @@
     "font": "serif"
    }
   ],
-  "icon": "chess"
+  "icon": "chess",
+  "viz": {
+   "kind": "board"
+  }
  },
  {
   "id": "s3",
@@ -139,7 +149,14 @@
     "size": 58
    }
   ],
-  "icon": "note"
+  "icon": "note",
+  "viz": {
+   "kind": "crowd",
+   "new": [
+    0.2,
+    0.2
+   ]
+  }
  },
  {
   "id": "s4",
@@ -190,7 +207,12 @@
     "font": "serif"
    }
   ],
-  "icon": "miss"
+  "icon": "miss",
+  "viz": {
+   "kind": "board",
+   "yaw": 2.0,
+   "pitch": 0.42
+  }
  },
  {
   "id": "s5",
@@ -233,7 +255,11 @@
     "font": "serif"
    }
   ],
-  "icon": "magnifier"
+  "icon": "magnifier",
+  "viz": {
+   "kind": "pages",
+   "scan": true
+  }
  },
  {
   "id": "s6",
@@ -284,6 +310,10 @@
     "st": 0
    }
   ],
-  "icon": "shield"
+  "icon": "shield",
+  "viz": {
+   "kind": "board",
+   "yaw": 3.5
+  }
  }
 ]

@@ -54,7 +54,11 @@
    "chart"
   ],
   "icon": "people",
-  "look": "particles"
+  "look": "particles",
+  "viz": {
+   "kind": "crowd",
+   "score": true
+  }
  },
  {
   "id": "s2",
@@ -119,7 +123,10 @@
     "st": 1
    }
   ],
-  "icon": "database"
+  "icon": "database",
+  "viz": {
+   "kind": "pages"
+  }
  },
  {
   "id": "s3",
@@ -146,7 +153,15 @@
     "size": 66
    }
   ],
-  "icon": "note"
+  "icon": "note",
+  "viz": {
+   "kind": "crowd",
+   "score": true,
+   "new": [
+    0,
+    0.3
+   ]
+  }
  },
  {
   "id": "s4",
@@ -205,7 +220,19 @@
     "st": 2
    }
   ],
-  "icon": "miss"
+  "icon": "miss",
+  "viz": {
+   "kind": "lanes",
+   "lanes": 1,
+   "breaks": [
+    0,
+    1
+   ],
+   "at": [
+    0.2,
+    0.6
+   ]
+  }
  },
  {
   "id": "s5",
@@ -250,7 +277,11 @@
     "text": "DATA: PUBLIC EXPERT REVIEWS FROM SI, HASHIMOTO AND YANG, ARXIV 2506.20803"
    }
   ],
-  "icon": "magnifier"
+  "icon": "magnifier",
+  "viz": {
+   "kind": "pages",
+   "scan": true
+  }
  },
  {
   "id": "s6",
@@ -297,6 +328,10 @@
     "text": "IDEA 54 OF 73, FROM A 72-HOUR IDEA SPRINT"
    }
   ],
-  "icon": "bulb"
+  "icon": "bulb",
+  "viz": {
+   "kind": "crowd",
+   "score": true
+  }
  }
 ]

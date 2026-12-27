@@ -38,7 +38,19 @@
    "bulb"
   ],
   "icon": "sequence",
-  "look": "particles"
+  "look": "particles",
+  "viz": {
+   "kind": "lanes",
+   "lanes": 1,
+   "breaks": [
+    0,
+    1
+   ],
+   "at": [
+    0.4,
+    0.8
+   ]
+  }
  },
  {
   "id": "s2",
@@ -101,7 +113,10 @@
     "font": "serif"
    }
   ],
-  "icon": "ledger"
+  "icon": "ledger",
+  "viz": {
+   "kind": "pages"
+  }
  },
  {
   "id": "s3",
@@ -141,7 +156,11 @@
     "size": 200
    }
   ],
-  "icon": "gears"
+  "icon": "gears",
+  "viz": {
+   "kind": "lanes",
+   "lanes": 20
+  }
  },
  {
   "id": "s4",
@@ -196,7 +215,19 @@
     "font": "serif"
    }
   ],
-  "icon": "chart"
+  "icon": "chart",
+  "viz": {
+   "kind": "lanes",
+   "lanes": 1,
+   "breaks": [
+    0,
+    1
+   ],
+   "at": [
+    0.1,
+    0.4
+   ]
+  }
  },
  {
   "id": "s5",
@@ -247,7 +278,11 @@
     "font": "serif"
    }
   ],
-  "icon": "magnifier"
+  "icon": "magnifier",
+  "viz": {
+   "kind": "pages",
+   "scan": true
+  }
  },
  {
   "id": "s6",
@@ -298,6 +333,13 @@
     "st": 0
    }
   ],
-  "icon": "checklist"
+  "icon": "checklist",
+  "viz": {
+   "kind": "pages",
+   "mark": [
+    0,
+    0.3
+   ]
+  }
  }
 ]

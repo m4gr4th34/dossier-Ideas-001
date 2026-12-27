@@ -55,7 +55,10 @@
    "chart"
   ],
   "icon": "scales",
-  "look": "particles"
+  "look": "particles",
+  "viz": {
+   "kind": "board"
+  }
  },
  {
   "id": "s2",
@@ -115,7 +118,12 @@
     "font": "serif"
    }
   ],
-  "icon": "chess"
+  "icon": "chess",
+  "viz": {
+   "kind": "board",
+   "yaw": 2.4,
+   "pitch": 0.4
+  }
  },
  {
   "id": "s3",
@@ -145,7 +153,10 @@
     "size": 64
    }
   ],
-  "icon": "note"
+  "icon": "note",
+  "viz": {
+   "kind": "pages"
+  }
  },
  {
   "id": "s4",
@@ -196,7 +207,11 @@
     "font": "serif"
    }
   ],
-  "icon": "gauge"
+  "icon": "gauge",
+  "viz": {
+   "kind": "board",
+   "yaw": 4.0
+  }
  },
  {
   "id": "s5",
@@ -239,7 +254,11 @@
     "font": "serif"
    }
   ],
-  "icon": "magnifier"
+  "icon": "magnifier",
+  "viz": {
+   "kind": "pages",
+   "scan": true
+  }
  },
  {
   "id": "s6",
@@ -290,6 +309,11 @@
     "st": 0
    }
   ],
-  "icon": "bulb"
+  "icon": "bulb",
+  "viz": {
+   "kind": "board",
+   "yaw": 1.2,
+   "pitch": 0.7
+  }
  }
 ]

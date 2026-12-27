@@ -49,7 +49,11 @@
    "magnifier"
   ],
   "icon": "qubits",
-  "look": "particles"
+  "look": "particles",
+  "viz": {
+   "kind": "lattice",
+   "corr": 0.5
+  }
  },
  {
   "id": "s2",
@@ -101,7 +105,11 @@
     "font": "serif"
    }
   ],
-  "icon": "database"
+  "icon": "database",
+  "viz": {
+   "kind": "lattice",
+   "rain": true
+  }
  },
  {
   "id": "s3",
@@ -131,7 +139,11 @@
     "size": 64
    }
   ],
-  "icon": "note"
+  "icon": "note",
+  "viz": {
+   "kind": "lattice",
+   "corr": 1.0
+  }
  },
  {
   "id": "s4",
@@ -191,7 +203,11 @@
     "st": 2
    }
   ],
-  "icon": "miss"
+  "icon": "miss",
+  "viz": {
+   "kind": "lattice",
+   "corr": 0.0
+  }
  },
  {
   "id": "s5",
@@ -243,7 +259,11 @@
     "st": 0
    }
   ],
-  "icon": "magnifier"
+  "icon": "magnifier",
+  "viz": {
+   "kind": "lattice",
+   "scan": true
+  }
  },
  {
   "id": "s6",
@@ -294,6 +314,9 @@
     "st": 0
    }
   ],
-  "icon": "shield"
+  "icon": "shield",
+  "viz": {
+   "kind": "lattice"
+  }
  }
 ]

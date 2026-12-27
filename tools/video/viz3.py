@@ -49,6 +49,12 @@ class Viz:
         s.g = rng.uniform(0, 1, NB); s.loose = rng.uniform(0, 1, NB) < 0.3; s.jit = (rng.normal(0, 1, (NB, 2)) * np.where(s.loose, 4.5, 1.0)[:, None]).astype('float32'); s.zj = rng.normal(0, 0.05, NB).astype('float32'); s.rs = rng.uniform(0, 0.7, NB).astype('float32')
         nf = NS + NT; s.fr = (0.75 + 1.25 * rng.uniform(0, 1, nf) ** 0.7); s.fth = rng.uniform(0, 6.28, nf); s.fom = rng.uniform(0.04, 0.2, nf) * rng.choice([-1, 1], nf); s.fw = rng.uniform(0.5, 1.6, nf); s.fp = rng.uniform(0, 6.28, nf)
         s.fcol = np.where(rng.uniform(0, 1, nf)[:, None] < 0.5, np.array([1.0, 0.72, 0.42]), np.array([0.55, 1.0, 0.85])).astype('float32')
+        s.N = N = NB + NS + NT + NG; s.rnd = rng.uniform(0, 1, (N, 5)).astype('float32'); s.gau = rng.normal(0, 1, (N, 3)).astype('float32'); s.gn = s.gau / np.linalg.norm(s.gau, axis=1)[:, None]
+        xn = rng.normal(0, 1, N)
+        for _ in range(8): bad = np.abs(xn) > 2; xn[bad] = rng.normal(0, 1, bad.sum())
+        s.bxn = np.clip(xn, -2, 2).astype('float32'); s.bxt = (rng.choice([-1, 1], N) * np.minimum(2.02 + rng.exponential(0.6, N), 4.4)).astype('float32')
+        s.perm = {k: rng.permutation(k) for k in (9, 12, 20, 25, 54, 81)}; d_ = rng.normal(0, 1, (12, 3)); s.sdir = (d_ / np.linalg.norm(d_, axis=1)[:, None]).astype('float32')
+        s.nw = rng.uniform(0.5, 1.5, 25); s.nph = rng.uniform(0, 6.28, 25); s.hgt = rng.uniform(0.12, 0.5, 54); s.linelen = rng.uniform(0.22, 0.42, 81)
         s.ends = {}; s.buf = np.zeros((H, W, 3), 'float32'); s.out = np.zeros((H, W, 3), 'uint8')
     def kf(s, cfg, key, u, default):
         a, b = cfg.get(key, default); u0, u1 = cfg.get('at', [0.15, 0.85]); return a + (b - a) * float(ease((u - u0) / max(1e-6, u1 - u0)))
@@ -80,6 +86,96 @@ class Viz:
         for n_, (x, y, txt, sz, ck) in enumerate(texts):
             m = (g >= 0.07 * n_) & (g < 0.07 * (n_ + 1)); pts = s.text_pts(txt, sz); pick = (np.nonzero(m)[0] * 7919) % len(pts); pos[m] = pts[pick] + np.array([x, y], 'float32') + s.jit[m] * 0.12; cls[m] = 0 if ck == 'a' else 3
         return pos, cls
+    # ---- built scenes: each returns every grain's place in a small 3-D world, its colour and size, and the camera's turn and tilt ----
+    def base(s): n = s.N; return n, s.rnd, s.gau, np.zeros((n, 3), 'float32'), np.zeros((n, 3), 'float32'), np.full(n, 1.1, 'float32')
+    CORAL = np.array([1.0, 0.55, 0.38], 'float32'); WARM = np.array([1.0, 0.9, 0.74], 'float32'); BLUE = np.array([0.45, 0.7, 1.0], 'float32')
+    def k_board(s, cfg, u, tau, t):
+        """A chessboard seen from above and slowly turning, pieces standing on it, one of them moving as a knight does."""
+        n, r, g, P, C, S = s.base(); a = slice(0, 12000); x = r[a, 0] * 2 - 1; z = r[a, 1] * 2 - 1; par = (np.floor((x + 1) * 4) + np.floor((z + 1) * 4)) % 2
+        P[a, 0] = x; P[a, 1] = -0.45; P[a, 2] = z; C[a] = s.acc * np.where(par, 1.7, 0.16)[:, None]
+        ph = t % 6.0; mv = float(ease(min(ph, 1.0))) - float(ease(min(max(ph - 3, 0), 1.0))); hop = math.sin(math.pi * min(ph, 1.0)) if ph < 1 else (math.sin(math.pi * (ph - 3)) if 3 < ph < 4 else 0.0)
+        for j, (tx, tz) in enumerate([(1, 1), (2, 6), (4, 3), (6, 5), (5, 0), (3, 7), (7, 2), (0, 4)]):
+            b = slice(12000 + 1500 * j, 13500 + 1500 * j); px = -1 + (tx + 0.5) / 4 + (0.25 * mv if j == 0 else 0); pz = -1 + (tz + 0.5) / 4 + (0.5 * mv if j == 0 else 0); oy = 0.4 * hop if j == 0 else 0
+            h = r[b, 2]; head = r[b, 3] < 0.3; ang = r[b, 4] * 6.2832; rad = 0.085 * (1 - 0.65 * h) * np.sqrt(r[b, 0])
+            P[b, 0] = px + np.where(head, s.gn[b, 0] * 0.065, rad * np.cos(ang)); P[b, 2] = pz + np.where(head, s.gn[b, 2] * 0.065, rad * np.sin(ang)); P[b, 1] = -0.45 + oy + np.where(head, 0.40 + s.gn[b, 1] * 0.065, 0.34 * h)
+            C[b] = (s.WARM * 1.5 if j % 2 == 0 else s.BLUE * 1.3); S[b] = 1.2
+        vals = cfg.get('cols'); c0 = 24000
+        if vals:                                                 # columns of grains beside the board, in proportion to the numbers given
+            m = (n - c0) // len(vals); grow = s.kf(cfg, 'grow', u, [0, 1])
+            for k, v in enumerate(vals):
+                b = slice(c0 + m * k, c0 + m * (k + 1)); P[b, 0] = 1.28 + g[b, 0] * 0.035; P[b, 2] = -0.35 + 0.7 * k + g[b, 2] * 0.035; P[b, 1] = -0.45 + r[b, 2] * 1.5 * v / max(vals) * grow; C[b] = (s.CORAL * 2.6 if k == 0 else s.acc * 2.2); S[b] = 1.3
+        return P, C, S, cfg.get('yaw', 0.6) + 0.1 * t, cfg.get('pitch', 0.58)
+    def k_lattice(s, cfg, u, tau, t):
+        """A five-by-five lattice of qubits. Errors flash coral: each on its own, or spreading to neighbours as a ring when 'corr' is 1."""
+        n, r, g, P, C, S = s.base(); jj = np.arange(25); nx = (jj % 5 - 2) * 0.42; nz = (jj // 5 - 2) * 0.42; cr = cfg.get('corr', 0.0)
+        ind = np.clip(np.sin(t * s.nw + s.nph), 0, 1) ** 14; T = 2.6; o = s.perm[25][int(t / T) % 25]; d = np.hypot(nx - nx[o], nz - nz[o]); tw = t % T
+        F = (1 - cr) * ind + cr * np.exp(-((d - 0.75 * tw) ** 2) / 0.03) * (tw < 1.9)
+        a = slice(0, 10000); k = np.arange(10000) // 400; P[a, 0] = nx[k] + s.gn[a, 0] * 0.07; P[a, 1] = s.gn[a, 1] * 0.07; P[a, 2] = nz[k] + s.gn[a, 2] * 0.07
+        C[a] = s.acc * 0.85 + s.CORAL[None, :] * (F[k] * 5)[:, None]; S[a] = 1.1 + F[k]
+        la = [(i, i + 1) for i in range(25) if i % 5 < 4] + [(i, i + 5) for i in range(20)]; A = np.array([p[0] for p in la]); B = np.array([p[1] for p in la])
+        a = slice(10000, 16000); k = np.arange(6000) // 150; f = r[a, 0]; P[a, 0] = nx[A[k]] + f * (nx[B[k]] - nx[A[k]]) + g[a, 0] * 0.007; P[a, 2] = nz[A[k]] + f * (nz[B[k]] - nz[A[k]]) + g[a, 2] * 0.007; P[a, 1] = g[a, 1] * 0.007
+        both = np.minimum(F[A[k]], F[B[k]]); C[a] = s.acc * 0.28 + s.CORAL[None, :] * (both * 3)[:, None]; S[a] = 0.9
+        a = slice(16000, 22800); k = np.arange(6800) // 272; rad = 0.09 + 0.2 * r[a, 0]; P[a, 0] = nx[k] + s.gn[a, 0] * rad; P[a, 1] = s.gn[a, 1] * rad; P[a, 2] = nz[k] + s.gn[a, 2] * rad; C[a] = s.CORAL[None, :] * (F[k] * 2.0 * (1 - r[a, 0]))[:, None]
+        a = slice(22800, n); P[a, 0] = (r[a, 0] * 2 - 1) * 0.95; P[a, 2] = (r[a, 1] * 2 - 1) * 0.95; P[a, 1] = 1.25 - ((t * 0.9 + r[a, 2] * 1.6) % 1.6) * (1.25 / 1.6) * 1.0; C[a] = s.WARM * (1.3 if cfg.get('rain') else 0.0); S[a] = 0.9
+        return P, C, S, 0.5 + 0.08 * t, 0.62
+    def k_bell(s, cfg, u, tau, t):
+        """A pile of grains in the shape of a bell curve, with the two-error-bar lines marked. The share lying outside the lines is 'out', and those grains are coral."""
+        n, r, g, P, C, S = s.base(); f = s.kf(cfg, 'out', u, [0.046, 0.046]); sp = s.kf(cfg, 'split', u, [0, 0]); a = slice(0, 22000); out = r[a, 2] < f
+        x = np.where(out, s.bxt[a], s.bxn[a]); D = np.where(out, f * 0.5 / 0.6 * np.exp(-(np.abs(x) - 2) / 0.6), (1 - f) * 0.4181 * np.exp(-x * x / 2)); y = r[a, 3] * D * 2.9
+        x = x + np.where(out, 0, np.where(np.arange(22000) % 2 == 0, sp, -sp)); fall = (r[a, 4] < 0.12) * np.maximum(0, 1.6 * (1 - ((t * 0.45 + r[a, 0]) % 1) * 2.5))
+        P[a, 0] = x / 4.5; P[a, 1] = -0.6 + y + fall; P[a, 2] = g[a, 0] * 0.05; C[a] = np.where(out[:, None], s.CORAL * 3.0, s.acc * 1.5); S[a] = np.where(out, 1.6, 1.1)
+        a = slice(22000, 24400); sgn = np.where(np.arange(2400) % 2 == 0, -1, 1); P[a, 0] = sgn * 2 / 4.5; P[a, 1] = -0.6 + r[a, 0] * 1.4; P[a, 2] = g[a, 0] * 0.01; C[a] = np.array([0.9, 0.95, 1.0], 'float32') * 0.9; S[a] = 0.9
+        a = slice(24400, n); P[a, 0] = r[a, 0] * 2.1 - 1.05; P[a, 1] = -0.6; P[a, 2] = g[a, 0] * 0.03; C[a] = np.array([0.5, 0.62, 0.7], 'float32') * 0.7; S[a] = 0.9
+        return P, C, S, 0.3 * math.sin(0.3 * t), 0.05
+    def k_atom(s, cfg, u, tau, t):
+        """A nucleus with three electron shells inside a detector sphere. 'decay' is the share of twelve directions in which particles fly out and light the detector."""
+        n, r, g, P, C, S = s.base(); dec = s.kf(cfg, 'decay', u, [0, 0]); a = slice(0, 3000); P[a] = g[a] * 0.085 + 0.012 * np.sin(t * 3 + r[a, :3] * 6.28); C[a] = np.where(r[a, 3:4] < 0.5, s.CORAL * 2.6, s.WARM * 2.2); S[a] = 1.3
+        for k, (rad, ax, az, om) in enumerate([(0.55, 1.1, 0.3, 1.3), (0.8, 0.5, 1.2, -0.9), (1.0, 1.45, -0.6, 0.7)]):
+            M = rot_x(ax) @ rot_z(az); a = slice(3000 + 1500 * k, 4500 + 1500 * k); th = r[a, 0] * 6.2832; P[a] = (np.stack([rad * np.cos(th), rad * np.sin(th), np.zeros(1500)], 1) + g[a] * 0.006) @ M.T; C[a] = s.acc * 0.55; S[a] = 0.9
+            a = slice(7500 + 300 * k, 7800 + 300 * k); te = om * t; P[a] = (np.array([rad * math.cos(te), rad * math.sin(te), 0]) + g[a] * 0.022) @ M.T; C[a] = np.array([1.0, 1.0, 1.0], 'float32') * 3.2; S[a] = 1.7
+        a = slice(8400, 20400); sh = s.P[:12000]; P[a] = sh * 1.25; lit = np.full(12000, cfg.get('shell', 0.14), 'float32'); hit = np.zeros(12000, 'float32')
+        b = slice(20400, n); m = n - 20400; k = np.minimum(np.arange(m) // (m // 12), 11); ph = (t / 2.2 + k * 0.37) % 1; act = (s.perm[12][k] < dec * 12) * (ph < 0.85); rh = 0.1 + 1.15 * np.minimum(1, ph / 0.85); rr = np.maximum(0.08, rh - 0.2 * r[b, 0])
+        P[b] = s.sdir[k] * rr[:, None] + g[b] * 0.006; C[b] = s.WARM[None, :] * (act * (1 - r[b, 0]) * 3.4)[:, None]; S[b] = 1.2
+        for q in range(12):
+            p_ = (t / 2.2 + q * 0.37) % 1
+            if s.perm[12][q] < dec * 12 and p_ > 0.8: hit += np.exp(-(1 - sh @ s.sdir[q]) / 0.006) * (1 - abs(p_ - 0.9) / 0.1) * 5
+        C[a] = s.BLUE[None, :] * lit[:, None] + s.CORAL[None, :] * hit[:, None]; S[a] = 0.9
+        return P, C, S, 0.15 * t, 0.25
+    def k_lanes(s, cfg, u, tau, t):
+        """Pairs of number sequences running away from the viewer, term by term. They agree up to term 'split'; after it, 'breaks' of the lanes part ways and turn coral."""
+        n, r, g, P, C, S = s.base(); Ln = cfg.get('lanes', 20); m = n // (Ln * 48); bid = np.minimum(np.arange(n) // m, Ln * 48 - 1); lane = bid // 48; row = (bid // 24) % 2; term = bid % 24
+        wide = Ln == 1; split = cfg.get('split', 12 if wide else 20); nb = s.kf(cfg, 'breaks', u, [0, 0]); rank = s.perm[20][lane % 20] if not wide else np.zeros(n); bl = np.clip(nb - rank, 0, 1)
+        dv = bl * np.maximum(0, term - split + 1) * (0.11 if wide else 0.05) * row; x0 = 0 if wide else (lane - (Ln - 1) / 2) * 0.1; off = (0.13 if wide else 0.017) * (row * 2 - 1); sg = 0.019 if wide else 0.011
+        z = -1.0 + term * 0.115; P[:, 0] = x0 + off + dv * (1 if wide else np.where(lane % 2 == 0, 1, -1)) + g[:, 0] * sg; P[:, 1] = -0.2 + dv * 0.9 + g[:, 1] * sg; P[:, 2] = z + g[:, 2] * sg
+        zw = -1.1 + (t * 0.55) % 3.0; br = 0.5 + 1.8 * np.exp(-((z - zw) / 0.14) ** 2); broke = (dv > 0.01)[:, None]
+        C[:] = np.where(broke, s.CORAL * 2.4, np.where((row == 0)[:, None], s.acc * 1.3, np.array([0.7, 0.95, 1.0], 'float32') * 1.0)) * br[:, None]; S[:] = 1.3 if wide else 1.0
+        return P, C, S, 0.18 * math.sin(0.25 * t) + (0.35 if wide else 0), 0.5 if not wide else 0.38
+    def k_crowd(s, cfg, u, tau, t):
+        """Fifty-four figures standing in rows. 'new' is the share of them picked out in coral; 'score' puts a column of light above each head."""
+        n, r, g, P, C, S = s.base(); a = slice(0, 23760); pid = np.arange(23760) // 440; px = (pid % 9 - 4) * 0.23 + ((pid // 9) % 2) * 0.06; pz = (pid // 9 - 2.5) * 0.3
+        f = s.kf(cfg, 'new', u, [0, 0]); isn = np.clip((f - s.perm[54][pid] / 54) * 54, 0, 1); head = r[a, 3] < 0.3; h = r[a, 2]; ang = r[a, 4] * 6.2832; rad = (0.075 - 0.045 * h) * np.sqrt(r[a, 0])
+        bob = 0.012 * np.sin(t * 1.3 + pid) + 0.07 * isn * np.abs(np.sin(t * 2 + pid))
+        P[a, 0] = px + np.where(head, s.gn[a, 0] * 0.05, rad * np.cos(ang)); P[a, 2] = pz + np.where(head, s.gn[a, 2] * 0.05, rad * np.sin(ang)); P[a, 1] = -0.2 + bob + np.where(head, 0.42 + s.gn[a, 1] * 0.05, 0.36 * h)
+        C[a] = s.acc[None, :] * np.where(head, 1.5, 0.9)[:, None] * (1 - isn)[:, None] + s.CORAL[None, :] * (isn * 2.4)[:, None]; S[a] = 1.1
+        b = slice(23760, n); m = n - 23760; q = np.minimum(np.arange(m) // (m // 54), 53); hh = s.hgt[q] * (0.7 + 0.3 * np.sin(t * 0.7 + q * 1.7))
+        P[b, 0] = (q % 9 - 4) * 0.23 + ((q // 9) % 2) * 0.06 + g[b, 0] * 0.008; P[b, 2] = (q // 9 - 2.5) * 0.3; P[b, 1] = 0.34 + r[b, 0] * hh; C[b] = s.WARM * (2.4 if cfg.get('score') else 0.0); S[b] = 1.2
+        return P, C, S, 0.3 + 0.12 * math.sin(0.3 * t), 0.42
+    def k_sand(s, cfg, u, tau, t):
+        """An hourglass turning slowly. 'level' is the share of the sand still in the top."""
+        n, r, g, P, C, S = s.base(); lv = s.kf(cfg, 'level', u, [0.8, 0.4]); a = slice(0, 7000); y = r[a, 0] * 1.8 - 0.9; rad = 0.08 + 0.55 * np.abs(y) / 0.9; th = r[a, 1] * 6.2832
+        P[a, 0] = rad * np.cos(th); P[a, 1] = y; P[a, 2] = rad * np.sin(th); C[a] = np.array([0.6, 0.82, 1.0], 'float32') * 0.3; S[a] = 0.9
+        a = slice(7000, 23000); q = r[a, 2]; top = q < lv; yt = 0.9 * q ** (1 / 3); hb = 0.9 * (1 - np.cbrt(np.clip(1 - (1 - q), 0, 1))); y = np.where(top, yt, -0.9 + hb); rad = (0.08 + 0.55 * np.abs(y) / 0.9) * np.sqrt(r[a, 3]) * 0.9; th = r[a, 4] * 6.2832
+        P[a, 0] = rad * np.cos(th); P[a, 1] = y; P[a, 2] = rad * np.sin(th); C[a] = np.array([1.0, 0.74, 0.42], 'float32') * 1.5; S[a] = 1.1
+        a = slice(23000, n); P[a, 0] = g[a, 0] * 0.012; P[a, 2] = g[a, 2] * 0.012; P[a, 1] = 0.03 - ((t * 1.1 + r[a, 0]) % 1) * 0.85; C[a] = np.array([1.0, 0.8, 0.5], 'float32') * 1.8; S[a] = 1.0
+        return P, C, S, 0.25 * t, 0.12
+    def k_pages(s, cfg, u, tau, t):
+        """Nine written sheets turning past the viewer like a carousel. 'mark' is the share of their lines picked out in coral."""
+        n, r, g, P, C, S = s.base(); a = slice(0, 23400); j = np.arange(23400) // 3900; edge = r[a, 0] < 0.16; p = r[a, 1] * 4; w, h = 0.36, 0.48
+        ex = np.select([p < 1, p < 2, p < 3], [-w + 2 * w * p, w, w - 2 * w * (p - 2)], -w); ey = np.select([p < 1, p < 2, p < 3], [h, h - 2 * h * (p - 1), -h], -h + 2 * h * (p - 3))
+        ln = np.minimum((r[a, 1] * 9).astype(int), 8); lid = j * 9 + ln; lx = -0.29 + r[a, 2] * s.linelen[lid] * 1.45; ly = 0.38 - ln * 0.094 + g[a, 0] * 0.004; mk = s.kf(cfg, 'mark', u, [0, 0]); marked = (s.perm[81][lid] < mk * 81) & ~edge
+        x = np.where(edge, ex, lx); y = np.where(edge, ey, ly); an = j * (6.2832 / 6) + 0.2 * t; P[a, 0] = 0.8 * np.sin(an) + x * np.cos(an); P[a, 1] = y + 0.06 * np.sin(j * 2.0); P[a, 2] = 0.55 - 0.8 * np.cos(an) + x * np.sin(an)
+        C[a] = np.where(marked[:, None], s.CORAL * 3.0, np.where(edge[:, None], np.array([0.8, 0.9, 1.0], 'float32') * 0.9, s.acc * 1.5)); S[a] = np.where(marked, 1.5, 1.1)
+        return P, C, S, 0.0, 0.1
     def state(s, i, tau, t):
         cfg = s.cfgs[i]; u = tau / s.durs[i]; NB, NS, NT, NG = s.NB, s.NS, s.NT, s.NG; cx, cy = cfg['c']; R = cfg['R']; n = NB + NS + NT + NG
         X = np.zeros(n, 'float32'); Y = np.zeros(n, 'float32'); S = np.ones(n, 'float32'); C = np.zeros((n, 3), 'float32'); extra = []
@@ -98,11 +194,13 @@ class Viz:
             X[:NB] = cx + R * x3 * per; Y[:NB] = cy - R * ly * per; S[:NB] = (1.0 + s.rs) * (0.7 + 0.3 * R / 300)
             pal = np.stack([s.acc * 1.25, np.array([0.5, 0.62, 0.7], 'float32') * 0.5, np.array([1.0, 0.62, 0.42], 'float32') * 1.9, np.array([0.95, 0.97, 1.0], 'float32') * 0.55])
             C[:NB] = pal[cls] * (1.55 * dim * (0.8 + 0.6 * s.rs) * np.where(s.loose, 0.45, 1.0))[:, None]
-            nf = NS + NT; th = s.fth + s.fom * t; rr = R * s.fr * (1 + 0.06 * np.sin(0.4 * t + s.fp)); fx = cx + rr * np.cos(th) * 1.25; fy = cy + rr * np.sin(th) * 0.9
-            glow_ = np.clip(np.sin(t * s.fw + s.fp), 0, 1) ** 3; left = 0.2 + 0.8 * np.clip((fx - 640) / 420, 0, 1)
-            X[NB:NB + nf] = fx; Y[NB:NB + nf] = fy; S[NB:NB + nf] = 1.6 + 1.6 * glow_; C[NB:NB + nf] = (glow_ * left * 30.0 * (0.4 + 0.6 * dim) * (np.arange(nf) % 12 == 0))[:, None] * s.fcol
-            X[NB + nf:], Y[NB + nf:], S[NB + nf:], C[NB + nf:] = s.stars(t, slice(nf, nf + NG), 6.3, (cx, cy, 0), 0.7)
             extra.append((cx, cy, R * 0.9, s.acc * 1.6e4 * dim * (R / 300) ** 2)); s.hud = None
+        elif hasattr(s, 'k_' + cfg['kind']):
+            P3, Cc, Sz, yaw, pitch = getattr(s, 'k_' + cfg['kind'])(cfg, u, tau, t); dim = cfg.get('dim', 1.0)
+            if cfg.get('scan'): Cc = Cc * (1 + 4 * np.exp(-((P3[:, 0] - 0.95 * math.sin(0.8 * t)) / 0.07) ** 2))[:, None]      # a sheet of light sweeping across: checking
+            Q = P3 @ (rot_x(-pitch) @ rot_y(yaw)).T; per = 1 / np.clip(1 + 0.35 * Q[:, 2], 0.4, 3.0)
+            X[:] = cx + R * Q[:, 0] * per; Y[:] = cy - R * Q[:, 1] * per; S[:] = Sz * per * (0.6 + 0.4 * R / 300); C[:] = Cc * (np.clip(1 - 0.4 * Q[:, 2], 0.3, 1.5) * dim)[:, None]
+            extra.append((cx, cy, R * 0.9, s.acc * 1.2e4 * dim * (R / 300) ** 2)); s.hud = None
         else:
             M = rot_x(0.42) @ rot_y(0.22 * t + 1.0); N = s.P @ M.T; On = s.O @ M.T; vis = np.clip(-N[:, 2] * 4, 0, 1)
             Lg = np.array([-0.55, 0.45, -0.7], 'float32'); Lg /= np.linalg.norm(Lg); sh = 0.16 + 0.84 * np.clip(N @ Lg, 0, 1)

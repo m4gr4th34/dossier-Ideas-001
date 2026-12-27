@@ -49,7 +49,14 @@
    "bulb"
   ],
   "icon": "document",
-  "look": "particles"
+  "look": "particles",
+  "viz": {
+   "kind": "pages",
+   "mark": [
+    0,
+    0.15
+   ]
+  }
  },
  {
   "id": "s2",
@@ -101,7 +108,10 @@
     "font": "serif"
    }
   ],
-  "icon": "people"
+  "icon": "people",
+  "viz": {
+   "kind": "crowd"
+  }
  },
  {
   "id": "s3",
@@ -135,7 +145,18 @@
     "size": 200
    }
   ],
-  "icon": "gauge"
+  "icon": "gauge",
+  "viz": {
+   "kind": "pages",
+   "mark": [
+    0.15,
+    0.47
+   ],
+   "at": [
+    0.2,
+    0.6
+   ]
+  }
  },
  {
   "id": "s4",
@@ -193,7 +214,15 @@
     "st": 2
    }
   ],
-  "icon": "eye"
+  "icon": "eye",
+  "viz": {
+   "kind": "pages",
+   "mark": [
+    0.47,
+    0.47
+   ],
+   "scan": true
+  }
  },
  {
   "id": "s5",
@@ -232,7 +261,11 @@
     "font": "serif"
    }
   ],
-  "icon": "magnifier"
+  "icon": "magnifier",
+  "viz": {
+   "kind": "pages",
+   "scan": true
+  }
  },
  {
   "id": "s6",
@@ -283,6 +316,13 @@
     "st": 0
    }
   ],
-  "icon": "checklist"
+  "icon": "checklist",
+  "viz": {
+   "kind": "pages",
+   "mark": [
+    0.47,
+    0.1
+   ]
+  }
  }
 ]

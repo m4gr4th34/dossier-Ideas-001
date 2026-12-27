@@ -69,7 +69,10 @@
    "magnifier"
   ],
   "icon": "ledger",
-  "look": "particles"
+  "look": "particles",
+  "viz": {
+   "kind": "board"
+  }
  },
  {
   "id": "s2",
@@ -120,7 +123,10 @@
     "st": 1
    }
   ],
-  "icon": "chess"
+  "icon": "chess",
+  "viz": {
+   "kind": "pages"
+  }
  },
  {
   "id": "s3",
@@ -174,7 +180,12 @@
     "st": 1
    }
   ],
-  "icon": "gears"
+  "icon": "gears",
+  "viz": {
+   "kind": "board",
+   "yaw": 2.2,
+   "pitch": 0.4
+  }
  },
  {
   "id": "s4",
@@ -248,7 +259,18 @@
     "st": 2
    }
   ],
-  "icon": "scales"
+  "icon": "scales",
+  "viz": {
+   "kind": "board",
+   "cols": [
+    2907,
+    850
+   ],
+   "at": [
+    0.2,
+    0.7
+   ]
+  }
  },
  {
   "id": "s5",
@@ -290,7 +312,11 @@
     "st": 1
    }
   ],
-  "icon": "magnifier"
+  "icon": "magnifier",
+  "viz": {
+   "kind": "pages",
+   "scan": true
+  }
  },
  {
   "id": "s6",
@@ -337,6 +363,9 @@
     "text": "IDEA 55 OF 73, FROM A 72-HOUR IDEA SPRINT | SOURCE: THE ENGINE’S PUBLIC COMMIT LOG AND TEST TABLE"
    }
   ],
-  "icon": "loop"
+  "icon": "loop",
+  "viz": {
+   "kind": "crowd"
+  }
  }
 ]

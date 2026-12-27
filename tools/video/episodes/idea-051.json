@@ -38,7 +38,14 @@
    "chart"
   ],
   "icon": "hourglass",
-  "look": "particles"
+  "look": "particles",
+  "viz": {
+   "kind": "sand",
+   "level": [
+    1.0,
+    0.8
+   ]
+  }
  },
  {
   "id": "s2",
@@ -99,7 +106,10 @@
     "font": "serif"
    }
   ],
-  "icon": "database"
+  "icon": "database",
+  "viz": {
+   "kind": "globe"
+  }
  },
  {
   "id": "s3",
@@ -154,7 +164,14 @@
     "font": "body"
    }
   ],
-  "icon": "chart"
+  "icon": "chart",
+  "viz": {
+   "kind": "sand",
+   "level": [
+    0.8,
+    0.55
+   ]
+  }
  },
  {
   "id": "s4",
@@ -196,7 +213,19 @@
     "size": 48
    }
   ],
-  "icon": "miss"
+  "icon": "miss",
+  "viz": {
+   "kind": "lanes",
+   "lanes": 1,
+   "breaks": [
+    0,
+    1
+   ],
+   "at": [
+    0.2,
+    0.6
+   ]
+  }
  },
  {
   "id": "s5",
@@ -235,7 +264,11 @@
     "font": "serif"
    }
   ],
-  "icon": "magnifier"
+  "icon": "magnifier",
+  "viz": {
+   "kind": "pages",
+   "scan": true
+  }
  },
  {
   "id": "s6",
@@ -285,6 +318,13 @@
     "st": 0
    }
   ],
-  "icon": "scales"
+  "icon": "scales",
+  "viz": {
+   "kind": "sand",
+   "level": [
+    0.55,
+    0.25
+   ]
+  }
  }
 ]

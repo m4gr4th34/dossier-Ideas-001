@@ -40,7 +40,11 @@
    "errorbar"
   ],
   "icon": "atom",
-  "look": "particles"
+  "look": "particles",
+  "viz": {
+   "kind": "atom",
+   "shell": 0.3
+  }
  },
  {
   "id": "s2",
@@ -89,7 +93,10 @@
     "font": "serif"
    }
   ],
-  "icon": "database"
+  "icon": "database",
+  "viz": {
+   "kind": "pages"
+  }
  },
  {
   "id": "s3",
@@ -130,7 +137,14 @@
     "size": 54
    }
   ],
-  "icon": "miss"
+  "icon": "miss",
+  "viz": {
+   "kind": "atom",
+   "decay": [
+    0,
+    0.3
+   ]
+  }
  },
  {
   "id": "s4",
@@ -193,7 +207,14 @@
     "st": 0
    }
   ],
-  "icon": "hourglass"
+  "icon": "hourglass",
+  "viz": {
+   "kind": "atom",
+   "decay": [
+    0.2,
+    0.8
+   ]
+  }
  },
  {
   "id": "s5",
@@ -241,7 +262,11 @@
     "st": 0
    }
   ],
-  "icon": "magnifier"
+  "icon": "magnifier",
+  "viz": {
+   "kind": "atom",
+   "scan": true
+  }
  },
  {
   "id": "s6",
@@ -292,6 +317,10 @@
     "st": 0
    }
   ],
-  "icon": "shield"
+  "icon": "shield",
+  "viz": {
+   "kind": "atom",
+   "shell": 0.4
+  }
  }
 ]
