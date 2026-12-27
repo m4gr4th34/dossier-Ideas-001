@@ -111,6 +111,44 @@ class Viz:
         a = slice(24800, n); P[a, 0] = g[a, 0] * 0.004; P[a, 1] = (r[a, 0] * 2 - 1) * 0.95; P[a, 2] = (r[a, 1] * 2 - 1) * 0.6
         C[a] = ice[None, :] * (0.45 * mir * (0.5 + 0.5 * np.sin(t * 1.3 + r[a, 2] * 6.2832)))[:, None]; S[a] = 0.8
         return P, C, S, 0.35 * math.sin(0.3 * t) + cfg.get('yaw', 0.0), 0.18
+    def _box(s, P, r, a, cx, w, h, y0):
+        per = r[a, 0] * 4; sd = per.astype(int); f = per - sd; one = np.ones_like(f)
+        P[a, 0] = cx + np.select([sd == 0, sd == 1, sd == 2], [-w + 2 * w * f, w * one, w - 2 * w * f], -w * one)
+        P[a, 2] = np.select([sd == 0, sd == 1, sd == 2], [-w * one, -w + 2 * w * f, w * one], w - 2 * w * f); P[a, 1] = y0 + r[a, 1] * h
+        return (np.minimum(f, 1 - f) < 0.04) | (r[a, 1] > 0.985) | (r[a, 1] < 0.012)
+    def k_pillar(s, cfg, u, tau, t):
+        """One tall monolith standing alone on rings of light: a law. 'second' raises a smaller one beside it."""
+        n, r, g, P, C, S = s.base(); sec = s.kf(cfg, 'second', u, [0, 0])
+        a = slice(0, 10000); e = s._box(P, r, a, 0.0 if cfg.get('solo') else -0.28, 0.13, 1.45, -0.7); C[a] = s.acc[None, :] * (np.where(e, 3.4, 1.3) * (0.75 + 0.25 * np.sin(t * 0.8 + r[a, 1] * 9)))[:, None]; S[a] = np.where(e, 1.3, 1.0)
+        a = slice(10000, 17000); e = s._box(P, r, a, 0.34, 0.10, max(0.95 * sec, 1e-3), -0.7); C[a] = s.CORAL[None, :] * (np.where(e, 2.6, 1.0) * min(1.0, sec * 4))[:, None]; S[a] = np.where(e, 1.3, 1.0)
+        a = slice(17000, 23000); k = (r[a, 2] * 6).astype(int); rad = 0.3 + 0.16 * k + g[a, 0] * 0.004; th = r[a, 0] * 6.2832
+        P[a, 0] = rad * np.cos(th); P[a, 2] = rad * np.sin(th); P[a, 1] = -0.7; C[a] = s.acc[None, :] * (0.24 * (0.6 + 0.4 * np.sin(t * 0.6 - k * 0.9)))[:, None]; S[a] = 0.8
+        a = slice(23000, n); P[a, 0] = (r[a, 0] * 2 - 1) * 0.9; P[a, 2] = (r[a, 1] * 2 - 1) * 0.6; P[a, 1] = -0.7 + ((t * 0.05 * (0.5 + r[a, 3]) + r[a, 2]) % 1) * 1.6; C[a] = s.WARM * 0.35; S[a] = 0.8
+        return P, C, S, 0.45 + 0.25 * math.sin(0.22 * t), 0.2
+    def k_cone(s, cfg, u, tau, t):
+        """A cone of light: every combination the old law allows. 'cut' peels a sliver off the front and shows the flat face left behind."""
+        n, r, g, P, C, S = s.base(); cut = s.kf(cfg, 'cut', u, [0, 0]); half = 0.42; apex = -0.8; Hh = 1.5; Rr = 0.78
+        a = slice(0, 13000); h = np.sqrt(r[a, 0]); th = r[a, 1] * 6.2832 - np.pi; sl = np.abs(((th + np.pi / 2 + np.pi) % (2 * np.pi)) - np.pi) < half
+        rad = Rr * h * (1 + np.where(sl, cut * 0.55, 0.0)); P[a, 0] = rad * np.cos(th); P[a, 2] = rad * np.sin(th); P[a, 1] = apex + Hh * h + np.where(sl, cut * 0.12, 0.0)
+        w = min(1.0, cut * 3); csl = (s.acc * 0.8 * (1 - w) + s.CORAL * 2.4 * w) * (1 - 0.35 * cut)
+        C[a] = np.where(sl[:, None], csl[None, :], (s.acc * 1.0)[None, :]) * np.where(h > 0.985, 3.0, 1.0)[:, None]; S[a] = 1.0
+        a = slice(13000, 19000); h = np.sqrt(r[a, 0]); f = r[a, 1]; t1 = -np.pi / 2 - half; t2 = -np.pi / 2 + half
+        P[a, 0] = Rr * h * (math.cos(t1) + (math.cos(t2) - math.cos(t1)) * f); P[a, 2] = Rr * h * (math.sin(t1) + (math.sin(t2) - math.sin(t1)) * f); P[a, 1] = apex + Hh * h; C[a] = s.WARM * (1.5 * cut); S[a] = 1.0
+        a = slice(19000, 25000); h = r[a, 0] ** (1 / 3); rr = np.sqrt(r[a, 1]) * Rr * h * 0.93; th = r[a, 2] * 6.2832; P[a, 0] = rr * np.cos(th); P[a, 2] = rr * np.sin(th) * 0.8 + 0.12 * h; P[a, 1] = apex + Hh * h
+        C[a] = s.acc[None, :] * (0.35 * (0.5 + 0.5 * np.sin(t * 1.7 + r[a, 3] * 6.2832)))[:, None]; S[a] = 0.8
+        a = slice(25000, n); P[a] = g[a] * 0.03; P[a, 1] += apex; C[a] = s.WARM * 1.5; S[a] = 1.0
+        return P, C, S, 0.35 * math.sin(0.25 * t), 0.32
+    def k_podium(s, cfg, u, tau, t):
+        """Three columns of light rising from the floor; the winner ('win') burns warm and throws sparks. 'h' are their heights, 'grow' raises them."""
+        n, r, g, P, C, S = s.base(); grow = s.kf(cfg, 'grow', u, [1, 1]); hs = cfg.get('h', [0.55, 1.0, 0.7]); win = cfg.get('win', 1); xs = [-0.6, 0.0, 0.6]
+        for j in range(3):
+            a = slice(j * 6500, (j + 1) * 6500); hh = 1.2 * hs[j] * grow; top = r[a, 3] < 0.18; th = r[a, 0] * 6.2832; rad = np.where(top, 0.2 * np.sqrt(r[a, 1]), 0.2)
+            P[a, 0] = xs[j] + rad * np.cos(th); P[a, 2] = rad * np.sin(th); P[a, 1] = -0.7 + np.where(top, hh, r[a, 1] * hh)
+            C[a] = (s.CORAL * 2.0 if j == win else s.acc * 0.7)[None, :] * np.where(top, 1.6, 0.8 + 0.3 * np.sin(t * 0.9 + r[a, 1] * 8))[:, None]; S[a] = 1.05
+        a = slice(19500, 23500); fr = (t * 0.25 * (0.5 + r[a, 3]) + r[a, 2]) % 1; P[a, 0] = xs[win] + g[a, 0] * 0.12; P[a, 2] = g[a, 2] * 0.12; P[a, 1] = -0.7 + 1.2 * hs[win] * grow + fr * 0.7
+        C[a] = s.WARM[None, :] * (1.6 * (1 - fr) * grow)[:, None]; S[a] = 1.0
+        a = slice(23500, n); th = r[a, 0] * 6.2832; rad = 1.0 + g[a, 0] * 0.004; P[a, 0] = rad * np.cos(th); P[a, 2] = rad * np.sin(th) * 0.6; P[a, 1] = -0.7; C[a] = s.acc * 0.3; S[a] = 0.8
+        return P, C, S, 0.3 * math.sin(0.25 * t), 0.22
     def k_board(s, cfg, u, tau, t):
         """A chessboard seen from above and slowly turning, pieces standing on it, one of them moving as a knight does."""
         n, r, g, P, C, S = s.base(); a = slice(0, 12000); x = r[a, 0] * 2 - 1; z = r[a, 1] * 2 - 1; par = (np.floor((x + 1) * 4) + np.floor((z + 1) * 4)) % 2
@@ -215,7 +253,7 @@ class Viz:
         a = slice(26000, n); P[a, 0] = g[a, 0] * 0.004; P[a, 1] = -0.5 + r[a, 0] * 1.2; C[a] = np.array([0.9, 0.95, 1.0], 'float32') * 0.7; S[a] = 0.9
         return P, C, S, 0.12 * math.sin(0.3 * t), 0.05
     def state(s, i, tau, t):
-        cfg = s.cfgs[i]; u = tau / s.durs[i]; NB, NS, NT, NG = s.NB, s.NS, s.NT, s.NG; cx, cy = cfg['c']; R = cfg['R']; n = NB + NS + NT + NG
+        cfg = s.cfgs[i]; u = tau / s.durs[i]; NB, NS, NT, NG = s.NB, s.NS, s.NT, s.NG; cx, cy = cfg['c']; R = cfg['R'] * s.kf(cfg, 'zoom', u, [1, 1]); n = NB + NS + NT + NG
         X = np.zeros(n, 'float32'); Y = np.zeros(n, 'float32'); S = np.ones(n, 'float32'); C = np.zeros((n, 3), 'float32'); extra = []
         if cfg['kind'] == 'moon':
             al = math.radians(s.kf(cfg, 'phase', u, [120, 120])); ill = (1 + math.cos(al)) / 2; N = s.P @ rot_y(0.07 * math.sin(0.25 * t)).T

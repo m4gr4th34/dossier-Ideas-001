@@ -289,10 +289,13 @@ for sc in scenes:
     elif ic and all(e['t'] == 'dots' for e in has): els.insert(els.index(has[0]), {'t': 'icon', 'name': ic, 'size': 380, 'st': cuts[0][1]})
     elif ic: els.insert(0, {'t': 'icon', 'name': ic, 'size': 230, 'small': True, 'st': cuts[0][1]})              # beside numbers and bars: small, above the title
     stage = [e for e in els if (e['t'] in STAGE_T and not e.get('small')) or any(e is m_ for m_ in moved)]; left = [e for e in els if not any(e is s_ for s_ in stage)]
-    LW = 880 if (stage or LOOK) else 1500; SW = 720; items = []
-    for pane, group, x0, mw, gap in (('left', left, 110, LW, 26), ('stage', stage, 1090, SW, 34)):
+    LW = 880 if (stage or LOOK) else 1500; SW = 720; items = []; lay = sc.get('layout', 'left')                 # 'right': words on the right, picture on the left; 'hero': picture in the middle, words across the top
+    if lay == 'hero': LW = 1700
+    if lay == 'right': LW = 800
+    for pane, group, x0, mw, gap in (('left', left, 1010 if lay == 'right' else 110, LW, 26), ('stage', stage, 110 if lay == 'right' else 1090, SW, 34)):
         sp = [sprite(e, mw, 1.0, big_title=not stage) for e in group]; hsum = sum(s.height for s in sp) + gap * max(0, len(sp) - 1)
         y = max(170, (170 + 880 - hsum) // 2) if pane == 'left' else (190 if LOOK else max(170, (150 + 900 - hsum) // 2))
+        if lay == 'hero' and pane == 'left': y = 150
         if hsum > 720: print('TALL', sc['id'], pane, hsum)
         for e, s in zip(group, sp):
             r = when(e.get('st', 0)); rows = [when(q[4] if len(q) > 4 else e.get('st', 0)) for q in e['rows']] if e['t'] == 'bars' else None
@@ -319,6 +322,10 @@ if LOOK:
             if not st_: v.update(c=[1420, 500], R=300)
             elif room >= 300: v.update(c=[1500, 660], R=320)                    # the picture is the hero; numbers sit on top of it
             else: v.update(c=[1480, 600], R=360, dim=0.3)
+        lay_ = p['sc'].get('layout', 'left')
+        if 'c' not in (p['sc'].get('viz') or {}):
+            if lay_ == 'hero': v.update(c=[960, 610], R=300)
+            elif lay_ == 'right': v['c'] = [W - v['c'][0], v['c'][1]]
         if v['kind'] == 'draw': v['name'] = p['sc'].get('icon', 'bulb')
         VC.append(v)
     VIZ = viz3.Viz(VC, [p['D'] for p in plan], (0, 0, 0), None, ICONS, serif)
