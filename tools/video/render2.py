@@ -306,7 +306,17 @@ for sc in scenes:
 TOTAL = t_at
 VIZ = None
 if LOOK:
-    import viz3; VIZ = viz3.Viz([p['sc'].get('viz') for p in plan], [p['D'] for p in plan], (0, 0, 0), None)
+    import viz3; VC = []
+    for p in plan:                                                   # a scene without its own picture gets its drawing, made of grains, placed clear of the numbers
+        v = p['sc'].get('viz'); st_ = [it for it in p['items'] if it['pane'] == 'stage']
+        if not v:
+            bot = max([it['y'] + it['final'].height for it in st_], default=0); room = 985 - bot - 30
+            if not st_: v = {'kind': 'draw', 'c': [1420, 500], 'R': 300}
+            elif room >= 300: R_ = min(240, room // 2); v = {'kind': 'draw', 'c': [1600, bot + 30 + R_], 'R': R_}
+            else: v = {'kind': 'draw', 'c': [1500, 580], 'R': 360, 'dim': 0.16}
+            v['name'] = p['sc'].get('icon', 'bulb')
+        VC.append(v)
+    VIZ = viz3.Viz(VC, [p['D'] for p in plan], (0, 0, 0), None, ICONS, serif)
 
 # ---- the background: a deep gradient with two soft lights that drift ----
 g = np.linspace(0, 1, H)[:, None, None]; BASE = Image.fromarray((np.array(INK1) * (1 - g) + np.array(INK2) * g).astype('uint8').repeat(W, 1), 'RGB')
@@ -379,7 +389,7 @@ if os.environ.get('STILLS'):                                     # a few frames 
     for t in [float(v) for v in os.environ['STILLS'].split(',')]: frame(t).save(O + 'v2_%07.2f.jpg' % t, quality=88)
     sys.exit(0)
 enc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
-                        '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', O + 'silent2.tmp.mp4'], stdin=subprocess.PIPE)
+                        '-c:v', 'libx264', '-crf', '23' if LOOK else '19', '-preset', 'faster' if LOOK else 'veryfast', '-pix_fmt', 'yuv420p', O + 'silent2.tmp.mp4'], stdin=subprocess.PIPE)
 for k in range(int(round(TOTAL * FPS))): enc.stdin.write(frame(k / FPS).tobytes())
 enc.stdin.close(); assert enc.wait() == 0; os.replace(O + 'silent2.tmp.mp4', O + 'silent2.mp4')
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', O + 'narration.wav', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', str(sr), O + 'voice_n.wav'], check=True)

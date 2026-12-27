@@ -55,6 +55,15 @@ and search excerpts only.
 32. In the Moon scenes the faint stars go out as the Moon fills by the amounts the idea-52 test measured (0.14, 0.29, 0.49 and 0.78 magnitudes over its four steps); the readout beside the Moon shows those figures. In the "guess first" scene the stars do not change, so the answer is not given away.
 33. The globe is a stylised sphere: its land shapes and the observers' places are invented for the picture and are not a map of where anyone watched. It carries 5,140 points, one per observer in the test.
 
-Known rough edges: the particles look exists for two kinds of scene only; its files are about five times larger (30 MB for 93
-seconds), which matters for the 100 MB nightly limit; the other twelve episodes still use line drawings; motion and sound are
-judged only on sampled frames and measured levels by the maker.
+## 27 December 2026, small hours: the particles look becomes the house look
+
+34. The glowing points can now form any drawing in the library (`"kind": "draw"`): grains are spread along the drawing's strokes, a third of them loose as a sandy halo, and the drawing's own movement carries them. The drawing swings gently in depth.
+35. A few hundred fireflies drift and pulse around each picture.
+36. Any scene without its own `"viz"` gets its `"icon"` drawn this way automatically, placed clear of the numbers and bars; if there is no room it sits large and faint behind them.
+37. All thirteen queued episodes carry `"look": "particles"`. Numbers, bars and charts stay crisp type on top of the points.
+38. Files in this look are encoded smaller (about 17 MB for 90 seconds).
+
+Known rough edges: only the Moon episode has scenes built for its subject (Moon, globe, satellite); the others show their drawings
+made of grains. Digits inside a drawing (the number-sequence one) blur into dots. A 90-second episode is about 17 MB, so one night's
+100 MB upload holds about ten episodes after a second, smaller encode, not the whole queue. Motion and sound are judged only on
+sampled frames and measured levels by the maker.

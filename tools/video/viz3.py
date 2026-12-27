@@ -33,8 +33,8 @@ def loss(pct): return float(np.interp(pct, [0, 12.5, 37.5, 62.5, 87.5, 100], [0,
 
 class Viz:
     NB, NS, NT, NG = 20000, 200, 5140, 1500                      # body, satellite trail, stars that become observers, far stars
-    def __init__(s, cfgs, durs, acc, mono):
-        s.cfgs, s.durs, s.acc, s.mono = cfgs, durs, np.array(acc, 'float32') / 255, mono; rng = np.random.default_rng(7); NB, NS, NT, NG = s.NB, s.NS, s.NT, s.NG
+    def __init__(s, cfgs, durs, acc, mono, icons=None, serif=None):
+        s.cfgs, s.durs, s.acc, s.mono, s.icons, s.serif, s.txt = cfgs, durs, np.array(acc, 'float32') / 255, mono, icons or {}, serif, {}; rng = np.random.default_rng(7); NB, NS, NT, NG = s.NB, s.NS, s.NT, s.NG
         g = rng.normal(0, 1, (NB, 3)); s.P = (g / np.linalg.norm(g, axis=1)[:, None]).astype('float32'); x, y, z = s.P.T      # random points on a sphere: no spiral pattern
         s.alb = np.clip(0.74 + 0.26 * np.sin(3.1 * x + 1.0) * np.sin(4.2 * y + 2.0 * z) + 0.13 * np.sin(9 * x + 5 * z) * np.sin(7 * y), 0.35, 1.1)
         s.land = (np.sin(3.3 * x + 0.4) + np.sin(2.9 * y + 1.1) * np.cos(3.6 * z) + 0.8 * np.sin(4.4 * (x + z) + 2.0) + 0.5 * np.sin(6 * y + 3 * x)) > 0.55
@@ -46,6 +46,9 @@ class Viz:
         s.delay = rng.uniform(0, 0.45, NB + n).astype('float32'); a = rng.uniform(0, 6.28, NB + n); s.sw = np.stack([np.cos(a), np.sin(a)], 1).astype('float32') * rng.uniform(20, 90, NB + n)[:, None].astype('float32')
         s.dust = dict(x=rng.uniform(900, W + 60, 14), y=rng.uniform(0, H, 14), r=rng.uniform(14, 34, 14), v=rng.uniform(4, 14, 14), p=rng.uniform(0, 6.28, 14))
         s.start = (rng.uniform(-200, W + 200, NB + n).astype('float32'), rng.uniform(-200, H + 200, NB + n).astype('float32'))
+        s.g = rng.uniform(0, 1, NB); s.loose = rng.uniform(0, 1, NB) < 0.3; s.jit = (rng.normal(0, 1, (NB, 2)) * np.where(s.loose, 4.5, 1.0)[:, None]).astype('float32'); s.zj = rng.normal(0, 0.05, NB).astype('float32'); s.rs = rng.uniform(0, 0.7, NB).astype('float32')
+        nf = NS + NT; s.fr = (0.75 + 1.25 * rng.uniform(0, 1, nf) ** 0.7); s.fth = rng.uniform(0, 6.28, nf); s.fom = rng.uniform(0.04, 0.2, nf) * rng.choice([-1, 1], nf); s.fw = rng.uniform(0.5, 1.6, nf); s.fp = rng.uniform(0, 6.28, nf)
+        s.fcol = np.where(rng.uniform(0, 1, nf)[:, None] < 0.5, np.array([1.0, 0.72, 0.42]), np.array([0.55, 1.0, 0.85])).astype('float32')
         s.ends = {}; s.buf = np.zeros((H, W, 3), 'float32'); s.out = np.zeros((H, W, 3), 'uint8')
     def kf(s, cfg, key, u, default):
         a, b = cfg.get(key, default); u0, u1 = cfg.get('at', [0.15, 0.85]); return a + (b - a) * float(ease((u - u0) / max(1e-6, u1 - u0)))
@@ -54,6 +57,29 @@ class Viz:
         tw = 0.82 + 0.18 * np.sin(t * s.tw_w[sl] + s.tw_p[sl]); left = 0.25 + 0.75 * np.clip((X - 640) / 420, 0, 1)
         out = np.hypot(X - hole[0], Y - hole[1]) > hole[2] * 1.04; q = (6.3 - m) / 5.8
         b = v * tw * left * out * (2.4 + 14.0 * q * q) * dim; return X, Y, 0.85 + 1.5 * q, b[:, None] * s.scol[sl]
+    def text_pts(s, txt, sz):
+        key = (txt, round(sz, 1))
+        if key not in s.txt:
+            k = 8; im = Image.new('L', (int(sz * k * 1.2 * len(txt)) + 8, int(sz * k * 1.5) + 8), 0); f = s.serif(sz * k / 2) if s.serif else None; d = ImageDraw.Draw(im); w = d.textlength(txt, font=f); d.text((4, 2), txt, font=f, fill=255)
+            ys, xs = np.nonzero(np.asarray(im) > 120); s.txt[key] = (np.stack([(xs - 4 - w / 2) / k, (ys - 2) / k - sz * 0.62], 1).astype('float32') if len(xs) else np.zeros((1, 2), 'float32'))
+        return s.txt[key]
+    def draw(s, cfg, tau, t):
+        """Any line drawing from the renderer's library, made of grains: each grain keeps its place along the strokes, so the drawing's own movement carries the grains with it."""
+        items = s.icons[cfg['name']]((tau / 3.6) % 1.0); A, B, J, K = [], [], [], []; texts = []
+        for it in items:
+            if it[0] in 'as':
+                p = np.asarray(it[1], 'float32'); A.append(p[:-1]); B.append(p[1:]); J.append(np.full(len(p) - 1, 0.55 if it[0] == 'a' else 0.4, 'float32')); K.append(np.full(len(p) - 1, 0 if it[0] == 'a' else 1, 'int8'))
+            elif it[0] == 'd':
+                x, y, r = it[1]; r = max(0.3, r); a = np.linspace(0, 2 * np.pi, 13); p = np.stack([x + 0.5 * r * np.cos(a), y + 0.5 * r * np.sin(a)], 1).astype('float32')
+                for rep_ in range(3): A.append(p[:-1]); B.append(p[1:]); J.append(np.full(12, 0.42 * r, 'float32')); K.append(np.full(12, 2, 'int8'))
+            elif it[0] == 't': texts.append(it[1])
+        A = np.concatenate(A); B = np.concatenate(B); J = np.concatenate(J); K = np.concatenate(K); L = np.hypot(*(B - A).T) + 1e-4; cum = np.cumsum(L); tot = cum[-1]
+        share = 0.07 * len(texts); g = s.g; body = g >= share; pos = np.zeros((s.NB, 2), 'float32'); cls = np.zeros(s.NB, 'int8')
+        gg = (g[body] - share) / (1 - share) * tot; ix = np.minimum(np.searchsorted(cum, gg), len(L) - 1); f = (gg - (cum[ix] - L[ix])) / L[ix]
+        pos[body] = A[ix] + (B[ix] - A[ix]) * f[:, None] + s.jit[body] * J[ix][:, None]; cls[body] = K[ix]
+        for n_, (x, y, txt, sz, ck) in enumerate(texts):
+            m = (g >= 0.07 * n_) & (g < 0.07 * (n_ + 1)); pts = s.text_pts(txt, sz); pick = (np.nonzero(m)[0] * 7919) % len(pts); pos[m] = pts[pick] + np.array([x, y], 'float32') + s.jit[m] * 0.12; cls[m] = 0 if ck == 'a' else 3
+        return pos, cls
     def state(s, i, tau, t):
         cfg = s.cfgs[i]; u = tau / s.durs[i]; NB, NS, NT, NG = s.NB, s.NS, s.NT, s.NG; cx, cy = cfg['c']; R = cfg['R']; n = NB + NS + NT + NG
         X = np.zeros(n, 'float32'); Y = np.zeros(n, 'float32'); S = np.ones(n, 'float32'); C = np.zeros((n, 3), 'float32'); extra = []
@@ -66,6 +92,17 @@ class Viz:
             X[NB:], Y[NB:], S[NB:], C[NB:] = s.stars(t, slice(0, NS + NT + NG), limit, (cx, cy, R))
             extra.append((cx, cy, R * 0.95, np.array([0.45, 0.62, 1.0]) * ill * 7e4 * (R / 300) ** 2))      # moonlight in the sky around it
             s.hud = (ill, cfg) if cfg.get('hud') else None
+        elif cfg['kind'] == 'draw':
+            pos, cls = s.draw(cfg, tau, t); dim = cfg.get('dim', 1.0); a = 0.30 * math.sin(0.35 * t); ca, sa = math.cos(a), math.sin(a)
+            lx = (pos[:, 0] - 50) / 50; ly = (50 - pos[:, 1]) / 50; x3 = lx * ca + s.zj * sa; z3 = -lx * sa + s.zj * ca; per = 1 / (1 + 0.22 * z3)
+            X[:NB] = cx + R * x3 * per; Y[:NB] = cy - R * ly * per; S[:NB] = (1.0 + s.rs) * (0.7 + 0.3 * R / 300)
+            pal = np.stack([s.acc * 1.25, np.array([0.5, 0.62, 0.7], 'float32') * 0.5, np.array([1.0, 0.62, 0.42], 'float32') * 1.9, np.array([0.95, 0.97, 1.0], 'float32') * 0.55])
+            C[:NB] = pal[cls] * (1.55 * dim * (0.8 + 0.6 * s.rs) * np.where(s.loose, 0.45, 1.0))[:, None]
+            nf = NS + NT; th = s.fth + s.fom * t; rr = R * s.fr * (1 + 0.06 * np.sin(0.4 * t + s.fp)); fx = cx + rr * np.cos(th) * 1.25; fy = cy + rr * np.sin(th) * 0.9
+            glow_ = np.clip(np.sin(t * s.fw + s.fp), 0, 1) ** 3; left = 0.2 + 0.8 * np.clip((fx - 640) / 420, 0, 1)
+            X[NB:NB + nf] = fx; Y[NB:NB + nf] = fy; S[NB:NB + nf] = 1.6 + 1.6 * glow_; C[NB:NB + nf] = (glow_ * left * 30.0 * (0.4 + 0.6 * dim) * (np.arange(nf) % 12 == 0))[:, None] * s.fcol
+            X[NB + nf:], Y[NB + nf:], S[NB + nf:], C[NB + nf:] = s.stars(t, slice(nf, nf + NG), 6.3, (cx, cy, 0), 0.7)
+            extra.append((cx, cy, R * 0.9, s.acc * 1.6e4 * dim * (R / 300) ** 2)); s.hud = None
         else:
             M = rot_x(0.42) @ rot_y(0.22 * t + 1.0); N = s.P @ M.T; On = s.O @ M.T; vis = np.clip(-N[:, 2] * 4, 0, 1)
             Lg = np.array([-0.55, 0.45, -0.7], 'float32'); Lg /= np.linalg.norm(Lg); sh = 0.16 + 0.84 * np.clip(N @ Lg, 0, 1)

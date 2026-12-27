@@ -37,7 +37,21 @@
    "eye",
    "chart"
   ],
-  "icon": "moon"
+  "icon": "moon",
+  "look": "particles",
+  "viz": {
+   "kind": "moon",
+   "c": [
+    1420,
+    500
+   ],
+   "R": 310,
+   "phase": [
+    128,
+    118
+   ],
+   "fade": false
+  }
  },
  {
   "id": "s2",
@@ -86,7 +100,25 @@
     "font": "serif"
    }
   ],
-  "icon": "eye"
+  "icon": "eye",
+  "viz": {
+   "kind": "moon",
+   "c": [
+    1420,
+    450
+   ],
+   "R": 290,
+   "phase": [
+    150,
+    4
+   ],
+   "at": [
+    0.3,
+    0.95
+   ],
+   "fade": false,
+   "hud": true
+  }
  },
  {
   "id": "s3",
@@ -126,7 +158,23 @@
     "size": 160
    }
   ],
-  "icon": "people"
+  "icon": "people",
+  "viz": {
+   "kind": "globe",
+   "c": [
+    1500,
+    800
+   ],
+   "R": 430,
+   "obs": [
+    0,
+    1
+   ],
+   "at": [
+    0.08,
+    0.8
+   ]
+  }
  },
  {
   "id": "s4",
@@ -175,7 +223,28 @@
     "font": "body"
    }
   ],
-  "icon": "hit"
+  "icon": "hit",
+  "viz": {
+   "kind": "moon",
+   "c": [
+    1655,
+    790
+   ],
+   "R": 210,
+   "phase": [
+    150,
+    4
+   ],
+   "at": [
+    0.12,
+    0.78
+   ],
+   "hud": true,
+   "hud_xy": [
+    1225,
+    770
+   ]
+  }
  },
  {
   "id": "s5",
@@ -229,7 +298,16 @@
     "font": "serif"
    }
   ],
-  "icon": "satellite"
+  "icon": "satellite",
+  "viz": {
+   "kind": "globe",
+   "c": [
+    1440,
+    690
+   ],
+   "R": 300,
+   "sat": true
+  }
  },
  {
   "id": "s6",
@@ -272,6 +350,15 @@
     "st": 0
    }
   ],
-  "icon": "ledger"
+  "icon": "ledger",
+  "viz": {
+   "kind": "globe",
+   "c": [
+    1410,
+    520
+   ],
+   "R": 320,
+   "sat": true
+  }
  }
 ]

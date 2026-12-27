@@ -48,7 +48,8 @@
    "atom",
    "magnifier"
   ],
-  "icon": "qubits"
+  "icon": "qubits",
+  "look": "particles"
  },
  {
   "id": "s2",

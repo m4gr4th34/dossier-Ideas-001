@@ -37,7 +37,8 @@
    "bulb",
    "chart"
   ],
-  "icon": "hourglass"
+  "icon": "hourglass",
+  "look": "particles"
  },
  {
   "id": "s2",

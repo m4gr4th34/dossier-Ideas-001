@@ -39,7 +39,8 @@
    "magnifier",
    "errorbar"
   ],
-  "icon": "atom"
+  "icon": "atom",
+  "look": "particles"
  },
  {
   "id": "s2",

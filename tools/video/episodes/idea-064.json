@@ -48,7 +48,8 @@
    "people",
    "bulb"
   ],
-  "icon": "document"
+  "icon": "document",
+  "look": "particles"
  },
  {
   "id": "s2",

@@ -58,7 +58,8 @@
    "sequence",
    "chart"
   ],
-  "icon": "robot"
+  "icon": "robot",
+  "look": "particles"
  },
  {
   "id": "s2",

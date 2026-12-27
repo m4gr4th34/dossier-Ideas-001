@@ -48,7 +48,8 @@
    "chess",
    "chart"
   ],
-  "icon": "people"
+  "icon": "people",
+  "look": "particles"
  },
  {
   "id": "s2",

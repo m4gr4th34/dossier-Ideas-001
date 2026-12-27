@@ -37,7 +37,8 @@
    "magnifier",
    "bulb"
   ],
-  "icon": "sequence"
+  "icon": "sequence",
+  "look": "particles"
  },
  {
   "id": "s2",

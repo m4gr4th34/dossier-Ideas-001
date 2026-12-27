@@ -54,7 +54,8 @@
    "chess",
    "chart"
   ],
-  "icon": "scales"
+  "icon": "scales",
+  "look": "particles"
  },
  {
   "id": "s2",

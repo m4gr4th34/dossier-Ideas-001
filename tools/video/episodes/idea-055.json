@@ -68,7 +68,8 @@
    "chess",
    "magnifier"
   ],
-  "icon": "ledger"
+  "icon": "ledger",
+  "look": "particles"
  },
  {
   "id": "s2",
