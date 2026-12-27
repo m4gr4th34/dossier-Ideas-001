@@ -59,7 +59,8 @@
    "errorbar",
    "atom",
    "magnifier"
-  ]
+  ],
+  "icon": "errorbar"
  },
  {
   "id": "s2",
@@ -116,7 +117,8 @@
     ],
     "st": 1
    }
-  ]
+  ],
+  "icon": "database"
  },
  {
   "id": "s3",
@@ -192,7 +194,8 @@
     ],
     "st": 2
    }
-  ]
+  ],
+  "icon": "miss"
  },
  {
   "id": "s4",
@@ -232,7 +235,8 @@
     "size": 46,
     "st": 1
    }
-  ]
+  ],
+  "icon": "fork"
  },
  {
   "id": "s5",
@@ -287,7 +291,8 @@
     "t": "src",
     "text": "DATA: PARTICLE DATA GROUP, 2026 EDITION | EARLIER STUDY OF HEAVY TAILS: ARXIV 1612.00778"
    }
-  ]
+  ],
+  "icon": "magnifier"
  },
  {
   "id": "s6",
@@ -333,6 +338,7 @@
     "t": "src",
     "text": "IDEA 72 OF 73, FROM A 72-HOUR IDEA SPRINT"
    }
-  ]
+  ],
+  "icon": "checklist"
  }
 ]

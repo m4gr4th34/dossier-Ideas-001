@@ -20,7 +20,7 @@ Put `"theme": "amber"` (or `violet`, `blue`, `rose`; default teal) in the first 
 `make_ep.sh` builds with renderer 2 (`render2.py`: widescreen, every frame drawn, captions that follow the voice, charts that draw
 themselves, sound cues) and falls back to renderer 1 (`frames.py` and `build.py`: square stills with short transitions) if that
 fails. Both read the same episode file. Renderer 2 does not draw plain `para` elements; a `para` with `"font": "serif"` or
-Drawings: put `"icons": ["moon", "eye", "chart"]` in the first scene; names are the keys of `ICONS` in `render2.py`. To add a drawing, add a list of strokes on a 100 by 100 grid there. `"keep": true` stays. It adds a `curve` element for real data: `{"t": "curve", "series": [{"name", "col", "pts": [[x, y], ...]}],
+Drawings: give every scene `"icon": "name"`, picked for what the scene says; names are the `ic_` functions in `render2.py`. To add one, write a function of the loop phase (0 to 1) that returns strokes on a 100 by 100 grid and equals its resting pose at phase 0. `"keep": true` stays. It adds a `curve` element for real data: `{"t": "curve", "series": [{"name", "col", "pts": [[x, y], ...]}],
 "logy": true, "xticks": [...], "yticks": [...], "xlabel": "..."}`. Every change is listed in `CHANGELOG.md`.
 
 ## Motion

@@ -52,7 +52,8 @@
    "people",
    "bulb",
    "chart"
-  ]
+  ],
+  "icon": "people"
  },
  {
   "id": "s2",
@@ -116,7 +117,8 @@
     "size": 50,
     "st": 1
    }
-  ]
+  ],
+  "icon": "database"
  },
  {
   "id": "s3",
@@ -142,7 +144,8 @@
     "col": "coral",
     "size": 66
    }
-  ]
+  ],
+  "icon": "note"
  },
  {
   "id": "s4",
@@ -200,7 +203,8 @@
     "text": "INTERVAL −0.15 TO +0.48",
     "st": 2
    }
-  ]
+  ],
+  "icon": "miss"
  },
  {
   "id": "s5",
@@ -244,7 +248,8 @@
     "t": "src",
     "text": "DATA: PUBLIC EXPERT REVIEWS FROM SI, HASHIMOTO AND YANG, ARXIV 2506.20803"
    }
-  ]
+  ],
+  "icon": "magnifier"
  },
  {
   "id": "s6",
@@ -290,6 +295,7 @@
     "t": "src",
     "text": "IDEA 54 OF 73, FROM A 72-HOUR IDEA SPRINT"
    }
-  ]
+  ],
+  "icon": "bulb"
  }
 ]

@@ -47,7 +47,8 @@
    "qubits",
    "atom",
    "magnifier"
-  ]
+  ],
+  "icon": "qubits"
  },
  {
   "id": "s2",
@@ -98,7 +99,8 @@
     "size": 50,
     "font": "serif"
    }
-  ]
+  ],
+  "icon": "database"
  },
  {
   "id": "s3",
@@ -127,7 +129,8 @@
     "col": "coral",
     "size": 64
    }
-  ]
+  ],
+  "icon": "note"
  },
  {
   "id": "s4",
@@ -186,7 +189,8 @@
     "text": "EXCESS +0.001, INTERVAL −0.005 TO +0.007",
     "st": 2
    }
-  ]
+  ],
+  "icon": "miss"
  },
  {
   "id": "s5",
@@ -237,7 +241,8 @@
     "text": "DATA: ONE MAKER’S PUBLIC HARDWARE SPECIFICATIONS REPOSITORY",
     "st": 0
    }
-  ]
+  ],
+  "icon": "magnifier"
  },
  {
   "id": "s6",
@@ -287,6 +292,7 @@
     "text": "IDEA 57 OF 73, FROM A 72-HOUR IDEA SPRINT",
     "st": 0
    }
-  ]
+  ],
+  "icon": "shield"
  }
 ]

@@ -38,7 +38,8 @@
    "atom",
    "magnifier",
    "errorbar"
-  ]
+  ],
+  "icon": "atom"
  },
  {
   "id": "s2",
@@ -86,7 +87,8 @@
     "size": 50,
     "font": "serif"
    }
-  ]
+  ],
+  "icon": "database"
  },
  {
   "id": "s3",
@@ -126,7 +128,8 @@
     "col": "coral",
     "size": 54
    }
-  ]
+  ],
+  "icon": "miss"
  },
  {
   "id": "s4",
@@ -188,7 +191,8 @@
     "text": "THE SECOND RUN WAS NOT BLIND",
     "st": 0
    }
-  ]
+  ],
+  "icon": "hourglass"
  },
  {
   "id": "s5",
@@ -235,7 +239,8 @@
     "text": "DATA: PARTICLE DATA GROUP, 2026 EDITION",
     "st": 0
    }
-  ]
+  ],
+  "icon": "magnifier"
  },
  {
   "id": "s6",
@@ -285,6 +290,7 @@
     "text": "IDEA 73 OF 73, FROM A 72-HOUR IDEA SPRINT",
     "st": 0
    }
-  ]
+  ],
+  "icon": "shield"
  }
 ]

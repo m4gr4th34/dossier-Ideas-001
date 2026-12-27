@@ -36,7 +36,8 @@
    "sequence",
    "magnifier",
    "bulb"
-  ]
+  ],
+  "icon": "sequence"
  },
  {
   "id": "s2",
@@ -98,7 +99,8 @@
     "size": 50,
     "font": "serif"
    }
-  ]
+  ],
+  "icon": "ledger"
  },
  {
   "id": "s3",
@@ -137,7 +139,8 @@
     "col": "white",
     "size": 200
    }
-  ]
+  ],
+  "icon": "gears"
  },
  {
   "id": "s4",
@@ -191,7 +194,8 @@
     "size": 46,
     "font": "serif"
    }
-  ]
+  ],
+  "icon": "chart"
  },
  {
   "id": "s5",
@@ -241,7 +245,8 @@
     "size": 58,
     "font": "serif"
    }
-  ]
+  ],
+  "icon": "magnifier"
  },
  {
   "id": "s6",
@@ -291,6 +296,7 @@
     "text": "IDEA 61 OF 73, FROM A 72-HOUR IDEA SPRINT",
     "st": 0
    }
-  ]
+  ],
+  "icon": "checklist"
  }
 ]

@@ -124,37 +124,123 @@ def _e(cx, cy, rx, ry, rot, n=64):
     return out
 def _r(x0, y0, x1, y1): return [(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)]
 def _spark(x, y, r): return [('s', [(x - r, y), (x + r, y)]), ('s', [(x, y - r), (x, y + r)])]
-ICONS = {
- 'chess': lambda: [('a', _c(50, 24, 12)), ('a', [(36, 41), (64, 41)]), ('a', [(42, 42), (40, 58), (33, 78)]), ('a', [(58, 42), (60, 58), (67, 78)]), ('a', _r(27, 78, 73, 88)),
-                   ('s', [(14, 94), (86, 94)]), ('s', _r(10, 60, 20, 70)), ('s', _r(80, 60, 90, 70))],
- 'atom': lambda: [('a', _e(50, 50, 42, 15, 0)), ('a', _e(50, 50, 42, 15, 60)), ('a', _e(50, 50, 42, 15, 120)), ('d', (50, 50, 6)), ('d', (92, 50, 3.2)), ('d', (29, 13.6, 3.2)), ('d', (29, 86.4, 3.2))],
- 'errorbar': lambda: [('s', [(12, 12), (12, 88), (92, 88)]), ('s', [(16, 52), (90, 52)]), ('a', [(30, 48), (30, 76)]), ('a', [(25, 48), (35, 48)]), ('a', [(25, 76), (35, 76)]),
-                      ('a', [(52, 22), (52, 46)]), ('a', [(47, 22), (57, 22)]), ('a', [(47, 46), (57, 46)]), ('a', [(74, 34), (74, 64)]), ('a', [(69, 34), (79, 34)]), ('a', [(69, 64), (79, 64)]),
-                      ('d', (30, 62, 4)), ('d', (52, 34, 4)), ('d', (74, 49, 4))],
- 'moon': lambda: [('a', _c(46, 52, 30, 43.2, 316.8)), ('a', _c(60, 52, 22, 249.1, 110.9, 40))] + _spark(80, 20, 5) + _spark(90, 46, 3.5) + _spark(72, 78, 4) + [('d', (86, 70, 1.6)), ('d', (68, 12, 1.6))],
- 'sequence': lambda: [x for k in range(5) for x in [('a' if k < 4 else 's', _r(4 + 19 * k, 38, 20 + 19 * k, 58))]] + [('t', (12 + 19 * k, 48, v, 9, 's')) for k, v in enumerate(['1', '1', '2', '3'])] + [('t', (88, 48, '?', 10, 'a')),
-                      ('s', [(12, 66), (12, 74), (88, 74), (88, 66)]), ('s', [(84, 70), (88, 66), (92, 70)])],
- 'people': lambda: [x for cx, cy in ((24, 40), (50, 30), (76, 40)) for x in [('a', _c(cx, cy, 8)), ('a', [(cx - 14, cy + 34)] + _c(cx, cy + 34, 14, 180, 360, 24)[1:-1] + [(cx + 14, cy + 34)])]] + [('s', [(8, 80), (92, 80)])],
- 'document': lambda: [('a', [(22, 10), (56, 10), (68, 22), (68, 90), (22, 90), (22, 10)]), ('a', [(56, 10), (56, 22), (68, 22)]), ('s', [(30, 32), (60, 32)]), ('s', [(30, 42), (60, 42)]), ('s', [(30, 52), (48, 52)]),
-                      ('a', [(54, 54), (92, 54), (92, 78), (70, 78), (62, 86), (63, 78), (54, 78), (54, 54)]), ('t', (73, 66, '?', 11, 'a'))],
- 'qubits': lambda: [('s', [(8, 50), (92, 50)])] + [x for k in range(5) for x in [('a', _c(18 + 16 * k, 50, 6)), ('a', [(18 + 16 * k, 38 if k % 2 == 0 else 62), (18 + 16 * k, 30 if k % 2 == 0 else 70)]),
-                    ('a', [(15 + 16 * k, 33 if k % 2 == 0 else 67), (18 + 16 * k, 30 if k % 2 == 0 else 70), (21 + 16 * k, 33 if k % 2 == 0 else 67)])]] + [('s', [(78, 10), (54, 42)]), ('s', [(84, 16), (60, 46)])],
- 'ledger': lambda: [('a', [(10, 30), (48, 22), (48, 80), (10, 88), (10, 30)]), ('a', [(90, 30), (52, 22), (52, 80), (90, 88), (90, 30)]), ('s', [(50, 20), (50, 84)]),
-                    ('s', [(18, 42), (40, 38)]), ('s', [(18, 54), (40, 50)]), ('s', [(18, 66), (40, 62)]), ('s', [(60, 38), (82, 42)]), ('s', [(60, 50), (82, 54)]), ('s', [(60, 62), (82, 66)]),
-                    ('a', [(72, 74), (76, 78), (84, 68)])],
- 'bulb': lambda: [('a', _c(50, 40, 24, 130, 410, 56)), ('a', [(34.6, 58.4), (40, 68), (60, 68), (65.4, 58.4)]), ('a', [(41, 75), (59, 75)]), ('a', [(44, 82), (56, 82)]),
-                  ('s', [(50, 4), (50, 10)]), ('s', [(18, 40), (12, 40)]), ('s', [(82, 40), (88, 40)]), ('s', [(27, 17), (23, 13)]), ('s', [(73, 17), (77, 13)]), ('s', [(44, 48), (50, 40), (56, 48)])],
- 'hourglass': lambda: [('a', [(24, 10), (76, 10)]), ('a', [(24, 90), (76, 90)]), ('a', [(30, 10), (30, 22), (50, 50), (70, 22), (70, 10)]), ('a', [(30, 90), (30, 78), (50, 50), (70, 78), (70, 90)]),
-                       ('s', [(38, 26), (62, 26)]), ('s', [(50, 52), (50, 70)]), ('s', [(40, 84), (50, 74), (60, 84)])],
- 'scales': lambda: [('a', [(50, 14), (50, 84)]), ('a', [(34, 84), (66, 84)]), ('a', [(18, 24), (82, 28)]), ('a', [(18, 24), (8, 52)]), ('a', [(18, 24), (28, 52)]), ('a', [(8, 52)] + _c(18, 52, 10, 180, 0, 20)[1:-1] + [(28, 52)]),
-                    ('a', [(82, 28), (72, 56)]), ('a', [(82, 28), (92, 56)]), ('a', [(72, 56)] + _c(82, 56, 10, 180, 0, 20)[1:-1] + [(92, 56)]), ('d', (50, 14, 3))],
- 'eye': lambda: [('a', [(8, 50)] + _c(50, 78, 50, 236, 304, 30) + [(92, 50)]), ('a', [(92, 50)] + _c(50, 22, 50, 56, 124, 30) + [(8, 50)]), ('a', _c(50, 50, 13)), ('d', (50, 50, 5)),
-                 ('s', [(50, 12), (50, 20)]), ('s', [(24, 20), (28, 27)]), ('s', [(76, 20), (72, 27)])],
- 'magnifier': lambda: [('a', _c(42, 42, 26)), ('a', [(61, 61), (88, 88)]), ('s', _c(42, 42, 17, 200, 260, 12))],
- 'chart': lambda: [('s', [(12, 12), (12, 88), (92, 88)]), ('a', [(18, 76), (34, 62), (48, 68), (64, 40), (84, 22)]), ('a', [(74, 22), (84, 22), (84, 32)])],
-}
-def icon_sprite(el, p):
-    size = el.get('size', 520); k = size * Z / 100; im, d = canvas(size, size); items = ICONS[el['name']]()
+def _rot(pts, cx, cy, deg):
+    c, s_ = math.cos(math.radians(deg)), math.sin(math.radians(deg)); return [(cx + (x - cx) * c - (y - cy) * s_, cy + (x - cx) * s_ + (y - cy) * c) for x, y in pts]
+def _sh(pts, dx, dy): return [(x + dx, y + dy) for x, y in pts]
+def _sc(pts, cx, cy, f): return [(cx + (x - cx) * f, cy + (y - cy) * f) for x, y in pts]
+def _S(ph): return math.sin(2 * math.pi * ph)
+def _U(ph): return (1 - math.cos(2 * math.pi * ph)) / 2
+def _B(ph, c, w=0.12): return max(0.0, 1 - abs(ph - c) / w)
+def _head(E, ang, L=8): return [(E[0] + L * math.cos(math.radians(ang + 150)), E[1] + L * math.sin(math.radians(ang + 150))), E, (E[0] + L * math.cos(math.radians(ang - 150)), E[1] + L * math.sin(math.radians(ang - 150)))]
+def _along(pts, f):
+    seg = [math.dist(a, b) for a, b in zip(pts, pts[1:])]; left = f * sum(seg)
+    for (a, b), L in zip(zip(pts, pts[1:]), seg):
+        if left <= L: q = left / L if L else 0; return (a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q)
+        left -= L
+    return pts[-1]
+def _gear(cx, cy, r, n, rot, h=5):
+    pts = []; st = 360 / n
+    for i in range(n):
+        a = rot + i * st
+        for da, rr in ((0, r), (0.12 * st, r + h), (0.38 * st, r + h), (0.5 * st, r), (0.75 * st, r)): pts.append((cx + rr * math.cos(math.radians(a + da)), cy + rr * math.sin(math.radians(a + da))))
+    return pts + [pts[0]]
+def _person(cx, cy, dy): return [('a', _c(cx, cy + dy, 8)), ('a', [(cx - 14, cy + 34)] + _sh(_c(cx, cy + 34, 14, 180, 360, 24)[1:-1], 0, dy * 0.4) + [(cx + 14, cy + 34)])]
+def ic_chess(ph):
+    dy = -7 * _U(ph)
+    return [('a', _c(50, 24 + dy, 12)), ('a', [(36, 41 + dy), (64, 41 + dy)]), ('a', [(42, 42 + dy), (40, 58 + dy), (33, 78 + dy)]), ('a', [(58, 42 + dy), (60, 58 + dy), (67, 78 + dy)]), ('a', _r(27, 78 + dy, 73, 88 + dy)),
+            ('s', [(14, 94), (86, 94)]), ('s', _r(10, 60, 20, 70)), ('s', _r(80, 60, 90, 70))]
+def ic_atom(ph):
+    def el(r, a): a = a + 2 * math.pi * ph; c, s_ = math.cos(math.radians(r)), math.sin(math.radians(r)); return (50 + 42 * math.cos(a) * c - 15 * math.sin(a) * s_, 50 + 42 * math.cos(a) * s_ + 15 * math.sin(a) * c, 3.2)
+    return [('a', _e(50, 50, 42, 15, 0)), ('a', _e(50, 50, 42, 15, 60)), ('a', _e(50, 50, 42, 15, 120)), ('d', (50, 50, 6)), ('d', el(0, 0)), ('d', el(60, math.pi)), ('d', el(120, 0))]
+def ic_errorbar(ph):
+    return [('s', [(12, 12), (12, 88), (92, 88)]), ('s', [(16, 52), (90, 52)]), ('a', [(30, 48), (30, 76)]), ('a', [(25, 48), (35, 48)]), ('a', [(25, 76), (35, 76)]),
+            ('a', [(52, 22), (52, 46)]), ('a', [(47, 22), (57, 22)]), ('a', [(47, 46), (57, 46)]), ('a', [(74, 34), (74, 64)]), ('a', [(69, 34), (79, 34)]), ('a', [(69, 64), (79, 64)]),
+            ('d', (30, 62 + 9 * _S(ph), 4)), ('d', (52, 34 + 7 * _S(2 * ph), 4)), ('d', (74, 49 + 22 * _S(ph) * _B(ph, 0.25, 0.25), 4))]
+def ic_moon(ph):
+    return [('a', _c(46, 52, 30, 43.2, 316.8)), ('a', _c(60, 52, 22, 249.1, 110.9, 40))] + _spark(80, 20, 5 * (1 + 0.6 * _S(ph))) + _spark(90, 46, 3.5 * (1 + 0.7 * _S(2 * ph))) + _spark(72, 78, 4 * (1 - 0.6 * _S(ph))) + [('d', (86, 70, 1.6 + 1.2 * _U(2 * ph))), ('d', (68, 12, 1.6 + 1.2 * _U(ph)))]
+def ic_sequence(ph):
+    hi = int(ph * 5) if ph > 0 else -1
+    return [('a' if k < 4 else 's', _sh(_r(4 + 19 * k, 38, 20 + 19 * k, 58), 0, -4 if k == hi else 0)) for k in range(5)] + [('t', (12 + 19 * k, 48 - (4 if k == hi else 0), v, 9, 's')) for k, v in enumerate(['1', '1', '2', '3'])] + \
+           [('t', (88, 48 - (4 if hi == 4 else 0), '?', 10 * (1 + 0.3 * _U(2 * ph)), 'a')), ('s', [(12, 66), (12, 74), (88, 74), (88, 66)]), ('s', [(84, 70), (88, 66), (92, 70)])]
+def ic_people(ph): return _person(24, 40, -4 * _U(2 * ph)) + _person(50, 30, -6 * _U(ph)) + _person(76, 40, -4 * _U(2 * ph + 0.5) + 4 * _U(0.5) * 0) + [('s', [(8, 80), (92, 80)])]
+def ic_document(ph):
+    dy = -5 * _U(ph)
+    return [('a', [(22, 10), (56, 10), (68, 22), (68, 90), (22, 90), (22, 10)]), ('a', [(56, 10), (56, 22), (68, 22)]), ('s', [(30, 32), (60, 32)]), ('s', [(30, 42), (60, 42)]), ('s', [(30, 52), (48, 52)]),
+            ('a', _sh([(54, 54), (92, 54), (92, 78), (70, 78), (62, 86), (63, 78), (54, 78), (54, 54)], 0, dy)), ('t', (73, 66 + dy, '?', 11, 'a'))]
+def ic_qubits(ph):
+    out = [('s', [(8, 50), (92, 50)])]; f = [1, math.cos(2 * math.pi * ph), math.cos(2 * math.pi * ph), 1, math.cos(4 * math.pi * ph)]
+    for k in range(5):
+        x = 18 + 16 * k; dr = (1 if k % 2 == 0 else -1) * f[k]; out += [('a', _c(x, 50, 6))]
+        if abs(dr) > 0.3: out += [('a', [(x, 50 - 12 * dr), (x, 50 - 20 * dr)]), ('a', [(x - 3, 50 - 17 * dr), (x, 50 - 20 * dr), (x + 3, 50 - 17 * dr)])]
+    return out + [('s', [(78, 10), (54, 42)]), ('s', [(84, 16), (60, 46)])]
+def ic_ledger(ph):
+    return [('a', [(10, 30), (48, 22), (48, 80), (10, 88), (10, 30)]), ('a', [(90, 30), (52, 22), (52, 80), (90, 88), (90, 30)]), ('s', [(50, 20), (50, 84)]),
+            ('s', [(18, 42), (40, 38)]), ('s', [(18, 54), (40, 50)]), ('s', [(18, 66), (40, 62)]), ('s', [(60, 38), (82, 42)]), ('s', [(60, 50), (82, 54)]), ('s', [(60, 62), (82, 66)]),
+            ('a', _sc([(72, 74), (76, 78), (84, 68)], 78, 73, 1 + 0.5 * _U(2 * ph)))]
+def ic_bulb(ph):
+    g = 1 + 1.0 * _U(2 * ph); rays = [((50, 10), (50, 4)), ((18, 40), (12, 40)), ((82, 40), (88, 40)), ((27, 17), (23, 13)), ((73, 17), (77, 13))]
+    return [('a', _c(50, 40, 24, 130, 410, 56)), ('a', [(34.6, 58.4), (40, 68), (60, 68), (65.4, 58.4)]), ('a', [(41, 75), (59, 75)]), ('a', [(44, 82), (56, 82)])] + \
+           [('s', [i_, (i_[0] + (o[0] - i_[0]) * g, i_[1] + (o[1] - i_[1]) * g)]) for i_, o in rays] + [('s', [(44, 48), (50, 40), (56, 48)])]
+def ic_hourglass(ph):
+    return [('a', [(24, 10), (76, 10)]), ('a', [(24, 90), (76, 90)]), ('a', [(30, 10), (30, 22), (50, 50), (70, 22), (70, 10)]), ('a', [(30, 90), (30, 78), (50, 50), (70, 78), (70, 90)]),
+            ('s', [(38 + 6 * ph, 26 + 8 * ph), (62 - 6 * ph, 26 + 8 * ph)]), ('s', [(40 - 3 * ph, 84 - 2 * ph), (50, 74 - 4 * ph), (60 + 3 * ph, 84 - 2 * ph)])] + [('d', (50, 53 + 20 * ((ph + k / 3) % 1), 1.8)) for k in range(3)]
+def ic_scales(ph):
+    t = math.radians(3.58) * math.cos(2 * math.pi * ph) * (1 + 1.6 * _U(ph)); R = (50 + 32 * math.cos(t), 26 + 32 * math.sin(t)); L = (50 - 32 * math.cos(t), 26 - 32 * math.sin(t)); out = [('a', [(50, 14), (50, 84)]), ('a', [(34, 84), (66, 84)]), ('a', [L, R])]
+    for E in (L, R): out += [('a', [E, (E[0] - 10, E[1] + 28)]), ('a', [E, (E[0] + 10, E[1] + 28)]), ('a', [(E[0] - 10, E[1] + 28)] + _c(E[0], E[1] + 28, 10, 180, 0, 20)[1:-1] + [(E[0] + 10, E[1] + 28)])]
+    return out + [('d', (50, 14, 3))]
+def ic_eye(ph):
+    dx = 9 * _S(ph); bl = 1 - _B(ph, 0.5, 0.06)
+    return [('a', [(8, 50)] + _c(50, 78, 50, 236, 304, 30) + [(92, 50)]), ('a', [(92, 50)] + _c(50, 22, 50, 56, 124, 30) + [(8, 50)]), ('a', _c(50 + dx, 50, 13)), ('d', (50 + dx, 50, 5 * bl)),
+            ('s', [(50, 12), (50, 20)]), ('s', [(24, 20), (28, 27)]), ('s', [(76, 20), (72, 27)])]
+def ic_magnifier(ph):
+    dx, dy = 7 * _S(ph), 5 * _S(2 * ph)
+    return [('a', _c(42 + dx, 42 + dy, 26)), ('a', [(61 + dx, 61 + dy), (88 + dx, 88 + dy)]), ('s', _c(42 + dx, 42 + dy, 17, 200, 260, 12))]
+def ic_chart(ph):
+    ln = [(18, 76), (34, 62), (48, 68), (64, 40), (84, 22)]; x, y = _along(ln, ph)
+    return [('s', [(12, 12), (12, 88), (92, 88)]), ('a', ln), ('a', [(74, 22), (84, 22), (84, 32)]), ('d', (x, y, 4))]
+def _target(cx, cy, tip, tail, ph):
+    w = 5 * _S(3 * ph) * (1 - ph); T2 = _rot([tail], tip[0], tip[1], w)[0]; ang = math.degrees(math.atan2(tip[1] - T2[1], tip[0] - T2[0]))
+    return [('a', _c(cx, cy, 32)), ('s', _c(cx, cy, 21)), ('a', _c(cx, cy, 10)), ('a', [T2, tip]), ('a', _head(tip, ang, 7)), ('s', [(T2[0] - 5, T2[1] - 1), T2, (T2[0] + 1, T2[1] - 5)]), ('d', (cx, cy, 3 + 1.5 * _U(2 * ph)))]
+def ic_hit(ph): return _target(44, 56, (44, 56), (90, 10), ph)
+def ic_miss(ph): return _target(38, 54, (82, 84), (97, 46), ph)
+def ic_gears(ph): return [('a', _gear(36, 42, 17, 8, 45 * ph)), ('s', _c(36, 42, 6)), ('a', _gear(70, 67, 11, 6, 30 - 60 * ph, 4.5)), ('s', _c(70, 67, 4))]
+def ic_loop(ph):
+    A1 = _c(50, 50, 30, 200, 340, 30); A2 = _c(50, 50, 30, 20, 160, 30); r = 180 * ph
+    return [('a', _rot(A1, 50, 50, r)), ('a', _rot(_head(A1[-1], 70, 9), 50, 50, r)), ('a', _rot(A2, 50, 50, r)), ('a', _rot(_head(A2[-1], 250, 9), 50, 50, r)), ('d', (50, 50, 3))]
+def ic_checklist(ph):
+    out = []
+    for k in range(3):
+        y = 16 + 26 * k; out += [('a', _r(16, y, 32, y + 16)), ('s', [(42, y + 8), (84 - 10 * k, y + 8)]), ('a', _sc([(19, y + 8), (23, y + 12), (30, y + 3)], 24, y + 8, 1 + 0.6 * _B(ph, (k + 1) / 4)))]
+    return out
+def ic_database(ph):
+    out = [('a', _e(50, 22, 28, 9, 0)), ('a', [(22, 22), (22, 78)]), ('a', [(78, 22), (78, 78)])]
+    for k, y in enumerate((40, 59, 78)): out += [('a', [(50 + 28 * math.cos(math.radians(a)), y + 9 * math.sin(math.radians(a))) for a in range(0, 181, 6)]), ('d', (66, y - 4, 2 + 2.2 * _B(ph, (k + 1) / 4)))]
+    return out
+def ic_note(ph):
+    w = min(1.0, ph / 0.8); x = 30 + 34 * w
+    return [('a', _r(20, 12, 74, 90)), ('s', [(28, 30), (64, 30)]), ('s', [(28, 42), (60, 42)])] + ([('a', [(30, 56), (x, 56)])] if w > 0.03 else []) + [('a', [(x, 56), (x + 16, 30)]), ('a', [(x + 16, 30), (x + 21, 33), (x + 5, 59), (x, 56)]), ('d', (30, 21, 1.6)), ('d', (47, 21, 1.6)), ('d', (64, 21, 1.6))]
+def ic_dice(ph):
+    r = 10 * _S(ph); sq = _rot(_r(26, 26, 74, 74), 50, 50, r); pips = _rot([(38, 38), (62, 38), (50, 50), (38, 62), (62, 62)], 50, 50, r)
+    return [('a', sq), ('s', [(20, 86), (80, 86)])] + [('d', (x, y, 3.4)) for x, y in pips]
+def ic_gauge(ph):
+    th = 300 + 40 * _S(ph); out = [('a', _c(50, 64, 36, 180, 360)), ('s', [(10, 64), (90, 64)])]
+    for a in (180, 225, 270, 315, 360): out += [('s', [(50 + 36 * math.cos(math.radians(a)), 64 + 36 * math.sin(math.radians(a))), (50 + 29 * math.cos(math.radians(a)), 64 + 29 * math.sin(math.radians(a)))])]
+    return out + [('a', [(50, 64), (50 + 28 * math.cos(math.radians(th)), 64 + 28 * math.sin(math.radians(th)))]), ('d', (50, 64, 3.5))]
+def ic_robot(ph):
+    bl = 1 - _B(ph, 0.5, 0.05)
+    return [('a', _r(26, 30, 74, 72)), ('a', [(50, 30), (50, 19)]), ('a', [(40, 62), (60, 62)]), ('s', [(22, 44), (22, 58)]), ('s', [(78, 44), (78, 58)]), ('s', [(42, 72), (42, 82), (58, 82), (58, 72)]),
+            ('d', (50, 15, 3 + 2 * _U(2 * ph))), ('d', (40, 47, 4 * bl)), ('d', (60, 47, 4 * bl))]
+def ic_satellite(ph):
+    a = 2 * math.pi * ph; c, s_ = math.cos(math.radians(-25)), math.sin(math.radians(-25)); x, y = 40 * math.cos(a), 16 * math.sin(a)
+    return [('a', _c(42, 58, 20)), ('s', _e(42, 58, 40, 16, -25)), ('s', _c(42, 58, 20, 300, 350, 8)), ('d', (42 + x * c - y * s_, 58 + x * s_ + y * c, 4))] + _spark(86, 16, 4) + _spark(12, 20, 3)
+def ic_shield(ph):
+    return [('a', [(50, 10), (82, 22), (82, 48), (74, 68), (62, 82), (50, 90), (38, 82), (26, 68), (18, 48), (18, 22), (50, 10)]), ('a', _sc([(36, 50), (46, 60), (64, 38)], 50, 50, 1 + 0.25 * _U(2 * ph)))]
+def ic_fork(ph):
+    up = [(8, 50), (40, 50), (60, 30), (90, 30)]; dn = [(8, 50), (40, 50), (60, 70), (90, 70)]; a, b = _along(up, ph), _along(dn, ph)
+    return [('a', up), ('a', dn[1:]), ('a', _head((90, 30), 0, 7)), ('a', _head((90, 70), 0, 7)), ('d', (a[0], a[1], 3.6)), ('d', (b[0], b[1], 3.6))]
+ICONS = {k[3:]: v for k, v in list(globals().items()) if k.startswith('ic_')}
+def icon_sprite(el, p, ph=0.0):
+    size = el.get('size', 520); k = size * Z / 100; im, d = canvas(size, size); items = ICONS[el['name']](ph)
     strokes = [it for it in items if it[0] in 'as']; lens = [sum(math.dist(a, b) for a, b in zip(it[1], it[1][1:])) for it in strokes]; goal = ease(p) * sum(lens) if p < 1 else sum(lens) + 1
     for it, L in zip(strokes, lens):
         if goal <= 0: break
@@ -192,9 +278,12 @@ for sc in scenes:
     if sc is scenes[-1]:
         els.append({'t': 'tag', 'text': 'FULL WRITE-UP: LINK IN THE DESCRIPTION', 'st': cuts[-1][1]})
     moved = [e for k, e in enumerate(els) if e['t'] == 'tag' and k + 1 < len(els) and els[k + 1]['t'] in ('bars', 'curve')]
-    if ICON_LIST and not any(e['t'] in STAGE_T for e in els):
-        els.append({'t': 'icon', 'name': ICON_LIST[icon_n % len(ICON_LIST)], 'st': cuts[0][1]}); icon_n += 1
-    stage = [e for e in els if e['t'] in STAGE_T or any(e is m_ for m_ in moved)]; left = [e for e in els if not any(e is s_ for s_ in stage)]
+    has = [e for e in els if e['t'] in ('big', 'bars', 'dots', 'curve')]; ic = sc.get('icon')
+    if not ic and ICON_LIST and not has: ic = ICON_LIST[icon_n % len(ICON_LIST)]; icon_n += 1
+    if ic and not has: els.append({'t': 'icon', 'name': ic, 'st': cuts[0][1]})                                   # alone on the stage, large
+    elif ic and all(e['t'] == 'dots' for e in has): els.insert(els.index(has[0]), {'t': 'icon', 'name': ic, 'size': 380, 'st': cuts[0][1]})
+    elif ic: els.insert(0, {'t': 'icon', 'name': ic, 'size': 230, 'small': True, 'st': cuts[0][1]})              # beside numbers and bars: small, above the title
+    stage = [e for e in els if (e['t'] in STAGE_T and not e.get('small')) or any(e is m_ for m_ in moved)]; left = [e for e in els if not any(e is s_ for s_ in stage)]
     LW = 880 if stage else 1500; SW = 720; items = []
     for pane, group, x0, mw, gap in (('left', left, 110, LW, 26), ('stage', stage, 1090, SW, 34)):
         sp = [sprite(e, mw, 1.0, big_title=not stage) for e in group]; hsum = sum(s.height for s in sp) + gap * max(0, len(sp) - 1)
@@ -224,7 +313,7 @@ def blob(rad, col, a):
 B1, B2 = blob(560, ACCD, 70), blob(460, (60, 90, 120), 60)
 f_cap, f_lab = serif(46), mono(22)
 CHIP = sprite({'t': 'chips', 'items': [['AI-NARRATED  ·  NOT CHECKED BY A PERSON', 'coral']]}, 700); CHIP = CHIP.crop(CHIP.getbbox())
-DUR = {'big': 0.8, 'dots': 0.8, 'curve': 1.4, 'icon': 1.5}
+DUR = {'big': 0.8, 'dots': 0.8, 'curve': 1.4, 'icon': 1.5}; ICS = {'i': -1, 'c': {}}; LOOP = 3.6; NST = 108
 def put(fr, sp, x, y, a):
     if a <= 0.004: return
     if a >= 0.996: fr.paste(sp, (int(x), int(y)), sp)
@@ -242,11 +331,16 @@ def frame(t):
             pr = [0.0 if r is None or tau < r else clamp((tau - r) / 0.7) for r in it['rows']]
             sp = it['final'] if all(v >= 1 for v in pr) else sprite(el, it['mw'], pr)
         elif el['t'] in DUR and (tau - it['r2']) < DUR[el['t']]: sp = sprite(el, it['mw'], clamp((tau - it['r2']) / DUR[el['t']]))
+        elif el['t'] == 'icon':                                                   # after it has drawn itself, the drawing keeps moving in a loop
+            if ICS['i'] != i: ICS['i'] = i; ICS['c'] = {}
+            k_ = int((tau - it['r2'] - DUR['icon']) / LOOP * NST) % NST; key = (id(el), k_)
+            if key not in ICS['c']: ICS['c'][key] = icon_sprite(el, 1.0, k_ / NST)
+            sp = ICS['c'][key]
         else: sp = it['final']
         later = [o['r2'] for o in P['items'] if o['r'] is not None and o['r2'] > it['r2'] + 0.3 and o['r2'] <= tau and o['pane'] == 'left']
-        dim = 1 - 0.5 * ease((tau - max(later)) / 0.4) if (later and it['pane'] == 'left' and el['t'] != 'title') else 1.0
+        dim = 1 - 0.5 * ease((tau - max(later)) / 0.4) if (later and it['pane'] == 'left' and el['t'] not in ('title', 'icon')) else 1.0
         dx = (1 - e) * 46 if it['r'] == 0 else 0; dy = 0 if it['r'] == 0 else (1 - e) * 24
-        if el['t'] == 'icon': dy += 7 * math.sin(t * 0.9 + it['x'] * 0.01); it_x = it['x'] + (it['mw'] - sp.width) // 2
+        if el['t'] == 'icon': dy += (2 if el.get('small') else 6) * math.sin(t * 0.9 + it['x'] * 0.01); it_x = it['x'] + (0 if it['pane'] == 'left' else (it['mw'] - sp.width) // 2)
         else: it_x = it['x']
         put(fr, sp, it_x + dx - 40 * (1 - out), it['y'] + dy, e * dim * out)
     lab = P['sc']['label']; la = ease(tau / 0.4) * out; x = 110
@@ -294,9 +388,10 @@ subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', O + 'silent2.mp4', '
 os.replace(O + name + '.tmp.mp4', O + name + '.mp4')
 th = BASE.copy(); th.paste(B1, (1380 - 560, 300 - 560), B1); th.paste(B2, (360 - 460, 840 - 460), B2); dth = ImageDraw.Draw(th)
 q_ = next((e['text'] for e in scenes[0]['screen'] if e['t'] == 'title'), name); fz = 132
-while len(wrap(q_, serif(fz), 1120 if ICON_LIST else 1640)) > 4 and fz > 70: fz -= 8
-for k_, l_ in enumerate(wrap(q_, serif(fz), 1120 if ICON_LIST else 1640)): dth.text((110, 540 - fz * 1.12 * len(wrap(q_, serif(fz), 1120 if ICON_LIST else 1640)) / 2 + k_ * fz * 1.12), l_, font=serif(fz), fill=WHITE)
+while len(wrap(q_, serif(fz), 1120 if (ICON_LIST or scenes[0].get('icon')) else 1640)) > 4 and fz > 70: fz -= 8
+for k_, l_ in enumerate(wrap(q_, serif(fz), 1120 if (ICON_LIST or scenes[0].get('icon')) else 1640)): dth.text((110, 540 - fz * 1.12 * len(wrap(q_, serif(fz), 1120 if (ICON_LIST or scenes[0].get('icon')) else 1640)) / 2 + k_ * fz * 1.12), l_, font=serif(fz), fill=WHITE)
 spaced(dth, (110, 92), 'RESEARCH LOG', mono(30), ACC, 5); dth.rectangle([0, 0, W, 8], fill=ACC)
-if ICON_LIST: ic = icon_sprite({'name': ICON_LIST[0], 'size': 560}, 1.0); th.paste(ic, (1290, 260), ic)
+TH_ = scenes[0].get('icon') or (ICON_LIST[0] if ICON_LIST else None)
+if TH_: ic = icon_sprite({'name': TH_, 'size': 560}, 1.0, 0.3); th.paste(ic, (1290, 260), ic)
 th.resize((1280, 720), Image.LANCZOS).save(O + name + '.thumb.jpg', quality=90)
 print('built', name, '%.1fs' % TOTAL)

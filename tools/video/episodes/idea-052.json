@@ -36,7 +36,8 @@
    "moon",
    "eye",
    "chart"
-  ]
+  ],
+  "icon": "moon"
  },
  {
   "id": "s2",
@@ -84,7 +85,8 @@
     "size": 50,
     "font": "serif"
    }
-  ]
+  ],
+  "icon": "eye"
  },
  {
   "id": "s3",
@@ -123,7 +125,8 @@
     "col": "white",
     "size": 160
    }
-  ]
+  ],
+  "icon": "people"
  },
  {
   "id": "s4",
@@ -171,7 +174,8 @@
     "size": 44,
     "font": "body"
    }
-  ]
+  ],
+  "icon": "hit"
  },
  {
   "id": "s5",
@@ -224,7 +228,8 @@
     "size": 48,
     "font": "serif"
    }
-  ]
+  ],
+  "icon": "satellite"
  },
  {
   "id": "s6",
@@ -266,6 +271,7 @@
     "text": "IDEA 52 OF 73, FROM A 72-HOUR IDEA SPRINT",
     "st": 0
    }
-  ]
+  ],
+  "icon": "ledger"
  }
 ]

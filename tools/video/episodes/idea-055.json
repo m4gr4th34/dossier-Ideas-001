@@ -67,7 +67,8 @@
    "ledger",
    "chess",
    "magnifier"
-  ]
+  ],
+  "icon": "ledger"
  },
  {
   "id": "s2",
@@ -117,7 +118,8 @@
     "size": 50,
     "st": 1
    }
-  ]
+  ],
+  "icon": "chess"
  },
  {
   "id": "s3",
@@ -170,7 +172,8 @@
     "size": 46,
     "st": 1
    }
-  ]
+  ],
+  "icon": "gears"
  },
  {
   "id": "s4",
@@ -243,7 +246,8 @@
     "text": "4 OF 4 PREDICTIONS MET",
     "st": 2
    }
-  ]
+  ],
+  "icon": "scales"
  },
  {
   "id": "s5",
@@ -284,7 +288,8 @@
     "size": 58,
     "st": 1
    }
-  ]
+  ],
+  "icon": "magnifier"
  },
  {
   "id": "s6",
@@ -330,6 +335,7 @@
     "t": "src",
     "text": "IDEA 55 OF 73, FROM A 72-HOUR IDEA SPRINT | SOURCE: THE ENGINE’S PUBLIC COMMIT LOG AND TEST TABLE"
    }
-  ]
+  ],
+  "icon": "loop"
  }
 ]

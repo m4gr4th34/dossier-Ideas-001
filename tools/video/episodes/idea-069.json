@@ -57,7 +57,8 @@
    "people",
    "sequence",
    "chart"
-  ]
+  ],
+  "icon": "robot"
  },
  {
   "id": "s2",
@@ -116,7 +117,8 @@
     "size": 50,
     "font": "serif"
    }
-  ]
+  ],
+  "icon": "gauge"
  },
  {
   "id": "s3",
@@ -169,7 +171,8 @@
     "text": "321 OF 462  ·  2.75 TIMES THE RECENT MEAN",
     "st": 1
    }
-  ]
+  ],
+  "icon": "chart"
  },
  {
   "id": "s4",
@@ -210,7 +213,8 @@
     "col": "coral",
     "size": 52
    }
-  ]
+  ],
+  "icon": "people"
  },
  {
   "id": "s5",
@@ -260,7 +264,8 @@
     "size": 54,
     "font": "serif"
    }
-  ]
+  ],
+  "icon": "magnifier"
  },
  {
   "id": "s6",
@@ -302,6 +307,7 @@
     "text": "IDEA 69 OF 73, FROM A 72-HOUR IDEA SPRINT",
     "st": 0
    }
-  ]
+  ],
+  "icon": "scales"
  }
 ]

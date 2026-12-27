@@ -33,5 +33,19 @@ transcripts; it cannot hear, and it sees motion only as stills. A person's eye a
 23. A label that introduces a bar group or a chart now sits on the stage with it, not on the left.
 24. The last scene ends with a bright line pointing to the full write-up in the description.
 
-Known rough edges: the drawings are generic symbols, not yet pictures of the exact thing discussed in each scene; a stage that
-holds only a row of dots looks small; motion and sound are still judged only on sampled frames by the maker.
+## 26 December 2026, late evening: a moving drawing in every scene
+
+25. Every drawing now moves in a loop after it has drawn itself: electrons orbit, scales tip, the hourglass runs, gears turn, a value slips outside its error bar, qubit arrows flip in pairs.
+26. Thirteen more drawings (28 in all): hit, miss, gears, loop, checklist, database, note, dice, gauge, robot, satellite, shield, fork.
+27. Every scene names its own drawing (`"icon": "name"` on the scene), chosen for what that scene says. A scene with numbers or bars shows it small above the title; a scene without shows it large on the stage.
+28. The thumbnail uses the first scene's drawing.
+
+Why drawings are chosen per scene and not for decoration: a 2020 meta-analysis of 58 studies (Sundararajan and Adesope, Educational
+Psychology Review) reports that interesting but irrelevant additions lower learning, while a 2018 meta-analysis of emotional design
+(Brom and colleagues, Educational Research Review, doi:10.1016/j.edurev.2018.09.004) reports gains when the relevant graphics
+themselves are made appealing, and a 2016 meta-analysis (Berney and Betrancourt, Computers and Education,
+doi:10.1016/j.compedu.2016.06.005) reports a small gain for animation over stills, larger with spoken commentary. Read as abstracts
+and search excerpts only.
+
+Known rough edges: several drawings are still symbols for a scene's role (a magnifier for "how sure") and not a picture of its
+exact content; motion and sound are judged only on sampled frames by the maker.

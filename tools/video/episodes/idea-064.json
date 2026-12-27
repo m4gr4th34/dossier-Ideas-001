@@ -47,7 +47,8 @@
    "document",
    "people",
    "bulb"
-  ]
+  ],
+  "icon": "document"
  },
  {
   "id": "s2",
@@ -98,7 +99,8 @@
     "size": 50,
     "font": "serif"
    }
-  ]
+  ],
+  "icon": "people"
  },
  {
   "id": "s3",
@@ -131,7 +133,8 @@
     "col": "coral",
     "size": 200
    }
-  ]
+  ],
+  "icon": "gauge"
  },
  {
   "id": "s4",
@@ -188,7 +191,8 @@
     "text": "1 OF 3 PREDICTIONS MET",
     "st": 2
    }
-  ]
+  ],
+  "icon": "eye"
  },
  {
   "id": "s5",
@@ -226,7 +230,8 @@
     "size": 58,
     "font": "serif"
    }
-  ]
+  ],
+  "icon": "magnifier"
  },
  {
   "id": "s6",
@@ -276,6 +281,7 @@
     "text": "IDEA 64 OF 73, FROM A 72-HOUR IDEA SPRINT",
     "st": 0
    }
-  ]
+  ],
+  "icon": "checklist"
  }
 ]
