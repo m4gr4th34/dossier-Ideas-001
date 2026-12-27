@@ -1,0 +1,103 @@
+[
+ {
+  "id": "s1",
+  "label": "FACT ONE",
+  "look": "particles",
+  "theme": "amber",
+  "viz": {
+   "kind": "wave"
+  },
+  "parts": [
+   [
+    "Three facts about how an AI data centre pulls power.",
+    0
+   ],
+   [
+    "One. It is not a steady hum. Under AI workloads the demand swings up and down in large, regular cycles.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "How an AI data centre pulls power",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "bar",
+    "text": "Not a steady hum: large, regular swings.",
+    "st": 1,
+    "col": "teal",
+    "size": 48
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "label": "FACT TWO",
+  "viz": {
+   "kind": "wave",
+   "ideal": true
+  },
+  "parts": [
+   [
+    "Two. The equipment between the grid and the chips has to ride those swings. Engineers have been testing it with tidy, made-up signals, and those are too ideal.",
+    0
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Tests have used tidy, made-up signals",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "bar",
+    "text": "Too ideal to show how the hardware copes.",
+    "st": 0,
+    "col": "coral",
+    "size": 48
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "label": "FACT THREE",
+  "viz": {
+   "kind": "wave",
+   "stack": true
+  },
+  "parts": [
+   [
+    "Three. A new preprint builds its test signals from measured chip power. It cuts real cycles into plateaus and transitions, then stretches and stacks them to stand in for a whole facility.",
+    0
+   ],
+   [
+    "It is a method paper. The abstract I read gives no numbers.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "A new method starts from measured power",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "bar",
+    "text": "Real cycles, cut into pieces, rescaled and stacked.",
+    "st": 0,
+    "col": "teal",
+    "size": 48
+   },
+   {
+    "t": "src",
+    "text": "ARXIV 2612.34974  ·  POSTED 21 DEC 2026  ·  READ: ABSTRACT ONLY  ·  THE AUTHORS' CLAIMS",
+    "st": 1
+   }
+  ]
+ }
+]

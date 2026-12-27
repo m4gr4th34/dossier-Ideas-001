@@ -176,6 +176,22 @@ class Viz:
         x = np.where(edge, ex, lx); y = np.where(edge, ey, ly); an = j * (6.2832 / 6) + 0.2 * t; P[a, 0] = 0.8 * np.sin(an) + x * np.cos(an); P[a, 1] = y + 0.06 * np.sin(j * 2.0); P[a, 2] = 0.55 - 0.8 * np.cos(an) + x * np.sin(an)
         C[a] = np.where(marked[:, None], s.CORAL * 3.0, np.where(edge[:, None], np.array([0.8, 0.9, 1.0], 'float32') * 0.9, s.acc * 1.5)); S[a] = np.where(marked, 1.5, 1.1)
         return P, C, S, 0.0, 0.1
+    def k_wave(s, cfg, u, tau, t):
+        """Power drawn over time, as a ribbon of grains scrolling past a 'now' line, above a row of racks that glow with the present level. 'ideal' makes a tidy square wave; 'stack' sums racks that are out of step."""
+        n, r, g, P, C, S = s.base(); ideal = cfg.get('ideal', False); stack = cfg.get('stack', False)
+        def level(ph):
+            f = ph % 1.0; base = np.where(f < 0.08, f / 0.08, np.where(f < 0.5, 1.0, np.where(f < 0.58, 1 - (f - 0.5) / 0.08, 0.0)))
+            if ideal: return np.where(f < 0.5, 1.0, 0.0) * np.ones_like(ph)
+            cyc = np.floor(ph); hi = 0.82 + 0.18 * np.sin(cyc * 12.9898) ** 2; lo = 0.06 + 0.08 * np.sin(cyc * 4.1) ** 2
+            return lo + (hi - lo) * base + 0.035 * np.sin(ph * 251.0) * base
+        a = slice(0, 20000); x = r[a, 0] * 2.1 - 1.05; ph = x * 1.5 - 0.22 * t
+        L = (level(ph) + level(ph * 1.0 + 0.31) + level(ph + 0.63)) / 3 if stack else level(ph)
+        fill = r[a, 1] < 0.3; y = -0.3 + 0.85 * L * np.where(fill, r[a, 2], 1.0) + g[a, 1] * (0.004 if ideal else 0.014) * ~fill
+        P[a, 0] = x; P[a, 1] = y; P[a, 2] = g[a, 0] * 0.03; C[a] = s.acc[None, :] * np.where(fill, 0.28, 1.5 + 0.8 * L)[:, None]; S[a] = np.where(fill, 0.9, 1.15)
+        now = -0.22 * t; a = slice(20000, 26000); k = np.arange(6000) // 500; lk = (level(np.full(6000, now) + (k * 0.31 if stack else 0)))
+        P[a, 0] = -0.88 + 0.16 * k + (r[a, 0] - 0.5) * 0.07; P[a, 1] = -0.9 + r[a, 1] * 0.3; P[a, 2] = (r[a, 2] - 0.5) * 0.07; C[a] = s.WARM[None, :] * (0.25 + 2.0 * lk)[:, None]; S[a] = 1.1
+        a = slice(26000, n); P[a, 0] = g[a, 0] * 0.004; P[a, 1] = -0.5 + r[a, 0] * 1.2; C[a] = np.array([0.9, 0.95, 1.0], 'float32') * 0.7; S[a] = 0.9
+        return P, C, S, 0.12 * math.sin(0.3 * t), 0.05
     def state(s, i, tau, t):
         cfg = s.cfgs[i]; u = tau / s.durs[i]; NB, NS, NT, NG = s.NB, s.NS, s.NT, s.NG; cx, cy = cfg['c']; R = cfg['R']; n = NB + NS + NT + NG
         X = np.zeros(n, 'float32'); Y = np.zeros(n, 'float32'); S = np.ones(n, 'float32'); C = np.zeros((n, 3), 'float32'); extra = []

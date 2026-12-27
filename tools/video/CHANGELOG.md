@@ -71,7 +71,12 @@ and search excerpts only.
 42. `"scan": true` sweeps a sheet of light across any scene (used for "how sure").
 43. The picture is large and sits behind the numbers; if the stage is full it goes faint.
 
+## 27 December 2026, morning: first day's episodes in the house look
+
+44. A power-waveform scene (`wave`): demand over time as a ribbon of grains scrolling past a "now" line above a row of racks; `ideal` gives a tidy square wave, `stack` sums racks that are out of step. Made for a paper on data-centre power.
+45. First four episodes made directly in the house look: the daily recap (violet) and three paper recaps (amber). In the agent paper's result scene the share of figures picked out runs from 19 to 86 percent, the paper's reported figures.
+
 Known rough edges: the worlds are stylised (boards, crowds, sheets and the lattice are not maps of real data except where 41 says
 so). The ledger episode's two columns stand partly off the frame. The three chess-engine episodes share one board. A 90-second
-episode is about 15 MB; the connector that uploads to YouTube takes 100 MB at most. Motion and sound are judged only on sampled
+episode is about 15 MB; the connector that uploads to YouTube takes 100 MB at most. On some thumbnails the title runs over the picture. Motion and sound are judged only on sampled
 frames and measured levels by the maker.

@@ -1,0 +1,159 @@
+[
+ {
+  "id": "s1",
+  "label": "GUESS FIRST",
+  "look": "particles",
+  "theme": "amber",
+  "viz": {
+   "kind": "pages",
+   "mark": [
+    0.0,
+    0.3
+   ],
+   "at": [
+    0.35,
+    0.75
+   ]
+  },
+  "parts": [
+   [
+    "An AI agent that runs experiments works from a manual: prompts, skills and code written by people.",
+    0
+   ],
+   [
+    "A new preprint lets the agent edit that manual itself, keeping an edit only when separate runs confirm it helps.",
+    1
+   ],
+   [
+    "Guess first: on a set of science tasks, one model solved nineteen percent. After editing its own manual, how many?",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "What if an AI agent rewrote its own manual?",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "bar",
+    "text": "An edit stays only if separate runs confirm the gain.",
+    "st": 1,
+    "col": "teal",
+    "size": 48
+   },
+   {
+    "t": "rule",
+    "st": 2
+   },
+   {
+    "t": "tag",
+    "text": "GUESS FIRST",
+    "st": 2,
+    "col": "coral"
+   },
+   {
+    "t": "para",
+    "text": "It solved 19 percent of the tasks. After the edits?",
+    "st": 2,
+    "col": "coral",
+    "size": 50,
+    "font": "serif"
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "label": "THE REPORT",
+  "viz": {
+   "kind": "crowd",
+   "new": [
+    0.19,
+    0.86
+   ],
+   "at": [
+    0.1,
+    0.45
+   ]
+  },
+  "parts": [
+   [
+    "They report eighty-six percent.",
+    0
+   ],
+   [
+    "A plainer version of the same editing, given just as many steps, did clearly worse. And they say it runs at a fraction of the cost of the largest models.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "They report 86 percent",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "big",
+    "text": "86%",
+    "cap": [
+     "OF TASKS SOLVED, UP FROM 19%",
+     "ONE MODEL, THE AUTHORS' BENCHMARK"
+    ],
+    "st": 0,
+    "col": "white",
+    "size": 170
+   },
+   {
+    "t": "bar",
+    "text": "A plainer editing loop with equal steps did worse.",
+    "st": 1,
+    "col": "teal",
+    "size": 48
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "label": "WHY CARE",
+  "viz": {
+   "kind": "pages",
+   "mark": [
+    0.3,
+    0.3
+   ],
+   "scan": true
+  },
+  "parts": [
+   [
+    "Why care? The manual has been the part people tune by hand. If agents can tune it, they get better by doing the science, not by waiting for a bigger model.",
+    0
+   ],
+   [
+    "The catch: it is the authors' own benchmark, and I read only the abstract.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Better by doing the work",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "bar",
+    "text": "Not by waiting for a bigger model.",
+    "st": 0,
+    "col": "teal",
+    "size": 52
+   },
+   {
+    "t": "src",
+    "text": "ARXIV 2612.33746  ·  POSTED 20 DEC 2026  ·  READ: ABSTRACT ONLY  ·  THE AUTHORS' CLAIMS",
+    "st": 1
+   }
+  ]
+ }
+]

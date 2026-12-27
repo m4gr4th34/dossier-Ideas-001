@@ -1,0 +1,111 @@
+[
+ {
+  "id": "s1",
+  "label": "THE MYTH",
+  "look": "particles",
+  "theme": "amber",
+  "viz": {
+   "kind": "lattice",
+   "rain": true
+  },
+  "parts": [
+   [
+    "Here is a common belief about quantum computers: to catch errors, check the qubits as often as you can.",
+    0
+   ],
+   [
+    "But each check takes time. And while one qubit is being measured, its neighbours sit idle and pick up errors of their own.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Myth: check the qubits as often as you can",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "bar",
+    "text": "While one qubit is measured, its neighbours wait, and decay.",
+    "st": 1,
+    "col": "coral",
+    "size": 48
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "label": "THE TEST",
+  "viz": {
+   "kind": "lattice"
+  },
+  "parts": [
+   [
+    "A new preprint keeps the error-catching steps but skips the measurements in the middle, and reads everything once at the end.",
+    0
+   ],
+   [
+    "On a real superconducting chip, they report a logical error rate of about one in a hundred thousand.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Skip the checks in the middle",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "big",
+    "text": "1 in 100,000",
+    "cap": [
+     "LOGICAL ERROR RATE, AS REPORTED",
+     "17 QUBITS, 144 TWO-QUBIT GATES"
+    ],
+    "st": 1,
+    "col": "white",
+    "size": 120
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "label": "THE VERDICT",
+  "viz": {
+   "kind": "lattice",
+   "scan": true
+  },
+  "parts": [
+   [
+    "So: partly a myth. They show that fewer checks win only when measuring is slow enough to do real damage, and so far only for the simplest kind of code.",
+    0
+   ],
+   [
+    "That is the authors' claim, read from the abstract.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Verdict: partly a myth",
+    "st": 0,
+    "size": 76
+   },
+   {
+    "t": "bar",
+    "text": "Fewer checks win only when measuring is slow.",
+    "st": 0,
+    "col": "teal",
+    "size": 52
+   },
+   {
+    "t": "src",
+    "text": "ARXIV 2612.36532  ·  POSTED 22 DEC 2026  ·  READ: ABSTRACT ONLY",
+    "st": 1
+   }
+  ]
+ }
+]
