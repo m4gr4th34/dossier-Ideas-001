@@ -52,6 +52,11 @@
     "col": "teal",
     "size": 50
    }
+  ],
+  "icons": [
+   "people",
+   "sequence",
+   "chart"
   ]
  },
  {

@@ -33,6 +33,11 @@
     "size": 48,
     "font": "body"
    }
+  ],
+  "icons": [
+   "atom",
+   "magnifier",
+   "errorbar"
   ]
  },
  {

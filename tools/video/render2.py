@@ -95,6 +95,7 @@ def sprite(el, maxw, p=1.0, big_title=False):
             else: d.ellipse(box, outline=SOFT, width=2 * Z)
             x += 2 * r + 12 * Z
         spaced(d, (x + 12 * Z, 9 * Z), el['text'], mono(19 * Z), SOFT, 2 * Z); return fin(im)
+    if t == 'icon': return icon_sprite(el, p)
     if t == 'curve':                                             # a chart of real numbers that draws itself from left to right
         hh = el.get('h', 320); im, d = canvas(maxw, hh + 70); x0, y0, x1, y1 = 64 * Z, 12 * Z, (maxw - 150) * Z, hh * Z
         allp = [q for s in el['series'] for q in s['pts']]; xs = [q[0] for q in allp]; ys = [q[1] for q in allp]
@@ -113,8 +114,70 @@ def sprite(el, maxw, p=1.0, big_title=False):
         return fin(im)
     raise ValueError(t)
 
+
+# ---- drawings: each is a list of strokes on a 100 by 100 grid ('a' accent stroke, 's' soft stroke, 'd' dot, 't' text) ----
+def _c(cx, cy, r, a0=0, a1=360, n=48): return [(cx + r * math.cos(math.radians(a0 + (a1 - a0) * k / n)), cy + r * math.sin(math.radians(a0 + (a1 - a0) * k / n))) for k in range(n + 1)]
+def _e(cx, cy, rx, ry, rot, n=64):
+    c, s_ = math.cos(math.radians(rot)), math.sin(math.radians(rot)); out = []
+    for k in range(n + 1):
+        a = 2 * math.pi * k / n; x = rx * math.cos(a); y = ry * math.sin(a); out.append((cx + x * c - y * s_, cy + x * s_ + y * c))
+    return out
+def _r(x0, y0, x1, y1): return [(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)]
+def _spark(x, y, r): return [('s', [(x - r, y), (x + r, y)]), ('s', [(x, y - r), (x, y + r)])]
+ICONS = {
+ 'chess': lambda: [('a', _c(50, 24, 12)), ('a', [(36, 41), (64, 41)]), ('a', [(42, 42), (40, 58), (33, 78)]), ('a', [(58, 42), (60, 58), (67, 78)]), ('a', _r(27, 78, 73, 88)),
+                   ('s', [(14, 94), (86, 94)]), ('s', _r(10, 60, 20, 70)), ('s', _r(80, 60, 90, 70))],
+ 'atom': lambda: [('a', _e(50, 50, 42, 15, 0)), ('a', _e(50, 50, 42, 15, 60)), ('a', _e(50, 50, 42, 15, 120)), ('d', (50, 50, 6)), ('d', (92, 50, 3.2)), ('d', (29, 13.6, 3.2)), ('d', (29, 86.4, 3.2))],
+ 'errorbar': lambda: [('s', [(12, 12), (12, 88), (92, 88)]), ('s', [(16, 52), (90, 52)]), ('a', [(30, 48), (30, 76)]), ('a', [(25, 48), (35, 48)]), ('a', [(25, 76), (35, 76)]),
+                      ('a', [(52, 22), (52, 46)]), ('a', [(47, 22), (57, 22)]), ('a', [(47, 46), (57, 46)]), ('a', [(74, 34), (74, 64)]), ('a', [(69, 34), (79, 34)]), ('a', [(69, 64), (79, 64)]),
+                      ('d', (30, 62, 4)), ('d', (52, 34, 4)), ('d', (74, 49, 4))],
+ 'moon': lambda: [('a', _c(46, 52, 30, 43.2, 316.8)), ('a', _c(60, 52, 22, 249.1, 110.9, 40))] + _spark(80, 20, 5) + _spark(90, 46, 3.5) + _spark(72, 78, 4) + [('d', (86, 70, 1.6)), ('d', (68, 12, 1.6))],
+ 'sequence': lambda: [x for k in range(5) for x in [('a' if k < 4 else 's', _r(4 + 19 * k, 38, 20 + 19 * k, 58))]] + [('t', (12 + 19 * k, 48, v, 9, 's')) for k, v in enumerate(['1', '1', '2', '3'])] + [('t', (88, 48, '?', 10, 'a')),
+                      ('s', [(12, 66), (12, 74), (88, 74), (88, 66)]), ('s', [(84, 70), (88, 66), (92, 70)])],
+ 'people': lambda: [x for cx, cy in ((24, 40), (50, 30), (76, 40)) for x in [('a', _c(cx, cy, 8)), ('a', [(cx - 14, cy + 34)] + _c(cx, cy + 34, 14, 180, 360, 24)[1:-1] + [(cx + 14, cy + 34)])]] + [('s', [(8, 80), (92, 80)])],
+ 'document': lambda: [('a', [(22, 10), (56, 10), (68, 22), (68, 90), (22, 90), (22, 10)]), ('a', [(56, 10), (56, 22), (68, 22)]), ('s', [(30, 32), (60, 32)]), ('s', [(30, 42), (60, 42)]), ('s', [(30, 52), (48, 52)]),
+                      ('a', [(54, 54), (92, 54), (92, 78), (70, 78), (62, 86), (63, 78), (54, 78), (54, 54)]), ('t', (73, 66, '?', 11, 'a'))],
+ 'qubits': lambda: [('s', [(8, 50), (92, 50)])] + [x for k in range(5) for x in [('a', _c(18 + 16 * k, 50, 6)), ('a', [(18 + 16 * k, 38 if k % 2 == 0 else 62), (18 + 16 * k, 30 if k % 2 == 0 else 70)]),
+                    ('a', [(15 + 16 * k, 33 if k % 2 == 0 else 67), (18 + 16 * k, 30 if k % 2 == 0 else 70), (21 + 16 * k, 33 if k % 2 == 0 else 67)])]] + [('s', [(78, 10), (54, 42)]), ('s', [(84, 16), (60, 46)])],
+ 'ledger': lambda: [('a', [(10, 30), (48, 22), (48, 80), (10, 88), (10, 30)]), ('a', [(90, 30), (52, 22), (52, 80), (90, 88), (90, 30)]), ('s', [(50, 20), (50, 84)]),
+                    ('s', [(18, 42), (40, 38)]), ('s', [(18, 54), (40, 50)]), ('s', [(18, 66), (40, 62)]), ('s', [(60, 38), (82, 42)]), ('s', [(60, 50), (82, 54)]), ('s', [(60, 62), (82, 66)]),
+                    ('a', [(72, 74), (76, 78), (84, 68)])],
+ 'bulb': lambda: [('a', _c(50, 40, 24, 130, 410, 56)), ('a', [(34.6, 58.4), (40, 68), (60, 68), (65.4, 58.4)]), ('a', [(41, 75), (59, 75)]), ('a', [(44, 82), (56, 82)]),
+                  ('s', [(50, 4), (50, 10)]), ('s', [(18, 40), (12, 40)]), ('s', [(82, 40), (88, 40)]), ('s', [(27, 17), (23, 13)]), ('s', [(73, 17), (77, 13)]), ('s', [(44, 48), (50, 40), (56, 48)])],
+ 'hourglass': lambda: [('a', [(24, 10), (76, 10)]), ('a', [(24, 90), (76, 90)]), ('a', [(30, 10), (30, 22), (50, 50), (70, 22), (70, 10)]), ('a', [(30, 90), (30, 78), (50, 50), (70, 78), (70, 90)]),
+                       ('s', [(38, 26), (62, 26)]), ('s', [(50, 52), (50, 70)]), ('s', [(40, 84), (50, 74), (60, 84)])],
+ 'scales': lambda: [('a', [(50, 14), (50, 84)]), ('a', [(34, 84), (66, 84)]), ('a', [(18, 24), (82, 28)]), ('a', [(18, 24), (8, 52)]), ('a', [(18, 24), (28, 52)]), ('a', [(8, 52)] + _c(18, 52, 10, 180, 0, 20)[1:-1] + [(28, 52)]),
+                    ('a', [(82, 28), (72, 56)]), ('a', [(82, 28), (92, 56)]), ('a', [(72, 56)] + _c(82, 56, 10, 180, 0, 20)[1:-1] + [(92, 56)]), ('d', (50, 14, 3))],
+ 'eye': lambda: [('a', [(8, 50)] + _c(50, 78, 50, 236, 304, 30) + [(92, 50)]), ('a', [(92, 50)] + _c(50, 22, 50, 56, 124, 30) + [(8, 50)]), ('a', _c(50, 50, 13)), ('d', (50, 50, 5)),
+                 ('s', [(50, 12), (50, 20)]), ('s', [(24, 20), (28, 27)]), ('s', [(76, 20), (72, 27)])],
+ 'magnifier': lambda: [('a', _c(42, 42, 26)), ('a', [(61, 61), (88, 88)]), ('s', _c(42, 42, 17, 200, 260, 12))],
+ 'chart': lambda: [('s', [(12, 12), (12, 88), (92, 88)]), ('a', [(18, 76), (34, 62), (48, 68), (64, 40), (84, 22)]), ('a', [(74, 22), (84, 22), (84, 32)])],
+}
+def icon_sprite(el, p):
+    size = el.get('size', 520); k = size * Z / 100; im, d = canvas(size, size); items = ICONS[el['name']]()
+    strokes = [it for it in items if it[0] in 'as']; lens = [sum(math.dist(a, b) for a, b in zip(it[1], it[1][1:])) for it in strokes]; goal = ease(p) * sum(lens) if p < 1 else sum(lens) + 1
+    for it, L in zip(strokes, lens):
+        if goal <= 0: break
+        pts = it[1]; col = ACC if it[0] == 'a' else AHEAD; wd = int((2.4 if it[0] == 'a' else 1.7) * k)
+        if goal >= L: cut = pts
+        else:
+            cut = [pts[0]]; left = goal
+            for a, b in zip(pts, pts[1:]):
+                seg = math.dist(a, b)
+                if left >= seg: cut.append(b); left -= seg
+                else: f_ = left / seg if seg else 0; cut.append((a[0] + (b[0] - a[0]) * f_, a[1] + (b[1] - a[1]) * f_)); break
+        goal -= L; q = [(x * k, y * k) for x, y in cut]
+        if len(q) > 1: d.line(q, fill=col, width=wd, joint='curve')
+        for x, y in (q[0], q[-1]): d.ellipse([x - wd / 2, y - wd / 2, x + wd / 2, y + wd / 2], fill=col)
+    a = int(255 * clamp((p - 0.7) / 0.3))
+    for it in items:
+        if it[0] == 'd': x, y, r = it[1]; d.ellipse([(x - r) * k, (y - r) * k, (x + r) * k, (y + r) * k], fill=ACC + (a,))
+        if it[0] == 't': x, y, txt, sz, c_ = it[1]; f = serif(sz * k); w = d.textlength(txt, font=f); d.text((x * k - w / 2, y * k - sz * k * 0.62), txt, font=f, fill=(ACC if c_ == 'a' else SOFT) + (a,))
+    return fin(im)
+
 # ---- timeline: scene lengths, when each picture state starts, where every element sits ----
-LEFT_T = ('title', 'tag', 'chips', 'bar', 'src'); STAGE_T = ('big', 'bars', 'dots', 'curve')
+LEFT_T = ('title', 'tag', 'chips', 'bar', 'src'); STAGE_T = ('big', 'bars', 'dots', 'curve', 'icon')
+ICON_LIST = scenes[0].get('icons', []); icon_n = 0
 plan, t_at = [], 0.0
 for sc in scenes:
     tm = T[sc['id']]; D = round((LEAD + tm['duration'] + TAIL) * FPS) / FPS; cuts = []
@@ -126,7 +189,12 @@ for sc in scenes:
             if s >= st: return c0
         return None
     els = [e for e in sc['screen'] if e['t'] in LEFT_T + STAGE_T or (e['t'] == 'para' and (e.get('keep') or e.get('font') == 'serif'))]
-    stage = [e for e in els if e['t'] in STAGE_T]; left = [e for e in els if e not in stage]
+    if sc is scenes[-1]:
+        els.append({'t': 'tag', 'text': 'FULL WRITE-UP: LINK IN THE DESCRIPTION', 'st': cuts[-1][1]})
+    moved = [e for k, e in enumerate(els) if e['t'] == 'tag' and k + 1 < len(els) and els[k + 1]['t'] in ('bars', 'curve')]
+    if ICON_LIST and not any(e['t'] in STAGE_T for e in els):
+        els.append({'t': 'icon', 'name': ICON_LIST[icon_n % len(ICON_LIST)], 'st': cuts[0][1]}); icon_n += 1
+    stage = [e for e in els if e['t'] in STAGE_T or any(e is m_ for m_ in moved)]; left = [e for e in els if not any(e is s_ for s_ in stage)]
     LW = 880 if stage else 1500; SW = 720; items = []
     for pane, group, x0, mw, gap in (('left', left, 110, LW, 26), ('stage', stage, 1090, SW, 34)):
         sp = [sprite(e, mw, 1.0, big_title=not stage) for e in group]; hsum = sum(s.height for s in sp) + gap * max(0, len(sp) - 1)
@@ -156,6 +224,7 @@ def blob(rad, col, a):
 B1, B2 = blob(560, ACCD, 70), blob(460, (60, 90, 120), 60)
 f_cap, f_lab = serif(46), mono(22)
 CHIP = sprite({'t': 'chips', 'items': [['AI-NARRATED  ·  NOT CHECKED BY A PERSON', 'coral']]}, 700); CHIP = CHIP.crop(CHIP.getbbox())
+DUR = {'big': 0.8, 'dots': 0.8, 'curve': 1.4, 'icon': 1.5}
 def put(fr, sp, x, y, a):
     if a <= 0.004: return
     if a >= 0.996: fr.paste(sp, (int(x), int(y)), sp)
@@ -172,13 +241,14 @@ def frame(t):
         if el['t'] == 'bars':
             pr = [0.0 if r is None or tau < r else clamp((tau - r) / 0.7) for r in it['rows']]
             sp = it['final'] if all(v >= 1 for v in pr) else sprite(el, it['mw'], pr)
-        elif p < 1 and el['t'] in ('big', 'dots', 'curve'): sp = sprite(el, it['mw'], clamp((tau - it['r2']) / (1.4 if el['t'] == 'curve' else 0.8)))
+        elif el['t'] in DUR and (tau - it['r2']) < DUR[el['t']]: sp = sprite(el, it['mw'], clamp((tau - it['r2']) / DUR[el['t']]))
         else: sp = it['final']
-        if el['t'] == 'curve' and (tau - it['r2']) < 1.4: sp = sprite(el, it['mw'], clamp((tau - it['r2']) / 1.4))
         later = [o['r2'] for o in P['items'] if o['r'] is not None and o['r2'] > it['r2'] + 0.3 and o['r2'] <= tau and o['pane'] == 'left']
         dim = 1 - 0.5 * ease((tau - max(later)) / 0.4) if (later and it['pane'] == 'left' and el['t'] != 'title') else 1.0
         dx = (1 - e) * 46 if it['r'] == 0 else 0; dy = 0 if it['r'] == 0 else (1 - e) * 24
-        put(fr, sp, it['x'] + dx - 40 * (1 - out), it['y'] + dy, e * dim * out)
+        if el['t'] == 'icon': dy += 7 * math.sin(t * 0.9 + it['x'] * 0.01); it_x = it['x'] + (it['mw'] - sp.width) // 2
+        else: it_x = it['x']
+        put(fr, sp, it_x + dx - 40 * (1 - out), it['y'] + dy, e * dim * out)
     lab = P['sc']['label']; la = ease(tau / 0.4) * out; x = 110
     for ch in lab: d.text((x, 92), ch, font=f_lab, fill=tuple(int(b + (c - b) * la) for c, b in zip(ACC, INK1))); x += d.textlength(ch, font=f_lab) + 3
     d.rectangle([0, 0, int(W * t / TOTAL), 5], fill=ACC)
@@ -222,5 +292,11 @@ sf.write(O + 'mix.wav', np.clip(mix, -0.98, 0.98), sr)             # the voice a
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', O + 'silent2.mp4', '-i', O + 'mix.wav', '-map', '0:v', '-map', '1:a',
                 '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', O + name + '.tmp.mp4'], check=True)
 os.replace(O + name + '.tmp.mp4', O + name + '.mp4')
-P = plan[0]; frame(P['t0'] + P['D'] - 0.6).resize((1280, 720), Image.LANCZOS).save(O + name + '.thumb.jpg', quality=90)
+th = BASE.copy(); th.paste(B1, (1380 - 560, 300 - 560), B1); th.paste(B2, (360 - 460, 840 - 460), B2); dth = ImageDraw.Draw(th)
+q_ = next((e['text'] for e in scenes[0]['screen'] if e['t'] == 'title'), name); fz = 132
+while len(wrap(q_, serif(fz), 1120 if ICON_LIST else 1640)) > 4 and fz > 70: fz -= 8
+for k_, l_ in enumerate(wrap(q_, serif(fz), 1120 if ICON_LIST else 1640)): dth.text((110, 540 - fz * 1.12 * len(wrap(q_, serif(fz), 1120 if ICON_LIST else 1640)) / 2 + k_ * fz * 1.12), l_, font=serif(fz), fill=WHITE)
+spaced(dth, (110, 92), 'RESEARCH LOG', mono(30), ACC, 5); dth.rectangle([0, 0, W, 8], fill=ACC)
+if ICON_LIST: ic = icon_sprite({'name': ICON_LIST[0], 'size': 560}, 1.0); th.paste(ic, (1290, 260), ic)
+th.resize((1280, 720), Image.LANCZOS).save(O + name + '.thumb.jpg', quality=90)
 print('built', name, '%.1fs' % TOTAL)

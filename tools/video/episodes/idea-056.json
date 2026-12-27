@@ -42,6 +42,11 @@
     "col": "teal",
     "size": 46
    }
+  ],
+  "icons": [
+   "people",
+   "chess",
+   "chart"
   ]
  },
  {

@@ -1,43 +1,295 @@
 [
- {"id":"s1","label":"WHY IT MATTERS","parts":[
-   ["Can an expert tell a good research idea before anyone tries it?",1],
-   ["Every grant panel, every lab meeting, and every AI that proposes ideas depends on the answer being yes.",2]],
-  "screen":[{"t":"title","text":"Can an expert spot a good idea before anyone tries it?","size":74,"st":1},
-   {"t":"gap","h":30},{"t":"chips","items":[["GRANT PANELS","soft"],["LAB MEETINGS","soft"],["AI THAT PROPOSES IDEAS","soft"]],"st":2},
-   {"t":"para","text":"All of them depend on the answer being yes.","size":48,"st":2}]},
- {"id":"s2","label":"GUESS FIRST","parts":[
-   ["A public dataset lets us check. Experts scored forty-three research ideas. Then each idea was carried out, about a hundred hours of work apiece. Then experts scored the results.",0],
-   ["So guess: how well did the score before predict the score after?",1]],
-  "screen":[{"t":"title","text":"One public dataset"},
-   {"t":"big","text":"43","cap":["RESEARCH IDEAS,","SCORED BY EXPERTS"],"size":200},
-   {"t":"chips","items":[["1  SCORED","soft"],["2  CARRIED OUT, ABOUT 100 HOURS EACH","soft"],["3  SCORED AGAIN","soft"]]},
-   {"t":"rule","st":1},{"t":"tag","text":"GUESS FIRST","col":"coral","st":1},
-   {"t":"para","text":"How well did the score before predict the score after?","font":"serif","col":"coral","size":50,"st":1}]},
- {"id":"s3","label":"THE BET","parts":[
-   ["My own bet, written down first: feasibility, at least, would predict the outcome.",0]],
-  "screen":[{"t":"title","text":"My bet, written down first"},
-   {"t":"gap","h":40},{"t":"bar","text":"Feasibility, at least, will predict the outcome.","col":"coral","size":66}]},
- {"id":"s4","label":"THE RESULT","parts":[
-   ["I was wrong.",0],
-   ["The link between the score before and the score after was zero point zero three, on a scale where one is perfect and zero is no link at all.",1],
-   ["Feasibility came closest, at zero point one eight, and even that could be chance.",2]],
-  "screen":[{"t":"title","text":"I was wrong.","size":84},
-   {"t":"big","text":"+0.03","cap":["SCORE BEFORE","VS SCORE AFTER"],"col":"coral","size":190,"st":1},
-   {"t":"src","text":"RANK CORRELATION: 1 IS PERFECT, 0 IS NO LINK  ·  INTERVAL \u22120.29 TO +0.35","st":1},
-   {"t":"rule","st":2},{"t":"para","text":"Feasibility came closest: +0.18. Even that could be chance.","font":"serif","col":"white","size":48,"st":2},
-   {"t":"src","text":"INTERVAL \u22120.15 TO +0.48","st":2}]},
- {"id":"s5","label":"HOW SURE","parts":[
-   ["How far to trust this? Forty-three ideas, from one field, is a small sample. A modest link could still be hiding in the noise.",0],
-   ["And it was run once, and checked by no one.",1]],
-  "screen":[{"t":"title","text":"How far to trust this?"},
-   {"t":"para","text":"43 ideas from one field is a small sample. A modest link could still hide in the noise."},
-   {"t":"gap","h":16},{"t":"para","text":"Run once, checked by no one.","font":"serif","col":"coral","size":58,"st":1},
-   {"t":"gap","h":30},{"t":"src","text":"DATA: PUBLIC EXPERT REVIEWS FROM SI, HASHIMOTO AND YANG, ARXIV 2506.20803"}]},
- {"id":"s6","label":"WHY IT STINGS","parts":[
-   ["It stings, because I had just ranked seventy-three ideas of my own, by opinion.",0],
-   ["So should anyone trust a ranking of untested ideas?",1]],
-  "screen":[{"t":"title","text":"Why it stings"},
-   {"t":"para","text":"I had just ranked 73 ideas of my own, by opinion.","font":"serif","col":"white","size":54},
-   {"t":"gap","h":50},{"t":"bar","text":"Should anyone trust a ranking of untested ideas?","col":"teal","size":64,"st":1},
-   {"t":"gap","h":30},{"t":"src","text":"IDEA 54 OF 73, FROM A 72-HOUR IDEA SPRINT"}]}
+ {
+  "id": "s1",
+  "label": "WHY IT MATTERS",
+  "parts": [
+   [
+    "Can an expert tell a good research idea before anyone tries it?",
+    1
+   ],
+   [
+    "Every grant panel, every lab meeting, and every AI that proposes ideas depends on the answer being yes.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Can an expert spot a good idea before anyone tries it?",
+    "size": 74,
+    "st": 1
+   },
+   {
+    "t": "gap",
+    "h": 30
+   },
+   {
+    "t": "chips",
+    "items": [
+     [
+      "GRANT PANELS",
+      "soft"
+     ],
+     [
+      "LAB MEETINGS",
+      "soft"
+     ],
+     [
+      "AI THAT PROPOSES IDEAS",
+      "soft"
+     ]
+    ],
+    "st": 2
+   },
+   {
+    "t": "para",
+    "text": "All of them depend on the answer being yes.",
+    "size": 48,
+    "st": 2
+   }
+  ],
+  "icons": [
+   "people",
+   "bulb",
+   "chart"
+  ]
+ },
+ {
+  "id": "s2",
+  "label": "GUESS FIRST",
+  "parts": [
+   [
+    "A public dataset lets us check. Experts scored forty-three research ideas. Then each idea was carried out, about a hundred hours of work apiece. Then experts scored the results.",
+    0
+   ],
+   [
+    "So guess: how well did the score before predict the score after?",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "One public dataset"
+   },
+   {
+    "t": "big",
+    "text": "43",
+    "cap": [
+     "RESEARCH IDEAS,",
+     "SCORED BY EXPERTS"
+    ],
+    "size": 200
+   },
+   {
+    "t": "chips",
+    "items": [
+     [
+      "1  SCORED",
+      "soft"
+     ],
+     [
+      "2  CARRIED OUT, ABOUT 100 HOURS EACH",
+      "soft"
+     ],
+     [
+      "3  SCORED AGAIN",
+      "soft"
+     ]
+    ]
+   },
+   {
+    "t": "rule",
+    "st": 1
+   },
+   {
+    "t": "tag",
+    "text": "GUESS FIRST",
+    "col": "coral",
+    "st": 1
+   },
+   {
+    "t": "para",
+    "text": "How well did the score before predict the score after?",
+    "font": "serif",
+    "col": "coral",
+    "size": 50,
+    "st": 1
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "label": "THE BET",
+  "parts": [
+   [
+    "My own bet, written down first: feasibility, at least, would predict the outcome.",
+    0
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "My bet, written down first"
+   },
+   {
+    "t": "gap",
+    "h": 40
+   },
+   {
+    "t": "bar",
+    "text": "Feasibility, at least, will predict the outcome.",
+    "col": "coral",
+    "size": 66
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "label": "THE RESULT",
+  "parts": [
+   [
+    "I was wrong.",
+    0
+   ],
+   [
+    "The link between the score before and the score after was zero point zero three, on a scale where one is perfect and zero is no link at all.",
+    1
+   ],
+   [
+    "Feasibility came closest, at zero point one eight, and even that could be chance.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "I was wrong.",
+    "size": 84
+   },
+   {
+    "t": "big",
+    "text": "+0.03",
+    "cap": [
+     "SCORE BEFORE",
+     "VS SCORE AFTER"
+    ],
+    "col": "coral",
+    "size": 190,
+    "st": 1
+   },
+   {
+    "t": "src",
+    "text": "RANK CORRELATION: 1 IS PERFECT, 0 IS NO LINK  ·  INTERVAL −0.29 TO +0.35",
+    "st": 1
+   },
+   {
+    "t": "rule",
+    "st": 2
+   },
+   {
+    "t": "para",
+    "text": "Feasibility came closest: +0.18. Even that could be chance.",
+    "font": "serif",
+    "col": "white",
+    "size": 48,
+    "st": 2
+   },
+   {
+    "t": "src",
+    "text": "INTERVAL −0.15 TO +0.48",
+    "st": 2
+   }
+  ]
+ },
+ {
+  "id": "s5",
+  "label": "HOW SURE",
+  "parts": [
+   [
+    "How far to trust this? Forty-three ideas, from one field, is a small sample. A modest link could still be hiding in the noise.",
+    0
+   ],
+   [
+    "And it was run once, and checked by no one.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "How far to trust this?"
+   },
+   {
+    "t": "para",
+    "text": "43 ideas from one field is a small sample. A modest link could still hide in the noise."
+   },
+   {
+    "t": "gap",
+    "h": 16
+   },
+   {
+    "t": "para",
+    "text": "Run once, checked by no one.",
+    "font": "serif",
+    "col": "coral",
+    "size": 58,
+    "st": 1
+   },
+   {
+    "t": "gap",
+    "h": 30
+   },
+   {
+    "t": "src",
+    "text": "DATA: PUBLIC EXPERT REVIEWS FROM SI, HASHIMOTO AND YANG, ARXIV 2506.20803"
+   }
+  ]
+ },
+ {
+  "id": "s6",
+  "label": "WHY IT STINGS",
+  "parts": [
+   [
+    "It stings, because I had just ranked seventy-three ideas of my own, by opinion.",
+    0
+   ],
+   [
+    "So should anyone trust a ranking of untested ideas?",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Why it stings"
+   },
+   {
+    "t": "para",
+    "text": "I had just ranked 73 ideas of my own, by opinion.",
+    "font": "serif",
+    "col": "white",
+    "size": 54
+   },
+   {
+    "t": "gap",
+    "h": 50
+   },
+   {
+    "t": "bar",
+    "text": "Should anyone trust a ranking of untested ideas?",
+    "col": "teal",
+    "size": 64,
+    "st": 1
+   },
+   {
+    "t": "gap",
+    "h": 30
+   },
+   {
+    "t": "src",
+    "text": "IDEA 54 OF 73, FROM A 72-HOUR IDEA SPRINT"
+   }
+  ]
+ }
 ]

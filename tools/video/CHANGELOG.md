@@ -24,5 +24,14 @@ transcripts; it cannot hear, and it sees motion only as stills. A person's eye a
 17. An accent colour per kind of episode (ideas teal, new papers amber, the day's main episode violet).
 18. The cutter anchors each sentence boundary on the nearest matched word, saves a time for every word, and survives a transcriber crash.
 
-Known rough edges: a scene with two bar groups shows their two labels on the left, away from the bars; a scene whose words were
-all plain paragraphs now shows little besides its title and the captions; thumbnails are a plain frame, not yet designed.
+## 26 December 2026, evening: drawings
+
+19. A library of fifteen line drawings made in code (chess piece, atom, error bars, Moon and stars, number sequence, people, document, qubits, ledger, light bulb, hourglass, scales, eye, magnifier, rising chart). No copied or stock images.
+20. Drawings draw themselves stroke by stroke over about a second and a half, then float gently.
+21. An episode names its drawings once (`"icons": [...]` in its first scene). The first one opens the episode beside the question; the others fill any scene that would otherwise have an empty stage.
+22. Thumbnails are designed: the question in large type, the episode's drawing, the series name. No longer a plain frame.
+23. A label that introduces a bar group or a chart now sits on the stage with it, not on the left.
+24. The last scene ends with a bright line pointing to the full write-up in the description.
+
+Known rough edges: the drawings are generic symbols, not yet pictures of the exact thing discussed in each scene; a stage that
+holds only a row of dots looks small; motion and sound are still judged only on sampled frames by the maker.

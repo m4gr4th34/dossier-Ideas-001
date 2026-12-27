@@ -42,6 +42,11 @@
     "col": "teal",
     "size": 48
    }
+  ],
+  "icons": [
+   "qubits",
+   "atom",
+   "magnifier"
   ]
  },
  {

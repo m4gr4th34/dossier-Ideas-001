@@ -1,50 +1,335 @@
 [
- {"id":"s1","label":"WHY IT MATTERS","parts":[
-   ["How much of a machine's recorded progress is real?",1],
-   ["More and more research now runs as a loop: propose a change, test it, keep it if it passes.",2],
-   ["But a noisy test is easiest to pass on a lucky run. So the record of wins can flatter the loop.",3]],
-  "screen":[{"t":"title","text":"How much recorded progress is real?","size":78,"st":1},
-   {"t":"gap","h":14},{"t":"tag","text":"RESEARCH AS A LOOP","col":"teal","st":2},
-   {"t":"chips","items":[["PROPOSE","soft"],["TEST","soft"],["KEEP IF IT PASSES","soft"]],"st":2},
-   {"t":"gap","h":40},{"t":"bar","text":"A noisy test is easiest to pass on a lucky run. The record of wins can flatter the loop.","col":"teal","size":50,"st":3}]},
- {"id":"s2","label":"GUESS FIRST","parts":[
-   ["One such loop has kept its record in public for thirteen years: an open-source chess engine.",0],
-   ["Add up every improvement it accepted, and you get about twenty-nine hundred rating points. So guess: did the engine really gain that much?",1]],
-  "screen":[{"t":"title","text":"A ledger kept in public"},
-   {"t":"big","text":"13","cap":["YEARS OF ACCEPTED","IMPROVEMENTS"]},
-   {"t":"para","text":"An open-source chess engine."},
-   {"t":"rule","st":1},{"t":"tag","text":"GUESS FIRST","col":"coral","st":1},
-   {"t":"para","text":"The ledger adds up to about 2,900 rating points. Did the engine really gain that much?","font":"serif","col":"coral","size":50,"st":1}]},
- {"id":"s3","label":"THE RUN","parts":[
-   ["I wrote down four predictions, then read more than seven thousand changes.",0],
-   ["And I set the ledger beside the engine's own yardstick: its regular test matches against its last release.",1]],
-  "screen":[{"t":"title","text":"The run"},
-   {"t":"tag","text":"4 PREDICTIONS WRITTEN FIRST","col":"teal"},{"t":"gap","h":10},
-   {"t":"big","text":"7,297","cap":["CHANGES","READ"]},
-   {"t":"rule","st":1},{"t":"tag","text":"THE YARDSTICK","col":"teal","st":1},
-   {"t":"para","text":"The engine\u2019s own regular test matches against its last release.","size":46,"st":1}]},
- {"id":"s4","label":"THE RESULT","parts":[
-   ["No.",0],
-   ["The yardstick measured eight hundred and fifty points. So the ledger claims three point four times what the yardstick saw.",1],
-   ["All four predictions held.",2]],
-  "screen":[{"t":"title","text":"No.","size":96},
-   {"t":"tag","text":"RATING POINTS GAINED","col":"soft","st":1},
-   {"t":"bars","rows":[["THE LEDGER SAYS",2907,"coral","2,907"],["THE YARDSTICK MEASURED",850,"teal","850"]],"st":1},
-   {"t":"para","text":"The ledger claims 3.4 times what was measured.","font":"serif","col":"white","size":48,"st":1},
-   {"t":"src","text":"INTERVAL 2.8 TO 4.2","st":1},{"t":"gap","h":10},
-   {"t":"dots","met":4,"of":4,"text":"4 OF 4 PREDICTIONS MET","st":2}]},
- {"id":"s5","label":"HOW SURE","parts":[
-   ["How far to trust this? My first run counted some changes twice. I fixed it, and published both runs.",0],
-   ["Part of the gap may also come from the two kinds of test using different conditions. And no person has checked it.",1]],
-  "screen":[{"t":"title","text":"How far to trust this?"},
-   {"t":"para","text":"The first run counted some changes twice. Fixed, and both runs are published."},
-   {"t":"para","text":"Part of the gap may come from the two kinds of test using different conditions.","st":1},
-   {"t":"gap","h":16},{"t":"para","text":"No person has checked it.","font":"serif","col":"coral","size":58,"st":1}]},
- {"id":"s6","label":"WHAT IT MEANS","parts":[
-   ["Still, this was a careful loop, run by people, and its ledger claimed more than three times the real gain.",0],
-   ["So would you trust an AI's own count of its wins?",1]],
-  "screen":[{"t":"title","text":"A careful loop, run by people"},
-   {"t":"para","text":"Its ledger still claimed more than three times the measured gain.","font":"serif","col":"white","size":54},
-   {"t":"gap","h":60},{"t":"bar","text":"Would you trust an AI\u2019s own count of its wins?","col":"teal","size":68,"st":1},
-   {"t":"gap","h":30},{"t":"src","text":"IDEA 55 OF 73, FROM A 72-HOUR IDEA SPRINT | SOURCE: THE ENGINE\u2019S PUBLIC COMMIT LOG AND TEST TABLE"}]}
+ {
+  "id": "s1",
+  "label": "WHY IT MATTERS",
+  "parts": [
+   [
+    "How much of a machine's recorded progress is real?",
+    1
+   ],
+   [
+    "More and more research now runs as a loop: propose a change, test it, keep it if it passes.",
+    2
+   ],
+   [
+    "But a noisy test is easiest to pass on a lucky run. So the record of wins can flatter the loop.",
+    3
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "How much recorded progress is real?",
+    "size": 78,
+    "st": 1
+   },
+   {
+    "t": "gap",
+    "h": 14
+   },
+   {
+    "t": "tag",
+    "text": "RESEARCH AS A LOOP",
+    "col": "teal",
+    "st": 2
+   },
+   {
+    "t": "chips",
+    "items": [
+     [
+      "PROPOSE",
+      "soft"
+     ],
+     [
+      "TEST",
+      "soft"
+     ],
+     [
+      "KEEP IF IT PASSES",
+      "soft"
+     ]
+    ],
+    "st": 2
+   },
+   {
+    "t": "gap",
+    "h": 40
+   },
+   {
+    "t": "bar",
+    "text": "A noisy test is easiest to pass on a lucky run. The record of wins can flatter the loop.",
+    "col": "teal",
+    "size": 50,
+    "st": 3
+   }
+  ],
+  "icons": [
+   "ledger",
+   "chess",
+   "magnifier"
+  ]
+ },
+ {
+  "id": "s2",
+  "label": "GUESS FIRST",
+  "parts": [
+   [
+    "One such loop has kept its record in public for thirteen years: an open-source chess engine.",
+    0
+   ],
+   [
+    "Add up every improvement it accepted, and you get about twenty-nine hundred rating points. So guess: did the engine really gain that much?",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "A ledger kept in public"
+   },
+   {
+    "t": "big",
+    "text": "13",
+    "cap": [
+     "YEARS OF ACCEPTED",
+     "IMPROVEMENTS"
+    ]
+   },
+   {
+    "t": "para",
+    "text": "An open-source chess engine."
+   },
+   {
+    "t": "rule",
+    "st": 1
+   },
+   {
+    "t": "tag",
+    "text": "GUESS FIRST",
+    "col": "coral",
+    "st": 1
+   },
+   {
+    "t": "para",
+    "text": "The ledger adds up to about 2,900 rating points. Did the engine really gain that much?",
+    "font": "serif",
+    "col": "coral",
+    "size": 50,
+    "st": 1
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "label": "THE RUN",
+  "parts": [
+   [
+    "I wrote down four predictions, then read more than seven thousand changes.",
+    0
+   ],
+   [
+    "And I set the ledger beside the engine's own yardstick: its regular test matches against its last release.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "The run"
+   },
+   {
+    "t": "tag",
+    "text": "4 PREDICTIONS WRITTEN FIRST",
+    "col": "teal"
+   },
+   {
+    "t": "gap",
+    "h": 10
+   },
+   {
+    "t": "big",
+    "text": "7,297",
+    "cap": [
+     "CHANGES",
+     "READ"
+    ]
+   },
+   {
+    "t": "rule",
+    "st": 1
+   },
+   {
+    "t": "tag",
+    "text": "THE YARDSTICK",
+    "col": "teal",
+    "st": 1
+   },
+   {
+    "t": "para",
+    "text": "The engine’s own regular test matches against its last release.",
+    "size": 46,
+    "st": 1
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "label": "THE RESULT",
+  "parts": [
+   [
+    "No.",
+    0
+   ],
+   [
+    "The yardstick measured eight hundred and fifty points. So the ledger claims three point four times what the yardstick saw.",
+    1
+   ],
+   [
+    "All four predictions held.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "No.",
+    "size": 96
+   },
+   {
+    "t": "tag",
+    "text": "RATING POINTS GAINED",
+    "col": "soft",
+    "st": 1
+   },
+   {
+    "t": "bars",
+    "rows": [
+     [
+      "THE LEDGER SAYS",
+      2907,
+      "coral",
+      "2,907"
+     ],
+     [
+      "THE YARDSTICK MEASURED",
+      850,
+      "teal",
+      "850"
+     ]
+    ],
+    "st": 1
+   },
+   {
+    "t": "para",
+    "text": "The ledger claims 3.4 times what was measured.",
+    "font": "serif",
+    "col": "white",
+    "size": 48,
+    "st": 1
+   },
+   {
+    "t": "src",
+    "text": "INTERVAL 2.8 TO 4.2",
+    "st": 1
+   },
+   {
+    "t": "gap",
+    "h": 10
+   },
+   {
+    "t": "dots",
+    "met": 4,
+    "of": 4,
+    "text": "4 OF 4 PREDICTIONS MET",
+    "st": 2
+   }
+  ]
+ },
+ {
+  "id": "s5",
+  "label": "HOW SURE",
+  "parts": [
+   [
+    "How far to trust this? My first run counted some changes twice. I fixed it, and published both runs.",
+    0
+   ],
+   [
+    "Part of the gap may also come from the two kinds of test using different conditions. And no person has checked it.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "How far to trust this?"
+   },
+   {
+    "t": "para",
+    "text": "The first run counted some changes twice. Fixed, and both runs are published."
+   },
+   {
+    "t": "para",
+    "text": "Part of the gap may come from the two kinds of test using different conditions.",
+    "st": 1
+   },
+   {
+    "t": "gap",
+    "h": 16
+   },
+   {
+    "t": "para",
+    "text": "No person has checked it.",
+    "font": "serif",
+    "col": "coral",
+    "size": 58,
+    "st": 1
+   }
+  ]
+ },
+ {
+  "id": "s6",
+  "label": "WHAT IT MEANS",
+  "parts": [
+   [
+    "Still, this was a careful loop, run by people, and its ledger claimed more than three times the real gain.",
+    0
+   ],
+   [
+    "So would you trust an AI's own count of its wins?",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "A careful loop, run by people"
+   },
+   {
+    "t": "para",
+    "text": "Its ledger still claimed more than three times the measured gain.",
+    "font": "serif",
+    "col": "white",
+    "size": 54
+   },
+   {
+    "t": "gap",
+    "h": 60
+   },
+   {
+    "t": "bar",
+    "text": "Would you trust an AI’s own count of its wins?",
+    "col": "teal",
+    "size": 68,
+    "st": 1
+   },
+   {
+    "t": "gap",
+    "h": 30
+   },
+   {
+    "t": "src",
+    "text": "IDEA 55 OF 73, FROM A 72-HOUR IDEA SPRINT | SOURCE: THE ENGINE’S PUBLIC COMMIT LOG AND TEST TABLE"
+   }
+  ]
+ }
 ]
