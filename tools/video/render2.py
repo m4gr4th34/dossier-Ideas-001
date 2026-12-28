@@ -10,7 +10,8 @@ O = '/tmp/recap/out/'; W, H, FPS = 1920, 1080, 30; LEAD, TAIL = 0.40, 0.70; Z = 
 name = sys.argv[1] if len(sys.argv) > 1 else 'recap'
 scenes = json.load(open('/tmp/recap/src/script.json')); T = json.load(open(O + 'timings.json'))
 PAL = {'teal': ((12, 143, 134), (54, 196, 184)), 'amber': ((170, 120, 36), (238, 192, 98)), 'violet': ((112, 98, 204), (176, 162, 246)),
-       'blue': ((38, 118, 190), (112, 182, 242)), 'rose': ((176, 74, 110), (240, 140, 170))}
+       'blue': ((38, 118, 190), (112, 182, 242)), 'rose': ((176, 74, 110), (240, 140, 170)),
+       'green': ((52, 146, 86), (128, 214, 150)), 'silver': ((112, 128, 138), (204, 216, 224))}
 ACCD, ACC = PAL[scenes[0].get('theme', 'teal')]
 INK1, INK2 = (25, 44, 52), (10, 18, 23)
 WHITE, SOFT, DIM, SRC, CORAL, AMBER, AHEAD = (255, 255, 255), (214, 224, 222), (70, 92, 98), (132, 158, 162), (236, 150, 118), (224, 178, 92), (120, 142, 147)
@@ -49,6 +50,14 @@ def sprite(el, maxw, p=1.0, big_title=False):
         elif t == 'bar': sz = min(el.get('size', 56), 60 if big_title else 50); f = serif(sz * Z); col = COL[el.get('col', 'teal')]; lh = sz * 1.2; ind = 30
         else: sz = min(el.get('size', 44), 54 if big_title else 46); f = serif(sz * Z); col = COL[el.get('col', 'soft')]; lh = sz * 1.22; ind = 0
         lines = wrap(el['text'], f, (maxw - ind) * Z); im, d = canvas(maxw, lh * len(lines) + 12)
+        if t == 'title' and el.get('reveal') == 'words' and p < 1:              # the title arrives a word at a time, the newest word in the accent colour
+            show = math.ceil(p * len(el['text'].split())); cnt = 0
+            for k, l in enumerate(lines):
+                ws = l.split(); ks = max(0, min(len(ws), show - cnt)); cnt += len(ws)
+                if ks:
+                    pre = ' '.join(ws[:ks - 1]) if cnt - len(ws) + ks == show else ' '.join(ws[:ks]); d.text((ind * Z, k * lh * Z), pre, font=f, fill=col)
+                    if cnt - len(ws) + ks == show: d.text((ind * Z + (d.textlength(pre + ' ', font=f) if pre else 0), k * lh * Z), ws[ks - 1], font=f, fill=ACC)
+            return fin(im)
         for k, l in enumerate(lines): d.text((ind * Z, k * lh * Z), l, font=f, fill=col)
         if t == 'bar': d.rounded_rectangle([0, 10 * Z, 6 * Z, (lh * len(lines) + 2) * Z], radius=3 * Z, fill=col)
         return fin(im)
@@ -357,6 +366,7 @@ def frame(t):
             pr = [0.0 if r is None or tau < r else clamp((tau - r) / 0.7) for r in it['rows']]
             sp = it['final'] if all(v >= 1 for v in pr) else sprite(el, it['mw'], pr)
         elif el['t'] in DUR and (tau - it['r2']) < DUR[el['t']]: sp = sprite(el, it['mw'], clamp((tau - it['r2']) / DUR[el['t']]))
+        elif el.get('reveal') == 'words' and (tau - it['r2']) < 0.26 * len(el['text'].split()): sp = sprite(el, it['mw'], clamp((tau - it['r2']) / (0.26 * len(el['text'].split()))), it['big'])
         elif el['t'] == 'icon':                                                   # after it has drawn itself, the drawing keeps moving in a loop
             if ICS['i'] != i: ICS['i'] = i; ICS['c'] = {}
             k_ = int((tau - it['r2'] - DUR['icon']) / LOOP * NST) % NST; key = (id(el), k_)
@@ -412,10 +422,10 @@ subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', O + 'silent2.mp4', '
 os.replace(O + name + '.tmp.mp4', O + name + '.mp4')
 th = BASE.copy(); th.paste(B1, (1380 - 560, 300 - 560), B1); th.paste(B2, (360 - 460, 840 - 460), B2); dth = ImageDraw.Draw(th)
 q_ = next((e['text'] for e in scenes[0]['screen'] if e['t'] == 'title'), name); fz = 132
-while len(wrap(q_, serif(fz), 1120 if (ICON_LIST or scenes[0].get('icon') or LOOK) else 1640)) > 4 and fz > 70: fz -= 8
-for k_, l_ in enumerate(wrap(q_, serif(fz), 1120 if (ICON_LIST or scenes[0].get('icon') or LOOK) else 1640)): dth.text((110, 540 - fz * 1.12 * len(wrap(q_, serif(fz), 1120 if (ICON_LIST or scenes[0].get('icon') or LOOK) else 1640)) / 2 + k_ * fz * 1.12), l_, font=serif(fz), fill=WHITE)
+while len(wrap(q_, serif(fz), 1000 if LOOK else (1120 if (ICON_LIST or scenes[0].get('icon')) else 1640))) > 4 and fz > 70: fz -= 8
+for k_, l_ in enumerate(wrap(q_, serif(fz), 1000 if LOOK else (1120 if (ICON_LIST or scenes[0].get('icon')) else 1640))): dth.text((110, 540 - fz * 1.12 * len(wrap(q_, serif(fz), 1000 if LOOK else (1120 if (ICON_LIST or scenes[0].get('icon')) else 1640))) / 2 + k_ * fz * 1.12), l_, font=serif(fz), fill=WHITE)
 spaced(dth, (110, 92), scenes[0].get('series', 'RESEARCH LOG'), mono(30), ACC, 5); dth.rectangle([0, 0, W, 8], fill=ACC)
-if VIZ: th = VIZ.layer(th, 0, plan[0]['D'] * 0.7, plan[0]['D'] * 0.7); dth = ImageDraw.Draw(th)
+if VIZ: VIZ.cfgs[0] = dict(VIZ.cfgs[0], c=[1480, 560], R=330, zoom=[1, 1]); th = VIZ.layer(th, 0, plan[0]['D'] * 0.7, plan[0]['D'] * 0.7); dth = ImageDraw.Draw(th)
 TH_ = None if LOOK else (scenes[0].get('icon') or (ICON_LIST[0] if ICON_LIST else None))
 if TH_: ic = icon_sprite({'name': TH_, 'size': 560}, 1.0, 0.3); th.paste(ic, (1290, 260), ic)
 th.resize((1280, 720), Image.LANCZOS).save(O + name + '.thumb.jpg', quality=90)

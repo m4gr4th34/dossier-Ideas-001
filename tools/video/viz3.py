@@ -316,7 +316,18 @@ class Viz:
                 if i == 0: s.ends[i] = (s.start[0], s.start[1], np.full(len(X), 6.0, 'float32'), np.zeros_like(C))
                 else: s.ends[i] = s.state(i - 1, s.durs[i - 1], t - tau)[:4]
             pX, pY, pS, pC = s.ends[i]; e = ease((tau / Tm - s.delay) / 0.55).astype('float32'); arc = np.sin(np.pi * e)[:, None] * s.sw
-            X = pX + (X - pX) * e + arc[:, 0]; Y = pY + (Y - pY) * e + arc[:, 1]; S = pS + (S - pS) * e; C = pC + (C - pC) * e[:, None]; extra = [(x, y, r, c * min(1.0, tau / Tm)) for x, y, r, c in extra]
+            ent = s.cfgs[i].get('enter'); ecx, ecy = s.cfgs[i]['c']
+            if ent == 'burst':                                   # the new picture flies in from all sides and settles
+                X = ecx + (X - ecx) * (1 + 3.2 * (1 - e)); Y = ecy + (Y - ecy) * (1 + 3.2 * (1 - e)); C = C * e[:, None]
+            elif ent == 'rain':                                  # it falls into place from above
+                Y = Y - (1 - e) * (620 + 900 * s.delay); C = C * e[:, None]
+            elif ent == 'swirl':                                 # it winds in around its own centre
+                an = (1 - e) * 2.4; ca, sa = np.cos(an), np.sin(an); dx_, dy_ = (X - ecx) * (1 + 0.9 * (1 - e)), (Y - ecy) * (1 + 0.9 * (1 - e)); X = ecx + dx_ * ca - dy_ * sa; Y = ecy + dx_ * sa + dy_ * ca; C = C * e[:, None]
+            else:
+                X = pX + (X - pX) * e + arc[:, 0]; Y = pY + (Y - pY) * e + arc[:, 1]; S = pS + (S - pS) * e; C = pC + (C - pC) * e[:, None]
+                if i > 0 and abs(s.cfgs[i]['c'][0] - s.cfgs[i - 1]['c'][0]) > 250: C = C * (0.1 + 0.9 * abs(2 * tau / Tm - 1))      # the picture changes sides: dim it while it crosses the words
+            extra = [(x, y, r, c * min(1.0, tau / Tm)) for x, y, r, c in extra]
+        if i + 1 < len(s.cfgs) and s.cfgs[i + 1].get('enter'): C = C * min(1.0, max(0.0, (s.durs[i] - tau) / 0.45))                    # the next picture makes its own entrance: let this one go first
         d = s.dust; dx = (d['x'] - d['v'] * t - 900) % (W - 840) + 900; dy = d['y'] + 20 * np.sin(0.2 * t + d['p'])
         ex = np.array([[x, y, r] for x, y, r, c in extra], 'float32').reshape(-1, 3); ec = np.array([c for x, y, r, c in extra], 'float32').reshape(-1, 3)
         X = np.concatenate([X, dx, ex[:, 0]]).astype('float32'); Y = np.concatenate([Y, dy, ex[:, 1]]).astype('float32'); S = np.concatenate([S, d['r'], ex[:, 2]]).astype('float32')

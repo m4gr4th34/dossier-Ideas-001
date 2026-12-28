@@ -81,3 +81,5 @@ Added 27 December: scene kind `mirror` (options `only`, `spares`, `mirror`, `glu
 Added 27 December: `python3 free_voice.py <episode id> 3` voices an episode with the free voice and writes the `.wav` and `.words.json` that `make_ep.sh` expects. Scene 1 may carry `"series"` to replace the thumbnail's "RESEARCH LOG" line.
 
 Added 27 December (later): scene kinds `pillar`, `cone`, `podium`; `"zoom": [a, b]` on any scene; `"layout": "hero"` or `"right"` on a scene. House rule: every daily episode is a custom build (see CHANGELOG 53).
+
+Added 27 December (evening): in a scene's `viz`, `"enter": "burst" | "rain" | "swirl"`; on a title, `"reveal": "words"`; themes `green` and `silver`. Use a different entrance and theme from the day before.
