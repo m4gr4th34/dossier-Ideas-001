@@ -89,6 +89,7 @@ and search excerpts only.
 57. 27 Dec (evening): a title can arrive a word at a time with `"reveal": "words"`, the newest word in the accent colour. Checked on two frames of the opening.
 58. 27 Dec (evening): thumbnail: the picture is placed on the right and the title wraps clear of it (fixes "the title runs over the picture"). Checked on the rebuilt thumbnail.
 59. 27 Dec (evening): two more theme colours, `green` and `silver` (with teal, amber, violet, blue, rose: seven), so the colour can change by day. Checked on test frames of idea 77 in both.
+60. 28 Dec: three scene kinds built for the day's subject (viz3.py): `diamond` (a cut diamond drawn by its edges, turning, with a glowing flaw at its heart), `link` (two qubits on a chip, each on its own track for light, pulses running to one detector; `ent` raises the arc that joins them) and `waveguides` (a hundred tracks side by side, lit one after another; `bad` stay dark). Episode epic-2026-12-28.json: six scenes, theme blue, entrances burst, rain and swirl, word-by-word titles. Checked on a frame per scene, three frames of the finished file and the local transcriber; four words pinned in the lexicon.
 
 Known rough edges: the worlds are stylised (boards, crowds, sheets and the lattice are not maps of real data except where 41 says
 so). The ledger episode's two columns stand partly off the frame. The three chess-engine episodes share one board. A 90-second

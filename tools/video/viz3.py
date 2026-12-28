@@ -166,6 +166,41 @@ class Viz:
         col = np.where(((k == hi) | (k >= cfg.get('warm_from', 10 ** 9)))[:, None], s.CORAL[None, :] * 2.2, s.acc[None, :] * (0.55 + 0.6 * k / m)[:, None]); C[a] = col * (np.where(r[a, 1] > 0.965, 2.0, 0.9) * (rev > 0))[:, None]; S[a] = 1.0
         a = slice(nb, n); P[a, 0] = (r[a, 0] * 2 - 1) * 0.98; P[a, 1] = -0.65; P[a, 2] = (r[a, 1] - 0.5) * 0.3; C[a] = s.acc * 0.22; S[a] = 0.8
         return P, C, S, 0.22 * math.sin(0.25 * t) + 0.18, 0.2
+    def k_diamond(s, cfg, u, tau, t):
+        """A cut diamond drawn by its edges, turning slowly, with one glowing flaw at its heart: the qubit. 'glow' sets how bright the flaw is."""
+        n, r, g, P, C, S = s.base(); glow = s.kf(cfg, 'glow', u, [1, 1]); ice = np.array([0.72, 0.86, 1.0], 'float32')
+        tb = [(0.42 * math.cos(i * math.pi / 4), 0.5, 0.42 * math.sin(i * math.pi / 4)) for i in range(8)]; gd = [(0.8 * math.cos(i * math.pi / 8), 0.22, 0.8 * math.sin(i * math.pi / 8)) for i in range(16)]; cu = (0.0, -0.78, 0.0)
+        ed = [(tb[i], tb[(i + 1) % 8]) for i in range(8)] + [(tb[i], gd[(2 * i + d) % 16]) for i in range(8) for d in (-1, 0, 1)] + [(gd[i], gd[(i + 1) % 16]) for i in range(16)] + [(gd[i], cu) for i in range(16)]
+        A = np.array([e[0] for e in ed], 'float32'); B = np.array([e[1] for e in ed], 'float32'); ne = len(ed); m = 16000; a = slice(0, m); k = np.arange(m) * ne // m; f = r[a, 0]
+        P[a] = A[k] + f[:, None] * (B[k] - A[k]) + g[a] * 0.004; C[a] = (s.acc * 0.9 + ice * 0.5)[None, :] * (0.7 + 0.6 * np.sin(6.2832 * f - t * 1.5 + k))[:, None]; S[a] = 1.0
+        a = slice(m, m + 3000); P[a] = g[a] * (0.05 * (1 + 0.2 * math.sin(3 * t))); C[a] = s.CORAL * (3.0 * glow); S[a] = 1.2
+        a = slice(m + 3000, n); j = (r[a, 0] * 16).astype(int); G = np.array(gd, 'float32'); cuv = np.array(cu, 'float32'); s1 = np.sqrt(r[a, 1])[:, None]; s2 = r[a, 2][:, None]
+        P[a] = cuv + s1 * (G[j] + s2 * (G[(j + 1) % 16] - G[j]) - cuv); C[a] = ice * 0.16; S[a] = 0.9
+        return P, C, S, 0.3 * t, 0.32
+    def k_link(s, cfg, u, tau, t):
+        """Two qubits on a chip, each on its own track for light. Pulses run down the tracks to one detector; 'ent' raises the arc that joins the two qubits."""
+        n, r, g, P, C, S = s.base(); ent = s.kf(cfg, 'ent', u, [0, 0]); ph = s.kf(cfg, 'photons', u, [1, 1]); y0 = -0.3
+        a = slice(0, 5000); along = r[a, 2] < 0.5; zi = (np.floor(r[a, 0] * 9) / 8 - 0.5) * 1.3; xi = (np.floor(r[a, 0] * 13) / 12 - 0.5) * 2.0
+        P[a, 0] = np.where(along, (r[a, 1] * 2 - 1), xi); P[a, 2] = np.where(along, zi, (r[a, 1] - 0.5) * 1.3); P[a, 1] = y0 - 0.02; C[a] = s.acc * 0.17; S[a] = 0.8
+        for q, sg in ((0, 1.0), (1, -1.0)):
+            a = slice(5000 + q * 3000, 8000 + q * 3000); f = r[a, 0]; x = -0.65 + 1.45 * f; w = np.clip(1 - f / 0.83, 0, 1); w = w * w * (3 - 2 * w)
+            P[a, 0] = x; P[a, 2] = sg * 0.34 * w + g[a, 2] * 0.004; P[a, 1] = y0 + g[a, 1] * 0.004
+            pul = np.exp(-((((f - t * 0.55 - q * 0.0) % 1) - 0.5) / 0.05) ** 2); C[a] = s.acc[None, :] * 0.8 + s.CORAL[None, :] * (2.6 * ph * pul)[:, None]; S[a] = 1.0 + 0.5 * pul
+            a = slice(11000 + q * 2500, 13500 + q * 2500); P[a] = s.gn[a] * 0.075 + np.array([-0.65, y0 + 0.07, sg * 0.34], 'float32'); C[a] = s.CORAL * (1.8 + 0.6 * math.sin(2.2 * t + q)); S[a] = 1.1
+        a = slice(16000, 17500); P[a] = s.gn[a] * 0.06 + np.array([0.82, y0 + 0.05, 0.0], 'float32'); C[a] = s.WARM * (0.7 + 3.0 * ent * math.exp(-((t * 0.55) % 1) / 0.12)); S[a] = 1.1
+        a = slice(17500, 23500); f = r[a, 0]; P[a, 0] = -0.65 + g[a, 0] * 0.01; P[a, 2] = 0.34 - 0.68 * f; P[a, 1] = y0 + 0.14 + 0.5 * np.sin(np.pi * f) + g[a, 1] * 0.01
+        pul = 0.5 + 0.5 * np.sin(6.2832 * (f * 2 - t * 0.8)); C[a] = s.CORAL[None, :] * (ent * (1.0 + 2.2 * pul))[:, None]; S[a] = 1.1
+        a = slice(23500, n); P[a, 0] = (r[a, 0] * 2 - 1) * 0.95; P[a, 2] = (r[a, 1] - 0.5) * 1.2; P[a, 1] = y0 + ((t * 0.04 * (0.5 + r[a, 3]) + r[a, 2]) % 1) * 0.9; C[a] = s.acc * 0.2; S[a] = 0.8
+        return P, C, S, 0.35 + 0.2 * math.sin(0.25 * t), 0.5
+    def k_waveguides(s, cfg, u, tau, t):
+        """A hundred tracks for light side by side on a chip, each with its qubit. 'on' lights them one after another; 'bad' of them stay dark."""
+        n, r, g, P, C, S = s.base(); on = s.kf(cfg, 'on', u, [1, 1]); N = 100; bad = cfg.get('bad', 1); nl = 21000; a = slice(0, nl); k = np.arange(nl) * N // nl
+        rank = np.random.default_rng(11).permutation(N); dead = rank[k] < bad; lit = (rank[k] < on * N) & ~dead; f = r[a, 0]
+        P[a, 0] = (f * 2 - 1) * 0.95; P[a, 2] = (k / (N - 1) - 0.5) * 1.7; P[a, 1] = -0.2 + g[a, 1] * 0.003
+        pul = np.exp(-((((f - t * 0.35 - rank[k] * 0.13) % 1) - 0.5) / 0.06) ** 2); C[a] = np.where(lit[:, None], s.acc[None, :] * 0.75 + s.CORAL[None, :] * (1.6 * pul)[:, None], s.acc[None, :] * 0.1); S[a] = 0.95
+        a = slice(nl, n); m = n - nl; k2 = np.arange(m) * N // m; qx = (np.random.default_rng(12).random(N) * 1.4 - 0.7)[k2]; d2 = rank[k2] < bad; l2 = (rank[k2] < on * N) & ~d2
+        P[a] = s.gn[a] * 0.02; P[a, 0] += qx; P[a, 2] += (k2 / (N - 1) - 0.5) * 1.7; P[a, 1] += -0.18; C[a] = np.where(l2[:, None], s.CORAL[None, :] * 2.2, np.where(d2[:, None], np.array([0.5, 0.08, 0.08], 'float32')[None, :], s.acc[None, :] * 0.12)); S[a] = 1.0
+        return P, C, S, 0.25 * math.sin(0.2 * t) + 0.3, 0.75
     def k_board(s, cfg, u, tau, t):
         """A chessboard seen from above and slowly turning, pieces standing on it, one of them moving as a knight does."""
         n, r, g, P, C, S = s.base(); a = slice(0, 12000); x = r[a, 0] * 2 - 1; z = r[a, 1] * 2 - 1; par = (np.floor((x + 1) * 4) + np.floor((z + 1) * 4)) % 2

@@ -9,3 +9,7 @@ ai ˈ A ˈ I
 ai's ˈ A ˈ I z
 beal b ˈ i l
 limits l ˈ ɪ m ɪ t s
+qubits k j ˈ u b ə t s
+waveguides w ˈ A v ɡ ˌ I d z
+entangled ɛ n t ˈ æ ŋ ɡ ə l d
+repeaters ɹ ə p ˈ i ɾ ə ɹ z
