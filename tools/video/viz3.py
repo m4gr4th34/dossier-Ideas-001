@@ -149,6 +149,23 @@ class Viz:
         C[a] = s.WARM[None, :] * (1.6 * (1 - fr) * grow)[:, None]; S[a] = 1.0
         a = slice(23500, n); th = r[a, 0] * 6.2832; rad = 1.0 + g[a, 0] * 0.004; P[a, 0] = rad * np.cos(th); P[a, 2] = rad * np.sin(th) * 0.6; P[a, 1] = -0.7; C[a] = s.acc * 0.3; S[a] = 0.8
         return P, C, S, 0.3 * math.sin(0.25 * t), 0.22
+    def k_tiles(s, cfg, u, tau, t):
+        """A wall of small tiles, one per item counted ('n', in 'cols' columns). 'on' lights that share of them; 'hot' turns that share warm and lifts them off the wall."""
+        n, r, g, P, C, S = s.base(); N = cfg.get('n', 223); cols = cfg.get('cols', 19); rws = -(-N // cols); per = n // N; on = s.kf(cfg, 'on', u, [0, 0]); hot = s.kf(cfg, 'hot', u, [0, 0])
+        k = np.minimum(np.arange(n) // per, N - 1); rank = np.random.default_rng(7).permutation(N)[k]; lit = rank < on * N; h = rank < hot * N
+        P[:, 0] = (k % cols - (cols - 1) / 2) * 0.1 + (r[:, 0] - 0.5) * 0.07; P[:, 1] = ((rws - 1) / 2 - k // cols) * 0.1 + (r[:, 1] - 0.5) * 0.07; P[:, 2] = (r[:, 2] - 0.5) * 0.01 - 0.09 * h
+        tw = 0.8 + 0.2 * np.sin(t * 1.4 + rank * 1.3); C[:] = np.where(h[:, None], s.CORAL[None, :] * 2.2, np.where(lit[:, None], s.acc[None, :] * 1.7, s.acc[None, :] * 0.13)) * tw[:, None]; S[:] = np.where(h, 1.15, 0.95)
+        return P, C, S, 0.14 * math.sin(0.3 * t) + cfg.get('yaw', 0.0), 0.1
+    def k_skyline(s, cfg, u, tau, t):
+        """A skyline of columns, one per value in 'vals' (the test's own numbers), rising left to right with 'grow'; column 'hi' burns warm."""
+        n, r, g, P, C, S = s.base(); vals = np.array(cfg['vals'], 'float32'); m = len(vals); grow = s.kf(cfg, 'grow', u, [1, 1]); hi = cfg.get('hi', m - 1); vmax = cfg.get('max', float(vals.max())); nb = n - 3000
+        a = slice(0, nb); per = nb // m; k = np.minimum(np.arange(nb) // per, m - 1); rev = np.clip(grow * (m + 2) - k, 0, 1); hgt = 1.35 * vals[k] / vmax * rev; w = 0.62 / m
+        q = r[a, 0] * 4; sd = q.astype(int); f = q - sd; one = np.ones_like(f)
+        P[a, 0] = (k - (m - 1) / 2) * (1.8 / m) + w * np.select([sd == 0, sd == 1, sd == 2], [-1 + 2 * f, one, 1 - 2 * f], -one)
+        P[a, 2] = w * np.select([sd == 0, sd == 1, sd == 2], [-one, -1 + 2 * f, one], 1 - 2 * f); P[a, 1] = -0.65 + r[a, 1] * hgt
+        col = np.where(((k == hi) | (k >= cfg.get('warm_from', 10 ** 9)))[:, None], s.CORAL[None, :] * 2.2, s.acc[None, :] * (0.55 + 0.6 * k / m)[:, None]); C[a] = col * (np.where(r[a, 1] > 0.965, 2.0, 0.9) * (rev > 0))[:, None]; S[a] = 1.0
+        a = slice(nb, n); P[a, 0] = (r[a, 0] * 2 - 1) * 0.98; P[a, 1] = -0.65; P[a, 2] = (r[a, 1] - 0.5) * 0.3; C[a] = s.acc * 0.22; S[a] = 0.8
+        return P, C, S, 0.22 * math.sin(0.25 * t) + 0.18, 0.2
     def k_board(s, cfg, u, tau, t):
         """A chessboard seen from above and slowly turning, pieces standing on it, one of them moving as a knight does."""
         n, r, g, P, C, S = s.base(); a = slice(0, 12000); x = r[a, 0] * 2 - 1; z = r[a, 1] * 2 - 1; par = (np.floor((x + 1) * 4) + np.floor((z + 1) * 4)) % 2
