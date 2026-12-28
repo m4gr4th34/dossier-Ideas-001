@@ -8,13 +8,13 @@ import json, sys, os, re, math, subprocess, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 O = '/tmp/recap/out/'; W, H, FPS = 1920, 1080, 30; LEAD, TAIL = 0.40, 0.70; Z = 2
 name = sys.argv[1] if len(sys.argv) > 1 else 'recap'
-CHANNEL = 'Skytree'; DIRECTOR = 'Irfan Ali-Khan'; AI_NOTE = 'MADE WITH AI, WHICH CAN MAKE MISTAKES  ·  SOURCES IN THE DESCRIPTION'; END = 4.8                                   # the channel name signs every frame and the end card; END seconds of end card follow the last scene
+CHANNEL = 'Skytree'; DIRECTOR = 'Irfan Ali-Khan'; AI_NOTE = 'MADE WITH AI, WHICH CAN MAKE MISTAKES  ·  SOURCES IN THE DESCRIPTION'; END = 5.2 if os.environ.get('LOGO_STYLE') == 'v2' else 4.8                                   # the channel name signs every frame and the end card; END seconds of end card follow the last scene
 scenes = json.load(open('/tmp/recap/src/script.json')); T = json.load(open(O + 'timings.json'))
 for sc_ in scenes:                                               # "skip": [words dropped at the start, words dropped at the end] of a scene's take, to reuse a voice take without a line
     if sc_.get('skip'):
         tm_ = T[sc_['id']]; flat = [(k_, w_) for k_, part in enumerate(tm_['words']) for w_ in part]; h_, tl_ = sc_['skip']; keep_ = flat[h_:len(flat) - tl_ if tl_ else None]
         a_ = max(0.0, keep_[0][1][1] - 0.07); b_ = keep_[-1][1][2] + 0.22; x_, sr_ = sf.read(O + sc_['id'] + '.wav', dtype='float32'); x_ = x_[int(a_ * sr_):int(b_ * sr_)].copy()
-        fd_ = int(0.012 * sr_); x_[:fd_] *= np.linspace(0, 1, fd_, dtype='float32'); x_[-fd_:] *= np.linspace(1, 0, fd_, dtype='float32'); sf.write(O + sc_['id'] + '.wav', x_, sr_)
+        fd_ = int(0.012 * sr_); x_[:fd_] *= np.linspace(0, 1, fd_, dtype='float32'); x_[-fd_:] *= np.linspace(1, 0, fd_, dtype='float32'); sf.write(O + sc_['id'] + '.cut.wav', x_, sr_)
         tm_['words'] = [[[w_[0], w_[1] - a_, w_[2] - a_] for k2, w_ in keep_ if k2 == k_] for k_ in range(len(tm_['words']))]
         tm_['parts'] = [[max(0.0, (tm_['words'][k_][0][1] if tm_['words'][k_] else 0.0) - 0.02), st_] for k_, (t_, st_) in enumerate(tm_['parts']) if tm_['words'][k_]]
         tm_['words'] = [p_ for p_ in tm_['words'] if p_]; tm_['sentences'] = [[s0 - a_, s1 - a_, tx] for s0, s1, tx in tm_['sentences'] if s0 >= a_ - 0.15 and s1 <= b_ + 0.15]; tm_['duration'] = b_ - a_
@@ -359,12 +359,20 @@ f_cap, f_lab = serif(46), mono(22)
 LEAF, LEAF2, STAR, WOOD = (112, 204, 140), (178, 234, 190), (246, 224, 160), (242, 238, 224)       # the wordmark's own colours, the same in every video whatever the episode's theme
 def boing(q, s=2.4): q = clamp(q); return 1 + (s + 1) * (q - 1) ** 3 + s * (q - 1) ** 2                 # overshoots its target and settles: the bounce
 class Logo:
-    """The channel's wordmark: the name itself is the tree. Each letter grows up out of the ground and bounces; leaves then sprout from the letters, under a few stars."""
-    def __init__(s, px=156):
-        s.k = Z; s.f = serif(px * Z); s.P = int(px * 0.8) * Z; asc, desc = s.f.getmetrics(); s.w = int(SCR.textlength(CHANNEL, font=s.f)) + 2 * s.P; s.h = asc + desc + 2 * s.P; s.gl = []; s.an = []
+    """The channel's wordmark: the name itself is the tree. Each letter grows up out of the ground and bounces; leaves then sprout from the letters.
+    Style 'v1' (28 Dec 2026): the house serif, pale letters, green leaves, small stars. Style 'v2' (trial): warmer and rounder: a soft old-style face, each letter tilted a little,
+    cream letters in lamplight, round leaves in green and gold, slow fireflies instead of stars, a curved underline."""
+    def __init__(s, px=156, style='v1'):
+        s.style = style; s.warm = style == 'v2'; s.k = Z; s.px = px
+        if s.warm: s.f = ImageFont.truetype('/tmp/fonts/Fraunces.ttf', int(px * 1.04 * Z)); s.f.set_variation_by_axes([144, 640, 100, 1])
+        else: s.f = serif(px * Z)
+        s.P = int(px * 0.8) * Z; asc, desc = s.f.getmetrics(); s.w = int(SCR.textlength(CHANNEL, font=s.f)) + 2 * s.P; s.h = asc + desc + 2 * s.P; s.gl = []; s.an = []
+        s.ink = (255, 243, 220) if s.warm else WOOD; s.leaves = [(134, 206, 118), (200, 226, 128), (244, 196, 96)] if s.warm else [LEAF, LEAF2]; tilt = [-4, 3, -2, 4, -3, 2, -3] if s.warm else [0] * 16
         spec = {0: ('S', [(-35, 0.27)]), 1: ('k', [(-128, 0.30), (-52, 0.36)]), 2: ('y', [(142, 0.26)]), 3: ('t', [(-68, 0.30), (-140, 0.20)]), 4: ('r', [(-18, 0.27)]), 6: ('e', [(-30, 0.29), (28, 0.19)])}
         for i_, ch in enumerate(CHANNEL):
-            lay = Image.new('L', (s.w, s.h), 0); ImageDraw.Draw(lay).text((s.P + SCR.textlength(CHANNEL[:i_], font=s.f), s.P), ch, font=s.f, fill=255); bb = lay.getbbox(); s.gl.append((lay.crop(bb), bb)); a = np.array(lay) > 128; ys, xs = np.nonzero(a)
+            lay = Image.new('L', (s.w, s.h), 0); ImageDraw.Draw(lay).text((s.P + SCR.textlength(CHANNEL[:i_], font=s.f), s.P), ch, font=s.f, fill=255); bb = lay.getbbox()
+            if tilt[i_ % len(tilt)]: lay = lay.rotate(tilt[i_ % len(tilt)], resample=Image.BICUBIC, center=((bb[0] + bb[2]) / 2, bb[3])); bb = lay.getbbox()
+            s.gl.append((lay.crop(bb), bb)); a = np.array(lay) > 128; ys, xs = np.nonzero(a)
             if i_ in spec and len(ys):
                 kind, leaves = spec[i_]; top, bot = ys.min(), ys.max(); hh = bot - top
                 if kind in ('k', 't'): m = ys <= top + 2; pt = (xs[m].mean(), top + 3)
@@ -372,47 +380,59 @@ class Logo:
                 elif kind == 'S': m = ys <= top + hh * 0.16; pt = (xs[m].max() - 4, ys[m][xs[m].argmax()])
                 elif kind == 'r': m = ys <= top + hh * 0.35; pt = (xs[m].max() - 4, ys[m][xs[m].argmax()])
                 else: m = ys >= top + hh * 0.6; pt = (xs[m].max() - 4, ys[m][xs[m].argmax()])
-                for ang, L in leaves: s.an.append((pt[0], pt[1], ang, L * px * Z))
-        s.stars = [(s.P + s.w * 0.0 + (s.w - 2 * s.P) * fx, s.P + (s.h - 2 * s.P) * fy, rr * px * Z / 156) for fx, fy, rr in [(0.36, -0.10, 9), (0.47, 0.02, 6), (0.93, 0.06, 7), (0.07, -0.02, 5)]]
+                for ang, L in leaves: s.an.append((pt[0], pt[1], ang, L * px * Z * (0.9 if s.warm else 1.0)))
+        s.stars = [(s.P + (s.w - 2 * s.P) * fx, s.P + (s.h - 2 * s.P) * fy, rr * px * Z / 156) for fx, fy, rr in ([(0.30, -0.12, 9), (0.50, -0.02, 7), (0.95, 0.02, 8), (0.05, 0.0, 6), (0.72, -0.14, 6)] if s.warm else [(0.36, -0.10, 9), (0.47, 0.02, 6), (0.93, 0.06, 7), (0.07, -0.02, 5)])]
     def draw(s, u=None):                                             # u: seconds since the ident began; None gives the finished wordmark
-        im = Image.new('RGBA', (s.w, s.h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); big = u is None; u = 99.0 if big else u
+        im = Image.new('RGBA', (s.w, s.h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); big = u is None; u = 99.0 if big else u; bs = 1.9 if s.warm else 2.4; dt = 0.1 if s.warm else 0.085; dur = 0.6 if s.warm else 0.5
         for i_, (g, bb) in enumerate(s.gl):
-            q = (u - 0.30 - 0.085 * i_) / 0.5
+            q = (u - 0.30 - dt * i_) / dur
             if q <= 0: continue
-            sy = max(0.03, boing(q)); sx = 1 + 0.22 * (1 - min(1.0, sy)) - 0.10 * max(0.0, sy - 1); gw, gh = max(1, int(g.width * sx)), max(1, int(g.height * sy)); g2 = g.resize((gw, gh), Image.BICUBIC)
-            im.paste(Image.new('RGBA', (gw, gh), WOOD + (255,)), (bb[0] + (g.width - gw) // 2, bb[3] - gh), g2)
-        d = ImageDraw.Draw(im)
+            sy = max(0.03, boing(q, bs)); sx = 1 + 0.22 * (1 - min(1.0, sy)) - 0.10 * max(0.0, sy - 1); gw, gh = max(1, int(g.width * sx)), max(1, int(g.height * sy)); g2 = g.resize((gw, gh), Image.BICUBIC)
+            im.paste(Image.new('RGBA', (gw, gh), s.ink + (255,)), (bb[0] + (g.width - gw) // 2, bb[3] - gh), g2)
+        d = ImageDraw.Draw(im); t0 = 0.30 + dt * len(s.gl) + 0.35; wide = 0.5 if s.warm else 0.36
         for n_, (x0, y0, ang, L) in enumerate(s.an):
-            q = (u - 1.25 - 0.07 * n_) / 0.34
+            q = (u - t0 - 0.08 * n_) / 0.36
             if q <= 0: continue
-            a = boing(q, 3.2); th = math.radians(ang + (4.5 * math.sin(2.1 * u + 1.7 * n_) if not big else 0)); Lr = L * max(0.05, a); ca, sa = math.cos(th), math.sin(th)
-            prof = [(v / 12, 0.36 * Lr * math.sin(math.pi * v / 12) ** 0.85 * (1 - 0.3 * v / 12)) for v in range(13)]
+            a = boing(q, 3.2); th = math.radians(ang + (5 * math.sin(1.9 * u + 1.7 * n_) if not big else 0)); Lr = L * max(0.05, a); ca, sa = math.cos(th), math.sin(th)
+            prof = [(v / 12, wide * Lr * math.sin(math.pi * v / 12) ** (0.7 if s.warm else 0.85) * (1 - 0.3 * v / 12)) for v in range(13)]
             poly = [(x0 + ca * Lr * v - sa * w_, y0 + sa * Lr * v + ca * w_) for v, w_ in prof] + [(x0 + ca * Lr * v + sa * w_, y0 + sa * Lr * v - ca * w_) for v, w_ in reversed(prof)]
-            d.polygon(poly, fill=(LEAF if n_ % 2 == 0 else LEAF2) + (255,)); d.line([(x0, y0), (x0 + ca * Lr * 0.86, y0 + sa * Lr * 0.86)], fill=INK2 + (120,), width=max(1, int(L * 0.035)))
+            d.polygon(poly, fill=s.leaves[n_ % len(s.leaves)] + (255,)); d.line([(x0, y0), (x0 + ca * Lr * 0.86, y0 + sa * Lr * 0.86)], fill=INK2 + (110,), width=max(1, int(L * 0.035)))
         for n_, (sx_, sy_, rr) in enumerate(s.stars):
-            q = (u - 1.9 - 0.1 * n_) / 0.25
-            if q > 0: r2 = rr * max(0.05, boing(q, 3.2)) * (1 + (0.12 * math.sin(3 * u + n_) if not big else 0)); d.polygon([(sx_ + r2 * (1.0 if v % 2 == 0 else 0.34) * math.cos(v * math.pi / 4), sy_ + r2 * (1.0 if v % 2 == 0 else 0.34) * math.sin(v * math.pi / 4)) for v in range(8)], fill=STAR + (255,))
+            q = (u - t0 - 0.6 - 0.1 * n_) / 0.25
+            if q <= 0: continue
+            r2 = rr * max(0.05, boing(q, 3.2))
+            if s.warm:                                               # fireflies: soft warm lights that drift and breathe
+                fx = sx_ + (0 if big else 14 * s.k * math.sin(0.9 * u + 2.0 * n_)); fy = sy_ + (0 if big else 9 * s.k * math.cos(1.2 * u + n_)); br = 0.75 + (0 if big else 0.25 * math.sin(2.4 * u + 1.3 * n_))
+                for m_, al in ((3.2, 22), (2.1, 46), (1.3, 110), (0.7, 255)): d.ellipse([fx - r2 * m_, fy - r2 * m_, fx + r2 * m_, fy + r2 * m_], fill=(255, 214, 130, int(al * br)))
+            else:
+                r2 *= (1 + (0.12 * math.sin(3 * u + n_) if not big else 0)); d.polygon([(sx_ + r2 * (1.0 if v % 2 == 0 else 0.34) * math.cos(v * math.pi / 4), sy_ + r2 * (1.0 if v % 2 == 0 else 0.34) * math.sin(v * math.pi / 4)) for v in range(8)], fill=STAR + (255,))
         return im.resize((s.w // s.k, s.h // s.k), Image.LANCZOS)
-LOGO = Logo(); _lg = LOGO.draw(); _lg = _lg.crop(_lg.getbbox()); SIG = _lg.resize((int(_lg.width * 44 / _lg.height), 44), Image.LANCZOS); SIG.putalpha(SIG.getchannel('A').point(lambda v_: int(v_ * 0.8)))   # the only standing mark on a frame: the wordmark, small and quiet
+LOGO_STYLE = os.environ.get('LOGO_STYLE', 'v1')                  # 'v1' is the approved wordmark; 'v2' is the warmer trial
+LOGO = Logo(style=LOGO_STYLE); _lg = LOGO.draw(); _lg = _lg.crop(_lg.getbbox()); SIG = _lg.resize((int(_lg.width * 44 / _lg.height), 44), Image.LANCZOS); SIG.putalpha(SIG.getchannel('A').point(lambda v_: int(v_ * 0.8)))   # the only standing mark on a frame: the wordmark, small and quiet
 DUR = {'big': 0.8, 'dots': 0.8, 'curve': 1.4, 'icon': 1.5}; ICS = {'i': -1, 'c': {}}; LOOP = 3.6; NST = 108
 def put(fr, sp, x, y, a):
     if a <= 0.004: return
     if a >= 0.996: fr.paste(sp, (int(x), int(y)), sp)
     else: fr.paste(sp, (int(x), int(y)), sp.getchannel('A').point(lambda v: int(v * a)))
+GLOW = blob(640, (224, 142, 56), 110) if LOGO_STYLE == 'v2' else None
 def endcard(u, t):                                               # the channel's ident, the same at the end of every video: the name grows out of the ground letter by letter, bounces, and puts out leaves
-    fr = BASE.copy()
+    fr = BASE.copy(); warm = LOGO_STYLE == 'v2'
     fr.paste(B1, (int(1380 + 150 * math.sin(t * 0.21) - 560), int(300 + 90 * math.cos(t * 0.17) - 560)), B1)
     fr.paste(B2, (int(360 + 160 * math.sin(t * 0.13 + 2) - 460), int(840 + 70 * math.cos(t * 0.19) - 460)), B2)
     if VIZ and u < 0.7:
         try: VIZ.acc, VIZ.mono = np.array(ACC, 'float32') / 255, mono; fr = VIZ.layer(fr, len(plan) - 1, plan[-1]['D'] + u, t)
         except Exception: pass
-    fr = Image.blend(fr, Image.new('RGB', (W, H), INK2), 0.2 + 0.8 * ease(u / 0.6))             # the last picture clears away, so the ident plays on the same dark ground every time
-    lg = LOGO.draw(u); fr.paste(lg, ((W - lg.width) // 2, 400 - lg.height // 2), lg); d = ImageDraw.Draw(fr)
-    mixc = lambda c, k: tuple(int(b + (v - b) * k) for v, b in zip(c, INK2))
-    b_ = ease((u - 2.2) / 0.5); d.rectangle([W / 2 - 80 * b_, 566, W / 2 + 80 * b_, 569], fill=mixc(LEAF, b_))
-    if DIRECTOR:
-        c_ = ease((u - 2.4) / 0.6); f3 = body(50); l3 = 'Directed by ' + DIRECTOR; w3 = d.textlength(l3, font=f3); d.text(((W - w3) / 2, 600 + (1 - c_) * 10), l3, font=f3, fill=mixc(SOFT, c_))
-    e_ = ease((u - 2.7) / 0.6); f2 = mono(22); w2 = swidth(AI_NOTE, f2, 3); spaced(d, ((W - w2) / 2, 716), AI_NOTE, f2, mixc(AHEAD, e_), 3)
+    fr = Image.blend(fr, Image.new('RGB', (W, H), (22, 15, 12) if warm else INK2), 0.2 + 0.8 * ease(u / 0.6))             # the last picture clears away, so the ident plays on the same ground every time
+    if warm: g_ = ease((u - 0.2) / 1.6) * (0.92 + 0.08 * math.sin(1.7 * u)); fr.paste(GLOW, (W // 2 - 640, 430 - 640), GLOW.getchannel('A').point(lambda v_: int(v_ * g_)))      # lamplight behind the name
+    lg = LOGO.draw(u); fr.paste(lg, ((W - lg.width) // 2, 400 - lg.height // 2), lg); d = ImageDraw.Draw(fr); ground = (22, 15, 12) if warm else INK2
+    mixc = lambda c, k: tuple(int(b + (v - b) * k) for v, b in zip(c, ground)); tb = 2.6 if warm else 2.2
+    b_ = ease((u - tb) / 0.5)
+    if warm and b_ > 0: d.line([(W / 2 - 150 + 300 * b_ * q / 30, 560 + 16 * math.sin(math.pi * b_ * q / 30)) for q in range(31)], fill=mixc((244, 196, 96), min(1.0, b_ * 2)), width=4, joint='curve')      # a small smile of an underline
+    elif not warm: d.rectangle([W / 2 - 80 * b_, 566, W / 2 + 80 * b_, 569], fill=mixc(LEAF, b_))
+    if DIRECTOR and u > tb - 0.2 + 0.05:
+        c_ = ease((u - tb - 0.2) / 0.6); f3 = body(50); l3 = 'Directed by ' + DIRECTOR; w3 = d.textlength(l3, font=f3); d.text(((W - w3) / 2, 604 + (1 - c_) * 10), l3, font=f3, fill=mixc((250, 236, 214) if warm else SOFT, c_))
+    e_ = ease((u - tb - 0.5) / 0.6); f2 = mono(22); w2 = swidth(AI_NOTE, f2, 3)
+    if e_ > 0.03: spaced(d, ((W - w2) / 2, 720), AI_NOTE, f2, mixc((170, 150, 128) if warm else AHEAD, e_), 3)
     return fr
 def frame(t):
     if t >= TOTAL - 1e-6: return endcard(t - TOTAL, t)
@@ -458,7 +478,7 @@ def frame(t):
 # ---- sound: the voice, plus soft cues made here (a tick when something appears, a breath of air between scenes) ----
 track, sfx, srt, sr = [], [], [], None
 for P in plan:
-    x, sr = sf.read(O + P['sc']['id'] + '.wav', dtype='float32'); n = int(round(P['D'] * sr)); a = np.zeros(n, 'float32'); i0 = int(LEAD * sr); a[i0:i0 + len(x)] = x[:n - i0]; track.append(a)
+    x, sr = sf.read(O + P['sc']['id'] + ('.cut.wav' if P['sc'].get('skip') else '.wav'), dtype='float32'); n = int(round(P['D'] * sr)); a = np.zeros(n, 'float32'); i0 = int(LEAD * sr); a[i0:i0 + len(x)] = x[:n - i0]; track.append(a)
     for s0, s1, text in P['tm']['sentences']: srt.append((P['t0'] + LEAD + s0, P['t0'] + LEAD + s1 + 0.25, text))
 voice = np.concatenate(track + [np.zeros(int(round(END * sr)), 'float32')]); cue = np.zeros(len(voice), 'float32'); rng = np.random.default_rng(7)
 def add(t, y):
