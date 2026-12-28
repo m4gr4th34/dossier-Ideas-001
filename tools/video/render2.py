@@ -702,35 +702,60 @@ class Logo5:
             poly = [(x0 + ca * Lr * v - sa * w_, y0 + sa * Lr * v + ca * w_) for v, w_ in prof] + [(x0 + ca * Lr * v + sa * w_, y0 + sa * Lr * v - ca * w_) for v, w_ in reversed(prof)]
             d.polygon(poly, fill=kd[1] + (fa,)); d.line([(x0, y0), (x0 + ca * Lr * 0.9, y0 + sa * Lr * 0.9)], fill=(40, 30, 20, int(120 * fa / 255)), width=max(1, int(L * 0.03)))
         return im
-    def raven(s, u, th=0.0, flap=(0.0, 0.0), ws=0.0, lf=1.0):       # a raven, drawn here, side on and facing along the word. Perched (ws 0) its head turns a little and it blinks. In the air: th turns the body level, ws opens the wings (1 = spread), flap is how far up each wing is (-1..1), lf lets the legs down. Returns the picture and where the middle of its body is in it
-        z = 3.3; W_, H_, ax, ay, C = 260, 250, 130, 170, (-8, -40); im = Image.new('L', (int(W_ * z), int(H_ * z)), 0); d = ImageDraw.Draw(im); P = lambda pts: [((ax + x) * z, (ay + y) * z) for x, y in pts]
+    def raven(s, u, th=0.0, flap=(0.0, 0.0), ws=0.0, lf=1.0):       # a raven of our own, drawn feather by feather, side on and facing along the word. Perched (ws 0) its head turns a little and it blinks. In the air: th turns the body level, ws opens the wings (1 = spread), flap is how far up each wing is (-1..1), lf lets the legs down. Returns the picture and where the middle of its body is in it
+        z = 3.3; W_, H_, ax, ay, C = 260, 250, 130, 170, (-8, -40); im = Image.new('RGBA', (int(W_ * z), int(H_ * z)), (0, 0, 0, 0)); d = ImageDraw.Draw(im); P = lambda pts: [((ax + x) * z, (ay + y) * z) for x, y in pts]
         ct, st_ = math.cos(th), math.sin(th); U = lambda v: (v[0] * ct + v[1] * st_, -v[0] * st_ + v[1] * ct)                                  # a direction on screen, as it has to be drawn before the whole bird is turned
         hb = math.radians(5 * math.sin(1.1 * u) + 4 * math.sin(0.43 * u + 1)) * (1 - min(1.0, ws * 3)) - 0.75 * th; ch, sh = math.cos(hb), math.sin(hb)
-        Hd_ = lambda pts: P([(10 + (x - 10) * ch - (y + 58) * sh, -58 + (x - 10) * sh + (y + 58) * ch) for x, y in pts])                        # the head turns about the neck, and stays level in flight
-        wing = Image.new('L', im.size, 0); dw = ImageDraw.Draw(wing)
-        def spread(f_, off, both):                                    # one open wing, seen from the side: it rises and falls from the shoulder, swept back a little, with fingered tips
-            Lw = 80 * ws * (0.5 + 0.5 * abs(f_)); sg = 1 if f_ >= 0 else -1; tip = (-0.32 * Lw - 4, -f_ * Lw); A, B = (15, -3), (-24, 5); bz = lambda p0, c_, p1, m_: [((1 - v) ** 2 * p0[0] + 2 * v * (1 - v) * c_[0] + v * v * p1[0], (1 - v) ** 2 * p0[1] + 2 * v * (1 - v) * c_[1] + v * v * p1[1]) for v in np.linspace(0, 1, m_)]
-            pts = bz(A, (A[0] + 0.5 * (tip[0] - A[0]) + 13 * ws, A[1] + 0.5 * (tip[1] - A[1]) - 2 * sg * ws), tip, 9)       # the leading edge, bowed forward
-            for i_ in range(1, 5):                                      # the long flight feathers: fingers at the tip, with a notch between each
-                fp = (tip[0] - 9.5 * i_ * ws, tip[1] + 7.5 * i_ * sg * ws * (0.55 + 0.45 * abs(f_))); pv = pts[-1]; pts += [((pv[0] + fp[0]) / 2 + 3.5 * ws, (pv[1] + fp[1]) / 2 + 5 * sg * ws * abs(f_)), fp]
-            pts += bz(pts[-1], ((pts[-1][0] + B[0]) / 2 - 15 * ws, (pts[-1][1] + B[1]) / 2 + 4 * sg * ws), B, 7)[1:]; pg = P([(2 + off[0] + U(p)[0], -50 + off[1] + U(p)[1]) for p in pts]); d.polygon(pg, fill=255)
-            if both: dw.polygon(pg, fill=200)
-        if ws > 0.02: spread(flap[0], (9, 2), False)
-        th0 = math.radians(-32); body = [(C[0] + 36 * math.cos(q) * math.cos(th0) - 21 * math.sin(q) * math.sin(th0), C[1] + 36 * math.cos(q) * math.sin(th0) + 21 * math.sin(q) * math.cos(th0)) for q in np.linspace(0, 6.283, 40)]
-        d.polygon(P([(-30, -34), (-80, -7), (-77, 1), (-64, 4), (-24, -17)]), fill=255); d.polygon(P(body), fill=255); d.polygon(P([(4, -68), (30, -60), (26, -40), (0, -46)]), fill=255)        # tail, body, the shaggy throat
-        d.polygon(Hd_([(22 + 14.5 * math.cos(q), -70 + 14.5 * math.sin(q)) for q in np.linspace(0, 6.283, 30)]), fill=255); d.polygon(Hd_([(31, -79), (45, -78.5), (55, -74), (61, -67), (34, -65)]), fill=255); d.polygon(Hd_([(33, -68), (56, -67), (37, -61)]), fill=255)   # head and the heavy beak
-        for lx in (-2, 8):                                            # legs: tucked back under the belly in flight, let down to land
-            fx_, fy_ = lx + 3 * lf - 10 * (1 - lf), -2 * lf - 17 * (1 - lf); d.line(P([(lx, -24), (fx_, fy_)]), fill=255, width=int(2.8 * z))
+        Hr = lambda pts: [(10 + (x - 10) * ch - (y + 58) * sh, -58 + (x - 10) * sh + (y + 58) * ch) for x, y in pts]                             # the head turns about the neck, and stays level in flight
+        K0, K1, K2, K3, KE, FAR = (15, 18, 30), (21, 25, 41), (28, 33, 54), (36, 43, 68), (62, 75, 112), (11, 13, 22); nrm = lambda v: (v[0] / (math.hypot(*v) + 1e-6), v[1] / (math.hypot(*v) + 1e-6))
+        def spl(pts, m=7):                                            # a smooth closed outline through the points
+            n_, out = len(pts), []
+            for i_ in range(n_):
+                p0, p1, p2, p3 = pts[i_ - 1], pts[i_], pts[(i_ + 1) % n_], pts[(i_ + 2) % n_]
+                for t_ in np.linspace(0, 1, m, endpoint=False): out.append(tuple(0.5 * (2 * p1[c] + (p2[c] - p0[c]) * t_ + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t_ * t_ + (3 * p1[c] - p0[c] - 3 * p2[c] + p3[c]) * t_ ** 3) for c in (0, 1)))
+            return out
+        def feather(b, ang, L, wd, col, tf=None, edge=KE):            # one feather: a blade from its base, pointing along ang (degrees on screen), round at the tip, with one edge catching the light
+            ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang)); vs = np.linspace(0, 1, 10); hw = [wd * math.sin(math.pi * v ** 0.62) ** 0.7 for v in vs]
+            lt = [(b[0] + ca * L * v - sa * h, b[1] + sa * L * v + ca * h) for v, h in zip(vs, hw)]; rt = [(b[0] + ca * L * v + sa * h, b[1] + sa * L * v - ca * h) for v, h in zip(vs, hw)]
+            if tf: lt, rt = tf(lt), tf(rt)
+            d.polygon(P(lt + rt[::-1]), fill=col + (255,))
+            if edge and L * wd > 6: d.line(P(rt[2:]), fill=edge + (255,), width=max(1, int(0.45 * z)))
+        def spread(f_, off, far):                                     # an open wing: an arm from shoulder to wrist to tip, long flight feathers fanned from the hand, shorter ones along the arm, small ones over their roots
+            S = (2 + off[0], -50 + off[1]); tf = lambda pts: [(S[0] + U(p)[0], S[1] + U(p)[1]) for p in pts]; wr = (-6 * ws, -28 * ws * f_); tip = (wr[0] - 20 * ws, wr[1] - 42 * ws * f_); arm = nrm((tip[0] - wr[0], tip[1] - wr[1])); tr = nrm((-1 + 0.3 * arm[0], 0.3 * arm[1]))
+            c0, c1, c2 = (FAR, (14, 17, 28), (18, 21, 34)) if far else (K1, K2, K3); eg = (34, 41, 64) if far else KE; deg = lambda v: math.degrees(math.atan2(v[1], v[0]))
+            for i_ in range(8): w_ = i_ / 7.5; dv = nrm((arm[0] * (1 - w_) + tr[0] * w_, arm[1] * (1 - w_) + tr[1] * w_)); k_ = 0.92 * (1 - i_ / 8); feather((wr[0] + (tip[0] - wr[0]) * k_, wr[1] + (tip[1] - wr[1]) * k_), deg(dv), (51 - 1.8 * i_) * ws, 6.2 * ws, c0 if i_ % 2 else c1, tf, eg)
+            for j_ in range(7): k_ = 1 - j_ / 7; feather((wr[0] * k_, wr[1] * k_), deg(tr) + 2.5 * j_ * (1 if f_ >= 0 else -1), (37 - 1.3 * j_) * ws, 7.0 * ws, c1 if j_ % 2 else c0, tf, eg)
+            for j_ in range(10):
+                k_ = j_ / 9 * 1.5; b_ = (wr[0] * k_, wr[1] * k_) if k_ <= 1 else (wr[0] + (tip[0] - wr[0]) * (k_ - 1), wr[1] + (tip[1] - wr[1]) * (k_ - 1)); feather(b_, deg(tr), 14 * ws, 5.2 * ws, c2, tf, eg)
+            d.line(P(tf([(5, 1), wr, (wr[0] + (tip[0] - wr[0]) * 0.8, wr[1] + (tip[1] - wr[1]) * 0.8)])), fill=c2 + (255,), width=max(2, int(6.5 * ws * z)), joint='curve')
+        if ws > 0.02: spread(flap[0], (9, 2), True)
+        for i_, a_ in enumerate((146, 151, 156, 161, 166)): feather((-40, -23 + 0.6 * i_), a_ + (i_ - 2) * 3.5 * ws, 50 - abs(i_ - 2) * 2.5, 6.6, K0 if i_ % 2 else K1)                                      # the tail, fanned a little wider in the air
+        for n_, lx in enumerate((7, -3)):                             # legs: tucked back under the belly in flight, let down to land; the far one first
+            fx_, fy_ = lx + 3.5 * lf - 8 * (1 - lf), -1.5 * lf - 13 * (1 - lf); lc = (26, 24, 30) if n_ else (20, 19, 24); d.line(P([(lx + 2.5, -13), (fx_, fy_)]), fill=lc + (255,), width=int(2.3 * z))
             if lf > 0.5:
-                for tx in (9, -6, 3): d.line(P([(fx_, fy_ - 1), (fx_ + tx, fy_ + 2.5)]), fill=255, width=int(1.8 * z))
-        if ws > 0.02: spread(flap[1], (0, 0), True)
-        if ws < 0.98:
-            dw.polygon(P([(8, -54), (-20, -50), (-66, -12), (-52, -7), (-4, -28)]), fill=int(255 * (1 - ws)))
-            for q in range(4): dw.line(P([(-2 - 9 * q, -47 + 4 * q), (-40 - 6 * q, -15 + 2 * q)]), fill=int(120 * (1 - ws)), width=int(1.0 * z))
-        m = np.array(im, 'float32') / 255; rim = np.clip(m - np.roll(np.roll(m, 4, axis=0), -2, axis=1), 0, 1)                        # moonlight catches the top of the head, the back and the wings
-        wg = np.array(wing, 'float32') / 255 * m; col = np.array([8, 8, 13], 'float32')[None, None, :] + np.array([24, 31, 52], 'float32')[None, None, :] * wg[..., None] + np.array([104, 126, 176], 'float32')[None, None, :] * rim[..., None]
-        out = Image.fromarray(np.dstack([np.clip(col, 0, 255), m * 255]).astype('uint8'), 'RGBA'); de = ImageDraw.Draw(out)
-        if (u % 3.4) > 0.14: e_ = Hd_([(27, -73)])[0]; de.ellipse([e_[0] - 2.1 * z, e_[1] - 2.1 * z, e_[0] + 2.1 * z, e_[1] + 2.1 * z], fill=(54, 60, 84, 255)); de.ellipse([e_[0] - 0.2 * z, e_[1] - 1.5 * z, e_[0] + 1.2 * z, e_[1] - 0.1 * z], fill=(214, 224, 244, 255))
+                for tx, ty in ((9.5, 1.6), (7, 3.0), (-6.5, 2.4)): d.line(P([(fx_, fy_ - 0.6), (fx_ + tx * 0.6, fy_ + ty * 0.2), (fx_ + tx, fy_ + ty)]), fill=lc + (255,), width=int(1.7 * z), joint='curve')
+        d.polygon(P(spl([(8, -72), (-4, -66), (-18, -55), (-32, -41), (-44, -28), (-49, -19), (-38, -14), (-20, -12), (-4, -14), (10, -20), (22, -32), (29, -46), (31, -60), (24, -70)])), fill=K0 + (255,))     # the body: plump, leaning forward
+        for bx_, by_, ba in ((20, -40, 118), (13, -31, 124), (22, -50, 110), (5, -24, 132), (-6, -20, 140), (14, -42, 120)): feather((bx_, by_), ba, 10, 4.6, K0, None, (38, 46, 72))                               # soft breast feathers
+        for lx in (7, -3): feather((lx + 1.5, -21), 84, 13.5, 5.6, K0, None, (38, 46, 72))                                                        # feathered thighs
+        if ws < 0.5:                                                  # the folded wing: long feathers lying over the tail, shorter ones in rows towards the shoulder
+            for i_ in range(5): feather((-20 - 3 * i_, -31 + 2.6 * i_), 150 + 2.5 * i_, 45 - 4 * i_, 5.2, K1 if i_ % 2 else K2)
+            for j_ in range(6): feather((7 - 6 * j_, -47 + 3.2 * j_), 141 + 3 * j_, 30, 6.2, K2 if j_ % 2 else K1)
+            for j_ in range(6): feather((13 - 5 * j_, -55 + 2.4 * j_), 128 + 4 * j_, 15.5, 5.6, K2 if j_ % 2 else K3)
+            for j_ in range(4): feather((14 - 5 * j_, -58 + 1.6 * j_), 118 + 6 * j_, 9.5, 4.6, K3)
+        else: spread(flap[1], (0, 0), False)
+        if 0.02 < ws < 0.5: spread(flap[1], (0, 0), False)
+        for hx, hy, ha in ((29, -64, 66), (25, -59, 80), (19, -57, 98)): feather((hx, hy), ha, 13.5, 4.6, K1, Hr)                               # the shaggy throat
+        d.polygon(P(Hr(spl([(6, -66), (5, -77), (12, -86), (23, -89.5), (33, -85), (36, -76), (34, -67), (28, -58), (16, -56)]))), fill=K0 + (255,))
+        d.polygon(P(Hr([(34, -71.5), (47, -71), (55, -70), (46, -66.6), (35, -66)])), fill=(20, 21, 30, 255)); d.polygon(P(Hr(spl([(32, -84), (43, -84), (52, -80), (58, -73.6), (57.4, -70.2), (48, -71), (33, -70.5)], 6))), fill=(27, 29, 40, 255))        # the heavy beak
+        d.line(P(Hr([(39, -83.3), (47, -82.2), (53, -78.6), (56.8, -74.2)])), fill=(98, 106, 134, 255), width=max(1, int(0.6 * z)), joint='curve'); d.line(P(Hr([(37, -70.9), (55.5, -70.3)])), fill=(8, 8, 12, 255), width=max(1, int(0.5 * z)))
+        feather((29, -80.5), 6, 16, 4.4, K1, Hr); feather((27, -84), 2, 12, 3.6, K2, Hr)                                                         # bristles over the base of the beak
+        for cx_, cy_, ca_ in ((16, -84, 200), (10, -78, 215), (9, -70, 230)): feather((cx_, cy_), ca_, 9, 4.0, K0, Hr, (40, 48, 76))                # the nape
+        a = np.array(im, 'float32'); m = a[..., 3] / 255; inn = np.array(Image.fromarray((m * 255).astype('uint8')).filter(ImageFilter.MinFilter(5)), 'float32') / 255
+        line = np.clip(m - inn, 0, 1)[..., None]; rim = np.clip(m - np.roll(np.roll(m, 5, axis=0), -2, axis=1), 0, 1)[..., None]                    # a drawn outline, and moonlight along the top of the head, the back and the wings
+        yy = np.linspace(0, 1, a.shape[0], dtype='float32')[:, None, None]; rgb = a[..., :3] * (1.12 - 0.22 * yy); rgb = rgb * (1 - 0.8 * line) + np.array([58, 70, 108], 'float32') * 0.8 * line; rgb = rgb * (1 - 0.85 * rim) + np.array([132, 156, 212], 'float32') * 0.85 * rim
+        out = Image.fromarray(np.dstack([np.clip(rgb, 0, 255), m * 255]).astype('uint8'), 'RGBA'); de = ImageDraw.Draw(out); e_ = P(Hr([(28.5, -77.5)]))[0]
+        if (u % 3.4) > 0.14: de.ellipse([e_[0] - 3.9 * z, e_[1] - 3.9 * z, e_[0] + 3.9 * z, e_[1] + 3.9 * z], fill=(84, 96, 134, 255)); de.ellipse([e_[0] - 3.1 * z, e_[1] - 3.1 * z, e_[0] + 3.1 * z, e_[1] + 3.1 * z], fill=(9, 9, 13, 255)); de.ellipse([e_[0] - 0.1 * z, e_[1] - 2.2 * z, e_[0] + 1.8 * z, e_[1] - 0.3 * z], fill=(236, 242, 255, 255)); de.ellipse([e_[0] - 1.9 * z, e_[1] + 0.7 * z, e_[0] - 1.0 * z, e_[1] + 1.6 * z], fill=(120, 134, 176, 255))
+        else: de.arc([e_[0] - 3.6 * z, e_[1] - 3.2 * z, e_[0] + 3.6 * z, e_[1] + 3.2 * z], 20, 160, fill=(84, 96, 134, 255), width=int(0.9 * z))
         if abs(th) > 0.003: out = out.rotate(-math.degrees(th), resample=Image.BICUBIC, center=((ax + C[0]) * z, (ay + C[1]) * z))
         return out.resize((int(W_ * 1.3), int(H_ * 1.3)), Image.LANCZOS), ((ax + C[0]) * 1.3, (ay + C[1]) * 1.3)
     def small(s, h):
