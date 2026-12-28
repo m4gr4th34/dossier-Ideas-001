@@ -715,28 +715,25 @@ class Logo5:
     def cyc(s, c):                                                   # the wing, c beats into the flight
         x = (c % 1.0) * 6; i = int(x) % 6; t = x - int(x); P = [s._fl(s.CYC[(i + k_) % 6]) for k_ in (-1, 0, 1, 2)]
         return s._un(tuple(0.5 * (2 * P[1][j] + (P[2][j] - P[0][j]) * t + (2 * P[0][j] - 5 * P[1][j] + 4 * P[2][j] - P[3][j]) * t * t + (3 * P[1][j] - P[0][j] - 3 * P[2][j] + P[3][j]) * t ** 3) for j in range(7)))
-    def act(s, u):                                                   # what the raven is doing at u seconds into the end card: flying in, gliding, braking, landing, shaking out its feathers, showing off, then sitting
-        t0, t1 = 0.5, 2.75; sm = lambda v: clamp(v) ** 2 * (3 - 2 * clamp(v)); rad = math.radians
+    DV = ((-6, -6), (-14, -16), (-34, -26), 0.45)                                                                                            # swept back for the dive
+    @staticmethod
+    def lift(e1, e2, fx=0.0):                                         # a raised wing from how high the arm (e1) and the hand (e2) are, 0 level to 1 right up; fx folds the hand back. The wing only goes up and down: nothing swings forward
+        a1, a2 = math.radians(62 * e1), math.radians(74 * e2); W = (-(5 + 5 * fx), -30 * math.sin(a1)); return ((W[0] * 0.5 - 1, W[1] * 0.45), W, (W[0] - (12 + 15 * fx), W[1] - 47 * (1 - 0.3 * fx) * math.sin(a2)), 1 - 0.6 * fx)
+    def act(s, u):                                                   # what the raven is doing at u seconds into the end card. It glides in without a wingbeat: down in a swoop, up to a stall above the S, and a small drop onto it. As it lands it flutters its raised wings a few times, quick and shallow, and folds them. That flutter is the one flourish; then it sits
+        t0, ts, tp = 0.45, 2.6, 2.78; sm = lambda v: clamp(v) ** 2 * (3 - 2 * clamp(v)); rad = math.radians; sh = lambda P_, dx: tuple((x + dx, y) for x, y in P_[:3]) + (P_[3],); UP = s.lift(0.85, 0.9)
         if u < t0: return None
-        if u < t1:
-            p = (u - t0) / (t1 - t0); q = 1 - (1 - p) ** 1.8; B4 = ((-900, -90), (-520, -150), (-170, 60), (0, 0)); w4 = ((1 - q) ** 3, 3 * q * (1 - q) ** 2, 3 * q * q * (1 - q), q ** 3)
-            c = 2.2 * (u - t0) + 0.1 * math.sin(3 * (u - t0)); glide = sm((p - 0.58) / 0.08) * (1 - sm((p - 0.80) / 0.07)); brake = sm((p - 0.80) / 0.12); live = (1 - glide) * (1 - brake)                        # slow, deep beats; then it rides the air with its wings out; then the brake
-            gl = s.mixw(s.GL, ((-2, -15), (-4, -34), (-8, -64), 0.9), 0.5 + 0.5 * math.sin(5 * u)); w = lambda cc, k_: s.mixw(s.mixw(s.cyc(cc), gl, glide), s.mixw(s.HI, s.cyc(3.6 * u + k_), 0.4), brake)
-            off = (sum(a * b[0] for a, b in zip(w4, B4)), sum(a * b[1] for a, b in zip(w4, B4)) + 5 * math.cos(6.283 * (c - 0.15)) * live + 3 * math.sin(2.6 * u) * glide)                                            # the body lifts on each downstroke and sinks on the way up; in the glide it drifts
-            return dict(off=off, feet=sm((p - 0.86) / 0.14), th=rad(30) * (1 - brake) - rad(14) * brake + rad(4) * math.sin(6.283 * (c - 0.3)) * live, wings=(w(c - 0.05, -0.04), w(c, 0.0)), lf=sm((p - 0.72) / 0.22), caw=0.0, puff=0.0, ht=0.0, sy=1.0, tail=(0.25 + 0.75 * brake, 10 * brake))
-        tau = u - t1; o = dict(off=(0.0, 0.0), feet=1.0, lf=1.0, caw=0.0, puff=0.0, ht=0.0)
-        o['th'] = -rad(14) * math.exp(-5 * tau) * math.cos(13 * tau); o['sy'] = 1 - 0.10 * math.exp(-5 * tau) * math.sin(16 * tau); o['tail'] = (math.exp(-4 * tau), 10 * math.exp(-4 * tau) * math.cos(12 * tau))     # touchdown: it rocks forward and back on its feet, sinks and springs, and the tail bobs
-        bal = lambda k_: s.mixw(s.mixw(s.HI, s.GL, sm(tau / 0.3)), s.cyc(5 * u + k_), 0.3); fn, ff = sm((tau - 0.35) / 0.42), sm((tau - 0.22) / 0.4)                                                                     # wings out for balance, then folded away, the far one first
-        wn = None if fn > 0.98 else s.mixw(bal(0.0), s.FO, fn); wf = None if ff > 0.98 else s.mixw(bal(-0.04), s.FO, ff)
-        t2 = tau - 0.9
-        if 0 < t2 < 0.5: pf = math.sin(math.pi * t2 / 0.5) ** 0.8; o['puff'] = pf; o['th'] += rad(3.5) * math.sin(6.283 * 12 * t2) * pf; o['ht'] = rad(7) * math.sin(6.283 * 12 * t2 + 2) * pf                              # it shakes its feathers out
-        t3 = tau - 1.5
-        if 0 < t3 < 1.3:                                              # the flourish: a small crouch, then both wings thrown up and open with the tail fanned and a call, held, and folded away
-            ant = sm(t3 / 0.14) * (1 - sm((t3 - 0.14) / 0.12)); e_ = sm((t3 - 0.14) / 0.30); ob = 1 + 2.4 * (e_ - 1) ** 3 + 1.4 * (e_ - 1) ** 2; an = ob * (1 - sm((t3 - 0.82) / 0.42)); af = ob * (1 - sm((t3 - 0.72) / 0.42)); a1 = clamp(an); qv = 0.03 * math.sin(38 * t3) * a1
-            wn = s.mixw(s.FO, s.DN, an + qv) if an > 0.03 else None; wf = s.mixw(s.FO, s.DF, af - qv) if af > 0.03 else None
-            o['th'] += rad(6) * ant - rad(10) * a1; o['sy'] *= 1 - 0.06 * ant + 0.07 * a1; o['ht'] += rad(10) * ant - rad(20) * a1; o['caw'] = sm((t3 - 0.22) / 0.12) * (1 - sm((t3 - 0.62) / 0.16)); o['tail'] = (a1, -6 * a1)
-        t4 = tau - 3.0
-        if t4 > 0: o['ht'] += -rad(13) * sm(t4 / 0.25) * (1 - sm((t4 - 1.1) / 0.3))                                                                    # later, it cocks its head
+        if u < ts:
+            p = (u - t0) / (ts - t0); q = 1 - (1 - p) ** 1.6; B4 = ((-900, -200), (-560, 60), (-210, 300), (0, -22)); w4 = ((1 - q) ** 3, 3 * q * (1 - q) ** 2, 3 * q * q * (1 - q), q ** 3)        # it comes in fast and loses its speed on the way up
+            dx = 3 * ((1 - q) ** 2 * (B4[1][0] - B4[0][0]) + 2 * q * (1 - q) * (B4[2][0] - B4[1][0]) + q * q * (B4[3][0] - B4[2][0])); dy = 3 * ((1 - q) ** 2 * (B4[1][1] - B4[0][1]) + 2 * q * (1 - q) * (B4[2][1] - B4[1][1]) + q * q * (B4[3][1] - B4[2][1]))
+            climb = sm((q - 0.55) / 0.3); br = 0.5 + 0.5 * math.sin(4.2 * u); gw = s.mixw(s.mixw(s.mixw(s.GL, s.DV, sm(q / 0.25) * (1 - climb)), UP, climb), ((-2, -15), (-4, -34), (-8, -64), 0.9), 0.14 * br * (1 - climb))        # wings out; swept back in the dive; wide and high as it pulls up; they breathe a little on the air
+            return dict(off=(sum(a * b[0] for a, b in zip(w4, B4)), sum(a * b[1] for a, b in zip(w4, B4)) + 2.5 * math.sin(3.1 * u) * (1 - climb)), feet=0.0, th=rad(30) + 0.8 * max(-0.9, min(0.7, math.atan2(dy, dx))) + rad(2) * math.sin(2.3 * u), wings=(sh(gw, 3), gw), lf=sm((p - 0.8) / 0.18), caw=0.0, puff=0.0, ht=0.0, sy=1.0, tail=(0.2 + 0.8 * climb, 12 * climb))
+        th_s = rad(30) + 0.8 * max(-0.9, math.atan2(-322, 210))
+        if u < tp: v = (u - ts) / (tp - ts); gw = s.mixw(UP, s.lift(1.0, 1.05), sm(v)); return dict(off=(0.0, -22 * (1 - v * v)), feet=sm(v), th=th_s + (-rad(12) - th_s) * sm(v), wings=(sh(gw, 3), gw), lf=1.0, caw=0.0, puff=0.0, ht=0.0, sy=1.0 + 0.04 * v, tail=(1.0, 12.0))     # the drop: it lets go of the air and falls the last little way, wings left up behind it
+        tau = u - tp; o = dict(off=(0.0, 0.0), feet=1.0, lf=1.0, caw=0.0, puff=0.0, ht=0.0)
+        o['th'] = -rad(12) * math.exp(-5 * tau) * math.cos(13 * tau); o['sy'] = 1 - 0.13 * math.exp(-5 * tau) * math.sin(15 * tau + 0.3); o['tail'] = (math.exp(-3 * tau), 12 * math.exp(-4 * tau) * math.cos(12 * tau))     # the plop: it sinks into its feet and springs, rocks forward and back, and the tail bobs
+        E = lambda c_: -math.cos(math.pi * (c_ % 1.0) / 0.56) if (c_ % 1.0) < 0.56 else math.cos(math.pi * ((c_ % 1.0) - 0.56) / 0.44); amp = 0.30 * (1 - 0.6 * sm(tau / 0.85))                                               # the flutter: wings held high, beating quick and shallow, the hand a little behind the arm, dying away
+        fl = lambda k_: s.lift(0.70 + amp * E(5.5 * tau + k_ + 0.5), 0.72 + amp * E(5.5 * tau + k_ + 0.36), 0.25 * max(0.0, E(5.5 * tau + k_ + 0.25)))
+        fn, ff = sm((tau - 0.85) / 0.45), sm((tau - 0.72) / 0.45); wn = None if fn > 0.98 else s.mixw(fl(0.0), s.FO, fn); wf = None if ff > 0.98 else s.mixw(sh(fl(-0.06), 3), s.FO, ff)                                 # then folded away, the far wing first
         o['wings'] = (wf, wn); return o
     def raven(s, u, th=0.0, wings=(None, None), lf=1.0, caw=0.0, puff=0.0, ht=0.0, sy=1.0, tail=(0.0, 0.0)):       # a raven of our own, drawn feather by feather, side on and facing along the word. th turns the body; wings are two poses (far, near) or None for folded; lf lets the legs down; caw opens the beak; puff lifts the feathers; ht tips the head; sy squashes or stretches it. Returns the picture, where the middle of its body is in it, and where its feet are
         z = 3.3; W_, H_, ax, ay, C = 300, 330, 150, 235, (-8, -40); im = Image.new('RGBA', (int(W_ * z), int(H_ * z)), (0, 0, 0, 0)); d = ImageDraw.Draw(im); P = lambda pts: [((ax + x) * z, (ay + y) * z) for x, y in pts]
