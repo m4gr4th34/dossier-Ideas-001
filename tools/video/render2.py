@@ -8,7 +8,7 @@ import json, sys, os, re, math, subprocess, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 O = '/tmp/recap/out/'; W, H, FPS = 1920, 1080, 30; LEAD, TAIL = 0.40, 0.70; Z = 2
 name = sys.argv[1] if len(sys.argv) > 1 else 'recap'
-CHANNEL = 'Skytree'; DIRECTOR = 'Irfan Ali-Khan'; AI_NOTE = 'MADE WITH AI, WHICH CAN MAKE MISTAKES  ·  SOURCES IN THE DESCRIPTION'; END = {'v1': 4.8, 'v3': 5.6, 'v4': 5.6, 'v5': 6.2, 'v6': 6.2}.get(os.environ.get('LOGO_STYLE', 'v2'), 5.2)                                   # the channel name signs every frame and the end card; END seconds of end card follow the last scene
+CHANNEL = 'Skytree'; DIRECTOR = 'Irfan Ali-Khan'; AI_NOTE = 'MADE WITH AI, WHICH CAN MAKE MISTAKES  ·  SOURCES IN THE DESCRIPTION'; END = {'v1': 4.8, 'v3': 5.6, 'v4': 5.6, 'v5': 6.2, 'v6': 6.2, 'v7': 6.8}.get(os.environ.get('LOGO_STYLE', 'v2'), 5.2)                                   # the channel name signs every frame and the end card; END seconds of end card follow the last scene
 scenes = json.load(open('/tmp/recap/src/script.json')); T = json.load(open(O + 'timings.json'))
 for sc_ in scenes:                                               # "skip": [words dropped at the start, words dropped at the end] of a scene's take, to reuse a voice take without a line
     if sc_.get('skip'):
@@ -540,7 +540,7 @@ class Logo5:
     """Version 5 (trial): the name in a formal pointed-pen script, written the way a pen writes it. The centre line of every stroke is found and followed in order, so the word
     appears along the path of the nib, not as a wipe. Thick strokes thin out into hairlines like branches into twigs; slender leaves open at the ends of strokes and along them
     after the pen has passed. Motes come into being inside the frame and settle into the line just ahead of the nib."""
-    def __init__(s, px=318, font=None, gnarl=False):
+    def __init__(s, px=318, font=None, gnarl=False, baroque=False):
         from skimage.morphology import skeletonize
         from scipy import ndimage as ndi
         from PIL import ImageFilter as _F
@@ -567,21 +567,42 @@ class Logo5:
         dist2, (iy, ix) = ndi.distance_transform_edt(~sk, return_indices=True); s.tau = tau[idx[iy, ix]]; s.wordf = np.array(s.word, 'float32'); s.rgb = None; extra = []; s.disp = None
         if gnarl:                                                       # old wood: twigs and knots grow from the line, the whole shape is bent a little out of true, and it is shaded like a branch
             rng = np.random.default_rng(3); din = ndi.distance_transform_edt(a); m_ = Image.fromarray((a * 255).astype('uint8')); d = ImageDraw.Draw(m_); knots = []; mid = a.shape[0] / 2
-            for qi, q in enumerate((0.05, 0.14, 0.24, 0.34, 0.44, 0.54, 0.64, 0.74, 0.84, 0.93)):
+            def volute(px_, py_, hd, turn, R0, w0):                       # a scroll: the line curls in on itself, tightening, and ends in a bud
+                R, ww = R0, w0
+                for _ in range(420):
+                    hd += turn * 3.0 / R; nx_, ny_ = px_ + 3.0 * math.cos(hd), py_ + 3.0 * math.sin(hd); d.line([(px_, py_), (nx_, ny_)], fill=255, width=int(max(2, ww))); px_, py_ = nx_, ny_; R *= 0.986; ww = max(2.0, ww * 0.994)
+                    if R < 5: break
+                d.ellipse([px_ - ww * 1.3, py_ - ww * 1.3, px_ + ww * 1.3, py_ + ww * 1.3], fill=255)
+            spots = (0.03, 0.09, 0.15, 0.21, 0.28, 0.34, 0.41, 0.47, 0.54, 0.60, 0.67, 0.73, 0.80, 0.86, 0.92, 0.97) if baroque else (0.05, 0.14, 0.24, 0.34, 0.44, 0.54, 0.64, 0.74, 0.84, 0.93)
+            for qi, q in enumerate(spots):
                 mi = int(q * (n - 1)); x0, y0 = float(s.ox[mi]), float(s.oy[mi]); m2 = min(n - 1, mi + 16); tang = math.atan2(s.oy[m2] - s.oy[mi], s.ox[m2] - s.ox[mi]); hw = max(3.0, float(din[int(y0), int(x0)]))
                 if qi % 2 == 0:                                         # a twig, leaving the line at an angle, kinked, thinning, pointing away from the middle of the word
                     opts = [(math.sin(tang + sd * math.radians(54)) * (1 if y0 > mid else -1), sd) for sd in (1, -1)]; side = max(opts)[1]; a1 = tang + side * math.radians(rng.uniform(44, 64)); Lt = Hd * rng.uniform(0.075, 0.12); w0 = min(10.0, max(4.0, hw * 0.8)); pts = [(x0, y0)]
                     for sg in range(4): a1 += math.radians(rng.uniform(-17, 17)) - side * math.radians(5); pts.append((pts[-1][0] + Lt / 4 * math.cos(a1), pts[-1][1] + Lt / 4 * math.sin(a1)))
                     for sg in range(4): w_ = w0 * (1 - 0.2 * sg); d.line([pts[sg], pts[sg + 1]], fill=255, width=max(2, int(w_))); d.ellipse([pts[sg + 1][0] - w_ / 2, pts[sg + 1][1] - w_ / 2, pts[sg + 1][0] + w_ / 2, pts[sg + 1][1] + w_ / 2], fill=255)
-                    extra.append((pts[-1][0], pts[-1][1], math.degrees(a1), 0.085 * Hd, float(s.ot[mi]) + 0.05)); extra.append((pts[2][0], pts[2][1], math.degrees(a1) + side * 55, 0.06 * Hd, float(s.ot[mi]) + 0.04))
+                    if baroque and (qi // 2) % 3 != 2: volute(pts[-1][0], pts[-1][1], a1, side if (qi // 2) % 2 else -side, Hd * rng.uniform(0.035, 0.06), w0 * 0.55); extra.append((pts[2][0], pts[2][1], math.degrees(a1) + side * 55, 0.07 * Hd, float(s.ot[mi]) + 0.04))
+                    else: extra.append((pts[-1][0], pts[-1][1], math.degrees(a1), 0.085 * Hd, float(s.ot[mi]) + 0.05)); extra.append((pts[2][0], pts[2][1], math.degrees(a1) + side * 55, 0.06 * Hd, float(s.ot[mi]) + 0.04))
                 else: rk = max(7.0, hw * 1.45); d.ellipse([x0 - rk, y0 - rk * 0.9, x0 + rk, y0 + rk * 0.9], fill=255); knots.append((x0, y0, rk))      # a knot
-            taum = tau[idx[iy, ix]] + dist2.astype('float32') * 0.0010; H_, W_ = a.shape                                  # the clock runs on a little with distance from the line, so twigs grow outward
+            if baroque:                                                 # a last flourish where the pen leaves the paper, and one where it began
+                e_ = n - 1; b_ = max(0, e_ - 18); volute(float(s.ox[e_]), float(s.oy[e_]), math.atan2(s.oy[e_] - s.oy[b_], s.ox[e_] - s.ox[b_]), -1, Hd * 0.085, 7.0)
+                volute(float(s.ox[0]), float(s.oy[0]), math.atan2(s.oy[0] - s.oy[18], s.ox[0] - s.ox[18]), 1, Hd * 0.06, 6.0)
+            taum = tau[idx[iy, ix]] + dist2.astype('float32') * (0.0007 if baroque else 0.0010); H_, W_ = a.shape                                  # the clock runs on a little with distance from the line, so twigs grow outward
             f1 = ndi.gaussian_filter(rng.standard_normal((2, H_, W_)), (0, 16, 16)); f1 = f1 / np.abs(f1).max() * 5.0; f2 = ndi.gaussian_filter(rng.standard_normal((2, H_, W_)), (0, 5, 5)); f2 = f2 / np.abs(f2).max() * 1.6; s.disp = (f1 + f2).astype('float32')
             Y, X = np.mgrid[0:H_, 0:W_].astype('float32'); co = [Y + s.disp[0], X + s.disp[1]]; s.wordf = ndi.map_coordinates(np.array(m_, 'float32'), co, order=1); s.tau = ndi.map_coordinates(taum, co, order=1)
             ring = Image.new('L', (W_, H_), 0); dr = ImageDraw.Draw(ring)
             for x0, y0, rk in knots: dr.ellipse([x0 - rk * 0.42, y0 - rk * 0.36, x0 + rk * 0.42, y0 + rk * 0.36], outline=255, width=2); dr.arc([x0 - rk * 0.82, y0 - rk * 0.72, x0 + rk * 0.82, y0 + rk * 0.72], 200, 340, fill=170, width=2)
             din3 = ndi.distance_transform_edt(s.wordf > 128); sh = 0.70 + 0.30 * np.clip(din3 / 5.0, 0, 1); gr = ndi.gaussian_filter(rng.standard_normal((H_, W_)), (1.2, 11)); sh *= 1 + 0.08 * gr / np.abs(gr).max(); sh *= 1 - 0.32 * ndi.map_coordinates(np.array(ring, 'float32'), co, order=1) / 255
-            s.rgb = np.clip(np.array([252, 234, 206], 'float32')[None, None, :] * sh[..., None] + np.array([10, 2, -8], 'float32')[None, None, :] * (1 - sh[..., None]), 0, 255).astype('uint8')
+            col_ = np.array([252, 234, 206], 'float32')[None, None, :] * sh[..., None] + np.array([10, 2, -8], 'float32')[None, None, :] * (1 - sh[..., None])
+            if baroque:                                                 # wear: fine cracks along the grain, patches of lichen, uneven staining
+                ck = Image.new('L', (W_, H_), 0); dc = ImageDraw.Draw(ck)
+                for _ in range(16):
+                    m0 = int(rng.integers(0, n - 130)); ln = int(rng.integers(40, 120)); off = rng.normal(0, 2.2, 2); dc.line([(float(s.ox[m0 + j]) + off[0] + rng.normal(0, 0.8), float(s.oy[m0 + j]) + off[1] + rng.normal(0, 0.8)) for j in range(0, ln, 5)], fill=255, width=int(rng.integers(1, 3)))
+                col_ *= (1 - 0.42 * ndi.map_coordinates(np.array(ck, 'float32'), co, order=1) / 255)[..., None]
+                bl = np.zeros((H_, W_), 'float32')
+                for _ in range(22): m0 = int(rng.integers(0, n)); bl[int(s.oy[m0]), int(s.ox[m0])] = rng.uniform(600, 2400)
+                bl = np.clip(ndi.map_coordinates(ndi.gaussian_filter(bl, 9), co, order=1), 0, 1)[..., None]; col_ = col_ * (1 - 0.6 * bl) + np.array([150, 170, 132], 'float32')[None, None, :] * 0.6 * bl
+                st_ = ndi.gaussian_filter(rng.standard_normal((H_, W_)), 26); col_ *= (0.90 + 0.10 * st_ / np.abs(st_).max())[..., None]
+            s.rgb = np.clip(col_, 0, 255).astype('uint8')
         s.leaf = []                                                     # (x, y, angle in degrees, length, time on the 0..1 pen clock)
         for e in ends:                                                  # a leaf where a stroke ends, pointing the way the stroke was going
             if e == order[0]: pass
@@ -598,7 +619,8 @@ class Logo5:
             if all(np.hypot(s.ox[m] - z[0], s.oy[m] - z[1]) > 0.09 * Hd for z in s.leaf): s.leaf.append((float(s.ox[m]), float(s.oy[m]), ang, 0.085 * Hd, float(s.ot[m])))
         s.leaf += extra
         if s.disp is not None: s.leaf = [(x - float(s.disp[1][int(min(s.H2 - 1, max(0, y))), int(min(s.W2 - 1, max(0, x)))]), y - float(s.disp[0][int(min(s.H2 - 1, max(0, y))), int(min(s.W2 - 1, max(0, x)))]), ang, L, tq) for x, y, ang, L, tq in s.leaf]
-        s.ink = (255, 243, 220); s.lc = [(120, 186, 108), (172, 198, 112), (232, 180, 92), (214, 136, 86)] if gnarl else [(128, 198, 116), (182, 214, 124), (236, 190, 98)]; s.T0, s.TW = 0.75, 2.5; s.final = s.art(2.0, 99.0); s.bbox = s.final.getbbox()
+        s.fall = {5: 3.7, 9: 4.3, 13: 4.9} if baroque else {}
+        s.ink = (255, 243, 220); s.lc = ([(110, 170, 100), (160, 182, 104), (222, 168, 84), (196, 118, 72), (150, 104, 66)] if baroque else [(120, 186, 108), (172, 198, 112), (232, 180, 92), (214, 136, 86)]) if gnarl else [(128, 198, 116), (182, 214, 124), (236, 190, 98)]; s.T0, s.TW = 0.75, 2.5; s.final = s.art(2.0, 99.0); s.bbox = s.final.getbbox()
         rng = np.random.default_rng(5); my, mx = np.nonzero(a); nP = 4200; pick = rng.integers(0, len(my), nP); s.tx = mx[pick] / k; s.ty = my[pick] / k; s.ta = s.T0 + s.TW * s.tau[my[pick], mx[pick]] - 0.03
         s.cx, s.cy = s.w1 / 2, s.h1 / 2; s.r0 = rng.uniform(80, 520, nP); s.th = rng.uniform(0, 6.283, nP); s.om = rng.uniform(0.45, 1.0, nP); s.d0 = rng.uniform(0, 0.45, nP); s.ph = rng.uniform(0, 6.283, nP)
         m = 18; s.fx = rng.uniform(s.w1 * 0.06, s.w1 * 0.94, m); s.fy = rng.uniform(10, s.h1 * 0.45, m); s.fp = rng.uniform(0, 6.28, m); s.fr = rng.uniform(2.2, 4.4, m)
@@ -610,10 +632,14 @@ class Logo5:
         for n_, (x0, y0, ang, L, tq) in enumerate(s.leaf):
             q = (u - (s.T0 + s.TW * tq + 0.10)) / 0.55
             if q <= 0: continue
-            e = 1 - (1 - clamp(q)) ** 3; th = math.radians(ang + (1 - e) * 26 * (1 if n_ % 2 else -1) + (3.5 * math.sin(1.6 * u + 1.7 * n_) if u < 90 else 0)); Lr = L * max(0.04, e); ca, sa = math.cos(th), math.sin(th)
+            e = 1 - (1 - clamp(q)) ** 3; th = math.radians(ang + (1 - e) * 26 * (1 if n_ % 2 else -1) + (3.5 * math.sin(1.6 * u + 1.7 * n_) if u < 90 else 0)); Lr = L * max(0.04, e); fa = 255
+            if n_ in s.fall and s.fall[n_] < u < 90:                   # a few leaves let go and drift down
+                v_ = u - s.fall[n_]; x0 = x0 + 44 * math.sin(2.3 * v_ + n_); y0 = y0 + 150 * v_ ** 1.25; th += math.radians(70 * v_ * (1 if n_ % 2 else -1)); fa = int(255 * clamp(1.6 - v_ * 0.9))
+                if fa <= 0: continue
+            ca, sa = math.cos(th), math.sin(th)
             prof = [(v / 14, 0.30 * Lr * math.sin(math.pi * v / 14) ** 0.9 * (1 - 0.35 * v / 14)) for v in range(15)]
             poly = [(x0 + ca * Lr * v - sa * w_, y0 + sa * Lr * v + ca * w_) for v, w_ in prof] + [(x0 + ca * Lr * v + sa * w_, y0 + sa * Lr * v - ca * w_) for v, w_ in reversed(prof)]
-            d.polygon(poly, fill=s.lc[n_ % len(s.lc)] + (255,)); d.line([(x0, y0), (x0 + ca * Lr * 0.9, y0 + sa * Lr * 0.9)], fill=(40, 30, 20, 120), width=max(1, int(L * 0.03)))
+            d.polygon(poly, fill=s.lc[n_ % len(s.lc)] + (fa,)); d.line([(x0, y0), (x0 + ca * Lr * 0.9, y0 + sa * Lr * 0.9)], fill=(40, 30, 20, int(120 * fa / 255)), width=max(1, int(L * 0.03)))
         return im
     def small(s, h):
         b = s.final.crop(s.bbox); return b.resize((int(b.width * h / b.height), h), Image.LANCZOS)
@@ -641,7 +667,7 @@ if LOGO_STYLE == 'v2' and not os.path.exists('/tmp/fonts/Fraunces.ttf'): LOGO_ST
 if LOGO_STYLE == 'v3': LOGO = Logo3(); SIG = LOGO.small(54)
 elif LOGO_STYLE == 'v4': LOGO = Logo4(); SIG = LOGO.small(60)
 elif LOGO_STYLE == 'v5': LOGO = Logo5(); SIG = LOGO.small(70)
-elif LOGO_STYLE == 'v6': LOGO = Logo5(px=384, font=os.environ.get('LOGO_FONT', 'AlexBrush'), gnarl=True); SIG = LOGO.small(70)
+elif LOGO_STYLE in ('v6', 'v7'): LOGO = Logo5(px=384, font=os.environ.get('LOGO_FONT', 'AlexBrush'), gnarl=True, baroque=LOGO_STYLE == 'v7'); SIG = LOGO.small(70)
 else: LOGO = Logo(style=LOGO_STYLE); _lg = LOGO.draw(); _lg = _lg.crop(_lg.getbbox()); SIG = _lg.resize((int(_lg.width * 44 / _lg.height), 44), Image.LANCZOS)
 SIG.putalpha(SIG.getchannel('A').point(lambda v_: int(v_ * 0.8)))   # the only standing mark on a frame: the wordmark, small and quiet
 DUR = {'big': 0.8, 'dots': 0.8, 'curve': 1.4, 'icon': 1.5}; ICS = {'i': -1, 'c': {}}; LOOP = 3.6; NST = 108
@@ -649,10 +675,10 @@ def put(fr, sp, x, y, a):
     if a <= 0.004: return
     if a >= 0.996: fr.paste(sp, (int(x), int(y)), sp)
     else: fr.paste(sp, (int(x), int(y)), sp.getchannel('A').point(lambda v: int(v * a)))
-GLOW = blob(640, (224, 142, 56), 120 if LOGO_STYLE == 'v3' else 110) if LOGO_STYLE in ('v2', 'v3', 'v4', 'v5', 'v6') else None
+GLOW = blob(640, (224, 142, 56), 120 if LOGO_STYLE == 'v3' else 110) if LOGO_STYLE in ('v2', 'v3', 'v4', 'v5', 'v6', 'v7') else None
 if LOGO_STYLE == 'v3': GLOW = GLOW.resize((2300, 760), Image.BICUBIC)      # a low, wide light along the ground: a small sunrise behind the tree
 def endcard(u, t):                                               # the channel's ident, the same at the end of every video: the name grows out of the ground letter by letter, bounces, and puts out leaves
-    fr = BASE.copy(); warm = LOGO_STYLE in ('v2', 'v3', 'v4', 'v5', 'v6'); v3 = LOGO_STYLE == 'v3'; v4 = LOGO_STYLE in ('v4', 'v5', 'v6'); v5 = LOGO_STYLE in ('v5', 'v6')
+    fr = BASE.copy(); warm = LOGO_STYLE in ('v2', 'v3', 'v4', 'v5', 'v6', 'v7'); v3 = LOGO_STYLE == 'v3'; v4 = LOGO_STYLE in ('v4', 'v5', 'v6', 'v7'); v5 = LOGO_STYLE in ('v5', 'v6', 'v7')
     fr.paste(B1, (int(1380 + 150 * math.sin(t * 0.21) - 560), int(300 + 90 * math.cos(t * 0.17) - 560)), B1)
     fr.paste(B2, (int(360 + 160 * math.sin(t * 0.13 + 2) - 460), int(840 + 70 * math.cos(t * 0.19) - 460)), B2)
     if VIZ and u < 0.7:
