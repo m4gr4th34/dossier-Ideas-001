@@ -8,7 +8,7 @@ import json, sys, os, re, math, subprocess, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 O = '/tmp/recap/out/'; W, H, FPS = 1920, 1080, 30; LEAD, TAIL = 0.40, 0.70; Z = 2
 name = sys.argv[1] if len(sys.argv) > 1 else 'recap'
-CHANNEL = 'Skytree'; DIRECTOR = 'Irfan Ali-Khan'; AI_NOTE = 'MADE WITH AI, WHICH CAN MAKE MISTAKES  ·  SOURCES IN THE DESCRIPTION'; END = 5.2 if os.environ.get('LOGO_STYLE') == 'v2' else 4.8                                   # the channel name signs every frame and the end card; END seconds of end card follow the last scene
+CHANNEL = 'Skytree'; DIRECTOR = 'Irfan Ali-Khan'; AI_NOTE = 'MADE WITH AI, WHICH CAN MAKE MISTAKES  ·  SOURCES IN THE DESCRIPTION'; END = {'v2': 5.2, 'v3': 5.6}.get(os.environ.get('LOGO_STYLE'), 4.8)                                   # the channel name signs every frame and the end card; END seconds of end card follow the last scene
 scenes = json.load(open('/tmp/recap/src/script.json')); T = json.load(open(O + 'timings.json'))
 for sc_ in scenes:                                               # "skip": [words dropped at the start, words dropped at the end] of a scene's take, to reuse a voice take without a line
     if sc_.get('skip'):
@@ -407,29 +407,95 @@ class Logo:
             else:
                 r2 *= (1 + (0.12 * math.sin(3 * u + n_) if not big else 0)); d.polygon([(sx_ + r2 * (1.0 if v % 2 == 0 else 0.34) * math.cos(v * math.pi / 4), sy_ + r2 * (1.0 if v % 2 == 0 else 0.34) * math.sin(v * math.pi / 4)) for v in range(8)], fill=STAR + (255,))
         return im.resize((s.w // s.k, s.h // s.k), Image.LANCZOS)
-LOGO_STYLE = os.environ.get('LOGO_STYLE', 'v1')                  # 'v1' is the approved wordmark; 'v2' is the warmer trial
-LOGO = Logo(style=LOGO_STYLE); _lg = LOGO.draw(); _lg = _lg.crop(_lg.getbbox()); SIG = _lg.resize((int(_lg.width * 44 / _lg.height), 44), Image.LANCZOS); SIG.putalpha(SIG.getchannel('A').point(lambda v_: int(v_ * 0.8)))   # the only standing mark on a frame: the wordmark, small and quiet
+class Logo3:
+    """Version 3 (trial): the name is a little tree. Lowercase, round and squat; the t in the middle is the trunk and carries a small round crown.
+    It grows from dust, like the pictures in the episodes: glowing motes drift down to the ground, the word rises out of them from the bottom up, the crown puffs out, a few fireflies stay."""
+    def __init__(s, px=176):
+        from PIL import ImageFilter as _F
+        k = 2; f = ImageFont.truetype('/tmp/fonts/Fredoka.ttf', int(px * k)); f.set_variation_by_axes([700, 108]); word = CHANNEL.lower(); it = word.index('t')
+        tw = int(SCR.textlength(word, font=f)); asc, desc = f.getmetrics(); lay = Image.new('L', (tw + 80, asc + desc + 80), 0); ImageDraw.Draw(lay).text((40, 40), word, font=f, fill=255)
+        bb = lay.getbbox(); lay = lay.crop(bb); lay = lay.resize((lay.width, int(lay.height * 0.90)), Image.LANCZOS)                                   # squashed: short and chubby
+        xt0 = int(40 + SCR.textlength(word[:it], font=f) - bb[0]); xt1 = int(40 + SCR.textlength(word[:it + 1], font=f) - bb[0]); xs1 = int(40 + SCR.textlength(word[:1], font=f) - bb[0])
+        a = np.array(lay) > 128; ground = np.nonzero(a[:, :xs1].any(axis=1))[0].max(); col = a[:, xt0:xt1]; top = np.nonzero(col.any(axis=1))[0].min(); xs = np.nonzero(col[top:top + 8].any(axis=0))[0]
+        stem = xs.max() - xs.min() + 1; tx = xt0 + (xs.max() + xs.min()) / 2; Hw = ground - np.nonzero(a.any(axis=1))[0].min(); TH = int(0.78 * Hw); R = int(0.66 * Hw); px_, py_ = int(0.6 * R) + 60, TH + R + 90
+        s.W2, s.H2 = lay.width + 2 * px_, lay.height + py_ + 40; s.k = k; s.ground = ground + py_; tx += px_; ty = top + py_
+        body_ = Image.new('L', (s.W2, s.H2), 0); body_.paste(lay, (px_, py_)); d = ImageDraw.Draw(body_); lean = 0.10 * TH; L_, R_ = [], []
+        for q in range(25):                                             # the trunk: the t's own stem carried upward, narrowing, leaning a little
+            v = q / 24; cx = tx + lean * v * v; cy = ty + 8 - (TH + 8) * v; hw = stem / 2 * (1 - 0.40 * v); L_.append((cx - hw, cy)); R_.append((cx + hw, cy))
+        d.polygon(L_ + R_[::-1], fill=255)
+        for v, side in ((0.50, -1), (0.70, 1)):                         # two twigs
+            cx = tx + lean * v * v; cy = ty - TH * v; ln = 0.20 * Hw; an = math.radians(-90 + side * 50); ex, ey = cx + ln * math.cos(an), cy + ln * math.sin(an); wd = int(stem * 0.40)
+            d.line([(cx, cy), (ex, ey)], fill=255, width=wd); d.ellipse([ex - wd / 2, ey - wd / 2, ex + wd / 2, ey + wd / 2], fill=255)
+        s.body = body_; s.top = (tx + lean, ty - TH); u_ = R / 1.5; cx0, cy0 = s.top
+        s.crown = [(cx0 + dx * u_, cy0 + dy * u_, rr * u_, c) for dx, dy, rr, c in [(-0.82, 0.24, 0.74, (88, 172, 112)), (0.84, 0.22, 0.74, (100, 184, 118)), (-0.42, -0.50, 0.74, (124, 204, 128)), (0.46, -0.52, 0.72, (112, 196, 122)), (0.0, -0.02, 0.98, (142, 214, 134)), (-0.04, -0.86, 0.52, (176, 230, 146))]]
+        s.ink = (255, 244, 224); s.final = s.art(1.0); s.bbox = s.final.getbbox()
+        fa = np.array(s.final); ys, xs_ = np.nonzero(fa[..., 3] > 128); rng = np.random.default_rng(11); n = 5200; pick = rng.integers(0, len(ys), n); s.ty = ys[pick] / k; s.tx = xs_[pick] / k; s.col = fa[ys[pick], xs_[pick], :3].astype('float32') / 255
+        g1 = s.ground / k; ymin = ys.min() / k; s.hf = np.clip((g1 - s.ty) / (g1 - ymin), 0, 1); s.w1, s.h1 = s.W2 // k, s.H2 // k
+        s.sx = rng.uniform(-260, s.w1 + 260, n); s.sy = rng.uniform(-420, s.h1 * 0.5, n); s.gx = s.tx + rng.normal(0, 26, n); s.gy = g1 + rng.normal(0, 3.0, n); s.d0 = rng.uniform(0, 0.35, n); s.jit = rng.uniform(-0.08, 0.08, n); s.ph = rng.uniform(0, 6.28, n); s.amp = rng.uniform(8, 30, n)
+        m = 16; s.fx = rng.uniform(s.w1 * 0.12, s.w1 * 0.88, m); s.fy = rng.uniform(10, (s.top[1] / k) + 60, m); s.fp = rng.uniform(0, 6.28, m); s.fr = rng.uniform(2.2, 4.2, m); s.F = _F
+        ng = 420; s.dx = rng.uniform(s.w1 * 0.06, s.w1 * 0.94, ng); s.dy = g1 + 6 + rng.normal(0, 2.2, ng); s.dd = rng.uniform(0.2, 1.1, ng); s.g1 = g1; s.ymin = ymin
+    def art(s, cs=1.0, crown=True):                                  # the finished drawing; cs scales the crown about the top of the trunk
+        im = Image.new('RGBA', (s.W2, s.H2), (0, 0, 0, 0)); im.paste(Image.new('RGBA', (s.W2, s.H2), s.ink + (255,)), (0, 0), s.body)
+        if crown and cs > 0.02:
+            d = ImageDraw.Draw(im); cx0, cy0 = s.top
+            for cx, cy, rr, c in s.crown: x = cx0 + (cx - cx0) * cs; y = cy0 + (cy - cy0) * cs; q = rr * cs; d.ellipse([x - q, y - q, x + q, y + q], fill=c + (255,))
+            for cx, cy, rr, c in (s.crown[0], s.crown[3], s.crown[4]): x = cx0 + (cx - cx0) * cs + rr * cs * 0.22; y = cy0 + (cy - cy0) * cs - rr * cs * 0.12; q = rr * cs * 0.13; d.ellipse([x - q, y - q, x + q, y + q], fill=(255, 220, 140, 255))      # three small golden lights in the leaves
+        return im
+    def small(s, h):
+        b = s.final.crop(s.bbox); return b.resize((int(b.width * h / b.height), h), Image.LANCZOS)
+    def put(s, fr, u, cx, cy):                                       # draws the ident at time u, centred on (cx, cy), onto the frame
+        k = s.k; x0 = int(cx - s.w1 / 2); y0 = int(cy - s.h1 / 2); front = (u - 1.2) / 1.15; hop = 1 + (0.075 * math.exp(-5 * (u - 2.35)) * math.sin(13 * (u - 2.35)) if u > 2.35 else 0)
+        if front > 0:                                                # the solid word rises from the ground up, behind the motes
+            cs = boing((u - 2.25) / 0.5, 3.0) * (1 + 0.012 * math.sin(2.2 * u)) if u > 2.25 else 0.0; im = s.art(cs)
+            rows = np.arange(s.H2) / k; hfr = (s.g1 - rows) / (s.g1 - s.ymin); al = np.clip((front - hfr) / 0.07, 0, 1)
+            if u < 2.6: A = np.array(im.getchannel('A'), 'float32') * al[:, None]; cr = Image.new('L', (s.W2, s.H2), 0); d = ImageDraw.Draw(cr); [d.ellipse([c_[0] - c_[2] * 1.2, c_[1] - c_[2] * 1.2, c_[0] + c_[2] * 1.2, c_[1] + c_[2] * 1.2], fill=255) for c_ in s.crown]; A = np.maximum(A, np.array(im.getchannel('A'), 'float32') * (np.array(cr) > 0)) if cs > 0 else A; im.putalpha(Image.fromarray(A.astype('uint8')))
+            im = im.resize((s.w1, s.h1), Image.LANCZOS)
+            if hop != 1: hh = int(s.h1 * hop); gy = int(s.g1); im2 = im.resize((int(s.w1 * (2 - hop)), hh), Image.BICUBIC); fr.paste(im2, (x0 + (s.w1 - im2.width) // 2, y0 + gy - int(gy * hop)), im2)
+            else: fr.paste(im, (x0, y0), im)
+        buf = np.zeros((s.h1 + 500, s.w1 + 600, 3), 'float32'); ox, oy = 300, 440                                              # motes, drawn as light
+        ea = np.clip((u - s.d0) / 0.95, 0, 1); ea = 1 - (1 - ea) ** 3; arrive = 0.95 + 1.1 * s.hf + s.jit; eb = np.clip((u - arrive) / 0.5, 0, 1); eb = eb * eb * (3 - 2 * eb)
+        px = s.sx + (s.gx - s.sx) * ea; py = s.sy + (s.gy - s.sy) * ea + np.sin(ea * 3.1416) * -30; px = px + (s.tx - px) * eb + np.sin(eb * 3.1416) * s.amp * np.cos(s.ph); py = py + (s.ty - py) * eb + np.sin(eb * 3.1416) * s.amp * np.sin(s.ph) * 0.6
+        px = px + (1 - eb) * 3 * np.sin(2.3 * u + s.ph); al = np.clip(u / 0.35, 0, 1) * (1 - np.clip((u - arrive - 0.45) / 0.35, 0, 1)) * (0.55 + 0.45 * np.sin(5 * u + s.ph) ** 2)
+        warm = np.array([1.0, 0.82, 0.5], 'float32'); col = warm[None, :] * (1 - eb[:, None]) + s.col * eb[:, None]
+        xi = np.clip((px + ox).astype(int), 0, buf.shape[1] - 1); yi = np.clip((py + oy).astype(int), 0, buf.shape[0] - 1); np.add.at(buf, (yi, xi), col * (al * 0.85)[:, None])
+        ga = np.clip((u - s.dd) / 0.6, 0, 1) * (0.5 + 0.3 * np.sin(1.7 * u + s.dx)); xi = np.clip((s.dx + ox).astype(int), 0, buf.shape[1] - 1); yi = np.clip((s.dy + oy).astype(int), 0, buf.shape[0] - 1); np.add.at(buf, (yi, xi), warm[None, :] * (ga * 0.55)[:, None])   # dust that stays on the ground
+        img = Image.fromarray((np.clip(buf, 0, 1) * 255).astype('uint8')); glow = np.array(img.filter(s.F.GaussianBlur(3.2)), 'float32') * 2.4 + np.array(img.filter(s.F.GaussianBlur(1.0)), 'float32') * 1.6
+        reg = (x0 - ox, y0 - oy, x0 - ox + buf.shape[1], y0 - oy + buf.shape[0]); base = np.array(fr.crop(reg), 'float32'); fr.paste(Image.fromarray(np.clip(base + glow, 0, 255).astype('uint8')), reg[:2])
+        d = ImageDraw.Draw(fr, 'RGBA')
+        for n_ in range(len(s.fx)):                                  # fireflies that stay: soft warm lights, drifting and breathing
+            q = (u - 1.6 - 0.08 * n_) / 0.4
+            if q <= 0: continue
+            fx = x0 + s.fx[n_] + 16 * math.sin(0.8 * u + s.fp[n_]); fy = y0 + s.fy[n_] + 10 * math.cos(1.1 * u + 2 * s.fp[n_]); br = min(1.0, q) * (0.6 + 0.4 * math.sin(2.2 * u + s.fp[n_]) ** 2); r2 = s.fr[n_]
+            for m_, al_ in ((3.4, 20), (2.2, 44), (1.3, 110), (0.7, 255)): d.ellipse([fx - r2 * m_, fy - r2 * m_, fx + r2 * m_, fy + r2 * m_], fill=(255, 216, 132, int(al_ * br)))
+        return fr
+LOGO_STYLE = os.environ.get('LOGO_STYLE', 'v1')                  # 'v1' is the approved wordmark; 'v2' and 'v3' are trials
+if LOGO_STYLE == 'v3': LOGO = Logo3(); SIG = LOGO.small(54)
+else: LOGO = Logo(style=LOGO_STYLE); _lg = LOGO.draw(); _lg = _lg.crop(_lg.getbbox()); SIG = _lg.resize((int(_lg.width * 44 / _lg.height), 44), Image.LANCZOS)
+SIG.putalpha(SIG.getchannel('A').point(lambda v_: int(v_ * 0.8)))   # the only standing mark on a frame: the wordmark, small and quiet
 DUR = {'big': 0.8, 'dots': 0.8, 'curve': 1.4, 'icon': 1.5}; ICS = {'i': -1, 'c': {}}; LOOP = 3.6; NST = 108
 def put(fr, sp, x, y, a):
     if a <= 0.004: return
     if a >= 0.996: fr.paste(sp, (int(x), int(y)), sp)
     else: fr.paste(sp, (int(x), int(y)), sp.getchannel('A').point(lambda v: int(v * a)))
-GLOW = blob(640, (224, 142, 56), 110) if LOGO_STYLE == 'v2' else None
+GLOW = blob(640, (224, 142, 56), 110 if LOGO_STYLE == 'v2' else 120) if LOGO_STYLE in ('v2', 'v3') else None
+if LOGO_STYLE == 'v3': GLOW = GLOW.resize((2300, 760), Image.BICUBIC)      # a low, wide light along the ground: a small sunrise behind the tree
 def endcard(u, t):                                               # the channel's ident, the same at the end of every video: the name grows out of the ground letter by letter, bounces, and puts out leaves
-    fr = BASE.copy(); warm = LOGO_STYLE == 'v2'
+    fr = BASE.copy(); warm = LOGO_STYLE in ('v2', 'v3'); v3 = LOGO_STYLE == 'v3'
     fr.paste(B1, (int(1380 + 150 * math.sin(t * 0.21) - 560), int(300 + 90 * math.cos(t * 0.17) - 560)), B1)
     fr.paste(B2, (int(360 + 160 * math.sin(t * 0.13 + 2) - 460), int(840 + 70 * math.cos(t * 0.19) - 460)), B2)
     if VIZ and u < 0.7:
         try: VIZ.acc, VIZ.mono = np.array(ACC, 'float32') / 255, mono; fr = VIZ.layer(fr, len(plan) - 1, plan[-1]['D'] + u, t)
         except Exception: pass
     fr = Image.blend(fr, Image.new('RGB', (W, H), (22, 15, 12) if warm else INK2), 0.2 + 0.8 * ease(u / 0.6))             # the last picture clears away, so the ident plays on the same ground every time
-    if warm: g_ = ease((u - 0.2) / 1.6) * (0.92 + 0.08 * math.sin(1.7 * u)); fr.paste(GLOW, (W // 2 - 640, 430 - 640), GLOW.getchannel('A').point(lambda v_: int(v_ * g_)))      # lamplight behind the name
-    lg = LOGO.draw(u); fr.paste(lg, ((W - lg.width) // 2, 400 - lg.height // 2), lg); d = ImageDraw.Draw(fr); ground = (22, 15, 12) if warm else INK2
-    mixc = lambda c, k: tuple(int(b + (v - b) * k) for v, b in zip(c, ground)); tb = 2.6 if warm else 2.2
+    if warm: g_ = (ease((u - 0.9) / 2.2) if v3 else ease((u - 0.2) / 1.6)) * (0.94 + 0.06 * math.sin(1.7 * u)); fr.paste(GLOW, (W // 2 - GLOW.width // 2, (470 if v3 else 430) - GLOW.height // 2), GLOW.getchannel('A').point(lambda v_: int(v_ * g_)))      # lamplight behind the name; in v3 it comes up like a dawn as the tree grows
+    if v3: fr = LOGO.put(fr, u, W // 2, 330)
+    else: lg = LOGO.draw(u); fr.paste(lg, ((W - lg.width) // 2, 400 - lg.height // 2), lg)
+    d = ImageDraw.Draw(fr); ground = (64, 42, 24) if warm else INK2
+    mixc = lambda c, k: tuple(int(b + (v - b) * k) for v, b in zip(c, ground)); tb = 3.0 if v3 else (2.6 if warm else 2.2)
     b_ = ease((u - tb) / 0.5)
-    if warm and b_ > 0: d.line([(W / 2 - 150 + 300 * b_ * q / 30, 560 + 16 * math.sin(math.pi * b_ * q / 30)) for q in range(31)], fill=mixc((244, 196, 96), min(1.0, b_ * 2)), width=4, joint='curve')      # a small smile of an underline
+    if warm and not v3 and b_ > 0: d.line([(W / 2 - 150 + 300 * b_ * q / 30, 560 + 16 * math.sin(math.pi * b_ * q / 30)) for q in range(31)], fill=mixc((244, 196, 96), min(1.0, b_ * 2)), width=4, joint='curve')      # a small smile of an underline
     elif not warm: d.rectangle([W / 2 - 80 * b_, 566, W / 2 + 80 * b_, 569], fill=mixc(LEAF, b_))
-    if DIRECTOR and u > tb - 0.2 + 0.05:
+    if DIRECTOR and u > tb - 0.2 + 0.12:
         c_ = ease((u - tb - 0.2) / 0.6); f3 = body(50); l3 = 'Directed by ' + DIRECTOR; w3 = d.textlength(l3, font=f3); d.text(((W - w3) / 2, 604 + (1 - c_) * 10), l3, font=f3, fill=mixc((250, 236, 214) if warm else SOFT, c_))
     e_ = ease((u - tb - 0.5) / 0.6); f2 = mono(22); w2 = swidth(AI_NOTE, f2, 3)
     if e_ > 0.03: spaced(d, ((W - w2) / 2, 720), AI_NOTE, f2, mixc((170, 150, 128) if warm else AHEAD, e_), 3)
@@ -472,7 +538,7 @@ def frame(t):
         x = 110
         for w, s0, e0 in ch:
             col = WHITE if tau >= e0 else (ACC if tau >= s0 - 0.03 else AHEAD); d.text((x, 928), w, font=f_cap, fill=col); x += d.textlength(w + ' ', font=f_cap)
-    fr.paste(SIG, (W - 110 - SIG.width, 1006), SIG)
+    fr.paste(SIG, (W - 110 - SIG.width, 1052 - SIG.height), SIG)
     return fr
 
 # ---- sound: the voice, plus soft cues made here (a tick when something appears, a breath of air between scenes) ----
@@ -512,6 +578,6 @@ spaced(dth, (110, 92), scenes[0].get('series', 'RESEARCH LOG'), mono(30), ACC, 5
 if VIZ: VIZ.cfgs[0] = dict(VIZ.cfgs[0], c=[1480, 560], R=330, zoom=[1, 1]); th = VIZ.layer(th, 0, plan[0]['D'] * 0.7, plan[0]['D'] * 0.7); dth = ImageDraw.Draw(th)
 TH_ = None if LOOK else (scenes[0].get('icon') or (ICON_LIST[0] if ICON_LIST else None))
 if TH_: ic = icon_sprite({'name': TH_, 'size': 560}, 1.0, 0.3); th.paste(ic, (1290, 260), ic)
-th.paste(SIG, (110, 990), SIG)
+th.paste(SIG, (110, 1040 - SIG.height), SIG)
 th.resize((1280, 720), Image.LANCZOS).save(O + name + '.thumb.jpg', quality=90)
 print('built', name, '%.1fs' % (TOTAL + END))
