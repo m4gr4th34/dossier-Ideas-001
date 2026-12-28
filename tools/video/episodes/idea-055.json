@@ -71,8 +71,10 @@
   "icon": "ledger",
   "look": "particles",
   "viz": {
-   "kind": "board"
-  }
+   "kind": "board",
+   "enter": "burst"
+  },
+  "theme": "green"
  },
  {
   "id": "s2",
@@ -125,7 +127,17 @@
   ],
   "icon": "chess",
   "viz": {
-   "kind": "pages"
+   "kind": "stacks",
+   "grow": [
+    0,
+    1
+   ],
+   "at": [
+    0.45,
+    0.97
+   ],
+   "show": 0.0,
+   "enter": "rain"
   }
  },
  {
@@ -175,7 +187,7 @@
    },
    {
     "t": "para",
-    "text": "The engine’s own regular test matches against its last release.",
+    "text": "The engine\u2019s own regular test matches against its last release.",
     "size": 46,
     "st": 1
    }
@@ -184,8 +196,10 @@
   "viz": {
    "kind": "board",
    "yaw": 2.2,
-   "pitch": 0.4
-  }
+   "pitch": 0.4,
+   "enter": "swirl"
+  },
+  "layout": "right"
  },
  {
   "id": "s4",
@@ -261,20 +275,25 @@
   ],
   "icon": "scales",
   "viz": {
-   "kind": "board",
-   "cols": [
-    2907,
-    850
+   "kind": "stacks",
+   "grow": [
+    1,
+    1
    ],
-   "at": [
-    0.2,
-    0.7
-   ]
+   "show_at": [
+    0.15,
+    0.6
+   ],
+   "c": [
+    1575,
+    790
+   ],
+   "R": 255
   }
  },
  {
   "id": "s5",
-  "label": "HOW SURE",
+  "label": "THE CATCH",
   "parts": [
    [
     "How far to trust this? My first run counted some changes twice. I fixed it, and published both runs.",
@@ -288,35 +307,33 @@
   "screen": [
    {
     "t": "title",
-    "text": "How far to trust this?"
+    "text": "The catch"
    },
    {
-    "t": "para",
-    "text": "The first run counted some changes twice. Fixed, and both runs are published."
+    "t": "bar",
+    "text": "My first run counted some changes twice. Fixed, and both runs are published.",
+    "col": "teal",
+    "size": 46
    },
    {
-    "t": "para",
-    "text": "Part of the gap may come from the two kinds of test using different conditions.",
-    "st": 1
-   },
-   {
-    "t": "gap",
-    "h": 16
-   },
-   {
-    "t": "para",
-    "text": "No person has checked it.",
-    "font": "serif",
-    "col": "coral",
-    "size": 58,
+    "t": "bar",
+    "text": "The two kinds of test also ran under different conditions.",
+    "col": "teal",
+    "size": 46,
     "st": 1
    }
   ],
   "icon": "magnifier",
   "viz": {
-   "kind": "pages",
-   "scan": true
-  }
+   "kind": "board",
+   "yaw": -0.9,
+   "pitch": 0.7
+  },
+  "skip": [
+   5,
+   6
+  ],
+  "layout": "right"
  },
  {
   "id": "s6",
@@ -349,7 +366,7 @@
    },
    {
     "t": "bar",
-    "text": "Would you trust an AI’s own count of its wins?",
+    "text": "Would you trust an AI\u2019s own count of its wins?",
     "col": "teal",
     "size": 68,
     "st": 1
@@ -360,12 +377,22 @@
    },
    {
     "t": "src",
-    "text": "IDEA 55 OF 73, FROM A 72-HOUR IDEA SPRINT | SOURCE: THE ENGINE’S PUBLIC COMMIT LOG AND TEST TABLE"
+    "text": "IDEA 55 OF 73, FROM A 72-HOUR IDEA SPRINT | SOURCE: THE ENGINE\u2019S PUBLIC COMMIT LOG AND TEST TABLE"
    }
   ],
   "icon": "loop",
   "viz": {
-   "kind": "crowd"
+   "kind": "stacks",
+   "grow": [
+    1,
+    1
+   ],
+   "show": 1.0,
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "yaw": -0.2
   }
  }
 ]

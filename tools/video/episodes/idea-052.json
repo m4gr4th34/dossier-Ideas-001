@@ -51,7 +51,8 @@
     118
    ],
    "fade": false
-  }
+  },
+  "theme": "violet"
  },
  {
   "id": "s2",
@@ -173,7 +174,8 @@
    "at": [
     0.08,
     0.8
-   ]
+   ],
+   "enter": "swirl"
   }
  },
  {
@@ -205,7 +207,7 @@
    },
    {
     "t": "big",
-    "text": "−0.68",
+    "text": "\u22120.68",
     "cap": [
      "MAGNITUDES LOST",
      "UNDER A BRIGHT MOON"
@@ -268,7 +270,7 @@
    },
    {
     "t": "para",
-    "text": "Each site’s moonless sky, compared with a satellite-based atlas:",
+    "text": "Each site\u2019s moonless sky, compared with a satellite-based atlas:",
     "st": 0,
     "col": "soft",
     "size": 44,
@@ -306,7 +308,8 @@
     690
    ],
    "R": 300,
-   "sat": true
+   "sat": true,
+   "enter": "rain"
   }
  },
  {

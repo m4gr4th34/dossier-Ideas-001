@@ -201,6 +201,17 @@ class Viz:
         a = slice(nl, n); m = n - nl; k2 = np.arange(m) * N // m; qx = (np.random.default_rng(12).random(N) * 1.4 - 0.7)[k2]; d2 = rank[k2] < bad; l2 = (rank[k2] < on * N) & ~d2
         P[a] = s.gn[a] * 0.02; P[a, 0] += qx; P[a, 2] += (k2 / (N - 1) - 0.5) * 1.7; P[a, 1] += -0.18; C[a] = np.where(l2[:, None], s.CORAL[None, :] * 2.2, np.where(d2[:, None], np.array([0.5, 0.08, 0.08], 'float32')[None, :], s.acc[None, :] * 0.12)); S[a] = 1.0
         return P, C, S, 0.25 * math.sin(0.2 * t) + 0.3, 0.75
+    def k_stacks(s, cfg, u, tau, t):
+        """Two stacks of discs, one disc per fifty points: what a ledger claims ('a' discs, warm, swaying) beside what was measured ('b' discs). 'grow' drops the first stack into place, 'show' the second."""
+        n, r, g, P, C, S = s.base(); A = int(cfg.get('a', 58)); B = int(cfg.get('b', 17)); grow = s.kf(cfg, 'grow', u, [1, 1]); show = float(ease((u - cfg.get('show_at', [0, 0])[0]) / max(1e-6, cfg.get('show_at', [0, 0])[1] - cfg.get('show_at', [0, 0])[0]))) if 'show_at' in cfg else cfg.get('show', 1.0)
+        nb = n - 2500; nd = A + B; per = nb // nd; a = slice(0, nb); k = np.minimum(np.arange(nb) // per, nd - 1); left = k < A; j = np.where(left, k, k - A).astype('float32'); dy = 1.5 / max(A, B)
+        up = np.clip(np.where(left, A * grow, B * show) - j, 0, 1); rim = r[a, 3] < 0.5; th = r[a, 0] * 6.2832; rad = np.where(rim, 0.25, 0.25 * np.sqrt(r[a, 1]))
+        lean = np.where(left, 0.0016 * j * math.sin(0.7 * t) + 0.0006 * j * np.sin(j * 0.33), 0.0)                 # the tall stack is not quite straight, and sways
+        P[a, 0] = np.where(left, -0.48, 0.48) + lean + rad * np.cos(th); P[a, 2] = rad * np.sin(th)
+        P[a, 1] = -0.72 + j * dy + np.where(rim, (r[a, 2] - 0.5) * dy * 0.6, dy * 0.3) + (1 - up) ** 2 * 1.1
+        C[a] = np.where(left[:, None], s.CORAL[None, :] * 2.0, s.acc[None, :] * 2.1) * (np.where(rim, 0.95, 0.4) * up)[:, None]; S[a] = 1.0
+        b = slice(nb, n); th = r[b, 0] * 6.2832; P[b, 0] = 1.05 * np.cos(th); P[b, 2] = 0.62 * np.sin(th); P[b, 1] = -0.745; C[b] = s.acc * 0.26; S[b] = 0.8
+        return P, C, S, 0.22 * math.sin(0.22 * t) + cfg.get('yaw', 0.12), cfg.get('pitch', 0.2)
     def k_board(s, cfg, u, tau, t):
         """A chessboard seen from above and slowly turning, pieces standing on it, one of them moving as a knight does."""
         n, r, g, P, C, S = s.base(); a = slice(0, 12000); x = r[a, 0] * 2 - 1; z = r[a, 1] * 2 - 1; par = (np.floor((x + 1) * 4) + np.floor((z + 1) * 4)) % 2

@@ -8,7 +8,17 @@ import json, sys, os, re, math, subprocess, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 O = '/tmp/recap/out/'; W, H, FPS = 1920, 1080, 30; LEAD, TAIL = 0.40, 0.70; Z = 2
 name = sys.argv[1] if len(sys.argv) > 1 else 'recap'
+CHANNEL = 'Skytree'; END = 3.0                                   # the channel name signs every frame and the end card; END seconds of end card follow the last scene
 scenes = json.load(open('/tmp/recap/src/script.json')); T = json.load(open(O + 'timings.json'))
+for sc_ in scenes:                                               # "skip": [words dropped at the start, words dropped at the end] of a scene's take, to reuse a voice take without a line
+    if sc_.get('skip'):
+        tm_ = T[sc_['id']]; flat = [(k_, w_) for k_, part in enumerate(tm_['words']) for w_ in part]; h_, tl_ = sc_['skip']; keep_ = flat[h_:len(flat) - tl_ if tl_ else None]
+        a_ = max(0.0, keep_[0][1][1] - 0.07); b_ = keep_[-1][1][2] + 0.22; x_, sr_ = sf.read(O + sc_['id'] + '.wav', dtype='float32'); x_ = x_[int(a_ * sr_):int(b_ * sr_)].copy()
+        fd_ = int(0.012 * sr_); x_[:fd_] *= np.linspace(0, 1, fd_, dtype='float32'); x_[-fd_:] *= np.linspace(1, 0, fd_, dtype='float32'); sf.write(O + sc_['id'] + '.wav', x_, sr_)
+        tm_['words'] = [[[w_[0], w_[1] - a_, w_[2] - a_] for k2, w_ in keep_ if k2 == k_] for k_ in range(len(tm_['words']))]
+        tm_['parts'] = [[max(0.0, (tm_['words'][k_][0][1] if tm_['words'][k_] else 0.0) - 0.02), st_] for k_, (t_, st_) in enumerate(tm_['parts']) if tm_['words'][k_]]
+        tm_['words'] = [p_ for p_ in tm_['words'] if p_]; tm_['sentences'] = [[s0 - a_, s1 - a_, tx] for s0, s1, tx in tm_['sentences'] if s0 >= a_ - 0.15 and s1 <= b_ + 0.15]; tm_['duration'] = b_ - a_
+        if not tm_['sentences']: tm_['sentences'] = [[p_[0][1], p_[-1][2], ' '.join(w_[0] for w_ in p_)] for p_ in tm_['words']]
 PAL = {'teal': ((12, 143, 134), (54, 196, 184)), 'amber': ((170, 120, 36), (238, 192, 98)), 'violet': ((112, 98, 204), (176, 162, 246)),
        'blue': ((38, 118, 190), (112, 182, 242)), 'rose': ((176, 74, 110), (240, 140, 170)),
        'green': ((52, 146, 86), (128, 214, 150)), 'silver': ((112, 128, 138), (204, 216, 224))}
@@ -346,13 +356,28 @@ def blob(rad, col, a):
     im = np.zeros((2 * rad, 2 * rad, 4), 'uint8'); im[..., :3] = col; im[..., 3] = al.astype('uint8'); return Image.fromarray(im, 'RGBA')
 B1, B2 = blob(560, ACCD, 70), blob(460, (60, 90, 120), 60)
 f_cap, f_lab = serif(46), mono(22)
-CHIP = sprite({'t': 'chips', 'items': [['AI-NARRATED  ·  NOT CHECKED BY A PERSON', 'coral']]}, 700); CHIP = CHIP.crop(CHIP.getbbox())
+SIG = Image.new('RGBA', (int(swidth(CHANNEL.upper(), mono(22), 5)) + 8, 36), (0, 0, 0, 0)); spaced(ImageDraw.Draw(SIG), (0, 2), CHANNEL.upper(), mono(22), AHEAD + (255,), 5)   # the only standing line on a frame: the channel name, small and quiet
 DUR = {'big': 0.8, 'dots': 0.8, 'curve': 1.4, 'icon': 1.5}; ICS = {'i': -1, 'c': {}}; LOOP = 3.6; NST = 108
 def put(fr, sp, x, y, a):
     if a <= 0.004: return
     if a >= 0.996: fr.paste(sp, (int(x), int(y)), sp)
     else: fr.paste(sp, (int(x), int(y)), sp.getchannel('A').point(lambda v: int(v * a)))
+def endcard(u, t):                                               # three seconds after the last scene: the channel name, and the AI note in writing
+    fr = BASE.copy()
+    fr.paste(B1, (int(1380 + 150 * math.sin(t * 0.21) - 560), int(300 + 90 * math.cos(t * 0.17) - 560)), B1)
+    fr.paste(B2, (int(360 + 160 * math.sin(t * 0.13 + 2) - 460), int(840 + 70 * math.cos(t * 0.19) - 460)), B2)
+    if VIZ:
+        try: VIZ.acc, VIZ.mono = np.array(ACC, 'float32') / 255, mono; fr = VIZ.layer(fr, len(plan) - 1, plan[-1]['D'] + u, t)
+        except Exception: pass
+    a = ease(u / 0.8); fr = Image.blend(fr, Image.new('RGB', (W, H), INK2), 0.78 * a); d = ImageDraw.Draw(fr)
+    mixc = lambda c, k: tuple(int(b + (v - b) * k) for v, b in zip(c, INK2))
+    f1 = serif(168); w1 = d.textlength(CHANNEL, font=f1); d.text(((W - w1) / 2, 372 + (1 - a) * 20), CHANNEL, font=f1, fill=mixc(WHITE, a))
+    b_ = ease((u - 0.35) / 0.8); d.rectangle([W / 2 - 70 * b_, 604, W / 2 + 70 * b_, 607], fill=mixc(ACC, b_))
+    l2 = 'MADE WITH AI  ·  NOT FACT-CHECKED BY A PERSON'; f2 = mono(26); w2 = swidth(l2, f2, 4); c_ = ease((u - 0.6) / 0.8)
+    spaced(d, ((W - w2) / 2, 650), l2, f2, mixc(SOFT, c_), 4); d.rectangle([0, 0, W, 5], fill=ACC)
+    return fr
 def frame(t):
+    if t >= TOTAL - 1e-6: return endcard(t - TOTAL, t)
     i = max(k for k, p in enumerate(plan) if p['t0'] <= t + 1e-6); P = plan[i]; tau = t - P['t0']
     fr = BASE.copy()
     fr.paste(B1, (int(1380 + 150 * math.sin(t * 0.21) - 560), int(300 + 90 * math.cos(t * 0.17) - 560)), B1)
@@ -389,7 +414,7 @@ def frame(t):
         x = 110
         for w, s0, e0 in ch:
             col = WHITE if tau >= e0 else (ACC if tau >= s0 - 0.03 else AHEAD); d.text((x, 928), w, font=f_cap, fill=col); x += d.textlength(w + ' ', font=f_cap)
-    fr.paste(CHIP, (W - 110 - CHIP.width, 1016), CHIP)
+    fr.paste(SIG, (W - 110 - SIG.width, 1020), SIG)
     return fr
 
 # ---- sound: the voice, plus soft cues made here (a tick when something appears, a breath of air between scenes) ----
@@ -397,7 +422,7 @@ track, sfx, srt, sr = [], [], [], None
 for P in plan:
     x, sr = sf.read(O + P['sc']['id'] + '.wav', dtype='float32'); n = int(round(P['D'] * sr)); a = np.zeros(n, 'float32'); i0 = int(LEAD * sr); a[i0:i0 + len(x)] = x[:n - i0]; track.append(a)
     for s0, s1, text in P['tm']['sentences']: srt.append((P['t0'] + LEAD + s0, P['t0'] + LEAD + s1 + 0.25, text))
-voice = np.concatenate(track); cue = np.zeros(len(voice), 'float32'); rng = np.random.default_rng(7)
+voice = np.concatenate(track + [np.zeros(int(round(END * sr)), 'float32')]); cue = np.zeros(len(voice), 'float32'); rng = np.random.default_rng(7)
 def add(t, y):
     i = int(t * sr); y = y[:max(0, len(cue) - i)]; cue[i:i + len(y)] += y
 nn = int(0.60 * sr); AIR = np.convolve(rng.standard_normal(nn), np.ones(160) / 160, 'same') * np.hanning(nn) * 0.045      # a low, slow breath; no tick on each line
@@ -407,12 +432,13 @@ sf.write(O + 'narration.wav', voice, sr); sf.write(O + 'cues.wav', cue, sr)
 stamp = lambda t: '%02d:%02d:%02d,%03d' % (t // 3600, t % 3600 // 60, t % 60, round(t % 1 * 1000) % 1000)
 open(O + name + '.srt', 'w').write(''.join('%d\n%s --> %s\n%s\n\n' % (i + 1, stamp(a), stamp(b), txt) for i, (a, b, txt) in enumerate(srt)))
 
+if os.environ.get('STILLS'): print('PLAN', [(p['sc']['id'], round(p['t0'], 2), round(p['D'], 2)) for p in plan], round(TOTAL, 2))
 if os.environ.get('STILLS'):                                     # a few frames only, to look at before a full render
     for t in [float(v) for v in os.environ['STILLS'].split(',')]: frame(t).save(O + 'v2_%07.2f.jpg' % t, quality=88)
     sys.exit(0)
 enc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
                         '-c:v', 'libx264', '-crf', '23' if LOOK else '19', '-preset', 'faster' if LOOK else 'veryfast', '-pix_fmt', 'yuv420p', O + 'silent2.tmp.mp4'], stdin=subprocess.PIPE)
-for k in range(int(round(TOTAL * FPS))): enc.stdin.write(frame(k / FPS).tobytes())
+for k in range(int(round((TOTAL + END) * FPS))): enc.stdin.write(frame(k / FPS).tobytes())
 enc.stdin.close(); assert enc.wait() == 0; os.replace(O + 'silent2.tmp.mp4', O + 'silent2.mp4')
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', O + 'narration.wav', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', str(sr), O + 'voice_n.wav'], check=True)
 vn, _ = sf.read(O + 'voice_n.wav', dtype='float32'); mix = np.zeros(len(voice), 'float32'); mix[:min(len(vn), len(mix))] = vn[:len(mix)]; mix += cue
@@ -428,5 +454,6 @@ spaced(dth, (110, 92), scenes[0].get('series', 'RESEARCH LOG'), mono(30), ACC, 5
 if VIZ: VIZ.cfgs[0] = dict(VIZ.cfgs[0], c=[1480, 560], R=330, zoom=[1, 1]); th = VIZ.layer(th, 0, plan[0]['D'] * 0.7, plan[0]['D'] * 0.7); dth = ImageDraw.Draw(th)
 TH_ = None if LOOK else (scenes[0].get('icon') or (ICON_LIST[0] if ICON_LIST else None))
 if TH_: ic = icon_sprite({'name': TH_, 'size': 560}, 1.0, 0.3); th.paste(ic, (1290, 260), ic)
+spaced(ImageDraw.Draw(th), (110, 992), CHANNEL.upper(), mono(28), AHEAD, 5)
 th.resize((1280, 720), Image.LANCZOS).save(O + name + '.thumb.jpg', quality=90)
-print('built', name, '%.1fs' % TOTAL)
+print('built', name, '%.1fs' % (TOTAL + END))
