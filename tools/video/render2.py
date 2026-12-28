@@ -570,7 +570,7 @@ class Logo5:
             from scipy.spatial import cKDTree
             rest = np.nonzero(tau < 0)[0]; tau[rest] = s.ot[cKDTree(np.c_[s.ox, s.oy]).query(np.c_[xs[rest], ys[rest]])[1]]
         s.nx, s.ny, s.nt = pen if pen else (s.ox, s.oy, s.ot); n = len(s.ox)   # the nib's own path, which may go back over a line
-        dist2, (iy, ix) = ndi.distance_transform_edt(~sk, return_indices=True); s.tau = tau[idx[iy, ix]]; s.wordf = np.array(s.word, 'float32'); s.rgb = None; extra = []; s.disp = None
+        dist2, (iy, ix) = ndi.distance_transform_edt(~sk, return_indices=True); s.tau = tau[idx[iy, ix]]; s.wordf = np.array(s.word, 'float32'); s.rgb = None; extra = []; s.disp = None; s.snow = None; s.perch = None; s.moon = None
         if gnarl:                                                       # old wood: twigs and knots grow from the line, the whole shape is bent a little out of true, and it is shaded like a branch
             rng = np.random.default_rng(3); din = ndi.distance_transform_edt(a); m_ = Image.fromarray((a * 255).astype('uint8')); d = ImageDraw.Draw(m_); knots = []; mid = a.shape[0] / 2
             def volute(px_, py_, hd, turn, R0, w0):                       # a scroll: the line curls in on itself, tightening, and ends in a bud
@@ -619,6 +619,20 @@ class Logo5:
                 fzp = (X - pad) / Wd; sm_ = lambda c: np.clip((fzp - c) / 0.06 + 0.5, 0, 1); q1, q2, q3 = sm_(0.29), sm_(0.555), sm_(0.785)
                 tint = sum(np.array(c, 'float32')[None, None, :] * w_[..., None] for c, w_ in (((0.99, 1.0, 0.94), 1 - q1), ((1.0, 0.96, 0.84), q1 - q2), ((1.0, 0.88, 0.74), q2 - q3), ((0.70, 0.76, 0.86), q3))); col_ = col_ * tint
                 wm_ = s.wordf > 128; sn_ = np.clip(ndi.gaussian_filter((wm_ & ~np.roll(wm_, 7, axis=0)).astype('float32'), 1.4) * 1.5, 0, 1) * q3; col_ = col_ * (1 - sn_[..., None]) + np.array([246, 250, 255], 'float32')[None, None, :] * sn_[..., None]
+                G_ = ndi.gaussian_filter(wm_.astype('float32'), 3.0); gy_, gx_ = np.gradient(G_); upn = np.clip(gy_ / (np.hypot(gx_, gy_) + 1e-6), 0, 1)       # how far each edge faces the sky: snow piles on the flat tops and only dusts the steep sides
+                ey_, ex_ = np.nonzero(wm_ & ~np.roll(wm_, 1, axis=0) & (q3 > 0.05)); pile = Image.new('L', (W_, H_), 0); dp = ImageDraw.Draw(pile); lump = ndi.gaussian_filter1d(rng.standard_normal(W_), 9); lump = lump / np.abs(lump).max()
+                for x_, y_ in zip(ex_[::2], ey_[::2]):
+                    rr_ = (2 + 18 * upn[y_, x_] ** 2.4) * (0.8 + 0.45 * lump[x_]) * q3[y_, x_]
+                    if rr_ > 2: dp.ellipse([x_ - rr_, y_ - rr_ * 1.45, x_ + rr_, y_ + rr_ * 0.25], fill=255)
+                sw = np.clip(ndi.gaussian_filter(np.array(pile, 'float32') / 255, 1.3) * 1.25, 0, 1); lit = np.clip(1 - ndi.gaussian_filter(np.roll(sw, 8, axis=0), 2.5), 0, 1)[..., None]     # lit from above, blue in its own shadow
+                cs_ = np.nonzero(sw.max(axis=0) > 0.01)[0]; s.sx = (int(cs_.min()), int(cs_.max()) + 1); s.snow = sw[:, s.sx[0]:s.sx[1]].copy(); s.snowc = (np.array([196, 212, 238], 'float32') + np.array([56, 41, 17], 'float32') * lit)[:, s.sx[0]:s.sx[1]].copy()
+                cols = np.arange(pad, int(pad + 0.31 * Wd)); tp_ = np.where(a[:, cols].any(axis=0), a[:, cols].argmax(axis=0), 10 ** 6); flat = cols[tp_ <= tp_.min() + 2]; pcx, pcy = int(np.median(flat)), int(tp_.min())     # the top of the S: where the raven sits
+                s.perch = ((pcx - float(s.disp[1][pcy, pcx])) / k, (pcy - float(s.disp[0][pcy, pcx])) / k)
+                R_ = 128; M_ = 2 * R_ + 260; yy, xx = np.mgrid[0:M_, 0:M_].astype('float32'); rr = np.hypot(xx - M_ / 2, yy - M_ / 2) / R_; rg = np.random.default_rng(11)     # the moon: seas, a darker limb, a halo
+                n1, n2, n3 = [ndi.gaussian_filter(rg.standard_normal((M_, M_)), sg) for sg in (15, 5, 1.6)]; n1, n2, n3 = n1 / np.abs(n1).max(), n2 / np.abs(n2).max(), n3 / np.abs(n3).max()
+                mar = np.clip(0.5 + 2.2 * n1 + 0.6 * n2, 0, 1); mar = mar * mar * (3 - 2 * mar); lum = (1.0 - 0.34 * mar + 0.05 * n3) * (0.56 + 0.44 * np.sqrt(np.clip(1 - rr ** 2, 0, 1))) * (0.94 + 0.06 * ((xx - yy) / M_))
+                disc = np.clip((1 - rr) * R_ / 1.2, 0, 1); halo = 0.40 * np.exp(-(np.maximum(rr, 1) - 1) * 3.0) * np.clip((1.95 - rr) / 0.4, 0, 1)
+                mrgb = (lum[..., None] * np.array([222, 228, 242], 'float32')) * disc[..., None] + np.array([138, 166, 220], 'float32') * (1 - disc[..., None]); s.moon = Image.fromarray(np.dstack([np.clip(mrgb, 0, 255), np.maximum(disc, halo) * 255]).astype('uint8'), 'RGBA')
             s.rgb = np.clip(col_, 0, 255).astype('uint8')
         s.leaf = []                                                     # (x, y, angle in degrees, length, time on the 0..1 pen clock)
         for e in ends:                                                  # a leaf where a stroke ends, pointing the way the stroke was going
@@ -653,10 +667,13 @@ class Logo5:
         if seasons:                                                     # petals drift over the spring letters, fireflies gather over summer, leaves come down in autumn, snow falls on winter
             Xz = lambda f_: (pad + f_ * Wd) / k; s.fx = rng.uniform(Xz(0.26), Xz(0.60), m); s.fy = rng.uniform(40, s.h1 * 0.5, m)
             mk = lambda lo, hi, c_, v0, v1, r0, r1: (rng.uniform(Xz(lo), Xz(hi), c_), rng.uniform(0, s.h1, c_), rng.uniform(v0, v1, c_), rng.uniform(0, 6.28, c_), rng.uniform(r0, r1, c_))
-            s.air = [(mk(-0.03, 0.27, 16, 9, 20, 2.0, 3.2), (255, 208, 224), 1.2, 0), (mk(0.57, 0.77, 7, 22, 40, 2.4, 3.6), (224, 148, 68), 2.7, 1), (mk(0.78, 1.04, 48, 15, 32, 1.1, 2.5), (248, 251, 255), 3.1, 2)]
+            s.air = [(mk(-0.03, 0.27, 16, 9, 20, 2.0, 3.2), (255, 208, 224), 1.2, 0), (mk(0.57, 0.77, 7, 22, 40, 2.4, 3.6), (224, 148, 68), 2.7, 1), (mk(0.78, 1.04, 62, 15, 32, 1.6, 3.2), (248, 251, 255), 3.1, 2)]
     def art(s, front, u):                                            # front: how far the pen has gone on its 0..1 clock; u: time, for the leaves
         A = s.wordf if front >= 1.3 else s.wordf * np.clip((front - s.tau) / 0.012, 0, 1)
-        if s.rgb is not None: im = Image.fromarray(np.dstack([s.rgb, np.clip(A, 0, 255).astype('uint8')]), 'RGBA')
+        if s.rgb is not None and s.snow is not None:                  # the snow settles on a stroke a little after it is written
+            a0, a1 = s.sx; sa = s.snow if front >= 1.3 else s.snow * np.clip((front - s.tau[:, a0:a1] - 0.05) / 0.30, 0, 1); rgb = s.rgb.copy(); Aa = np.clip(A, 0, 255)
+            rgb[:, a0:a1] = rgb[:, a0:a1] * (1 - sa[..., None]) + s.snowc * sa[..., None]; Aa[:, a0:a1] = np.maximum(Aa[:, a0:a1], sa * 255); im = Image.fromarray(np.dstack([rgb, Aa.astype('uint8')]), 'RGBA')
+        elif s.rgb is not None: im = Image.fromarray(np.dstack([s.rgb, np.clip(A, 0, 255).astype('uint8')]), 'RGBA')
         else: im = Image.new('RGBA', (s.W2, s.H2), s.ink + (0,)); im.putalpha(Image.fromarray(np.clip(A, 0, 255).astype('uint8')))
         d = ImageDraw.Draw(im)
         for n_, (x0, y0, ang, L, tq) in enumerate(s.leaf):
@@ -682,11 +699,31 @@ class Logo5:
             poly = [(x0 + ca * Lr * v - sa * w_, y0 + sa * Lr * v + ca * w_) for v, w_ in prof] + [(x0 + ca * Lr * v + sa * w_, y0 + sa * Lr * v - ca * w_) for v, w_ in reversed(prof)]
             d.polygon(poly, fill=kd[1] + (fa,)); d.line([(x0, y0), (x0 + ca * Lr * 0.9, y0 + sa * Lr * 0.9)], fill=(40, 30, 20, int(120 * fa / 255)), width=max(1, int(L * 0.03)))
         return im
+    def raven(s, u):                                                 # a raven, drawn here, side on and facing along the word; its head turns a little and it blinks. Returns the picture and where its feet are in it
+        z = 3.3; W_, H_, ax, ay = 190, 130, 96, 112; im = Image.new('L', (int(W_ * z), int(H_ * z)), 0); d = ImageDraw.Draw(im); P = lambda pts: [((ax + x) * z, (ay + y) * z) for x, y in pts]
+        hb = math.radians(5 * math.sin(1.1 * u) + 4 * math.sin(0.43 * u + 1)); ch, sh = math.cos(hb), math.sin(hb); Hd_ = lambda pts: P([(10 + (x - 10) * ch - (y + 58) * sh, -58 + (x - 10) * sh + (y + 58) * ch) for x, y in pts])      # the head turns about the neck
+        th = math.radians(-32); body = [(-8 + 36 * math.cos(q) * math.cos(th) - 21 * math.sin(q) * math.sin(th), -40 + 36 * math.cos(q) * math.sin(th) + 21 * math.sin(q) * math.cos(th)) for q in np.linspace(0, 6.283, 40)]
+        d.polygon(P([(-30, -34), (-80, -7), (-77, 1), (-64, 4), (-24, -17)]), fill=255); d.polygon(P(body), fill=255); d.polygon(P([(4, -68), (30, -60), (26, -40), (0, -46)]), fill=255)        # tail, body, the shaggy throat
+        d.polygon(Hd_([(22 + 14.5 * math.cos(q), -70 + 14.5 * math.sin(q)) for q in np.linspace(0, 6.283, 30)]), fill=255); d.polygon(Hd_([(31, -79), (45, -78.5), (55, -74), (61, -67), (34, -65)]), fill=255); d.polygon(Hd_([(33, -68), (56, -67), (37, -61)]), fill=255)   # head and the heavy beak
+        for lx in (-2, 8):
+            d.line(P([(lx, -24), (lx + 3, -2)]), fill=255, width=int(2.8 * z))
+            for tx in (9, -6, 3): d.line(P([(lx + 3, -3), (lx + 3 + tx, 0.5)]), fill=255, width=int(1.8 * z))
+        m = np.array(im, 'float32') / 255; rim = np.clip(m - np.roll(np.roll(m, 4, axis=0), -2, axis=1), 0, 1)                        # moonlight catches the top of the head and the back
+        wing = Image.new('L', im.size, 0); dw = ImageDraw.Draw(wing); dw.polygon(P([(8, -54), (-20, -50), (-66, -12), (-52, -7), (-4, -28)]), fill=255)
+        for q in range(4): dw.line(P([(-2 - 9 * q, -47 + 4 * q), (-40 - 6 * q, -15 + 2 * q)]), fill=120, width=int(1.0 * z))
+        wg = np.array(wing, 'float32') / 255 * m; col = np.array([8, 8, 13], 'float32')[None, None, :] + np.array([22, 28, 46], 'float32')[None, None, :] * wg[..., None] + np.array([96, 116, 160], 'float32')[None, None, :] * rim[..., None]
+        out = Image.fromarray(np.dstack([np.clip(col, 0, 255), m * 255]).astype('uint8'), 'RGBA'); de = ImageDraw.Draw(out)
+        if (u % 3.4) > 0.14: e_ = Hd_([(27, -73)])[0]; de.ellipse([e_[0] - 2.1 * z, e_[1] - 2.1 * z, e_[0] + 2.1 * z, e_[1] + 2.1 * z], fill=(54, 60, 84, 255)); de.ellipse([e_[0] - 0.2 * z, e_[1] - 1.5 * z, e_[0] + 1.2 * z, e_[1] - 0.1 * z], fill=(214, 224, 244, 255))
+        return out.resize((int(W_ * 1.3), int(H_ * 1.3)), Image.LANCZOS), (ax * 1.3, ay * 1.3)
     def small(s, h):
         b = s.final.crop(s.bbox); return b.resize((int(b.width * h / b.height), h), Image.LANCZOS)
     def put(s, fr, u, cx, cy):
         k = s.k; x0 = int(cx - s.w1 / 2); y0 = int(cy - s.h1 / 2); front = (u - s.T0) / s.TW
+        if s.moon is not None:                                        # the moon comes up behind the top of the S, before the pen starts
+            ma = ease((u - 0.1) / 1.7); mo = s.moon; fr.paste(mo, (int(x0 + s.perch[0] + 36 - mo.width / 2), int(y0 + s.perch[1] - 60 + 16 * (1 - ma) - mo.height / 2)), mo.getchannel('A').point(lambda v_: int(v_ * ma)))
         if front > 0: im = s.art(front, u).resize((s.w1, s.h1), Image.LANCZOS); fr.paste(im, (x0, y0), im)
+        if s.perch is not None and u > 1.5:                           # the raven is there once the S is written
+            rv, (rax, ray) = s.raven(u); ra = clamp((u - 1.5) / 0.7); fr.paste(rv, (int(x0 + s.perch[0] - rax), int(y0 + s.perch[1] - ray + 2)), rv.getchannel('A').point(lambda v_: int(v_ * ra)))
         ox, oy = 360, 220; buf = np.zeros((s.h1 + 2 * oy, s.w1 + 2 * ox, 3), 'float32')
         th = s.th + s.om * u; sx = s.cx + s.r0 * np.cos(th); sy = s.cy + s.r0 * 0.5 * np.sin(th); e = np.clip((u - (s.ta - 0.7)) / 0.7, 0, 1); e = e * e * (3 - 2 * e)
         px = sx + (s.tx - sx) * e; py = sy + (s.ty - sy) * e; al = np.clip((u - s.d0) / 0.7, 0, 1) * (1 - np.clip((u - s.ta - 0.05) / 0.25, 0, 1)) * (0.5 + 0.5 * np.sin(4 * u + s.ph) ** 2)
