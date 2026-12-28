@@ -8,7 +8,10 @@ import json, sys, os, re, math, subprocess, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 O = '/tmp/recap/out/'; W, H, FPS = 1920, 1080, 30; LEAD, TAIL = 0.40, 0.70; Z = 2
 name = sys.argv[1] if len(sys.argv) > 1 else 'recap'
-CHANNEL = 'Skytree'; DIRECTOR = 'Irfan Ali-Khan'; AI_NOTE = 'MADE WITH AI, WHICH CAN MAKE MISTAKES  ·  SOURCES IN THE DESCRIPTION'; END = {'v1': 4.8, 'v3': 5.6, 'v4': 5.6, 'v5': 6.2, 'v6': 6.2, 'v7': 6.8, 'v8': 7.4}.get(os.environ.get('LOGO_STYLE', 'v2'), 5.2)                                   # the channel name signs every frame and the end card; END seconds of end card follow the last scene
+CHANNEL = 'Skytree'; DIRECTOR = 'Irfan Ali-Khan'; AI_NOTE = 'MADE WITH AI, WHICH CAN MAKE MISTAKES  ·  SOURCES IN THE DESCRIPTION'; _LS = os.environ.get('LOGO_STYLE', 'four-seasons'); _LS = {'four-seasons': 'v8', 'four seasons': 'v8', 'fourseasons': 'v8'}.get(_LS.lower(), _LS)
+if _LS == 'v8' and not os.path.exists('/tmp/fonts/AlexBrush.ttf') and os.path.exists('/home/claude/fonts/AlexBrush.ttf'): os.makedirs('/tmp/fonts', exist_ok=True); open('/tmp/fonts/AlexBrush.ttf', 'wb').write(open('/home/claude/fonts/AlexBrush.ttf', 'rb').read())
+if _LS == 'v8' and not os.path.exists('/tmp/fonts/AlexBrush.ttf'): _LS = 'v2'; print('NOTE: the Alex Brush typeface is missing, so the ending falls back to version 2')
+END = {'v1': 4.8, 'v3': 5.6, 'v4': 5.6, 'v5': 6.2, 'v6': 6.2, 'v7': 6.8, 'v8': 7.4}.get(_LS, 5.2)                                   # the channel name signs every frame and the end card; END seconds of end card follow the last scene
 scenes = json.load(open('/tmp/recap/src/script.json')); T = json.load(open(O + 'timings.json'))
 for sc_ in scenes:                                               # "skip": [words dropped at the start, words dropped at the end] of a scene's take, to reuse a voice take without a line
     if sc_.get('skip'):
@@ -746,7 +749,7 @@ class Logo5:
                 yy = (ay[i_] + av[i_] * u) % span; xx = ax[i_] + (7 if kn == 2 else 15) * math.sin(0.9 * u + ap[i_]) + (5 * u if kn == 0 else 0); fd = a_ * min(1.0, yy / 40) * min(1.0, (span - yy) / 60); rx = ar[i_] * (1 if kn == 2 else 1.5)
                 d.ellipse([x0 + xx - rx, y0 + yy - ar[i_], x0 + xx + rx, y0 + yy + ar[i_]], fill=ac + (int((215 if kn == 2 else 190) * fd),))
         return fr
-LOGO_STYLE = os.environ.get('LOGO_STYLE', 'v2')                  # 'v2' (warm, tilted letters, fireflies) is the one in use; 'v1' and 'v3' are kept
+LOGO_STYLE = _LS                                                 # 'v8', called "Four Seasons", is the one in use (the author's choice, 28 Dec 2026); the earlier ones are kept and can be asked for by LOGO_STYLE
 if LOGO_STYLE == 'v2' and not os.path.exists('/tmp/fonts/Fraunces.ttf'): LOGO_STYLE = 'v1'; END = 4.8          # without its typeface, fall back to version 1
 if LOGO_STYLE == 'v3': LOGO = Logo3(); SIG = LOGO.small(54)
 elif LOGO_STYLE == 'v4': LOGO = Logo4(); SIG = LOGO.small(60)
