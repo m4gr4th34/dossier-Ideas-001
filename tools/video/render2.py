@@ -8,7 +8,7 @@ import json, sys, os, re, math, subprocess, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 O = '/tmp/recap/out/'; W, H, FPS = 1920, 1080, 30; LEAD, TAIL = 0.40, 0.70; Z = 2
 name = sys.argv[1] if len(sys.argv) > 1 else 'recap'
-CHANNEL = 'Skytree'; DIRECTOR = 'Irfan Ali-Khan'; AI_NOTE = 'MADE WITH AI, WHICH CAN MAKE MISTAKES  ·  SOURCES IN THE DESCRIPTION'; END = {'v1': 4.8, 'v3': 5.6}.get(os.environ.get('LOGO_STYLE', 'v2'), 5.2)                                   # the channel name signs every frame and the end card; END seconds of end card follow the last scene
+CHANNEL = 'Skytree'; DIRECTOR = 'Irfan Ali-Khan'; AI_NOTE = 'MADE WITH AI, WHICH CAN MAKE MISTAKES  ·  SOURCES IN THE DESCRIPTION'; END = {'v1': 4.8, 'v3': 5.6, 'v4': 5.6}.get(os.environ.get('LOGO_STYLE', 'v2'), 5.2)                                   # the channel name signs every frame and the end card; END seconds of end card follow the last scene
 scenes = json.load(open('/tmp/recap/src/script.json')); T = json.load(open(O + 'timings.json'))
 for sc_ in scenes:                                               # "skip": [words dropped at the start, words dropped at the end] of a scene's take, to reuse a voice take without a line
     if sc_.get('skip'):
@@ -468,9 +468,78 @@ class Logo3:
             fx = x0 + s.fx[n_] + 16 * math.sin(0.8 * u + s.fp[n_]); fy = y0 + s.fy[n_] + 10 * math.cos(1.1 * u + 2 * s.fp[n_]); br = min(1.0, q) * (0.6 + 0.4 * math.sin(2.2 * u + s.fp[n_]) ** 2); r2 = s.fr[n_]
             for m_, al_ in ((3.4, 20), (2.2, 44), (1.3, 110), (0.7, 255)): d.ellipse([fx - r2 * m_, fy - r2 * m_, fx + r2 * m_, fy + r2 * m_], fill=(255, 216, 132, int(al_ * br)))
         return fr
+class Logo4:
+    """Version 4 (trial): the name in a round, joined-up script, written by one growing line, with a branch running on from the last letter and back under the word.
+    Trees are mostly air: warm motes come into being inside the frame, circle slowly, and condense into the word from left to right; leaves open along it; fireflies stay."""
+    def __init__(s, px=188):
+        from PIL import ImageFilter as _F
+        s.F = _F; k = s.k = 2; f = ImageFont.truetype('/tmp/fonts/Pacifico.ttf', int(px * k)); word = CHANNEL; tw = int(SCR.textlength(word, font=f)); asc, desc = f.getmetrics()
+        lay = Image.new('L', (tw + 200, asc + desc + 200), 0); ImageDraw.Draw(lay).text((100, 100), word, font=f, fill=255); bb = lay.getbbox(); lay = lay.crop(bb); Wd, Hd = lay.size
+        padx, padt, padb = int(0.14 * Wd) + 90, int(0.30 * Hd) + 70, int(0.66 * Hd) + 70; s.W2, s.H2 = Wd + 2 * padx, Hd + padt + padb; s.w1, s.h1 = s.W2 // k, s.H2 // k
+        s.word = Image.new('L', (s.W2, s.H2), 0); s.word.paste(lay, (padx, padt)); a = np.array(s.word) > 128; s.x0, s.x1 = padx, padx + Wd; s.Hd = Hd
+        xr = lambda i_: (int(100 + SCR.textlength(word[:i_], font=f) - bb[0] + padx), int(100 + SCR.textlength(word[:i_ + 1], font=f) - bb[0] + padx))
+        e0, e1 = xr(len(word) - 1); sub = a[:, e0:e1 + 30]; rows = np.nonzero(sub.any(axis=1))[0]; top_e, base = rows.min(), rows.max(); s.base = base; y_lo = int(top_e + 0.50 * (base - top_e))
+        ys_, xs_ = np.nonzero(sub[y_lo:base + 1]); j = xs_.argmax(); P0 = (e0 + xs_[j] - 6, y_lo + ys_[j]); st = 0.105 * Hd; s.st = st
+        P1, P2, P3 = (P0[0] + 0.13 * Wd, P0[1] + 0.40 * Hd), (padx + 0.52 * Wd, base + 0.58 * Hd), (padx + 0.02 * Wd, base + 0.27 * Hd)
+        bz = lambda t: tuple((1 - t) ** 3 * P0[q] + 3 * (1 - t) ** 2 * t * P1[q] + 3 * (1 - t) * t * t * P2[q] + t ** 3 * P3[q] for q in (0, 1))
+        s.sw = [bz(q / 90) for q in range(91)]; s.sww = [st * (0.92 - 0.72 * (q / 90)) for q in range(91)]                # the branch: a tapering line from the last letter, sweeping back under the word
+        s.leaf = []                                                    # (x, y, angle, length, when it opens: ('w', x) on the word, or ('s', t) on the branch)
+        for i_, leaves in ((1, [(-128, 0.30), (-58, 0.36)]), (3, [(-70, 0.30), (-138, 0.22)])):
+            c0, c1 = xr(i_); col = a[:, c0:c1]; top = np.nonzero(col.any(axis=1))[0].min(); xs2 = np.nonzero(col[top:top + 6].any(axis=0))[0]; ax = c0 + (xs2.min() + xs2.max()) / 2
+            for ang, L in leaves: s.leaf.append((ax, top + 4, ang, L * Hd, ('w', ax)))
+        for t_, side, L in ((0.20, 1, 0.20), (0.36, -1, 0.21), (0.52, 1, 0.20), (0.68, -1, 0.18), (0.84, 1, 0.16), (1.0, 0, 0.17)):
+            q = int(t_ * 90); x, y = s.sw[q]; xa, ya = s.sw[max(0, q - 3)]; xb, yb = s.sw[min(90, q + 3)]; tang = math.degrees(math.atan2(yb - ya, xb - xa)); s.leaf.append((x, y, tang + side * 52, L * Hd, ('s', t_)))
+        s.ink = (255, 243, 220); s.lc = [(134, 206, 118), (200, 226, 128), (244, 196, 96)]; s.final = s.art(1.0, 1.0, 99.0); s.bbox = s.final.getbbox()
+        rng = np.random.default_rng(5); ys, xs = np.nonzero(a); n1 = 4400; pick = rng.integers(0, len(ys), n1); wx = xs[pick].astype('float32'); wy = ys[pick].astype('float32'); c = (wx - 0.22 * (base - wy) - s.x0) / (s.x1 - s.x0)
+        n2 = 900; q2 = rng.integers(0, 91, n2); sx_ = np.array([s.sw[q][0] for q in q2]) + rng.normal(0, 1, n2) * np.array([s.sww[q] for q in q2]) * 0.3; sy_ = np.array([s.sw[q][1] for q in q2]) + rng.normal(0, 1, n2) * np.array([s.sww[q] for q in q2]) * 0.3
+        s.tx = np.concatenate([wx, sx_]) / k; s.ty = np.concatenate([wy, sy_]) / k; s.ta = np.concatenate([0.70 + 1.20 * np.clip(c, 0, 1), 1.92 + 0.60 * q2 / 90]) - 0.06; n = n1 + n2
+        s.cx, s.cy = (s.x0 + s.x1) / 2 / k, (padt + Hd * 0.62) / k; s.r0 = rng.uniform(90, 500, n); s.th = rng.uniform(0, 6.283, n); s.om = rng.uniform(0.5, 1.1, n); s.d0 = rng.uniform(0, 0.45, n); s.ph = rng.uniform(0, 6.283, n)
+        m = 18; s.fx = rng.uniform(s.w1 * 0.08, s.w1 * 0.92, m); s.fy = rng.uniform(12, s.h1 * 0.42, m); s.fp = rng.uniform(0, 6.28, m); s.fr = rng.uniform(2.2, 4.4, m)
+    def art(s, wp, sp, u):                                           # wp: how much of the word is written (0..1), sp: how much of the branch has grown, u: time, for the leaves
+        im = Image.new('RGBA', (s.W2, s.H2), (0, 0, 0, 0))
+        if wp > 0:
+            if wp >= 1: m = s.word
+            else: xx = np.arange(s.W2)[None, :] - 0.22 * (s.base - np.arange(s.H2)[:, None]); fr_ = s.x0 + (s.x1 - s.x0) * wp; m = Image.fromarray((np.array(s.word, 'float32') * np.clip((fr_ - xx) / 36, 0, 1)).astype('uint8'))
+            im.paste(Image.new('RGBA', (s.W2, s.H2), s.ink + (255,)), (0, 0), m)
+        d = ImageDraw.Draw(im); nq = int(90 * clamp(sp))
+        for q in range(nq):
+            (xa, ya), (xb, yb) = s.sw[q], s.sw[q + 1]; w_ = s.sww[q]; d.line([(xa, ya), (xb, yb)], fill=s.ink + (255,), width=max(2, int(w_))); d.ellipse([xb - w_ / 2, yb - w_ / 2, xb + w_ / 2, yb + w_ / 2], fill=s.ink + (255,))
+        for n_, (x0, y0, ang, L, (kind, v)) in enumerate(s.leaf):
+            if kind == 'w': t0 = 0.70 + 1.20 * clamp((v - 0.22 * (s.base - y0) - s.x0) / (s.x1 - s.x0)) + 0.18
+            else: t0 = 1.92 + 0.60 * v + 0.05
+            q = (u - t0) / 0.36
+            if q <= 0: continue
+            a_ = boing(q, 3.2); th = math.radians(ang + (5 * math.sin(1.9 * u + 1.7 * n_) if u < 90 else 0)); Lr = L * max(0.05, a_); ca, sa = math.cos(th), math.sin(th)
+            prof = [(v2 / 12, 0.5 * Lr * math.sin(math.pi * v2 / 12) ** 0.7 * (1 - 0.3 * v2 / 12)) for v2 in range(13)]
+            poly = [(x0 + ca * Lr * v2 - sa * w2, y0 + sa * Lr * v2 + ca * w2) for v2, w2 in prof] + [(x0 + ca * Lr * v2 + sa * w2, y0 + sa * Lr * v2 - ca * w2) for v2, w2 in reversed(prof)]
+            d.polygon(poly, fill=s.lc[n_ % 3] + (255,)); d.line([(x0, y0), (x0 + ca * Lr * 0.86, y0 + sa * Lr * 0.86)], fill=(40, 30, 20, 110), width=max(1, int(L * 0.035)))
+        return im
+    def small(s, h):
+        b = s.final.crop(s.bbox); return b.resize((int(b.width * h / b.height), h), Image.LANCZOS)
+    def put(s, fr, u, cx, cy):
+        k = s.k; x0 = int(cx - s.w1 / 2); y0 = int(cy - s.h1 / 2); wp = clamp((u - 0.70) / 1.20); sp = clamp((u - 1.92) / 0.60)
+        if wp > 0:
+            im = s.art(wp, sp, u).resize((s.w1, s.h1), Image.LANCZOS); hop = 1 + (0.045 * math.exp(-5 * (u - 2.6)) * math.sin(13 * (u - 2.6)) if u > 2.6 else 0)
+            if hop != 1: im2 = im.resize((int(s.w1 * hop), int(s.h1 * hop)), Image.BICUBIC); fr.paste(im2, (x0 - (im2.width - s.w1) // 2, y0 - (im2.height - s.h1) // 2), im2)
+            else: fr.paste(im, (x0, y0), im)
+        ox, oy = 360, 200; buf = np.zeros((s.h1 + 2 * oy, s.w1 + 2 * ox, 3), 'float32')                                        # the motes, drawn as light
+        th = s.th + s.om * u; sx = s.cx + s.r0 * np.cos(th); sy = s.cy + s.r0 * 0.5 * np.sin(th); e = np.clip((u - (s.ta - 0.6)) / 0.6, 0, 1); e = e * e * (3 - 2 * e)
+        px = sx + (s.tx - sx) * e; py = sy + (s.ty - sy) * e; al = np.clip((u - s.d0) / 0.7, 0, 1) * (1 - np.clip((u - s.ta - 0.12) / 0.3, 0, 1)) * (0.5 + 0.5 * np.sin(4 * u + s.ph) ** 2)
+        warm = np.array([1.0, 0.80, 0.48], 'float32'); cream = np.array(s.ink, 'float32') / 255; col = warm[None, :] * (1 - e[:, None]) + cream[None, :] * e[:, None]
+        xi = np.clip((px + ox).astype(int), 0, buf.shape[1] - 1); yi = np.clip((py + oy).astype(int), 0, buf.shape[0] - 1); np.add.at(buf, (yi, xi), col * (al * 0.8)[:, None])
+        img = Image.fromarray((np.clip(buf, 0, 1) * 255).astype('uint8')); glow = np.array(img.filter(s.F.GaussianBlur(3.4)), 'float32') * 2.4 + np.array(img.filter(s.F.GaussianBlur(1.0)), 'float32') * 1.6
+        reg = (x0 - ox, y0 - oy); base_ = np.array(fr.crop((reg[0], reg[1], reg[0] + buf.shape[1], reg[1] + buf.shape[0])), 'float32'); fr.paste(Image.fromarray(np.clip(base_ + glow, 0, 255).astype('uint8')), reg)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        for n_ in range(len(s.fx)):                                  # fireflies that stay
+            q = (u - 1.7 - 0.07 * n_) / 0.4
+            if q <= 0: continue
+            fx = x0 + s.fx[n_] + 16 * math.sin(0.8 * u + s.fp[n_]); fy = y0 + s.fy[n_] + 10 * math.cos(1.1 * u + 2 * s.fp[n_]); br = min(1.0, q) * (0.6 + 0.4 * math.sin(2.2 * u + s.fp[n_]) ** 2); r2 = s.fr[n_]
+            for m_, al_ in ((3.4, 20), (2.2, 44), (1.3, 110), (0.7, 255)): d.ellipse([fx - r2 * m_, fy - r2 * m_, fx + r2 * m_, fy + r2 * m_], fill=(255, 216, 132, int(al_ * br)))
+        return fr
 LOGO_STYLE = os.environ.get('LOGO_STYLE', 'v2')                  # 'v2' (warm, tilted letters, fireflies) is the one in use; 'v1' and 'v3' are kept
 if LOGO_STYLE == 'v2' and not os.path.exists('/tmp/fonts/Fraunces.ttf'): LOGO_STYLE = 'v1'; END = 4.8          # without its typeface, fall back to version 1
 if LOGO_STYLE == 'v3': LOGO = Logo3(); SIG = LOGO.small(54)
+elif LOGO_STYLE == 'v4': LOGO = Logo4(); SIG = LOGO.small(60)
 else: LOGO = Logo(style=LOGO_STYLE); _lg = LOGO.draw(); _lg = _lg.crop(_lg.getbbox()); SIG = _lg.resize((int(_lg.width * 44 / _lg.height), 44), Image.LANCZOS)
 SIG.putalpha(SIG.getchannel('A').point(lambda v_: int(v_ * 0.8)))   # the only standing mark on a frame: the wordmark, small and quiet
 DUR = {'big': 0.8, 'dots': 0.8, 'curve': 1.4, 'icon': 1.5}; ICS = {'i': -1, 'c': {}}; LOOP = 3.6; NST = 108
@@ -478,23 +547,24 @@ def put(fr, sp, x, y, a):
     if a <= 0.004: return
     if a >= 0.996: fr.paste(sp, (int(x), int(y)), sp)
     else: fr.paste(sp, (int(x), int(y)), sp.getchannel('A').point(lambda v: int(v * a)))
-GLOW = blob(640, (224, 142, 56), 110 if LOGO_STYLE == 'v2' else 120) if LOGO_STYLE in ('v2', 'v3') else None
+GLOW = blob(640, (224, 142, 56), 120 if LOGO_STYLE == 'v3' else 110) if LOGO_STYLE in ('v2', 'v3', 'v4') else None
 if LOGO_STYLE == 'v3': GLOW = GLOW.resize((2300, 760), Image.BICUBIC)      # a low, wide light along the ground: a small sunrise behind the tree
 def endcard(u, t):                                               # the channel's ident, the same at the end of every video: the name grows out of the ground letter by letter, bounces, and puts out leaves
-    fr = BASE.copy(); warm = LOGO_STYLE in ('v2', 'v3'); v3 = LOGO_STYLE == 'v3'
+    fr = BASE.copy(); warm = LOGO_STYLE in ('v2', 'v3', 'v4'); v3 = LOGO_STYLE == 'v3'; v4 = LOGO_STYLE == 'v4'
     fr.paste(B1, (int(1380 + 150 * math.sin(t * 0.21) - 560), int(300 + 90 * math.cos(t * 0.17) - 560)), B1)
     fr.paste(B2, (int(360 + 160 * math.sin(t * 0.13 + 2) - 460), int(840 + 70 * math.cos(t * 0.19) - 460)), B2)
     if VIZ and u < 0.7:
         try: VIZ.acc, VIZ.mono = np.array(ACC, 'float32') / 255, mono; fr = VIZ.layer(fr, len(plan) - 1, plan[-1]['D'] + u, t)
         except Exception: pass
     fr = Image.blend(fr, Image.new('RGB', (W, H), (22, 15, 12) if warm else INK2), 0.2 + 0.8 * ease(u / 0.6))             # the last picture clears away, so the ident plays on the same ground every time
-    if warm: g_ = (ease((u - 0.9) / 2.2) if v3 else ease((u - 0.2) / 1.6)) * (0.94 + 0.06 * math.sin(1.7 * u)); fr.paste(GLOW, (W // 2 - GLOW.width // 2, (470 if v3 else 430) - GLOW.height // 2), GLOW.getchannel('A').point(lambda v_: int(v_ * g_)))      # lamplight behind the name; in v3 it comes up like a dawn as the tree grows
+    if warm: g_ = (ease((u - 0.9) / 2.2) if v3 else ease((u - (0.5 if v4 else 0.2)) / (2.0 if v4 else 1.6))) * (0.94 + 0.06 * math.sin(1.7 * u)); fr.paste(GLOW, (W // 2 - GLOW.width // 2, (470 if v3 else 430) - GLOW.height // 2), GLOW.getchannel('A').point(lambda v_: int(v_ * g_)))      # lamplight behind the name; in v3 it comes up like a dawn as the tree grows
     if v3: fr = LOGO.put(fr, u, W // 2, 330)
+    elif v4: fr = LOGO.put(fr, u, W // 2, 400)
     else: lg = LOGO.draw(u); fr.paste(lg, ((W - lg.width) // 2, 400 - lg.height // 2), lg)
     d = ImageDraw.Draw(fr); ground = (64, 42, 24) if warm else INK2
-    mixc = lambda c, k: tuple(int(b + (v - b) * k) for v, b in zip(c, ground)); tb = 3.0 if v3 else (2.6 if warm else 2.2)
+    mixc = lambda c, k: tuple(int(b + (v - b) * k) for v, b in zip(c, ground)); tb = 3.0 if v3 else (3.0 if v4 else (2.6 if warm else 2.2))
     b_ = ease((u - tb) / 0.5)
-    if warm and not v3 and b_ > 0: d.line([(W / 2 - 150 + 300 * b_ * q / 30, 560 + 16 * math.sin(math.pi * b_ * q / 30)) for q in range(31)], fill=mixc((244, 196, 96), min(1.0, b_ * 2)), width=4, joint='curve')      # a small smile of an underline
+    if warm and not v3 and not v4 and b_ > 0: d.line([(W / 2 - 150 + 300 * b_ * q / 30, 560 + 16 * math.sin(math.pi * b_ * q / 30)) for q in range(31)], fill=mixc((244, 196, 96), min(1.0, b_ * 2)), width=4, joint='curve')      # a small smile of an underline
     elif not warm: d.rectangle([W / 2 - 80 * b_, 566, W / 2 + 80 * b_, 569], fill=mixc(LEAF, b_))
     if DIRECTOR and u > tb - 0.2 + 0.12:
         c_ = ease((u - tb - 0.2) / 0.6); f3 = body(50); l3 = 'Directed by ' + DIRECTOR; w3 = d.textlength(l3, font=f3); d.text(((W - w3) / 2, 604 + (1 - c_) * 10), l3, font=f3, fill=mixc((250, 236, 214) if warm else SOFT, c_))
