@@ -8,7 +8,7 @@ import json, sys, os, re, math, subprocess, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 O = '/tmp/recap/out/'; W, H, FPS = 1920, 1080, 30; LEAD, TAIL = 0.40, 0.70; Z = 2
 name = sys.argv[1] if len(sys.argv) > 1 else 'recap'
-CHANNEL = 'Skytree'; DIRECTOR = 'Irfan Ali-Khan'; AI_NOTE = 'MADE WITH AI, WHICH CAN MAKE MISTAKES  ·  SOURCES IN THE DESCRIPTION'; END = {'v1': 4.8, 'v3': 5.6, 'v4': 5.6}.get(os.environ.get('LOGO_STYLE', 'v2'), 5.2)                                   # the channel name signs every frame and the end card; END seconds of end card follow the last scene
+CHANNEL = 'Skytree'; DIRECTOR = 'Irfan Ali-Khan'; AI_NOTE = 'MADE WITH AI, WHICH CAN MAKE MISTAKES  ·  SOURCES IN THE DESCRIPTION'; END = {'v1': 4.8, 'v3': 5.6, 'v4': 5.6, 'v5': 6.2}.get(os.environ.get('LOGO_STYLE', 'v2'), 5.2)                                   # the channel name signs every frame and the end card; END seconds of end card follow the last scene
 scenes = json.load(open('/tmp/recap/src/script.json')); T = json.load(open(O + 'timings.json'))
 for sc_ in scenes:                                               # "skip": [words dropped at the start, words dropped at the end] of a scene's take, to reuse a voice take without a line
     if sc_.get('skip'):
@@ -536,10 +536,89 @@ class Logo4:
             fx = x0 + s.fx[n_] + 16 * math.sin(0.8 * u + s.fp[n_]); fy = y0 + s.fy[n_] + 10 * math.cos(1.1 * u + 2 * s.fp[n_]); br = min(1.0, q) * (0.6 + 0.4 * math.sin(2.2 * u + s.fp[n_]) ** 2); r2 = s.fr[n_]
             for m_, al_ in ((3.4, 20), (2.2, 44), (1.3, 110), (0.7, 255)): d.ellipse([fx - r2 * m_, fy - r2 * m_, fx + r2 * m_, fy + r2 * m_], fill=(255, 216, 132, int(al_ * br)))
         return fr
+class Logo5:
+    """Version 5 (trial): the name in a formal pointed-pen script, written the way a pen writes it. The centre line of every stroke is found and followed in order, so the word
+    appears along the path of the nib, not as a wipe. Thick strokes thin out into hairlines like branches into twigs; slender leaves open at the ends of strokes and along them
+    after the pen has passed. Motes come into being inside the frame and settle into the line just ahead of the nib."""
+    def __init__(s, px=318, font=None):
+        from skimage.morphology import skeletonize
+        from scipy import ndimage as ndi
+        from PIL import ImageFilter as _F
+        font = font or os.environ.get('LOGO_FONT', 'GreatVibes'); s.F = _F; k = s.k = 2; f = ImageFont.truetype('/tmp/fonts/%s.ttf' % font, int(px * k)); word = CHANNEL; tw = int(SCR.textlength(word, font=f)); asc, desc = f.getmetrics()
+        lay = Image.new('L', (tw + 500, asc + desc + 500), 0); ImageDraw.Draw(lay).text((250, 250), word, font=f, fill=255); bb = lay.getbbox(); lay = lay.crop(bb); Wd, Hd = lay.size; pad = int(0.18 * Hd) + 100
+        s.W2, s.H2 = Wd + 2 * pad, Hd + 2 * pad; s.w1, s.h1 = s.W2 // k, s.H2 // k; s.Hd = Hd; s.word = Image.new('L', (s.W2, s.H2), 0); s.word.paste(lay, (pad, pad)); a = np.array(s.word) > 110
+        sk = skeletonize(a); ys, xs = np.nonzero(sk); n = len(ys); idx = -np.ones(a.shape, int); idx[ys, xs] = np.arange(n); nb = [[] for _ in range(n)]
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                if dy == 0 and dx == 0: continue
+                j = idx[np.clip(ys + dy, 0, a.shape[0] - 1), np.clip(xs + dx, 0, a.shape[1] - 1)]
+                for i_ in np.nonzero(j >= 0)[0]: nb[i_].append(int(j[i_]))
+        deg = np.array([len(v) for v in nb]); ends = np.nonzero(deg == 1)[0]; vis = np.zeros(n, bool); cur = int(ends[np.argmin(xs[ends] + 0.3 * ys[ends])]) if len(ends) else int(np.argmin(xs))
+        order, tt, L, dv = [cur], [0.0], 0.0, np.array([1.0, 0.0]); vis[cur] = True
+        for _ in range(n - 1):                                          # follow the line as a pen would: keep going the way you were going; when a stroke ends, lift and start the next one
+            cand = [j for j in nb[cur] if not vis[j]]
+            if cand:
+                best = max(cand, key=lambda j: (xs[j] - xs[cur]) * dv[0] + (ys[j] - ys[cur]) * dv[1]); st = np.array([xs[best] - xs[cur], ys[best] - ys[cur]], float); L += float(np.hypot(*st)); dv = 0.82 * dv + 0.18 * st / np.hypot(*st); cur = best
+            else:
+                un = np.nonzero(~vis)[0]; free = np.array([sum(1 for j in nb[q] if not vis[j]) for q in un]); pool = un[free <= 1] if (free <= 1).any() else un
+                cur = int(pool[np.argmin(xs[pool] + 0.35 * np.hypot(xs[pool] - xs[cur], ys[pool] - ys[cur]))]); dv = np.array([1.0, 0.0]); L += 0.06 * Hd
+            vis[cur] = True; order.append(cur); tt.append(L)
+        tau = np.zeros(n, 'float32'); tau[order] = np.array(tt, 'float32') / L; s.ox, s.oy, s.ot = xs[order].astype('float32'), ys[order].astype('float32'), np.array(tt, 'float32') / L
+        _, (iy, ix) = ndi.distance_transform_edt(~sk, return_indices=True); s.tau = tau[idx[iy, ix]]; s.wordf = np.array(s.word, 'float32')
+        s.leaf = []                                                     # (x, y, angle in degrees, length, time on the 0..1 pen clock)
+        for e in ends:                                                  # a leaf where a stroke ends, pointing the way the stroke was going
+            if e == order[0]: pass
+            path, p, prev = [e], e, -1
+            for _ in range(40):
+                nx = [j for j in nb[p] if j != prev and j not in path[-3:]]
+                if len(nx) != 1: break
+                prev, p = p, nx[0]; path.append(p)
+            if len(path) < 26: continue                                 # a stub left by the thinning, not a real stroke end
+            b = path[min(len(path) - 1, 22)]; ang = math.degrees(math.atan2(ys[e] - ys[b], xs[e] - xs[b]))
+            if all(np.hypot(xs[e] - q[0], ys[e] - q[1]) > 0.10 * Hd for q in s.leaf): s.leaf.append((float(xs[e]), float(ys[e]), ang, 0.125 * Hd, float(tau[e])))
+        for q, side in ((0.10, -1), (0.24, 1), (0.37, -1), (0.50, 1), (0.63, -1), (0.76, 1), (0.90, -1)):   # and small ones along the way, to either side
+            m = int(q * (n - 1)); m2 = min(n - 1, m + 14); ang = math.degrees(math.atan2(s.oy[m2] - s.oy[m], s.ox[m2] - s.ox[m])) + side * 58
+            if all(np.hypot(s.ox[m] - z[0], s.oy[m] - z[1]) > 0.09 * Hd for z in s.leaf): s.leaf.append((float(s.ox[m]), float(s.oy[m]), ang, 0.085 * Hd, float(s.ot[m])))
+        s.ink = (255, 243, 220); s.lc = [(128, 198, 116), (182, 214, 124), (236, 190, 98)]; s.T0, s.TW = 0.75, 2.5; s.final = s.art(2.0, 99.0); s.bbox = s.final.getbbox()
+        rng = np.random.default_rng(5); my, mx = np.nonzero(a); nP = 4200; pick = rng.integers(0, len(my), nP); s.tx = mx[pick] / k; s.ty = my[pick] / k; s.ta = s.T0 + s.TW * s.tau[my[pick], mx[pick]] - 0.03
+        s.cx, s.cy = s.w1 / 2, s.h1 / 2; s.r0 = rng.uniform(80, 520, nP); s.th = rng.uniform(0, 6.283, nP); s.om = rng.uniform(0.45, 1.0, nP); s.d0 = rng.uniform(0, 0.45, nP); s.ph = rng.uniform(0, 6.283, nP)
+        m = 18; s.fx = rng.uniform(s.w1 * 0.06, s.w1 * 0.94, m); s.fy = rng.uniform(10, s.h1 * 0.45, m); s.fp = rng.uniform(0, 6.28, m); s.fr = rng.uniform(2.2, 4.4, m)
+    def art(s, front, u):                                            # front: how far the pen has gone on its 0..1 clock; u: time, for the leaves
+        A = s.wordf if front >= 1.02 else s.wordf * np.clip((front - s.tau) / 0.012, 0, 1); im = Image.new('RGBA', (s.W2, s.H2), s.ink + (0,)); im.putalpha(Image.fromarray(A.astype('uint8'))); d = ImageDraw.Draw(im)
+        for n_, (x0, y0, ang, L, tq) in enumerate(s.leaf):
+            q = (u - (s.T0 + s.TW * tq + 0.10)) / 0.55
+            if q <= 0: continue
+            e = 1 - (1 - clamp(q)) ** 3; th = math.radians(ang + (1 - e) * 26 * (1 if n_ % 2 else -1) + (3.5 * math.sin(1.6 * u + 1.7 * n_) if u < 90 else 0)); Lr = L * max(0.04, e); ca, sa = math.cos(th), math.sin(th)
+            prof = [(v / 14, 0.30 * Lr * math.sin(math.pi * v / 14) ** 0.9 * (1 - 0.35 * v / 14)) for v in range(15)]
+            poly = [(x0 + ca * Lr * v - sa * w_, y0 + sa * Lr * v + ca * w_) for v, w_ in prof] + [(x0 + ca * Lr * v + sa * w_, y0 + sa * Lr * v - ca * w_) for v, w_ in reversed(prof)]
+            d.polygon(poly, fill=s.lc[n_ % 3] + (255,)); d.line([(x0, y0), (x0 + ca * Lr * 0.9, y0 + sa * Lr * 0.9)], fill=(40, 30, 20, 120), width=max(1, int(L * 0.03)))
+        return im
+    def small(s, h):
+        b = s.final.crop(s.bbox); return b.resize((int(b.width * h / b.height), h), Image.LANCZOS)
+    def put(s, fr, u, cx, cy):
+        k = s.k; x0 = int(cx - s.w1 / 2); y0 = int(cy - s.h1 / 2); front = (u - s.T0) / s.TW
+        if front > 0: im = s.art(front, u).resize((s.w1, s.h1), Image.LANCZOS); fr.paste(im, (x0, y0), im)
+        ox, oy = 360, 220; buf = np.zeros((s.h1 + 2 * oy, s.w1 + 2 * ox, 3), 'float32')
+        th = s.th + s.om * u; sx = s.cx + s.r0 * np.cos(th); sy = s.cy + s.r0 * 0.5 * np.sin(th); e = np.clip((u - (s.ta - 0.7)) / 0.7, 0, 1); e = e * e * (3 - 2 * e)
+        px = sx + (s.tx - sx) * e; py = sy + (s.ty - sy) * e; al = np.clip((u - s.d0) / 0.7, 0, 1) * (1 - np.clip((u - s.ta - 0.05) / 0.25, 0, 1)) * (0.5 + 0.5 * np.sin(4 * u + s.ph) ** 2)
+        warm = np.array([1.0, 0.80, 0.48], 'float32'); cream = np.array(s.ink, 'float32') / 255; col = warm[None, :] * (1 - e[:, None]) + cream[None, :] * e[:, None]
+        xi = np.clip((px + ox).astype(int), 0, buf.shape[1] - 1); yi = np.clip((py + oy).astype(int), 0, buf.shape[0] - 1); np.add.at(buf, (yi, xi), col * (al * 0.75)[:, None])
+        if 0 < front < 1:                                            # the nib: a small bright light at the point of writing
+            m = int(np.searchsorted(s.ot, front)); m = min(m, len(s.ot) - 1); nx, ny = int(s.ox[m] / k + ox), int(s.oy[m] / k + oy); buf[max(0, ny - 2):ny + 3, max(0, nx - 2):nx + 3] += np.array([3.0, 2.6, 1.8], 'float32')
+        img = Image.fromarray((np.clip(buf, 0, 1) * 255).astype('uint8')); glow = np.array(img.filter(s.F.GaussianBlur(3.4)), 'float32') * 2.4 + np.array(img.filter(s.F.GaussianBlur(1.0)), 'float32') * 1.6
+        reg = (x0 - ox, y0 - oy); base_ = np.array(fr.crop((reg[0], reg[1], reg[0] + buf.shape[1], reg[1] + buf.shape[0])), 'float32'); fr.paste(Image.fromarray(np.clip(base_ + glow, 0, 255).astype('uint8')), reg)
+        d = ImageDraw.Draw(fr, 'RGBA')
+        for n_ in range(len(s.fx)):
+            q = (u - 1.7 - 0.08 * n_) / 0.4
+            if q <= 0: continue
+            fx = x0 + s.fx[n_] + 16 * math.sin(0.8 * u + s.fp[n_]); fy = y0 + s.fy[n_] + 10 * math.cos(1.1 * u + 2 * s.fp[n_]); br = min(1.0, q) * (0.6 + 0.4 * math.sin(2.2 * u + s.fp[n_]) ** 2); r2 = s.fr[n_]
+            for m_, al_ in ((3.4, 20), (2.2, 44), (1.3, 110), (0.7, 255)): d.ellipse([fx - r2 * m_, fy - r2 * m_, fx + r2 * m_, fy + r2 * m_], fill=(255, 216, 132, int(al_ * br)))
+        return fr
 LOGO_STYLE = os.environ.get('LOGO_STYLE', 'v2')                  # 'v2' (warm, tilted letters, fireflies) is the one in use; 'v1' and 'v3' are kept
 if LOGO_STYLE == 'v2' and not os.path.exists('/tmp/fonts/Fraunces.ttf'): LOGO_STYLE = 'v1'; END = 4.8          # without its typeface, fall back to version 1
 if LOGO_STYLE == 'v3': LOGO = Logo3(); SIG = LOGO.small(54)
 elif LOGO_STYLE == 'v4': LOGO = Logo4(); SIG = LOGO.small(60)
+elif LOGO_STYLE == 'v5': LOGO = Logo5(); SIG = LOGO.small(70)
 else: LOGO = Logo(style=LOGO_STYLE); _lg = LOGO.draw(); _lg = _lg.crop(_lg.getbbox()); SIG = _lg.resize((int(_lg.width * 44 / _lg.height), 44), Image.LANCZOS)
 SIG.putalpha(SIG.getchannel('A').point(lambda v_: int(v_ * 0.8)))   # the only standing mark on a frame: the wordmark, small and quiet
 DUR = {'big': 0.8, 'dots': 0.8, 'curve': 1.4, 'icon': 1.5}; ICS = {'i': -1, 'c': {}}; LOOP = 3.6; NST = 108
@@ -547,10 +626,10 @@ def put(fr, sp, x, y, a):
     if a <= 0.004: return
     if a >= 0.996: fr.paste(sp, (int(x), int(y)), sp)
     else: fr.paste(sp, (int(x), int(y)), sp.getchannel('A').point(lambda v: int(v * a)))
-GLOW = blob(640, (224, 142, 56), 120 if LOGO_STYLE == 'v3' else 110) if LOGO_STYLE in ('v2', 'v3', 'v4') else None
+GLOW = blob(640, (224, 142, 56), 120 if LOGO_STYLE == 'v3' else 110) if LOGO_STYLE in ('v2', 'v3', 'v4', 'v5') else None
 if LOGO_STYLE == 'v3': GLOW = GLOW.resize((2300, 760), Image.BICUBIC)      # a low, wide light along the ground: a small sunrise behind the tree
 def endcard(u, t):                                               # the channel's ident, the same at the end of every video: the name grows out of the ground letter by letter, bounces, and puts out leaves
-    fr = BASE.copy(); warm = LOGO_STYLE in ('v2', 'v3', 'v4'); v3 = LOGO_STYLE == 'v3'; v4 = LOGO_STYLE == 'v4'
+    fr = BASE.copy(); warm = LOGO_STYLE in ('v2', 'v3', 'v4', 'v5'); v3 = LOGO_STYLE == 'v3'; v4 = LOGO_STYLE in ('v4', 'v5'); v5 = LOGO_STYLE == 'v5'
     fr.paste(B1, (int(1380 + 150 * math.sin(t * 0.21) - 560), int(300 + 90 * math.cos(t * 0.17) - 560)), B1)
     fr.paste(B2, (int(360 + 160 * math.sin(t * 0.13 + 2) - 460), int(840 + 70 * math.cos(t * 0.19) - 460)), B2)
     if VIZ and u < 0.7:
@@ -559,10 +638,10 @@ def endcard(u, t):                                               # the channel's
     fr = Image.blend(fr, Image.new('RGB', (W, H), (22, 15, 12) if warm else INK2), 0.2 + 0.8 * ease(u / 0.6))             # the last picture clears away, so the ident plays on the same ground every time
     if warm: g_ = (ease((u - 0.9) / 2.2) if v3 else ease((u - (0.5 if v4 else 0.2)) / (2.0 if v4 else 1.6))) * (0.94 + 0.06 * math.sin(1.7 * u)); fr.paste(GLOW, (W // 2 - GLOW.width // 2, (470 if v3 else 430) - GLOW.height // 2), GLOW.getchannel('A').point(lambda v_: int(v_ * g_)))      # lamplight behind the name; in v3 it comes up like a dawn as the tree grows
     if v3: fr = LOGO.put(fr, u, W // 2, 330)
-    elif v4: fr = LOGO.put(fr, u, W // 2, 400)
+    elif v4: fr = LOGO.put(fr, u, W // 2, 380 if v5 else 400)
     else: lg = LOGO.draw(u); fr.paste(lg, ((W - lg.width) // 2, 400 - lg.height // 2), lg)
     d = ImageDraw.Draw(fr); ground = (64, 42, 24) if warm else INK2
-    mixc = lambda c, k: tuple(int(b + (v - b) * k) for v, b in zip(c, ground)); tb = 3.0 if v3 else (3.0 if v4 else (2.6 if warm else 2.2))
+    mixc = lambda c, k: tuple(int(b + (v - b) * k) for v, b in zip(c, ground)); tb = 3.0 if v3 else ((3.6 if v5 else 3.0) if v4 else (2.6 if warm else 2.2))
     b_ = ease((u - tb) / 0.5)
     if warm and not v3 and not v4 and b_ > 0: d.line([(W / 2 - 150 + 300 * b_ * q / 30, 560 + 16 * math.sin(math.pi * b_ * q / 30)) for q in range(31)], fill=mixc((244, 196, 96), min(1.0, b_ * 2)), width=4, joint='curve')      # a small smile of an underline
     elif not warm: d.rectangle([W / 2 - 80 * b_, 566, W / 2 + 80 * b_, 569], fill=mixc(LEAF, b_))
