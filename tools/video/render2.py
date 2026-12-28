@@ -8,7 +8,7 @@ import json, sys, os, re, math, subprocess, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 O = '/tmp/recap/out/'; W, H, FPS = 1920, 1080, 30; LEAD, TAIL = 0.40, 0.70; Z = 2
 name = sys.argv[1] if len(sys.argv) > 1 else 'recap'
-CHANNEL = 'Skytree'; END = 3.0                                   # the channel name signs every frame and the end card; END seconds of end card follow the last scene
+CHANNEL = 'Skytree'; DIRECTOR = 'Irfan Ali-Khan'; AI_NOTE = 'MADE WITH AI, WHICH CAN MAKE MISTAKES  ·  SOURCES IN THE DESCRIPTION'; END = 3.6                                   # the channel name signs every frame and the end card; END seconds of end card follow the last scene
 scenes = json.load(open('/tmp/recap/src/script.json')); T = json.load(open(O + 'timings.json'))
 for sc_ in scenes:                                               # "skip": [words dropped at the start, words dropped at the end] of a scene's take, to reuse a voice take without a line
     if sc_.get('skip'):
@@ -356,25 +356,46 @@ def blob(rad, col, a):
     im = np.zeros((2 * rad, 2 * rad, 4), 'uint8'); im[..., :3] = col; im[..., 3] = al.astype('uint8'); return Image.fromarray(im, 'RGBA')
 B1, B2 = blob(560, ACCD, 70), blob(460, (60, 90, 120), 60)
 f_cap, f_lab = serif(46), mono(22)
-SIG = Image.new('RGBA', (int(swidth(CHANNEL.upper(), mono(22), 5)) + 8, 36), (0, 0, 0, 0)); spaced(ImageDraw.Draw(SIG), (0, 2), CHANNEL.upper(), mono(22), AHEAD + (255,), 5)   # the only standing line on a frame: the channel name, small and quiet
+def sprig(size, p=1.0):                                          # the channel's mark: a small branch putting out leaves under a few stars; p grows it from nothing
+    k = Z; im = Image.new('RGBA', (size * k, size * k), (0, 0, 0, 0)); d = ImageDraw.Draw(im); s = size * k / 100.0
+    def Bz(t): return ((1 - t) ** 2 * 40 + 2 * (1 - t) * t * 30 + t * t * 60, (1 - t) ** 2 * 97 + 2 * (1 - t) * t * 54 + t * t * 14)
+    g = clamp(p / 0.45); pts = [Bz(g * q / 40) for q in range(41)]
+    if g > 0: d.line([(x * s, y * s) for x, y in pts], fill=SOFT + (255,), width=max(3, int(2.4 * s)), joint='curve')
+    light = tuple(int(c + (255 - c) * 0.4) for c in ACC)
+    for j_, (tt, side, L) in enumerate([(0.2, -1, 25), (0.36, 1, 29), (0.52, -1, 27), (0.68, 1, 24), (0.84, -1, 19), (1.0, 0, 21)]):
+        a = ease((p - 0.2 - 0.09 * j_) / 0.3)
+        if a <= 0: continue
+        x0, y0 = Bz(tt); xa, ya = Bz(max(0.0, tt - 0.03)); xb, yb = Bz(min(1.0, tt + 0.03)); ang = math.atan2(yb - ya, xb - xa) + side * math.radians(54); Lr = L * (0.25 + 0.75 * a); ca, sa = math.cos(ang), math.sin(ang)
+        prof = [(u / 12, 0.34 * Lr * math.sin(math.pi * u / 12) ** 0.85 * (1 - 0.3 * u / 12)) for u in range(13)]
+        poly = [(x0 + ca * Lr * u - sa * w, y0 + sa * Lr * u + ca * w) for u, w in prof] + [(x0 + ca * Lr * u + sa * w, y0 + sa * Lr * u - ca * w) for u, w in reversed(prof)]
+        d.polygon([(x * s, y * s) for x, y in poly], fill=(ACC if j_ % 2 == 0 else light) + (int(245 * a),))
+        d.line([(x0 * s, y0 * s), ((x0 + ca * Lr * 0.86) * s, (y0 + sa * Lr * 0.86) * s)], fill=INK2 + (int(110 * a),), width=max(1, int(0.8 * s)))
+    for sx, sy, rr, dl in [(83, 22, 4.2, 0.0), (91, 47, 2.8, 0.1), (72, 6, 2.4, 0.2)]:
+        a = ease((p - 0.6 - dl) / 0.25)
+        if a > 0: d.polygon([((sx + rr * (1.0 if q % 2 == 0 else 0.34) * math.cos(q * math.pi / 4)) * s, (sy + rr * (1.0 if q % 2 == 0 else 0.34) * math.sin(q * math.pi / 4)) * s) for q in range(8)], fill=(244, 222, 160, int(255 * a)))
+    return fin(im)
+_sp = sprig(34); _tw = int(swidth(CHANNEL.upper(), mono(22), 5)); SIG = Image.new('RGBA', (_sp.width + 6 + _tw + 8, 40), (0, 0, 0, 0)); SIG.paste(_sp, (0, 0), _sp); spaced(ImageDraw.Draw(SIG), (_sp.width + 6, 9), CHANNEL.upper(), mono(22), AHEAD + (255,), 5)   # the only standing line on a frame: the mark and the channel name, small and quiet
 DUR = {'big': 0.8, 'dots': 0.8, 'curve': 1.4, 'icon': 1.5}; ICS = {'i': -1, 'c': {}}; LOOP = 3.6; NST = 108
 def put(fr, sp, x, y, a):
     if a <= 0.004: return
     if a >= 0.996: fr.paste(sp, (int(x), int(y)), sp)
     else: fr.paste(sp, (int(x), int(y)), sp.getchannel('A').point(lambda v: int(v * a)))
-def endcard(u, t):                                               # three seconds after the last scene: the channel name, and the AI note in writing
+def endcard(u, t):                                               # after the last scene: the channel's mark and name, who directed it, and the AI note in writing
     fr = BASE.copy()
     fr.paste(B1, (int(1380 + 150 * math.sin(t * 0.21) - 560), int(300 + 90 * math.cos(t * 0.17) - 560)), B1)
     fr.paste(B2, (int(360 + 160 * math.sin(t * 0.13 + 2) - 460), int(840 + 70 * math.cos(t * 0.19) - 460)), B2)
     if VIZ:
         try: VIZ.acc, VIZ.mono = np.array(ACC, 'float32') / 255, mono; fr = VIZ.layer(fr, len(plan) - 1, plan[-1]['D'] + u, t)
         except Exception: pass
-    a = ease(u / 0.8); fr = Image.blend(fr, Image.new('RGB', (W, H), INK2), 0.78 * a); d = ImageDraw.Draw(fr)
+    a = ease(u / 0.8); fr = Image.blend(fr, Image.new('RGB', (W, H), INK2), 0.86 * a); d = ImageDraw.Draw(fr)
     mixc = lambda c, k: tuple(int(b + (v - b) * k) for v, b in zip(c, INK2))
-    f1 = serif(168); w1 = d.textlength(CHANNEL, font=f1); d.text(((W - w1) / 2, 372 + (1 - a) * 20), CHANNEL, font=f1, fill=mixc(WHITE, a))
-    b_ = ease((u - 0.35) / 0.8); d.rectangle([W / 2 - 70 * b_, 604, W / 2 + 70 * b_, 607], fill=mixc(ACC, b_))
-    l2 = 'MADE WITH AI  ·  NOT FACT-CHECKED BY A PERSON'; f2 = mono(26); w2 = swidth(l2, f2, 4); c_ = ease((u - 0.6) / 0.8)
-    spaced(d, ((W - w2) / 2, 650), l2, f2, mixc(SOFT, c_), 4); d.rectangle([0, 0, W, 5], fill=ACC)
+    f1 = serif(156); w1 = d.textlength(CHANNEL, font=f1); MS = 210; x0 = (W - (MS * 0.72 + w1)) / 2
+    mk = sprig(MS, clamp(u / 1.5)); fr.paste(mk, (int(x0 - MS * 0.2), 268), mk); d = ImageDraw.Draw(fr)
+    d.text((x0 + MS * 0.72, 322 + (1 - a) * 18), CHANNEL, font=f1, fill=mixc(WHITE, a))
+    b_ = ease((u - 0.5) / 0.8); d.rectangle([W / 2 - 80 * b_, 548, W / 2 + 80 * b_, 551], fill=mixc(ACC, b_))
+    if DIRECTOR:
+        c_ = ease((u - 0.8) / 0.8); f3 = body(50); l3 = 'Directed by ' + DIRECTOR; w3 = d.textlength(l3, font=f3); d.text(((W - w3) / 2, 584 + (1 - c_) * 10), l3, font=f3, fill=mixc(SOFT, c_))
+    e_ = ease((u - 1.1) / 0.8); f2 = mono(22); w2 = swidth(AI_NOTE, f2, 3); spaced(d, ((W - w2) / 2, 700), AI_NOTE, f2, mixc(AHEAD, e_), 3); d.rectangle([0, 0, W, 5], fill=ACC)
     return fr
 def frame(t):
     if t >= TOTAL - 1e-6: return endcard(t - TOTAL, t)
@@ -414,7 +435,7 @@ def frame(t):
         x = 110
         for w, s0, e0 in ch:
             col = WHITE if tau >= e0 else (ACC if tau >= s0 - 0.03 else AHEAD); d.text((x, 928), w, font=f_cap, fill=col); x += d.textlength(w + ' ', font=f_cap)
-    fr.paste(SIG, (W - 110 - SIG.width, 1020), SIG)
+    fr.paste(SIG, (W - 110 - SIG.width, 1012), SIG)
     return fr
 
 # ---- sound: the voice, plus soft cues made here (a tick when something appears, a breath of air between scenes) ----
@@ -454,6 +475,6 @@ spaced(dth, (110, 92), scenes[0].get('series', 'RESEARCH LOG'), mono(30), ACC, 5
 if VIZ: VIZ.cfgs[0] = dict(VIZ.cfgs[0], c=[1480, 560], R=330, zoom=[1, 1]); th = VIZ.layer(th, 0, plan[0]['D'] * 0.7, plan[0]['D'] * 0.7); dth = ImageDraw.Draw(th)
 TH_ = None if LOOK else (scenes[0].get('icon') or (ICON_LIST[0] if ICON_LIST else None))
 if TH_: ic = icon_sprite({'name': TH_, 'size': 560}, 1.0, 0.3); th.paste(ic, (1290, 260), ic)
-spaced(ImageDraw.Draw(th), (110, 992), CHANNEL.upper(), mono(28), AHEAD, 5)
+th.paste(SIG, (110, 990), SIG)
 th.resize((1280, 720), Image.LANCZOS).save(O + name + '.thumb.jpg', quality=90)
 print('built', name, '%.1fs' % (TOTAL + END))

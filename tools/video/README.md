@@ -73,10 +73,10 @@ them; `build.py` plays them before holding the still. Pictures used so far are d
   clause about the specific result ("one run", "a preprint, not yet refereed", "the authors report"). A specific catch that
   changes how the result should be read stays, in one sentence. Nothing spoken or on screen repeats that the video is AI-made
   and unchecked: short videos get watched back to back, and the repetition grates. That note lives in writing, on the end card
-  and in the video's description ("Made with AI. Not fact-checked by a person.").
+  and in the video's description: "Made with AI, which can make mistakes", with the sources linked.
 - **Labels stay true.** A first look is "run once by the AI drafter, unchecked". A paper's results are what its authors report.
   Say on screen how a paper was read (abstract only, or full text through an automated reader).
-- **No personal names** from data, and no byline. Authors are named only as a citation.
+- **No personal names** from data. Authors are named only as a citation. The one credit is the director's, on the end card and in the description.
 - **Written for a stranger**, not for the author of this repository.
 
 Added 27 December: scene kind `mirror` (options `only`, `spares`, `mirror`, `glue`) and screen element `{"t": "step", "pt": 13, "text": ...}` for a descending run of type sizes in the left pane (rungs 15, 14, 13, 12, 11, 10, 9, 8). Keep a ladder to a title and three rungs so it stays clear of the captions.
@@ -87,4 +87,4 @@ Added 27 December (later): scene kinds `pillar`, `cone`, `podium`; `"zoom": [a, 
 
 Added 27 December (evening): in a scene's `viz`, `"enter": "burst" | "rain" | "swirl"`; on a title, `"reveal": "words"`; themes `green` and `silver`. Use a different entrance and theme from the day before.
 
-Added 28 December (afternoon): the channel name signs the videos. `CHANNEL` at the top of `render2.py` is drawn small at the bottom right of every frame and on the thumbnail, in place of the old "AI-narrated, not checked by a person" line, and `END` seconds of end card (the channel name, a rule, "Made with AI. Not fact-checked by a person.") follow the last scene. A scene may carry `"skip": [words dropped at the start, words dropped at the end]` to reuse a voice take without a line: the scene's audio, captions and timing are cut to the words that remain. Scene kind `stacks` (options `a`, `b` discs, `grow`, `show` or `show_at`): two stacks of discs, a claimed total beside a measured one.
+Added 28 December (afternoon): the channel name signs the videos. `CHANNEL` at the top of `render2.py` is drawn small at the bottom right of every frame and on the thumbnail, in place of the old "AI-narrated, not checked by a person" line, and `END` seconds of end card (the channel's mark and name, a rule, "Directed by" and `DIRECTOR`, then `AI_NOTE`: "Made with AI, which can make mistakes. Sources in the description.") follow the last scene. A scene may carry `"skip": [words dropped at the start, words dropped at the end]` to reuse a voice take without a line: the scene's audio, captions and timing are cut to the words that remain. Scene kind `stacks` (options `a`, `b` discs, `grow`, `show` or `show_at`): two stacks of discs, a claimed total beside a measured one.
