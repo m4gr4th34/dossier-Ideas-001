@@ -702,22 +702,37 @@ class Logo5:
             poly = [(x0 + ca * Lr * v - sa * w_, y0 + sa * Lr * v + ca * w_) for v, w_ in prof] + [(x0 + ca * Lr * v + sa * w_, y0 + sa * Lr * v - ca * w_) for v, w_ in reversed(prof)]
             d.polygon(poly, fill=kd[1] + (fa,)); d.line([(x0, y0), (x0 + ca * Lr * 0.9, y0 + sa * Lr * 0.9)], fill=(40, 30, 20, int(120 * fa / 255)), width=max(1, int(L * 0.03)))
         return im
-    def raven(s, u):                                                 # a raven, drawn here, side on and facing along the word; its head turns a little and it blinks. Returns the picture and where its feet are in it
-        z = 3.3; W_, H_, ax, ay = 190, 130, 96, 112; im = Image.new('L', (int(W_ * z), int(H_ * z)), 0); d = ImageDraw.Draw(im); P = lambda pts: [((ax + x) * z, (ay + y) * z) for x, y in pts]
-        hb = math.radians(5 * math.sin(1.1 * u) + 4 * math.sin(0.43 * u + 1)); ch, sh = math.cos(hb), math.sin(hb); Hd_ = lambda pts: P([(10 + (x - 10) * ch - (y + 58) * sh, -58 + (x - 10) * sh + (y + 58) * ch) for x, y in pts])      # the head turns about the neck
-        th = math.radians(-32); body = [(-8 + 36 * math.cos(q) * math.cos(th) - 21 * math.sin(q) * math.sin(th), -40 + 36 * math.cos(q) * math.sin(th) + 21 * math.sin(q) * math.cos(th)) for q in np.linspace(0, 6.283, 40)]
+    def raven(s, u, th=0.0, flap=(0.0, 0.0), ws=0.0, lf=1.0):       # a raven, drawn here, side on and facing along the word. Perched (ws 0) its head turns a little and it blinks. In the air: th turns the body level, ws opens the wings (1 = spread), flap is how far up each wing is (-1..1), lf lets the legs down. Returns the picture and where the middle of its body is in it
+        z = 3.3; W_, H_, ax, ay, C = 260, 250, 130, 170, (-8, -40); im = Image.new('L', (int(W_ * z), int(H_ * z)), 0); d = ImageDraw.Draw(im); P = lambda pts: [((ax + x) * z, (ay + y) * z) for x, y in pts]
+        ct, st_ = math.cos(th), math.sin(th); U = lambda v: (v[0] * ct + v[1] * st_, -v[0] * st_ + v[1] * ct)                                  # a direction on screen, as it has to be drawn before the whole bird is turned
+        hb = math.radians(5 * math.sin(1.1 * u) + 4 * math.sin(0.43 * u + 1)) * (1 - min(1.0, ws * 3)) - 0.75 * th; ch, sh = math.cos(hb), math.sin(hb)
+        Hd_ = lambda pts: P([(10 + (x - 10) * ch - (y + 58) * sh, -58 + (x - 10) * sh + (y + 58) * ch) for x, y in pts])                        # the head turns about the neck, and stays level in flight
+        wing = Image.new('L', im.size, 0); dw = ImageDraw.Draw(wing)
+        def spread(f_, off, both):                                    # one open wing, seen from the side: it rises and falls from the shoulder, swept back a little, with fingered tips
+            Lw = 80 * ws * (0.5 + 0.5 * abs(f_)); sg = 1 if f_ >= 0 else -1; tip = (-0.32 * Lw - 4, -f_ * Lw); A, B = (15, -3), (-24, 5); bz = lambda p0, c_, p1, m_: [((1 - v) ** 2 * p0[0] + 2 * v * (1 - v) * c_[0] + v * v * p1[0], (1 - v) ** 2 * p0[1] + 2 * v * (1 - v) * c_[1] + v * v * p1[1]) for v in np.linspace(0, 1, m_)]
+            pts = bz(A, (A[0] + 0.5 * (tip[0] - A[0]) + 13 * ws, A[1] + 0.5 * (tip[1] - A[1]) - 2 * sg * ws), tip, 9)       # the leading edge, bowed forward
+            for i_ in range(1, 5):                                      # the long flight feathers: fingers at the tip, with a notch between each
+                fp = (tip[0] - 9.5 * i_ * ws, tip[1] + 7.5 * i_ * sg * ws * (0.55 + 0.45 * abs(f_))); pv = pts[-1]; pts += [((pv[0] + fp[0]) / 2 + 3.5 * ws, (pv[1] + fp[1]) / 2 + 5 * sg * ws * abs(f_)), fp]
+            pts += bz(pts[-1], ((pts[-1][0] + B[0]) / 2 - 15 * ws, (pts[-1][1] + B[1]) / 2 + 4 * sg * ws), B, 7)[1:]; pg = P([(2 + off[0] + U(p)[0], -50 + off[1] + U(p)[1]) for p in pts]); d.polygon(pg, fill=255)
+            if both: dw.polygon(pg, fill=200)
+        if ws > 0.02: spread(flap[0], (9, 2), False)
+        th0 = math.radians(-32); body = [(C[0] + 36 * math.cos(q) * math.cos(th0) - 21 * math.sin(q) * math.sin(th0), C[1] + 36 * math.cos(q) * math.sin(th0) + 21 * math.sin(q) * math.cos(th0)) for q in np.linspace(0, 6.283, 40)]
         d.polygon(P([(-30, -34), (-80, -7), (-77, 1), (-64, 4), (-24, -17)]), fill=255); d.polygon(P(body), fill=255); d.polygon(P([(4, -68), (30, -60), (26, -40), (0, -46)]), fill=255)        # tail, body, the shaggy throat
         d.polygon(Hd_([(22 + 14.5 * math.cos(q), -70 + 14.5 * math.sin(q)) for q in np.linspace(0, 6.283, 30)]), fill=255); d.polygon(Hd_([(31, -79), (45, -78.5), (55, -74), (61, -67), (34, -65)]), fill=255); d.polygon(Hd_([(33, -68), (56, -67), (37, -61)]), fill=255)   # head and the heavy beak
-        for lx in (-2, 8):
-            d.line(P([(lx, -24), (lx + 3, -2)]), fill=255, width=int(2.8 * z))
-            for tx in (9, -6, 3): d.line(P([(lx + 3, -3), (lx + 3 + tx, 0.5)]), fill=255, width=int(1.8 * z))
-        m = np.array(im, 'float32') / 255; rim = np.clip(m - np.roll(np.roll(m, 4, axis=0), -2, axis=1), 0, 1)                        # moonlight catches the top of the head and the back
-        wing = Image.new('L', im.size, 0); dw = ImageDraw.Draw(wing); dw.polygon(P([(8, -54), (-20, -50), (-66, -12), (-52, -7), (-4, -28)]), fill=255)
-        for q in range(4): dw.line(P([(-2 - 9 * q, -47 + 4 * q), (-40 - 6 * q, -15 + 2 * q)]), fill=120, width=int(1.0 * z))
-        wg = np.array(wing, 'float32') / 255 * m; col = np.array([8, 8, 13], 'float32')[None, None, :] + np.array([22, 28, 46], 'float32')[None, None, :] * wg[..., None] + np.array([96, 116, 160], 'float32')[None, None, :] * rim[..., None]
+        for lx in (-2, 8):                                            # legs: tucked back under the belly in flight, let down to land
+            fx_, fy_ = lx + 3 * lf - 10 * (1 - lf), -2 * lf - 17 * (1 - lf); d.line(P([(lx, -24), (fx_, fy_)]), fill=255, width=int(2.8 * z))
+            if lf > 0.5:
+                for tx in (9, -6, 3): d.line(P([(fx_, fy_ - 1), (fx_ + tx, fy_ + 2.5)]), fill=255, width=int(1.8 * z))
+        if ws > 0.02: spread(flap[1], (0, 0), True)
+        if ws < 0.98:
+            dw.polygon(P([(8, -54), (-20, -50), (-66, -12), (-52, -7), (-4, -28)]), fill=int(255 * (1 - ws)))
+            for q in range(4): dw.line(P([(-2 - 9 * q, -47 + 4 * q), (-40 - 6 * q, -15 + 2 * q)]), fill=int(120 * (1 - ws)), width=int(1.0 * z))
+        m = np.array(im, 'float32') / 255; rim = np.clip(m - np.roll(np.roll(m, 4, axis=0), -2, axis=1), 0, 1)                        # moonlight catches the top of the head, the back and the wings
+        wg = np.array(wing, 'float32') / 255 * m; col = np.array([8, 8, 13], 'float32')[None, None, :] + np.array([24, 31, 52], 'float32')[None, None, :] * wg[..., None] + np.array([104, 126, 176], 'float32')[None, None, :] * rim[..., None]
         out = Image.fromarray(np.dstack([np.clip(col, 0, 255), m * 255]).astype('uint8'), 'RGBA'); de = ImageDraw.Draw(out)
         if (u % 3.4) > 0.14: e_ = Hd_([(27, -73)])[0]; de.ellipse([e_[0] - 2.1 * z, e_[1] - 2.1 * z, e_[0] + 2.1 * z, e_[1] + 2.1 * z], fill=(54, 60, 84, 255)); de.ellipse([e_[0] - 0.2 * z, e_[1] - 1.5 * z, e_[0] + 1.2 * z, e_[1] - 0.1 * z], fill=(214, 224, 244, 255))
-        return out.resize((int(W_ * 1.3), int(H_ * 1.3)), Image.LANCZOS), (ax * 1.3, ay * 1.3)
+        if abs(th) > 0.003: out = out.rotate(-math.degrees(th), resample=Image.BICUBIC, center=((ax + C[0]) * z, (ay + C[1]) * z))
+        return out.resize((int(W_ * 1.3), int(H_ * 1.3)), Image.LANCZOS), ((ax + C[0]) * 1.3, (ay + C[1]) * 1.3)
     def small(s, h):
         b = s.final.crop(s.bbox); return b.resize((int(b.width * h / b.height), h), Image.LANCZOS)
     def put(s, fr, u, cx, cy):
@@ -725,8 +740,15 @@ class Logo5:
         if s.moon is not None:                                        # the moon comes up behind the top of the S, before the pen starts
             ma = ease((u - 0.1) / 1.7); mo = s.moon; fr.paste(mo, (int(x0 + s.perch[0] + 36 - mo.width / 2), int(y0 + s.perch[1] - 60 + 16 * (1 - ma) - mo.height / 2)), mo.getchannel('A').point(lambda v_: int(v_ * ma)))
         if front > 0: im = s.art(front, u).resize((s.w1, s.h1), Image.LANCZOS); fr.paste(im, (x0, y0), im)
-        if s.perch is not None and u > 1.5:                           # the raven is there once the S is written
-            rv, (rax, ray) = s.raven(u); ra = clamp((u - 1.5) / 0.7); fr.paste(rv, (int(x0 + s.perch[0] - rax), int(y0 + s.perch[1] - ray + 2)), rv.getchannel('A').point(lambda v_: int(v_ * ra)))
+        if s.perch is not None and u > 1.15:                          # the raven flies in from the left, swoops up to the top of the S, brakes with its wings high, lands and folds them
+            t0, t1 = 1.15, 2.55; p = clamp((u - t0) / (t1 - t0)); q = 1 - (1 - p) ** 1.8; sm = lambda v_: clamp(v_) ** 2 * (3 - 2 * clamp(v_)); bx, by = x0 + s.perch[0] - 8 * 1.3, y0 + s.perch[1] + 2 - 40 * 1.3
+            if u < t1:
+                B4 = ((-900, -90), (-520, -150), (-170, 60), (0, 0)); w4 = ((1 - q) ** 3, 3 * q * (1 - q) ** 2, 3 * q * q * (1 - q), q ** 3); ox_ = sum(w * b[0] for w, b in zip(w4, B4)); oy_ = sum(w * b[1] for w, b in zip(w4, B4))
+                brake = sm((p - 0.80) / 0.18); f1 = math.sin(6.283 * 3.4 * (u - t0)); f2 = math.sin(6.283 * 3.4 * (u - t0) - 0.5); hi = 0.72 + 0.28 * math.sin(6.283 * 7 * u)
+                rv, (cx_, cy_) = s.raven(u, math.radians(30) * (1 - brake), (f2 + (hi - f2) * brake, f1 + (hi - f1) * brake), 1.0, sm((p - 0.68) / 0.25))
+            else:
+                ox_, oy_ = 0.0, 5 * math.sin(math.pi * clamp((u - t1) / 0.32)); hi = 0.72 + 0.28 * math.sin(6.283 * 7 * u); rv, (cx_, cy_) = s.raven(u, 0.0, (hi, hi), 1 - sm((u - t1 - 0.06) / 0.42), 1.0)
+            fr.paste(rv, (int(bx + ox_ - cx_), int(by + oy_ - cy_)), rv)
         ox, oy = 360, 220; buf = np.zeros((s.h1 + 2 * oy, s.w1 + 2 * ox, 3), 'float32')
         th = s.th + s.om * u; sx = s.cx + s.r0 * np.cos(th); sy = s.cy + s.r0 * 0.5 * np.sin(th); e = np.clip((u - (s.ta - 0.7)) / 0.7, 0, 1); e = e * e * (3 - 2 * e)
         px = sx + (s.tx - sx) * e; py = sy + (s.ty - sy) * e; al = np.clip((u - s.d0) / 0.7, 0, 1) * (1 - np.clip((u - s.ta - 0.05) / 0.25, 0, 1)) * (0.5 + 0.5 * np.sin(4 * u + s.ph) ** 2)
