@@ -1,0 +1,17 @@
+READMEs: 223
+most common headings (READMEs using each):
+    14  of independent interest
+    12  contents
+     6  verification
+     4  what is proved
+     3  cost
+     3  limits
+     2  related notes
+     2  background
+     2  timing on real processors
+     2  checking
+     2  contribution of each technique
+     2  building and checking
+     2  implementation and performance
+     2  running the checks
+READMEs with no limits heading: 184; of those, with limiting words in the running text (not proved, does not show, assumes, conjecture, open problem, heuristic, caveat): 160 = 87.0 percent

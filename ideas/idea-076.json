@@ -1,0 +1,187 @@
+{
+ "n": 76,
+ "name": "Do AI-written research notes say what they do not show? A count across 223 notes",
+ "field": "AI for research; honest reporting",
+ "slot": "Sunday 27 December 2026, 16:10 PT (daily engine)",
+ "scores": {
+  "upside": 3,
+  "novelty": 2,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet, tested once: when an AI system writes up research with a machine-checked proof, the reader's risk is taking the proof for more than it shows. In a first look run once by the AI drafter on a public release of 223 AI-written notes, 179 front pages mention a Lean proof and 33 of those carry a section on limits; over all 223 it is 39. We conjecture that a required limits section, checked by script, is the cheapest guard against that risk. The drafter is the same family of model as the notes' author.",
+ "summary": "In a first look run once by the AI drafter on the front page of every note in a public release [[cryptonotes2026]], 179 of 223 (80.3 percent) mention a Lean proof and 39 of 223 (17.5 percent) have a section on limits; among those that mention Lean it is 33 of 179 (18.4 percent). One of four predictions written first was met: the drafter expected at least 80 percent. A second run, not blind, found limiting words in the running text of 160 of the 184 front pages without such a section. Critics who read the release by hand say its proof labels outrun what the proofs establish [[symbolic2026]].",
+ "pitch": [
+  "A machine-checked proof shows that a conclusion follows from its definitions. It does not show that the definitions match the world. The honest place to say so is a section on limits.",
+  "On 22 December a company published 223 research notes written by its AI system, most with proofs in the Lean proof checker [[cryptonotes2026]].",
+  "The drafter counted front pages. 179 mention Lean. 39 have a heading about limits, scope or what is not claimed. Among the Lean notes: 33 of 179, or 18.4 percent.",
+  "The drafter had predicted at least 80 percent. It had seen four front pages before writing the test, three with a limits section, and guessed from those.",
+  "A reviewer who went through the release by hand reports that the labels outpace what the proofs establish, and calls it verification theatre [[symbolic2026]]. This count agrees in one narrow respect and softens it in another: most notes without the section still use limiting words somewhere."
+ ],
+ "pitch_punch": "Eight in ten of the AI's notes mention a machine proof. Fewer than two in ten have a section saying what the proof does not show.",
+ "why_now": [
+  "The whole release is one public repository, fetched in one command [[cryptonotes2026]].",
+  "First run, by the AI drafter, four predictions written first. Not met: at least 80 percent with a limits heading (17.5 percent, 39 of 223). Met: at least 60 percent mention Lean (80.3 percent, 179 of 223). Not met: at least 85 percent of Lean notes state limits (18.4 percent, 33 of 179). Not met: at most 30 percent name an outside paper (38.1 percent, 85 of 223).",
+  "Where a limits section exists it is not a token: the median is 154 words and none is under 30.",
+  "Second run, not blind: 184 front pages have no such heading; 160 of them (87.0 percent) contain limiting words in running text, such as assumes, conjecture, does not show or open problem. That pattern is loose: assumes is ordinary mathematical language.",
+  "The front pages use few shared headings at all: the commonest, of independent interest, appears in 14."
+ ],
+ "why_punch": "The release is public and a week old, a hand review has already raised the alarm, and the count takes seconds.",
+ "experiment": [
+  "Day 0, done once by the AI drafter and unchecked: the two runs above.",
+  "Days 1 to 3: read 40 notes drawn at random by rules written first: does the front page say, anywhere, what the proof does not establish? Compare with the script.",
+  "Days 4 to 7: for the same 40, compare the stated limits with the ten cases the hand review picked out.",
+  "Days 8 to 14: write a checker that fails a note without a limits section, and measure on other AI-written proof collections how many would fail."
+ ],
+ "exp_punch": "Read 40 notes by rules written first, compare with the hand review's worst cases, then build the checker and try it on other collections.",
+ "breakthrough": [
+  "A measured rate at which AI-written proofs state their own limits.",
+  "A script check that any AI research pipeline can adopt.",
+  "A way to tell honest formal work from proof-shaped decoration at a glance."
+ ],
+ "risks": [
+  "A heading is a crude sign. A note can state its limits in its first paragraph, or in its paper, and fail this count; the second run suggests many do.",
+  "Only the front page was read. The papers, the proofs and the reports inside each note were not opened.",
+  "The four front pages seen beforehand were not a fair sample, and the prediction built on them was wrong by a wide margin.",
+  "The drafter and the notes' author are the same family of model: a reader should weigh that.",
+  "One run and one follow-up, no hand reading, and no person has looked."
+ ],
+ "open": "that a required limits section, checked by script, would guard readers of AI-written proofs is a conjecture: no note was read in full and no checker was tried. It is claim <span class=\"mono\">I76-C</span> in the public ledger. That such a count has not been published for this release is claim <span class=\"mono\">I76-N</span>, true only to our knowledge after one search.",
+ "risk_punch": "The cheapest way this dies: the hand reading finds the limits stated plainly in most notes, just not under a heading.",
+ "rejected": [
+  "One candidate was sketched for this slot. It is below the sprint's bar on novelty and is published as a tested first look, by the author's direction of 26 December 2026 to keep a daily engine running after the sprint.",
+  "A review of whether the release's claims hold. Taken, by hand: a reviewer reports going through all of it and picking out ten worst cases [[symbolic2026]]."
+ ],
+ "score_note": "Upside 3: a reporting rule with a number behind it. Novelty 2: a hand review exists; a count of the notes' own limit sections is new to our knowledge. Data speed 5: tested within the hour. Solo fit 5: one repository and a laptop. Total 15, below the bar.",
+ "cost": "Nothing but time. The repository is public. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 76: 39 of 223 front pages is 17.5 percent",
+   "expr": "39 / 223",
+   "lo": 0.174,
+   "hi": 0.176
+  },
+  {
+   "label": "Idea 76: 179 of 223 is 80.3 percent",
+   "expr": "179 / 223",
+   "lo": 0.802,
+   "hi": 0.804
+  },
+  {
+   "label": "Idea 76: 33 of 179 is 18.4 percent",
+   "expr": "33 / 179",
+   "lo": 0.184,
+   "hi": 0.185
+  },
+  {
+   "label": "Idea 76: 85 of 223 is 38.1 percent",
+   "expr": "85 / 223",
+   "lo": 0.381,
+   "hi": 0.382
+  },
+  {
+   "label": "Idea 76: 160 of 184 is 87.0 percent",
+   "expr": "160 / 184",
+   "lo": 0.869,
+   "hi": 0.87
+  }
+ ],
+ "card_cites": [
+  "cryptonotes2026",
+  "symbolic2026"
+ ],
+ "tried": "One count with four predictions written down first was run once by the AI drafter on 27 December 2026 over the front pages of 223 AI-written research notes, then a second run that was not blind. First run: 179 mention a Lean proof, 39 have a section on limits (17.5 percent, against a predicted 80 or more); one prediction met, three not. Second run: 160 of the 184 without such a section use limiting words in running text. Headings and words on front pages only; nothing was read by a person.",
+ "card": {
+  "order": 22,
+  "topic": "AI-written proofs",
+  "ask": "An AI system published 223 research notes, most with machine-checked proofs. Do most of their front pages have a section saying what the proof does not show?",
+  "answer": "No",
+  "big": "17.5%",
+  "says": "of 223 front pages have a section on limits; 80.3% mention a machine proof. Most of the rest use limiting words in running text. Headings counted by script, not read.",
+  "met": 1,
+  "of": 4
+ },
+ "cites": {
+  "cryptonotes2026": {
+   "chip": "AI notes release ’26",
+   "who": "A public repository of research notes written by an AI system (state of 22 December 2026)",
+   "what": "223 folders of notes on cryptography, complexity and related mathematics, each with a front page and many with proofs in the Lean proof checker; the repository's own front page calls them rough notes shared as they are. The drafter's script read every front page and counted headings and words. No person read them.",
+   "src": "github.com/anthropics/crypto-notes, commit a9d52cd, files notes/*/README.md; scripts and printed output in ideas/first-looks",
+   "kind": "repo",
+   "read": "page"
+  },
+  "symbolic2026": {
+   "chip": "hand review ’26",
+   "who": "A cryptography consultancy's review of the release (23 December 2026)",
+   "what": "A review whose authors say they went through all the notes, papers and Lean statements. It argues that the volume and the proof labels outpace what the proofs establish, describes ten worst cases, and grants that some pure-mathematics notes check out. A company blog: one party's account.",
+   "src": "symbolic.software/blog/2026-12-23-anthropic-crypto-dump/",
+   "kind": "vendor",
+   "read": "page"
+  }
+ },
+ "ledger": [
+  [
+   "I76-C",
+   "Idea 76 conjecture: a required limits section, checked by script, would guard readers of AI-written proofs against taking a proof for more than it shows",
+   "EST",
+   "no note read in full and no checker tried; two runs by the AI drafter (I76-D1, I76-D2); proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I76-N",
+   "A count of how many notes in this release carry their own limits section has not been published; a hand review of the release exists",
+   "NOVEL",
+   "one web search and one page fetched by an AI reader on 27 December 2026; not a systematic review",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I76-E",
+   "Idea 76 scores: upside 3, novelty 2, data speed 5, solo fit 5; total 15, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I76-D1",
+   "First run over 223 front pages: 39 have a limits heading (17.5 percent; prediction of at least 80 NOT met); 179 mention Lean (80.3 percent; prediction of at least 60 met); 33 of those 179 have a limits heading (18.4 percent; prediction of at least 85 NOT met); 85 name an outside paper (38.1 percent; prediction of at most 30 NOT met); median limits section 154 words, none under 30",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-076-notes-state-limits.py), pass marks written before the run; headings and words only; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I76-D2",
+   "Second run, NOT BLIND: of 184 front pages without a limits heading, 160 (87.0 percent) contain limiting words in running text; the commonest shared heading appears in 14 front pages",
+   "EST",
+   "computed once by the AI drafter's follow-up script (ideas/first-looks/idea-076-followup-headings.py), written after the first run was seen; no pass marks; the word pattern is loose; not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I76-X1",
+   "Assumptions: a heading is a fair sign of a limits section; the front page reflects the note; the word patterns mark limiting language",
+   "EST",
+   "none; drafter's assumptions, the first known to be loose",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I76-N1",
+   "Sums only: 39 / 223 is 0.175; 179 / 223 is 0.803; 33 / 179 is 0.184; 85 / 223 is 0.381; 160 / 184 is 0.870",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I76-S1",
+   "A public repository holds 223 folders of AI-written research notes, each with a front page (GitHub, commit a9d52cd)",
+   "REPORTED",
+   "front pages read once by the drafter's script; no person opened them",
+   "REPORTED"
+  ],
+  [
+   "I76-S2",
+   "A consultancy's review argues the release's proof labels outpace what the proofs establish (symbolic.software, 23 December 2026)",
+   "REPORTED",
+   "page fetched once by an automated reader and summarised; one party's account; no person opened it",
+   "REPORTED"
+  ]
+ ]
+}

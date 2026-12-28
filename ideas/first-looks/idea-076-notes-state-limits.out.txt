@@ -1,0 +1,35 @@
+Idea 76 first look: do AI-written research notes say what they do not show?
+
+Written BEFORE any count was made. One run. Everything printed is reported.
+
+Data: the README of every note in the public repository github.com/anthropics/crypto-notes (commit a9d52cd of 22 December 2026):
+223 folders of research notes written by an AI system, many with machine-checked proofs. Critics of the release say its
+"proved in Lean" labels outrun what the proofs establish. This test asks a narrower question that a script can answer: does each
+note's own front page carry a section on its limits? What the drafter had seen before writing this: the list of folder names and
+four READMEs (000000, 000140, 000220, 000221), three of which have a "Limits" heading. The drafter is an AI system of the same
+family as the notes' author. It is a count of headings and words, not a judgment of whether the limits stated are the right ones.
+
+Definitions (fixed before the run; case-insensitive):
+  LIMITS = a markdown heading line containing "limit", "not claimed", "caveat", "what this does not" or "scope"
+  LEAN   = the word "Lean" appears anywhere in the README
+  PAPER  = the README names an outside paper by arXiv number (four digits, a dot, four or five digits) or the word "ePrint"
+
+Predictions and pass marks:
+  P1  At least 80 percent of the READMEs have a LIMITS heading.
+  P2  At least 60 percent mention Lean.
+  P3  Among READMEs that mention Lean, at least 85 percent have a LIMITS heading.
+  P4  At most 30 percent name an outside paper (PAPER).
+
+READMEs read: 223
+with a limits heading: 39 of 223 = 17.5 percent
+mentioning Lean: 179 of 223 = 80.3 percent
+of those mentioning Lean, with a limits heading: 33 of 179 = 18.4 percent
+of those not mentioning Lean, with a limits heading: 6 of 44 = 13.6 percent
+naming an outside paper: 85 of 223 = 38.1 percent
+median README length: 1145 words; median length of the limits section where there is one: 154 words
+limits sections under 30 words: 0 of 39
+
+P1 at least 80 percent have a limits heading:        NOT MET
+P2 at least 60 percent mention Lean:                 MET
+P3 at least 85 percent of Lean notes state limits:   NOT MET
+P4 at most 30 percent name an outside paper:         NOT MET

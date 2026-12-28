@@ -1,0 +1,212 @@
+{
+ "n": 77,
+ "name": "The silent abstract: how often quantum physics papers say a language model was involved",
+ "field": "Quantum physics; science of science",
+ "slot": "Sunday 27 December 2026, 16:10 PT (daily engine)",
+ "scores": {
+  "upside": 2,
+  "novelty": 1,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet, tested once: if language models are entering quantum physics, the abstracts should say so more and more. In a first look run once by the AI drafter on arXiv counts, the share of quant-ph abstracts that mention a language model or an AI agent went from 0.25 percent in December 2025 to 1.01 percent in December 2026: four times, and still one in a hundred. One of four written predictions was met. Others who search full texts or run detectors appear, from excerpts, to find far more use; we conjecture that the abstract is the wrong place to look, and that the gap between what is said up front and what is used is itself worth tracking.",
+ "summary": "In a first look run once by the AI drafter on arXiv's public counts [[arxivcounts2026]], 23 of 2,276 quant-ph abstracts in December 2026 (1.01 percent) mention a language model or an AI agent, against 4 of 1,606 (0.25 percent) a year earlier. One of four predictions written first was met; the drafter expected at least 2 percent and at least 600 such abstracts in 2026, and found 193. Not predicted: the category's volume rose from 16,002 papers in 2025 to 22,202 in 2026. A tracker that searches full texts for acknowledgements gives a figure of about 80 percent for physics papers, in an excerpt cut off mid-sentence [[epochx2026]]; the abstract count sits far below anything of that order.",
+ "pitch": [
+  "Everyone says language models are changing how physics is done. If so, it should show in what papers say about themselves.",
+  "The drafter asked arXiv for two counts a month for two years: all papers in quantum physics, and those whose abstract mentions a language model or an AI agent [[arxivcounts2026]].",
+  "December 2025: 4 of 1,606. December 2026: 23 of 2,276. The share went up four times, to one percent.",
+  "The drafter had predicted at least two percent, and at least 600 such abstracts in 2026. There were 193.",
+  "Meanwhile the number of quantum papers itself rose by more than a third in a year, which the test did not predict. A preprint seen as an excerpt reports record arXiv submissions in September 2026 and a new limit on submissions per person [[apocalypse2026]].",
+  "Trackers that read full texts or run detectors, seen only as excerpts, appear to find far more use than abstracts admit [[epochx2026]] [[tide2026]]."
+ ],
+ "pitch_punch": "One quantum abstract in a hundred mentions a language model. A year ago it was one in four hundred. The papers themselves are up by a third.",
+ "why_now": [
+  "The counts are one query each, free, with dates [[arxivcounts2026]].",
+  "First run, by the AI drafter, four predictions written first. Met: the December share at least doubled (ratio 4.06). Not met: December 2026 share at least 2 percent (1.01 percent). Not met: the share rises every half-year (0.51, 0.42, 0.61, 1.06 percent). Not met: at least 600 such abstracts in 2026 (193).",
+  "The monthly numbers are small and noisy: between 2 and 30 abstracts a month.",
+  "Noticed after the run, not predicted: quant-ph volume was 16,002 in 2025 and 22,202 in 2026, with December 2026 counted only to the 27th.",
+  "Better instruments already exist: a full-text tracker of acknowledgements [[epochx2026]], a detector run on quant-ph abstracts [[tide2026]], and word-frequency estimates across fields [[liang2025]]."
+ ],
+ "why_punch": "The counts are free and dated, the field's volume is jumping, and the abstracts barely mention why.",
+ "experiment": [
+  "Day 0, done once by the AI drafter and unchecked: the count above.",
+  "Days 1 to 3: for a random 100 quant-ph papers from December 2026, search the full text for an acknowledgement of such tools, by rules written first. This measures how much the abstract understates.",
+  "Days 4 to 7: repeat for December 2025 and compare the gap between abstract and full text across the two years.",
+  "Days 8 to 14: test whether the papers that acknowledge such tools differ in length, number of authors or subfield from those that do not."
+ ],
+ "exp_punch": "Search 100 full texts by rules written first, repeat for the year before, and see whether the gap between abstract and acknowledgement is widening.",
+ "breakthrough": [
+  "A measured gap between what quantum papers say up front and what they acknowledge inside.",
+  "A cheap monthly gauge anyone can re-run.",
+  "A check on whether the jump in volume and the use of such tools move together."
+ ],
+ "risks": [
+  "Abstracts are the wrong instrument: a paper can use such tools and say nothing, or mention them without using them.",
+  "The phrase list is narrow and the counts are tiny; one busy month moves the share a lot.",
+  "The category includes cross-listed papers, and the count is by first submission date.",
+  "The question is taken: others measure it better with full texts and detectors.",
+  "One run, no paper read, and no person has looked."
+ ],
+ "open": "that the gap between what abstracts say and what papers acknowledge is worth tracking is a conjecture: no full text was read. It is claim <span class=\"mono\">I77-C</span> in the public ledger. That this monthly count has not been published for quant-ph is claim <span class=\"mono\">I77-N</span>, true only to our knowledge after one search, and close relatives exist.",
+ "risk_punch": "The cheapest way this dies: it already has. Full-text trackers answer the real question, and the abstract count adds only a footnote.",
+ "rejected": [
+  "One candidate was sketched for this slot and searched once. It is below the sprint's bar on novelty and is published as a tested first look, by the author's direction of 26 December 2026 to keep a daily engine running after the sprint.",
+  "Estimating how many quant-ph abstracts were written by a language model. Taken: a detector has been run on them month by month, seen as an excerpt [[tide2026]]."
+ ],
+ "score_note": "Upside 2: a cheap gauge. Novelty 1: full-text trackers and detectors already measure this better. Data speed 5: tested within the hour. Solo fit 5: one free query interface. Total 13, below the bar.",
+ "cost": "Nothing but time. The counts are free. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 77: 23 of 2,276 abstracts is 1.01 percent",
+   "expr": "23 / 2276",
+   "lo": 0.0101,
+   "hi": 0.0102
+  },
+  {
+   "label": "Idea 77: 4 of 1,606 abstracts is 0.25 percent",
+   "expr": "4 / 1606",
+   "lo": 0.0024,
+   "hi": 0.0025
+  },
+  {
+   "label": "Idea 77: the December share rose 4.06 times",
+   "expr": "(23 / 2276) / (4 / 1606)",
+   "lo": 4.05,
+   "hi": 4.06
+  },
+  {
+   "label": "Idea 77: 22,202 papers over 16,002 is 1.39",
+   "expr": "22202 / 16002",
+   "lo": 1.38,
+   "hi": 1.39
+  },
+  {
+   "label": "Idea 77: second half of 2026, 136 of 12,783 is 1.06 percent",
+   "expr": "(27 + 9 + 18 + 29 + 30 + 23) / (1965 + 1784 + 2308 + 2249 + 2201 + 2276)",
+   "lo": 0.0106,
+   "hi": 0.0107
+  }
+ ],
+ "card_cites": [
+  "arxivcounts2026",
+  "epochx2026"
+ ],
+ "tried": "One count with four predictions written down first was run once by the AI drafter on 27 December 2026 on arXiv's monthly counts for quantum physics, January 2025 to December 2026. The share of abstracts mentioning a language model or AI agent was 0.25 percent in December 2025 and 1.01 percent in December 2026; one prediction met, three not (the drafter expected at least 2 percent). Words in abstracts only; no paper was read and nothing was checked by a person.",
+ "card": {
+  "order": 23,
+  "topic": "AI in quantum physics",
+  "ask": "By December 2026, do at least two in a hundred quantum physics abstracts on arXiv mention a language model or an AI agent?",
+  "answer": "No",
+  "big": "1.01%",
+  "says": "of 2,276 quant-ph abstracts in December 2026 mention one, four times the share a year earlier. Words in abstracts only; full-text trackers appear to find far more.",
+  "met": 1,
+  "of": 4
+ },
+ "cites": {
+  "arxivcounts2026": {
+   "chip": "arXiv counts ’26",
+   "who": "arXiv's public query interface, queried 27 December 2026",
+   "what": "Monthly counts of papers in the category quant-ph by date of first submission, and of those whose abstract contains language model, LLM, AI agent, AI-assisted or AI scientist. The drafter's script asked for 48 counts. Read by a script; no person read any abstract.",
+   "src": "export.arxiv.org/api/query, counts only; script and printed output in ideas/first-looks",
+   "kind": "repo",
+   "read": "page"
+  },
+  "epochx2026": {
+   "chip": "AI use tracker ’26",
+   "who": "A research organisation's tracker of AI use in research (updated 30 October 2026)",
+   "what": "A tracker that searches the full text of every arXiv preprint since January 2023 for acknowledgements of language-model use and sorts them by purpose. The excerpt seen gives an estimate of about 80 percent for physics papers, with the sentence cut off. Seen only as a search-engine excerpt.",
+   "src": "epoch.ai/data/ai-research-use",
+   "kind": "agency",
+   "read": "excerpt"
+  },
+  "tide2026": {
+   "chip": "detector on quant-ph ’26",
+   "who": "A researcher's blog post (15 June 2026)",
+   "what": "An estimate, month by month from October 2022 to April 2026, of the share of quant-ph abstracts that a commercial detector marks as written by a language model, on a sample of about a fifth of each month. Seen only as a search-engine excerpt; the post itself warns that detectors are imperfect.",
+   "src": "‘The rising tide, part 1’, peterse.github.io, 15 June 2026",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "apocalypse2026": {
+   "chip": "arXiv growth break ’26",
+   "who": "A preprint on arXiv submission growth (October 2026)",
+   "what": "A study of the arXiv submission record. Its introduction reports 40,363 submissions in September 2026, the largest monthly total, and a limit of two new submissions per submitter per month from 1 October 2026. Seen only as a search-engine excerpt.",
+   "src": "‘Is the arXiv Apocalypse upon us? A break in preprint growth coincident with agentic AI’, arXiv:2610.34449",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "liang2025": {
+   "chip": "LLM use in papers ’25",
+   "who": "Liang and colleagues (2025)",
+   "what": "A word-frequency estimate of language-model-modified text in about 1.1 million papers to September 2024: fastest growth in computer science, lower in mathematics. Seen only as a search-engine excerpt.",
+   "src": "‘Quantifying large language model usage in scientific papers’, Nature Human Behaviour, doi:10.1038/s41562-025-02273-8",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I77-C",
+   "Idea 77 conjecture: the gap between what quantum physics abstracts say about language-model use and what papers acknowledge is worth tracking",
+   "EST",
+   "no full text read; one count run once by the AI drafter (I77-D1); proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I77-N",
+   "A monthly count of quant-ph abstracts that mention a language model has not been published; full-text trackers, a detector study of quant-ph and word-frequency estimates exist",
+   "NOVEL",
+   "one web search by an AI reader on 27 December 2026; not a systematic review",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I77-E",
+   "Idea 77 scores: upside 2, novelty 1, data speed 5, solo fit 5; total 13, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I77-D1",
+   "One run on arXiv counts for quant-ph, January 2025 to December 2026 (December 2026 to the 27th): abstracts with a phrase 4 of 1,606 in December 2025 (0.25 percent) and 23 of 2,276 in December 2026 (1.01 percent), ratio 4.06 (prediction of at least double met; prediction of at least 2 percent NOT met); half-year shares 0.51, 0.42, 0.61, 1.06 percent (prediction of a rise every half-year NOT met); 74 such abstracts in 2025 and 193 in 2026 (prediction of at least 600 NOT met)",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-077-ai-in-quantum-papers.py), pass marks written before the run; counts returned by the arXiv interface; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I77-D2",
+   "Noticed after the run, not predicted: quant-ph papers by first submission date were 16,002 in 2025 and 22,202 in 2026 (December 2026 to the 27th)",
+   "EST",
+   "same run; an observation without a pass mark; not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I77-X1",
+   "Assumptions: the eight phrases mark a mention of language-model use; the interface's counts by submission date are right; cross-listed papers belong in the count",
+   "EST",
+   "none; drafter's assumptions",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I77-N1",
+   "Sums only: 23 / 2276 is 0.0101; 4 / 1606 is 0.0025; their ratio is 4.06; 22202 / 16002 is 1.39; 136 / 12783 is 0.0106",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I77-S1",
+   "arXiv's public query interface returns counts by category, date and abstract words (export.arxiv.org)",
+   "REPORTED",
+   "queried once by the drafter's script; no person read the abstracts",
+   "REPORTED"
+  ],
+  [
+   "I77-S2",
+   "A full-text tracker gives a figure of about 80 percent for physics papers in a cut-off excerpt (epoch.ai, October 2026); a detector study of quant-ph abstracts (blog, June 2026); record arXiv submissions in September 2026 (arXiv:2610.34449); word-frequency estimates (doi:10.1038/s41562-025-02273-8)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

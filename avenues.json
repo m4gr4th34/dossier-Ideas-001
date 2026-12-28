@@ -819,6 +819,17 @@
    ]
   },
   {
+   "name": "Idea 76 · Do AI-written research notes say what they do not show? A count across 223 notes",
+   "thesis": "Eight in ten of the AI's notes mention a machine proof. Fewer than two in ten have a section saying what the proof does not show. Conjecture with one unchecked first look, scored 15 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "cryptonotes2026",
+    "symbolic2026"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -873,6 +884,17 @@
    "signpost": null,
    "cites": [
     "wangmagneto2019full"
+   ]
+  },
+  {
+   "name": "Idea 77 · The silent abstract",
+   "thesis": "One quantum abstract in a hundred mentions a language model. A year ago it was one in four hundred. The papers themselves are up by a third. Conjecture with one unchecked first look, scored 13 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "arxivcounts2026",
+    "epochx2026"
    ]
   }
  ],
@@ -2328,6 +2350,78 @@
     "expr": "95 - 51",
     "lo": 44,
     "hi": 44
+   },
+   {
+    "label": "Idea 76 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
+    "expr": "3 + 2 + 5 + 5",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 76: 39 of 223 front pages is 17.5 percent",
+    "expr": "39 / 223",
+    "lo": 0.174,
+    "hi": 0.176
+   },
+   {
+    "label": "Idea 76: 179 of 223 is 80.3 percent",
+    "expr": "179 / 223",
+    "lo": 0.802,
+    "hi": 0.804
+   },
+   {
+    "label": "Idea 76: 33 of 179 is 18.4 percent",
+    "expr": "33 / 179",
+    "lo": 0.184,
+    "hi": 0.185
+   },
+   {
+    "label": "Idea 76: 85 of 223 is 38.1 percent",
+    "expr": "85 / 223",
+    "lo": 0.381,
+    "hi": 0.382
+   },
+   {
+    "label": "Idea 76: 160 of 184 is 87.0 percent",
+    "expr": "160 / 184",
+    "lo": 0.869,
+    "hi": 0.87
+   },
+   {
+    "label": "Idea 77 total: upside 2 + novelty 1 + data speed 5 + solo fit 5 = 13 of 20",
+    "expr": "2 + 1 + 5 + 5",
+    "lo": 13,
+    "hi": 13
+   },
+   {
+    "label": "Idea 77: 23 of 2,276 abstracts is 1.01 percent",
+    "expr": "23 / 2276",
+    "lo": 0.0101,
+    "hi": 0.0102
+   },
+   {
+    "label": "Idea 77: 4 of 1,606 abstracts is 0.25 percent",
+    "expr": "4 / 1606",
+    "lo": 0.0024,
+    "hi": 0.0025
+   },
+   {
+    "label": "Idea 77: the December share rose 4.06 times",
+    "expr": "(23 / 2276) / (4 / 1606)",
+    "lo": 4.05,
+    "hi": 4.06
+   },
+   {
+    "label": "Idea 77: 22,202 papers over 16,002 is 1.39",
+    "expr": "22202 / 16002",
+    "lo": 1.38,
+    "hi": 1.39
+   },
+   {
+    "label": "Idea 77: second half of 2026, 136 of 12,783 is 1.06 percent",
+    "expr": "(27 + 9 + 18 + 29 + 30 + 23) / (1965 + 1784 + 2308 + 2249 + 2201 + 2276)",
+    "lo": 0.0106,
+    "hi": 0.0107
    }
   ]
  }
