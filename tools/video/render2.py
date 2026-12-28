@@ -8,7 +8,7 @@ import json, sys, os, re, math, subprocess, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 O = '/tmp/recap/out/'; W, H, FPS = 1920, 1080, 30; LEAD, TAIL = 0.40, 0.70; Z = 2
 name = sys.argv[1] if len(sys.argv) > 1 else 'recap'
-CHANNEL = 'Skytree'; DIRECTOR = 'Irfan Ali-Khan'; AI_NOTE = 'MADE WITH AI, WHICH CAN MAKE MISTAKES  ·  SOURCES IN THE DESCRIPTION'; END = 3.6                                   # the channel name signs every frame and the end card; END seconds of end card follow the last scene
+CHANNEL = 'Skytree'; DIRECTOR = 'Irfan Ali-Khan'; AI_NOTE = 'MADE WITH AI, WHICH CAN MAKE MISTAKES  ·  SOURCES IN THE DESCRIPTION'; END = 4.8                                   # the channel name signs every frame and the end card; END seconds of end card follow the last scene
 scenes = json.load(open('/tmp/recap/src/script.json')); T = json.load(open(O + 'timings.json'))
 for sc_ in scenes:                                               # "skip": [words dropped at the start, words dropped at the end] of a scene's take, to reuse a voice take without a line
     if sc_.get('skip'):
@@ -356,46 +356,63 @@ def blob(rad, col, a):
     im = np.zeros((2 * rad, 2 * rad, 4), 'uint8'); im[..., :3] = col; im[..., 3] = al.astype('uint8'); return Image.fromarray(im, 'RGBA')
 B1, B2 = blob(560, ACCD, 70), blob(460, (60, 90, 120), 60)
 f_cap, f_lab = serif(46), mono(22)
-def sprig(size, p=1.0):                                          # the channel's mark: a small branch putting out leaves under a few stars; p grows it from nothing
-    k = Z; im = Image.new('RGBA', (size * k, size * k), (0, 0, 0, 0)); d = ImageDraw.Draw(im); s = size * k / 100.0
-    def Bz(t): return ((1 - t) ** 2 * 40 + 2 * (1 - t) * t * 30 + t * t * 60, (1 - t) ** 2 * 97 + 2 * (1 - t) * t * 54 + t * t * 14)
-    g = clamp(p / 0.45); pts = [Bz(g * q / 40) for q in range(41)]
-    if g > 0: d.line([(x * s, y * s) for x, y in pts], fill=SOFT + (255,), width=max(3, int(2.4 * s)), joint='curve')
-    light = tuple(int(c + (255 - c) * 0.4) for c in ACC)
-    for j_, (tt, side, L) in enumerate([(0.2, -1, 25), (0.36, 1, 29), (0.52, -1, 27), (0.68, 1, 24), (0.84, -1, 19), (1.0, 0, 21)]):
-        a = ease((p - 0.2 - 0.09 * j_) / 0.3)
-        if a <= 0: continue
-        x0, y0 = Bz(tt); xa, ya = Bz(max(0.0, tt - 0.03)); xb, yb = Bz(min(1.0, tt + 0.03)); ang = math.atan2(yb - ya, xb - xa) + side * math.radians(54); Lr = L * (0.25 + 0.75 * a); ca, sa = math.cos(ang), math.sin(ang)
-        prof = [(u / 12, 0.34 * Lr * math.sin(math.pi * u / 12) ** 0.85 * (1 - 0.3 * u / 12)) for u in range(13)]
-        poly = [(x0 + ca * Lr * u - sa * w, y0 + sa * Lr * u + ca * w) for u, w in prof] + [(x0 + ca * Lr * u + sa * w, y0 + sa * Lr * u - ca * w) for u, w in reversed(prof)]
-        d.polygon([(x * s, y * s) for x, y in poly], fill=(ACC if j_ % 2 == 0 else light) + (int(245 * a),))
-        d.line([(x0 * s, y0 * s), ((x0 + ca * Lr * 0.86) * s, (y0 + sa * Lr * 0.86) * s)], fill=INK2 + (int(110 * a),), width=max(1, int(0.8 * s)))
-    for sx, sy, rr, dl in [(83, 22, 4.2, 0.0), (91, 47, 2.8, 0.1), (72, 6, 2.4, 0.2)]:
-        a = ease((p - 0.6 - dl) / 0.25)
-        if a > 0: d.polygon([((sx + rr * (1.0 if q % 2 == 0 else 0.34) * math.cos(q * math.pi / 4)) * s, (sy + rr * (1.0 if q % 2 == 0 else 0.34) * math.sin(q * math.pi / 4)) * s) for q in range(8)], fill=(244, 222, 160, int(255 * a)))
-    return fin(im)
-_sp = sprig(34); _tw = int(swidth(CHANNEL.upper(), mono(22), 5)); SIG = Image.new('RGBA', (_sp.width + 6 + _tw + 8, 40), (0, 0, 0, 0)); SIG.paste(_sp, (0, 0), _sp); spaced(ImageDraw.Draw(SIG), (_sp.width + 6, 9), CHANNEL.upper(), mono(22), AHEAD + (255,), 5)   # the only standing line on a frame: the mark and the channel name, small and quiet
+LEAF, LEAF2, STAR, WOOD = (112, 204, 140), (178, 234, 190), (246, 224, 160), (242, 238, 224)       # the wordmark's own colours, the same in every video whatever the episode's theme
+def boing(q, s=2.4): q = clamp(q); return 1 + (s + 1) * (q - 1) ** 3 + s * (q - 1) ** 2                 # overshoots its target and settles: the bounce
+class Logo:
+    """The channel's wordmark: the name itself is the tree. Each letter grows up out of the ground and bounces; leaves then sprout from the letters, under a few stars."""
+    def __init__(s, px=156):
+        s.k = Z; s.f = serif(px * Z); s.P = int(px * 0.8) * Z; asc, desc = s.f.getmetrics(); s.w = int(SCR.textlength(CHANNEL, font=s.f)) + 2 * s.P; s.h = asc + desc + 2 * s.P; s.gl = []; s.an = []
+        spec = {0: ('S', [(-35, 0.27)]), 1: ('k', [(-128, 0.30), (-52, 0.36)]), 2: ('y', [(142, 0.26)]), 3: ('t', [(-68, 0.30), (-140, 0.20)]), 4: ('r', [(-18, 0.27)]), 6: ('e', [(-30, 0.29), (28, 0.19)])}
+        for i_, ch in enumerate(CHANNEL):
+            lay = Image.new('L', (s.w, s.h), 0); ImageDraw.Draw(lay).text((s.P + SCR.textlength(CHANNEL[:i_], font=s.f), s.P), ch, font=s.f, fill=255); bb = lay.getbbox(); s.gl.append((lay.crop(bb), bb)); a = np.array(lay) > 128; ys, xs = np.nonzero(a)
+            if i_ in spec and len(ys):
+                kind, leaves = spec[i_]; top, bot = ys.min(), ys.max(); hh = bot - top
+                if kind in ('k', 't'): m = ys <= top + 2; pt = (xs[m].mean(), top + 3)
+                elif kind == 'y': m = ys >= bot - 2; pt = (xs[m].min() + 4, bot - 4)
+                elif kind == 'S': m = ys <= top + hh * 0.16; pt = (xs[m].max() - 4, ys[m][xs[m].argmax()])
+                elif kind == 'r': m = ys <= top + hh * 0.35; pt = (xs[m].max() - 4, ys[m][xs[m].argmax()])
+                else: m = ys >= top + hh * 0.6; pt = (xs[m].max() - 4, ys[m][xs[m].argmax()])
+                for ang, L in leaves: s.an.append((pt[0], pt[1], ang, L * px * Z))
+        s.stars = [(s.P + s.w * 0.0 + (s.w - 2 * s.P) * fx, s.P + (s.h - 2 * s.P) * fy, rr * px * Z / 156) for fx, fy, rr in [(0.36, -0.10, 9), (0.47, 0.02, 6), (0.93, 0.06, 7), (0.07, -0.02, 5)]]
+    def draw(s, u=None):                                             # u: seconds since the ident began; None gives the finished wordmark
+        im = Image.new('RGBA', (s.w, s.h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); big = u is None; u = 99.0 if big else u
+        for i_, (g, bb) in enumerate(s.gl):
+            q = (u - 0.30 - 0.085 * i_) / 0.5
+            if q <= 0: continue
+            sy = max(0.03, boing(q)); sx = 1 + 0.22 * (1 - min(1.0, sy)) - 0.10 * max(0.0, sy - 1); gw, gh = max(1, int(g.width * sx)), max(1, int(g.height * sy)); g2 = g.resize((gw, gh), Image.BICUBIC)
+            im.paste(Image.new('RGBA', (gw, gh), WOOD + (255,)), (bb[0] + (g.width - gw) // 2, bb[3] - gh), g2)
+        d = ImageDraw.Draw(im)
+        for n_, (x0, y0, ang, L) in enumerate(s.an):
+            q = (u - 1.25 - 0.07 * n_) / 0.34
+            if q <= 0: continue
+            a = boing(q, 3.2); th = math.radians(ang + (4.5 * math.sin(2.1 * u + 1.7 * n_) if not big else 0)); Lr = L * max(0.05, a); ca, sa = math.cos(th), math.sin(th)
+            prof = [(v / 12, 0.36 * Lr * math.sin(math.pi * v / 12) ** 0.85 * (1 - 0.3 * v / 12)) for v in range(13)]
+            poly = [(x0 + ca * Lr * v - sa * w_, y0 + sa * Lr * v + ca * w_) for v, w_ in prof] + [(x0 + ca * Lr * v + sa * w_, y0 + sa * Lr * v - ca * w_) for v, w_ in reversed(prof)]
+            d.polygon(poly, fill=(LEAF if n_ % 2 == 0 else LEAF2) + (255,)); d.line([(x0, y0), (x0 + ca * Lr * 0.86, y0 + sa * Lr * 0.86)], fill=INK2 + (120,), width=max(1, int(L * 0.035)))
+        for n_, (sx_, sy_, rr) in enumerate(s.stars):
+            q = (u - 1.9 - 0.1 * n_) / 0.25
+            if q > 0: r2 = rr * max(0.05, boing(q, 3.2)) * (1 + (0.12 * math.sin(3 * u + n_) if not big else 0)); d.polygon([(sx_ + r2 * (1.0 if v % 2 == 0 else 0.34) * math.cos(v * math.pi / 4), sy_ + r2 * (1.0 if v % 2 == 0 else 0.34) * math.sin(v * math.pi / 4)) for v in range(8)], fill=STAR + (255,))
+        return im.resize((s.w // s.k, s.h // s.k), Image.LANCZOS)
+LOGO = Logo(); _lg = LOGO.draw(); _lg = _lg.crop(_lg.getbbox()); SIG = _lg.resize((int(_lg.width * 44 / _lg.height), 44), Image.LANCZOS); SIG.putalpha(SIG.getchannel('A').point(lambda v_: int(v_ * 0.8)))   # the only standing mark on a frame: the wordmark, small and quiet
 DUR = {'big': 0.8, 'dots': 0.8, 'curve': 1.4, 'icon': 1.5}; ICS = {'i': -1, 'c': {}}; LOOP = 3.6; NST = 108
 def put(fr, sp, x, y, a):
     if a <= 0.004: return
     if a >= 0.996: fr.paste(sp, (int(x), int(y)), sp)
     else: fr.paste(sp, (int(x), int(y)), sp.getchannel('A').point(lambda v: int(v * a)))
-def endcard(u, t):                                               # after the last scene: the channel's mark and name, who directed it, and the AI note in writing
+def endcard(u, t):                                               # the channel's ident, the same at the end of every video: the name grows out of the ground letter by letter, bounces, and puts out leaves
     fr = BASE.copy()
     fr.paste(B1, (int(1380 + 150 * math.sin(t * 0.21) - 560), int(300 + 90 * math.cos(t * 0.17) - 560)), B1)
     fr.paste(B2, (int(360 + 160 * math.sin(t * 0.13 + 2) - 460), int(840 + 70 * math.cos(t * 0.19) - 460)), B2)
-    if VIZ:
+    if VIZ and u < 0.7:
         try: VIZ.acc, VIZ.mono = np.array(ACC, 'float32') / 255, mono; fr = VIZ.layer(fr, len(plan) - 1, plan[-1]['D'] + u, t)
         except Exception: pass
-    a = ease(u / 0.8); fr = Image.blend(fr, Image.new('RGB', (W, H), INK2), 0.86 * a); d = ImageDraw.Draw(fr)
+    fr = Image.blend(fr, Image.new('RGB', (W, H), INK2), 0.2 + 0.8 * ease(u / 0.6))             # the last picture clears away, so the ident plays on the same dark ground every time
+    lg = LOGO.draw(u); fr.paste(lg, ((W - lg.width) // 2, 400 - lg.height // 2), lg); d = ImageDraw.Draw(fr)
     mixc = lambda c, k: tuple(int(b + (v - b) * k) for v, b in zip(c, INK2))
-    f1 = serif(156); w1 = d.textlength(CHANNEL, font=f1); MS = 210; x0 = (W - (MS * 0.72 + w1)) / 2
-    mk = sprig(MS, clamp(u / 1.5)); fr.paste(mk, (int(x0 - MS * 0.2), 268), mk); d = ImageDraw.Draw(fr)
-    d.text((x0 + MS * 0.72, 322 + (1 - a) * 18), CHANNEL, font=f1, fill=mixc(WHITE, a))
-    b_ = ease((u - 0.5) / 0.8); d.rectangle([W / 2 - 80 * b_, 548, W / 2 + 80 * b_, 551], fill=mixc(ACC, b_))
+    b_ = ease((u - 2.2) / 0.5); d.rectangle([W / 2 - 80 * b_, 566, W / 2 + 80 * b_, 569], fill=mixc(LEAF, b_))
     if DIRECTOR:
-        c_ = ease((u - 0.8) / 0.8); f3 = body(50); l3 = 'Directed by ' + DIRECTOR; w3 = d.textlength(l3, font=f3); d.text(((W - w3) / 2, 584 + (1 - c_) * 10), l3, font=f3, fill=mixc(SOFT, c_))
-    e_ = ease((u - 1.1) / 0.8); f2 = mono(22); w2 = swidth(AI_NOTE, f2, 3); spaced(d, ((W - w2) / 2, 700), AI_NOTE, f2, mixc(AHEAD, e_), 3); d.rectangle([0, 0, W, 5], fill=ACC)
+        c_ = ease((u - 2.4) / 0.6); f3 = body(50); l3 = 'Directed by ' + DIRECTOR; w3 = d.textlength(l3, font=f3); d.text(((W - w3) / 2, 600 + (1 - c_) * 10), l3, font=f3, fill=mixc(SOFT, c_))
+    e_ = ease((u - 2.7) / 0.6); f2 = mono(22); w2 = swidth(AI_NOTE, f2, 3); spaced(d, ((W - w2) / 2, 716), AI_NOTE, f2, mixc(AHEAD, e_), 3)
     return fr
 def frame(t):
     if t >= TOTAL - 1e-6: return endcard(t - TOTAL, t)
@@ -435,7 +452,7 @@ def frame(t):
         x = 110
         for w, s0, e0 in ch:
             col = WHITE if tau >= e0 else (ACC if tau >= s0 - 0.03 else AHEAD); d.text((x, 928), w, font=f_cap, fill=col); x += d.textlength(w + ' ', font=f_cap)
-    fr.paste(SIG, (W - 110 - SIG.width, 1012), SIG)
+    fr.paste(SIG, (W - 110 - SIG.width, 1006), SIG)
     return fr
 
 # ---- sound: the voice, plus soft cues made here (a tick when something appears, a breath of air between scenes) ----
