@@ -1726,6 +1726,18 @@
     "hi": 1.25
    },
    {
+    "label": "Idea 52: with the full curve the darkest group’s gap to the atlas falls from 0.89 to 0.44, by 0.45",
+    "expr": "(89 - 44) / 100",
+    "lo": 0.45,
+    "hi": 0.45
+   },
+   {
+    "label": "Idea 52: six of eight predictions met before the second look and three of five in it make nine of thirteen, about 69 percent",
+    "expr": "(6 + 3) / (8 + 5) * 100",
+    "lo": 69.0,
+    "hi": 69.5
+   },
+   {
     "label": "Idea 53 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
     "expr": "3 + 2 + 5 + 5",
     "lo": 15,

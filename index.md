@@ -132,7 +132,7 @@ The Moon is a lamp of known brightness. Does the faintest star a stargazer can s
 
 **The idea behind it, with sources**
 
-Meteor observers find the faintest star they can see by counting stars in set fields, several times a watch [IMO star-count tables]. A published model gives the light the Moon adds to any patch of sky [moonlight model code]. An old software package ships 27 years of these reports [MetFns tables]. In tests fixed in advance, run once and unchecked, the reported limit fell by 0.40 magnitudes for each magnitude per square arcsecond of predicted moonlight, and the response put the darkest sites 1.25 magnitudes per square arcsecond darker than the brightest. We conjecture that the method is expected to give sky brightness histories in physical units back to 1984.
+Meteor observers find the faintest star they can see by counting stars in set fields, several times a watch [IMO star-count tables]. A published model gives the light the Moon adds to any patch of sky [moonlight model code]. An old software package ships 27 years of these reports [MetFns tables]. In tests fixed in advance, run once and unchecked, the reported limit fell by 0.40 magnitudes for each magnitude per square arcsecond of predicted moonlight, and the response put the darkest sites 1.25 magnitudes per square arcsecond darker than the brightest. We conjecture that the method is expected to give sky brightness histories in physical units back to 1984. A second look on 29 December 2026 replaced the borrowed straight line with its author’s full curve and reran the dark-against-bright comparison with held-out groups and within the same observers. The ordering held, at 1.15 and 1.05 magnitudes per square arcsecond, and the gap to a satellite-based atlas closed at the darkest sites and widened at the brightest.
 
 `17 of 20 · cleared the bar · one unchecked first look · claims I52-C, I52-N, I52-E · chapter idea-052.html`
 
@@ -1196,6 +1196,8 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 52: 9.6 percent a year for ten years multiplies sky brightness by about 2.5
 - [PASS] Idea 52: 70,448 of 184,580 night periods, about 38 percent, have no usable viewing direction
 - [PASS] Idea 52: dark sites at 21.50 less bright sites at 20.25 is 1.25 magnitudes per square arcsecond
+- [PASS] Idea 52: with the full curve the darkest group’s gap to the atlas falls from 0.89 to 0.44, by 0.45
+- [PASS] Idea 52: six of eight predictions met before the second look and three of five in it make nine of thirteen, about 69 percent
 - [PASS] Idea 53 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
 - [PASS] Idea 53: darkest group at 21.00 less brightest group at 20.45 is 0.55 magnitudes per square arcsecond
 - [PASS] Idea 53: at the darkest sites the atlas median 21.89 less the Moon-inferred 21.00 is 0.89
@@ -1374,7 +1376,7 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 81: 12.01 percent over 5.61 percent is 2.14 times
 - [PASS] Idea 81: 15.89 less 12.83, over 15.89 less 6.45, is 0.32
 
-**TOTAL: 309 checks · 309 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 311 checks · 311 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 ## References
 

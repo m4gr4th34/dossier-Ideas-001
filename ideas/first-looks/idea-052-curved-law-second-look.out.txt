@@ -1,0 +1,39 @@
+count periods with place and time 185406
+Sun below -12 deg at mid-period: 99.6% of periods; below 0 deg: 100.0%
+places 2517 with an atlas value 2516 tiles read 304 tiles missing 0
+atlas value over places: min 16.97, median 21.09, max 22.00
+slope of the curve (mag per mag/arcsec2) at 22, 21, 20, 19, 18: 0.41 0.38 0.35 0.29 0.20
+== CHECK A: fixed slope against the full curve, sites grouped by the atlas
+atlas >= 21.8 (median 21.89), fixed slope 0.426: 21.00 (95% 20.75 to 21.33) | periods 14505, Moon-up 2843, observers 691
+atlas >= 21.8 (median 21.89), full curve: 21.45 (95% 21.20 to 21.70) | periods 14505, Moon-up 2843, observers 691
+atlas 21.5-21.8 (median 21.60), fixed slope 0.426: 21.30 (95% 21.15 to 21.45) | periods 27664, Moon-up 5866, observers 1349
+atlas 21.5-21.8 (median 21.60), full curve: 21.70 (95% 21.50 to 21.80) | periods 27664, Moon-up 5866, observers 1349
+atlas 21.0-21.5 (median 21.25), fixed slope 0.426: 21.30 (95% 21.15 to 21.45) | periods 53901, Moon-up 14099, observers 2147
+atlas 21.0-21.5 (median 21.25), full curve: 21.65 (95% 21.50 to 21.80) | periods 53901, Moon-up 14099, observers 2147
+atlas 20.0-21.0 (median 20.58), fixed slope 0.426: 20.75 (95% 20.60 to 20.90) | periods 51698, Moon-up 13250, observers 2123
+atlas 20.0-21.0 (median 20.58), full curve: 21.15 (95% 21.05 to 21.30) | periods 51698, Moon-up 13250, observers 2123
+atlas < 20.0 (median 19.44), fixed slope 0.426: 20.45 (95% 20.20 to 20.70) | periods 26083, Moon-up 7446, observers 1395
+atlas < 20.0 (median 19.44), full curve: 20.95 (95% 20.70 to 21.20) | periods 26083, Moon-up 7446, observers 1395
+Moon-inferred minus atlas, fixed slope: -0.89 -0.30 +0.05 +0.17 +1.01
+Moon-inferred minus atlas, full curve : -0.44 +0.10 +0.40 +0.57 +1.51
+Q1 darkest group gap shrinks by at least 0.2: MET (0.89 to 0.44)
+Q2 brightest group gap shrinks by at least 0.2: NOT MET (1.01 to 1.51)
+Q3 every group within 0.5 with the curve: NOT MET
+== CHECK B: groups defined from held-out Moon-down periods
+pairs with a held-out Moon-down median: 7828 | periods kept for the fit: 96517 | held-out periods thrown away: 67795
+dark pairs (held-out median >= 6.3), fixed slope 0.426: 21.50 (95% 21.27 to 21.70) | periods 26544, Moon-up 8506, observers 725
+bright pairs (held-out median < 5.8), fixed slope 0.426: 20.35 (95% 20.15 to 20.50) | periods 27741, Moon-up 10404, observers 2400
+dark minus bright, fixed slope 0.426: +1.15 (95% +0.87 to +1.40)
+Q4 (at least +0.5, interval excludes zero): MET
+dark pairs (held-out median >= 6.3), full curve: 21.80 (95% 21.65 to 22.00) | periods 26544, Moon-up 8506, observers 725
+bright pairs (held-out median < 5.8), full curve: 20.85 (95% 20.70 to 21.00) | periods 27741, Moon-up 10404, observers 2400
+dark minus bright, full curve: +0.95 (95% +0.75 to +1.23)
+observers with two or more sites: 1358 | their observer-site pairs: 5151
+same observer, their darker sites (rel >= +0.15), fixed slope 0.426: 21.50 (95% 21.35 to 21.65) | periods 20550, Moon-up 6288, observers 934
+same observer, their brighter sites (rel <= -0.15), fixed slope 0.426: 20.45 (95% 20.25 to 20.65) | periods 21392, Moon-up 8827, observers 940
+darker minus brighter, same observers, fixed slope 0.426: +1.05 (95% +0.80 to +1.30)
+Q5 (at least +0.3, interval excludes zero): MET
+same observer, their darker sites (rel >= +0.15), full curve: 21.85 (95% 21.70 to 22.00) | periods 20550, Moon-up 6288, observers 934
+same observer, their brighter sites (rel <= -0.15), full curve: 20.95 (95% 20.80 to 21.10) | periods 21392, Moon-up 8827, observers 940
+darker minus brighter, same observers, full curve: +0.90 (95% +0.65 to +1.10)
+held-out Moon-down median limit, darker and brighter sites of the same observers: 6.20 and 5.50
