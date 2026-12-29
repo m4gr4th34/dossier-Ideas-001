@@ -5,12 +5,12 @@
 # scenes that slide into each other without going to black, charts that draw themselves, soft sound cues made in code,
 # and a thumbnail. Paragraph elements are not shown: the captions carry the sentences.
 import json, sys, os, re, math, subprocess, numpy as np, soundfile as sf
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
 O = '/tmp/recap/out/'; W, H, FPS = 1920, 1080, 30; LEAD, TAIL = 0.40, 0.70; Z = 2
 name = sys.argv[1] if len(sys.argv) > 1 else 'recap'
-CHANNEL = 'Skytree'; DIRECTOR = 'Irfan Ali-Khan'; AI_NOTE = 'MADE WITH AI, WHICH CAN MAKE MISTAKES  ·  SOURCES IN THE DESCRIPTION'; _LS = os.environ.get('LOGO_STYLE', 'four-seasons'); _LS = {'four-seasons': 'v8', 'four seasons': 'v8', 'fourseasons': 'v8', 'spell-book': 'v9', 'spellbook': 'v9', 'aged-across': 'v9a', 'aged-time': 'v9t'}.get(_LS.lower(), _LS); _AGE = {'v9a': 'across', 'v9t': 'time'}.get(_LS, 1.0); _SPELL = _LS in ('v9', 'v9a', 'v9t'); _LS = 'v8' if _SPELL else _LS     # 'spell-book' (v9) is Four Seasons with the letters redrawn as an old hand in ink: a trial
+CHANNEL = 'Skytree'; DIRECTOR = 'Irfan Ali-Khan'; AI_NOTE = 'MADE WITH AI, WHICH CAN MAKE MISTAKES  ·  SOURCES IN THE DESCRIPTION'; _LS = os.environ.get('LOGO_STYLE', 'seasoned'); _LS = {'four-seasons': 'v8', 'four seasons': 'v8', 'fourseasons': 'v8', 'spell-book': 'v9', 'spellbook': 'v9', 'aged-across': 'v9a', 'aged-time': 'v9t', 'seasoned': 'v9t'}.get(_LS.lower(), _LS); _AGE = {'v9a': 'across', 'v9t': 'time'}.get(_LS, 1.0); _SPELL = _LS in ('v9', 'v9a', 'v9t'); _LS = 'v8' if _SPELL else _LS     # 'spell-book' (v9) is Four Seasons with the letters redrawn as an old hand in ink: a trial
 if _LS == 'v8' and not os.path.exists('/tmp/fonts/AlexBrush.ttf') and os.path.exists('/home/claude/fonts/AlexBrush.ttf'): os.makedirs('/tmp/fonts', exist_ok=True); open('/tmp/fonts/AlexBrush.ttf', 'wb').write(open('/home/claude/fonts/AlexBrush.ttf', 'rb').read())
-if _LS == 'v8' and not os.path.exists('/tmp/fonts/AlexBrush.ttf'): _LS = 'v2'; print('NOTE: the Alex Brush typeface is missing, so the ending falls back to version 2')
+if _LS == 'v8' and not os.path.exists('/tmp/fonts/AlexBrush.ttf'): _LS = 'v2'; _AGE = 1.0; _SPELL = False; print('NOTE: the Alex Brush typeface is missing, so the ending falls back to version 2')
 END = 8.2 if _AGE == 'time' else {'v1': 4.8, 'v3': 5.6, 'v4': 5.6, 'v5': 6.2, 'v6': 6.2, 'v7': 6.8, 'v8': 7.4}.get(_LS, 5.2)                                   # the channel name signs every frame and the end card; END seconds of end card follow the last scene
 scenes = json.load(open('/tmp/recap/src/script.json')); T = json.load(open(O + 'timings.json'))
 for sc_ in scenes:                                               # "skip": [words dropped at the start, words dropped at the end] of a scene's take, to reuse a voice take without a line
@@ -856,6 +856,25 @@ class Logo5:
         if abs(th) > 0.003: out = out.rotate(-math.degrees(th), resample=Image.BICUBIC, center=((ax + C[0]) * z, (ay + C[1]) * z))
         g = 1.3; sx = sy ** -0.6; out = out.resize((int(W_ * g * sx), int(H_ * g * sy)), Image.LANCZOS); fx_, fy_ = -C[0] * ct + C[1] * st_, -C[0] * st_ - C[1] * ct                 # where the feet are once the body is turned
         return out, ((ax + C[0]) * g * sx, (ay + C[1]) * g * sy), ((ax + C[0] + fx_) * g * sx, (ay + C[1] + fy_) * g * sy)
+    def mark(s, size=84, tone=(230, 236, 242)):                      # the corner mark, made the way a broadcaster makes one: one flat pale tone, no detail that a phone cannot show, everything inside one circle. The moon is the shape; the raven and its branch are cut out of it, so the picture shows through them. The raven is drawn here as an outline of its own (a heavy beak, a flat crown, a long wedge of tail) and looks into the frame
+        z = 6; S = size * z; yy_, xx_ = np.mgrid[0:S, 0:S]; disc = np.hypot(xx_ - S / 2 + 0.5, yy_ - S / 2 + 0.5) <= 0.488 * S; cut = Image.new('L', (S, S), 0); d = ImageDraw.Draw(cut)
+        by = lambda v: 0.712 - 0.050 * math.sin(math.pi * (0.08 + 0.80 * v)) + 0.035 * (v - 0.5)
+        for v in np.linspace(0, 1, 160):                                # the branch comes in from the frame's edge, thick there and fine at its tip, with a slow bend
+            x_, y_ = v * S, by(v) * S; w_ = S * (0.034 + 0.046 * v); d.ellipse([x_ - w_ / 2, y_ - w_ / 2, x_ + w_ / 2, y_ + w_ / 2], fill=255)
+        for v in np.linspace(0, 1, 40):                                 # one small twig, so it reads as a branch and not as a line
+            x_, y_ = (0.36 - 0.135 * v) * S, (by(0.36) + 0.004 + 0.100 * v ** 1.25) * S; w_ = S * (0.030 - 0.016 * v); d.ellipse([x_ - w_ / 2, y_ - w_ / 2, x_ + w_ / 2, y_ + w_ / 2], fill=255)
+        P = [(0.180, 0.398, 1), (0.235, 0.348, 0), (0.292, 0.318, 0), (0.325, 0.282, 0), (0.380, 0.258, 0), (0.440, 0.272, 0), (0.492, 0.322, 0), (0.555, 0.400, 0), (0.632, 0.490, 0), (0.708, 0.574, 0), (0.785, 0.655, 0), (0.872, 0.748, 1), (0.842, 0.776, 1),
+             (0.758, 0.720, 0), (0.690, 0.676, 0), (0.610, 0.672, 0), (0.525, 0.668, 0), (0.442, 0.634, 0), (0.382, 0.572, 0), (0.350, 0.500, 0), (0.336, 0.456, 1), (0.312, 0.436, 0), (0.262, 0.420, 0)]
+        for _ in range(4):                                              # round the outline, keeping the beak tip, the throat and the tail corners sharp
+            Q = []
+            for i_ in range(len(P)):
+                a_, b_ = P[i_], P[(i_ + 1) % len(P)]; Q.append(a_ if a_[2] else (0.75 * a_[0] + 0.25 * b_[0], 0.75 * a_[1] + 0.25 * b_[1], 0)); Q.append(b_ if b_[2] else (0.25 * a_[0] + 0.75 * b_[0], 0.25 * a_[1] + 0.75 * b_[1], 0))
+            P = Q
+        d.polygon([(x_ * S, y_ * S) for x_, y_, _ in P], fill=255)
+        for x_ in (0.535, 0.595): d.line([(x_ * S, 0.655 * S), ((x_ + 0.004) * S, (by(x_) + 0.004) * S)], fill=255, width=int(0.017 * S))      # two legs
+        d.ellipse([(0.350 - 0.0135) * S, (0.318 - 0.0135) * S, (0.350 + 0.0135) * S, (0.318 + 0.0135) * S], fill=0)                             # a glint for an eye, seen only when the mark is large
+        gr = np.clip(1.0 - 0.34 * np.hypot(xx_ - 0.30 * S, yy_ - 0.26 * S) / S, 0.6, 1.0)                # a little brighter towards the upper left, so the moon is a lit ball and not a flat sticker
+        al = Image.fromarray((disc * gr * (255 - np.array(cut, 'float32'))).clip(0, 255).astype('uint8')).resize((size, size), Image.LANCZOS); im = Image.new('RGBA', (size, size), tone + (0,)); im.putalpha(al); return im
     def emblem(s, size=512):                                         # the mark without the word: the raven on a branch against the moon. It stands in the corner of every frame, and the whole name is kept for the ending
         z = 4; S = size * z; im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); mr = 0.37 * S; mo = s.moon.resize((int(s.moon.width * mr / 128), int(s.moon.height * mr / 128)), Image.LANCZOS); yy_, xx_ = np.mgrid[0:mo.height, 0:mo.width]; ma_ = np.array(mo.getchannel('A'), 'float32') * np.clip((1.13 - np.hypot(xx_ - mo.width / 2, yy_ - mo.height / 2) / mr) / 0.11, 0, 1); mo.putalpha(Image.fromarray(ma_.astype('uint8'))); lay = Image.new('RGBA', (S, S), (0, 0, 0, 0)); lay.paste(mo, (int(0.56 * S - mo.width / 2), int(0.42 * S - mo.height / 2))); im = Image.alpha_composite(im, lay)      # the halo is trimmed so the mark has no square edge
         d = ImageDraw.Draw(im); ink = (244, 226, 184, 255); pts = [((0.05 + 0.90 * v) * S, (0.75 - 0.14 * math.sin(math.pi * (0.12 + 0.82 * v)) + 0.012 * math.sin(9 * v)) * S) for v in np.linspace(0, 1, 70)]
@@ -919,7 +938,7 @@ class Logo5:
         return fr
 class LogoAged:
     """The name written in the smooth hand, which then grows old: the same wordmark built at several ages, shown one after another with each melting into the next."""
-    def __init__(s, ages=(0.0, 0.34, 0.67, 1.0), t0=3.9, dur=2.3, **kw): s.L = [Logo5(age=a_, **kw) for a_ in ages]; s.t0, s.dur = t0, dur
+    def __init__(s, ages=(0.0, 0.17, 0.33, 0.5, 0.67, 0.83, 1.0), t0=3.9, dur=2.3, **kw): s.L = [Logo5(age=a_, **kw) for a_ in ages]; s.t0, s.dur = t0, dur
     def __getattr__(s, k): return getattr(s.L[-1], k)
     def put(s, fr, u, cx, cy):
         a_ = clamp((u - s.t0) / s.dur); a_ = a_ * a_ * (3 - 2 * a_) * (len(s.L) - 1); i_ = min(len(s.L) - 2, int(a_)); f_ = a_ - i_; A, B = s.L[i_], s.L[i_ + 1]; p0 = A.perch
@@ -931,10 +950,11 @@ if LOGO_STYLE == 'v2' and not os.path.exists('/tmp/fonts/Fraunces.ttf'): LOGO_ST
 if LOGO_STYLE == 'v3': LOGO = Logo3(); SIG = LOGO.small(54)
 elif LOGO_STYLE == 'v4': LOGO = Logo4(); SIG = LOGO.small(60)
 elif LOGO_STYLE == 'v5': LOGO = Logo5(); SIG = LOGO.small(70)
-elif LOGO_STYLE in ('v6', 'v7', 'v8'): LOGO = LogoAged(px=384, font='AlexBrush', gnarl=True, baroque=True, seasons=True, spell=True) if _AGE == 'time' else Logo5(px=384, font=os.environ.get('LOGO_FONT', 'AlexBrush'), gnarl=True, baroque=LOGO_STYLE != 'v6', seasons=LOGO_STYLE == 'v8', spell=_SPELL, age=(_AGE if _SPELL else 1.0)); SIG = LOGO.emblem(104) if LOGO.moon is not None and os.environ.get('CORNER') != 'word' else LOGO.small(70)      # in the corner: the raven on its branch in the moon; CORNER=word puts the written name there instead
+elif LOGO_STYLE in ('v6', 'v7', 'v8'): LOGO = LogoAged(px=384, font='AlexBrush', gnarl=True, baroque=True, seasons=True, spell=True) if _AGE == 'time' else Logo5(px=384, font=os.environ.get('LOGO_FONT', 'AlexBrush'), gnarl=True, baroque=LOGO_STYLE != 'v6', seasons=LOGO_STYLE == 'v8', spell=_SPELL, age=(_AGE if _SPELL else 1.0)); _CN = os.environ.get('CORNER', 'mark') if LOGO.moon is not None else 'word'; SIG = LOGO.small(70) if _CN == 'word' else LOGO.emblem(104) if _CN == 'emblem' else LOGO.mark(84)      # in the corner: the raven on its branch in the moon; CORNER=word puts the written name there instead
 else: LOGO = Logo(style=LOGO_STYLE); _lg = LOGO.draw(); _lg = _lg.crop(_lg.getbbox()); SIG = _lg.resize((int(_lg.width * 44 / _lg.height), 44), Image.LANCZOS)
 if os.environ.get('EMBLEM_OUT') and hasattr(LOGO, 'emblem'): LOGO.emblem(1024).save(os.environ['EMBLEM_OUT'])
-SIG.putalpha(SIG.getchannel('A').point(lambda v_: int(v_ * 0.8)))   # the only standing mark on a frame: the wordmark, small and quiet
+if os.environ.get('MARK_OUT') and hasattr(LOGO, 'mark'): LOGO.mark(1024).save(os.environ['MARK_OUT'])
+SIG.putalpha(SIG.getchannel('A').point(lambda v_: int(v_ * (0.48 if globals().get('_CN', '') == 'mark' else 0.8)))); SIGXY = (W - 110 - SIG.width, 956 - SIG.height // 2) if globals().get('_CN', '') == 'mark' else (W - 110 - SIG.width, 1052 - SIG.height)      # the mark stands on the caption's own line, as far from the right edge as the caption is from the left; strong enough to read, weak enough not to pull the eye   # the only standing mark on a frame: the wordmark, small and quiet
 DUR = {'big': 0.8, 'dots': 0.8, 'curve': 1.4, 'icon': 1.5}; ICS = {'i': -1, 'c': {}}; LOOP = 3.6; NST = 108
 def put(fr, sp, x, y, a):
     if a <= 0.004: return
@@ -1002,7 +1022,7 @@ def frame(t):
         x = 110
         for w, s0, e0 in ch:
             col = WHITE if tau >= e0 else (ACC if tau >= s0 - 0.03 else AHEAD); d.text((x, 928), w, font=f_cap, fill=col); x += d.textlength(w + ' ', font=f_cap)
-    fr.paste(SIG, (W - 110 - SIG.width, 1052 - SIG.height), SIG)
+    put(fr, SIG, SIGXY[0], SIGXY[1], clamp((t - 0.5) / 1.2) * clamp((TOTAL - t) / 0.7))      # it comes up quietly once the video has begun and is gone before the ending, where the whole name is written
     return fr
 
 # ---- sound: the voice, plus soft cues made here (a tick when something appears, a breath of air between scenes) ----
@@ -1042,6 +1062,6 @@ spaced(dth, (110, 92), scenes[0].get('series', 'RESEARCH LOG'), mono(30), ACC, 5
 if VIZ: VIZ.cfgs[0] = dict(VIZ.cfgs[0], c=[1480, 560], R=330, zoom=[1, 1]); th = VIZ.layer(th, 0, plan[0]['D'] * 0.7, plan[0]['D'] * 0.7); dth = ImageDraw.Draw(th)
 TH_ = None if LOOK else (scenes[0].get('icon') or (ICON_LIST[0] if ICON_LIST else None))
 if TH_: ic = icon_sprite({'name': TH_, 'size': 560}, 1.0, 0.3); th.paste(ic, (1290, 260), ic)
-th.paste(SIG, (110, 1040 - SIG.height), SIG)
+_sg = ImageOps.mirror(SIG) if globals().get('_CN', '') == 'mark' else SIG; th.paste(_sg, (110, 1040 - SIG.height), _sg)      # on the left of the thumbnail the raven is turned, so it still looks into the picture
 th.resize((1280, 720), Image.LANCZOS).save(O + name + '.thumb.jpg', quality=90)
 print('built', name, '%.1fs' % (TOTAL + END))

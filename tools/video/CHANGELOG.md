@@ -126,6 +126,18 @@ normal build fell back to the old wordmark object and stopped with an error. The
 endings, not the default: `LOGO_STYLE=aged-across` (the hand starts smooth at the S and grows crooked and heavy by the last e) and
 `LOGO_STYLE=aged-time` (the whole word is written smooth, then grows old in place over about two seconds; `LogoAged` blends four
 ages). Checked on sampled frames only.
+93. 28 Dec: the corner mark redrawn after reading how broadcasters and video makers handle a standing mark (`Logo5.mark`). What
+was taken from that reading: design for the smallest screen it will be seen on, so no detail a phone cannot show; one tone, not
+several colours; keep it still; keep it inside the safe margins and off the very edge; strong enough to recognise, weak enough
+not to pull the eye; leave it off the end frame. The mark is now a pale moon in one tone with the raven and its branch cut out
+of it, so the picture shows through; the raven has an outline of its own and looks into the frame (it is turned on the
+thumbnail, where it stands on the left). It stands on the caption's line, as far from the right edge as the caption is from the
+left, at about half strength; it comes up over the first second and a half and fades before the ending. `CORNER=emblem` gives
+the full-colour picture back, `CORNER=word` the written name, `MARK_OUT=<file>` saves the mark at 1024 px.
+94. 28 Dec: the ending in use is now "Seasoned" (`LOGO_STYLE=seasoned`, the author's choice and name): the Four Seasons name is
+written in the smooth hand and then grows old in place. Seven ages are built instead of four and each melts into the next, so
+the letters no longer look doubled half way. `LOGO_STYLE=four-seasons` gives the ending that does not age. A build takes about
+15 seconds longer. Checked on sampled frames only.
 
 Known rough edges: the worlds are stylised (boards, crowds, sheets and the lattice are not maps of real data except where 41 says
 so). The ledger episode's two columns stand partly off the frame. The three chess-engine episodes share one board. A 90-second
