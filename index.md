@@ -342,7 +342,7 @@ Is the share of single-author quantum physics papers on arXiv higher in October 
 
 **The idea behind it, with sources**
 
-In a first look run once by the AI drafter on the author lists of every quant-ph paper first submitted in eight Octobers [arXiv author lists ’26], the single-author share fell from 14.30 percent in October 2019 to 10.22 percent in October 2023, then rose to 15.83 percent in October 2026: 356 of 2,249 papers, against 141 of 1,300 in October 2024. The mean number of authors per paper went from 4.27 to 3.87. Four of four predictions written first were met. The question is taken: a preprint whose abstract was read reports single-author papers up 70 percent within a year in mathematics and in condensed matter [solo papers by field ’26]. A second look on 29 December 2026, run once by the AI drafter and unchecked, found the rise among papers whose home category is quant-ph (10.37 to 15.76 percent), found every month from December 2025 above every month of 2024, and found the single-author papers that state a length longer than before; six of its ten predictions were met.
+In a first look run once by the AI drafter on the author lists of every quant-ph paper first submitted in eight Octobers [arXiv author lists ’26], the single-author share fell from 14.30 percent in October 2019 to 10.22 percent in October 2023, then rose to 15.83 percent in October 2026: 356 of 2,249 papers, against 141 of 1,300 in October 2024. The mean number of authors per paper went from 4.27 to 3.87. Four of four predictions written first were met. The question is taken: a preprint whose abstract was read reports single-author papers up 70 percent within a year in mathematics and in condensed matter [solo papers by field ’26]. A second look on 29 December 2026, run once by the AI drafter and unchecked, found the rise among papers whose home category is quant-ph (10.37 to 15.76 percent), found every month from December 2025 above every month of 2024, and found the single-author papers that state a length longer than before, and found 259 different author names behind the 276 single-author home papers of October 2026; nine of its thirteen predictions were met.
 
 `14 of 20 · below the bar · one unchecked first look · claims I78-C, I78-N, I78-E · chapter idea-078.html`
 
@@ -1301,6 +1301,8 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 78: 276 over 100 is 2.76
 - [PASS] Idea 78: 314 of 1,682 papers is 18.67 percent
 - [PASS] Idea 78: 1,475 over 864 is 1.71
+- [PASS] Idea 78: 276 papers over 259 names is 1.07
+- [PASS] Idea 78: 259 names over 94 is 2.76
 - [PASS] Idea 79 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
 - [PASS] Idea 79: 44 of 78 predictions is 56.4 percent
 - [PASS] Idea 79: 41 of 70 is 58.6 percent
@@ -1308,7 +1310,7 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 79: 36 of 62 is 58.1 percent
 - [PASS] Idea 79: 41 and 3 make 44; 70 and 8 make 78
 
-**TOTAL: 273 checks · 273 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 275 checks · 275 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 ## References
 

@@ -1,0 +1,27 @@
+Idea 78, second look, part D: is the rise a few people posting many papers?
+
+Written on 29 December 2026 AFTER parts A, B and C were seen and BEFORE any count of distinct authors was seen (the
+parsing was tested once on number theory, five papers of January 2025). One run. Everything printed is reported.
+Names are turned into a one-way code inside the script, used only to tell whether two papers have the same author name,
+and are never kept or printed. Two people with the same name count as one; one person writing under two forms of a name
+counts as two.
+
+Why: if a handful of prolific posters wrote most of the single-author papers of October 2026, the rise says little
+about how the field works. This check could sink the reading "more people work alone".
+
+Data: the arXiv API, papers listed in quant-ph in October 2024 and October 2026 whose home category is quant-ph and
+which list one author.
+
+Predictions, each with the drafter's probability, and pass marks:
+  D1 (70 percent)  In October 2026 the five most prolific single-author names account for less than 15 percent of the
+                   single-author home papers.
+  D2 (65 percent)  In October 2026 there are fewer than 1.30 single-author home papers per distinct name.
+  D3 (60 percent)  The number of distinct single-author names in October 2026 is at least 2.0 times the number in
+                   October 2024.
+
+October 2024  listed 1300 (read 1300)  single-author home papers 100  distinct names 94  papers per name 1.06  most by one name 3  five most prolific names 11 papers (11.0 percent)  names with two or more papers 5 (11 papers)
+October 2026  listed 2249 (read 2249)  single-author home papers 276  distinct names 259  papers per name 1.07  most by one name 3  five most prolific names 11 papers (4.0 percent)  names with two or more papers 16 (33 papers)
+distinct names: October 2024 94, October 2026 259, ratio 2.76
+D1 five most prolific names under 15 percent of the papers in October 2026: MET
+D2 fewer than 1.30 papers per name in October 2026: MET
+D3 distinct names at least 2.0 times October 2024: MET

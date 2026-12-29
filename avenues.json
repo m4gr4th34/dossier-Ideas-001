@@ -2512,6 +2512,18 @@
     "hi": 1.71
    },
    {
+    "label": "Idea 78: 276 papers over 259 names is 1.07",
+    "expr": "276 / 259",
+    "lo": 1.06,
+    "hi": 1.07
+   },
+   {
+    "label": "Idea 78: 259 names over 94 is 2.76",
+    "expr": "259 / 94",
+    "lo": 2.75,
+    "hi": 2.76
+   },
+   {
     "label": "Idea 79 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
     "expr": "3 + 2 + 5 + 5",
     "lo": 15,
