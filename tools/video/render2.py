@@ -557,7 +557,8 @@ class Logo5:
                 j = idx[np.clip(ys + dy, 0, a.shape[0] - 1), np.clip(xs + dx, 0, a.shape[1] - 1)]
                 for i_ in np.nonzero(j >= 0)[0]: nb[i_].append(int(j[i_]))
         deg = np.array([len(v) for v in nb]); ends = np.nonzero(deg == 1)[0]; vis = np.zeros(n, bool); cur = int(ends[np.argmin(xs[ends] + 0.3 * ys[ends])]) if len(ends) else int(np.argmin(xs))
-        import ductus; duct = None if os.environ.get('DUCTUS') == '0' else ductus.DUCTUS.get((font, word)); pen = None      # a stroke order set by hand for this typeface and word, if there is one (see ductus.py)
+        import ductus; duct = None if os.environ.get('DUCTUS') == '0' else ductus.DUCTUS.get((font, word)); pen = None; bsp = ductus.BESPOKE.get((font, word)) if (spell and duct) else None; dist2s = tmap_s = None
+        if bsp: duct = [st_ for i_, st_ in enumerate(duct) if i_ not in bsp['drop']]      # a stroke order set by hand for this typeface and word, if there is one (see ductus.py)
         order, tt, L, dv = [cur], [0.0], 0.0, np.array([1.0, 0.0]); vis[cur] = True
         if duct: order, tt, pth, tpth, L = ductus.route(xs, ys, nb, duct, pad, Hd); pen = (xs[pth].astype('float32'), ys[pth].astype('float32'), tpth / L)
         for _ in range(0 if duct else n - 1):                                          # follow the line as a pen would: keep going the way you were going; when a stroke ends, lift and start the next one
@@ -575,12 +576,29 @@ class Logo5:
         s.nx, s.ny, s.nt = pen if pen else (s.ox, s.oy, s.ot); n = len(s.ox)   # the nib's own path, which may go back over a line
         if spell and pen is not None:                                   # the hand of an old book: the letters are drawn again along the pen's own path, heavy where the pen comes down and fine where it rises or runs sideways, never quite even, with ink pooled where the pen was set down and lifted
             hpx, hpy = pen[0], pen[1]; rg0 = np.random.default_rng(21); dxp, dyp = np.gradient(ndi.gaussian_filter1d(hpx, 4)), np.gradient(ndi.gaussian_filter1d(hpy, 4)); down = np.clip(dyp / (np.hypot(dxp, dyp) + 1e-6), 0, 1)
-            hw0 = ndi.distance_transform_edt(a)[hpy.astype(int), hpx.astype(int)]; wob = ndi.gaussian_filter1d(rg0.standard_normal(len(hpx)), 30); rad_ = ndi.gaussian_filter1d((0.35 * hw0 + 0.65 * float(np.median(hw0))) * (0.44 + 1.0 * down ** 1.2), 7) * (1 + 0.32 * wob / np.abs(wob).max())
+            hw0 = ndi.distance_transform_edt(a)[hpy.astype(int), hpx.astype(int)]; wob = ndi.gaussian_filter1d(rg0.standard_normal(len(hpx)), 30); rad_ = ndi.gaussian_filter1d((0.35 * hw0 + 0.65 * float(np.median(hw0))) * (0.60 + 1.15 * down ** 1.2), 7) * (1 + 0.46 * wob / np.abs(wob).max())
             nw = Image.new('L', (s.W2, s.H2), 0); dd = ImageDraw.Draw(nw); hop = [0] + [i_ for i_ in range(1, len(hpx)) if abs(hpx[i_] - hpx[i_ - 1]) > 1.5 or abs(hpy[i_] - hpy[i_ - 1]) > 1.5] + [len(hpx) - 1]
             for x_, y_, r_ in zip(hpx[::2], hpy[::2], rad_[::2]): dd.ellipse([x_ - r_, y_ - r_, x_ + r_, y_ + r_], fill=255)
             for i_ in hop + [h_ - 1 for h_ in hop[1:-1]]: r_ = float(np.median(hw0)) * rg0.uniform(0.8, 1.05); dd.ellipse([hpx[i_] - r_, hpy[i_] - r_ * 0.9, hpx[i_] + r_, hpy[i_] + r_ * 0.9], fill=255)
+            mt = pen[2].astype('float32'); ax_, ay_, at_ = [hpx], [hpy], [mt]; nbx, nby, nbt = [hpx], [hpy], [mt]
+            if bsp:                                                     # strokes made for this word alone (see ductus.BESPOKE)
+                from scipy.interpolate import CubicSpline
+                med = float(np.median(hw0)); scq = Hd / 638.0; cur = []
+                for e_ in bsp['extras']:
+                    P_ = np.array([(pad + (x - 214) * scq, pad + (y - 214) * scq) for x, y in e_['pts']]); cl = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(P_, axis=0).T))]); uu = np.arange(0, cl[-1], 1.0); v_ = uu / cl[-1]; lo, hi, shp = e_['w']
+                    wn_ = ndi.gaussian_filter1d(rg0.standard_normal(len(uu)), 30); cur.append((CubicSpline(cl, P_[:, 0])(uu), CubicSpline(cl, P_[:, 1])(uu), med * (lo + (hi - lo) * (np.sin(np.pi * v_ ** 0.9) if shp == 'swell' else v_)) * (1 + 0.22 * wn_ / np.abs(wn_).max()), v_, float(cl[-1]), e_['kind']))
+                L2 = L + sum(c_[4] + 0.06 * Hd for c_ in cur if c_[5] == 'after'); ks = L / L2; mt = mt * ks; ax_, ay_, at_ = [hpx], [hpy], [mt]; nbx, nby, nbt = [hpx], [hpy], [mt]; tnow = float(mt[-1]); tau[tau >= 0] *= ks; s.ot = s.ot * ks
+                for cx_, cy_, rr_, v_, ln_, kd_ in cur:
+                    if kd_ == 'after': tnow += 0.06 * Hd / L2; tt_ = tnow + v_ * ln_ / L2; tnow = float(tt_[-1]); nbx.append(cx_); nby.append(cy_); nbt.append(tt_)
+                    else: tt_ = float(mt[int(np.argmin((hpx - cx_[-1]) ** 2 + (hpy - cy_[-1]) ** 2))]) - (1 - v_) * ln_ / L2
+                    ax_.append(cx_); ay_.append(cy_); at_.append(tt_.astype('float32'))
+                    for x_, y_, r_ in zip(cx_[::2], cy_[::2], rr_[::2]): dd.ellipse([x_ - r_, y_ - r_, x_ + r_, y_ + r_], fill=255)
+            allx, ally, allt = np.concatenate(ax_), np.concatenate(ay_), np.concatenate(at_); ti = np.full((s.H2, s.W2), np.inf, 'float32'); np.minimum.at(ti, (np.clip(np.rint(ally).astype(int), 0, s.H2 - 1), np.clip(np.rint(allx).astype(int), 0, s.W2 - 1)), allt.astype('float32'))
+            dist2s, (jy, jx) = ndi.distance_transform_edt(~np.isfinite(ti), return_indices=True); tmap_s = ti[jy, jx]; s.nx, s.ny, s.nt = np.concatenate(nbx).astype('float32'), np.concatenate(nby).astype('float32'), np.concatenate(nbt).astype('float32')      # every part of the picture appears when the pen is nearest to it, extra strokes included
             s.word = nw.filter(_F.GaussianBlur(1.3)); a = np.array(s.word) > 110
         dist2, (iy, ix) = ndi.distance_transform_edt(~sk, return_indices=True); s.tau = tau[idx[iy, ix]]; s.wordf = np.array(s.word, 'float32'); s.rgb = None; extra = []; s.disp = None; s.snow = None; s.perch = None; s.moon = None
+        tmap = tau[idx[iy, ix]]
+        if tmap_s is not None: dist2, tmap = dist2s, tmap_s; s.tau = tmap
         if gnarl:                                                       # old wood: twigs and knots grow from the line, the whole shape is bent a little out of true, and it is shaded like a branch
             rng = np.random.default_rng(3); din = ndi.distance_transform_edt(a); m_ = Image.fromarray((a * 255).astype('uint8')); d = ImageDraw.Draw(m_); knots = []; mid = a.shape[0] / 2
             def volute(px_, py_, hd, turn, R0, w0):                       # a scroll: the line curls in on itself, tightening, and ends in a bud
@@ -609,8 +627,8 @@ class Logo5:
             if baroque:                                                 # a last flourish where the pen leaves the paper, and one where it began
                 e_ = n - 1; b_ = max(0, e_ - 18); volute(float(s.ox[e_]), float(s.oy[e_]), math.atan2(s.oy[e_] - s.oy[b_], s.ox[e_] - s.ox[b_]), -1, Hd * 0.085, 7.0)
                 volute(float(s.ox[0]), float(s.oy[0]), math.atan2(s.oy[0] - s.oy[18], s.ox[0] - s.ox[18]), 1, Hd * 0.06, 6.0)
-            taum = tau[idx[iy, ix]] + dist2.astype('float32') * (0.0007 if baroque else 0.0010); H_, W_ = a.shape                                  # the clock runs on a little with distance from the line, so twigs grow outward
-            f1 = ndi.gaussian_filter(rng.standard_normal((2, H_, W_)), (0, 16, 16)); f1 = f1 / np.abs(f1).max() * (10.0 if spell else 5.0); f2 = ndi.gaussian_filter(rng.standard_normal((2, H_, W_)), (0, 5, 5)); f2 = f2 / np.abs(f2).max() * (3.0 if spell else 1.6); s.disp = (f1 + f2).astype('float32')
+            taum = tmap + dist2.astype('float32') * (0.0007 if baroque else 0.0010); H_, W_ = a.shape                                  # the clock runs on a little with distance from the line, so twigs grow outward
+            f1 = ndi.gaussian_filter(rng.standard_normal((2, H_, W_)), (0, 16, 16)); f1 = f1 / np.abs(f1).max() * (15.0 if spell else 5.0); f2 = ndi.gaussian_filter(rng.standard_normal((2, H_, W_)), (0, 5, 5)); f2 = f2 / np.abs(f2).max() * (5.5 if spell else 1.6); s.disp = (f1 + f2).astype('float32')
             Y, X = np.mgrid[0:H_, 0:W_].astype('float32')
             if spell:                                                   # no two letters the same size: each letter is a little taller or shorter than its neighbours, sits a little above or below the line, and leans a little more or less, as in a word written by hand. The S is left as it is, for the raven
                 fxw = (X[0] - pad) / Wd; cen = np.array([0.14, 0.35, 0.47, 0.62, 0.74, 0.84, 0.94]); itp = lambda v: ndi.gaussian_filter1d(np.interp(fxw, cen, np.array(v, 'float32')), 0.03 * Wd); yb = pad + 0.77 * Hd
@@ -676,7 +694,7 @@ class Logo5:
                 elif f_ < 0.785: s.kind.append(('leaf', [(232, 166, 70), (206, 110, 60), (160, 96, 58), (224, 138, 58)][i_ % 4])); au.append(i_)
                 else: s.kind.append(('berry', (200, 52, 46)) if i_ % 2 == 0 else ('none', None))
             s.fall = {au[j]: 3.9 + 0.5 * c_ for c_, j in enumerate(np.linspace(0, len(au) - 1, min(4, len(au))).astype(int))} if au else {}
-        s.ink = (255, 243, 220); s.lc = ([(110, 170, 100), (160, 182, 104), (222, 168, 84), (196, 118, 72), (150, 104, 66)] if baroque else [(120, 186, 108), (172, 198, 112), (232, 180, 92), (214, 136, 86)]) if gnarl else [(128, 198, 116), (182, 214, 124), (236, 190, 98)]; s.T0, s.TW = 0.75, 2.5; s.final = s.art(2.0, 99.0); s.bbox = s.final.getbbox()
+        s.ink = (255, 243, 220); s.lc = ([(110, 170, 100), (160, 182, 104), (222, 168, 84), (196, 118, 72), (150, 104, 66)] if baroque else [(120, 186, 108), (172, 198, 112), (232, 180, 92), (214, 136, 86)]) if gnarl else [(128, 198, 116), (182, 214, 124), (236, 190, 98)]; s.T0, s.TW = 0.75, (2.9 if spell else 2.5); s.final = s.art(2.0, 99.0); s.bbox = s.final.getbbox()
         rng = np.random.default_rng(5); my, mx = np.nonzero(a); nP = 4200; pick = rng.integers(0, len(my), nP); s.tx = mx[pick] / k; s.ty = my[pick] / k; s.ta = s.T0 + s.TW * s.tau[my[pick], mx[pick]] - 0.03
         if s.disp is not None and spell: s.tx = (mx[pick] - s.disp[1][my[pick], mx[pick]]) / k; s.ty = (my[pick] - s.disp[0][my[pick], mx[pick]]) / k
         s.cx, s.cy = s.w1 / 2, s.h1 / 2; s.r0 = rng.uniform(80, 520, nP); s.th = rng.uniform(0, 6.283, nP); s.om = rng.uniform(0.45, 1.0, nP); s.d0 = rng.uniform(0, 0.45, nP); s.ph = rng.uniform(0, 6.283, nP)

@@ -52,3 +52,13 @@ def route(xs, ys, nb, strokes, pad, Hd, lift=0.06, back=0.45):
             path.append(c); tp.append(L)
             if not seen[c]: seen[c] = True; first.append(c); tf.append(L)
     return np.array(first), np.array(tf, 'float32'), np.array(path), np.array(tp, 'float32'), L
+
+# Lettering made for this one word, used by the "spell book" hand. `drop` leaves out strokes of the plain stroke order (here the short bar of
+# the t); `extras` are strokes no typeface has, drawn for this word. Each has points in the same reference pixels, a kind ('into': it runs into
+# the plain stroke that starts where it ends, and is written just before it; 'after': written after the whole word, in the order listed) and a
+# weight (lowest, highest, and how the weight runs: 'swell' is fine at both ends and full in the middle, 'grow' goes from fine to full).
+BESPOKE = {('AlexBrush', 'Skytree'): dict(drop=[3], extras=[
+    dict(kind='into', w=(0.34, 0.8, 'grow'), pts=[(1118, 262), (1128, 240), (1112, 224), (1090, 238), (1070, 275), (1037, 322)]),                                  # the k begins with a small hook, as tall as the S
+    dict(kind='after', w=(0.28, 0.95, 'swell'), pts=[(1062, 784), (1045, 765), (1025, 790), (1040, 830), (1100, 862), (1300, 884), (1700, 856), (2100, 806), (2330, 772)]),   # the tail of the y loops back and runs under 'tree' like a root
+    dict(kind='after', w=(0.30, 1.0, 'swell'), pts=[(1385, 476), (1474, 463), (1560, 448), (1700, 426), (1900, 388), (2130, 362), (2310, 366), (2390, 346), (2398, 310), (2366, 296)]),   # last of all the t is crossed with one long bough over 'ree', curled at its end
+])}
