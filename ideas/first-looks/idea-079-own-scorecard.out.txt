@@ -1,0 +1,54 @@
+Idea 79 first look: how often are the AI drafter's own written-first predictions right?
+
+Written BEFORE the tally was made. The drafter had seen the cards of the ideas one at a time while making them, and
+remembered that idea 77 met one of four; it had not added them up. One run. Everything printed is reported.
+
+Data: this repository. Every ideas/idea-NNN.json that has a card, as of 28 December 2026 before idea 78 was added. A card
+records how many predictions were written down before the first look (`of`) and how many were met (`met`). Each idea also
+carries the drafter's four scores (upside, novelty, data speed, solo fit, 1 to 5 each). Ideas whose card has no written
+predictions (`of` is 0) are listed and left out of the shares.
+
+The bet: a drafter that writes predictions it expects to pass, and is honest, should pass most of them. If it passes about
+half or fewer, its confidence is not telling it much.
+
+Predictions and pass marks:
+  P1  Fewer than half of all the predictions written first were met.
+  P2  Ideas with a total score of 15 or more met a larger share of their predictions than ideas scoring under 15.
+  P3  The daily-engine ideas (74 and up) met a larger share than the sprint ideas (73 and below).
+  P4  At least one idea met every one of its predictions, and at least one met none.
+
+idea 49  total score 17  predictions met 0 of 0  card answer No
+idea 50  total score 16  predictions met 0 of 1  card answer No
+idea 51  total score 15  predictions met 0 of 0  card answer Yes
+idea 52  total score 17  predictions met 6 of 8  card answer Yes
+idea 53  total score 15  predictions met 1 of 5  card answer No
+idea 54  total score 15  predictions met 2 of 4  card answer No
+idea 55  total score 15  predictions met 4 of 4  card answer No
+idea 56  total score 16  predictions met 0 of 3  card answer No
+idea 57  total score 15  predictions met 0 of 2  card answer No
+idea 58  total score 16  predictions met 2 of 3  card answer No
+idea 61  total score 16  predictions met 4 of 4  card answer Yes
+idea 62  total score 16  predictions met 2 of 4  card answer No
+idea 64  total score 16  predictions met 1 of 3  card answer Yes
+idea 68  total score 16  predictions met 3 of 3  card answer Yes
+idea 69  total score 17  predictions met 3 of 5  card answer No
+idea 70  total score 15  predictions met 3 of 3  card answer No
+idea 71  total score 15  predictions met 1 of 2  card answer Yes
+idea 72  total score 16  predictions met 3 of 4  card answer No
+idea 73  total score 16  predictions met 1 of 4  card answer Yes
+idea 74  total score 15  predictions met 4 of 4  card answer No
+idea 75  total score 14  predictions met 2 of 4  card answer Yes
+idea 76  total score 15  predictions met 1 of 4  card answer No
+idea 77  total score 13  predictions met 1 of 4  card answer No
+ideas with a card: 23; with written predictions: 21; without: 2
+predictions met: 44 of 78, 56.4 percent
+ideas scoring 15 or more: 19 ideas, 41 of 70 met, 58.6 percent
+ideas scoring under 15: 2 ideas, 3 of 8 met, 37.5 percent
+daily-engine ideas (74 and up): 4 ideas, 8 of 16 met, 50.0 percent
+sprint ideas (73 and below): 17 ideas, 36 of 62 met, 58.1 percent
+ideas that met every prediction: [55, 61, 68, 70, 74]; ideas that met none: [50, 56, 57]
+card answers: Yes 8, No 15
+P1 fewer than half met: NOT MET
+P2 higher-scored ideas met a larger share: MET
+P3 engine ideas met a larger share than sprint ideas: NOT MET
+P4 at least one met all and at least one met none: MET

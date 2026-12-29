@@ -1,0 +1,197 @@
+{
+ "n": 78,
+ "name": "One name on the paper: is the single-author paper coming back in quantum physics?",
+ "field": "Quantum physics; science of science",
+ "slot": "Monday 28 December 2026, 16:10 PT (daily engine)",
+ "scores": {
+  "upside": 3,
+  "novelty": 1,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet, tested once: if language models let one person do what took a small team, more papers should carry a single name. In a first look run once by the AI drafter on arXiv author counts, 356 of 2,249 quant-ph papers first submitted in October 2026 list one author (15.83 percent), against 141 of 1,300 in October 2024 (10.85 percent). All four written predictions were met. The share is back where it was in October 2019 and 2020; the number of such papers is 2.52 times that of two years before. Others have measured the same turn across fields, seen here as excerpts; we conjecture that the cause is the new tools, and this count cannot show that.",
+ "summary": "In a first look run once by the AI drafter on the author lists of every quant-ph paper first submitted in eight Octobers [[arxivauthors2026]], the single-author share fell from 14.30 percent in October 2019 to 10.22 percent in October 2023, then rose to 15.83 percent in October 2026: 356 of 2,249 papers, against 141 of 1,300 in October 2024. The mean number of authors per paper went from 4.27 to 3.87. Four of four predictions written first were met. The question is taken: a preprint seen as an excerpt reports single-author papers up 70 percent in mathematics and 71 percent in condensed matter between the first nine months of 2025 and of 2026 [[solofields2026]].",
+ "pitch": [
+  "For a century, papers gained authors. Team science won, and the lone author thinned out.",
+  "If language models now do part of what a co-author used to do, that should turn. The drafter counted the authors on every quantum physics paper first submitted to arXiv in October, for eight years [[arxivauthors2026]].",
+  "October 2024: 141 of 1,300 papers had one author, 10.85 percent. October 2026: 356 of 2,249, 15.83 percent.",
+  "The drafter had predicted a rise of at least one point and at least half as many again. It got 4.98 points and 2.52 times as many.",
+  "It is not a record share. October 2019 stood at 14.30 percent and October 2020 at 15.18. What is new is the turn after years of decline, and the size of the pile: 356 solo papers in a month.",
+  "Others, seen only as excerpts, report the same turn across fields and tie it to the new tools [[solofields2026]] [[soloreturn2026]] [[solorecent2026]]."
+ ],
+ "pitch_punch": "One quantum paper in six now has a single author. Two years ago it was one in nine.",
+ "why_now": [
+  "The author lists are free and dated; the whole count took sixteen requests [[arxivauthors2026]].",
+  "First run, by the AI drafter, four predictions written first. Met: the October 2026 share is above October 2024 (15.83 against 10.85 percent). Met: by at least 1.0 point (4.98). Met: the mean number of authors is not higher (3.87 against 4.27). Met: at least 1.5 times as many single-author papers (356 against 141, ratio 2.52).",
+  "One month a year is a thin sample: October 2025 stood at 11.29 percent, so nearly all of the rise came in the last twelve months.",
+  "The count cannot say why. The category grew from 1,300 to 2,249 papers over the same two years, and new kinds of submitter may account for part of both.",
+  "Larger studies exist, seen as excerpts: across fields to September 2026 [[solofields2026]], a break in the long decline dated to late 2022 [[soloreturn2026]], and annual shares for the whole archive [[solorecent2026]]."
+ ],
+ "why_punch": "The data are free, the turn is recent and steep, and nobody yet knows what the solo papers are like.",
+ "experiment": [
+  "Day 0, done once by the AI drafter and unchecked: the count above.",
+  "Days 1 to 3: repeat for every month from January 2024 to November 2026, to date the turn in quant-ph to the month.",
+  "Days 4 to 7: for single-author papers of October 2024 and October 2026, compare length, number of references and subfield by rules written first, without reading for quality.",
+  "Days 8 to 14: count how many single-author submitters of October 2026 had never posted a quant-ph paper before, against the same count two years earlier. This separates old hands going solo from newcomers."
+ ],
+ "exp_punch": "Date the turn to the month, then ask who the solo authors are: old hands working alone, or new arrivals.",
+ "breakthrough": [
+  "A dated, re-runnable gauge of solo work in one field.",
+  "A first split of the rise into established authors and newcomers.",
+  "Evidence for or against the claim that the tools replace co-authors, in a field where experiments still need teams."
+ ],
+ "risks": [
+  "The question is taken: at least three 2026 preprints measure it more widely.",
+  "One month a year; the 2026 jump could be a quirk of one October.",
+  "A single name is not a single worker, and a typed author list can hide a collaboration.",
+  "Growth in the category, a change in who submits, or a change in the archive's rules could each produce the same number.",
+  "One run, no paper read, and no person has looked."
+ ],
+ "open": "that language models are the cause of the rise in single-author papers is a conjecture: this count shows the rise and nothing about its cause. It is claim <span class=\"mono\">I78-C</span> in the public ledger. That this check adds anything is doubtful: claim <span class=\"mono\">I78-N</span> records that wider studies exist.",
+ "risk_punch": "The cheapest way this dies: it already has. Three preprints got there first, with more fields and more months.",
+ "rejected": [
+  "One candidate was sketched for this slot and searched once. It is below the sprint's bar on novelty and is published as a tested first look, by the author's direction of 26 December 2026 to keep a daily engine running after the sprint.",
+  "Counting withdrawn papers per year as a gauge of error. Dropped before any count: newer papers have had less time to be withdrawn, so the comparison would be unfair to the past."
+ ],
+ "score_note": "Upside 3: a re-runnable gauge with a next step that others may not have done. Novelty 1: the rise is already measured across fields. Data speed 5: tested within the hour. Solo fit 5: one free query interface. Total 14, below the bar.",
+ "cost": "Nothing but time. The author lists are free. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 78: 356 of 2,249 papers is 15.83 percent",
+   "expr": "356 / 2249",
+   "lo": 0.1582,
+   "hi": 0.1584
+  },
+  {
+   "label": "Idea 78: 141 of 1,300 papers is 10.85 percent",
+   "expr": "141 / 1300",
+   "lo": 0.1084,
+   "hi": 0.1085
+  },
+  {
+   "label": "Idea 78: the share rose by 4.98 points",
+   "expr": "100 * (356 / 2249 - 141 / 1300)",
+   "lo": 4.97,
+   "hi": 4.99
+  },
+  {
+   "label": "Idea 78: 356 over 141 is 2.52",
+   "expr": "356 / 141",
+   "lo": 2.52,
+   "hi": 2.53
+  },
+  {
+   "label": "Idea 78: 109 of 762 papers is 14.30 percent",
+   "expr": "109 / 762",
+   "lo": 0.143,
+   "hi": 0.1431
+  }
+ ],
+ "card_cites": [
+  "arxivauthors2026",
+  "solofields2026"
+ ],
+ "tried": "One count with four predictions written down first was run once by the AI drafter on 28 December 2026 on the author lists of all 9,653 quant-ph papers first submitted to arXiv in the Octobers of 2019 to 2026. Single-author papers were 10.85 percent in October 2024 and 15.83 percent in October 2026; all four predictions were met. One month a year; no paper was read and nothing was checked by a person.",
+ "card": {
+  "order": 24,
+  "topic": "Solo authors",
+  "ask": "Is the share of single-author quantum physics papers on arXiv higher in October 2026 than in October 2024?",
+  "answer": "Yes",
+  "big": "15.83%",
+  "says": "of 2,249 quant-ph papers in October 2026 list one author, against 10.85 percent two years earlier and 14.30 percent in 2019. One month a year; wider studies report the same turn.",
+  "met": 4,
+  "of": 4
+ },
+ "cites": {
+  "arxivauthors2026": {
+   "chip": "arXiv author lists ’26",
+   "who": "arXiv's public query interface, queried 28 December 2026",
+   "what": "For each October from 2019 to 2026, every paper in the category quant-ph by date of first submission, 9,653 in all, with the number of authors listed on each. The drafter's script kept only the count per paper. Read by a script; no person read any paper.",
+   "src": "export.arxiv.org/api/query; script and printed output in ideas/first-looks",
+   "kind": "repo",
+   "read": "page"
+  },
+  "solofields2026": {
+   "chip": "solo papers by field ’26",
+   "who": "A preprint on the growth of arXiv (October 2026)",
+   "what": "In the excerpt seen, single-author papers rose 70 percent in mathematics and 71 percent in condensed matter between January to September 2025 and the same months of 2026, against 8 and 0 percent the year before. Seen only as a search excerpt; the page was not opened.",
+   "src": "‘Is the arXiv Apocalypse upon us? A break in preprint growth coincident with agentic AI’, arXiv:2610.34449, section on single-author papers",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "soloreturn2026": {
+   "chip": "return of the solo author ’26",
+   "who": "A preprint on the division of labour in science (July 2026)",
+   "what": "In the excerpt seen, the long decline in the monthly share of single-author papers flattens or reverses at the end of 2022, across fields. Seen only as a search excerpt.",
+   "src": "‘Return of the solo author: The changing division of labor in science in the age of generative AI’, arXiv:2607.10780",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "solorecent2026": {
+   "chip": "single-author reversal ’26",
+   "who": "A preprint on single-authored arXiv submissions (November 2026)",
+   "what": "In the excerpt seen, tables of single- and multi-author arXiv submissions by year from 2015 to early 2026. No figure from it is used here. Seen only as a search excerpt.",
+   "src": "‘Recent Reversal in Single-Authored Papers’, arXiv:2611.30189",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I78-C",
+   "Idea 78 conjecture: language models are the cause of the rise in single-author quantum physics papers",
+   "EST",
+   "no test of cause; one count run once by the AI drafter (I78-D1); proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I78-N",
+   "The rise in single-author papers on arXiv is already measured by others across fields; a count for quant-ph alone by October is, to our knowledge, not published",
+   "NOVEL",
+   "one web search by an AI reader on 28 December 2026; not a systematic review",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I78-E",
+   "Idea 78 scores: upside 3, novelty 1, data speed 5, solo fit 5; total 14, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I78-D1",
+   "One run on arXiv author lists for quant-ph, Octobers 2019 to 2026 (9,653 papers read of 9,653 reported): single-author share 14.30, 15.18, 12.70, 12.14, 10.22, 10.85, 11.29, 15.83 percent; October 2024 141 of 1,300 and October 2026 356 of 2,249, difference 4.98 points, ratio 2.52; mean authors 4.27 and 3.87 (all four predictions met)",
+   "EST",
+   "computed once by the AI drafter's script; printed output in ideas/first-looks; not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I78-X1",
+   "Assumptions: the author list as typed is the number of authors; the interface's dates and category listing are right; cross-listed papers belong in the count; October stands for the year",
+   "EST",
+   "none; drafter's assumptions",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I78-N1",
+   "Sums only: 356 / 2249 is 0.1583; 141 / 1300 is 0.1085; the difference is 4.98 points; 356 / 141 is 2.52; 109 / 762 is 0.1430",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I78-S1",
+   "arXiv's public query interface returns each paper's author list by category and date (export.arxiv.org)",
+   "REPORTED",
+   "queried once by the drafter's script; no person read the papers",
+   "REPORTED"
+  ],
+  [
+   "I78-S2",
+   "Single-author papers up 70 percent in mathematics and 71 percent in condensed matter, January to September 2026 on 2025 (arXiv:2610.34449); a break in the decline of solo authorship at the end of 2022 (arXiv:2607.10780); annual tables of single-author submissions (arXiv:2611.30189)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

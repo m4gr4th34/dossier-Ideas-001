@@ -830,6 +830,17 @@
    ]
   },
   {
+   "name": "Idea 79 · The drafter's own record",
+   "thesis": "The AI drafter's own predictions come true 56 times in a hundred. It picks the predictions. Conjecture with one unchecked first look, scored 15 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "owncards2026",
+    "outcomeguess2026"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -862,6 +873,17 @@
    "cites": [
     "aqce2026",
     "aqcepaper2025"
+   ]
+  },
+  {
+   "name": "Idea 78 · One name on the paper",
+   "thesis": "One quantum paper in six now has a single author. Two years ago it was one in nine. Conjecture with one unchecked first look, scored 14 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "arxivauthors2026",
+    "solofields2026"
    ]
   },
   {
@@ -2422,6 +2444,78 @@
     "expr": "(27 + 9 + 18 + 29 + 30 + 23) / (1965 + 1784 + 2308 + 2249 + 2201 + 2276)",
     "lo": 0.0106,
     "hi": 0.0107
+   },
+   {
+    "label": "Idea 78 total: upside 3 + novelty 1 + data speed 5 + solo fit 5 = 14 of 20",
+    "expr": "3 + 1 + 5 + 5",
+    "lo": 14,
+    "hi": 14
+   },
+   {
+    "label": "Idea 78: 356 of 2,249 papers is 15.83 percent",
+    "expr": "356 / 2249",
+    "lo": 0.1582,
+    "hi": 0.1584
+   },
+   {
+    "label": "Idea 78: 141 of 1,300 papers is 10.85 percent",
+    "expr": "141 / 1300",
+    "lo": 0.1084,
+    "hi": 0.1085
+   },
+   {
+    "label": "Idea 78: the share rose by 4.98 points",
+    "expr": "100 * (356 / 2249 - 141 / 1300)",
+    "lo": 4.97,
+    "hi": 4.99
+   },
+   {
+    "label": "Idea 78: 356 over 141 is 2.52",
+    "expr": "356 / 141",
+    "lo": 2.52,
+    "hi": 2.53
+   },
+   {
+    "label": "Idea 78: 109 of 762 papers is 14.30 percent",
+    "expr": "109 / 762",
+    "lo": 0.143,
+    "hi": 0.1431
+   },
+   {
+    "label": "Idea 79 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
+    "expr": "3 + 2 + 5 + 5",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 79: 44 of 78 predictions is 56.4 percent",
+    "expr": "44 / 78",
+    "lo": 0.564,
+    "hi": 0.565
+   },
+   {
+    "label": "Idea 79: 41 of 70 is 58.6 percent",
+    "expr": "41 / 70",
+    "lo": 0.585,
+    "hi": 0.586
+   },
+   {
+    "label": "Idea 79: 3 of 8 is 37.5 percent",
+    "expr": "3 / 8",
+    "lo": 0.375,
+    "hi": 0.375
+   },
+   {
+    "label": "Idea 79: 36 of 62 is 58.1 percent",
+    "expr": "36 / 62",
+    "lo": 0.58,
+    "hi": 0.581
+   },
+   {
+    "label": "Idea 79: 41 and 3 make 44; 70 and 8 make 78",
+    "expr": "(41 + 3) / (70 + 8)",
+    "lo": 0.564,
+    "hi": 0.565
    }
   ]
  }
