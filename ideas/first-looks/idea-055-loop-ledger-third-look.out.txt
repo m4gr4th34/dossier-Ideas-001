@@ -1,0 +1,33 @@
+Idea 55 third look: a second yardstick, and whether mismatched opening books explain the gap.
+
+Written on 29 December 2026 AFTER the second look (the gap does not shrink just after a release: 3.49 in the closer
+half of the intervals, 3.34 in the farther half) and BEFORE this was run.
+
+Part 1, predictions. Since December 2018 the project's regression table carries a second column: the same match played
+with 8 threads instead of 1. It is a second yardstick the drafter has not looked at. If the 8-thread yardstick measured
+far MORE progress than the 1-thread one, the 1-thread yardstick would be the odd one out and the ledger less inflated
+than it looks.
+  Y1 (60 percent)  Over the intervals that have both, the 8-thread yardstick measures less progress than the 1-thread one.
+  Y2 (70 percent)  Against the 8-thread yardstick too, the ledger records at least 2.0 times the measured progress.
+
+Part 2, description only, NO prediction: the drafter already knew the ratios by period from the first look (2.12, 3.58,
+5.70, 4.44), so it could have guessed these. The wiki states which opening book the yardstick used: a balanced book
+until 29 June 2023 and unbalanced ones after. The ledger's own tests show when they moved to unbalanced openings: the
+draw rate of accepted long tests falls from about 0.7 to about 0.5 at the start of 2021. So the two kinds of test used
+the same kind of openings before 2021 and after 29 June 2023, and different kinds in between. The intervals are grouped
+that way by their end date.
+
+Data and parsing as in the first look (its code is run from its own file). One run, seed 1, 5,000 resamples.
+
+intervals 275 | measured 849.9 | recorded 2906.5
+Part 1. The second yardstick
+intervals with both yardsticks: 93, from 2019-09-16 to 2026-11-29 | recorded 1012.8 | 1-thread yardstick 273.8 | 8-thread yardstick 233.0
+ledger over 1-thread yardstick, these intervals: 3.70 (95 percent 2.33 to 6.35) | ledger over 8-thread yardstick: 4.35 (95 percent 2.65 to 7.58)
+Y1 the 8-thread yardstick measures less progress: MET
+Y2 ledger at least 2.0 times the 8-thread yardstick: MET
+Part 2. Same kind of openings, or not (description)
+both balanced openings (to end of 2020)                      intervals 171  measured 620.9  recorded 1769.0  ratio 2.85 (95 percent 2.23 to 3.59)
+ledger unbalanced, yardstick balanced (2021 to 29 June 2023) intervals  37  measured 77.0  recorded 468.3  ratio 6.08 (95 percent 3.97 to 10.53)
+both unbalanced openings (after 29 June 2023)                intervals  67  measured 152.0  recorded 669.1  ratio 4.40 (95 percent 3.02 to 7.39)
+same kind of openings, both periods together                 intervals 238  measured 772.9  recorded 2438.2  ratio 3.15 (95 percent 2.56 to 3.90)
+done

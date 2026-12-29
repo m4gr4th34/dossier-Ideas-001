@@ -20,7 +20,7 @@ A chess engine’s ledger of accepted improvements adds up to about 2,900 rating
 
 **The idea behind it, with sources**
 
-Each accepted change to one chess engine carries, in its commit message, the result of the sequential tests it passed [engine commit log], and the project separately measures the development version against its last release in fixed matches of tens of thousands of games [engine regression tests]. By one preprint, seen as an excerpt, language-model loops that keep a change when it scores better overstate their gains through selection under noise [winner’s curse in loops ’26]. In a test fixed in advance and unchecked, the engine’s recorded gains summed to 3.4 times its measured progress. We conjecture that the record can calibrate a correction for AI research loops.
+Each accepted change to one chess engine carries, in its commit message, the result of the sequential tests it passed [engine commit log], and the project separately measures the development version against its last release in fixed matches of tens of thousands of games [engine regression tests]. By one preprint, seen as an excerpt, language-model loops that keep a change when it scores better overstate their gains through selection under noise [winner’s curse in loops ’26]. In a test fixed in advance and unchecked, the engine’s recorded gains summed to 3.4 times its measured progress. We conjecture that the record can calibrate a correction for AI research loops. Three further looks on 29 December 2026, each run once and unchecked, tried to explain the gap away. It does not shrink just after a release, when the yardstick's scale is least compressed (3.49 in the closer half of the intervals, 3.34 in the farther). A second yardstick played with eight threads measures less progress, not more. Where the two kinds of test used the same kind of openings the ratio is 3.15, and counting only changes tested as gains 2.43 (1.97 to 2.98). The project's own notes say the estimates of passing changes are biased [fishtest notes, read ’26]. The preprint on language-model loops, now read as an abstract, reports that scoring on items never used for selection removes the average bias [Hu & Tang ’26]: the same cure as the engine's yardstick. Four of six new predictions were met.
 
 `15 of 20 · below the bar · one unchecked first look · claims I55-C, I55-N, I55-E · chapter idea-055.html`
 
@@ -1042,7 +1042,7 @@ The cards below show all 81 ideas ranked by the AI drafter’s total score. Unde
 | Idea 51 · Reach first | In 48 hours this sprint tested nothing. Then it started from data it could reach and ran three analyses in three hours. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | autodiscovery2025, rdatasetsindex, metfnsdata |
 | Idea 53 · The sky atlas against five thousand pairs of eyes: checking a satellite-based map of sky brightness with Moon-calibrated star counts | The light-pollution maps are models. Five thousand stargazers under the Moon give a second opinion. They agree in the middle and part ways at both ends. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | lorenzatlas, metfnsdata, kyba2013 |
 | Idea 54 · What an opinion about an untested idea is worth: fitting the idea rubric to before-and-after expert reviews | 43 research ideas were scored by experts, then carried out, then scored again. The score before predicted the score after with a correlation of +0.03. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | sireviewsrepo, siexecution2025, siideation2024 |
-| Idea 55 · The honest ledger | A chess engine’s thirteen-year ledger of accepted improvements adds up to 2,900 rating points. Its own yardstick measured 850. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | sfrepo, sfregression, winnerscurse2026 |
+| Idea 55 · The honest ledger | A chess engine’s thirteen-year ledger of accepted improvements adds up to 2,900 rating points. Its own yardstick measured 850. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | sfrepo, sfregression, winnerscurse2026, fishtestnotes2026, hutang2026 |
 | Idea 57 · Do a quantum computer’s errors keep to themselves? An outsider’s check of error independence from the maker’s own shot records | We bet a quantum computer’s errors travel together. In 175,200 public shot records from four machines, they do not. An outsider can now check that, any time. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | qtmspecrepo, qccd2020 |
 | Idea 60 · Fading or nose-blind? Telling a perfume’s evaporation from the wearer’s adaptation with a hobby gas sensor | Your perfume ‘faded’ after half an hour. Did it evaporate, or did your nose stop reporting it? A hobby gas sensor is the one witness that does not adapt. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | dalton2000, scentoblog |
 | Idea 63 · Does every plastic remember? A bench test of the contact-history rule of static electricity | Silicone remembers how often it has been touched, and charges negative for it. One material was tested. A press, a metal can and a charge amplifier could say whether rubber, latex and polyurethane remember too. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | sobarzo2025full, sobarzoreview |
@@ -1208,6 +1208,14 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 55: recorded gains of 2,906.5 rating points over measured progress of 849.9 is about 3.4
 - [PASS] Idea 55: gains-only recorded 2,272.9 over measured 849.9 is about 2.7
 - [PASS] Idea 55: 331 yardstick matches less 294 matched leaves 37 unmatched
+- [PASS] Idea 55: 1,600.0 over 458.9 is 3.49
+- [PASS] Idea 55: 1,306.4 over 390.9 is 3.34
+- [PASS] Idea 55: 1,012.8 over 233.0 is 4.35
+- [PASS] Idea 55: 2,438.2 over 772.9 is 3.15
+- [PASS] Idea 55: 468.3 over 77.0 is 6.08
+- [PASS] Idea 55: 1,880.3 over 772.9 is 2.43
+- [PASS] Idea 55: 2,272.9 over 918 changes is 2.48
+- [PASS] Idea 55: 849.9 over 918 changes is 0.93
 - [PASS] Idea 56 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
 - [PASS] Idea 56: 61 of 146 contributors, about 42 percent, have exactly one accepted gain
 - [PASS] Idea 56: the largest gain sits at 0.485, which is 0.015 short of the 0.5 chance gives
@@ -1364,7 +1372,7 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 81: 12.01 percent over 5.61 percent is 2.14 times
 - [PASS] Idea 81: 15.89 less 12.83, over 15.89 less 6.45, is 0.32
 
-**TOTAL: 299 checks · 299 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 307 checks · 307 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 ## References
 
@@ -1373,6 +1381,10 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - **engine regression tests** — The developers of an open-source chess engine (wiki page, read 19 December 2026). A table of progression and regression tests: the development version against the last release, one thread, 60 seconds plus 0.6 per move, 60,000 games since late 2019 and 20,000 to 40,000 before, with the rating difference and its error for each date and the title of the commit tested. The page also lists the opening books used over the years. *official-stockfish/Stockfish wiki, ‘Progression / Regression Tests’ (Regression-Tests.md), GitHub*
 
 - **winner’s curse in loops ’26** — Hu and Tang (2026). Treats the keep-if-better step of self-improving language-model systems as selection under measurement noise. In a preregistered study the final score on the selection set exceeded held-out accuracy by 13 to 20 points with 16 selection items and by 1 to 5 with 256. Seen only as a search-engine excerpt. *‘The Winner’s Curse in LLM Self-Improvement Loops: Selection Noise, Lock-in, and Acceptance Rules’, arXiv:2610.09239*
+
+- **fishtest notes, read ’26** — Maintainers of a chess engine’s distributed testing framework (wiki, undated). The framework's notes for volunteers and developers. Changes are tested in two stages by a sequential test that stops as soon as it is confident. A section on the regression tests says they are run to track progress, and that they come out lower than the summed estimates of the patches because passing changes were picked for looking good, so their estimates are biased; because single estimates have wide error bars; and because a change picked on one opening book may score worse on another. Here it is the developers' own account of the gap this page measures. *fishtest wiki, ‘Fishtest FAQ’, section ‘Why is the regression test bad?’, read on a mirror of a copy of the wiki (github-wiki-see.page, ppigazzini/fishtest)*
+
+- **Hu & Tang ’26** — Hu and Tang, preprint (arXiv, October 2026). Treats the keep-if-better step of self-improving language-model systems as selection under measurement noise. In loops where models rewrite their own instructions, the score on the items used for selection exceeded held-out accuracy by 13 to 20 points with 16 items and by 1 to 5 with 256; scoring on 64 items never used for selection removed the average bias in a loop's reported gain. Here it is the same effect, and the same cure, as the engine's ledger and yardstick. *L. Hu, Y. Tang, ‘The Winner’s Curse in LLM Self-Improvement Loops: Selection Noise, Lock-in, and Acceptance Rules’, arXiv:2610.09239 (2026)*
 
 - **PDG database ’26** — Particle Data Group, 2026 edition (package fetched 20 December 2026). The database file shipped inside the group’s own Python package: every listed measurement of each particle property with its value, error bars, reference year, technique code and whether today’s average uses it. The drafter’s script read 26,478 measurements with error bars in 8,932 properties. Read by a script; no person opened it. *Python package pdg, version 2026.0, from the Python Package Index; file pdg.sqlite; licence CC BY 4.0; pdg.lbl.gov/api*
 

@@ -11,7 +11,7 @@
  },
  "tried": "One test with four predictions written down first was run by the AI drafter on a chess engine’s public commit history. The first run counted some changes twice; the error was corrected and the script run again, and both outputs are published. In the corrected run all four predictions were met. Nobody has checked it. A later fit of a correction to the same record, with its own predictions written first, is reported on the page of idea 58 and summarised here.",
  "thesis": "The bet, partly tested: automated research is becoming a loop: propose a change, test it, keep it if it passes. Every such loop keeps a ledger of the gains it accepted, and the ledger flatters it, because a noisy test is passed most easily by a lucky run. One human-run loop has kept its ledger in public for thirteen years, with an independent yardstick beside it. In a test fixed in advance, run by the AI drafter and unchecked, the gains recorded for the accepted changes summed to 3.4 times the progress the yardstick measured (interval 2.8 to 4.2). We conjecture that the same accounting, applied to AI research loops, is expected to show a comparable overstatement, and that this record can calibrate a correction.",
- "summary": "Each accepted change to one chess engine carries, in its commit message, the result of the sequential tests it passed [[sfrepo]], and the project separately measures the development version against its last release in fixed matches of tens of thousands of games [[sfregression]]. By one preprint, seen as an excerpt, language-model loops that keep a change when it scores better overstate their gains through selection under noise [[winnerscurse2026]]. In a test fixed in advance and unchecked, the engine’s recorded gains summed to 3.4 times its measured progress. We conjecture that the record can calibrate a correction for AI research loops.",
+ "summary": "Each accepted change to one chess engine carries, in its commit message, the result of the sequential tests it passed [[sfrepo]], and the project separately measures the development version against its last release in fixed matches of tens of thousands of games [[sfregression]]. By one preprint, seen as an excerpt, language-model loops that keep a change when it scores better overstate their gains through selection under noise [[winnerscurse2026]]. In a test fixed in advance and unchecked, the engine’s recorded gains summed to 3.4 times its measured progress. We conjecture that the record can calibrate a correction for AI research loops. Three further looks on 29 December 2026, each run once and unchecked, tried to explain the gap away. It does not shrink just after a release, when the yardstick's scale is least compressed (3.49 in the closer half of the intervals, 3.34 in the farther). A second yardstick played with eight threads measures less progress, not more. Where the two kinds of test used the same kind of openings the ratio is 3.15, and counting only changes tested as gains 2.43 (1.97 to 2.98). The project's own notes say the estimates of passing changes are biased [[fishtestnotes2026]]. The preprint on language-model loops, now read as an abstract, reports that scoring on items never used for selection removes the average bias [[hutang2026]]: the same cure as the engine's yardstick. Four of six new predictions were met.",
  "pitch": [
   "Automated research is turning into a loop. Propose a change, test it, keep it if it passes, repeat. Each kept change comes with a number: how much it helped.",
   "Add those numbers up and you get the loop’s own account of its progress. That account is too rosy. A noisy test is passed most easily by a change that got lucky, so the recorded gain of a winner overstates what it is worth.",
@@ -26,13 +26,19 @@
   "It varies by period: 2.1 in 2013 to 2016, 3.6 in 2017 to 2020, 5.7 in 2021 to 2023 and 4.4 in 2024 to 2026.",
   "Not all of the gap is luck. The opening positions and time controls of the two kinds of test were not always the same, rating differences against one fixed release shrink as the gap grows, and changes tested one at a time need not add up. The ratio is an upper bound on what selection alone did.",
   "Three more predictions, all met. The mean recorded gain of a change tested as a gain fell from 3.05 in the earlier half of the record to 1.95 in the later half. The top tenth of authors, 15 of 146, hold 56.5 percent of the summed recorded gain. The first, short test of a change reads 0.36 higher than its second, long test.",
-  "The question is live for AI. Two 2026 papers, seen only as excerpts, report selection alone manufacturing apparent gains in loops where language models improve themselves or run machine-learning research [[winnerscurse2026]] [[luckyruns2026]]. Chess programmers saw the same in their own numbers in 2019: one forum post, seen as an excerpt, put the framework’s recorded gains at more than 20 rating points a month if the regression tests were ignored [[talkchess2019]].",
-  "A correction was then fitted, with predictions written first, run once and unchecked. A recorded rating point is worth 0.27 of a real one (interval 0.19 to 0.36). Fitted on the years before 2020, the rule predicted 500 rating points of progress from 2020 on, against 394 measured: within 27 percent. The 820 accepted simplifications cost nothing measurable."
+  "The question is live for AI. By their authors' account, a loop in which language models rewrite their own instructions and keep what scores better overstated its gains by 13 to 20 points with 16 test items and by 1 to 5 with 256, and scoring on items never used for selection removed the average bias [[hutang2026]]: the same cure as the engine's yardstick. A second paper, seen only as an excerpt, reports selection alone manufacturing apparent gains in machine-learning research run by agents [[luckyruns2026]]. On the other side, one self-improving research agent's gains are reported to hold on four benchmarks its loop never used for selection [[rsiagents2026]]. Chess programmers saw the gap in their own numbers in 2019: one forum post, seen as an excerpt, put the framework's recorded gains at more than 20 rating points a month if the regression tests were ignored [[talkchess2019]].",
+  "A correction was then fitted, with predictions written first, run once and unchecked. A recorded rating point is worth 0.27 of a real one (interval 0.19 to 0.36). Fitted on the years before 2020, the rule predicted 500 rating points of progress from 2020 on, against 394 measured: within 27 percent. The 820 accepted simplifications cost nothing measurable.",
+  "The developers say it themselves. The testing framework's own notes, read on a mirror of its wiki, explain why the regression tests come out lower than the sum of the patches: changes that pass were picked because they looked good, so their estimates are biased, and the estimates are fair only if failed changes are counted too; single estimates carry wide error bars; and a change picked on one opening book may score worse on another [[fishtestnotes2026]]. What this page adds is the size, over thirteen years, and the checks below.",
+  "Second look, 29 December 2026, run once by the AI drafter and unchecked; four predictions written first, each with a probability. It tested the rival the first look named and left alone: a rating difference against one fixed release shrinks as the gap grows, so the ledger and the yardstick should agree better just after a release. They do not. Not met (60 percent): measured progress per recorded point is no lower in the half of the intervals that begin farther ahead of the release (0.299) than in the half that begin closer (0.287). Met (55 percent): in the closer half alone the ledger records 3.49 times the measured progress (2.54 to 4.75). Not met (55 percent): that is not below the 3.42 of the whole record. Met (50 percent): in the closest quarter, 3.81. The yardstick's scale is not what makes the ledger look large.",
+  "Third look, the same day, one run, two predictions written first, both met. Since late 2018 the regression table has a second column, the same match with eight threads. Over the 93 intervals that have both, the one-thread yardstick measured 273.8 rating points and the eight-thread one 233.0 (60 percent: it would measure less), against 1,012.8 recorded: a ratio of 4.35 (2.65 to 7.58; 70 percent: at least 2.0). A second yardstick makes the gap larger.",
+  "Opening books, described without a prediction, because the drafter knew the ratios by period. From the start of 2021 the ledger's tests used unbalanced openings; the yardstick kept a balanced book until 29 June 2023. In those two and a half years the ratio is 6.08 (3.97 to 10.53). Where both used the same kind of openings it is 3.15 (2.55 to 3.91): 2.85 while both were balanced and 4.40 since both are unbalanced. So mismatched openings inflate the middle years and do not explain the rest.",
+  "The most cautious reading, also a description: count only changes tested as gains, leaving out the 820 simplifications whose recorded results sum to 633.6 though nobody claimed them as gains, and keep only the intervals with the same kind of openings. The ratio is then 2.43 (1.97 to 2.98). Each change tested as a gain records 2.48 rating points on average; the yardstick finds 0.93 per such change."
  ],
  "why_punch": "Run this hour on 7,297 commits: recorded gains 2,907 rating points, measured progress 850. The ledger overstates by 3.4 times. Four predictions written first, four met.",
  "experiment": [
   "Day 0: done this hour, unchecked. One test, four predictions written first, all met after one corrected error. Script and both printed outputs are published with this page.",
   "Days 1 to 4: separate luck from the rest. Restrict to periods where both kinds of test used the same opening positions and time control, and model the shrinkage of rating differences, to isolate what selection alone did.",
+  "Done in part on 29 December 2026, once, unchecked: the shrinking scale and a second yardstick were tested with predictions written first, and matching openings were described. Not done: a simulation of what the testing rule alone would produce, and the failed tests, which sit on a server that was not read.",
   "Days 5 to 9: fit a correction: shrink each recorded gain toward zero by an amount learned on the first half of the record, and check that the corrected ledger matches the yardstick on the second half.",
   "Days 10 to 14: apply the same accounting to a public AI research loop that reports per-step gains and a held-out score, and publish both ledgers."
  ],
@@ -43,8 +49,8 @@
   "A long, clean record of one research programme: thousands of ideas, each with a measured effect, an author and a date."
  ],
  "risks": [
-  "The ratio mixes several causes. Selection is one; mismatched test conditions, shrinking rating scales and changes that do not add up are others. It has not been separated.",
-  "It is known where it happens. Chess programmers discussed the gap years ago, and selection in AI self-improvement loops has several 2026 papers. Only the thirteen-year measurement with a yardstick was not found.",
+  "The ratio mixes several causes. Two were looked at on 29 December 2026: the yardstick's shrinking scale does not explain it, and mismatched openings explain part of the middle years. Changes that do not add up, and what the testing rule alone would produce, have not been separated.",
+  "It is known where it happens. The framework's own notes say the estimates of passing changes are biased, chess programmers discussed the gap years ago, and selection in AI self-improvement loops has several 2026 papers. Only the thirteen-year measurement with a yardstick was not found.",
   "Only accepted changes are in the record. Failed tests live on a server that was not read.",
   "A chess engine is one objective with a cheap test. Research loops with slower, vaguer tests may behave differently.",
   "The first run of the script was wrong, and was caught only because a count was impossible. Other errors may remain.",
@@ -80,12 +86,62 @@
    "expr": "331 - 294",
    "lo": 37,
    "hi": 37
+  },
+  {
+   "label": "Idea 55: 1,600.0 over 458.9 is 3.49",
+   "expr": "1600.0 / 458.9",
+   "lo": 3.48,
+   "hi": 3.49
+  },
+  {
+   "label": "Idea 55: 1,306.4 over 390.9 is 3.34",
+   "expr": "1306.4 / 390.9",
+   "lo": 3.34,
+   "hi": 3.35
+  },
+  {
+   "label": "Idea 55: 1,012.8 over 233.0 is 4.35",
+   "expr": "1012.8 / 233.0",
+   "lo": 4.34,
+   "hi": 4.35
+  },
+  {
+   "label": "Idea 55: 2,438.2 over 772.9 is 3.15",
+   "expr": "2438.2 / 772.9",
+   "lo": 3.15,
+   "hi": 3.16
+  },
+  {
+   "label": "Idea 55: 468.3 over 77.0 is 6.08",
+   "expr": "468.3 / 77.0",
+   "lo": 6.08,
+   "hi": 6.09
+  },
+  {
+   "label": "Idea 55: 1,880.3 over 772.9 is 2.43",
+   "expr": "1880.3 / 772.9",
+   "lo": 2.43,
+   "hi": 2.44
+  },
+  {
+   "label": "Idea 55: 2,272.9 over 918 changes is 2.48",
+   "expr": "2272.9 / 918",
+   "lo": 2.47,
+   "hi": 2.48
+  },
+  {
+   "label": "Idea 55: 849.9 over 918 changes is 0.93",
+   "expr": "849.9 / 918",
+   "lo": 0.92,
+   "hi": 0.93
   }
  ],
  "card_cites": [
   "sfrepo",
   "sfregression",
-  "winnerscurse2026"
+  "winnerscurse2026",
+  "fishtestnotes2026",
+  "hutang2026"
  ],
  "card": {
   "order": 1,
@@ -147,12 +203,12 @@
    "read": "excerpt"
   },
   "rsiagents2026": {
-   "chip": "self-improving agents ’26",
-   "who": "Authors not captured (2026)",
-   "what": "A study of recursive self-improvement of AI research agents that evaluates every agent produced under a fixed evaluation budget, tests for repeated improvements, and checks that improvements hold on tasks not used for selection. Seen only as a search-engine excerpt.",
-   "src": "‘Recursive self-improvement of AI research agents’, arXiv:2609.26457",
+   "chip": "Srikanth et al. ’26",
+   "who": "Srikanth, Zhao, Xu, Wu and Jiang, preprint (arXiv, September 2026)",
+   "what": "A research agent that proposes changes to its own code, benchmarks them and keeps the versions that score best on hidden evaluations, over an eight-day run with seven successive improvements. The gains are reported to carry over to four benchmarks the loop never used for selection. Here it is the other side: a loop whose recorded progress did hold on a separate yardstick.",
+   "src": "D. Srikanth, B. Zhao, D. Xu, Y. Wu, Z. Jiang, ‘Recursive self-improvement of AI research agents’, arXiv:2609.26457 (2026)",
    "kind": "paper",
-   "read": "excerpt"
+   "read": "abstract"
   },
   "corebench2024": {
    "chip": "CORE-Bench ’24",
@@ -169,6 +225,22 @@
    "src": "American Physical Society March Meeting 2022, session M41, ‘Experimental characterization of correlated qubit decays in IBM Quantum processors attributable to cosmic rays and background gamma radiation’",
    "kind": "paper",
    "read": "excerpt"
+  },
+  "fishtestnotes2026": {
+   "chip": "fishtest notes, read ’26",
+   "who": "Maintainers of a chess engine’s distributed testing framework (wiki, undated)",
+   "what": "The framework's notes for volunteers and developers. Changes are tested in two stages by a sequential test that stops as soon as it is confident. A section on the regression tests says they are run to track progress, and that they come out lower than the summed estimates of the patches because passing changes were picked for looking good, so their estimates are biased; because single estimates have wide error bars; and because a change picked on one opening book may score worse on another. Here it is the developers' own account of the gap this page measures.",
+   "src": "fishtest wiki, ‘Fishtest FAQ’, section ‘Why is the regression test bad?’, read on a mirror of a copy of the wiki (github-wiki-see.page, ppigazzini/fishtest)",
+   "kind": "repo",
+   "read": "page"
+  },
+  "hutang2026": {
+   "chip": "Hu & Tang ’26",
+   "who": "Hu and Tang, preprint (arXiv, October 2026)",
+   "what": "Treats the keep-if-better step of self-improving language-model systems as selection under measurement noise. In loops where models rewrite their own instructions, the score on the items used for selection exceeded held-out accuracy by 13 to 20 points with 16 items and by 1 to 5 with 256; scoring on 64 items never used for selection removed the average bias in a loop's reported gain. Here it is the same effect, and the same cure, as the engine's ledger and yardstick.",
+   "src": "L. Hu, Y. Tang, ‘The Winner’s Curse in LLM Self-Improvement Loops: Selection Noise, Lock-in, and Acceptance Rules’, arXiv:2610.09239 (2026)",
+   "kind": "paper",
+   "read": "abstract"
   }
  },
  "ledger": [
@@ -208,6 +280,27 @@
    "OPEN-UNVERIFIED"
   ],
   [
+   "I55-D3",
+   "Second look, one run: by the gap to the last release at the start of each interval (median 25.5 rating points), ledger over yardstick 3.49 in the closer half (138 intervals, 1,600.0 over 458.9; 95 percent 2.54 to 4.75), 3.34 in the farther half (137 intervals, 1,306.4 over 390.9), 3.81 in the closest quarter (842.9 over 221.0) (two of four predictions met)",
+   "EST",
+   "computed once by the AI drafter's script; printed output in ideas/first-looks; not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I55-D4",
+   "Third look, one run: over the 93 intervals with both yardsticks, the one-thread regression tests measure 273.8 rating points and the eight-thread ones 233.0 against 1,012.8 recorded (ratios 3.70 and 4.35; two of two predictions met). Described, not predicted: both kinds of test on balanced openings (to the end of 2020) 2.85, ledger on unbalanced and yardstick on balanced openings (2021 to 29 June 2023) 6.08 (468.3 over 77.0), both on unbalanced openings 4.40, same kind of openings together 3.15 (2,438.2 over 772.9; 2.55 to 3.91)",
+   "EST",
+   "computed once by the AI drafter's script; printed output in ideas/first-looks; not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I55-D5",
+   "Described, not predicted: with only changes tested as gains and only intervals with the same kind of openings, ledger over yardstick 2.43 (1,880.3 over 772.9; 95 percent 1.97 to 2.98); 918 changes tested as gains inside the intervals record 2.48 rating points each on average and the yardstick measures 0.93 per such change; 820 other tested changes record 633.6 in all",
+   "EST",
+   "computed once by the AI drafter's script; printed output in ideas/first-looks; not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
    "I55-X1",
    "Assumptions in the test: a change's recorded gain is the Elo point estimate from the wins, losses and draws of its long test; regression tests are matched to commits by title and date; rating differences are treated as additive within one release cycle; differences in opening positions between the two kinds of test are ignored",
    "EST",
@@ -216,7 +309,7 @@
   ],
   [
    "I55-N1",
-   "Sums only: 2,906.5 / 849.9 is 3.42; 2,272.9 / 849.9 is 2.67; 331 - 294 is 37",
+   "Sums only: 2,906.5 / 849.9 is 3.42; 2,272.9 / 849.9 is 2.67; 331 - 294 is 37; 1,600.0 / 458.9 is 3.49; 1,306.4 / 390.9 is 3.34; 1,012.8 / 233.0 is 4.35; 2,438.2 / 772.9 is 3.15; 468.3 / 77.0 is 6.08; 1,880.3 / 772.9 is 2.43; 2,272.9 / 918 is 2.48; 849.9 / 918 is 0.93",
    "NUM",
    "verify_numbers.py (declared in avenues.json)",
    "VERIFIED"
@@ -230,7 +323,21 @@
   ],
   [
    "I55-S2",
-   "Two-stage sequential testing of changes (GitHub wiki FAQ); selection noise in self-improvement loops (arXiv:2610.09239); best-of-32 selection in autonomous research (NeurIPS 2026 abstract); a 2019 forum post on recorded gains against regression tests (talkchess.com); fixed-budget evaluation of self-improving research agents (arXiv:2609.26457); a reproducibility benchmark of 270 tasks (arXiv:2409.11363); qubits as radiation detectors (APS March Meeting 2022)",
+   "By their authors' accounts: selection-set scores above held-out accuracy by 13 to 20 points with 16 items and 1 to 5 with 256, removed on average by fresh held-out items (Hu and Tang, arXiv:2610.09239); a self-improving research agent whose gains carry over to four benchmarks not used for selection (Srikanth et al., arXiv:2609.26457)",
+   "CITE",
+   "arXiv abstract pages fetched once by an automated reader on 29 December 2026 (stored copies, abstracts only); no person opened them",
+   "VERIFIED"
+  ],
+  [
+   "I55-S3",
+   "The testing framework's own notes say regression tests come out lower than the summed patch estimates because the estimates of passing changes are biased, single estimates have wide error bars, and a change picked on one opening book may score worse on another (fishtest wiki FAQ)",
+   "REPORTED",
+   "a mirror of a copy of the project's wiki, fetched once by an automated reader on 29 December 2026; the project's own page was not opened; no person read it",
+   "REPORTED"
+  ],
+  [
+   "I55-S4",
+   "Best-of-32 selection in autonomous research (NeurIPS 2026 abstract); a 2019 forum post on recorded gains against regression tests (talkchess.com); a reproducibility benchmark of 270 tasks (arXiv:2409.11363); qubits as radiation detectors (APS March Meeting 2022)",
    "CITE",
    "search-engine excerpts only; pages not opened",
    "OPEN-UNVERIFIED"

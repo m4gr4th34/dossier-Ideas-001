@@ -1,0 +1,17 @@
+Idea 55, the most cautious reading: description only, NO prediction.
+
+Written on 29 December 2026 after the second and third looks. The drafter could work this out roughly from numbers it had
+already seen, so nothing here is a prediction. Two choices in the first look make the ledger look large: it counts the
+recorded results of simplifications, which the project tests only for doing no harm and never claims as gains; and it
+includes the two and a half years when the ledger's tests and the yardstick used different kinds of openings.
+This prints the ratio with both choices reversed: changes tested as gains only, and only the intervals in which both kinds
+of test used the same kind of openings (to the end of 2020, and after 29 June 2023).
+Data and parsing as in the first look. One run, seed 1, 5,000 resamples of intervals.
+
+whole record, all tested changes             intervals 275  measured 849.9  recorded 2906.5  ratio 3.42 (95 percent 2.81 to 4.15)
+whole record, gains only                     intervals 275  measured 849.9  recorded 2272.9  ratio 2.67 (95 percent 2.19 to 3.24)
+same kind of openings, all tested changes    intervals 238  measured 772.9  recorded 2438.2  ratio 3.15 (95 percent 2.55 to 3.91)
+same kind of openings, gains only            intervals 238  measured 772.9  recorded 1880.3  ratio 2.43 (95 percent 1.97 to 2.98)
+changes inside the intervals: tested as gains 918 (recorded 2272.9, mean 2.48); other tested changes 820 (recorded 633.6, mean 0.77)
+measured progress per change tested as a gain, whole record: 0.93 rating points
+done

@@ -1,0 +1,43 @@
+Idea 55 second look: how much of the gap between the ledger and the yardstick is the yardstick's scale, not luck?
+
+Written on 29 December 2026 BEFORE this was run. Known to the drafter from the first look: over 275 intervals the changes
+accepted by a chess engine's testing framework record 2,906.5 rating points and the project's regression tests measure
+849.9, a ratio of 3.42. Not seen: anything split by how far ahead of its last release the engine already was.
+
+Why: the first look named a rival to luck and did not test it. The yardstick is a match against the LAST RELEASE. A rating
+difference against one fixed opponent is known to shrink as the gap grows: the same real improvement moves the needle
+less when the engine is already far ahead. If that is most of the story, the ledger and the yardstick should agree much
+better just after a release, when the gap is small. This look could sink the "luck" reading.
+
+Data and parsing: exactly as in the first look (its code is run from its own file, up to the point where the intervals
+are built): the engine's commit log and the wiki table of regression tests, both as read on 19 December 2026. For each
+interval between two consecutive regression tests against the same release, the gap is the rating difference the earlier
+of the two tests reported (how far ahead of the release the engine already was when the interval began).
+One run, seed 1, 5,000 resamples of intervals. Everything printed is reported.
+
+Predictions, each with the drafter's probability, and pass marks:
+  K1 (60 percent)  The scale does shrink: measured progress per recorded point is lower in the half of the intervals that
+                   begin farther ahead of the release than in the half that begin closer.
+  K2 (55 percent)  It is not most of the story: in the closer half alone the ledger still records at least 2.0 times the
+                   measured progress.
+  K3 (55 percent)  But it is part of it: the ratio in the closer half is lower than the 3.42 of the whole record.
+  K4 (50 percent)  In the closest quarter of the intervals the ratio is still at least 2.0.
+
+first look's own lines while parsing:
+commits 7297 | with a passed long-time-control test 1918 | of which tested as gains 1019 | with both tests 1743
+regression tests 331 | matched to a commit by title and date 294
+intervals 275 | measured 849.9 | recorded 2906.5 | ratio 3.42
+gap at the start of an interval: median 25.5 rating points, lower quartile 15.1, largest 121.5
+closer half      intervals 138  gaps 0.1 to 25.5  measured 458.9  recorded 1600.0  ratio 3.49 (95 percent 2.54 to 4.75)  measured per recorded point 0.287
+farther half     intervals 137  gaps 25.5 to 121.5  measured 390.9  recorded 1306.4  ratio 3.34 (95 percent 2.74 to 4.23)  measured per recorded point 0.299
+closest quarter  intervals  69  gaps 0.1 to 15.1  measured 221.0  recorded 842.9  ratio 3.81 (95 percent 3.04 to 4.99)  measured per recorded point 0.262
+by quarter of the gap:
+   gap (0.099, 15.11]     intervals  69  measured 221.0  recorded 842.9  ratio 3.81
+   gap (15.11, 25.49]     intervals  69  measured 237.9  recorded 757.2  ratio 3.18
+   gap (25.49, 37.65]     intervals  68  measured 165.3  recorded 654.2  ratio 3.96
+   gap (37.65, 121.54]    intervals  69  measured 225.7  recorded 652.2  ratio 2.89
+K1 measured per recorded point lower in the farther half: NOT MET
+K2 ratio in the closer half at least 2.0: MET
+K3 ratio in the closer half lower than 3.42: NOT MET
+K4 ratio in the closest quarter at least 2.0: MET
+done

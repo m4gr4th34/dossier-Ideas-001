@@ -760,7 +760,9 @@
    "cites": [
     "sfrepo",
     "sfregression",
-    "winnerscurse2026"
+    "winnerscurse2026",
+    "fishtestnotes2026",
+    "hutang2026"
    ]
   },
   {
@@ -1794,6 +1796,54 @@
     "expr": "331 - 294",
     "lo": 37,
     "hi": 37
+   },
+   {
+    "label": "Idea 55: 1,600.0 over 458.9 is 3.49",
+    "expr": "1600.0 / 458.9",
+    "lo": 3.48,
+    "hi": 3.49
+   },
+   {
+    "label": "Idea 55: 1,306.4 over 390.9 is 3.34",
+    "expr": "1306.4 / 390.9",
+    "lo": 3.34,
+    "hi": 3.35
+   },
+   {
+    "label": "Idea 55: 1,012.8 over 233.0 is 4.35",
+    "expr": "1012.8 / 233.0",
+    "lo": 4.34,
+    "hi": 4.35
+   },
+   {
+    "label": "Idea 55: 2,438.2 over 772.9 is 3.15",
+    "expr": "2438.2 / 772.9",
+    "lo": 3.15,
+    "hi": 3.16
+   },
+   {
+    "label": "Idea 55: 468.3 over 77.0 is 6.08",
+    "expr": "468.3 / 77.0",
+    "lo": 6.08,
+    "hi": 6.09
+   },
+   {
+    "label": "Idea 55: 1,880.3 over 772.9 is 2.43",
+    "expr": "1880.3 / 772.9",
+    "lo": 2.43,
+    "hi": 2.44
+   },
+   {
+    "label": "Idea 55: 2,272.9 over 918 changes is 2.48",
+    "expr": "2272.9 / 918",
+    "lo": 2.47,
+    "hi": 2.48
+   },
+   {
+    "label": "Idea 55: 849.9 over 918 changes is 0.93",
+    "expr": "849.9 / 918",
+    "lo": 0.92,
+    "hi": 0.93
    },
    {
     "label": "Idea 56 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20",
