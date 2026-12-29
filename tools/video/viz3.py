@@ -715,7 +715,7 @@ class Viz:
         ln = slice(m * K, n); f = r[ln, 0]; P[ln, 0] = -1.15 + 2.3 * f; P[ln, 1] = g[ln, 1] * 0.003; C[ln] = s.BLUE[None, :] * (0.8 * (np.sin(f * 110) > 0))[:, None]; S[ln] = 0.85
         for p in sorted(set(p for p, h in pts)): s.lab.append((X(p), -0.64, 0.0, '%d%%' % p, s.BLUE * 1.4, 1 - split))
         hs = lambda sd: (sum(1 for p, h in pts if (p >= cut) == sd and h), sum(1 for p, h in pts if (p >= cut) == sd))
-        s.lab += [(0.0, -0.75, 0.0, 'HOW SURE IT SAID IT WAS', s.BLUE * 1.4, 1 - split), (-1.0, 0.72, 0.0, 'CAME TRUE', teal * 1.1, rise), (-1.02, -0.42, 0.0, 'DID NOT', s.CORAL, rise * (1 - split)), (-0.62, -0.3, 0.0, 'UNDER %d%%: %d OF %d' % ((cut,) + hs(False)), teal * 1.1, split), (0.42, -0.5, 0.0, '%d%% OR MORE: %d OF %d' % ((cut,) + hs(True)), s.CORAL, split)]
+        s.lab += [(0.0, -0.75, 0.0, 'HOW SURE IT SAID IT WAS', s.BLUE * 1.4, 1 - split), (-1.0, 0.72, 0.0, 'CAME TRUE', teal * 1.1, rise), (-1.02, -0.42, 0.0, 'DID NOT', s.CORAL, rise * (1 - split)), (0.62, 0.72, 0.0, cfg.get('note', ''), s.WARM, s.kv(cfg, 'nshow', u, [0, 0], [0.7, 0.8]) * (1 - split)), (-0.62, -0.3, 0.0, 'UNDER %d%%: %d OF %d' % ((cut,) + hs(False)), teal * 1.1, split), (0.42, -0.5, 0.0, '%d%% OR MORE: %d OF %d' % ((cut,) + hs(True)), s.CORAL, split)]
         return P, C, S, 0.0, 0.0
     def k_track(s, cfg, u, tau, t):
         """A scoring track, lower (left) is better, from 'lo' to 'hi'. Pins drop onto it one after another ('grow'): 'marks' are name, score, 1 for the one in question (coral), and optionally the pin's height."""
@@ -737,6 +737,7 @@ class Viz:
             xl = X(mid) + (X(lo) - X(mid)) * a; xh = X(mid) + (X(hi) - X(mid)) * a; P[bar, 0] = xl + (xh - xl) * r[bar, 0]; P[bar, 1] = y + (r[bar, 1] - 0.5) * 0.05; C[bar] = col[None, :] * (0.45 + 0.4 * r[bar, 2])[:, None]; S[bar] = 0.9
             rad = np.sqrt(r[dot, 0]) * 0.05; th = r[dot, 1] * 2 * math.pi; P[dot, 0] = X(mid) + rad * np.cos(th); P[dot, 1] = y + rad * np.sin(th); C[dot] = s.WARM * 1.5; S[dot] = 0.9
             s.lab += [(-0.45, y + 0.2, 0.0, name, s.WARM, 1.0), (-0.45, y - 0.2, 0.0, verdict, s.CORAL if warm else teal * 1.1, a)]
+        if cfg.get('note'): s.lab.append((-0.45, 0.36 - (K - 1) * 0.72 - 0.34, 0.0, cfg['note'], s.WARM, s.kv(cfg, 'nshow', u, [0, 1], [0.66, 0.72])))
         return P, C, S, 0.0, 0.0
     def k_slopes(s, cfg, u, tau, t):
         """Accuracy against how sure the guesser was: one line that climbs ('up': percent at the unsure end, percent at the sure end; drawn dotted, since only its two ends are reported) and one that stays level ('flat': percent). Both draw from left to right ('grow')."""

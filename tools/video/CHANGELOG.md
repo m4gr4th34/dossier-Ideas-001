@@ -244,7 +244,7 @@ claim was tightened to what the study counted (about half of messages are asking
      sources were read past their excerpts and one claim corrected (models 14 to 26 percent, experts about 20); the
      headline "its confidence ran backwards" was withdrawn when the outputs showed five of the six low-probability
      guesses belong to one idea, and became "sorted nothing"; and a study that counts against the idea got a scene of
-     its own. Four free-voice drafts, three paid takes (takes 1 and 2 had scenes at 214 and 141 Hz), two builds;
+     its own. Four free-voice drafts, three paid takes (takes 1 and 2 had scenes at 214 and 141 Hz), three builds;
      frames viewed; 1920x1080; mean volume -17.4 dB. Not judged: sound, motion.
 111. 29 Dec: ten new picture kinds made for it: `tally` (a column of cells for each test), `coin` (a spinning coin over
      a scale with its band), `receipts` (card against printed verdicts, joined or broken), `beads` (one bead for each
@@ -253,6 +253,9 @@ claim was tightened to what the study counted (about half of messages are asking
      clear), `whiskers` (ranges against a line at zero), `slopes` (a climbing dotted line whose two ends only are
      reported, and a level one), `inrange` (bars for five variants of an agent) and `walk` (every verdict as a step up
      or down, in order).
+     Judged again after the first full build: the opening held an empty picture for six seconds (the tally now starts
+     at once); the example cards showed their verdicts before the voice gave them (each card is now timed); the score
+     pins now arrive in the order they are spoken; and two notes arrive with the words that state them.
 
 Known rough edges: the worlds are stylised (boards, crowds, sheets and the lattice are not maps of real data except where 41 says
 so). The ledger episode's two columns stand partly off the frame. The three chess-engine episodes share one board. A 90-second
