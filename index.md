@@ -356,7 +356,7 @@ Were fewer than half of the AI drafter's written-first predictions met?
 
 **The idea behind it, with sources**
 
-A tally run once by the AI drafter over the 23 cards in this repository before idea 78 was added [this dossier's cards ’26] finds that 21 first looks carried 78 predictions written down first, and 44 were met: 56.4 percent. Five ideas met every prediction and three met none. Ideas the drafter scored 15 or more met 41 of 70; the two scored below met 3 of 8. The four daily-engine ideas met 8 of 16, the sprint ideas 36 of 62. Two of four predictions about this tally were met. A benchmark reports that language models predict the outcomes of real experiments 14 to 26 percent of the time, that human experts manage about 20, and that only the experts can tell their good guesses from their bad ones [Sehwag et al. ’26]. A second and a third look on 29 December 2026, each run once and unchecked: 18 of the 21 cards can be traced to verdicts printed by the scripts and all 18 agree; resampling whole ideas puts the share met between 41.9 and 69.5 percent, which includes a coin. The 29 predictions that have carried a probability since idea 78 were met 75.9 percent of the time against a mean stated 63.4 percent, and those given 60 percent or more were met less often than those given less (16 of 23 against 6 of 6), though five of those six belong to one idea; the safe reading is that the probabilities sorted nothing. Six of the eight predictions about these two looks were met.
+A tally run once by the AI drafter over the 23 cards in this repository before idea 78 was added [this dossier's cards ’26] finds that 21 first looks carried 78 predictions written down first, and 44 were met: 56.4 percent. Five ideas met every prediction and three met none. Ideas the drafter scored 15 or more met 41 of 70; the two scored below met 3 of 8. The four daily-engine ideas met 8 of 16, the sprint ideas 36 of 62. Two of four predictions about this tally were met. A benchmark reports that language models predict the outcomes of real experiments 14 to 26 percent of the time, that human experts manage about 20, and that only the experts can tell their good guesses from their bad ones [Sehwag et al. ’26]. A second and a third look on 29 December 2026, each run once and unchecked: 18 of the 21 cards can be traced to verdicts printed by the scripts and all 18 agree; resampling whole ideas puts the share met between 41.9 and 69.5 percent, which includes a coin. The 29 predictions that have carried a probability since idea 78 were met 75.9 percent of the time against a mean stated 63.4 percent, and those given 60 percent or more were met less often than those given less (16 of 23 against 6 of 6), though five of those six belong to one idea; the safe reading is that the probabilities sorted nothing. Six of the eight predictions about these two looks were met. A fourth look set the stated probabilities against the running hit rate of all earlier verdicts, a rule needing no judgment: 0.201 against 0.207, a difference of 0.006.
 
 `15 of 20 · below the bar · one unchecked first look · claims I79-C, I79-N, I79-E · chapter idea-079.html`
 
@@ -1345,6 +1345,8 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 79: 28 of 37 is 75.7 percent
 - [PASS] Idea 79: 0.221 less 0.201 is 0.020
 - [PASS] Idea 79: 16 and 6 make 22; 23 and 6 make 29
+- [PASS] Idea 79: 49 of 83 is 59.0 percent
+- [PASS] Idea 79: 0.207 less 0.201 is 0.006
 - [PASS] Idea 80 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
 - [PASS] Idea 80: 18 pages less 14 pages is 4 pages
 - [PASS] Idea 80: 46 pages less 32 pages is 14 pages
@@ -1362,7 +1364,7 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 81: 12.01 percent over 5.61 percent is 2.14 times
 - [PASS] Idea 81: 15.89 less 12.83, over 15.89 less 6.45, is 0.32
 
-**TOTAL: 297 checks · 297 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 299 checks · 299 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 ## References
 

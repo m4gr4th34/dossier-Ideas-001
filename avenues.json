@@ -2618,6 +2618,18 @@
     "hi": 0.759
    },
    {
+    "label": "Idea 79: 49 of 83 is 59.0 percent",
+    "expr": "49 / 83",
+    "lo": 0.59,
+    "hi": 0.591
+   },
+   {
+    "label": "Idea 79: 0.207 less 0.201 is 0.006",
+    "expr": "0.207 - 0.201",
+    "lo": 0.0059,
+    "hi": 0.0061
+   },
+   {
     "label": "Idea 80 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
     "expr": "3 + 2 + 5 + 5",
     "lo": 15,

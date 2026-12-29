@@ -10,7 +10,7 @@
   "solo": 5
  },
  "thesis": "The bet, tested once: a drafter that writes down what it expects before each first look, and expects to be right, should be right most of the time. A tally run once by the AI drafter on this dossier's own cards finds 44 of 78 written-first predictions met, 56.4 percent, across 21 first looks. Two of four predictions about the tally were met; the drafter expected fewer than half. We conjecture that a hit rate this close to a coin means the drafter's confidence carries little information, and that asking it for a probability with each prediction, then scoring those, is the cheapest way to make an AI research drafter more useful.",
- "summary": "A tally run once by the AI drafter over the 23 cards in this repository before idea 78 was added [[owncards2026]] finds that 21 first looks carried 78 predictions written down first, and 44 were met: 56.4 percent. Five ideas met every prediction and three met none. Ideas the drafter scored 15 or more met 41 of 70; the two scored below met 3 of 8. The four daily-engine ideas met 8 of 16, the sprint ideas 36 of 62. Two of four predictions about this tally were met. A benchmark reports that language models predict the outcomes of real experiments 14 to 26 percent of the time, that human experts manage about 20, and that only the experts can tell their good guesses from their bad ones [[outcomeguess2026]]. A second and a third look on 29 December 2026, each run once and unchecked: 18 of the 21 cards can be traced to verdicts printed by the scripts and all 18 agree; resampling whole ideas puts the share met between 41.9 and 69.5 percent, which includes a coin. The 29 predictions that have carried a probability since idea 78 were met 75.9 percent of the time against a mean stated 63.4 percent, and those given 60 percent or more were met less often than those given less (16 of 23 against 6 of 6), though five of those six belong to one idea; the safe reading is that the probabilities sorted nothing. Six of the eight predictions about these two looks were met.",
+ "summary": "A tally run once by the AI drafter over the 23 cards in this repository before idea 78 was added [[owncards2026]] finds that 21 first looks carried 78 predictions written down first, and 44 were met: 56.4 percent. Five ideas met every prediction and three met none. Ideas the drafter scored 15 or more met 41 of 70; the two scored below met 3 of 8. The four daily-engine ideas met 8 of 16, the sprint ideas 36 of 62. Two of four predictions about this tally were met. A benchmark reports that language models predict the outcomes of real experiments 14 to 26 percent of the time, that human experts manage about 20, and that only the experts can tell their good guesses from their bad ones [[outcomeguess2026]]. A second and a third look on 29 December 2026, each run once and unchecked: 18 of the 21 cards can be traced to verdicts printed by the scripts and all 18 agree; resampling whole ideas puts the share met between 41.9 and 69.5 percent, which includes a coin. The 29 predictions that have carried a probability since idea 78 were met 75.9 percent of the time against a mean stated 63.4 percent, and those given 60 percent or more were met less often than those given less (16 of 23 against 6 of 6), though five of those six belong to one idea; the safe reading is that the probabilities sorted nothing. Six of the eight predictions about these two looks were met. A fourth look set the stated probabilities against the running hit rate of all earlier verdicts, a rule needing no judgment: 0.201 against 0.207, a difference of 0.006.",
  "pitch": [
   "This dossier has one habit worth keeping: before each first look, the drafter writes down what it expects and what would count as a pass.",
   "Nobody had added those up. The drafter did, from the cards in the repository [[owncards2026]].",
@@ -30,6 +30,7 @@
   "The first scoring the idea asked for, earlier than planned and on fewer predictions. Since idea 78 the drafter has written a probability beside each prediction: 29 so far, in 8 looks, 22 met (75.9 percent) against a mean stated 63.4 percent. Brier score, lower is better: 0.201 for the stated probabilities, 0.221 for always saying 56.4 percent, 0.250 for always saying 50, and 0.183 for always saying the group's own hit rate. So the drafter was too cautious, and its probabilities sorted nothing: a single number would have done better.",
   "Third look, the same day, one run, four predictions written first: what survives when whole looks or whole ideas are resampled, since predictions come in clusters. Met (70 percent): the gain over always saying 56.4 percent, 0.020, has an interval from -0.048 to +0.007 and cannot be told from nothing. Not met (60 percent): the backwards ordering has an interval of -47.8 to -13.6 points and does not include zero; the lower group is six predictions, all met. Met (55 percent): it stays backwards whichever look is left out. Met (65 percent): for the first tally the interval is 41.9 to 69.5 percent.",
   "Noticed after the third look, by reading the same outputs; not a prediction. Five of the six predictions given less than 60 percent belong to the three looks of idea 81, which met 11 of 12, and the sixth to idea 80. Four of the seven misses belong to idea 78, where no prediction was given less than 60. The third look resampled whole looks, but three looks of one idea are not independent. Inside ideas 80 and 81, where both groups exist, the count is 6 of 6 against 7 of 10. So the backwards ordering may be one idea that went well, and the safe reading is narrower: the stated probabilities sorted nothing.",
+  "Fourth look, the same day, one run, two predictions written first: the fair rival to the drafter's probabilities is a rule that needs no judgment, saying before each look the share of all earlier verdicts that were met (59.0 percent before the first of these looks, 62.0 before the last). Not met (50 percent): that rule scores better. Met (65 percent): the two scores are within 0.010 of each other. Brier score 0.201 for the stated probabilities and 0.207 for the running hit rate. The drafter's probabilities were worth about as much as a running average.",
   "Counting every verdict printed in every output up to idea 81: 71 of 112 met, 63.4 percent; for ideas 78 to 81 alone, 28 of 37, 75.7 percent. The hit rate rose when probabilities came in. The drafter may have learned, or may be writing easier predictions; this count cannot tell which."
  ],
  "why_punch": "The ledger was already there. Adding it up cost nothing and says the drafter does not know when it is right.",
@@ -130,6 +131,18 @@
    "expr": "(16 + 6) / (23 + 6)",
    "lo": 0.758,
    "hi": 0.759
+  },
+  {
+   "label": "Idea 79: 49 of 83 is 59.0 percent",
+   "expr": "49 / 83",
+   "lo": 0.59,
+   "hi": 0.591
+  },
+  {
+   "label": "Idea 79: 0.207 less 0.201 is 0.006",
+   "expr": "0.207 - 0.201",
+   "lo": 0.0059,
+   "hi": 0.0061
   }
  ],
  "card_cites": [
@@ -240,6 +253,13 @@
    "OPEN-UNVERIFIED"
   ],
   [
+   "I79-D5",
+   "Fourth look, one run: Brier score over the 29 predictions carrying a probability, 0.201 for the stated probabilities and 0.207 for the running hit rate of all earlier printed verdicts (49 of 83, 59.0 percent, before the first of these looks; 62.0 percent before the last); difference 0.006 (one of two predictions met)",
+   "EST",
+   "computed once by the AI drafter's script; printed output in ideas/first-looks; not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
    "I79-X1",
    "Assumptions: each card's count of predictions written and met is right; predictions are counted equally whatever their difficulty; a prediction met is a prediction that was worth making",
    "EST",
@@ -248,7 +268,7 @@
   ],
   [
    "I79-N1",
-   "Sums only: 44 / 78 is 0.564; 41 / 70 is 0.586; 3 / 8 is 0.375; 36 / 62 is 0.581; 22 / 29 is 0.759; 16 / 23 is 0.696; 71 / 112 is 0.634; 28 / 37 is 0.757; 0.221 - 0.201 is 0.020",
+   "Sums only: 44 / 78 is 0.564; 41 / 70 is 0.586; 3 / 8 is 0.375; 36 / 62 is 0.581; 22 / 29 is 0.759; 16 / 23 is 0.696; 71 / 112 is 0.634; 28 / 37 is 0.757; 0.221 - 0.201 is 0.020; 49 / 83 is 0.590; 0.207 - 0.201 is 0.006",
    "NUM",
    "verify_numbers.py (declared in avenues.json)",
    "VERIFIED"

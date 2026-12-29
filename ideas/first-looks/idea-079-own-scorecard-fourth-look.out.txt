@@ -1,0 +1,29 @@
+Idea 79 fourth look: do the stated probabilities beat a rule that needs no judgment, the running hit rate?
+
+Written on 29 December 2026 AFTER the second and third looks and BEFORE this score was computed. The second look compared
+the stated probabilities with two fixed numbers: 56.4 percent (known beforehand, but stale) and the group's own hit rate
+(known only in hindsight). The fair rival is in between: before each look, say for every prediction the share of all
+earlier printed verdicts that were MET. The drafter's rough guess, made in its head before writing this, was that the
+two scores would be about equal, near 0.20. One run. Everything printed is reported.
+
+Order of the looks that carry probabilities, as they were run (28 and 29 December): idea 78 second look, by month,
+length, distinct; idea 80; idea 81 first, second and third looks. Verdicts counted as earlier: every verdict printed by
+ideas below 78, by idea 78's first look and by idea 79's first look, then each look above as it finishes.
+
+Predictions, each with the drafter's probability, and pass marks:
+  R1 (50 percent)  The running hit rate has a lower (better) Brier score than the stated probabilities.
+  R2 (65 percent)  The two Brier scores differ by less than 0.010.
+
+earlier verdicts before the first of these looks: 49 of 83 MET, 59.0 percent
+idea-078-solo-author-second-look           running hit rate said 59.0 percent; predictions 4, met 3
+idea-078-solo-author-by-month              running hit rate said 59.8 percent; predictions 3, met 2
+idea-078-solo-author-length                running hit rate said 60.0 percent; predictions 3, met 1
+idea-078-solo-author-distinct              running hit rate said 59.1 percent; predictions 3, met 3
+idea-080-longer-papers                     running hit rate said 60.4 percent; predictions 4, met 2
+idea-081-abstract-ceiling                  running hit rate said 60.0 percent; predictions 4, met 3
+idea-081-abstract-ceiling-second-look      running hit rate said 60.6 percent; predictions 4, met 4
+idea-081-abstract-ceiling-third-look       running hit rate said 62.0 percent; predictions 4, met 4
+predictions scored: 29. Brier score: stated probabilities 0.201; running hit rate 0.207; difference (stated minus running) -0.006
+R1 running hit rate scores better than the stated probabilities: NOT MET
+R2 the two scores differ by less than 0.010: MET
+done
