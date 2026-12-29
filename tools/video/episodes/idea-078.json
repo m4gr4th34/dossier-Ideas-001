@@ -1,1 +1,552 @@
-[{"id": "s1", "label": "WHY CARE", "look": "particles", "theme": "amber", "viz": {"kind": "crowd", "new": [0, 0.11], "at": [0.35, 0.95], "enter": "swirl"}, "parts": [["For a hundred years, science papers kept gaining authors. The lone author was fading out.", 0], ["If AI can now do the work of a co-author, that should turn. So I counted.", 1]], "screen": [{"t": "title", "text": "Is the lone author coming back?", "st": 0, "size": 70}, {"t": "bar", "text": "Quantum physics papers, eight Octobers.", "st": 1, "col": "teal", "size": 46}]}, {"id": "s2", "label": "THE COUNT", "layout": "hero", "viz": {"kind": "skyline", "vals": [14.3, 15.18, 12.7, 12.14, 10.22, 10.85, 11.29, 15.83], "grow": [0, 1], "at": [0.05, 0.6], "hi": 7, "enter": "rain"}, "parts": [["I took every quantum physics paper posted in October, for eight years. Nearly ten thousand papers.", 0], ["Two years ago, one paper in nine had a single author.", 1], ["This October, one in six.", 2]], "screen": [{"t": "title", "text": "From 1 in 9 to 1 in 6", "st": 1, "size": 72}, {"t": "bar", "text": "October 2024: 10.85%", "st": 1, "col": "teal", "size": 46}, {"t": "bar", "text": "October 2026: 15.83%", "st": 2, "col": "coral", "size": 46}]}, {"id": "s3", "label": "THE GUESS", "layout": "right", "viz": {"kind": "crowd", "new": [0.11, 0.16], "at": [0.1, 0.5], "yaw": 0.5}, "parts": [["I wrote my guess down first: a rise of at least one point. It rose by five.", 0], ["Three hundred and fifty-six solo papers in one month. Two and a half times as many as two years ago.", 1]], "screen": [{"t": "title", "text": "356 solo papers in one month", "st": 1, "size": 68}, {"t": "bar", "text": "Guess: up 1 point. Count: up 5.", "st": 0, "col": "teal", "size": 46}]}, {"id": "s4", "label": "THE CATCH", "viz": {"kind": "skyline", "vals": [762, 817, 890, 964, 1076, 1300, 1595, 2249], "hi": 7, "scan": true, "warm_from": 6, "zoom": [1.0, 1.1]}, "parts": [["The catch: I only counted names. I can't say AI did this, and the field itself grew by more than two thirds in two years.", 0], ["Others have already measured the same turn across science. One run, with the guesses written first.", 1], ["Next: find out who these solo authors are. Old hands working alone, or newcomers?", 2]], "screen": [{"t": "title", "text": "Names counted, not causes", "st": 0, "size": 72}, {"t": "bar", "text": "Next: who are the solo authors?", "st": 2, "col": "teal", "size": 46}, {"t": "src", "text": "IDEA 78  ·  ONE RUN, GUESSES WRITTEN FIRST  ·  ARXIV AUTHOR LISTS, QUANT-PH, OCTOBERS 2019 TO 2026", "st": 1}]}]
+[
+ {
+  "id": "s1",
+  "label": "WHY CARE",
+  "look": "particles",
+  "theme": "amber",
+  "series": "IDEA LOG  ·  IDEA 78",
+  "thumb_at": 0.9,
+  "viz": {
+   "kind": "bylines",
+   "c": [
+    1400,
+    540
+   ],
+   "R": 360,
+   "left_at": [
+    0.25,
+    0.8
+   ],
+   "trace": 0.9
+  },
+  "parts": [
+   [
+    "For decades, science papers kept gaining authors. The lone author was fading out.",
+    0
+   ],
+   [
+    "In quantum physics, that has turned. This November, almost one paper in five carried a single name.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Almost one paper in five, one name",
+    "st": 0,
+    "size": 66
+   },
+   {
+    "t": "bar",
+    "text": "Quantum physics on arXiv, November 2026.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "label": "THE BET",
+  "layout": "right",
+  "viz": {
+   "kind": "seats",
+   "c": [
+    520,
+    580
+   ],
+   "R": 360
+  },
+  "parts": [
+   [
+    "The bet: if AI can now do the work of a co-author, more papers should carry one name.",
+    0
+   ],
+   [
+    "I wrote four predictions down first. Then I counted every quantum physics paper posted to arXiv in eight Octobers. Nearly ten thousand papers.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "If AI can be the co-author",
+    "st": 0,
+    "size": 66
+   },
+   {
+    "t": "bar",
+    "text": "Four predictions, written first.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "9,653 papers counted.",
+    "st": 1,
+    "col": "white",
+    "size": 44
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "label": "THE COUNT",
+  "layout": "hero",
+  "viz": {
+   "kind": "lanterns",
+   "c": [
+    960,
+    600
+   ],
+   "R": 310,
+   "grow_at": [
+    0.05,
+    0.62
+   ]
+  },
+  "parts": [
+   [
+    "From 2019, the share of single-author papers slid from fourteen percent to ten.",
+    0
+   ],
+   [
+    "Then, this October: fifteen point eight. Three hundred and fifty-six papers in one month. All four predictions held.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Down for years. Then 15.8%.",
+    "st": 0,
+    "size": 70,
+    "reveal": "words"
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "label": "THE CHECK THAT COULD SINK IT",
+  "viz": {
+   "kind": "halls",
+   "c": [
+    1370,
+    540
+   ],
+   "R": 400,
+   "yr": [
+    0,
+    0
+   ]
+  },
+  "parts": [
+   [
+    "But that list has visitors in it: papers whose home is another field, cross-listed into quantum physics. One author is a little more common among them.",
+    0
+   ],
+   [
+    "If the rise was theirs, my headline was wrong. So I wrote one more check down, and ran it.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Was it the visitors?",
+    "st": 0,
+    "size": 72
+   },
+   {
+    "t": "bar",
+    "text": "One listed paper in four is a visitor.",
+    "st": 0,
+    "col": "teal",
+    "size": 42
+   },
+   {
+    "t": "bar",
+    "text": "A second look, written first.",
+    "st": 1,
+    "col": "white",
+    "size": 44
+   }
+  ]
+ },
+ {
+  "id": "s5",
+  "label": "THE RESULT",
+  "viz": {
+   "kind": "halls",
+   "c": [
+    1370,
+    540
+   ],
+   "R": 400,
+   "yr": [
+    0,
+    1
+   ],
+   "yr_at": [
+    0.08,
+    0.4
+   ]
+  },
+  "parts": [
+   [
+    "It was not the visitors. Among papers whose home is quantum physics, the share went from ten point four percent to fifteen point eight.",
+    0
+   ],
+   [
+    "The visitors rose less. I had guessed they would rise more. I was wrong about that, and the headline stands.",
+    1
+   ],
+   [
+    "The whole field swelled. Team papers grew by seventy percent in two years. Solo papers nearly tripled.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "It was not the visitors",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "bar",
+    "text": "Home papers: 10.4% to 15.8%.",
+    "st": 0,
+    "col": "coral",
+    "size": 46
+   },
+   {
+    "t": "bar",
+    "text": "Team papers +71%. Solo papers x 2.8.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   }
+  ]
+ },
+ {
+  "id": "s6",
+  "label": "WHEN IT TURNED",
+  "layout": "hero",
+  "viz": {
+   "kind": "months",
+   "c": [
+    960,
+    610
+   ],
+   "R": 330,
+   "vals": [
+    10.46,
+    11.43,
+    11.51,
+    9.42,
+    10.06,
+    9.1,
+    9.96,
+    11.73,
+    9.61,
+    10.37,
+    8.99,
+    10.44,
+    13.54,
+    9.94,
+    9.08,
+    9.99,
+    10.12,
+    11.2,
+    11.1,
+    11.48,
+    12.21,
+    10.73,
+    11.73,
+    13.41,
+    13.92,
+    13.52,
+    12.77,
+    15.59,
+    15.88,
+    14.46,
+    14.61,
+    18.51,
+    15.64,
+    15.76,
+    18.67
+   ],
+   "turn": 23,
+   "turn_label": "DECEMBER 2025",
+   "y0": 2024,
+   "grow_at": [
+    0.12,
+    0.62
+   ]
+  },
+  "parts": [
+   [
+    "So when did it turn? I counted month by month, from January 2024. Nearly fifty thousand papers.",
+    0
+   ],
+   [
+    "Through 2024 the share never passes twelve percent. From December 2025 on, every single month is higher than that.",
+    1
+   ],
+   [
+    "It is the same winter in which another study dates a break in arXiv submissions outside computer science.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "From December 2025, it stays up",
+    "st": 1,
+    "size": 68,
+    "reveal": "words"
+   }
+  ]
+ },
+ {
+  "id": "s7",
+  "label": "TWO MORE WAYS TO SINK IT",
+  "viz": {
+   "kind": "names",
+   "c": [
+    1440,
+    540
+   ],
+   "R": 340,
+   "names": 259,
+   "doubles": 15,
+   "triples": 1,
+   "head": "OCTOBER 2026: 276 SOLO PAPERS, 259 DIFFERENT NAMES",
+   "foot": "IN CORAL: THE 16 NAMES WITH MORE THAN ONE PAPER"
+  },
+  "parts": [
+   [
+    "Two more ways this could be less than it looks. A few people posting a lot?",
+    0
+   ],
+   [
+    "No. The two hundred and seventy-six solo papers of October came from two hundred and fifty-nine different names.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "A few people posting a lot?",
+    "st": 0,
+    "size": 66
+   },
+   {
+    "t": "bar",
+    "text": "No: 259 names behind 276 papers.",
+    "st": 1,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Most by any one name: 3.",
+    "st": 1,
+    "col": "white",
+    "size": 42
+   }
+  ]
+ },
+ {
+  "id": "s8",
+  "label": "NOT SHORT NOTES",
+  "layout": "right",
+  "viz": {
+   "kind": "reams",
+   "c": [
+    520,
+    560
+   ],
+   "R": 340,
+   "pages": [
+    15,
+    21,
+    18
+   ],
+   "names": [
+    "SOLO, OCT 2024",
+    "SOLO, OCT 2026",
+    "TEAMS, OCT 2026"
+   ]
+  },
+  "parts": [
+   [
+    "Short notes, then? I checked the page counts that authors give.",
+    0
+   ],
+   [
+    "The typical solo paper went from fifteen pages to twenty-one. Longer than the typical team paper.",
+    1
+   ],
+   [
+    "I had guessed the opposite.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Short notes, then? No: longer",
+    "st": 0,
+    "size": 68
+   },
+   {
+    "t": "bar",
+    "text": "Median solo paper: 15 pages, then 21.",
+    "st": 1,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Six in ten papers state a page count.",
+    "st": 1,
+    "col": "white",
+    "size": 40
+   }
+  ]
+ },
+ {
+  "id": "s9",
+  "label": "OTHERS SEE IT TOO",
+  "viz": {
+   "kind": "fountains",
+   "c": [
+    1350,
+    560
+   ],
+   "R": 330,
+   "on_at": [
+    0.34,
+    0.66
+   ],
+   "intro": 0.31
+  },
+  "parts": [
+   [
+    "Others see the same turn. Across all of arXiv, one study puts single-author papers at seventeen percent this summer, up from eleven a year before.",
+    0
+   ],
+   [
+    "Another finds solo papers up about seventy percent in mathematics, and no rise in experimental particle physics, where you still need a team.",
+    1
+   ],
+   [
+    "A third, across three hundred million works, reports it is not newcomers. It is people who used to co-author.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Not just quantum physics",
+    "st": 0,
+    "size": 68
+   },
+   {
+    "t": "bar",
+    "text": "All of arXiv: 11% to 17% in a year.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Not newcomers: people who used to co-author.",
+    "st": 2,
+    "col": "white",
+    "size": 40
+   },
+   {
+    "t": "src",
+    "text": "ARXIV 2611.30189, 2610.34449, 2607.10780  ·  PREPRINTS, ABSTRACTS READ",
+    "st": 0
+   }
+  ]
+ },
+ {
+  "id": "s10",
+  "label": "THE CATCH",
+  "layout": "right",
+  "viz": {
+   "kind": "bylines",
+   "c": [
+    520,
+    540
+   ],
+   "R": 340,
+   "left": [
+    1,
+    1
+   ],
+   "ghost": [
+    0,
+    1
+   ],
+   "ghost_at": [
+    0.15,
+    0.45
+   ]
+  },
+  "parts": [
+   [
+    "The catch: I counted names. One name on a paper is not always one worker, and a count cannot show a cause. That AI did this is still a conjecture.",
+    0
+   ],
+   [
+    "Four of my thirteen new guesses failed. All of them are in the write-up.",
+    1
+   ],
+   [
+    "Next: who are these solo authors?",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Names counted, not causes",
+    "st": 0,
+    "size": 68
+   },
+   {
+    "t": "bar",
+    "text": "That AI did it: still a conjecture.",
+    "st": 0,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "9 of 13 new guesses held.",
+    "st": 1,
+    "col": "white",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Next: who are the solo authors?",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "IDEA 78  ·  ARXIV AUTHOR LISTS, QUANT-PH  ·  ONE RUN EACH, GUESSES WRITTEN FIRST",
+    "st": 0
+   }
+  ]
+ }
+]

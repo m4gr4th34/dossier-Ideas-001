@@ -197,6 +197,26 @@ claim was tightened to what the study counted (about half of messages are asking
      it. Working order from now on: research first; drafts on the free voice as a timing track; judge in writing; go back
      to the research; one final take in the paid voice when the script has stopped changing; upload last.
 
+104. 29 Dec: idea 78 remade under the one-hour rule, research first. Before any picture: the first look's code was re-read,
+     three preprints were read as abstracts (they had been excerpts), and a second look in four parts was written down
+     and run once each (home category, month by month, stated length, different author names): 9 of 13 predictions met.
+     The video is about those checks. Drafts ran on the free voice as a timing track (three drafts, no cost); the paid
+     voice was used when the script stopped changing (three takes: one had a scene 13 percent low in pitch and was
+     redone; one more after part D was added). About $0.20.
+105. 29 Dec: eight new picture kinds made for it: `bylines` (a paper's front page whose author chips go out until one is
+     left; `trace` keeps the others as outlines, `ghost` asks who else helped), `seats` (a team of five becomes one
+     person and the tools), `lanterns` (eight Octobers on a thread at the height of their share), `halls` (one dot for
+     four papers: home papers and cross-listed visitors, single-author papers in coral; only counted values are ever
+     shown as labels), `months` (35 months with the first year's highest month as a line and the lasting rise in coral),
+     `names` (one light per different author name, repeat names in coral), `reams` (piles of sheets, one per page of the
+     median paper) and `fountains` (jets for the reported rise by field, after two columns for the whole archive).
+
+106. 29 Dec: `make_ep.sh` no longer falls back to the first renderer by itself, and refuses to start while another build
+     is running. Two builds of idea 78 had been started at once by mistake; they wrote over each other, the second
+     renderer failed, and the fallback quietly produced a square file in the old look, with an on-frame line the author
+     has ruled out. It was caught because frames of the finished file are always looked at before an upload, and it was
+     not uploaded. Rule: one build at a time; a failed build stops.
+
 Known rough edges: the worlds are stylised (boards, crowds, sheets and the lattice are not maps of real data except where 41 says
 so). The ledger episode's two columns stand partly off the frame. The three chess-engine episodes share one board. A 90-second
 episode is about 15 MB; the connector that uploads to YouTube takes 100 MB at most. Motion and sound are judged only on sampled

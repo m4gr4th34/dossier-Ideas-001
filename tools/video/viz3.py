@@ -477,6 +477,108 @@ class Viz:
         P[fr, 0] = np.where(side == 0, x0 + (x1 - x0) * f, np.where(side == 1, x1, np.where(side == 2, x1 - (x1 - x0) * f, x0))); P[fr, 1] = np.where(side == 0, y1, np.where(side == 1, y1 - (y1 - y0_) * f, np.where(side == 2, y0_, y0_ + (y1 - y0_) * f))); P[fr, 2] = 0; C[fr] = s.BLUE * 0.6; S[fr] = 0.9
         s.lab += [(-0.55, 0.86, 0.0, 'THE AUTHORS', s.WARM, 1.0), (0.4, 0.86, 0.0, 'AN AI SYSTEM', TEAL, 1.0), (0.42, -0.95, 0.0, 'SIGNED: THE AUTHORS', s.WARM, sign)]
         return P, C, S, 0.1 * math.sin(0.25 * t), 0.04
+    def k_bylines(s, cfg, u, tau, t):
+        """A paper's front page: a title, a row of six author chips, lines of text. The chips go out one by one ('left' runs 6 to 1) until one name is left, glowing. 'ghost' brings the others back as faint outlines: helpers a byline does not show."""
+        n, r, g, P, C, S = s.base(); left = s.kv(cfg, 'left', u, [6, 1], [0.2, 0.75]); ghost = s.kv(cfg, 'ghost', u, [0, 0], [0.3, 0.7]); GOLD = np.array([1.0, 0.93, 0.7], 'float32')
+        fr = slice(0, 4000); q = r[fr, 0] * 4; sd = np.floor(q); f = q - sd; x0, x1, y0, y1 = -0.72, 0.72, -0.82, 0.8
+        P[fr, 0] = np.where(sd == 0, x0 + (x1 - x0) * f, np.where(sd == 1, x1, np.where(sd == 2, x1 - (x1 - x0) * f, x0))); P[fr, 1] = np.where(sd == 0, y1, np.where(sd == 1, y1 - (y1 - y0) * f, np.where(sd == 2, y0, y0 + (y1 - y0) * f))); C[fr] = s.BLUE * 0.8; S[fr] = 0.9
+        ti = slice(4000, 7000); row = (r[ti, 1] < 0.6); P[ti, 0] = np.where(row, -0.58 + r[ti, 0] * 1.16, -0.4 + r[ti, 0] * 0.8); P[ti, 1] = np.where(row, 0.62, 0.5) + g[ti, 1] * 0.012; C[ti] = s.WARM * 1.5; S[ti] = 1.05
+        m = 1700
+        for j in range(6):
+            b = slice(7000 + m * j, 7000 + m * (j + 1)); cx = -0.5 + 0.2 * j; on = float(np.clip(left - j, 0, 1)); edge = r[b, 3] < 0.45; th = r[b, 0] * 6.2832
+            P[b, 0] = cx + np.where(edge, 0.075 * np.cos(th), (r[b, 1] - 0.5) * 0.13); P[b, 1] = 0.26 + np.where(edge, 0.04 * np.sin(th), (r[b, 2] - 0.5) * 0.05)
+            solo = 1.0 if j == 0 else 0.0; glow = solo * float(np.clip((2.2 - left) / 1.0, 0, 1)); C[b] = (s.WARM * 1.3 * (1 - glow) + GOLD * 3.0 * glow) * on + (s.BLUE[None, :] * 0.9 * max(ghost, cfg.get('trace', 0.0)) * (1 - on)) * edge[:, None]; S[b] = 1.0 + 0.2 * glow
+        o = 7000 + 6 * m; bd = slice(o, n); ln = np.floor(r[bd, 1] * 9); P[bd, 0] = -0.58 + r[bd, 0] * (1.16 - 0.3 * (ln % 3 == 2)); P[bd, 1] = 0.02 - 0.085 * ln + 0.012 * np.sin(r[bd, 0] * 50 + ln); C[bd] = s.BLUE * 0.55; S[bd] = 0.9
+        s.lab += [(-0.5, 0.38, 0.0, 'ONE NAME', GOLD, float(np.clip((2.0 - left) / 0.8, 0, 1)) * (1 - ghost)), (0.2, 0.38, 0.0, 'WHO ELSE HELPED?', s.BLUE * 1.4, ghost)]
+        return P, C, S, 0.1 * math.sin(0.25 * t) + 0.08, 0.05
+    def k_seats(s, cfg, u, tau, t):
+        """A small team of five figures in a row. Four of them fade ('swap') while a bright orb, the tools, grows beside the one who stays."""
+        n, r, g, P, C, S = s.base(); swap = s.kv(cfg, 'swap', u, [0, 1], [0.25, 0.6]); m = 3000
+        for j in range(5):
+            b = slice(m * j, m * (j + 1)); s.fig(P, b, -0.8 + 0.4 * j, -0.6, 0.0, 0.9); stay = j == 0; C[b] = (s.WARM * 1.7) if stay else s.BLUE * (1.5 * (1 - swap)); S[b] = 1.0
+            if not stay: P[b, 1] += 0.5 * swap * r[b, 0]; P[b, 0] += (-(0.4 * j) + 0.42) * swap * r[b, 1] * 0.6
+        b = slice(5 * m, 5 * m + 6000); pul = 1 + 0.1 * math.sin(2.2 * t); P[b] = s.gn[b] * (0.03 + 0.13 * swap) * pul * r[b, 0:1] ** 0.33 + np.array([-0.4, -0.05, 0.1], 'float32'); C[b] = s.acc * (0.3 + 2.8 * swap); S[b] = 1.15
+        fl = slice(5 * m + 6000, n); P[fl, 0] = r[fl, 0] * 2.2 - 1.1; P[fl, 2] = r[fl, 1] * 0.8 - 0.4; P[fl, 1] = -0.5; C[fl] = s.acc * 0.12; S[fl] = 0.8
+        s.lab += [(0.0, 0.5, 0.0, 'A SMALL TEAM', s.BLUE * 1.4, 1 - swap), (-0.5, 0.5, 0.0, 'ONE PERSON, AND THE TOOLS', s.acc * 1.3, swap)]
+        return P, C, S, 0.12 * math.sin(0.25 * t) + 0.1, 0.12
+    def k_lanterns(s, cfg, u, tau, t):
+        """Eight Octobers as lanterns on a thread, each hung at the height of that year's share of single-author papers. They light left to right ('grow'). The last one flares. 'mark' picks out the last two: the jump of one year."""
+        n, r, g, P, C, S = s.base(); grow = s.kv(cfg, 'grow', u, [0, 8], [0.05, 0.7]); mark = s.kv(cfg, 'mark', u, [0, 0], [0.5, 0.8]); V = cfg.get('vals', [14.30, 15.18, 12.70, 12.14, 10.22, 10.85, 11.29, 15.83]); m = 1500
+        X = [-1.0 + 0.285 * i for i in range(8)]; Y = [(v - 9.0) / 9.0 * 1.25 - 0.55 for v in V]; base = -0.72
+        for i in range(8):
+            a = float(np.clip(grow - i, 0, 1)); last = i == 7; pick = 1.0 if i >= 6 else 1.0 - 0.6 * mark; b = slice(m * i, m * (i + 1)); rad = 0.055 * (1 + (0.5 + 0.12 * math.sin(3 * t)) * last)
+            P[b] = s.gn[b] * rad * r[b, 0:1] ** 0.33; P[b, 0] += X[i]; P[b, 1] += base + (Y[i] - base) * (1 - (1 - a) ** 3); C[b] = (s.CORAL * 2.6 if last else s.acc * 2.0) * a * pick; S[b] = 1.15
+            d = slice(12000 + 400 * i, 12000 + 400 * (i + 1)); P[d, 0] = X[i] + g[d, 0] * 0.003; P[d, 1] = base + (Y[i] - base) * r[d, 0] * a; C[d] = s.BLUE * (0.5 * a * pick); S[d] = 0.85
+            s.lab += [(X[i], base - 0.1, 0.0, str(2019 + i), s.BLUE * 1.4, a * pick), (X[i], Y[i] + 0.15 + 0.05 * last, 0.0, '%.1f%%' % V[i], s.CORAL if last else s.WARM, a * pick)]
+            if i < 7:
+                e = slice(15200 + 900 * i, 15200 + 900 * (i + 1)); f = r[e, 0]; a2 = float(np.clip(grow - i - 1, 0, 1)); P[e, 0] = X[i] + (X[i + 1] - X[i]) * f; P[e, 1] = Y[i] + (Y[i + 1] - Y[i]) * f + g[e, 1] * 0.004; C[e] = s.WARM[None, :] * (0.9 * a2 * (f < a2 + 0.001) * (1.0 if i >= 6 else 1.0 - 0.6 * mark))[:, None]; S[e] = 0.9
+        bl = slice(21500, 24500); P[bl, 0] = -1.1 + r[bl, 0] * 2.2; P[bl, 1] = base + g[bl, 1] * 0.003; C[bl] = s.BLUE * 0.6; S[bl] = 0.85
+        rest = slice(24500, n); P[rest, 0] = r[rest, 0] * 2.6 - 1.3; P[rest, 1] = r[rest, 1] * 1.6 - 0.8; P[rest, 2] = r[rest, 2] - 0.5; C[rest] = s.acc * 0.05; S[rest] = 0.8
+        if cfg.get('note'): s.lab.append((X[6] + 0.14, Y[7] + 0.34, 0.0, cfg['note'], s.CORAL, mark))
+        return P, C, S, 0.05 * math.sin(0.3 * t), 0.0
+    def k_halls(s, cfg, u, tau, t):
+        """Two fields of dots, one dot for every four papers: papers whose home is quantum physics (left) and visitors cross-listed from other fields (right). Single-author papers glow coral, gathered at the foot of each field. 'yr' moves both from October 2024 (0) to October 2026 (1): more dots, and a taller coral band."""
+        n, r, g, P, C, S = s.base(); yr = s.kv(cfg, 'yr', u, [0, 1], [0.15, 0.6]); per = 46; k = np.minimum(np.arange(n) // per, 562); HN, VN = 438, 125
+        home = k < HN; j = np.where(home, k, k - HN); cols = np.where(home, 22, 10); cx = j % cols; cy = j // cols; x0 = np.where(home, -1.05, 0.42); xx = x0 + cx * 0.055; yy = -0.62 + cy * 0.055
+        cnt = np.where(home, 241 + (438 - 241) * yr, 84 + (125 - 84) * yr); solo = np.where(home, 25 + (69 - 25) * yr, 10 + (20 - 10) * yr); vis = np.clip(cnt - j, 0, 1) * (np.arange(n) < 563 * per); isolo = np.clip(solo - j, 0, 1)
+        P[:, 0] = xx + s.gn[:, 0] * 0.012; P[:, 1] = yy + s.gn[:, 1] * 0.012; P[:, 2] = s.gn[:, 2] * 0.006
+        basec = np.where(home[:, None], s.WARM[None, :] * 0.9, s.BLUE[None, :] * 1.1); C[:] = (basec * (1 - isolo)[:, None] + s.CORAL[None, :] * 2.6 * isolo[:, None]) * vis[:, None]; S[:] = 1.0
+        late = yr >= 0.5; hs = 15.76 if late else 10.37; vs = 16.06 if late else 12.20; yrtxt = 'OCTOBER 2026' if late else 'OCTOBER 2024'; fade = float(min(1.0, abs(yr - 0.5) / 0.25)); S[:] = 1.0 + 0.3 * isolo
+        s.lab += [(-0.47, 0.62, 0.0, 'HOME: QUANTUM PHYSICS', s.WARM, 1.0), (0.69, 0.62, 0.0, 'VISITORS', s.BLUE * 1.4, 1.0), (-0.47, -0.76, 0.0, 'ONE AUTHOR: %.1f%%' % hs, s.CORAL, fade), (0.69, -0.76, 0.0, 'ONE AUTHOR: %.1f%%' % vs, s.CORAL, fade), (0.0, 0.8, 0.0, yrtxt, s.acc * 1.3, fade)]
+        return P, C, S, 0.04 * math.sin(0.3 * t), 0.0
+    def k_fountains(s, cfg, u, tau, t):
+        """Four jets on one line, each as tall as the reported rise of single-author papers in a year: mathematics and condensed matter (about 70 percent, a preprint's figures), quantum physics (this count, more than double), and experimental particle physics (no rise: a flicker). They start one after another ('on' runs 0 to 4)."""
+        n, r, g, P, C, S = s.base(); on = s.kv(cfg, 'on', u, [0, 4], [0.08, 0.6]); X = [-0.9, -0.3, 0.3, 0.9]; Hh = [0.62, 0.62, 0.03, 1.0]; cols = [s.BLUE * 1.6, s.BLUE * 1.6, s.BLUE * 1.2, s.CORAL * 2.2]; names = ['MATHEMATICS', 'CONDENSED MATTER', 'PARTICLE EXPERIMENTS', 'QUANTUM, THIS COUNT']; nums = ['+70%', '+70%', 'NO RISE', '+112%']; m = 6000
+        for j in range(4):
+            b = slice(m * j, m * (j + 1)); a = float(np.clip(on - j, 0, 1)); f = (r[b, 0] + 0.35 * t * (0.5 + r[b, 1])) % 1; h = Hh[j] * a; sp = (r[b, 2] - 0.5) * (0.05 + 0.22 * f * f)
+            P[b, 0] = X[j] + sp; P[b, 1] = -0.6 + h * (1.25 * f - 0.25 * f * f * 2.0) * 1.0 if False else -0.6 + h * np.sin(np.minimum(f * 1.25, 1.0) * np.pi / 2) - 0.25 * h * np.clip(f - 0.8, 0, 1) * 5 * np.abs(sp) * 6; P[b, 2] = (r[b, 3] - 0.5) * 0.1 * f
+            C[b] = cols[j][None, :] * (a * (0.4 + 0.9 * (1 - f)))[:, None]; S[b] = 1.0
+            s.lab += [(X[j], -0.74 - 0.11 * (j % 2), 0.0, names[j], s.WARM, a), (X[j], -0.6 + Hh[j] + 0.1, 0.0, nums[j], s.CORAL if j == 3 else s.BLUE * 1.5, a)]
+        bl = slice(4 * m, 4 * m + 1000); P[bl, 0] = -1.15 + r[bl, 0] * 2.3; P[bl, 1] = -0.62 + g[bl, 1] * 0.003; C[bl] = s.BLUE * 0.6; S[bl] = 0.85
+        it = cfg.get('intro', 0.0); ia = float(np.clip(u / 0.06, 0, 1) * np.clip((it - u) / 0.05, 0, 1)) if it > 0 else 0.0
+        for q, (xq, vq, cq, tq) in enumerate(((-0.35, 11.1, s.BLUE * 1.5, 'SUMMER 2025: 11.1%'), (0.35, 17.0, s.CORAL * 2.2, 'SUMMER 2026: 17.0%'))):
+            cb = slice(4 * m + 1000 + 900 * q, 4 * m + 1000 + 900 * (q + 1)); hq = vq / 17.0 * 0.95 * float(np.clip(u / 0.12, 0, 1)); P[cb, 0] = xq + (r[cb, 0] - 0.5) * 0.22; P[cb, 1] = -0.6 + r[cb, 1] * hq; P[cb, 2] = 0; C[cb] = cq * ia; S[cb] = 1.0; s.lab.append((xq, -0.6 + vq / 17.0 * 0.95 + 0.1, 0.0, tq, cq / float(np.max(cq)) * 1.2, ia))
+        s.lab.append((0.0, 0.62, 0.0, 'ALL OF ARXIV: SHARE OF SINGLE-AUTHOR PAPERS', s.WARM, ia))
+        return P, C, S, 0.05 * math.sin(0.3 * t), 0.02
+    def k_months(s, cfg, u, tau, t):
+        """Month by month: each month a small light at the height of its single-author share ('vals', percent), drawn left to right ('grow'). A faint line marks the highest month of the first year. Months from 'turn' on are coral: the rise that does not come back."""
+        n, r, g, P, C, S = s.base(); V = cfg['vals']; N = len(V); grow = s.kv(cfg, 'grow', u, [0, N], [0.05, 0.75]); turn = cfg.get('turn', N); cap = max(V[:12]); m = 520
+        X = [-1.1 + 2.2 * i / (N - 1) for i in range(N)]; fy = lambda v: (v - 8.0) / 9.0 * 1.25 - 0.6; Y = [fy(v) for v in V]; base = -0.72
+        for i in range(N):
+            a = float(np.clip(grow - i, 0, 1)); hot = i >= turn; b = slice(m * i, m * (i + 1)); P[b] = s.gn[b] * (0.03 if hot else 0.024) * r[b, 0:1] ** 0.33; P[b, 0] += X[i]; P[b, 1] += base + (Y[i] - base) * (1 - (1 - a) ** 3); C[b] = (s.CORAL * 2.6 if hot else s.acc * 1.7) * a; S[b] = 1.1
+            if i < N - 1:
+                e = slice(m * N + 150 * i, m * N + 150 * (i + 1)); f = r[e, 0]; a2 = float(np.clip(grow - i - 1, 0, 1)); P[e, 0] = X[i] + (X[i + 1] - X[i]) * f; P[e, 1] = Y[i] + (Y[i + 1] - Y[i]) * f; C[e] = (s.CORAL if i + 1 >= turn else s.WARM)[None, :] * (0.9 * a2)[None] if False else (s.CORAL if i + 1 >= turn else s.WARM) * (0.9 * a2); S[e] = 0.85
+        o = m * N + 150 * N; cl = slice(o, o + 1500); f = r[cl, 0]; P[cl, 0] = -1.1 + 2.2 * f; P[cl, 1] = fy(cap) + g[cl, 1] * 0.002; C[cl] = s.BLUE[None, :] * (0.9 * (np.sin(f * 120) > 0))[:, None]; S[cl] = 0.85
+        bl = slice(o + 1500, o + 3000); P[bl, 0] = -1.15 + r[bl, 0] * 2.3; P[bl, 1] = base + g[bl, 1] * 0.003; C[bl] = s.BLUE * 0.6; S[bl] = 0.85
+        rest = slice(o + 3000, n); P[rest, 0] = r[rest, 0] * 2.6 - 1.3; P[rest, 1] = r[rest, 1] * 1.6 - 0.8; P[rest, 2] = r[rest, 2] - 0.5; C[rest] = s.acc * 0.05; S[rest] = 0.8
+        for i in range(0, N, 12): s.lab.append((X[i] + 0.06, base - 0.1, 0.0, str(cfg.get('y0', 2024) + i // 12), s.BLUE * 1.4, float(np.clip(grow - i, 0, 1))))
+        s.lab.append((-0.8, fy(cap) + 0.13, 0.0, '%d HIGH: %.1f%%' % (cfg.get('y0', 2024), cap), s.BLUE * 1.5, float(np.clip(grow / 12 - 0.5, 0, 1))))
+        if turn < N: s.lab.append((X[turn] - 0.02, Y[turn] + 0.3, 0.0, cfg.get('turn_label', ''), s.CORAL, float(np.clip(grow - turn, 0, 1))))
+        s.lab.append((X[N - 1] - 0.05, Y[N - 1] + 0.14, 0.0, '%.1f%%' % V[N - 1], s.CORAL, float(np.clip(grow - N + 1, 0, 1))))
+        return P, C, S, 0.04 * math.sin(0.3 * t), 0.0
+    def k_reams(s, cfg, u, tau, t):
+        """Piles of sheets, one sheet a page: the typical length of a paper. The piles rise sheet by sheet ('grow'), each to its own page count ('pages'), with its name under it and its count above."""
+        n, r, g, P, C, S = s.base(); pg = cfg.get('pages', [15, 21, 18]); names = cfg.get('names', ['', '', '']); K = len(pg); grow = s.kv(cfg, 'grow', u, [0, 1], [0.1, 0.6]); cols = [s.WARM * 1.2, s.CORAL * 2.0, s.BLUE * 1.5]; tot = sum(pg); per = (n - 1500) // tot; o = 0
+        X = [(-0.78 + 1.56 * j / max(1, K - 1)) for j in range(K)]; dy = 0.05; base = -0.62; top = max(pg)
+        for j in range(K):
+            for k in range(pg[j]):
+                b = slice(o, o + per); o += per; a = float(np.clip(grow * (top + 3) - k, 0, 1)); q = r[b, 0] * 4; sd = np.floor(q); f = q - sd; hw, hd = 0.22, 0.16; fill = r[b, 3] < 0.35
+                px = np.where(sd == 0, -hw + 2 * hw * f, np.where(sd == 1, hw, np.where(sd == 2, hw - 2 * hw * f, -hw))); pz = np.where(sd == 0, hd, np.where(sd == 1, hd - 2 * hd * f, np.where(sd == 2, -hd, -hd + 2 * hd * f)))
+                px = np.where(fill, (r[b, 1] * 2 - 1) * hw, px); pz = np.where(fill, (r[b, 2] * 2 - 1) * hd, pz)
+                P[b, 0] = X[j] + px; P[b, 2] = pz; P[b, 1] = base + dy * k + (1 - a) * 0.5; C[b] = cols[j % 3][None, :] * (a * np.where(fill, 0.35, 1.0))[:, None]; S[b] = 0.95
+            done = float(np.clip(grow * (top + 3) - pg[j] + 1, 0, 1)); s.lab += [(X[j], base - 0.2, 0.2, names[j], s.WARM, 1.0), (X[j], base + dy * pg[j] + 0.1, 0.0, '%d PAGES' % pg[j], cols[j % 3] / float(np.max(cols[j % 3])) * 1.2, done)]
+        fl = slice(o, n); P[fl, 0] = r[fl, 0] * 2.4 - 1.2; P[fl, 2] = r[fl, 1] * 0.8 - 0.4; P[fl, 1] = base - 0.01; C[fl] = s.acc * 0.12; S[fl] = 0.8
+        return P, C, S, 0.3 + 0.08 * math.sin(0.3 * t), 0.2
+    def k_names(s, cfg, u, tau, t):
+        """One light for every different author name behind a month's single-author papers ('names'), lit in a sweep ('grow'). A name with two papers is a double light, with three a triple ('doubles', 'triples'), in coral: there are few of them."""
+        n, r, g, P, C, S = s.base(); N = cfg.get('names', 259); nd = cfg.get('doubles', 15); nt = cfg.get('triples', 1); grow = s.kv(cfg, 'grow', u, [0, 1], [0.08, 0.6]); cols = 21; per = n // N; k = np.minimum(np.arange(n) // per, N - 1)
+        cx = k % cols; cy = k // cols; rows = (N + cols - 1) // cols; order = s.rnd[:N, 1]; a = np.clip((grow * 1.25 - order[k]) / 0.25, 0, 1); mult = np.where(k < nt, 3, np.where(k < nt + nd, 2, 1)); pos = s.perm_names if hasattr(s, 'perm_names') and len(s.perm_names) == N else None
+        if pos is None: s.perm_names = pos = np.argsort(s.rnd[:N, 2])
+        kk = pos[k]; cx = kk % cols; cy = kk // cols; sub = np.floor(r[:, 3] * mult); off = (sub - (mult - 1) / 2.0) * 0.03
+        P[:, 0] = -1.0 + cx * 0.1 + off + s.gn[:, 0] * 0.011; P[:, 1] = 0.55 - cy * 0.095 + s.gn[:, 1] * 0.011; P[:, 2] = s.gn[:, 2] * 0.008
+        C[:] = np.where((mult > 1)[:, None], s.CORAL[None, :] * 2.4, s.WARM[None, :] * 1.3) * a[:, None]; S[:] = 1.0
+        s.lab += [(0.0, 0.72, 0.0, cfg.get('head', ''), s.WARM, 1.0), (0.0, 0.55 - rows * 0.095 - 0.06, 0.0, cfg.get('foot', ''), s.CORAL, float(np.clip((grow - 0.6) / 0.3, 0, 1)))]
+        return P, C, S, 0.04 * math.sin(0.3 * t), 0.0
     def k_lattice(s, cfg, u, tau, t):
         """A five-by-five lattice of qubits. Errors flash coral: each on its own, or spreading to neighbours as a ring when 'corr' is 1."""
         n, r, g, P, C, S = s.base(); jj = np.arange(25); nx = (jj % 5 - 2) * 0.42; nz = (jj // 5 - 2) * 0.42; cr = cfg.get('corr', 0.0)
