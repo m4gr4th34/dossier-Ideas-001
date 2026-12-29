@@ -889,7 +889,7 @@ class Logo5:
     def put(s, fr, u, cx, cy):
         k = s.k; x0 = int(cx - s.w1 / 2); y0 = int(cy - s.h1 / 2); front = (u - s.T0) / s.TW
         if s.moon is not None:                                        # the moon comes up behind the top of the S, before the pen starts
-            ma = ease((u - 0.1) / 1.7); mo = s.moon; fr.paste(mo, (int(x0 + s.perch[0] + 36 - mo.width / 2), int(y0 + s.perch[1] - 60 + 16 * (1 - ma) - mo.height / 2)), mo.getchannel('A').point(lambda v_: int(v_ * ma)))
+            ma = ease((u - 0.1) / 1.7); mo = s.moon; mp_ = getattr(s, 'moonat', None) or s.perch; fr.paste(mo, (int(x0 + mp_[0] + 36 - mo.width / 2), int(y0 + mp_[1] - 60 + 16 * (1 - ma) - mo.height / 2)), mo.getchannel('A').point(lambda v_: int(v_ * ma)))
         dp = s.dip(u) if s.perch is not None else 0.0
         if front > 0:
             ar_ = s.art(front, u); mx_ = getattr(s, 'mix', None); ar_ = Image.blend(ar_, mx_[0].art(front, u), mx_[1]) if mx_ and mx_[1] > 0.004 else ar_; im = ar_.resize((s.w1, s.h1), Image.LANCZOS)
@@ -942,9 +942,9 @@ class LogoAged:
     def __getattr__(s, k): return getattr(s.L[-1], k)
     def put(s, fr, u, cx, cy):
         a_ = clamp((u - s.t0) / s.dur); a_ = a_ * a_ * (3 - 2 * a_) * (len(s.L) - 1); i_ = min(len(s.L) - 2, int(a_)); f_ = a_ - i_; A, B = s.L[i_], s.L[i_ + 1]; p0 = A.perch
-        A.mix = (B, f_); A.perch = (p0[0] + (B.perch[0] - p0[0]) * f_, p0[1] + (B.perch[1] - p0[1]) * f_)
+        A.mix = (B, f_); A.perch = (p0[0] + (B.perch[0] - p0[0]) * f_, p0[1] + (B.perch[1] - p0[1]) * f_); A.moonat = s.L[-1].perch      # the perch moves a little as the S grows old, and the raven rides it; the moon does not: it hangs where it will be at the end
         try: return A.put(fr, u, cx, cy)
-        finally: A.perch = p0; A.mix = None
+        finally: A.perch = p0; A.mix = None; A.moonat = None
 LOGO_STYLE = _LS                                                 # 'v8', called "Four Seasons", is the one in use (the author's choice, 28 Dec 2026); the earlier ones are kept and can be asked for by LOGO_STYLE
 if LOGO_STYLE == 'v2' and not os.path.exists('/tmp/fonts/Fraunces.ttf'): LOGO_STYLE = 'v1'; END = 4.8          # without its typeface, fall back to version 1
 if LOGO_STYLE == 'v3': LOGO = Logo3(); SIG = LOGO.small(54)

@@ -138,6 +138,9 @@ the full-colour picture back, `CORNER=word` the written name, `MARK_OUT=<file>` 
 written in the smooth hand and then grows old in place. Seven ages are built instead of four and each melts into the next, so
 the letters no longer look doubled half way. `LOGO_STYLE=four-seasons` gives the ending that does not age. A build takes about
 15 seconds longer. Checked on sampled frames only.
+95. 28 Dec: the moon no longer drifts while the lettering grows old (the author saw it). The S moves about 25 px left and
+19 px up as it ages, and the moon was tied to the raven's perch on it. The raven still rides the S; the moon now hangs where it
+will be at the end. Measured in the finished files: the same place to within 2 px before, during and after the ageing.
 
 Known rough edges: the worlds are stylised (boards, crowds, sheets and the lattice are not maps of real data except where 41 says
 so). The ledger episode's two columns stand partly off the frame. The three chess-engine episodes share one board. A 90-second
