@@ -141,6 +141,19 @@ the letters no longer look doubled half way. `LOGO_STYLE=four-seasons` gives the
 95. 28 Dec: the moon no longer drifts while the lettering grows old (the author saw it). The S moves about 25 px left and
 19 px up as it ages, and the moon was tied to the raven's perch on it. The raven still rides the S; the moon now hangs where it
 will be at the end. Measured in the finished files: the same place to within 2 px before, during and after the ageing.
+96. 28 Dec, craft sprint: the chess board redrawn after the author's feedback that one piece hopping back and forth "feels a
+little like 1989" (`chess()` and `k_board` in viz3.py). Six kinds of piece, each a cloud of points on its own outline (pawn,
+rook with battlements, knight with a head, bishop, queen with a crown, king with a cross), set up as a real position. A real
+game is played move by move, a different piece each move: the seventeen-move game of 1858 known as the Opera game (the moves are
+facts). The square a piece is going to lights up, taken pieces lift off and scatter, the piece that just moved stays brighter,
+and the mated king turns coral. `"plies": [from, to]` on a scene sets which stretch of the game it plays, so each scene shows a
+later position; `"turn"` is a slow swing of the camera in place of the endless spin. Lines between squares make the board read
+from any angle. Idea 55 rebuilt with three stretches of the game and three cameras; checked on ten frames from the built file
+(position changes in every one, nothing over the captions), voice check 0 scenes out of range, build 192 s.
+97. 28 Dec: "Seasoned" now ages into a more handsome hand, not a crooked one (the author's idea: seasoning should make a thing
+more handsome). The old hand keeps the strokes made for this word and the fuller downstrokes, and loses the wobble, the ink
+blots and most of the uneven letter sizes; upstrokes stay fine, the line runs a little truer, and the stroke is shaded round
+like polished wood. `HAND=crooked` gives the earlier ageing. Checked on sampled frames only.
 
 Known rough edges: the worlds are stylised (boards, crowds, sheets and the lattice are not maps of real data except where 41 says
 so). The ledger episode's two columns stand partly off the frame. The three chess-engine episodes share one board. A 90-second

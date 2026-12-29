@@ -212,22 +212,64 @@ class Viz:
         C[a] = np.where(left[:, None], s.CORAL[None, :] * 2.0, s.acc[None, :] * 2.1) * (np.where(rim, 0.95, 0.4) * up)[:, None]; S[a] = 1.0
         b = slice(nb, n); th = r[b, 0] * 6.2832; P[b, 0] = 1.05 * np.cos(th); P[b, 2] = 0.62 * np.sin(th); P[b, 1] = -0.745; C[b] = s.acc * 0.26; S[b] = 0.8
         return P, C, S, 0.22 * math.sin(0.22 * t) + cfg.get('yaw', 0.12), cfg.get('pitch', 0.2)
+    OPERA = 'e2e4 e7e5 g1f3 d7d6 d2d4 c8g4 d4e5 g4f3 d1f3 d6e5 f1c4 g8f6 f3b3 d8e7 b1c3 c7c6 c1g5 b7b5 c3b5 c6b5 c4b5 b8d7 e1c1+a1d1 a8d8 d1d7 d8d7 h1d1 e7e6 b5d7 f6d7 b3b8 d7b8 d1d8'.split()      # a real game of 1858, seventeen moves, ending in mate: the moves are facts, free to use
+    def chess(s, m=560):
+        """Built once: the six piece shapes as clouds of points, and where every piece stands at every moment of the game."""
+        if hasattr(s, '_chess'): return s._chess
+        rng = np.random.default_rng(11); R = 0.085
+        def cloud(parts):                                             # points on the surfaces of simple solids: f = a band of a turned shape, e = an egg, b = a bar, k = a ring of small balls, c = a band with gaps (battlements)
+            w = np.array([q[-1] for q in parts], 'float64'); cnt = np.floor(w / w.sum() * m).astype(int); cnt[0] += m - cnt.sum(); out = []
+            for q, c_ in zip(parts, cnt):
+                h = rng.uniform(0, 1, c_); an = rng.uniform(0, 6.2832, c_); d = rng.normal(0, 1, (c_, 3)); d /= np.linalg.norm(d, axis=1)[:, None]
+                if q[0] in 'fc':
+                    _, y0, y1, r0, r1, _w = q; an = (np.floor(an / 1.5708) + rng.uniform(0.0, 0.58, c_)) * 1.5708 if q[0] == 'c' else an; rad = r0 + (r1 - r0) * h; o = np.stack([rad * np.cos(an), y0 + (y1 - y0) * h, rad * np.sin(an)], 1)
+                elif q[0] == 'e': _, cx, cy, cz, rx, ry, rz, tilt, _w = q; o = d * np.array([rx, ry, rz]); ct, st = math.cos(tilt), math.sin(tilt); o = np.stack([o[:, 0], o[:, 1] * ct - o[:, 2] * st, o[:, 1] * st + o[:, 2] * ct], 1) + np.array([cx, cy, cz])
+                elif q[0] == 'b': _, cx, cy, cz, hx, hy, hz, _w = q; o = rng.uniform(-1, 1, (c_, 3)) * np.array([hx, hy, hz]) + np.array([cx, cy, cz])
+                else: _, y, rr, br, nb, _w = q; kk = rng.integers(0, nb, c_) * 6.2832 / nb; o = d * br + np.stack([rr * np.cos(kk), np.full(c_, y), rr * np.sin(kk)], 1)
+                out.append(o)
+            return (np.concatenate(out) * 0.86).astype('float32')
+        base = [('f', 0, 0.028, R, R, 2.0), ('f', 0.028, 0.042, R, 0.058, 0.9)]
+        T = dict(
+            p=cloud(base + [('f', 0.042, 0.15, 0.054, 0.028, 2.2), ('f', 0.15, 0.163, 0.048, 0.048, 0.9), ('e', 0, 0.208, 0, 0.047, 0.047, 0.047, 0, 3.2)]),
+            r=cloud(base + [('f', 0.042, 0.225, 0.058, 0.05, 3.0), ('f', 0.225, 0.24, 0.05, 0.074, 0.9), ('f', 0.24, 0.30, 0.074, 0.074, 2.2), ('c', 0.30, 0.34, 0.074, 0.074, 1.6), ('c', 0.30, 0.34, 0.058, 0.058, 0.8)]),
+            n=cloud(base + [('f', 0.042, 0.11, 0.058, 0.046, 1.4), ('e', 0, 0.19, -0.012, 0.04, 0.095, 0.048, -0.22, 2.6), ('e', 0, 0.285, 0.03, 0.034, 0.046, 0.082, 0.5, 3.0), ('e', 0, 0.345, -0.02, 0.012, 0.034, 0.016, -0.2, 0.7)]),
+            b=cloud(base + [('f', 0.042, 0.2, 0.055, 0.028, 2.5), ('f', 0.2, 0.214, 0.05, 0.05, 0.9), ('e', 0, 0.288, 0, 0.042, 0.068, 0.042, 0, 3.0), ('e', 0, 0.366, 0, 0.014, 0.014, 0.014, 0, 0.6)]),
+            q=cloud(base + [('f', 0.042, 0.27, 0.062, 0.03, 2.8), ('f', 0.27, 0.284, 0.055, 0.055, 0.9), ('f', 0.284, 0.375, 0.034, 0.068, 2.2), ('k', 0.392, 0.064, 0.014, 7, 1.8), ('e', 0, 0.412, 0, 0.02, 0.02, 0.02, 0, 0.6)]),
+            k=cloud(base + [('f', 0.042, 0.29, 0.066, 0.034, 2.8), ('f', 0.29, 0.305, 0.06, 0.06, 0.9), ('f', 0.305, 0.385, 0.04, 0.066, 2.0), ('b', 0, 0.452, 0, 0.011, 0.066, 0.011, 1.4), ('b', 0, 0.468, 0, 0.044, 0.011, 0.011, 1.1)]))
+        sq = lambda q: (ord(q[0]) - 97, int(q[1]) - 1); pcs = []; at = {}
+        for rank, col, row in ((0, 0, 'rnbqkbnr'), (1, 0, 'pppppppp'), (6, 1, 'pppppppp'), (7, 1, 'rnbqkbnr')):
+            for f_, ty in enumerate(row): at[(f_, rank)] = len(pcs); pcs.append(dict(ty=ty, col=col, home=(f_, rank), mv=[], cap=None))
+        for k_, mvs in enumerate(s.OPERA):
+            for j_, mv in enumerate(mvs.split('+')):
+                a_, b_ = sq(mv[:2]), sq(mv[2:4]); i_ = at.pop(a_)
+                if b_ in at and j_ == 0: pcs[at[b_]]['cap'] = k_
+                at[b_] = i_; pcs[i_]['mv'].append((k_, a_, b_))
+        s._chess = (T, pcs, m); return s._chess
     def k_board(s, cfg, u, tau, t):
-        """A chessboard seen from above and slowly turning, pieces standing on it, one of them moving as a knight does."""
-        n, r, g, P, C, S = s.base(); a = slice(0, 12000); x = r[a, 0] * 2 - 1; z = r[a, 1] * 2 - 1; par = (np.floor((x + 1) * 4) + np.floor((z + 1) * 4)) % 2
-        P[a, 0] = x; P[a, 1] = -0.45; P[a, 2] = z; C[a] = s.acc * np.where(par, 1.7, 0.16)[:, None]
-        ph = t % 6.0; mv = float(ease(min(ph, 1.0))) - float(ease(min(max(ph - 3, 0), 1.0))); hop = math.sin(math.pi * min(ph, 1.0)) if ph < 1 else (math.sin(math.pi * (ph - 3)) if 3 < ph < 4 else 0.0)
-        for j, (tx, tz) in enumerate([(1, 1), (2, 6), (4, 3), (6, 5), (5, 0), (3, 7), (7, 2), (0, 4)]):
-            b = slice(12000 + 1500 * j, 13500 + 1500 * j); px = -1 + (tx + 0.5) / 4 + (0.25 * mv if j == 0 else 0); pz = -1 + (tz + 0.5) / 4 + (0.5 * mv if j == 0 else 0); oy = 0.4 * hop if j == 0 else 0
-            h = r[b, 2]; head = r[b, 3] < 0.3; ang = r[b, 4] * 6.2832; rad = 0.085 * (1 - 0.65 * h) * np.sqrt(r[b, 0])
-            P[b, 0] = px + np.where(head, s.gn[b, 0] * 0.065, rad * np.cos(ang)); P[b, 2] = pz + np.where(head, s.gn[b, 2] * 0.065, rad * np.sin(ang)); P[b, 1] = -0.45 + oy + np.where(head, 0.40 + s.gn[b, 1] * 0.065, 0.34 * h)
-            C[b] = (s.WARM * 1.5 if j % 2 == 0 else s.BLUE * 1.3); S[b] = 1.2
-        vals = cfg.get('cols'); c0 = 24000
+        """A chessboard with a real game played on it, move by move: six kinds of piece told apart by their outline, a different piece each move, taken pieces lifting off the board. 'plies': [from, to] sets which stretch of the game this scene plays, so each scene shows a later position; 'turn' is how far the camera swings during the scene."""
+        n, r, g, P, C, S = s.base(); T, pcs, m = s.chess(); nb = 7000; a = slice(0, nb); x = r[a, 0] * 2 - 1; z = r[a, 1] * 2 - 1; fx = np.floor((x + 1) * 4); fz = np.floor((z + 1) * 4); par = (fx + fz) % 2
+        pl = cfg.get('plies'); ply = (pl[0] + (pl[1] - pl[0]) * min(1.0, max(0.0, (u - 0.05) / 0.88))) if pl else min(len(s.OPERA) + 1.0, t / 1.7); k0 = int(ply); fr_ = ply - k0; mate = float(ease((ply - len(s.OPERA)) / 0.6)) if ply >= len(s.OPERA) else 0.0
+        lit = np.zeros(nb, 'float32'); P[a, 0] = x; P[a, 1] = -0.45; P[a, 2] = z; ctr = lambda q: (-1 + (q[0] + 0.5) / 4, -1 + (q[1] + 0.5) / 4)
+        for i_, pc in enumerate(pcs):
+            b = slice(nb + m * i_, nb + m * (i_ + 1)); px, pz = ctr(pc['home']); oy = 0.0; glow = 1.0
+            for (k_, a_, b_) in pc['mv']:
+                if ply >= k_ + 1: px, pz = ctr(b_); glow = 1.0 + 0.45 * max(0.0, 1 - (ply - k_ - 1) / 1.5)          # the piece that just moved stays a little brighter
+                elif ply > k_:
+                    f_ = float(ease((ply - k_) / 0.62)); (x0, z0), (x1, z1) = ctr(a_), ctr(b_); px, pz = x0 + (x1 - x0) * f_, z0 + (z1 - z0) * f_; oy = math.sin(math.pi * f_) * (0.34 if pc['ty'] == 'n' else 0.07 + 0.05 * math.hypot(x1 - x0, z1 - z0)); glow = 1.7
+                    lit += ((fx == b_[0]) & (fz == b_[1])) * (0.4 + 0.6 * f_)                                         # the square it is going to lights up
+            gone = 0.0 if pc['cap'] is None else min(1.0, max(0.0, (ply - pc['cap'] - 0.42) / 0.5)); L = T[pc['ty']]; dz = 1.0 if pc['col'] == 0 else -1.0
+            P[b, 0] = px + L[:, 0] + s.gn[b, 0] * 0.22 * gone ** 2; P[b, 2] = pz + L[:, 2] * dz + s.gn[b, 2] * 0.22 * gone ** 2; P[b, 1] = -0.45 + oy + L[:, 1] + (0.55 * gone + 0.3 * r[b, 2] * gone) * gone
+            col = s.WARM * 1.55 if pc['col'] == 0 else s.BLUE * 1.5
+            if mate > 0 and pc['ty'] == 'k' and pc['col'] == 1: col = col * (1 - mate) + s.CORAL * (2.4 + 0.9 * math.sin(5 * t)) * mate                        # the king that is mated turns coral
+            C[b] = col * glow * (1 - gone) ** 1.5; S[b] = 1.25
+        edge = np.minimum(np.abs((x + 1) * 4 - np.round((x + 1) * 4)), np.abs((z + 1) * 4 - np.round((z + 1) * 4))) < 0.035                                                   # the lines between squares, so the board reads as a board from any angle
+        C[a] = s.acc * (np.where(par, 2.3, 0.22) + np.where(edge, 1.3, 0.0) + 1.8 * np.minimum(lit, 1.0))[:, None]; S[a] = 1.2
+        vals = cfg.get('cols'); c0 = nb + m * 32
         if vals:                                                 # columns of grains beside the board, in proportion to the numbers given
-            m = (n - c0) // len(vals); grow = s.kf(cfg, 'grow', u, [0, 1])
+            mm = (n - c0) // len(vals); grow = s.kf(cfg, 'grow', u, [0, 1])
             for k, v in enumerate(vals):
-                b = slice(c0 + m * k, c0 + m * (k + 1)); P[b, 0] = 1.28 + g[b, 0] * 0.035; P[b, 2] = -0.35 + 0.7 * k + g[b, 2] * 0.035; P[b, 1] = -0.45 + r[b, 2] * 1.5 * v / max(vals) * grow; C[b] = (s.CORAL * 2.6 if k == 0 else s.acc * 2.2); S[b] = 1.3
-        return P, C, S, cfg.get('yaw', 0.6) + 0.1 * t, cfg.get('pitch', 0.58)
+                b = slice(c0 + mm * k, c0 + mm * (k + 1)); P[b, 0] = 1.28 + g[b, 0] * 0.035; P[b, 2] = -0.35 + 0.7 * k + g[b, 2] * 0.035; P[b, 1] = -0.45 + r[b, 2] * 1.5 * v / max(vals) * grow; C[b] = (s.CORAL * 2.6 if k == 0 else s.acc * 2.2); S[b] = 1.6
+        return P, C, S, cfg.get('yaw', 0.6) + cfg.get('turn', 0.3) * (u - 0.5), cfg.get('pitch', 0.58)
     def k_lattice(s, cfg, u, tau, t):
         """A five-by-five lattice of qubits. Errors flash coral: each on its own, or spreading to neighbours as a ring when 'corr' is 1."""
         n, r, g, P, C, S = s.base(); jj = np.arange(25); nx = (jj % 5 - 2) * 0.42; nz = (jj // 5 - 2) * 0.42; cr = cfg.get('corr', 0.0)

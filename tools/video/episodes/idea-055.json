@@ -72,7 +72,14 @@
   "look": "particles",
   "viz": {
    "kind": "board",
-   "enter": "burst"
+   "enter": "burst",
+   "plies": [
+    0,
+    10
+   ],
+   "yaw": 0.5,
+   "pitch": 0.55,
+   "turn": 0.3
   },
   "theme": "green"
  },
@@ -187,7 +194,7 @@
    },
    {
     "t": "para",
-    "text": "The engine\u2019s own regular test matches against its last release.",
+    "text": "The engine’s own regular test matches against its last release.",
     "size": 46,
     "st": 1
    }
@@ -195,8 +202,22 @@
   "icon": "gears",
   "viz": {
    "kind": "board",
-   "yaw": 2.2,
-   "pitch": 0.4,
+   "plies": [
+    10,
+    23
+   ],
+   "yaw": 2.3,
+   "pitch": 0.36,
+   "turn": -0.35,
+   "c": [
+    1380,
+    735
+   ],
+   "R": 215,
+   "zoom": [
+    1.0,
+    1.05
+   ],
    "enter": "swirl"
   },
   "layout": "right"
@@ -326,8 +347,17 @@
   "icon": "magnifier",
   "viz": {
    "kind": "board",
-   "yaw": -0.9,
-   "pitch": 0.7
+   "plies": [
+    23,
+    34
+   ],
+   "yaw": -0.75,
+   "pitch": 0.82,
+   "turn": 0.25,
+   "zoom": [
+    1.0,
+    1.1
+   ]
   },
   "skip": [
    5,
@@ -366,7 +396,7 @@
    },
    {
     "t": "bar",
-    "text": "Would you trust an AI\u2019s own count of its wins?",
+    "text": "Would you trust an AI’s own count of its wins?",
     "col": "teal",
     "size": 68,
     "st": 1
@@ -377,7 +407,7 @@
    },
    {
     "t": "src",
-    "text": "IDEA 55 OF 73, FROM A 72-HOUR IDEA SPRINT | SOURCE: THE ENGINE\u2019S PUBLIC COMMIT LOG AND TEST TABLE"
+    "text": "IDEA 55 OF 73, FROM A 72-HOUR IDEA SPRINT | SOURCE: THE ENGINE’S PUBLIC COMMIT LOG AND TEST TABLE"
    }
   ],
   "icon": "loop",
