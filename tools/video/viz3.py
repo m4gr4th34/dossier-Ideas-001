@@ -781,6 +781,80 @@ class Viz:
             rg = slice(b0 + q, b0 + m); th = r[rg, 0] * 2 * math.pi * st; rad = 0.15 + (r[rg, 1] - 0.5) * 0.02; P[rg, 0] = cx + rad * np.sin(th); P[rg, 1] = -0.17 + rad * np.cos(th); P[rg, 2] = 0; C[rg] = col[None, :] * (1.0 if st > 0 else 0.0); S[rg] = 0.9
             s.lab += [(cx, 0.31, 0.0, sure, s.WARM, min(1.0, a * 3)), (cx, 0.17, 0.0, l1, s.BLUE * 1.5, min(1.0, a * 3)), (cx, 0.08, 0.0, l2, s.BLUE * 1.5, min(1.0, a * 3)), (cx, -0.19, 0.0, verdict, s.CORAL if warm else teal * 1.1, st), (cx, -0.41, 0.0, detail, s.WARM, st)]
         return P, C, S, 0.0, 0.0
+    def k_mill(s, cfg, u, tau, t):
+        """A loop of three stations (propose, test, keep) with tokens going round, and beside it the pile of gains the loop writes down, growing ('grow') to 'total'. With 'truth' the pile is measured from outside: only the share 'real' stays lit."""
+        n, r, g, P, C, S = s.base(); grow = s.kv(cfg, 'grow', u, [0, 1], [0.1, 0.9]); truth = s.kv(cfg, 'truth', u, [0, 0], [0.5, 0.7]); real = cfg.get('real', 0.29); teal = np.array([0.4, 1.0, 0.85], 'float32'); cx, cy, R0 = -0.35, 0.05, 0.5
+        ring = slice(0, 3000); th = r[ring, 0] * 2 * math.pi; P[ring, 0] = cx + R0 * np.cos(th); P[ring, 1] = cy + R0 * np.sin(th); C[ring] = s.BLUE * 0.45; S[ring] = 0.85
+        names = cfg.get('stations', ['PROPOSE', 'TEST', 'KEEP']); ang = [math.pi * 5 / 6, math.pi / 6, -math.pi / 2]
+        for i, a in enumerate(ang):
+            b = slice(3000 + 800 * i, 3000 + 800 * (i + 1)); rad = np.sqrt(r[b, 0]) * 0.07; ph = r[b, 1] * 2 * math.pi; P[b, 0] = cx + R0 * math.cos(a) + rad * np.cos(ph); P[b, 1] = cy + R0 * math.sin(a) + rad * np.sin(ph); C[b] = s.WARM * 1.1; S[b] = 0.9
+            s.lab.append((cx + (R0 + 0.3) * math.cos(a), cy + (R0 + 0.2) * math.sin(a), 0.0, names[i], s.WARM, 1.0))
+        K = 36; m = 150
+        for k in range(K):
+            b = slice(5400 + m * k, 5400 + m * (k + 1)); a = math.pi * 5 / 6 - (t * 0.5 + k * 2 * math.pi / K); rad = np.sqrt(r[b, 0]) * 0.022; ph = r[b, 1] * 2 * math.pi; P[b, 0] = cx + R0 * math.cos(a) + rad * np.cos(ph); P[b, 1] = cy + R0 * math.sin(a) + rad * np.sin(ph); C[b] = teal * 1.2; S[b] = 0.9
+        pl = slice(5400 + m * K, n); H = 1.25 * grow; f = r[pl, 0]; P[pl, 0] = 0.72 + (r[pl, 1] - 0.5) * 0.3; P[pl, 1] = -0.6 + f * H; lit = np.where(f < real, 1.0, 1.0 - 0.8 * truth); C[pl] = np.where((f < real)[:, None], (s.CORAL * 1.6 * (1 - truth) + teal * 1.4 * truth)[None, :], s.CORAL[None, :] * 1.6) * (lit * (0.5 + 0.5 * r[pl, 2]) * min(1.0, grow * 25))[:, None]; S[pl] = 0.9
+        s.lab += [(0.72, -0.6 + H + 0.1, 0.0, '%s %s' % (cfg.get('pile', 'THE LEDGER:'), format(int(round(cfg.get('total', 2907) * grow)), ',')), s.CORAL, (1.0 - 0.6 * truth) * min(1.0, grow * 25)), (0.72, -0.6 + 1.25 * real + 0.08, 0.0, cfg.get('real_label', ''), teal * 1.1, truth), (0.72, -0.72, 0.0, cfg.get('unit', 'RATING POINTS'), s.BLUE * 1.4, 1.0)]
+        return P, C, S, 0.0, 0.0
+    def k_diverge(s, cfg, u, tau, t):
+        """Running totals drawn left to right ('grow'): 'rows' are x, then one total for each of 'names'; the first series is coral, the rest teal and blue. End values are printed when the lines arrive."""
+        n, r, g, P, C, S = s.base(); rows = cfg['rows']; names = cfg['names']; grow = s.kv(cfg, 'grow', u, [0, 1], [0.08, 0.8]); x0, x1 = rows[0][0], rows[-1][0]; ymax = max(max(q[1:]) for q in rows) * 1.05; teal = np.array([0.4, 1.0, 0.85], 'float32'); cols = [s.CORAL * 1.8, teal * 1.3, s.BLUE * 1.5]
+        X = lambda v: -1.0 + 2.0 * (v - x0) / (x1 - x0); Y = lambda v: -0.6 + 1.2 * v / ymax; xs = np.array([q[0] for q in rows]); m = (n - 3000) // len(names)
+        ax = slice(0, 3000); P[ax, 0] = -1.05 + 2.1 * r[ax, 0]; P[ax, 1] = -0.6 + g[ax, 1] * 0.003; C[ax] = s.BLUE * 0.6; S[ax] = 0.85
+        for j, name in enumerate(names):
+            b = slice(3000 + m * j, 3000 + m * (j + 1)); xv = x0 + (x1 - x0) * r[b, 0]; yv = np.interp(xv, xs, np.array([q[1 + j] for q in rows])); P[b, 0] = X(xv); P[b, 1] = Y(yv) + g[b, 1] * 0.005; C[b] = cols[j % 3][None, :] * (1.0 * (r[b, 0] <= grow))[:, None]; S[b] = 0.9
+            xe = x0 + (x1 - x0) * grow; ye = float(np.interp(xe, xs, np.array([q[1 + j] for q in rows]))); s.lab.append((X(xe) - (0.0 if j == 0 else 0.25), Y(ye) + (0.09 if j < 2 else -0.11), 0.0, '%s: %s' % (name, format(int(round(ye)), ',')), cols[j % 3] / float(np.max(cols[j % 3])) * 1.1, float(np.clip(grow * 5 - 0.6, 0, 1))))
+        s.lab += [(-1.0, -0.72, 0.0, str(int(x0)), s.BLUE * 1.4, 1.0), (1.0, -0.72, 0.0, str(int(x1)), s.BLUE * 1.4, 1.0)]
+        return P, C, S, 0.0, 0.0
+    def k_sieve(s, cfg, u, tau, t):
+        """An illustration of luck in a test, not data: candidates sit at what the test scored them ('show'); a pass mark appears and those under it go dark ('gate'); then each one that passed sinks to what it is really worth ('fall'), leaving a ring where it was recorded."""
+        n, r, g, P, C, S = s.base(); K = cfg.get('k', 56); rs = np.random.RandomState(cfg.get('seed', 55)); th = rs.normal(0.3, 0.9, K); ob = th + rs.normal(0, 1.3, K); mark = cfg.get('mark', 1.7); kept = ob >= mark
+        show = s.kv(cfg, 'show', u, [0, 1], [0.02, 0.2]); gate = s.kv(cfg, 'gate', u, [0, 1], [0.3, 0.4]); fall = s.kv(cfg, 'fall', u, [0, 1], [0.55, 0.75]); teal = np.array([0.4, 1.0, 0.85], 'float32'); Y = lambda v: -0.28 + max(v, -1.9) * 0.17; m = (n - 3000) // (2 * K)
+        for i in range(K):
+            x = -1.0 + 2.0 * (i + 0.5) / K; b = slice(2 * m * i, 2 * m * i + m); q = slice(2 * m * i + m, 2 * m * (i + 1)); v = ob[i] + (th[i] - ob[i]) * (fall if kept[i] else 0.0)
+            rad = np.sqrt(r[b, 0]) * 0.026; ph = r[b, 1] * 2 * math.pi; P[b, 0] = x + rad * np.cos(ph); P[b, 1] = Y(v) + rad * np.sin(ph) + 0.004 * math.sin(2.0 * t + i); C[b] = (teal * 1.3 if kept[i] else s.WARM * (1.0 - 0.75 * gate))[None, :] * show; S[b] = 0.9
+            ph = r[q, 1] * 2 * math.pi; P[q, 0] = x + 0.03 * np.cos(ph); P[q, 1] = Y(ob[i]) + 0.03 * np.sin(ph); C[q] = s.CORAL[None, :] * (1.5 * fall if kept[i] else 0.0); S[q] = 0.85
+        ln = slice(2 * m * K, n); f = r[ln, 0]; half = r[ln, 2] < 0.5; P[ln, 0] = -1.1 + 2.2 * f; P[ln, 1] = np.where(half, Y(mark), Y(0)) + g[ln, 1] * 0.003; C[ln] = np.where(half[:, None], s.WARM[None, :] * gate, s.BLUE[None, :] * 0.6) * (np.where(half, np.sin(f * 90) > 0, 1.0))[:, None]; S[ln] = 0.85
+        s.lab += [(0.78, Y(mark) + 0.07, 0.0, 'THE PASS MARK', s.WARM, gate), (-0.98, Y(0) - 0.08, 0.0, 'WORTH NOTHING', s.BLUE * 1.4, 1.0), (-0.45, 0.78, 0.0, 'RINGS: WRITTEN DOWN AS +%.1f' % ob[kept].mean(), s.CORAL, fall), (0.5, 0.78, 0.0, 'DOTS: REALLY WORTH +%.1f' % th[kept].mean(), teal * 1.1, fall), (0.0, -0.72, 0.0, cfg.get('foot', 'AN ILLUSTRATION OF THE EFFECT, NOT DATA FROM THE ENGINE'), s.BLUE * 1.4, 1.0), (0.0, 0.69, 0.0, cfg.get('note', ''), s.WARM, s.kv(cfg, 'nshow', u, [0, 1], [0.68, 0.74]))]
+        return P, C, S, 0.0, 0.0
+    def k_sawtooth(s, cfg, u, tau, t):
+        """Readings over time ('pts': year, value), appearing left to right ('grow'): the yardstick climbs after each release and starts again at the next. With 'split' the readings at or under 'cut' turn teal and the rest coral, and the two labels appear."""
+        n, r, g, P, C, S = s.base(); pts = cfg['pts']; K = len(pts); grow = s.kv(cfg, 'grow', u, [0, K], [0.05, 0.5]); split = s.kv(cfg, 'split', u, [0, 1], [0.6, 0.7]); cut = cfg.get('cut', 25.5); x0, x1 = pts[0][0], pts[-1][0]; ymax = max(v for _, v in pts) * 1.05; teal = np.array([0.4, 1.0, 0.85], 'float32')
+        X = lambda v: -1.05 + 2.1 * (v - x0) / (x1 - x0); Y = lambda v: -0.6 + 1.2 * v / ymax; m = (n - 3000) // K
+        for i, (yr_, v) in enumerate(pts):
+            b = slice(m * i, m * (i + 1)); a = float(np.clip(grow - i, 0, 1)); rad = np.sqrt(r[b, 0]) * 0.016; ph = r[b, 1] * 2 * math.pi; P[b, 0] = X(yr_) + rad * np.cos(ph); P[b, 1] = Y(v) + rad * np.sin(ph); col = teal * 1.3 if v <= cut else s.CORAL * 1.8; C[b] = (s.WARM[None, :] * (1 - split) + col[None, :] * split) * a; S[b] = 0.9
+        ln = slice(m * K, n); f = r[ln, 0]; half = r[ln, 2] < 0.5; P[ln, 0] = -1.1 + 2.2 * f; P[ln, 1] = np.where(half, Y(cut), Y(0)) + g[ln, 1] * 0.003; C[ln] = np.where(half[:, None], s.WARM[None, :] * split, s.BLUE[None, :] * 0.6) * (np.where(half, np.sin(f * 90) > 0, 1.0))[:, None]; S[ln] = 0.85
+        s.lab += [(-1.05, -0.72, 0.0, str(int(x0)), s.BLUE * 1.4, 1.0), (1.05, -0.72, 0.0, str(int(x1)), s.BLUE * 1.4, 1.0), (-0.45, 0.76, 0.0, cfg.get('head', ''), s.WARM, 1.0), (0.0, -0.74, 0.0, cfg.get('near', ''), teal * 1.1, split), (0.55, 0.6, 0.0, cfg.get('far', ''), s.CORAL, split)]
+        return P, C, S, 0.0, 0.0
+    def k_eras(s, cfg, u, tau, t):
+        """Blocks on a time line, one for each of 'eras' (start year, end year, value, name, 1 if coral): as wide as the era and as tall as its value, rising one after another ('grow')."""
+        n, r, g, P, C, S = s.base(); eras = cfg['eras']; K = len(eras); grow = s.kv(cfg, 'grow', u, [0, K], [0.1, 0.8]); x0, x1 = eras[0][0], eras[-1][1]; top = max(e[2] for e in eras) * 1.05; teal = np.array([0.4, 1.0, 0.85], 'float32'); X = lambda v: -1.05 + 2.1 * (v - x0) / (x1 - x0); m = (n - 2500) // K
+        for i, (a0, a1, val, name, warm) in enumerate(eras):
+            b = slice(m * i, m * (i + 1)); a = float(np.clip(grow - i, 0, 1)); a = 1 - (1 - a) ** 3; hh = 1.15 * val / top * a; P[b, 0] = X(a0) + 0.02 + (X(a1) - X(a0) - 0.04) * r[b, 0]; P[b, 1] = -0.55 + r[b, 1] * hh; C[b] = (s.CORAL * 1.7 if warm else teal * 1.15)[None, :] * (0.35 + 0.65 * r[b, 1])[:, None] * min(1.0, a * 4); S[b] = 0.9
+            xm = (X(a0) + X(a1)) / 2; s.lab += [(xm, -0.55 + hh + 0.09, 0.0, '%.2f' % val, s.CORAL if warm else teal * 1.1, a), (xm, -0.66, 0.0, name, s.WARM, 1.0), (xm, -0.76, 0.0, cfg.get('subs', [''] * K)[i], s.BLUE * 1.4, 1.0)]
+        ln = slice(m * K, n); P[ln, 0] = -1.1 + 2.2 * r[ln, 0]; P[ln, 1] = -0.55 + g[ln, 1] * 0.003; C[ln] = s.BLUE * 0.6; S[ln] = 0.85; s.lab.append((-0.55, 0.74, 0.0, cfg.get('head', ''), s.WARM, 1.0))
+        return P, C, S, 0.0, 0.0
+    def k_forest(s, cfg, u, tau, t):
+        """Every way of counting as a row ('rows': name, low, high, middle, 1 if coral): a range and its middle on a scale that starts at 1, where the two would agree. Rows arrive one after another ('grow')."""
+        n, r, g, P, C, S = s.base(); rows = cfg['rows']; K = len(rows); grow = s.kv(cfg, 'grow', u, [0, K], [0.05, 0.8]); hi = cfg.get('max', 8.0); teal = np.array([0.4, 1.0, 0.85], 'float32'); X = lambda v: -0.05 + 1.1 * (v - 1.0) / (hi - 1.0); m = (n - 3000) // K
+        z = slice(0, 3000); P[z, 0] = X(1.0) + g[z, 0] * 0.003; P[z, 1] = -0.7 + 1.35 * r[z, 1]; C[z] = s.WARM[None, :] * (1.0 * (np.sin(r[z, 1] * 60) > 0))[:, None]; S[z] = 0.85
+        for i, (name, lo, hi_, mid, warm) in enumerate(rows):
+            a = float(np.clip(grow - i, 0, 1)); a = 1 - (1 - a) ** 3; y = 0.5 - i * (1.1 / max(1, K - 1)); col = s.CORAL * 1.8 if warm else teal * 1.2; b = slice(3000 + m * i, 3000 + m * (i + 1)); q = int(m * 0.7); bar = slice(b.start, b.start + q); dot = slice(b.start + q, b.stop)
+            xl = X(mid) + (X(lo) - X(mid)) * a; xh = X(mid) + (X(min(hi_, hi)) - X(mid)) * a; P[bar, 0] = xl + (xh - xl) * r[bar, 0]; P[bar, 1] = y + (r[bar, 1] - 0.5) * 0.035; C[bar] = col[None, :] * (0.4 + 0.4 * r[bar, 2])[:, None] * min(1.0, a * 4); S[bar] = 0.9
+            rad = np.sqrt(r[dot, 0]) * 0.04; ph = r[dot, 1] * 2 * math.pi; P[dot, 0] = X(mid) + rad * np.cos(ph); P[dot, 1] = y + rad * np.sin(ph); C[dot] = s.WARM * (1.5 * min(1.0, a * 4)); S[dot] = 0.9
+            s.lab += [(-0.62, y - 0.02, 0.0, name, s.CORAL if warm else s.WARM, min(1.0, a * 4)), (X(min(hi_, hi)) + 0.13, y - 0.02, 0.0, '%.1f' % mid, s.CORAL if warm else teal * 1.1, a)]
+        s.lab += [(X(1.0), 0.72, 0.0, cfg.get('one', 'LEDGER = YARDSTICK'), s.WARM, 1.0)]
+        return P, C, S, 0.0, 0.0
+    def k_ranges2(s, cfg, u, tau, t):
+        """Ranges on a scale that starts at zero ('rows': name, low, high): how far a reported score ran above the true one. The ranges open one after another ('grow')."""
+        n, r, g, P, C, S = s.base(); rows = cfg['rows']; K = len(rows); grow = s.kv(cfg, 'grow', u, [0, K], [0.1, 0.7]); top = cfg.get('max', 22.0); teal = np.array([0.4, 1.0, 0.85], 'float32'); X = lambda v: -0.75 + 1.6 * v / top; m = (n - 3000) // K
+        z = slice(0, 1500); P[z, 0] = X(0) + g[z, 0] * 0.003; P[z, 1] = -0.55 + 1.1 * r[z, 1]; C[z] = teal[None, :] * (1.0 * (np.sin(r[z, 1] * 60) > 0))[:, None]; S[z] = 0.85
+        cu = s.kv(cfg, 'cshow', u, [0, 0], [0.5, 0.6]); d = slice(1500, 3000); rad = np.sqrt(r[d, 0]) * 0.06; ph = r[d, 1] * 2 * math.pi; P[d, 0] = X(0) + (1 - cu) * 0.9 + rad * np.cos(ph); P[d, 1] = -0.62 + rad * np.sin(ph); C[d] = teal[None, :] * (1.5 * cu); S[d] = 0.9; s.lab.append((X(0) + 0.66, -0.64, 0.0, cfg.get('cure', ''), teal * 1.1, cu))
+        for i, (name, lo, hi) in enumerate(rows):
+            a = float(np.clip(grow - i, 0, 1)); a = 1 - (1 - a) ** 3; y = 0.25 - i * 0.5; b = slice(3000 + m * i, 3000 + m * (i + 1)); mid = (lo + hi) / 2.0; xl = X(mid) + (X(lo) - X(mid)) * a; xh = X(mid) + (X(hi) - X(mid)) * a
+            P[b, 0] = xl + (xh - xl) * r[b, 0]; P[b, 1] = y + (r[b, 1] - 0.5) * 0.12; C[b] = s.CORAL[None, :] * (1.6 * (0.4 + 0.6 * r[b, 2]))[:, None] * min(1.0, a * 4); S[b] = 0.9
+            s.lab += [(X(mid), y + 0.16, 0.0, name, s.WARM, min(1.0, a * 4)), (X(mid), y - 0.15, 0.0, '+%d TO +%d POINTS' % (lo, hi), s.CORAL, a)]
+        s.lab += [(X(0), 0.66, 0.0, cfg.get('zero', 'THE TRUE SCORE'), teal * 1.1, 1.0)]
+        return P, C, S, 0.0, 0.0
     def k_twin(s, cfg, u, tau, t):
         """Two columns growing side by side from the same floor over the same years ('grow'): the median paper in pages and the mean abstract in words, each drawn against its own 2019 height, so the two rises can be compared."""
         n, r, g, P, C, S = s.base(); grow = s.kv(cfg, 'grow', u, [0, 1], [0.1, 0.65]); cols = ((-0.5, 11, 18, 'THE PAPER', '%d PAGES', s.CORAL * 2.0), (0.5, 144, 180, 'ITS ABSTRACT', '%d WORDS', np.array([0.4, 1.0, 0.85], 'float32') * 1.5)); m = (n - 2000) // 2; base = -0.62

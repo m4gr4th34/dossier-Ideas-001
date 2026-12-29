@@ -257,6 +257,23 @@ claim was tightened to what the study counted (about half of messages are asking
      at once); the example cards showed their verdicts before the voice gave them (each card is now timed); the score
      pins now arrive in the order they are spoken; and two notes arrive with the words that state them.
 
+112. 29 Dec: idea 55 (the honest ledger) remade under the one-hour rule, research first, to replace the copy uploaded
+     before the rule. Four further looks, each written before its one run except two descriptions marked as such: the
+     yardstick's shrinking scale (the gap does not shrink near a release), a second yardstick (it sees less, not more),
+     matching openings (3.15 where matched, 6.08 where not), the most cautious count (2.43), and a simulation of what
+     luck alone writes down in a textbook test. The framework's own notes on the bias were found and read. The research
+     changed the video: the old version asserted one ratio and one catch; this one tries three ways to explain the
+     gap away and reports the cautious count. Two free-voice drafts, three paid takes (the second after the simulation
+     changed the script, the third because a scene sat at 202 Hz), three builds; frames viewed; 1920x1080; mean
+     volume -17.7 dB. Not judged: sound, motion.
+113. 29 Dec: seven new picture kinds made for it, the charts drawn from the engine's own record: `mill` (the loop of
+     three stations and the pile it writes down, later measured from outside), `diverge` (running totals of ledger
+     and yardstick, 2013 to 2026, and again with the second yardstick), `sieve` (an illustration, labelled as one:
+     candidates, a pass mark, and where the passers really sit), `sawtooth` (every regression reading, resetting at
+     each release), `eras` (blocks on a time line by kind of openings), `forest` (every way of counting as a range
+     against the line where ledger and yardstick would agree) and `ranges2` (how far a kept score ran above the true
+     one). `diverge` is used twice and `mill` returns at the end in a new state: in both the subject returns.
+
 Known rough edges: the worlds are stylised (boards, crowds, sheets and the lattice are not maps of real data except where 41 says
 so). The ledger episode's two columns stand partly off the frame. The three chess-engine episodes share one board. A 90-second
 episode is about 15 MB; the connector that uploads to YouTube takes 100 MB at most. Motion and sound are judged only on sampled

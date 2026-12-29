@@ -1,428 +1,2443 @@
 [
  {
   "id": "s1",
-  "label": "WHY IT MATTERS",
+  "label": "WHY CARE",
+  "look": "particles",
+  "theme": "teal",
+  "series": "IDEA LOG  ·  IDEA 55",
+  "thumb_at": 0.95,
+  "viz": {
+   "kind": "mill",
+   "c": [
+    1400,
+    540
+   ],
+   "R": 340,
+   "total": 2907,
+   "grow_at": [
+    0.4,
+    0.92
+   ]
+  },
   "parts": [
    [
-    "How much of a machine's recorded progress is real?",
+    "AI research is turning into a loop. Propose a change, test it, keep it if it passes.",
+    0
+   ],
+   [
+    "Each kept change comes with a number: how much it helped. Add the numbers up, and you have the loop's own account of its progress. Can you trust it?",
     1
-   ],
-   [
-    "More and more research now runs as a loop: propose a change, test it, keep it if it passes.",
-    2
-   ],
-   [
-    "But a noisy test is easiest to pass on a lucky run. So the record of wins can flatter the loop.",
-    3
    ]
   ],
   "screen": [
    {
     "t": "title",
-    "text": "How much recorded progress is real?",
-    "size": 78,
-    "st": 1
-   },
-   {
-    "t": "gap",
-    "h": 14
-   },
-   {
-    "t": "tag",
-    "text": "RESEARCH AS A LOOP",
-    "col": "teal",
-    "st": 2
-   },
-   {
-    "t": "chips",
-    "items": [
-     [
-      "PROPOSE",
-      "soft"
-     ],
-     [
-      "TEST",
-      "soft"
-     ],
-     [
-      "KEEP IF IT PASSES",
-      "soft"
-     ]
-    ],
-    "st": 2
-   },
-   {
-    "t": "gap",
-    "h": 40
+    "text": "Can a loop count its own wins?",
+    "st": 0,
+    "size": 68
    },
    {
     "t": "bar",
-    "text": "A noisy test is easiest to pass on a lucky run. The record of wins can flatter the loop.",
+    "text": "Propose. Test. Keep. Add it up.",
+    "st": 1,
     "col": "teal",
-    "size": 50,
-    "st": 3
+    "size": 44
    }
-  ],
-  "icons": [
-   "ledger",
-   "chess",
-   "magnifier"
-  ],
-  "icon": "ledger",
-  "look": "particles",
-  "viz": {
-   "kind": "board",
-   "enter": "burst",
-   "plies": [
-    0,
-    10
-   ],
-   "yaw": 0.5,
-   "pitch": 0.55,
-   "turn": 0.3
-  },
-  "theme": "green"
+  ]
  },
  {
   "id": "s2",
-  "label": "GUESS FIRST",
+  "label": "THE LEDGER AND THE YARDSTICK",
+  "layout": "hero",
+  "viz": {
+   "kind": "diverge",
+   "c": [
+    960,
+    620
+   ],
+   "R": 400,
+   "rows": [
+    [
+     2013.19,
+     0.0,
+     0.5
+    ],
+    [
+     2013.24,
+     0.0,
+     3.8
+    ],
+    [
+     2013.26,
+     0.0,
+     4.0
+    ],
+    [
+     2013.31,
+     0.0,
+     18.7
+    ],
+    [
+     2013.41,
+     0.0,
+     23.2
+    ],
+    [
+     2013.53,
+     0.0,
+     33.0
+    ],
+    [
+     2013.59,
+     0.0,
+     44.7
+    ],
+    [
+     2013.68,
+     0.0,
+     58.0
+    ],
+    [
+     2013.7,
+     10.9,
+     58.6
+    ],
+    [
+     2013.73,
+     35.7,
+     68.3
+    ],
+    [
+     2013.77,
+     38.5,
+     70.8
+    ],
+    [
+     2013.78,
+     49.2,
+     77.9
+    ],
+    [
+     2013.8,
+     68.1,
+     84.0
+    ],
+    [
+     2013.82,
+     73.7,
+     87.1
+    ],
+    [
+     2013.86,
+     85.6,
+     95.5
+    ],
+    [
+     2013.97,
+     109.7,
+     112.4
+    ],
+    [
+     2014.02,
+     143.4,
+     123.6
+    ],
+    [
+     2014.08,
+     156.8,
+     130.4
+    ],
+    [
+     2014.15,
+     181.0,
+     133.0
+    ],
+    [
+     2014.28,
+     227.6,
+     142.9
+    ],
+    [
+     2014.34,
+     249.2,
+     147.0
+    ],
+    [
+     2014.39,
+     261.6,
+     147.0
+    ],
+    [
+     2014.67,
+     282.5,
+     157.6
+    ],
+    [
+     2014.86,
+     329.4,
+     177.9
+    ],
+    [
+     2015.02,
+     360.0,
+     193.8
+    ],
+    [
+     2015.35,
+     410.9,
+     206.7
+    ],
+    [
+     2015.57,
+     442.4,
+     211.9
+    ],
+    [
+     2015.99,
+     516.5,
+     240.5
+    ],
+    [
+     2016.56,
+     619.2,
+     285.3
+    ],
+    [
+     2016.77,
+     662.6,
+     312.1
+    ],
+    [
+     2017.3,
+     711.2,
+     322.1
+    ],
+    [
+     2017.65,
+     751.9,
+     336.2
+    ],
+    [
+     2017.92,
+     790.1,
+     350.2
+    ],
+    [
+     2018.19,
+     849.2,
+     372.0
+    ],
+    [
+     2018.26,
+     906.7,
+     375.6
+    ],
+    [
+     2018.33,
+     921.9,
+     377.5
+    ],
+    [
+     2018.42,
+     961.0,
+     387.2
+    ],
+    [
+     2018.54,
+     997.8,
+     395.7
+    ],
+    [
+     2018.58,
+     1031.9,
+     396.7
+    ],
+    [
+     2018.62,
+     1046.5,
+     400.7
+    ],
+    [
+     2018.65,
+     1065.6,
+     401.4
+    ],
+    [
+     2018.78,
+     1091.1,
+     408.0
+    ],
+    [
+     2018.85,
+     1108.8,
+     409.4
+    ],
+    [
+     2018.95,
+     1144.1,
+     417.0
+    ],
+    [
+     2019.02,
+     1162.5,
+     422.0
+    ],
+    [
+     2019.24,
+     1193.9,
+     425.5
+    ],
+    [
+     2019.37,
+     1232.9,
+     428.7
+    ],
+    [
+     2019.52,
+     1277.1,
+     433.3
+    ],
+    [
+     2019.65,
+     1318.8,
+     444.5
+    ],
+    [
+     2019.79,
+     1359.0,
+     453.5
+    ],
+    [
+     2019.89,
+     1382.6,
+     455.5
+    ],
+    [
+     2020.02,
+     1416.2,
+     460.4
+    ],
+    [
+     2020.22,
+     1453.9,
+     464.6
+    ],
+    [
+     2020.43,
+     1546.0,
+     481.1
+    ],
+    [
+     2020.6,
+     1606.5,
+     545.1
+    ],
+    [
+     2020.67,
+     1704.2,
+     595.3
+    ],
+    [
+     2020.87,
+     1754.7,
+     618.8
+    ],
+    [
+     2021.03,
+     1787.0,
+     621.2
+    ],
+    [
+     2021.28,
+     1804.6,
+     625.0
+    ],
+    [
+     2021.49,
+     1861.0,
+     653.8
+    ],
+    [
+     2021.7,
+     1908.0,
+     667.7
+    ],
+    [
+     2021.81,
+     1982.3,
+     668.9
+    ],
+    [
+     2021.97,
+     2055.4,
+     679.7
+    ],
+    [
+     2022.13,
+     2089.5,
+     684.1
+    ],
+    [
+     2022.68,
+     2124.6,
+     686.4
+    ],
+    [
+     2022.92,
+     2144.5,
+     687.0
+    ],
+    [
+     2023.06,
+     2169.2,
+     690.9
+    ],
+    [
+     2023.21,
+     2193.6,
+     692.9
+    ],
+    [
+     2023.34,
+     2219.8,
+     693.9
+    ],
+    [
+     2023.47,
+     2237.3,
+     697.9
+    ],
+    [
+     2023.77,
+     2266.5,
+     707.4
+    ],
+    [
+     2023.92,
+     2299.0,
+     710.3
+    ],
+    [
+     2024.05,
+     2334.5,
+     724.2
+    ],
+    [
+     2024.19,
+     2360.1,
+     724.9
+    ],
+    [
+     2024.31,
+     2405.5,
+     729.8
+    ],
+    [
+     2024.38,
+     2443.5,
+     724.3
+    ],
+    [
+     2024.5,
+     2512.3,
+     737.8
+    ],
+    [
+     2024.64,
+     2553.3,
+     741.9
+    ],
+    [
+     2024.94,
+     2580.9,
+     747.8
+    ],
+    [
+     2025.09,
+     2614.7,
+     741.9
+    ],
+    [
+     2025.22,
+     2651.7,
+     754.6
+    ],
+    [
+     2025.31,
+     2665.6,
+     755.1
+    ],
+    [
+     2025.42,
+     2695.1,
+     761.4
+    ],
+    [
+     2025.59,
+     2721.5,
+     759.1
+    ],
+    [
+     2025.67,
+     2741.2,
+     757.2
+    ],
+    [
+     2025.83,
+     2763.1,
+     765.9
+    ],
+    [
+     2025.97,
+     2790.8,
+     780.5
+    ],
+    [
+     2026.27,
+     2809.3,
+     786.4
+    ],
+    [
+     2026.45,
+     2832.4,
+     802.8
+    ],
+    [
+     2026.54,
+     2857.5,
+     816.4
+    ],
+    [
+     2026.74,
+     2869.8,
+     824.1
+    ],
+    [
+     2026.88,
+     2896.4,
+     847.8
+    ],
+    [
+     2026.91,
+     2906.5,
+     849.9
+    ]
+   ],
+   "names": [
+    "LEDGER",
+    "YARDSTICK"
+   ],
+   "grow_at": [
+    0.1,
+    0.88
+   ]
+  },
   "parts": [
    [
-    "One such loop has kept its record in public for thirteen years: an open-source chess engine.",
+    "One loop has kept that account in public for thirteen years: the chess engine Stockfish. Every accepted change carries its test result. Separately, the project keeps measuring the engine against its last release. That is the yardstick.",
     0
    ],
    [
-    "Add up every improvement it accepted, and you get about twenty-nine hundred rating points. So guess: did the engine really gain that much?",
+    "The ledger adds up to about twenty-nine hundred rating points. The yardstick saw eight hundred and fifty.",
     1
    ]
   ],
   "screen": [
    {
     "t": "title",
-    "text": "A ledger kept in public"
-   },
-   {
-    "t": "big",
-    "text": "13",
-    "cap": [
-     "YEARS OF ACCEPTED",
-     "IMPROVEMENTS"
-    ]
-   },
-   {
-    "t": "para",
-    "text": "An open-source chess engine."
-   },
-   {
-    "t": "rule",
-    "st": 1
-   },
-   {
-    "t": "tag",
-    "text": "GUESS FIRST",
-    "col": "coral",
-    "st": 1
-   },
-   {
-    "t": "para",
-    "text": "The ledger adds up to about 2,900 rating points. Did the engine really gain that much?",
-    "font": "serif",
-    "col": "coral",
-    "size": 50,
-    "st": 1
+    "text": "The ledger says 2,900. The yardstick says 850.",
+    "st": 0,
+    "size": 60,
+    "reveal": "words"
    }
-  ],
-  "icon": "chess",
-  "viz": {
-   "kind": "stacks",
-   "grow": [
-    0,
-    1
-   ],
-   "at": [
-    0.45,
-    0.97
-   ],
-   "show": 0.0,
-   "enter": "rain"
-  }
+  ]
  },
  {
   "id": "s3",
-  "label": "THE RUN",
+  "label": "WHY: LUCK",
+  "layout": "hero",
+  "viz": {
+   "kind": "sieve",
+   "c": [
+    960,
+    600
+   ],
+   "R": 400,
+   "show_at": [
+    0.02,
+    0.1
+   ],
+   "gate_at": [
+    0.18,
+    0.26
+   ],
+   "fall_at": [
+    0.38,
+    0.55
+   ],
+   "note": "THE PROJECT'S OWN NOTES SAY THE SAME",
+   "nshow_at": [
+    0.77,
+    0.83
+   ]
+  },
   "parts": [
    [
-    "I wrote down four predictions, then read more than seven thousand changes.",
+    "Why? A noisy test is passed most easily on a lucky run. I simulated the textbook version of such a test. A change worth nothing that slips through is written down exactly like a real one. And a change worth half of what the test looks for is written down at twice its worth.",
     0
    ],
    [
-    "And I set the ledger beside the engine's own yardstick: its regular test matches against its last release.",
+    "The engine's own developers say so in their notes: the numbers of passing changes are biased.",
     1
    ]
   ],
   "screen": [
    {
     "t": "title",
-    "text": "The run"
-   },
-   {
-    "t": "tag",
-    "text": "4 PREDICTIONS WRITTEN FIRST",
-    "col": "teal"
-   },
-   {
-    "t": "gap",
-    "h": 10
-   },
-   {
-    "t": "big",
-    "text": "7,297",
-    "cap": [
-     "CHANGES",
-     "READ"
-    ]
-   },
-   {
-    "t": "rule",
-    "st": 1
-   },
-   {
-    "t": "tag",
-    "text": "THE YARDSTICK",
-    "col": "teal",
-    "st": 1
-   },
-   {
-    "t": "para",
-    "text": "The engine’s own regular test matches against its last release.",
-    "size": 46,
-    "st": 1
+    "text": "A noisy test rewards luck",
+    "st": 0,
+    "size": 66,
+    "reveal": "words"
    }
-  ],
-  "icon": "gears",
-  "viz": {
-   "kind": "board",
-   "plies": [
-    10,
-    23
-   ],
-   "yaw": 2.3,
-   "pitch": 0.36,
-   "turn": -0.35,
-   "c": [
-    1380,
-    735
-   ],
-   "R": 215,
-   "zoom": [
-    1.0,
-    1.05
-   ],
-   "enter": "swirl"
-  },
-  "layout": "right"
+  ]
  },
  {
   "id": "s4",
-  "label": "THE RESULT",
+  "label": "EXPLAIN IT AWAY, 1",
+  "layout": "hero",
+  "viz": {
+   "kind": "sawtooth",
+   "c": [
+    960,
+    620
+   ],
+   "R": 400,
+   "pts": [
+    [
+     2013.17,
+     15.0
+    ],
+    [
+     2013.19,
+     13.4
+    ],
+    [
+     2013.19,
+     15.5
+    ],
+    [
+     2013.2,
+     17.8
+    ],
+    [
+     2013.24,
+     18.8
+    ],
+    [
+     2013.25,
+     15.4
+    ],
+    [
+     2013.26,
+     17.1
+    ],
+    [
+     2013.26,
+     19.0
+    ],
+    [
+     2013.27,
+     24.1
+    ],
+    [
+     2013.3,
+     28.3
+    ],
+    [
+     2013.31,
+     33.7
+    ],
+    [
+     2013.32,
+     30.9
+    ],
+    [
+     2013.37,
+     22.1
+    ],
+    [
+     2013.39,
+     26.7
+    ],
+    [
+     2013.41,
+     29.5
+    ],
+    [
+     2013.47,
+     35.5
+    ],
+    [
+     2013.5,
+     37.4
+    ],
+    [
+     2013.53,
+     39.3
+    ],
+    [
+     2013.54,
+     39.8
+    ],
+    [
+     2013.56,
+     48.8
+    ],
+    [
+     2013.59,
+     51.0
+    ],
+    [
+     2013.63,
+     56.7
+    ],
+    [
+     2013.66,
+     16.2
+    ],
+    [
+     2013.67,
+     19.3
+    ],
+    [
+     2013.68,
+     23.8
+    ],
+    [
+     2013.68,
+     27.7
+    ],
+    [
+     2013.69,
+     24.9
+    ],
+    [
+     2013.7,
+     24.3
+    ],
+    [
+     2013.7,
+     26.2
+    ],
+    [
+     2013.71,
+     31.6
+    ],
+    [
+     2013.73,
+     34.0
+    ],
+    [
+     2013.74,
+     33.5
+    ],
+    [
+     2013.74,
+     33.9
+    ],
+    [
+     2013.77,
+     36.6
+    ],
+    [
+     2013.77,
+     38.9
+    ],
+    [
+     2013.77,
+     39.3
+    ],
+    [
+     2013.78,
+     43.6
+    ],
+    [
+     2013.79,
+     49.5
+    ],
+    [
+     2013.8,
+     49.7
+    ],
+    [
+     2013.8,
+     50.1
+    ],
+    [
+     2013.8,
+     53.9
+    ],
+    [
+     2013.81,
+     55.2
+    ],
+    [
+     2013.82,
+     52.8
+    ],
+    [
+     2013.83,
+     59.7
+    ],
+    [
+     2013.85,
+     60.7
+    ],
+    [
+     2013.86,
+     61.2
+    ],
+    [
+     2013.91,
+     67.4
+    ],
+    [
+     2013.94,
+     7.9
+    ],
+    [
+     2013.96,
+     11.3
+    ],
+    [
+     2013.97,
+     18.6
+    ],
+    [
+     2013.99,
+     19.5
+    ],
+    [
+     2014.0,
+     25.4
+    ],
+    [
+     2014.02,
+     29.9
+    ],
+    [
+     2014.04,
+     29.8
+    ],
+    [
+     2014.05,
+     32.5
+    ],
+    [
+     2014.08,
+     36.7
+    ],
+    [
+     2014.11,
+     38.6
+    ],
+    [
+     2014.14,
+     38.9
+    ],
+    [
+     2014.15,
+     39.2
+    ],
+    [
+     2014.22,
+     43.7
+    ],
+    [
+     2014.27,
+     47.7
+    ],
+    [
+     2014.28,
+     49.2
+    ],
+    [
+     2014.3,
+     54.5
+    ],
+    [
+     2014.31,
+     57.1
+    ],
+    [
+     2014.34,
+     53.3
+    ],
+    [
+     2014.36,
+     57.1
+    ],
+    [
+     2014.37,
+     55.3
+    ],
+    [
+     2014.39,
+     53.3
+    ],
+    [
+     2014.42,
+     5.3
+    ],
+    [
+     2014.44,
+     8.3
+    ],
+    [
+     2014.49,
+     10.8
+    ],
+    [
+     2014.67,
+     15.9
+    ],
+    [
+     2014.79,
+     27.6
+    ],
+    [
+     2014.83,
+     31.0
+    ],
+    [
+     2014.86,
+     36.2
+    ],
+    [
+     2014.93,
+     41.4
+    ],
+    [
+     2014.97,
+     46.3
+    ],
+    [
+     2015.02,
+     52.1
+    ],
+    [
+     2015.21,
+     15.9
+    ],
+    [
+     2015.24,
+     19.0
+    ],
+    [
+     2015.27,
+     22.1
+    ],
+    [
+     2015.35,
+     28.8
+    ],
+    [
+     2015.43,
+     27.9
+    ],
+    [
+     2015.54,
+     30.7
+    ],
+    [
+     2015.57,
+     34.0
+    ],
+    [
+     2015.75,
+     44.2
+    ],
+    [
+     2015.81,
+     61.8
+    ],
+    [
+     2015.99,
+     62.6
+    ],
+    [
+     2016.07,
+     4.9
+    ],
+    [
+     2016.27,
+     15.3
+    ],
+    [
+     2016.44,
+     36.3
+    ],
+    [
+     2016.56,
+     49.7
+    ],
+    [
+     2016.63,
+     52.6
+    ],
+    [
+     2016.68,
+     66.5
+    ],
+    [
+     2016.77,
+     76.6
+    ],
+    [
+     2017.0,
+     5.2
+    ],
+    [
+     2017.08,
+     8.8
+    ],
+    [
+     2017.18,
+     10.8
+    ],
+    [
+     2017.3,
+     15.2
+    ],
+    [
+     2017.34,
+     20.2
+    ],
+    [
+     2017.47,
+     27.4
+    ],
+    [
+     2017.65,
+     29.3
+    ],
+    [
+     2017.75,
+     32.6
+    ],
+    [
+     2017.84,
+     35.2
+    ],
+    [
+     2017.92,
+     43.3
+    ],
+    [
+     2018.06,
+     57.2
+    ],
+    [
+     2018.16,
+     5.2
+    ],
+    [
+     2018.18,
+     6.9
+    ],
+    [
+     2018.19,
+     13.0
+    ],
+    [
+     2018.23,
+     13.8
+    ],
+    [
+     2018.25,
+     16.6
+    ],
+    [
+     2018.26,
+     16.6
+    ],
+    [
+     2018.31,
+     15.9
+    ],
+    [
+     2018.32,
+     14.6
+    ],
+    [
+     2018.33,
+     18.5
+    ],
+    [
+     2018.36,
+     24.9
+    ],
+    [
+     2018.39,
+     26.7
+    ],
+    [
+     2018.42,
+     28.2
+    ],
+    [
+     2018.44,
+     29.7
+    ],
+    [
+     2018.47,
+     32.0
+    ],
+    [
+     2018.54,
+     36.7
+    ],
+    [
+     2018.57,
+     35.8
+    ],
+    [
+     2018.57,
+     37.5
+    ],
+    [
+     2018.58,
+     37.7
+    ],
+    [
+     2018.6,
+     37.8
+    ],
+    [
+     2018.61,
+     40.9
+    ],
+    [
+     2018.62,
+     41.7
+    ],
+    [
+     2018.62,
+     43.1
+    ],
+    [
+     2018.65,
+     42.4
+    ],
+    [
+     2018.65,
+     44.2
+    ],
+    [
+     2018.67,
+     46.5
+    ],
+    [
+     2018.74,
+     46.9
+    ],
+    [
+     2018.78,
+     49.0
+    ],
+    [
+     2018.81,
+     52.8
+    ],
+    [
+     2018.83,
+     51.7
+    ],
+    [
+     2018.85,
+     50.4
+    ],
+    [
+     2018.88,
+     53.8
+    ],
+    [
+     2018.9,
+     54.2
+    ],
+    [
+     2018.93,
+     4.3
+    ],
+    [
+     2018.95,
+     8.1
+    ],
+    [
+     2018.96,
+     7.8
+    ],
+    [
+     2019.01,
+     7.2
+    ],
+    [
+     2019.02,
+     13.1
+    ],
+    [
+     2019.06,
+     14.0
+    ],
+    [
+     2019.19,
+     16.6
+    ],
+    [
+     2019.24,
+     16.6
+    ],
+    [
+     2019.31,
+     16.4
+    ],
+    [
+     2019.34,
+     16.6
+    ],
+    [
+     2019.37,
+     19.8
+    ],
+    [
+     2019.44,
+     19.9
+    ],
+    [
+     2019.47,
+     24.1
+    ],
+    [
+     2019.52,
+     24.4
+    ],
+    [
+     2019.56,
+     25.7
+    ],
+    [
+     2019.62,
+     32.2
+    ],
+    [
+     2019.65,
+     35.6
+    ],
+    [
+     2019.71,
+     37.6
+    ],
+    [
+     2019.73,
+     39.0
+    ],
+    [
+     2019.79,
+     44.6
+    ],
+    [
+     2019.84,
+     42.2
+    ],
+    [
+     2019.87,
+     43.1
+    ],
+    [
+     2019.89,
+     46.6
+    ],
+    [
+     2019.92,
+     44.9
+    ],
+    [
+     2019.94,
+     47.3
+    ],
+    [
+     2020.02,
+     51.5
+    ],
+    [
+     2020.04,
+     53.6
+    ],
+    [
+     2020.08,
+     0.8
+    ],
+    [
+     2020.16,
+     1.3
+    ],
+    [
+     2020.22,
+     2.9
+    ],
+    [
+     2020.27,
+     5.7
+    ],
+    [
+     2020.39,
+     16.0
+    ],
+    [
+     2020.43,
+     19.4
+    ],
+    [
+     2020.45,
+     20.9
+    ],
+    [
+     2020.58,
+     25.5
+    ],
+    [
+     2020.6,
+     83.4
+    ],
+    [
+     2020.6,
+     106.2
+    ],
+    [
+     2020.63,
+     121.5
+    ],
+    [
+     2020.67,
+     133.7
+    ],
+    [
+     2020.69,
+     6.5
+    ],
+    [
+     2020.74,
+     23.1
+    ],
+    [
+     2020.84,
+     28.0
+    ],
+    [
+     2020.87,
+     30.0
+    ],
+    [
+     2020.91,
+     30.6
+    ],
+    [
+     2020.95,
+     32.1
+    ],
+    [
+     2021.03,
+     32.4
+    ],
+    [
+     2021.12,
+     36.0
+    ],
+    [
+     2021.15,
+     1.3
+    ],
+    [
+     2021.22,
+     0.6
+    ],
+    [
+     2021.28,
+     1.5
+    ],
+    [
+     2021.45,
+     21.8
+    ],
+    [
+     2021.46,
+     25.6
+    ],
+    [
+     2021.49,
+     30.3
+    ],
+    [
+     2021.56,
+     2.7
+    ],
+    [
+     2021.62,
+     9.3
+    ],
+    [
+     2021.66,
+     15.0
+    ],
+    [
+     2021.7,
+     16.6
+    ],
+    [
+     2021.76,
+     18.7
+    ],
+    [
+     2021.79,
+     17.7
+    ],
+    [
+     2021.81,
+     17.9
+    ],
+    [
+     2021.91,
+     24.4
+    ],
+    [
+     2021.95,
+     26.4
+    ],
+    [
+     2021.97,
+     28.6
+    ],
+    [
+     2022.02,
+     30.5
+    ],
+    [
+     2022.08,
+     32.1
+    ],
+    [
+     2022.13,
+     33.1
+    ],
+    [
+     2022.36,
+     4.5
+    ],
+    [
+     2022.45,
+     5.7
+    ],
+    [
+     2022.53,
+     5.7
+    ],
+    [
+     2022.68,
+     6.9
+    ],
+    [
+     2022.76,
+     6.9
+    ],
+    [
+     2022.83,
+     8.5
+    ],
+    [
+     2022.92,
+     7.5
+    ],
+    [
+     2022.96,
+     8.6
+    ],
+    [
+     2023.0,
+     10.0
+    ],
+    [
+     2023.06,
+     11.4
+    ],
+    [
+     2023.11,
+     12.8
+    ],
+    [
+     2023.15,
+     11.7
+    ],
+    [
+     2023.21,
+     13.4
+    ],
+    [
+     2023.25,
+     14.4
+    ],
+    [
+     2023.3,
+     14.6
+    ],
+    [
+     2023.34,
+     14.4
+    ],
+    [
+     2023.42,
+     15.0
+    ],
+    [
+     2023.44,
+     17.6
+    ],
+    [
+     2023.47,
+     18.3
+    ],
+    [
+     2023.54,
+     0.1
+    ],
+    [
+     2023.61,
+     0.6
+    ],
+    [
+     2023.69,
+     7.7
+    ],
+    [
+     2023.77,
+     9.7
+    ],
+    [
+     2023.81,
+     10.5
+    ],
+    [
+     2023.84,
+     10.6
+    ],
+    [
+     2023.92,
+     12.6
+    ],
+    [
+     2024.0,
+     19.2
+    ],
+    [
+     2024.02,
+     25.5
+    ],
+    [
+     2024.05,
+     26.5
+    ],
+    [
+     2024.11,
+     22.8
+    ],
+    [
+     2024.13,
+     27.0
+    ],
+    [
+     2024.19,
+     27.1
+    ],
+    [
+     2024.24,
+     27.7
+    ],
+    [
+     2024.28,
+     23.5
+    ],
+    [
+     2024.31,
+     32.0
+    ],
+    [
+     2024.34,
+     28.9
+    ],
+    [
+     2024.36,
+     28.2
+    ],
+    [
+     2024.38,
+     26.5
+    ],
+    [
+     2024.41,
+     30.1
+    ],
+    [
+     2024.44,
+     35.6
+    ],
+    [
+     2024.5,
+     40.1
+    ],
+    [
+     2024.52,
+     41.5
+    ],
+    [
+     2024.56,
+     42.3
+    ],
+    [
+     2024.64,
+     44.1
+    ],
+    [
+     2024.67,
+     46.0
+    ],
+    [
+     2024.78,
+     9.0
+    ],
+    [
+     2024.87,
+     11.9
+    ],
+    [
+     2024.94,
+     13.0
+    ],
+    [
+     2025.01,
+     15.1
+    ],
+    [
+     2025.07,
+     17.0
+    ],
+    [
+     2025.09,
+     7.1
+    ],
+    [
+     2025.1,
+     10.8
+    ],
+    [
+     2025.15,
+     19.4
+    ],
+    [
+     2025.22,
+     19.8
+    ],
+    [
+     2025.24,
+     20.4
+    ],
+    [
+     2025.29,
+     23.3
+    ],
+    [
+     2025.31,
+     20.4
+    ],
+    [
+     2025.36,
+     23.7
+    ],
+    [
+     2025.39,
+     23.3
+    ],
+    [
+     2025.42,
+     26.6
+    ],
+    [
+     2025.56,
+     25.4
+    ],
+    [
+     2025.57,
+     18.4
+    ],
+    [
+     2025.59,
+     24.3
+    ],
+    [
+     2025.62,
+     20.4
+    ],
+    [
+     2025.64,
+     19.4
+    ],
+    [
+     2025.67,
+     22.4
+    ],
+    [
+     2025.74,
+     24.6
+    ],
+    [
+     2025.78,
+     29.3
+    ],
+    [
+     2025.83,
+     31.1
+    ],
+    [
+     2025.86,
+     32.9
+    ],
+    [
+     2025.91,
+     44.8
+    ],
+    [
+     2025.97,
+     45.7
+    ],
+    [
+     2026.0,
+     48.2
+    ],
+    [
+     2026.04,
+     46.6
+    ],
+    [
+     2026.13,
+     3.7
+    ],
+    [
+     2026.27,
+     8.6
+    ],
+    [
+     2026.34,
+     13.1
+    ],
+    [
+     2026.38,
+     16.8
+    ],
+    [
+     2026.45,
+     25.1
+    ],
+    [
+     2026.48,
+     27.5
+    ],
+    [
+     2026.5,
+     36.9
+    ],
+    [
+     2026.54,
+     38.7
+    ],
+    [
+     2026.56,
+     43.5
+    ],
+    [
+     2026.63,
+     44.7
+    ],
+    [
+     2026.71,
+     5.5
+    ],
+    [
+     2026.74,
+     7.1
+    ],
+    [
+     2026.78,
+     11.0
+    ],
+    [
+     2026.85,
+     20.9
+    ],
+    [
+     2026.88,
+     30.9
+    ],
+    [
+     2026.91,
+     32.9
+    ]
+   ],
+   "cut": 25.5,
+   "head": "RATING POINTS AHEAD OF THE LAST RELEASE",
+   "near": "CLOSE TO A RELEASE: 3.5 TIMES",
+   "far": "FAR AHEAD: 3.3 TIMES",
+   "grow_at": [
+    0.05,
+    0.6
+   ],
+   "split_at": [
+    0.7,
+    0.76
+   ]
+  },
   "parts": [
    [
-    "No.",
+    "So I tried to explain the gap away. First: maybe the yardstick shrinks. It measures against one old version, and such gaps compress as they grow. Then ledger and yardstick should agree better just after a release.",
     0
    ],
    [
-    "The yardstick measured eight hundred and fifty points. So the ledger claims three point four times what the yardstick saw.",
+    "They do not. Three and a half times close to a release. Three point three far from it.",
     1
-   ],
-   [
-    "All four predictions held.",
-    2
    ]
   ],
   "screen": [
    {
     "t": "title",
-    "text": "No.",
-    "size": 96
-   },
-   {
-    "t": "tag",
-    "text": "RATING POINTS GAINED",
-    "col": "soft",
-    "st": 1
-   },
-   {
-    "t": "bars",
-    "rows": [
-     [
-      "THE LEDGER SAYS",
-      2907,
-      "coral",
-      "2,907"
-     ],
-     [
-      "THE YARDSTICK MEASURED",
-      850,
-      "teal",
-      "850"
-     ]
-    ],
-    "st": 1
-   },
-   {
-    "t": "para",
-    "text": "The ledger claims 3.4 times what was measured.",
-    "font": "serif",
-    "col": "white",
-    "size": 48,
-    "st": 1
-   },
-   {
-    "t": "src",
-    "text": "INTERVAL 2.8 TO 4.2",
-    "st": 1
-   },
-   {
-    "t": "gap",
-    "h": 10
-   },
-   {
-    "t": "dots",
-    "met": 4,
-    "of": 4,
-    "text": "4 OF 4 PREDICTIONS MET",
-    "st": 2
+    "text": "Does the yardstick shrink? No.",
+    "st": 0,
+    "size": 64,
+    "reveal": "words"
    }
-  ],
-  "icon": "scales",
-  "viz": {
-   "kind": "stacks",
-   "grow": [
-    1,
-    1
-   ],
-   "show_at": [
-    0.15,
-    0.6
-   ],
-   "c": [
-    1575,
-    790
-   ],
-   "R": 255
-  }
+  ]
  },
  {
   "id": "s5",
-  "label": "THE CATCH",
+  "label": "EXPLAIN IT AWAY, 2",
+  "layout": "hero",
+  "viz": {
+   "kind": "diverge",
+   "c": [
+    960,
+    620
+   ],
+   "R": 400,
+   "rows": [
+    [
+     2019.71,
+     10.6,
+     2.0,
+     2.0
+    ],
+    [
+     2020.04,
+     30.5,
+     8.3,
+     3.5
+    ],
+    [
+     2020.58,
+     92.1,
+     14.4,
+     12.2
+    ],
+    [
+     2020.67,
+     106.3,
+     84.4,
+     72.1
+    ],
+    [
+     2021.12,
+     134.1,
+     88.3,
+     73.7
+    ],
+    [
+     2021.76,
+     217.3,
+     110.7,
+     89.1
+    ],
+    [
+     2022.68,
+     243.5,
+     112.9,
+     91.2
+    ],
+    [
+     2022.83,
+     257.9,
+     114.5,
+     91.7
+    ],
+    [
+     2023.06,
+     275.5,
+     114.8,
+     93.7
+    ],
+    [
+     2023.15,
+     292.2,
+     115.2,
+     94.0
+    ],
+    [
+     2023.25,
+     307.2,
+     117.9,
+     94.5
+    ],
+    [
+     2023.34,
+     326.2,
+     117.8,
+     95.3
+    ],
+    [
+     2023.44,
+     341.7,
+     121.0,
+     98.6
+    ],
+    [
+     2023.61,
+     353.9,
+     122.3,
+     99.0
+    ],
+    [
+     2023.77,
+     372.9,
+     131.4,
+     107.2
+    ],
+    [
+     2023.84,
+     391.2,
+     132.2,
+     106.0
+    ],
+    [
+     2024.0,
+     422.9,
+     140.9,
+     113.7
+    ],
+    [
+     2024.05,
+     440.9,
+     148.2,
+     119.8
+    ],
+    [
+     2024.13,
+     457.9,
+     148.7,
+     123.9
+    ],
+    [
+     2024.24,
+     506.6,
+     149.4,
+     126.9
+    ],
+    [
+     2024.31,
+     511.9,
+     153.7,
+     134.7
+    ],
+    [
+     2024.36,
+     533.5,
+     149.9,
+     136.0
+    ],
+    [
+     2024.41,
+     574.9,
+     151.8,
+     136.2
+    ],
+    [
+     2024.5,
+     618.7,
+     161.7,
+     137.2
+    ],
+    [
+     2024.56,
+     652.7,
+     164.0,
+     141.9
+    ],
+    [
+     2024.67,
+     659.7,
+     167.7,
+     139.5
+    ],
+    [
+     2024.94,
+     687.3,
+     171.7,
+     142.2
+    ],
+    [
+     2025.07,
+     709.4,
+     175.7,
+     149.2
+    ],
+    [
+     2025.1,
+     728.5,
+     169.5,
+     150.0
+    ],
+    [
+     2025.22,
+     758.1,
+     178.5,
+     153.4
+    ],
+    [
+     2025.29,
+     761.3,
+     182.0,
+     154.3
+    ],
+    [
+     2025.36,
+     781.3,
+     182.4,
+     157.5
+    ],
+    [
+     2025.42,
+     801.5,
+     185.3,
+     155.6
+    ],
+    [
+     2025.57,
+     815.3,
+     177.1,
+     157.0
+    ],
+    [
+     2025.62,
+     835.8,
+     179.2,
+     153.3
+    ],
+    [
+     2025.67,
+     847.6,
+     181.1,
+     154.6
+    ],
+    [
+     2025.78,
+     865.1,
+     188.0,
+     161.2
+    ],
+    [
+     2025.86,
+     873.3,
+     191.6,
+     164.1
+    ],
+    [
+     2025.97,
+     897.2,
+     204.5,
+     177.3
+    ],
+    [
+     2026.04,
+     905.2,
+     205.4,
+     178.1
+    ],
+    [
+     2026.34,
+     927.0,
+     214.7,
+     180.2
+    ],
+    [
+     2026.45,
+     938.7,
+     226.7,
+     189.2
+    ],
+    [
+     2026.5,
+     959.8,
+     238.6,
+     206.9
+    ],
+    [
+     2026.56,
+     968.1,
+     245.2,
+     210.9
+    ],
+    [
+     2026.74,
+     976.2,
+     248.0,
+     210.7
+    ],
+    [
+     2026.85,
+     993.6,
+     261.8,
+     221.1
+    ],
+    [
+     2026.91,
+     1012.8,
+     273.8,
+     233.0
+    ],
+    [
+     2026.91,
+     1012.8,
+     273.8,
+     233.0
+    ]
+   ],
+   "names": [
+    "LEDGER",
+    "YARDSTICK, 1 THREAD",
+    "YARDSTICK, 8 THREADS"
+   ],
+   "grow_at": [
+    0.2,
+    0.72
+   ]
+  },
   "parts": [
    [
-    "How far to trust this? My first run counted some changes twice. I fixed it, and published both runs.",
+    "Second: maybe this yardstick is the odd one out. For the last seven years there has been another: the same match on eight threads.",
     0
    ],
    [
-    "Part of the gap may also come from the two kinds of test using different conditions. And no person has checked it.",
+    "It measured less progress, not more. Against it, the ledger claims more than four times.",
     1
    ]
   ],
   "screen": [
    {
     "t": "title",
-    "text": "The catch"
-   },
-   {
-    "t": "bar",
-    "text": "My first run counted some changes twice. Fixed, and both runs are published.",
-    "col": "teal",
-    "size": 46
-   },
-   {
-    "t": "bar",
-    "text": "The two kinds of test also ran under different conditions.",
-    "col": "teal",
-    "size": 46,
-    "st": 1
+    "text": "A second yardstick? It sees even less.",
+    "st": 0,
+    "size": 62,
+    "reveal": "words"
    }
-  ],
-  "icon": "magnifier",
-  "viz": {
-   "kind": "board",
-   "plies": [
-    23,
-    34
-   ],
-   "yaw": -0.75,
-   "pitch": 0.82,
-   "turn": 0.25,
-   "zoom": [
-    1.0,
-    1.1
-   ]
-  },
-  "skip": [
-   5,
-   6
-  ],
-  "layout": "right"
+  ]
  },
  {
   "id": "s6",
-  "label": "WHAT IT MEANS",
+  "label": "EXPLAIN IT AWAY, 3",
+  "layout": "hero",
+  "viz": {
+   "kind": "eras",
+   "c": [
+    960,
+    575
+   ],
+   "R": 400,
+   "eras": [
+    [
+     2013.2,
+     2021.0,
+     2.85,
+     "SAME KIND OF OPENINGS",
+     0
+    ],
+    [
+     2021.0,
+     2023.5,
+     6.08,
+     "DIFFERENT",
+     1
+    ],
+    [
+     2023.5,
+     2026.9,
+     4.4,
+     "SAME KIND",
+     0
+    ]
+   ],
+   "subs": [
+    "2013 TO 2020",
+    "2021 TO 2023",
+    "SINCE 2023"
+   ],
+   "grow_at": [
+    0.1,
+    0.85
+   ],
+   "head": "HOW MANY TIMES THE YARDSTICK THE LEDGER CLAIMS"
+  },
   "parts": [
    [
-    "Still, this was a careful loop, run by people, and its ledger claimed more than three times the real gain.",
+    "Third: openings. For two and a half years, the ledger's tests and the yardstick started their games from different kinds of positions. In those years the ratio is six.",
     0
    ],
    [
-    "So would you trust an AI's own count of its wins?",
+    "That part is an artefact. But where both used the same kind, the ledger still claims three times the progress.",
     1
    ]
   ],
   "screen": [
    {
     "t": "title",
-    "text": "A careful loop, run by people"
-   },
+    "text": "Different openings? Only in part.",
+    "st": 0,
+    "size": 64,
+    "reveal": "words"
+   }
+  ]
+ },
+ {
+  "id": "s7",
+  "label": "THE CAUTIOUS COUNT",
+  "layout": "hero",
+  "viz": {
+   "kind": "forest",
+   "c": [
+    960,
+    620
+   ],
+   "R": 400,
+   "max": 8.0,
+   "rows": [
+    [
+     "WHOLE RECORD",
+     2.81,
+     4.15,
+     3.42,
+     0
+    ],
+    [
+     "CLOSE TO A RELEASE",
+     2.54,
+     4.75,
+     3.49,
+     0
+    ],
+    [
+     "FAR AHEAD OF IT",
+     2.74,
+     4.23,
+     3.34,
+     0
+    ],
+    [
+     "SECOND YARDSTICK",
+     2.65,
+     7.58,
+     4.35,
+     0
+    ],
+    [
+     "SAME KIND OF OPENINGS",
+     2.55,
+     3.91,
+     3.15,
+     0
+    ],
+    [
+     "MOST CAUTIOUS COUNT",
+     1.97,
+     2.98,
+     2.43,
+     1
+    ]
+   ],
+   "grow_at": [
+    0.03,
+    0.7
+   ]
+  },
+  "parts": [
+   [
+    "So count it the most cautious way: only changes submitted as gains, only matched openings.",
+    0
+   ],
+   [
+    "Still two point four times. And however I cut it, never less than about two.",
+    1
+   ]
+  ],
+  "screen": [
    {
-    "t": "para",
-    "text": "Its ledger still claimed more than three times the measured gain.",
-    "font": "serif",
-    "col": "white",
-    "size": 54
-   },
+    "t": "title",
+    "text": "However it is cut: at least twice",
+    "st": 0,
+    "size": 64,
+    "reveal": "words"
+   }
+  ]
+ },
+ {
+  "id": "s8",
+  "label": "AND FOR AI",
+  "layout": "right",
+  "viz": {
+   "kind": "ranges2",
+   "c": [
+    510,
+    560
+   ],
+   "R": 340,
+   "rows": [
+    [
+     "CHOSEN ON 16 TEST ITEMS",
+     13,
+     20
+    ],
+    [
+     "CHOSEN ON 256 TEST ITEMS",
+     1,
+     5
+    ]
+   ],
+   "zero": "THE TRUE SCORE",
+   "grow_at": [
+    0.2,
+    0.5
+   ],
+   "cure": "FRESH ITEMS: NO BIAS ON AVERAGE",
+   "cshow": [
+    0,
+    1
+   ],
+   "cshow_at": [
+    0.51,
+    0.58
+   ]
+  },
+  "parts": [
+   [
+    "Does this carry over to AI? In one study, models rewrote their own instructions and kept what scored better. With sixteen test items, the kept score ran thirteen to twenty points above the truth.",
+    0
+   ],
+   [
+    "The cure was fresh items, never used for choosing. A yardstick. And one self-improving research agent is reported to have kept its gains on benchmarks its loop never saw.",
+    1
+   ]
+  ],
+  "screen": [
    {
-    "t": "gap",
-    "h": 60
+    "t": "title",
+    "text": "The same curse, the same cure",
+    "st": 0,
+    "size": 64
    },
    {
     "t": "bar",
-    "text": "Would you trust an AI’s own count of its wins?",
-    "col": "teal",
-    "size": 68,
-    "st": 1
+    "text": "Scores used for choosing run high.",
+    "st": 0,
+    "col": "coral",
+    "size": 42
    },
    {
-    "t": "gap",
-    "h": 30
+    "t": "bar",
+    "text": "Fresh items remove the bias.",
+    "st": 1,
+    "col": "teal",
+    "size": 42
    },
    {
     "t": "src",
-    "text": "IDEA 55 OF 73, FROM A 72-HOUR IDEA SPRINT | SOURCE: THE ENGINE’S PUBLIC COMMIT LOG AND TEST TABLE"
+    "text": "HU AND TANG, ARXIV 2610.09239  ·  SRIKANTH ET AL., ARXIV 2609.26457  ·  ABSTRACTS READ",
+    "st": 0
    }
-  ],
-  "icon": "loop",
+  ]
+ },
+ {
+  "id": "s9",
+  "label": "THE CATCH",
   "viz": {
-   "kind": "stacks",
+   "kind": "mill",
+   "c": [
+    1400,
+    560
+   ],
+   "R": 340,
+   "total": 2907,
    "grow": [
     1,
     1
    ],
-   "show": 1.0,
-   "zoom": [
-    1.0,
-    1.12
+   "truth": [
+    0,
+    1
    ],
-   "yaw": -0.2
-  }
+   "truth_at": [
+    0.58,
+    0.7
+   ],
+   "real": 0.29,
+   "real_label": "THE YARDSTICK: 850"
+  },
+  "parts": [
+   [
+    "The catch: one engine, in a field where testing is cheap. I never saw the failed tests, and I simulated luck for a textbook test only, not the engine's own rule. Eleven of my thirteen guesses held.",
+    0
+   ],
+   [
+    "The rule I take from it: a loop's own ledger is not a measurement. Keep a yardstick the loop never touches.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Keep a yardstick the loop never touches",
+    "st": 0,
+    "size": 60
+   },
+   {
+    "t": "bar",
+    "text": "One engine. Failed tests not seen.",
+    "st": 0,
+    "col": "coral",
+    "size": 42
+   },
+   {
+    "t": "bar",
+    "text": "11 of 13 guesses held.",
+    "st": 0,
+    "col": "white",
+    "size": 42
+   },
+   {
+    "t": "src",
+    "text": "IDEA 55  ·  A CHESS ENGINE'S COMMIT LOG AND REGRESSION TESTS  ·  ONE RUN EACH",
+    "st": 0
+   }
+  ]
  }
 ]
