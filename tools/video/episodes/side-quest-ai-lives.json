@@ -1,0 +1,383 @@
+[
+ {
+  "id": "s1",
+  "label": "WHY CARE",
+  "look": "particles",
+  "theme": "violet",
+  "icon": "magnifier",
+  "viz": {
+   "kind": "tiles",
+   "n": 100,
+   "cols": 10,
+   "on": [
+    0,
+    0.7
+   ],
+   "at": [
+    0.45,
+    0.92
+   ],
+   "enter": "burst"
+  },
+  "parts": [
+   [
+    "What do people actually do with AI? Not what the adverts show.",
+    0
+   ],
+   [
+    "One study read a sample of one and a half million chats.",
+    1
+   ],
+   [
+    "More than seventy percent were not about work at all.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "What is AI actually for?",
+    "st": 0,
+    "size": 78
+   },
+   {
+    "t": "bar",
+    "text": "More than 70% of chats: not work.",
+    "st": 2,
+    "col": "teal",
+    "size": 46
+   },
+   {
+    "t": "src",
+    "text": "NBER WORKING PAPER 34255  ·  1.5 MILLION CONVERSATIONS SAMPLED",
+    "st": 1
+   }
+  ],
+  "series": "SIDE QUEST"
+ },
+ {
+  "id": "s2",
+  "label": "THE TOP THREE",
+  "icon": "loop",
+  "viz": {
+   "kind": "podium",
+   "h": [
+    1.0,
+    0.8,
+    0.62
+   ],
+   "win": 0,
+   "grow": [
+    0,
+    1
+   ],
+   "at": [
+    0.2,
+    0.8
+   ],
+   "enter": "swirl"
+  },
+  "parts": [
+   [
+    "A second study ranked what people say they use it for.",
+    0
+   ],
+   [
+    "First place: someone to talk to.",
+    1
+   ],
+   [
+    "Second: organising my life.",
+    2
+   ],
+   [
+    "Third: finding purpose. Writing code came fifth.",
+    3
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "The top three are not about work",
+    "st": 0,
+    "size": 66
+   },
+   {
+    "t": "bar",
+    "text": "1. Someone to talk to",
+    "st": 1,
+    "col": "white",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "2. Organising my life",
+    "st": 2,
+    "col": "white",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "3. Finding purpose",
+    "st": 3,
+    "col": "white",
+    "size": 44
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "label": "WHAT WORKS",
+  "icon": "scales",
+  "layout": "right",
+  "viz": {
+   "kind": "crowd",
+   "new": [
+    0,
+    0.15
+   ],
+   "at": [
+    0.6,
+    0.95
+   ],
+   "yaw": 0.4
+  },
+  "parts": [
+   [
+    "What does the evidence support? Asking before you decide: about half of all messages, and the kind people rate highest.",
+    0
+   ],
+   [
+    "A tutor that makes you do the work: in one physics course, the authors report more learning in less time.",
+    1
+   ],
+   [
+    "And a warning. In a four-week trial, the people who leaned on a chatbot most ended up lonelier.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "What the evidence supports",
+    "st": 0,
+    "size": 66
+   },
+   {
+    "t": "bar",
+    "text": "Ask before you decide.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "A tutor that makes you work.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Lean on it too much: lonelier.",
+    "st": 2,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "PHYSICS TRIAL, 194 STUDENTS  ·  FOUR-WEEK TRIAL, 981 PEOPLE  ·  THE AUTHORS REPORT",
+    "st": 1
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "label": "WHAT FEW TRY",
+  "icon": "chess",
+  "viz": {
+   "kind": "board",
+   "plies": [
+    0,
+    9
+   ],
+   "yaw": 0.55,
+   "pitch": 0.5,
+   "turn": 0.3,
+   "enter": "rain"
+  },
+  "parts": [
+   [
+    "Here is what few people try. Use it against yourself.",
+    0
+   ],
+   [
+    "Ask it to argue the other side.",
+    1
+   ],
+   [
+    "Have it play the other person before a hard conversation.",
+    2
+   ],
+   [
+    "Tell it your plan failed, a year from now, and ask why.",
+    3
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Use it against yourself",
+    "st": 0,
+    "size": 74
+   },
+   {
+    "t": "bar",
+    "text": "Argue the other side.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Rehearse the hard conversation.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "“This plan failed. Why?”",
+    "st": 3,
+    "col": "teal",
+    "size": 44
+   }
+  ]
+ },
+ {
+  "id": "s5",
+  "label": "NOT YET TRIED",
+  "icon": "loop",
+  "layout": "right",
+  "viz": {
+   "kind": "sand",
+   "level": [
+    0.9,
+    0.3
+   ]
+  },
+  "parts": [
+   [
+    "And here is what almost nobody does. Nearly all use today is one person, one chat, one sitting.",
+    0
+   ],
+   [
+    "Stretch it across time. The same twenty questions every year, and it shows how your answers changed.",
+    1
+   ],
+   [
+    "A scorecard of your own predictions.",
+    2
+   ],
+   [
+    "A manual of your home, kept as you talk through each repair.",
+    3
+   ],
+   [
+    "These last ideas are the AI's own, and untested.",
+    4
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Stretch it across time",
+    "st": 0,
+    "size": 74
+   },
+   {
+    "t": "bar",
+    "text": "A yearly interview with yourself.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "A scorecard for your own judgment.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "A manual of your home.",
+    "st": 3,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "THESE THREE ARE THE AI'S OWN IDEAS  ·  UNTESTED",
+    "st": 4
+   }
+  ]
+ },
+ {
+  "id": "s6",
+  "label": "TRY IT TONIGHT",
+  "icon": "scales",
+  "viz": {
+   "kind": "skyline",
+   "vals": [
+    0.3,
+    0.42,
+    0.4,
+    0.55,
+    0.6,
+    0.72,
+    0.8,
+    0.95
+   ],
+   "grow": [
+    0,
+    1
+   ],
+   "at": [
+    0.15,
+    0.85
+   ],
+   "hi": 7
+  },
+  "parts": [
+   [
+    "Try one tonight. Before your next real decision, say what you expect, and how sure you are.",
+    0
+   ],
+   [
+    "Then let it keep score.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Tonight: write one prediction down",
+    "st": 0,
+    "size": 66
+   },
+   {
+    "t": "bar",
+    "text": "Then let it keep score.",
+    "st": 1,
+    "col": "teal",
+    "size": 46
+   },
+   {
+    "t": "src",
+    "text": "FULL WRITE-UP: LINK IN THE DESCRIPTION",
+    "st": 1
+   }
+  ]
+ }
+]
