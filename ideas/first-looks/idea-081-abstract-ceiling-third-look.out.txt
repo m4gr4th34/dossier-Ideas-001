@@ -1,0 +1,38 @@
+Idea 81 third look: does the pile-up at arXiv's abstract limit survive when the length of the paper is held fixed?
+
+Written on 29 December 2026 AFTER the first and second looks and BEFORE any abstract length was set against a page count
+(the parsing was tested on number theory, five papers of January 2025). One run. Everything printed is reported.
+
+Why: the ordinary explanation of the first look is that papers got longer (idea 80: the median stated length went from
+11 to 18 pages) and a longer paper needs a longer abstract. If that is the whole story, then among papers of the same
+stated length the share of abstracts near the limit should hardly move. This look could sink the bet.
+
+Data: arXiv's public query interface (export.arxiv.org). October 2022 and October 2026, every paper listed in quant-ph by
+date of first submission whose home category is quant-ph and whose comment states a page count (the first number
+followed by "pages"). Bands: under 10 pages, 10 to 20, over 20. No abstract is read by anyone; only its length is kept.
+
+Predictions, each with the drafter's probability, and pass marks:
+  L1 (60 percent)  Among papers stating 10 to 20 pages, the share of abstracts of 1,700 characters or more in October
+                   2026 is at least 1.5 times the share in October 2022.
+  L2 (50 percent)  The share rises from 2022 to 2026 in each of the three bands.
+  L3 (75 percent)  The ordinary explanation's own prediction: within October 2026 the share is higher among papers over
+                   20 pages than among papers under 10 pages.
+  L4 (55 percent)  With October 2022's mix of the three bands and October 2026's share in each band, the share near the
+                   limit is still at least 10 percent.
+
+October 2022  home papers 705  stating a page count 434  share near the limit, all home papers 5.53 percent; those stating a count 6.45 percent; those stating none 4.06 percent
+   under 10 pages   papers  131 (30.2 percent of those stating a count)  at 1,700 characters or more   2  share 1.53 percent  mean 936 characters
+   10 to 20 pages   papers  196 (45.2 percent of those stating a count)  at 1,700 characters or more  11  share 5.61 percent  mean 1112 characters
+   over 20 pages    papers  107 (24.7 percent of those stating a count)  at 1,700 characters or more  15  share 14.02 percent  mean 1190 characters
+October 2026  home papers 1751  stating a page count 1070  share near the limit, all home papers 15.02 percent; those stating a count 15.89 percent; those stating none 13.66 percent
+   under 10 pages   papers  184 (17.2 percent of those stating a count)  at 1,700 characters or more   9  share 4.89 percent  mean 1122 characters
+   10 to 20 pages   papers  433 (40.5 percent of those stating a count)  at 1,700 characters or more  52  share 12.01 percent  mean 1281 characters
+   over 20 pages    papers  453 (42.3 percent of those stating a count)  at 1,700 characters or more 109  share 24.06 percent  mean 1412 characters
+10 to 20 pages: 5.61 percent in 2022, 12.01 percent in 2026, ratio 2.14
+2026 shares with the 2022 mix of bands: 12.83 percent
+L1 share among 10 to 20 pages at least 1.5 times: MET
+L2 share rises in each of the three bands: MET
+L3 in 2026, over 20 pages higher than under 10 pages: MET
+L4 2026 shares with the 2022 mix at least 10 percent: MET
+papers read against papers reported: 3213 of 3213
+done

@@ -748,7 +748,7 @@
 
 <details class="deeper reveal"><summary>See what happened</summary><div class="body"><b>Yes.</b> <b>15.02%</b> of abstracts in October 2026 have 1,700 characters or more, against 5.53 percent in October 2022; the limit is 1,920. Abstracts were already lengthening before 2022, and longer papers may explain part of it. <span class="mono">●●●○ 3 of 4 predictions written first were met</span> <em>First look, run once by the AI drafter. Nobody has checked it.</em></div></details>
 
-<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">In a first look run once by the AI drafter on the abstracts of every quant-ph paper of eight Octobers <button class="cite" data-c="arxivabstracts2026">arXiv abstract lengths ’26</button>, the share of abstracts of 1,700 characters or more, within about a tenth of arXiv's limit of 1,920, went from 5.53 percent in October 2022 to 15.02 percent in October 2026, most of it in the last year; the mean went from 157.1 to 179.8 words and the spread of lengths narrowed. Three of four predictions written first were met; the drafter expected a flat mean from 2019 to 2022 and it rose by 12.7 words. An experiment seen as an excerpt found abstracts rewritten by a model shorter than human ones and more alike in length <button class="cite" data-c="rewriteexp2026">model-rewritten abstracts ’26</button>: the second half fits, the first does not. A second look the same day, run once and unchecked, found every month from December 2025 above every month of 2024, and single-author abstracts nearer the limit than the rest (19.20 against 14.24 percent in October 2026); its four predictions were met.</div></details>
+<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">In a first look run once by the AI drafter on the abstracts of every quant-ph paper of eight Octobers <button class="cite" data-c="arxivabstracts2026">arXiv abstract lengths ’26</button>, the share of abstracts of 1,700 characters or more, within about a tenth of arXiv's limit of 1,920, went from 5.53 percent in October 2022 to 15.02 percent in October 2026, most of it in the last year; the mean went from 157.1 to 179.8 words and the spread of lengths narrowed. Three of four predictions written first were met; the drafter expected a flat mean from 2019 to 2022 and it rose by 12.7 words. An experiment reports abstracts rewritten by a model shorter than human ones and more alike in length <button class="cite" data-c="rewriteexp2026">Akpinar et al. ’26</button>: the second half fits, the first does not. A second look the same day, run once and unchecked, found every month from December 2025 above every month of 2024, and single-author abstracts nearer the limit than the rest (19.20 against 14.24 percent in October 2026); its four predictions were met. A third look held the paper's stated length fixed: among papers of 10 to 20 pages the share went from 5.61 to 12.01 percent, so longer papers account for about a third of the rise; its four predictions were met.</div></details>
 
 <p class="meta"><span class="mono">16 of 20 · below the bar on upside · one unchecked first look · claims I81-C, I81-N, I81-E · chapter idea-081.html</span></p>
 
@@ -1255,7 +1255,7 @@
   <p class="lede">A survey's verification weight sits mostly in the <a href="dossier.html">citation audit</a>; the console here runs the <em>consistency</em> checks — cross-avenue totals, internal arithmetic, and the rule that every forecast carries a dated signpost. Same arithmetic as <span class="mono">verification/verify_numbers.py</span>, which CI reruns on every commit.</p>
   <div class="console">
     <div class="console-head">
-      <span class="label">consistency console · <span id="ncheck">289</span> checks</span>
+      <span class="label">consistency console · <span id="ncheck">291</span> checks</span>
       <button id="run">Run all checks</button>
     </div>
     <div id="log" aria-live="polite" data-baked="1">
@@ -1548,7 +1548,9 @@
       <div class="row"><span class="badge p">PASS</span><span class="what">287 · Idea 81: 180.9 words less 160.9 words is 20.0 words</span></div>
       <div class="row"><span class="badge p">PASS</span><span class="what">288 · Idea 81: 144.4 words times 0.365 is 52.7 words</span></div>
       <div class="row"><span class="badge p">PASS</span><span class="what">289 · Idea 81: 179.8 words times 0.279 is 50.2 words</span></div>
-      <div class="tally">TOTAL: 289 checks · 289 pass · 0 fail — All checks pass — the survey is internally consistent.</div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">290 · Idea 81: 12.01 percent over 5.61 percent is 2.14 times</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">291 · Idea 81: 15.89 less 12.83, over 15.89 less 6.45, is 0.32</span></div>
+      <div class="tally">TOTAL: 291 checks · 291 pass · 0 fail — All checks pass — the survey is internally consistent.</div>
     </div>
   </div>
 </section>
@@ -2611,9 +2613,9 @@ h.innerHTML='<a href="'+u(m[1])+'">'+h.innerHTML+' →</a>';});})();
   "src": "export.arxiv.org/api/query; scripts and printed output in ideas/first-looks (idea 81)"
  },
  "rewriteexp2026": {
-  "who": "A preprint on trust in research summaries (January 2026)",
-  "what": "In the excerpt seen, human-written abstracts in the study averaged 189 tokens, model-generated ones 175 and model-rewritten ones 143, and abstracts with model involvement were more consistent in length. Seen only as a search excerpt; the page was not opened.",
-  "src": "‘LLM or Human? Perceptions of Trust and Information Quality in Research Summaries’, arXiv:2601.15556, appendix on textual characteristics"
+  "who": "Akpinar, Avula, Lee, Dang, Razat and Murdock, preprint (arXiv, January 2026)",
+  "what": "A survey experiment on whether readers trained in machine learning can tell human-written abstracts from model-written ones. Its appendix on the texts reports human-written abstracts averaging about 189 tokens, model-generated ones about 175 and model-rewritten ones about 143, the model versions more alike in length, under a guideline of 150 to 200 words. Here it counts against the bet: models asked for an abstract did not pad it.",
+  "src": "N.-J. Akpinar, S. Avula, C. J. Lee, B. Dang, K. Razat, V. Murdock, ‘LLM or Human? Perceptions of Trust and Information Quality in Research Summaries’, arXiv:2601.15556 (2026), Appendix A.1"
  }
 }
 </script>

@@ -384,7 +384,7 @@ Did the share of quantum physics abstracts within about a tenth of arXiv's lengt
 
 **The idea behind it, with sources**
 
-In a first look run once by the AI drafter on the abstracts of every quant-ph paper of eight Octobers [arXiv abstract lengths ’26], the share of abstracts of 1,700 characters or more, within about a tenth of arXiv's limit of 1,920, went from 5.53 percent in October 2022 to 15.02 percent in October 2026, most of it in the last year; the mean went from 157.1 to 179.8 words and the spread of lengths narrowed. Three of four predictions written first were met; the drafter expected a flat mean from 2019 to 2022 and it rose by 12.7 words. An experiment seen as an excerpt found abstracts rewritten by a model shorter than human ones and more alike in length [model-rewritten abstracts ’26]: the second half fits, the first does not. A second look the same day, run once and unchecked, found every month from December 2025 above every month of 2024, and single-author abstracts nearer the limit than the rest (19.20 against 14.24 percent in October 2026); its four predictions were met.
+In a first look run once by the AI drafter on the abstracts of every quant-ph paper of eight Octobers [arXiv abstract lengths ’26], the share of abstracts of 1,700 characters or more, within about a tenth of arXiv's limit of 1,920, went from 5.53 percent in October 2022 to 15.02 percent in October 2026, most of it in the last year; the mean went from 157.1 to 179.8 words and the spread of lengths narrowed. Three of four predictions written first were met; the drafter expected a flat mean from 2019 to 2022 and it rose by 12.7 words. An experiment reports abstracts rewritten by a model shorter than human ones and more alike in length [Akpinar et al. ’26]: the second half fits, the first does not. A second look the same day, run once and unchecked, found every month from December 2025 above every month of 2024, and single-author abstracts nearer the limit than the rest (19.20 against 14.24 percent in October 2026); its four predictions were met. A third look held the paper's stated length fixed: among papers of 10 to 20 pages the share went from 5.61 to 12.01 percent, so longer papers account for about a third of the rise; its four predictions were met.
 
 `16 of 20 · below the bar on upside · one unchecked first look · claims I81-C, I81-N, I81-E · chapter idea-081.html`
 
@@ -1353,8 +1353,10 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 81: 180.9 words less 160.9 words is 20.0 words
 - [PASS] Idea 81: 144.4 words times 0.365 is 52.7 words
 - [PASS] Idea 81: 179.8 words times 0.279 is 50.2 words
+- [PASS] Idea 81: 12.01 percent over 5.61 percent is 2.14 times
+- [PASS] Idea 81: 15.89 less 12.83, over 15.89 less 6.45, is 0.32
 
-**TOTAL: 289 checks · 289 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 291 checks · 291 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 ## References
 
@@ -1460,7 +1462,7 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 
 - **arXiv abstract lengths ’26** — arXiv's public query interface, queried 29 December 2026. For each October from 2019 to 2026, every paper listed in quant-ph by date of first submission whose home category is quant-ph, 7,096 in all, and the length of its abstract in characters and words, with runs of white space counted once. Read by a script that kept only the lengths; no person read any abstract. *export.arxiv.org/api/query; scripts and printed output in ideas/first-looks (idea 81)*
 
-- **model-rewritten abstracts ’26** — A preprint on trust in research summaries (January 2026). In the excerpt seen, human-written abstracts in the study averaged 189 tokens, model-generated ones 175 and model-rewritten ones 143, and abstracts with model involvement were more consistent in length. Seen only as a search excerpt; the page was not opened. *‘LLM or Human? Perceptions of Trust and Information Quality in Research Summaries’, arXiv:2601.15556, appendix on textual characteristics*
+- **Akpinar et al. ’26** — Akpinar, Avula, Lee, Dang, Razat and Murdock, preprint (arXiv, January 2026). A survey experiment on whether readers trained in machine learning can tell human-written abstracts from model-written ones. Its appendix on the texts reports human-written abstracts averaging about 189 tokens, model-generated ones about 175 and model-rewritten ones about 143, the model versions more alike in length, under a guideline of 150 to 200 words. Here it counts against the bet: models asked for an abstract did not pad it. *N.-J. Akpinar, S. Avula, C. J. Lee, B. Dang, K. Razat, V. Murdock, ‘LLM or Human? Perceptions of Trust and Information Quality in Research Summaries’, arXiv:2601.15556 (2026), Appendix A.1*
 
 - **Arlt ’25** — Arlt, Gu and Krenn (2025). Describes AI-Mandel, an LLM agent that forms quantum-physics ideas from the literature and turns them into experiment designs with a domain-specific design tool. Its abstract reports ideas and follow-up papers but no laboratory run, which is the gap this idea aims at. *‘Towards autonomous quantum physics research using LLM agents with access to intelligent tools’, arXiv:2511.11752, submitted 13 Nov 2025 (preprint)*
 
