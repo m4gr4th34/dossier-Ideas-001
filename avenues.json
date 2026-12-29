@@ -525,6 +525,17 @@
    ]
   },
   {
+   "name": "Idea 81 · The abstract hits the ceiling",
+   "thesis": "One quantum physics abstract in seven now runs within a tenth of arXiv's length limit. Four years ago it was one in eighteen. Conjecture with one unchecked first look, scored 16 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "arxivabstracts2026",
+    "rewriteexp2026"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -838,6 +849,17 @@
    "cites": [
     "owncards2026",
     "outcomeguess2026"
+   ]
+  },
+  {
+   "name": "Idea 80 · The swelling paper",
+   "thesis": "The median quantum physics paper grew from 11 pages to 18 in seven years, and a quarter now run to thirty or more. Conjecture with one unchecked first look, scored 15 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "arxivpages2026",
+    "llmlength2025"
    ]
   },
   {
@@ -2558,6 +2580,90 @@
     "expr": "(41 + 3) / (70 + 8)",
     "lo": 0.564,
     "hi": 0.565
+   },
+   {
+    "label": "Idea 80 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
+    "expr": "3 + 2 + 5 + 5",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 80: 18 pages less 14 pages is 4 pages",
+    "expr": "18 - 14",
+    "lo": 3.99,
+    "hi": 4.01
+   },
+   {
+    "label": "Idea 80: 46 pages less 32 pages is 14 pages",
+    "expr": "46 - 32",
+    "lo": 13.99,
+    "hi": 14.01
+   },
+   {
+    "label": "Idea 80: 18 pages over 11 pages is 1.64",
+    "expr": "18 / 11",
+    "lo": 1.63,
+    "hi": 1.64
+   },
+   {
+    "label": "Idea 81 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20",
+    "expr": "3 + 3 + 5 + 5",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 81: 179.8 words less 157.1 words is 22.7 words",
+    "expr": "179.8 - 157.1",
+    "lo": 22.69,
+    "hi": 22.71
+   },
+   {
+    "label": "Idea 81: 15.02 percent over 5.53 percent is 2.72",
+    "expr": "15.02 / 5.53",
+    "lo": 2.71,
+    "hi": 2.72
+   },
+   {
+    "label": "Idea 81: 1,700 characters is 88.5 percent of 1,920",
+    "expr": "100 * 1700 / 1920",
+    "lo": 88.5,
+    "hi": 88.6
+   },
+   {
+    "label": "Idea 81: 179.8 words less 164.5 words is 15.3 words",
+    "expr": "179.8 - 164.5",
+    "lo": 15.29,
+    "hi": 15.31
+   },
+   {
+    "label": "Idea 81: 164.5 words less 144.4 words is 20.1 words",
+    "expr": "164.5 - 144.4",
+    "lo": 20.09,
+    "hi": 20.11
+   },
+   {
+    "label": "Idea 81: 174.3 words less 147.6 words is 26.7 words",
+    "expr": "174.3 - 147.6",
+    "lo": 26.69,
+    "hi": 26.71
+   },
+   {
+    "label": "Idea 81: 180.9 words less 160.9 words is 20.0 words",
+    "expr": "180.9 - 160.9",
+    "lo": 19.99,
+    "hi": 20.01
+   },
+   {
+    "label": "Idea 81: 144.4 words times 0.365 is 52.7 words",
+    "expr": "144.4 * 0.365",
+    "lo": 52.7,
+    "hi": 52.8
+   },
+   {
+    "label": "Idea 81: 179.8 words times 0.279 is 50.2 words",
+    "expr": "179.8 * 0.279",
+    "lo": 50.1,
+    "hi": 50.2
    }
   ]
  }

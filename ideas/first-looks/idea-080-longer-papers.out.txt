@@ -1,0 +1,34 @@
+Idea 80 first look: are quantum physics papers getting longer?
+
+Written on 29 December 2026 BEFORE any page count for the years 2019 to 2023 or 2025 was seen. Two numbers were already
+known from idea 78's second look, part C, and are said here so nobody is misled: among papers whose home category is
+quant-ph that state a page count, the median single-author paper had 15 pages in October 2024 and 21 in October 2026, and
+the median paper with two or more authors 15 and 18. The parsing was tested on number theory, five papers of January 2025.
+One run. Everything printed is reported.
+
+The bet: writing got cheap when language models arrived, so papers should have grown longer, and only since then.
+
+Data: arXiv's public query interface (export.arxiv.org). For each October from 2019 to 2026, every paper listed in quant-ph
+by date of first submission whose home category is quant-ph, and the page count its submitter typed in the comment field
+("12 pages, 3 figures"). No paper is opened. A stated count can include appendices and supplements.
+
+Predictions, each with the drafter's probability, and pass marks:
+  P1 (65 percent)  The median stated page count in October 2026 is at least 2 pages above the median in October 2023.
+  P2 (60 percent)  The medians of October 2019, 2020, 2021, 2022 and 2023 all lie within 1 page of one another.
+  P3 (55 percent)  From October 2023 to October 2026 the 90th percentile rises by more pages than the median does.
+  P4 (70 percent)  In every one of the eight Octobers between 55 and 66 percent of home papers state a page count.
+
+October 2019  home papers   503  state a page count 61.8 percent  median 11 pages  mean 14.7  quarter under 8  one in ten over 27  six pages or fewer 18.6 percent  thirty pages or more 7.7 percent
+October 2020  home papers   553  state a page count 62.9 percent  median 12.0 pages  mean 16.7  quarter under 8  one in ten over 30  six pages or fewer 13.2 percent  thirty pages or more 10.9 percent
+October 2021  home papers   641  state a page count 66.6 percent  median 13 pages  mean 17.0  quarter under 9  one in ten over 30  six pages or fewer 12.4 percent  thirty pages or more 10.8 percent
+October 2022  home papers   705  state a page count 61.6 percent  median 13.0 pages  mean 16.7  quarter under 9  one in ten over 33  six pages or fewer 13.8 percent  thirty pages or more 11.8 percent
+October 2023  home papers   768  state a page count 59.6 percent  median 14.0 pages  mean 18.9  quarter under 9  one in ten over 32  six pages or fewer 11.4 percent  thirty pages or more 12.7 percent
+October 2024  home papers   964  state a page count 60.1 percent  median 15 pages  mean 19.1  quarter under 9  one in ten over 37  six pages or fewer 10.4 percent  thirty pages or more 16.6 percent
+October 2025  home papers  1211  state a page count 59.0 percent  median 16.0 pages  mean 21.5  quarter under 10  one in ten over 42  six pages or fewer 8.5 percent  thirty pages or more 20.3 percent
+October 2026  home papers  1751  state a page count 61.1 percent  median 18.0 pages  mean 24.3  quarter under 12  one in ten over 46  six pages or fewer 6.9 percent  thirty pages or more 24.8 percent
+median, October 2023: 14.0 pages; October 2026: 18.0 pages; one in ten over: 32 and 46 pages
+P1 median up by at least 2 pages from 2023 to 2026: MET
+P2 medians of 2019 to 2023 within 1 page of one another: NOT MET
+P3 the 90th percentile rose by more pages than the median: MET
+P4 between 55 and 66 percent state a count every year: NOT MET
+papers read against papers reported, all years: 9653 of 9653

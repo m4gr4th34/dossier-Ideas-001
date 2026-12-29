@@ -1,0 +1,36 @@
+Idea 81 first look: are abstracts piling up against arXiv's length limit?
+
+Written on 29 December 2026 BEFORE any abstract length was seen (the parsing was tested on number theory, five papers of
+January 2025). One run. Everything printed is reported.
+
+The bet: a language model asked for an abstract fills the space it is given. arXiv allows 1,920 characters. If more
+abstracts are drafted or polished by models, more of them should sit just under that limit, and abstracts should grow
+more alike in length.
+
+Data: arXiv's public query interface (export.arxiv.org). For each October from 2019 to 2026, every paper listed in quant-ph
+by date of first submission whose home category is quant-ph, and its abstract as the interface returns it, with runs of
+white space counted as one character. No abstract is read by anyone; only its length is kept.
+
+Predictions, each with the drafter's probability, and pass marks:
+  P1 (65 percent)  The mean abstract is at least 10 words longer in October 2026 than in October 2022.
+  P2 (60 percent)  The share of abstracts of 1,700 characters or more in October 2026 is at least twice the share in
+                   October 2022.
+  P3 (55 percent)  Abstracts are more alike in length: the standard deviation of the word count divided by its mean is
+                   lower in October 2026 than in October 2022.
+  P4 (70 percent)  From October 2019 to October 2022 the mean word count changes by less than 8 words.
+
+October 2019  home papers   503  mean 144.4 words  median 138  spread over mean 0.365  1,700 characters or more 4.37 percent  over 1,920 characters 0.00 percent  longest 1916 characters  under 100 words 20.3 percent
+October 2020  home papers   553  mean 146.8 words  median 142  spread over mean 0.360  1,700 characters or more 5.79 percent  over 1,920 characters 0.00 percent  longest 1911 characters  under 100 words 18.4 percent
+October 2021  home papers   641  mean 152.6 words  median 148  spread over mean 0.352  1,700 characters or more 5.62 percent  over 1,920 characters 0.00 percent  longest 1919 characters  under 100 words 16.7 percent
+October 2022  home papers   705  mean 157.1 words  median 154  spread over mean 0.325  1,700 characters or more 5.53 percent  over 1,920 characters 0.00 percent  longest 1919 characters  under 100 words 13.0 percent
+October 2023  home papers   768  mean 158.5 words  median 151.5  spread over mean 0.334  1,700 characters or more 7.03 percent  over 1,920 characters 0.13 percent  longest 1922 characters  under 100 words 12.0 percent
+October 2024  home papers   964  mean 159.5 words  median 156.0  spread over mean 0.312  1,700 characters or more 6.85 percent  over 1,920 characters 0.00 percent  longest 1919 characters  under 100 words 11.0 percent
+October 2025  home papers  1211  mean 164.5 words  median 161  spread over mean 0.300  1,700 characters or more 9.91 percent  over 1,920 characters 0.00 percent  longest 1918 characters  under 100 words 8.7 percent
+October 2026  home papers  1751  mean 179.8 words  median 179  spread over mean 0.279  1,700 characters or more 15.02 percent  over 1,920 characters 0.00 percent  longest 1920 characters  under 100 words 5.3 percent
+mean words, October 2022: 157.1; October 2026: 179.8; difference +22.7
+1,700 characters or more, October 2022: 5.53 percent; October 2026: 15.02 percent; ratio 2.72
+P1 mean at least 10 words longer in 2026 than 2022: MET
+P2 share at 1,700 characters or more at least doubled: MET
+P3 spread over mean lower in 2026 than 2022: MET
+P4 mean changes by less than 8 words from 2019 to 2022: NOT MET
+papers read against papers reported, all years: 9653 of 9653

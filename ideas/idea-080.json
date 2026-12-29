@@ -1,0 +1,169 @@
+{
+ "n": 80,
+ "name": "The swelling paper: are quantum physics papers getting longer?",
+ "field": "Quantum physics; science of science",
+ "slot": "Tuesday 29 December 2026, 10:10 PT (daily engine)",
+ "scores": {
+  "upside": 3,
+  "novelty": 2,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet, tested once: writing got cheap when language models arrived, so papers should have grown longer, and only since then. In a first look run once by the AI drafter on the page counts that submitters type beside their papers, the median quantum physics paper on arXiv that states a length had 11 pages in October 2019, 14 in October 2023 and 18 in October 2026; the share with thirty pages or more went from 7.7 to 24.8 percent. Two of four written predictions were met. The half of the bet that said only since then failed: papers were already growing by about a page every year or two before the tools, and the last year added two. We conjecture that cheaper writing is part of the recent step, and this count cannot show that.",
+ "summary": "In a first look run once by the AI drafter on the page counts typed in the comment field of every quant-ph paper of eight Octobers [[arxivpages2026]], the median stated length rose from 11 pages in October 2019 to 14 in October 2023 and 18 in October 2026, and the length that one paper in ten exceeds rose from 27 to 46 pages. Two of four predictions written first were met: the rise since 2023 and the faster growth of the longest papers; the drafter expected flat medians before 2023 and they were not flat. A study of computer science papers, seen as an excerpt, reports more model-modified text in shorter papers than in longer ones [[llmlength2025]], which points the other way. About six papers in ten state a length, and a stated length can include appendices.",
+ "pitch": [
+  "A paper costs its writer weeks and its reader an hour. If the writing gets cheap and the reading does not, papers should swell.",
+  "The drafter took the page count that authors type beside their arXiv submissions, twelve pages and three figures and the like, for every quantum physics paper first posted in October, for eight years [[arxivpages2026]].",
+  "October 2019: the median paper that states a length had 11 pages. October 2023: 14. October 2026: 18.",
+  "The long papers grew fastest. In October 2019 one paper in ten ran past 27 pages; in October 2026 one in ten runs past 46, and a quarter have thirty pages or more.",
+  "The short paper is thinning out: six pages or fewer was 18.6 percent of papers in 2019 and 6.9 percent in 2026.",
+  "The drafter had bet that lengths were flat until the tools came. They were not. The median climbed a page every year or two from 2019 on, and then two pages in the last year."
+ ],
+ "pitch_punch": "The median quantum physics paper grew from 11 pages to 18 in seven years, and a quarter now run to thirty or more.",
+ "why_now": [
+  "The page counts are free and typed by the authors themselves; the whole count took sixteen requests [[arxivpages2026]].",
+  "First run, by the AI drafter, four predictions written first, each with a probability. Met (65 percent): the median of October 2026 is at least 2 pages above October 2023 (18 against 14). Not met (60 percent): the medians of October 2019 to 2023 were expected to lie within 1 page of one another, and they run 11, 12, 13, 13, 14. Met (55 percent): from 2023 to 2026 the length that one paper in ten exceeds rose by more pages than the median (14 against 4). Not met (70 percent): between 55 and 66 percent were expected to state a page count every year, and October 2021 stood at 66.6 percent.",
+  "Two numbers were known before this run, from idea 78's second look: the medians of October 2024 and October 2026 for papers with two or more authors, 15 and 18 pages. The script says so at its head.",
+  "The last twelve months stand out: the median went from 16 to 18 pages and the share with thirty pages or more from 20.3 to 24.8 percent, in the same year in which the share of single-author papers rose (idea 78).",
+  "What others report, seen as an excerpt only: in computer science, shorter papers show more model-modified sentences than longer ones [[llmlength2025]]. That is the opposite of the simple story told here."
+ ],
+ "why_punch": "Readers' time is the scarce thing in science, and nobody is counting how fast the pile grows per paper.",
+ "experiment": [
+  "Day 0, done once by the AI drafter and unchecked: the count above.",
+  "Days 1 to 3: repeat month by month from January 2024, and split by number of authors, to see whether the step of the last year falls in the months from December 2025.",
+  "Days 4 to 7: for a sample of papers of October 2023 and October 2026, take the page count from the paper itself and separate main text from appendices, by a rule written first.",
+  "Days 8 to 14: repeat in two other categories, one mathematical and one experimental, to see whether the swelling follows the fields where single-author papers rose."
+ ],
+ "exp_punch": "Date the step, split main text from appendix, then see whether the fields that went solo are the fields that swelled.",
+ "breakthrough": [
+  "A dated, re-runnable gauge of how much there is to read per paper in one field.",
+  "A test of whether the long tail, not the typical paper, is where cheap writing shows first.",
+  "A number that referees and editors can hold against their own workload."
+ ],
+ "risks": [
+  "Papers were already growing before the tools; most of the rise may be an old trend.",
+  "Only about six papers in ten state a length, and those may differ from the rest.",
+  "A stated length can include appendices, supplements and references, and habits of stating it may have changed.",
+  "One month a year, one field, one run, and no paper was opened.",
+  "A longer paper is not a worse paper, and nothing here measures what the extra pages hold."
+ ],
+ "open": "that cheaper writing with language models is behind the recent step in paper length is a conjecture: this count shows the lengths and nothing about their cause, and the growth began before the tools. It is claim <span class=\"mono\">I80-C</span> in the public ledger. That nobody has published this count for quant-ph is claim <span class=\"mono\">I80-N</span>, true only to our knowledge after one search on another question, and doubtful. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: the six in ten who state a length are not like the four who do not.",
+ "rejected": [
+  "Two candidates were sketched for this slot and both were tested. Neither reaches the sprint's bar, and both are published as tested first looks, by the author's direction of 26 December 2026 to keep a daily engine running after the sprint.",
+  "Counting how often the word delve appears in quantum physics abstracts. Dropped after one search and before any count: the rise and fall of such marker words is already measured on all of arXiv and on biomedical abstracts through 2026."
+ ],
+ "score_note": "Upside 3: a gauge of reading load that can be re-run in any field. Novelty 2: length trends are a known topic and one search found none for this field, on another question. Data speed 5: tested within the hour. Solo fit 5: one free query interface. Total 15, below the bar.",
+ "cost": "Nothing but time. The page counts are free. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 80: 18 pages less 14 pages is 4 pages",
+   "expr": "18 - 14",
+   "lo": 3.99,
+   "hi": 4.01
+  },
+  {
+   "label": "Idea 80: 46 pages less 32 pages is 14 pages",
+   "expr": "46 - 32",
+   "lo": 13.99,
+   "hi": 14.01
+  },
+  {
+   "label": "Idea 80: 18 pages over 11 pages is 1.64",
+   "expr": "18 / 11",
+   "lo": 1.63,
+   "hi": 1.64
+  }
+ ],
+ "card_cites": [
+  "arxivpages2026",
+  "llmlength2025"
+ ],
+ "tried": "One count with four predictions written down first was run once by the AI drafter on 29 December 2026 on the page counts typed beside the quant-ph papers of the Octobers of 2019 to 2026 whose home category is quant-ph. The median stated length was 11 pages in October 2019, 14 in October 2023 and 18 in October 2026; two of four predictions were met, and the drafter's guess that lengths were flat before 2023 was not. About six papers in ten state a length; no paper was opened and nothing was checked by a person.",
+ "card": {
+  "order": 26,
+  "topic": "Paper length",
+  "ask": "Is the median stated length of a quantum physics paper on arXiv at least two pages greater in October 2026 than in October 2023?",
+  "answer": "Yes",
+  "big": "18 pages",
+  "says": "is the median in October 2026, against 14 in October 2023 and 11 in October 2019; a quarter of papers now state thirty pages or more. Lengths were already rising before 2023. About six papers in ten state a length.",
+  "met": 2,
+  "of": 4
+ },
+ "cites": {
+  "arxivpages2026": {
+   "chip": "arXiv page counts ’26",
+   "who": "arXiv's public query interface, queried 29 December 2026",
+   "what": "For each October from 2019 to 2026, every paper listed in quant-ph by date of first submission whose home category is quant-ph, 7,096 in all, and the page count typed in its comment field where one is given. Read by a script; no person read any paper.",
+   "src": "export.arxiv.org/api/query; script and printed output in ideas/first-looks (idea 80)",
+   "kind": "repo",
+   "read": "page"
+  },
+  "llmlength2025": {
+   "chip": "length and model use ’25",
+   "who": "A dissertation chapter on language models in scientific writing (2025)",
+   "what": "In the excerpt seen, computer science papers on arXiv below the median length showed more model-modified sentences in their abstracts than longer ones by September 2024, 22.0 against 19.3 percent. Seen only as a search excerpt; the page was not opened.",
+   "src": "‘Computational Approaches to Understanding Large Language Model Impact on Writing and Information Ecosystems’, arXiv:2506.17467, section on paper length",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I80-C",
+   "Idea 80 conjecture: cheaper writing with language models is behind the recent step in the length of quantum physics papers",
+   "EST",
+   "no test of cause; one count run once by the AI drafter (I80-D1); proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I80-N",
+   "A count of stated page counts for quant-ph by October, 2019 to 2026, is, to our knowledge, not published",
+   "NOVEL",
+   "one web search by an AI reader on 29 December 2026, made for another question; not a systematic review",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I80-E",
+   "Idea 80 scores: upside 3, novelty 2, data speed 5, solo fit 5; total 15, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I80-D1",
+   "One run on the page counts stated by home quant-ph papers, Octobers 2019 to 2026 (9,653 listed papers read of 9,653 reported): median 11, 12, 13, 13, 14, 15, 16, 18 pages; one in ten over 27, 30, 30, 33, 32, 37, 42, 46 pages; thirty pages or more 7.7 percent in 2019 and 24.8 percent in 2026; six pages or fewer 18.6 and 6.9 percent; 59.0 to 66.6 percent state a count (two of four predictions met)",
+   "EST",
+   "computed once by the AI drafter's script; printed output in ideas/first-looks; not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I80-X1",
+   "Assumptions: a page count typed in the comment field is the paper's length; the papers that state one stand for the rest; the primary category marks a paper's home field; October stands for the year",
+   "EST",
+   "none; drafter's assumptions",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I80-N1",
+   "Sums only: 18 - 14 is 4; 46 - 32 is 14; 18 / 11 is 1.64",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I80-S1",
+   "arXiv's public query interface returns each paper's comment field and primary category by category and date (export.arxiv.org)",
+   "REPORTED",
+   "queried once by the drafter's script; no person read the papers",
+   "REPORTED"
+  ],
+  [
+   "I80-S2",
+   "Shorter computer science papers show more model-modified sentences than longer ones, 22.0 against 19.3 percent by September 2024 (arXiv:2506.17467)",
+   "CITE",
+   "search-engine excerpt only; page not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

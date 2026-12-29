@@ -1,0 +1,64 @@
+Idea 81 second look: when did abstracts start to fill up, and is it the single-author papers?
+
+Written on 29 December 2026 AFTER the eight Octobers of the first look were seen (idea-081-abstract-ceiling.py) and BEFORE
+any monthly figure or any split by number of authors was seen. One run. Everything printed is reported.
+
+Why: idea 78's second look found that the share of single-author papers in quant-ph stays up from December 2025. If the
+longer abstracts come from the same change, they should turn in the same months; and if people working alone with a model
+are behind them, single-author abstracts should sit nearer the limit than the rest. Either check could separate the two.
+
+Data: arXiv's public query interface, every month from January 2024 to November 2026, papers listed in quant-ph by date of
+first submission whose home category is quant-ph: the abstract's length and the number of authors. Nothing is read.
+
+Predictions, each with the drafter's probability, and pass marks:
+  M1 (60 percent)  Every month from December 2025 to November 2026 has a larger share of abstracts of 1,700 characters or
+                   more than every month of 2024.
+  M2 (65 percent)  The mean abstract of November 2026 has more words than that of every month of 2024 and 2025.
+  M3 (55 percent)  In October 2026 the share of abstracts of 1,700 characters or more is higher among single-author papers
+                   than among papers with two or more authors.
+  M4 (55 percent)  From October 2024 to October 2026 the mean word count rises more among single-author papers than among
+                   the rest.
+
+2024-01  home papers   669  mean 157.5 words  1,700 characters or more 5.23 percent  under 100 words 11.2 percent
+2024-02  home papers   814  mean 160.2 words  1,700 characters or more 6.76 percent  under 100 words 11.9 percent
+2024-03  home papers   782  mean 160.5 words  1,700 characters or more 6.14 percent  under 100 words 10.7 percent
+2024-04  home papers   828  mean 159.5 words  1,700 characters or more 7.13 percent  under 100 words 11.0 percent
+2024-05  home papers   875  mean 159.5 words  1,700 characters or more 6.63 percent  under 100 words 10.3 percent
+2024-06  home papers   824  mean 157.7 words  1,700 characters or more 5.10 percent  under 100 words 9.6 percent
+2024-07  home papers   853  mean 159.2 words  1,700 characters or more 6.21 percent  under 100 words 11.6 percent
+2024-08  home papers   784  mean 158.4 words  1,700 characters or more 6.25 percent  under 100 words 12.0 percent
+2024-09  home papers   822  mean 159.4 words  1,700 characters or more 7.42 percent  under 100 words 10.7 percent
+2024-10  home papers   964  mean 159.5 words  1,700 characters or more 6.85 percent  under 100 words 11.0 percent
+2024-11  home papers   890  mean 160.7 words  1,700 characters or more 7.08 percent  under 100 words 10.4 percent
+2024-12  home papers   872  mean 162.9 words  1,700 characters or more 6.88 percent  under 100 words 9.4 percent
+2025-01  home papers   768  mean 154.4 words  1,700 characters or more 5.86 percent  under 100 words 13.2 percent
+2025-02  home papers   795  mean 160.2 words  1,700 characters or more 7.80 percent  under 100 words 9.7 percent
+2025-03  home papers   980  mean 160.9 words  1,700 characters or more 7.35 percent  under 100 words 9.8 percent
+2025-04  home papers   971  mean 160.0 words  1,700 characters or more 7.42 percent  under 100 words 10.6 percent
+2025-05  home papers   968  mean 158.9 words  1,700 characters or more 6.30 percent  under 100 words 10.2 percent
+2025-06  home papers   991  mean 157.5 words  1,700 characters or more 5.65 percent  under 100 words 10.6 percent
+2025-07  home papers  1036  mean 160.5 words  1,700 characters or more 7.34 percent  under 100 words 10.0 percent
+2025-08  home papers   906  mean 163.2 words  1,700 characters or more 8.94 percent  under 100 words 9.1 percent
+2025-09  home papers  1081  mean 160.6 words  1,700 characters or more 7.96 percent  under 100 words 8.7 percent
+2025-10  home papers  1211  mean 164.5 words  1,700 characters or more 9.91 percent  under 100 words 8.7 percent
+2025-11  home papers   989  mean 161.9 words  1,700 characters or more 7.68 percent  under 100 words 8.0 percent
+2025-12  home papers  1186  mean 161.7 words  1,700 characters or more 9.36 percent  under 100 words 11.0 percent
+2026-01  home papers   977  mean 161.6 words  1,700 characters or more 8.19 percent  under 100 words 9.4 percent
+2026-02  home papers   947  mean 163.6 words  1,700 characters or more 9.82 percent  under 100 words 7.6 percent
+2026-03  home papers  1292  mean 166.5 words  1,700 characters or more 9.29 percent  under 100 words 7.3 percent
+2026-04  home papers  1321  mean 171.7 words  1,700 characters or more 13.25 percent  under 100 words 7.0 percent
+2026-05  home papers  1360  mean 171.1 words  1,700 characters or more 12.87 percent  under 100 words 6.4 percent
+2026-06  home papers  1259  mean 173.1 words  1,700 characters or more 12.31 percent  under 100 words 6.9 percent
+2026-07  home papers  1520  mean 174.9 words  1,700 characters or more 15.13 percent  under 100 words 6.8 percent
+2026-08  home papers  1345  mean 174.8 words  1,700 characters or more 14.87 percent  under 100 words 6.8 percent
+2026-09  home papers  1816  mean 177.2 words  1,700 characters or more 16.30 percent  under 100 words 6.1 percent
+2026-10  home papers  1751  mean 179.8 words  1,700 characters or more 15.02 percent  under 100 words 5.3 percent
+2026-11  home papers  1682  mean 179.3 words  1,700 characters or more 15.04 percent  under 100 words 7.4 percent
+largest share at 1,700 characters or more in a month of 2024: 7.42 percent; smallest from December 2025 on: 8.19 percent
+M1 every month from December 2025 above every month of 2024: MET
+M2 November 2026 mean above every month of 2024 and 2025: MET
+October 2024  single-author 100 papers: 10.00 percent at 1,700 characters or more, mean 147.6 words | two or more authors 864 papers: 6.48 percent, mean 160.9 words
+October 2026  single-author 276 papers: 19.20 percent at 1,700 characters or more, mean 174.3 words | two or more authors 1475 papers: 14.24 percent, mean 180.9 words
+M3 single-author share near the limit higher than the rest in October 2026: MET
+M4 mean rises more among single-author papers: MET
+papers read against papers reported, all months: 49673 of 49673

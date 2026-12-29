@@ -1,0 +1,222 @@
+{
+ "n": 81,
+ "name": "The abstract hits the ceiling: are abstracts filling arXiv's length limit?",
+ "field": "Quantum physics; science of science",
+ "slot": "Tuesday 29 December 2026, 10:10 PT (daily engine)",
+ "scores": {
+  "upside": 3,
+  "novelty": 3,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet, tested once: a language model asked for an abstract fills the space it is given, and arXiv gives 1,920 characters. If more abstracts are drafted or polished by models, more should sit just under that limit and abstracts should grow alike in length. In a first look run once by the AI drafter on quantum physics abstracts, 15.02 percent had 1,700 characters or more in October 2026 against 5.53 percent in October 2022, the mean grew from 157.1 to 179.8 words, and abstracts under 100 words fell from 13.0 to 5.3 percent. Three of four written predictions were met. Abstracts were already lengthening before the tools, and one experiment seen as an excerpt found model-rewritten abstracts shorter, not longer. We conjecture that models are part of the recent step, and this count cannot show that.",
+ "summary": "In a first look run once by the AI drafter on the abstracts of every quant-ph paper of eight Octobers [[arxivabstracts2026]], the share of abstracts of 1,700 characters or more, within about a tenth of arXiv's limit of 1,920, went from 5.53 percent in October 2022 to 15.02 percent in October 2026, most of it in the last year; the mean went from 157.1 to 179.8 words and the spread of lengths narrowed. Three of four predictions written first were met; the drafter expected a flat mean from 2019 to 2022 and it rose by 12.7 words. An experiment seen as an excerpt found abstracts rewritten by a model shorter than human ones and more alike in length [[rewriteexp2026]]: the second half fits, the first does not. A second look the same day, run once and unchecked, found every month from December 2025 above every month of 2024, and single-author abstracts nearer the limit than the rest (19.20 against 14.24 percent in October 2026); its four predictions were met.",
+ "pitch": [
+  "arXiv lets an abstract run to 1,920 characters. For years few came close.",
+  "The drafter measured the length of every quantum physics abstract first posted in October, for eight years [[arxivabstracts2026]].",
+  "In October 2022, one abstract in eighteen had 1,700 characters or more. In October 2026, one in seven.",
+  "The short abstract is going. Under 100 words: one in five in 2019, one in eight in 2022, one in nineteen in 2026.",
+  "Abstracts are also more alike. The spread of their lengths, set against the mean, fell from 0.365 in 2019 to 0.279 in 2026.",
+  "Most of the step is recent: the mean abstract gained 15 words between October 2025 and October 2026, against 20 in the six years before."
+ ],
+ "pitch_punch": "One quantum physics abstract in seven now runs within a tenth of arXiv's length limit. Four years ago it was one in eighteen.",
+ "why_now": [
+  "The abstracts are free; only their lengths were kept; the whole count took sixteen requests [[arxivabstracts2026]].",
+  "First run, by the AI drafter, four predictions written first, each with a probability. Met (65 percent): the mean abstract of October 2026 is at least 10 words longer than that of October 2022 (179.8 against 157.1). Met (60 percent): the share at 1,700 characters or more at least doubled (15.02 against 5.53 percent, ratio 2.72). Met (55 percent): the spread over the mean is lower (0.279 against 0.325). Not met (70 percent): the mean was expected to change by less than 8 words from 2019 to 2022, and it rose from 144.4 to 157.1.",
+  "So abstracts were lengthening before the tools. What is new is the pace: 164.5 words in October 2025, 179.8 a year later.",
+  "What others report, seen as excerpts only: in one experiment, abstracts rewritten by a model were shorter than the human ones and more alike in length [[rewriteexp2026]]; a study of publishing trends lists longer abstracts among changes across fields [[pubtrends2025]].",
+  "A caution on the third prediction. The spread of lengths set against the mean fell, as predicted, but the spread itself hardly moved: about 52.7 words in October 2019 and 50.2 in October 2026 (mean times the ratio). Abstracts did not so much grow alike as slide, all together, toward the limit, while the short ones went missing.",
+  "Second look, the same day, run once by the AI drafter and unchecked; four predictions written first, each with a probability [[arxivabstracts2026]]. Every month from January 2024 to November 2026, home papers only, 49,673 listed papers read. Met (60 percent): every month from December 2025 has a larger share at 1,700 characters or more than every month of 2024 (smallest 8.19 percent, against a largest of 7.42). Met (65 percent): the mean of November 2026, 179.3 words, is above every month of 2024 and 2025. Met (55 percent): in October 2026 the share near the limit is higher among single-author papers, 19.20 percent of 276, than among papers with two or more authors, 14.24 percent of 1,475. Met (55 percent): from October 2024 to October 2026 the mean rose more among single-author papers (147.6 to 174.3 words) than among the rest (160.9 to 180.9).",
+  "The rest moved too: among papers with two or more authors the share near the limit went from 6.48 to 14.24 percent in two years. And the months show a second step in April 2026, from about 9 percent to about 13, the same month in which the share of single-author papers stepped up in idea 78's count."
+ ],
+ "why_punch": "A hard limit turns a soft habit into something you can count: how many abstracts press against it.",
+ "experiment": [
+  "Day 0, done once by the AI drafter and unchecked: the count above.",
+  "Days 1 to 3 (done once on 29 December 2026 as the second look): repeat month by month from January 2024 and split by number of authors, to date the step and see whether single-author papers lead it.",
+  "Days 4 to 7: repeat in categories with other habits, mathematics and experimental particle physics, where abstracts are short by custom.",
+  "Days 8 to 14: for papers posted in two versions, compare the length of the first abstract with the last, to see whether abstracts grow on revision."
+ ],
+ "exp_punch": "Date the step, see who leads it, then try fields where a short abstract is the custom.",
+ "breakthrough": [
+  "A gauge that needs no reading and no word list: the share of abstracts near a fixed limit.",
+  "A measure of sameness, the narrowing spread of lengths, that marker words cannot give.",
+  "A check on whether style changes follow the same months as the rise of single-author papers."
+ ],
+ "risks": [
+  "Abstracts were lengthening before the tools; part of the rise is an old trend.",
+  "Longer papers (idea 80) may simply need longer abstracts.",
+  "An experiment found model-rewritten abstracts shorter; the mechanism claimed here may be wrong.",
+  "One month a year, one field, one run, and nobody read an abstract.",
+  "The threshold of 1,700 characters was chosen by the drafter before the run and is arbitrary."
+ ],
+ "open": "that language models are behind the abstracts pressing against arXiv's limit is a conjecture: this count shows the lengths and nothing about their cause. It is claim <span class=\"mono\">I81-C</span> in the public ledger. That nobody has published this count is claim <span class=\"mono\">I81-N</span>, true only to our knowledge after one search, and doubtful. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: longer papers need longer abstracts, and papers are longer.",
+ "rejected": [
+  "Two candidates were sketched for this slot and both were tested. Neither reaches the sprint's bar, and both are published as tested first looks, by the author's direction of 26 December 2026 to keep a daily engine running after the sprint.",
+  "Counting how often the word delve appears in quantum physics abstracts. Dropped after one search and before any count: the rise and fall of such marker words is already measured on all of arXiv and on biomedical abstracts through 2026."
+ ],
+ "score_note": "Upside 3: a re-runnable gauge of sameness that needs no word list. Novelty 3: vocabulary and readability are well studied; one search found no count of abstracts near a length limit. Data speed 5: tested within the hour. Solo fit 5: one free query interface. Total 16, below the bar.",
+ "cost": "Nothing but time. The abstracts are free. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 81: 179.8 words less 157.1 words is 22.7 words",
+   "expr": "179.8 - 157.1",
+   "lo": 22.69,
+   "hi": 22.71
+  },
+  {
+   "label": "Idea 81: 15.02 percent over 5.53 percent is 2.72",
+   "expr": "15.02 / 5.53",
+   "lo": 2.71,
+   "hi": 2.72
+  },
+  {
+   "label": "Idea 81: 1,700 characters is 88.5 percent of 1,920",
+   "expr": "100 * 1700 / 1920",
+   "lo": 88.5,
+   "hi": 88.6
+  },
+  {
+   "label": "Idea 81: 179.8 words less 164.5 words is 15.3 words",
+   "expr": "179.8 - 164.5",
+   "lo": 15.29,
+   "hi": 15.31
+  },
+  {
+   "label": "Idea 81: 164.5 words less 144.4 words is 20.1 words",
+   "expr": "164.5 - 144.4",
+   "lo": 20.09,
+   "hi": 20.11
+  },
+  {
+   "label": "Idea 81: 174.3 words less 147.6 words is 26.7 words",
+   "expr": "174.3 - 147.6",
+   "lo": 26.69,
+   "hi": 26.71
+  },
+  {
+   "label": "Idea 81: 180.9 words less 160.9 words is 20.0 words",
+   "expr": "180.9 - 160.9",
+   "lo": 19.99,
+   "hi": 20.01
+  },
+  {
+   "label": "Idea 81: 144.4 words times 0.365 is 52.7 words",
+   "expr": "144.4 * 0.365",
+   "lo": 52.7,
+   "hi": 52.8
+  },
+  {
+   "label": "Idea 81: 179.8 words times 0.279 is 50.2 words",
+   "expr": "179.8 * 0.279",
+   "lo": 50.1,
+   "hi": 50.2
+  }
+ ],
+ "card_cites": [
+  "arxivabstracts2026",
+  "rewriteexp2026"
+ ],
+ "tried": "One count with four predictions written down first was run once by the AI drafter on 29 December 2026 on the lengths of the abstracts of the quant-ph papers of the Octobers of 2019 to 2026 whose home category is quant-ph. Abstracts of 1,700 characters or more were 5.53 percent in October 2022 and 15.02 percent in October 2026; three of four predictions were met, and the drafter's guess that lengths were flat before 2022 was not. Lengths only; no abstract was read and nothing was checked by a person.",
+ "card": {
+  "order": 27,
+  "topic": "Abstract length",
+  "ask": "Did the share of quantum physics abstracts within about a tenth of arXiv's length limit at least double between October 2022 and October 2026?",
+  "answer": "Yes",
+  "big": "15.02%",
+  "says": "of abstracts in October 2026 have 1,700 characters or more, against 5.53 percent in October 2022; the limit is 1,920. Abstracts were already lengthening before 2022, and longer papers may explain part of it.",
+  "met": 3,
+  "of": 4
+ },
+ "cites": {
+  "arxivabstracts2026": {
+   "chip": "arXiv abstract lengths ’26",
+   "who": "arXiv's public query interface, queried 29 December 2026",
+   "what": "For each October from 2019 to 2026, every paper listed in quant-ph by date of first submission whose home category is quant-ph, 7,096 in all, and the length of its abstract in characters and words, with runs of white space counted once. Read by a script that kept only the lengths; no person read any abstract.",
+   "src": "export.arxiv.org/api/query; scripts and printed output in ideas/first-looks (idea 81)",
+   "kind": "repo",
+   "read": "page"
+  },
+  "rewriteexp2026": {
+   "chip": "model-rewritten abstracts ’26",
+   "who": "A preprint on trust in research summaries (January 2026)",
+   "what": "In the excerpt seen, human-written abstracts in the study averaged 189 tokens, model-generated ones 175 and model-rewritten ones 143, and abstracts with model involvement were more consistent in length. Seen only as a search excerpt; the page was not opened.",
+   "src": "‘LLM or Human? Perceptions of Trust and Information Quality in Research Summaries’, arXiv:2601.15556, appendix on textual characteristics",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "pubtrends2025": {
+   "chip": "publishing trends ’25",
+   "who": "A preprint on publication practices across fields (October 2025)",
+   "what": "In the excerpt seen, a study of papers in 23 fields from 2000 to 2024 lists longer abstracts among the changes it finds. Seen only as a search excerpt; no figure from it is used here.",
+   "src": "arXiv:2510.21725",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I81-C",
+   "Idea 81 conjecture: language models are behind the growing share of quantum physics abstracts close to arXiv's length limit",
+   "EST",
+   "no test of cause; counts run once by the AI drafter (I81-D1); proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I81-N",
+   "A count of abstracts close to arXiv's 1,920-character limit, by year, is, to our knowledge, not published",
+   "NOVEL",
+   "one web search by an AI reader on 29 December 2026; not a systematic review",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I81-E",
+   "Idea 81 scores: upside 3, novelty 3, data speed 5, solo fit 5; total 16, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I81-D1",
+   "One run on the abstract lengths of home quant-ph papers, Octobers 2019 to 2026 (9,653 listed papers read of 9,653 reported): mean 144.4, 146.8, 152.6, 157.1, 158.5, 159.5, 164.5, 179.8 words; 1,700 characters or more 4.37, 5.79, 5.62, 5.53, 7.03, 6.85, 9.91, 15.02 percent; under 100 words 20.3 percent in 2019, 13.0 in 2022 and 5.3 in 2026; spread over mean 0.365 in 2019, 0.325 in 2022 and 0.279 in 2026 (three of four predictions met)",
+   "EST",
+   "computed once by the AI drafter's script; printed output in ideas/first-looks; not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I81-D2",
+   "Second look, one run: monthly share of home quant-ph abstracts of 1,700 characters or more, January 2024 to November 2026 (49,673 listed papers read of 49,673 reported): largest in 2024 7.42 percent, smallest from December 2025 8.19 percent, 13.25 percent in April 2026, 15.04 percent in November 2026; October 2026 single-author 19.20 percent of 276 and two or more authors 14.24 percent of 1,475; October 2024 10.00 percent of 100 and 6.48 percent of 864; mean words 147.6 to 174.3 and 160.9 to 180.9 (four of four predictions met)",
+   "EST",
+   "computed once by the AI drafter's script; printed output in ideas/first-looks; not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I81-X1",
+   "Assumptions: arXiv's limit on abstracts is 1,920 characters; the interface returns the abstract as posted; the primary category marks a paper's home field; October stands for the year",
+   "EST",
+   "none; drafter's assumptions (the longest abstracts found each year have 1,911 to 1,922 characters)",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I81-N1",
+   "Sums only: 179.8 - 157.1 is 22.7; 15.02 / 5.53 is 2.72; 1700 / 1920 is 88.5 percent; 179.8 - 164.5 is 15.3; 164.5 - 144.4 is 20.1; 174.3 - 147.6 is 26.7; 180.9 - 160.9 is 20.0; 144.4 * 0.365 is 52.7; 179.8 * 0.279 is 50.2",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I81-S1",
+   "arXiv's public query interface returns each paper's abstract and primary category by category and date (export.arxiv.org)",
+   "REPORTED",
+   "queried once by the drafter's script; no person read the abstracts",
+   "REPORTED"
+  ],
+  [
+   "I81-S2",
+   "Model-rewritten abstracts shorter and more consistent in length than human ones in one experiment (arXiv:2601.15556); longer abstracts among publishing trends across 23 fields (arXiv:2510.21725)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}
