@@ -854,6 +854,15 @@ class Logo5:
         if abs(th) > 0.003: out = out.rotate(-math.degrees(th), resample=Image.BICUBIC, center=((ax + C[0]) * z, (ay + C[1]) * z))
         g = 1.3; sx = sy ** -0.6; out = out.resize((int(W_ * g * sx), int(H_ * g * sy)), Image.LANCZOS); fx_, fy_ = -C[0] * ct + C[1] * st_, -C[0] * st_ - C[1] * ct                 # where the feet are once the body is turned
         return out, ((ax + C[0]) * g * sx, (ay + C[1]) * g * sy), ((ax + C[0] + fx_) * g * sx, (ay + C[1] + fy_) * g * sy)
+    def emblem(s, size=512):                                         # the mark without the word: the raven on a branch against the moon. It stands in the corner of every frame, and the whole name is kept for the ending
+        z = 4; S = size * z; im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); mr = 0.37 * S; mo = s.moon.resize((int(s.moon.width * mr / 128), int(s.moon.height * mr / 128)), Image.LANCZOS); yy_, xx_ = np.mgrid[0:mo.height, 0:mo.width]; ma_ = np.array(mo.getchannel('A'), 'float32') * np.clip((1.13 - np.hypot(xx_ - mo.width / 2, yy_ - mo.height / 2) / mr) / 0.11, 0, 1); mo.putalpha(Image.fromarray(ma_.astype('uint8'))); lay = Image.new('RGBA', (S, S), (0, 0, 0, 0)); lay.paste(mo, (int(0.56 * S - mo.width / 2), int(0.42 * S - mo.height / 2)))      # the halo is trimmed so the mark has no square edge; im = Image.alpha_composite(im, lay)
+        d = ImageDraw.Draw(im); ink = (244, 226, 184, 255); pts = [((0.05 + 0.90 * v) * S, (0.75 - 0.14 * math.sin(math.pi * (0.12 + 0.82 * v)) + 0.012 * math.sin(9 * v)) * S) for v in np.linspace(0, 1, 70)]
+        for i_ in range(len(pts)): w_ = S * (0.056 - 0.032 * i_ / len(pts)) * (1 + 0.12 * math.sin(1.7 * i_)); d.ellipse([pts[i_][0] - w_ / 2, pts[i_][1] - w_ / 2, pts[i_][0] + w_ / 2, pts[i_][1] + w_ / 2], fill=ink)      # the branch: thick where it starts, fine at its tip, a little uneven
+        for (bx, by), ang, L_, col in ((pts[-1], -38, 0.11, (120, 186, 108, 255)), (pts[50], 62, 0.085, (232, 168, 84, 255))):                                                                            # two leaves
+            ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang)); pf = [(v, 0.3 * math.sin(math.pi * v) ** 0.9 * (1 - 0.35 * v)) for v in np.linspace(0, 1, 14)]
+            d.polygon([(bx + (ca * v - sa * w) * L_ * S, by + (sa * v + ca * w) * L_ * S) for v, w in pf] + [(bx + (ca * v + sa * w) * L_ * S, by + (sa * v - ca * w) * L_ * S) for v, w in reversed(pf)], fill=col)
+        rv, ctr, ft = s.raven(1.0); k_ = 0.42 * S / 123.0; rv = rv.resize((int(rv.width * k_), int(rv.height * k_)), Image.LANCZOS); px_, py_ = pts[30]; lay = Image.new('RGBA', (S, S), (0, 0, 0, 0)); lay.paste(rv, (int(px_ - ft[0] * k_), int(py_ - S * 0.02 - ft[1] * k_))); im = Image.alpha_composite(im, lay)
+        return im.resize((size, size), Image.LANCZOS)
     def small(s, h):
         b = s.final.crop(s.bbox); return b.resize((int(b.width * h / b.height), h), Image.LANCZOS)
     def put(s, fr, u, cx, cy):
@@ -911,7 +920,8 @@ if LOGO_STYLE == 'v2' and not os.path.exists('/tmp/fonts/Fraunces.ttf'): LOGO_ST
 if LOGO_STYLE == 'v3': LOGO = Logo3(); SIG = LOGO.small(54)
 elif LOGO_STYLE == 'v4': LOGO = Logo4(); SIG = LOGO.small(60)
 elif LOGO_STYLE == 'v5': LOGO = Logo5(); SIG = LOGO.small(70)
-elif LOGO_STYLE in ('v6', 'v7', 'v8'): LOGO = Logo5(px=384, font=os.environ.get('LOGO_FONT', 'AlexBrush'), gnarl=True, baroque=LOGO_STYLE != 'v6', seasons=LOGO_STYLE == 'v8', spell=_SPELL); SIG = LOGO.small(70)
+elif LOGO_STYLE in ('v6', 'v7', 'v8'): LOGO = Logo5(px=384, font=os.environ.get('LOGO_FONT', 'AlexBrush'), gnarl=True, baroque=LOGO_STYLE != 'v6', seasons=LOGO_STYLE == 'v8', spell=_SPELL); SIG = LOGO.emblem(104) if LOGO.moon is not None and os.environ.get('CORNER') != 'word' else LOGO.small(70)      # in the corner: the raven on its branch in the moon; CORNER=word puts the written name there instead
+if os.environ.get('EMBLEM_OUT'): LOGO.emblem(1024).save(os.environ['EMBLEM_OUT'])
 else: LOGO = Logo(style=LOGO_STYLE); _lg = LOGO.draw(); _lg = _lg.crop(_lg.getbbox()); SIG = _lg.resize((int(_lg.width * 44 / _lg.height), 44), Image.LANCZOS)
 SIG.putalpha(SIG.getchannel('A').point(lambda v_: int(v_ * 0.8)))   # the only standing mark on a frame: the wordmark, small and quiet
 DUR = {'big': 0.8, 'dots': 0.8, 'curve': 1.4, 'icon': 1.5}; ICS = {'i': -1, 'c': {}}; LOOP = 3.6; NST = 108
