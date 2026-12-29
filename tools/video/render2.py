@@ -8,7 +8,7 @@ import json, sys, os, re, math, subprocess, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 O = '/tmp/recap/out/'; W, H, FPS = 1920, 1080, 30; LEAD, TAIL = 0.40, 0.70; Z = 2
 name = sys.argv[1] if len(sys.argv) > 1 else 'recap'
-CHANNEL = 'Skytree'; DIRECTOR = 'Irfan Ali-Khan'; AI_NOTE = 'MADE WITH AI, WHICH CAN MAKE MISTAKES  ·  SOURCES IN THE DESCRIPTION'; _LS = os.environ.get('LOGO_STYLE', 'four-seasons'); _LS = {'four-seasons': 'v8', 'four seasons': 'v8', 'fourseasons': 'v8'}.get(_LS.lower(), _LS)
+CHANNEL = 'Skytree'; DIRECTOR = 'Irfan Ali-Khan'; AI_NOTE = 'MADE WITH AI, WHICH CAN MAKE MISTAKES  ·  SOURCES IN THE DESCRIPTION'; _LS = os.environ.get('LOGO_STYLE', 'four-seasons'); _LS = {'four-seasons': 'v8', 'four seasons': 'v8', 'fourseasons': 'v8', 'spell-book': 'v9', 'spellbook': 'v9'}.get(_LS.lower(), _LS); _SPELL = _LS == 'v9'; _LS = 'v8' if _SPELL else _LS     # 'spell-book' (v9) is Four Seasons with the letters redrawn as an old hand in ink: a trial
 if _LS == 'v8' and not os.path.exists('/tmp/fonts/AlexBrush.ttf') and os.path.exists('/home/claude/fonts/AlexBrush.ttf'): os.makedirs('/tmp/fonts', exist_ok=True); open('/tmp/fonts/AlexBrush.ttf', 'wb').write(open('/home/claude/fonts/AlexBrush.ttf', 'rb').read())
 if _LS == 'v8' and not os.path.exists('/tmp/fonts/AlexBrush.ttf'): _LS = 'v2'; print('NOTE: the Alex Brush typeface is missing, so the ending falls back to version 2')
 END = {'v1': 4.8, 'v3': 5.6, 'v4': 5.6, 'v5': 6.2, 'v6': 6.2, 'v7': 6.8, 'v8': 7.4}.get(_LS, 5.2)                                   # the channel name signs every frame and the end card; END seconds of end card follow the last scene
@@ -543,7 +543,7 @@ class Logo5:
     """Version 5 (trial): the name in a formal pointed-pen script, written the way a pen writes it. The centre line of every stroke is found and followed in order, so the word
     appears along the path of the nib, not as a wipe. Thick strokes thin out into hairlines like branches into twigs; slender leaves open at the ends of strokes and along them
     after the pen has passed. Motes come into being inside the frame and settle into the line just ahead of the nib."""
-    def __init__(s, px=318, font=None, gnarl=False, baroque=False, seasons=False):
+    def __init__(s, px=318, font=None, gnarl=False, baroque=False, seasons=False, spell=False):
         from skimage.morphology import skeletonize
         from scipy import ndimage as ndi
         from PIL import ImageFilter as _F
@@ -573,6 +573,13 @@ class Logo5:
             from scipy.spatial import cKDTree
             rest = np.nonzero(tau < 0)[0]; tau[rest] = s.ot[cKDTree(np.c_[s.ox, s.oy]).query(np.c_[xs[rest], ys[rest]])[1]]
         s.nx, s.ny, s.nt = pen if pen else (s.ox, s.oy, s.ot); n = len(s.ox)   # the nib's own path, which may go back over a line
+        if spell and pen is not None:                                   # the hand of an old book: the letters are drawn again along the pen's own path, heavy where the pen comes down and fine where it rises or runs sideways, never quite even, with ink pooled where the pen was set down and lifted
+            hpx, hpy = pen[0], pen[1]; rg0 = np.random.default_rng(21); dxp, dyp = np.gradient(ndi.gaussian_filter1d(hpx, 4)), np.gradient(ndi.gaussian_filter1d(hpy, 4)); down = np.clip(dyp / (np.hypot(dxp, dyp) + 1e-6), 0, 1)
+            hw0 = ndi.distance_transform_edt(a)[hpy.astype(int), hpx.astype(int)]; wob = ndi.gaussian_filter1d(rg0.standard_normal(len(hpx)), 30); rad_ = ndi.gaussian_filter1d((0.35 * hw0 + 0.65 * float(np.median(hw0))) * (0.30 + 0.74 * down ** 1.3), 7) * (1 + 0.14 * wob / np.abs(wob).max())
+            nw = Image.new('L', (s.W2, s.H2), 0); dd = ImageDraw.Draw(nw); hop = [0] + [i_ for i_ in range(1, len(hpx)) if abs(hpx[i_] - hpx[i_ - 1]) > 1.5 or abs(hpy[i_] - hpy[i_ - 1]) > 1.5] + [len(hpx) - 1]
+            for x_, y_, r_ in zip(hpx[::2], hpy[::2], rad_[::2]): dd.ellipse([x_ - r_, y_ - r_, x_ + r_, y_ + r_], fill=255)
+            for i_ in hop + [h_ - 1 for h_ in hop[1:-1]]: r_ = float(np.median(hw0)) * rg0.uniform(0.8, 1.05); dd.ellipse([hpx[i_] - r_, hpy[i_] - r_ * 0.9, hpx[i_] + r_, hpy[i_] + r_ * 0.9], fill=255)
+            s.word = nw.filter(_F.GaussianBlur(1.3)); a = np.array(s.word) > 110
         dist2, (iy, ix) = ndi.distance_transform_edt(~sk, return_indices=True); s.tau = tau[idx[iy, ix]]; s.wordf = np.array(s.word, 'float32'); s.rgb = None; extra = []; s.disp = None; s.snow = None; s.perch = None; s.moon = None
         if gnarl:                                                       # old wood: twigs and knots grow from the line, the whole shape is bent a little out of true, and it is shaded like a branch
             rng = np.random.default_rng(3); din = ndi.distance_transform_edt(a); m_ = Image.fromarray((a * 255).astype('uint8')); d = ImageDraw.Draw(m_); knots = []; mid = a.shape[0] / 2
@@ -591,7 +598,7 @@ class Logo5:
                     for sg in range(4): w_ = w0 * (1 - 0.2 * sg); d.line([pts[sg], pts[sg + 1]], fill=255, width=max(2, int(w_))); d.ellipse([pts[sg + 1][0] - w_ / 2, pts[sg + 1][1] - w_ / 2, pts[sg + 1][0] + w_ / 2, pts[sg + 1][1] + w_ / 2], fill=255)
                     if baroque and (qi // 2) % 3 != 2: volute(pts[-1][0], pts[-1][1], a1, side if (qi // 2) % 2 else -side, Hd * rng.uniform(0.035, 0.06), w0 * 0.55); extra.append((pts[2][0], pts[2][1], math.degrees(a1) + side * 55, 0.07 * Hd, float(s.ot[mi]) + 0.04))
                     else: extra.append((pts[-1][0], pts[-1][1], math.degrees(a1), 0.085 * Hd, float(s.ot[mi]) + 0.05)); extra.append((pts[2][0], pts[2][1], math.degrees(a1) + side * 55, 0.06 * Hd, float(s.ot[mi]) + 0.04))
-                else: rk = max(7.0, hw * 1.45); d.ellipse([x0 - rk, y0 - rk * 0.9, x0 + rk, y0 + rk * 0.9], fill=255); knots.append((x0, y0, rk))      # a knot
+                elif not spell: rk = max(7.0, hw * 1.45); d.ellipse([x0 - rk, y0 - rk * 0.9, x0 + rk, y0 + rk * 0.9], fill=255); knots.append((x0, y0, rk))      # a knot
             if seasons:                                                 # more growth sites on the edge of the line: blossom in the spring part of the word, thick leaf in the summer part, a few in the autumn part
                 fzr = (s.ox - pad) / Wd
                 for lo, hi, cnt_, Lx in ((-1.0, 0.29, 10, 0.05), (0.29, 0.555, 8, 0.10), (0.555, 0.785, 4, 0.085)):
@@ -607,9 +614,10 @@ class Logo5:
             Y, X = np.mgrid[0:H_, 0:W_].astype('float32'); co = [Y + s.disp[0], X + s.disp[1]]; s.wordf = ndi.map_coordinates(np.array(m_, 'float32'), co, order=1); s.tau = ndi.map_coordinates(taum, co, order=1)
             ring = Image.new('L', (W_, H_), 0); dr = ImageDraw.Draw(ring)
             for x0, y0, rk in knots: dr.ellipse([x0 - rk * 0.42, y0 - rk * 0.36, x0 + rk * 0.42, y0 + rk * 0.36], outline=255, width=2); dr.arc([x0 - rk * 0.82, y0 - rk * 0.72, x0 + rk * 0.82, y0 + rk * 0.72], 200, 340, fill=170, width=2)
-            din3 = ndi.distance_transform_edt(s.wordf > 128); sh = 0.70 + 0.30 * np.clip(din3 / 5.0, 0, 1); gr = ndi.gaussian_filter(rng.standard_normal((H_, W_)), (1.2, 11)); sh *= 1 + 0.08 * gr / np.abs(gr).max(); sh *= 1 - 0.32 * ndi.map_coordinates(np.array(ring, 'float32'), co, order=1) / 255
-            col_ = np.array([252, 234, 206], 'float32')[None, None, :] * sh[..., None] + np.array([10, 2, -8], 'float32')[None, None, :] * (1 - sh[..., None])
-            if baroque:                                                 # wear: fine cracks along the grain, patches of lichen, uneven staining
+            din3 = ndi.distance_transform_edt(s.wordf > 128); sh = 0.70 + 0.30 * np.clip(din3 / 5.0, 0, 1); gr = ndi.gaussian_filter(rng.standard_normal((H_, W_)), (1.2, 11)); sh *= 1 + (0.0 if spell else 0.08) * gr / np.abs(gr).max(); sh *= 1 - 0.32 * ndi.map_coordinates(np.array(ring, 'float32'), co, order=1) / 255
+            if spell: dn_ = ndi.gaussian_filter(rng.standard_normal((H_, W_)), 34); sh = (0.80 + 0.20 * np.clip(din3 / 4.0, 0, 1)) * (0.95 + 0.07 * dn_ / np.abs(dn_).max())      # ink, not wood: flat and matte, a little darker at the edge of the line, a little uneven where the pen ran dry
+            col_ = np.array([244, 226, 184] if spell else [252, 234, 206], 'float32')[None, None, :] * sh[..., None] + np.array([10, 2, -8], 'float32')[None, None, :] * (1 - sh[..., None])
+            if baroque and not spell:                                                 # wear: fine cracks along the grain, patches of lichen, uneven staining
                 ck = Image.new('L', (W_, H_), 0); dc = ImageDraw.Draw(ck)
                 for _ in range(16):
                     m0 = int(rng.integers(0, n - 130)); ln = int(rng.integers(40, 120)); off = rng.normal(0, 2.2, 2); dc.line([(float(s.ox[m0 + j]) + off[0] + rng.normal(0, 0.8), float(s.oy[m0 + j]) + off[1] + rng.normal(0, 0.8)) for j in range(0, ln, 5)], fill=255, width=int(rng.integers(1, 3)))
@@ -879,7 +887,7 @@ if LOGO_STYLE == 'v2' and not os.path.exists('/tmp/fonts/Fraunces.ttf'): LOGO_ST
 if LOGO_STYLE == 'v3': LOGO = Logo3(); SIG = LOGO.small(54)
 elif LOGO_STYLE == 'v4': LOGO = Logo4(); SIG = LOGO.small(60)
 elif LOGO_STYLE == 'v5': LOGO = Logo5(); SIG = LOGO.small(70)
-elif LOGO_STYLE in ('v6', 'v7', 'v8'): LOGO = Logo5(px=384, font=os.environ.get('LOGO_FONT', 'AlexBrush'), gnarl=True, baroque=LOGO_STYLE != 'v6', seasons=LOGO_STYLE == 'v8'); SIG = LOGO.small(70)
+elif LOGO_STYLE in ('v6', 'v7', 'v8'): LOGO = Logo5(px=384, font=os.environ.get('LOGO_FONT', 'AlexBrush'), gnarl=True, baroque=LOGO_STYLE != 'v6', seasons=LOGO_STYLE == 'v8', spell=_SPELL); SIG = LOGO.small(70)
 else: LOGO = Logo(style=LOGO_STYLE); _lg = LOGO.draw(); _lg = _lg.crop(_lg.getbbox()); SIG = _lg.resize((int(_lg.width * 44 / _lg.height), 44), Image.LANCZOS)
 SIG.putalpha(SIG.getchannel('A').point(lambda v_: int(v_ * 0.8)))   # the only standing mark on a frame: the wordmark, small and quiet
 DUR = {'big': 0.8, 'dots': 0.8, 'curve': 1.4, 'icon': 1.5}; ICS = {'i': -1, 'c': {}}; LOOP = 3.6; NST = 108
