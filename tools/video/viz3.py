@@ -669,6 +669,117 @@ class Viz:
         e = float(np.clip(grow * 3 - 2, 0, 1)); tp = base + pages * dy
         s.lab += [(-0.62, base - 0.14, 0.0, 'THE PAPER', s.WARM, 1.0), (-0.62, tp + 0.12, 0.0, '%d PAGES' % round(pages), s.CORAL, 1.0), (-0.62, tp + 0.24, 0.0, '+%d%%' % round(100.0 * (p1 - p0) / p0), s.acc * 1.3, e), (0.63, y1 - 0.1, 0.0, 'ITS ABSTRACT', s.WARM, 1.0), (0.63, y0 + 0.1, 0.0, '%d WORDS' % round(words), teal * 1.1, 1.0), (0.63, y0 + 0.22, 0.0, '+%d%%' % round(100.0 * (w1 - w0) / w0), s.acc * 1.3, e)]
         return P, C, S, 0.22 + 0.05 * math.sin(0.3 * t), 0.28
+    def k_tally(s, cfg, u, tau, t):
+        """One column for each test ('rows': met, written), one cell for each guess written before it: the guesses that came true at the bottom in teal, the rest above in coral. The columns arrive one by one ('grow'); a total appears at the end ('sum')."""
+        n, r, g, P, C, S = s.base(); rows = cfg['rows']; K = len(rows); tot = sum(o for m_, o in rows); grow = s.kv(cfg, 'grow', u, [0, K], [0.05, 0.6]); sm = s.kv(cfg, 'sum', u, [0, 1], [0.62, 0.72]); m = n // tot; base = -0.5; k = 0; teal = np.array([0.4, 1.0, 0.85], 'float32')
+        for i, (met, of) in enumerate(rows):
+            a = float(np.clip(grow - i, 0, 1)); x = -1.1 + 2.2 * (i + 0.5) / K
+            for j in range(of):
+                b = slice(m * k, m * (k + 1)); k += 1; hit = j < met; P[b, 0] = x + (r[b, 0] - 0.5) * 0.072; P[b, 1] = base + j * 0.105 + (r[b, 1] - 0.5) * 0.08 + (1 - a) * 0.3; P[b, 2] = 0; C[b] = (teal * 1.25 if hit else s.CORAL * 0.95)[None, :] * (a * (0.55 + 0.45 * r[b, 2]))[:, None]; S[b] = 0.9
+        s.lab += [(-0.86, 0.62, 0.0, 'CAME TRUE', teal * 1.1, 1.0), (-0.4, 0.62, 0.0, 'DID NOT', s.CORAL, 1.0), (0.0, base - 0.12, 0.0, cfg.get('foot', 'ONE COLUMN FOR EACH TEST'), s.BLUE * 1.4, 1.0), (0.72, 0.62, 0.0, cfg.get('total', ''), s.WARM, sm)]
+        return P, C, S, 0.03 * math.sin(0.3 * t), 0.0
+    def k_coin(s, cfg, u, tau, t):
+        """A coin that spins and settles face-on ('spin'), its face split into the share that came true ('share', teal) and the rest; under it a scale from 0 to 100 percent with the share marked, the band it could lie in ('band') and the 50 mark."""
+        n, r, g, P, C, S = s.base(); sh = cfg.get('share', 56.4) / 100.0; lo, hi = cfg.get('band', [41.9, 69.5]); spin = s.kv(cfg, 'spin', u, [1, 0], [0.0, 0.4]); bd = s.kv(cfg, 'show', u, [0, 1], [0.5, 0.65]); teal = np.array([0.4, 1.0, 0.85], 'float32')
+        m = int(n * 0.6); b = slice(0, m); rad = np.sqrt(r[b, 0]) * 0.46; th = r[b, 1] * 2 * math.pi; ph = spin * 7 * math.pi; P[b, 0] = rad * np.sin(th) * math.cos(ph); P[b, 1] = 0.3 + rad * np.cos(th); P[b, 2] = rad * np.sin(th) * math.sin(ph)
+        C[b] = np.where((r[b, 1] < sh)[:, None], teal[None, :] * 1.15, s.CORAL[None, :] * 0.9) * (0.5 + 0.5 * r[b, 2])[:, None] * (1.5 if False else 1.0); rim = rad > 0.44; C[b][rim] = s.WARM * 1.2; S[b] = 0.9
+        X = lambda pc: -1.0 + 2.0 * pc / 100.0; y0 = -0.6
+        ln = slice(m, m + int(n * 0.12)); P[ln, 0] = -1.0 + 2.0 * r[ln, 0]; P[ln, 1] = y0 + g[ln, 1] * 0.003; C[ln] = s.BLUE * 0.7; S[ln] = 0.85
+        bn = slice(m + int(n * 0.12), m + int(n * 0.32)); P[bn, 0] = X(lo) + (X(hi) - X(lo)) * r[bn, 0]; P[bn, 1] = y0 + (r[bn, 1] - 0.5) * 0.07; C[bn] = teal[None, :] * (0.75 * bd); S[bn] = 0.9
+        mk = slice(m + int(n * 0.32), m + int(n * 0.36)); P[mk, 0] = X(100 * sh) + g[mk, 0] * 0.004; P[mk, 1] = y0 + (r[mk, 1] - 0.5) * 0.2; C[mk] = s.WARM * 1.5; S[mk] = 0.9
+        fl = slice(m + int(n * 0.36), n); P[fl, 0] = X(50) + g[fl, 0] * 0.003; P[fl, 1] = y0 + (r[fl, 1] - 0.5) * 0.3; C[fl] = s.CORAL[None, :] * (1.3 * (np.sin(r[fl, 1] * 40) > 0))[:, None]; S[fl] = 0.85
+        s.lab += [(X(0), y0 - 0.12, 0.0, '0%', s.BLUE * 1.4, 1.0), (X(100), y0 - 0.12, 0.0, '100%', s.BLUE * 1.4, 1.0), (X(50) - 0.02, y0 - 0.24, 0.0, 'A COIN: 50%', s.CORAL, 1.0), (X(100 * sh) + 0.1, y0 + 0.17, 0.0, '%.0f%%' % (100 * sh), s.WARM, 1.0), (X((lo + hi) / 2), y0 + 0.3, 0.0, 'COULD BE %.0f%% TO %.0f%%' % (lo, hi), teal * 1.1, bd)]
+        return P, C, S, 0.0, 0.0
+    def k_receipts(s, cfg, u, tau, t):
+        """A grid of pairs, one for each test: on the left the score written on its card, on the right the verdicts its script printed, joined by a line when a recount agrees ('grow'). The pairs listed in 'bad' cannot be recounted: their line is broken and coral."""
+        n, r, g, P, C, S = s.base(); ids = cfg['ids']; bad = set(cfg.get('bad', [])); K = len(ids); cols = cfg.get('cols', 3); rws = (K + cols - 1) // cols; grow = s.kv(cfg, 'grow', u, [0, K], [0.1, 0.7]); m = n // K; teal = np.array([0.4, 1.0, 0.85], 'float32'); done = s.kv(cfg, 'sum', u, [0, 1], [0.72, 0.8])
+        for i, idn in enumerate(ids):
+            b0 = m * i; cx = -0.78 + 1.56 * (i % cols) / max(1, cols - 1); cy = 0.6 - 1.2 * (i // cols) / max(1, rws - 1); a = float(np.clip(grow - i, 0, 1)); q = m // 4
+            for j, dx in enumerate((-0.2, 0.2)):
+                b = slice(b0 + q * j, b0 + q * (j + 1)); P[b, 0] = cx + dx + (r[b, 0] - 0.5) * 0.12; P[b, 1] = cy + (r[b, 1] - 0.5) * 0.07; P[b, 2] = 0; C[b] = (s.WARM * 0.8 if j == 0 else s.BLUE * 1.1)[None, :] * (0.5 + 0.5 * r[b, 2])[:, None]; S[b] = 0.85
+            b = slice(b0 + 2 * q, b0 + m); f = r[b, 0]; P[b, 0] = cx - 0.13 + 0.26 * f * a; P[b, 1] = cy + g[b, 1] * 0.003; P[b, 2] = 0
+            if idn in bad: C[b] = s.CORAL[None, :] * (1.6 * a * ((f < 0.3) | (f > 0.7)))[:, None]; pass
+            else: C[b] = teal[None, :] * (1.3 * a)
+            S[b] = 0.85
+        s.lab += [(-0.98, 0.76, 0.0, 'CARD', s.WARM, 1.0), (-0.58, 0.76, 0.0, 'PRINTED', s.BLUE * 1.5, 1.0), (0.55, 0.78, 0.0, cfg.get('total', ''), teal * 1.1, done), (0.0, -0.76, 0.0, cfg.get('foot', ''), s.CORAL, done)]
+        return P, C, S, 0.0, 0.0
+    def k_beads(s, cfg, u, tau, t):
+        """One bead for each guess that carried a probability ('pts': percent stated, 1 if it came true). The beads start on a line, placed by the percent stated; then those that came true rise and the rest sink ('rise'); then they gather into two groups, under 'cut' percent and at or above it ('split')."""
+        n, r, g, P, C, S = s.base(); pts = sorted(cfg['pts']); K = len(pts); cut = cfg.get('cut', 60); rise = s.kv(cfg, 'rise', u, [0, 1], [0.25, 0.5]); split = s.kv(cfg, 'split', u, [0, 0], [0.6, 0.8]); m = (n - 2400) // K; teal = np.array([0.4, 1.0, 0.85], 'float32')
+        pmin, pmax = pts[0][0], pts[-1][0]; X = lambda p: -0.95 + 1.9 * (p - pmin) / max(1, pmax - pmin); cnt = {}; grp = {}
+        for i, (p, h) in enumerate(pts):
+            j = cnt.get((p, h), 0); cnt[(p, h)] = j + 1; side = 0 if p < cut else 1; q = grp.get((side, h), 0); grp[(side, h)] = q + 1; sg = 1 if h else -1
+            x0 = X(p) + (j % 2) * 0.0; y0 = sg * (0.16 + j * 0.088) * rise; w = 3 if side == 0 else 5; x1 = (-0.62 if side == 0 else 0.42) + (q % w - (w - 1) / 2.0) * 0.1; y1 = sg * (0.16 + (q // w) * 0.092)
+            b = slice(m * i, m * (i + 1)); rad = np.sqrt(r[b, 0]) * 0.036; th = r[b, 1] * 2 * math.pi; P[b, 0] = x0 + (x1 - x0) * split + rad * np.cos(th); P[b, 1] = y0 + (y1 - y0) * split + rad * np.sin(th); P[b, 2] = 0
+            col = (teal * 1.25 if h else s.CORAL * 1.5); C[b] = (s.WARM[None, :] * (1 - rise) + col[None, :] * rise) * (0.55 + 0.45 * r[b, 2])[:, None]; S[b] = 0.9
+        ln = slice(m * K, n); f = r[ln, 0]; P[ln, 0] = -1.15 + 2.3 * f; P[ln, 1] = g[ln, 1] * 0.003; C[ln] = s.BLUE[None, :] * (0.8 * (np.sin(f * 110) > 0))[:, None]; S[ln] = 0.85
+        for p in sorted(set(p for p, h in pts)): s.lab.append((X(p), -0.64, 0.0, '%d%%' % p, s.BLUE * 1.4, 1 - split))
+        hs = lambda sd: (sum(1 for p, h in pts if (p >= cut) == sd and h), sum(1 for p, h in pts if (p >= cut) == sd))
+        s.lab += [(0.0, -0.75, 0.0, 'HOW SURE IT SAID IT WAS', s.BLUE * 1.4, 1 - split), (-1.0, 0.72, 0.0, 'CAME TRUE', teal * 1.1, rise), (-1.02, -0.42, 0.0, 'DID NOT', s.CORAL, rise * (1 - split)), (-0.62, -0.3, 0.0, 'UNDER %d%%: %d OF %d' % ((cut,) + hs(False)), teal * 1.1, split), (0.42, -0.5, 0.0, '%d%% OR MORE: %d OF %d' % ((cut,) + hs(True)), s.CORAL, split)]
+        return P, C, S, 0.0, 0.0
+    def k_track(s, cfg, u, tau, t):
+        """A scoring track, lower (left) is better, from 'lo' to 'hi'. Pins drop onto it one after another ('grow'): 'marks' are name, score, 1 for the one in question (coral), and optionally the pin's height."""
+        n, r, g, P, C, S = s.base(); lo, hi = cfg.get('range', [0.17, 0.26]); marks = cfg['marks']; K = len(marks); grow = s.kv(cfg, 'grow', u, [0, K], [0.15, 0.8]); X = lambda v: -1.0 + 2.0 * (v - lo) / (hi - lo); y0 = -0.45; m = (n - 4000) // K; teal = np.array([0.4, 1.0, 0.85], 'float32')
+        tr = slice(0, 4000); P[tr, 0] = -1.1 + 2.2 * r[tr, 0]; P[tr, 1] = y0 + g[tr, 1] * 0.004; C[tr] = s.BLUE * 0.7; S[tr] = 0.85
+        for i, mk in enumerate(marks):
+            name, v, warm = mk[:3]; a = float(np.clip(grow - i, 0, 1)); a = 1 - (1 - a) ** 3; hgt = mk[3] if len(mk) > 3 else (0.7, 0.28, 0.5, 0.7)[i % 4]; b = slice(4000 + m * i, 4000 + m * (i + 1)); h2 = m // 2; st = slice(b.start, b.start + h2); hd = slice(b.start + h2, b.stop); col = s.CORAL * 1.9 if warm else teal * 1.1
+            P[st, 0] = X(v) + g[st, 0] * 0.004; P[st, 1] = y0 + r[st, 1] * hgt * a; C[st] = col[None, :] * (a * 0.8); S[st] = 0.85
+            rad = np.sqrt(r[hd, 0]) * 0.045; th = r[hd, 1] * 2 * math.pi; P[hd, 0] = X(v) + rad * np.cos(th); P[hd, 1] = y0 + hgt * a + rad * np.sin(th); C[hd] = col[None, :] * (a * (0.6 + 0.4 * r[hd, 2]))[:, None]; S[hd] = 0.9
+            lx = X(v) - (0.17 if warm else 0.0); s.lab += [(lx, y0 + hgt + 0.27, 0.0, name, s.CORAL if warm else teal * 1.1, a), (lx, y0 + hgt + 0.16, 0.0, '%.3f' % v, s.WARM, a)]
+        s.lab += [(-0.86, y0 - 0.13, 0.0, 'BETTER', s.BLUE * 1.5, 1.0), (0.88, y0 - 0.13, 0.0, 'WORSE', s.BLUE * 1.5, 1.0)]
+        return P, C, S, 0.0, 0.0
+    def k_whiskers(s, cfg, u, tau, t):
+        """Ranges set against a line at zero: each of 'rows' is name, low, high, middle, units per picture width, 1 if coral, and a verdict. The ranges open from their middle, one after another ('grow')."""
+        n, r, g, P, C, S = s.base(); rows = cfg['rows']; K = len(rows); grow = s.kv(cfg, 'grow', u, [0, K], [0.15, 0.75]); m = (n - 3000) // K; teal = np.array([0.4, 1.0, 0.85], 'float32')
+        z = slice(0, 3000); P[z, 0] = 0.45 + g[z, 0] * 0.003; P[z, 1] = -0.75 + 1.5 * r[z, 1]; C[z] = s.WARM[None, :] * (1.0 * (np.sin(r[z, 1] * 60) > 0))[:, None]; S[z] = 0.85; s.lab.append((0.45, 0.84, 0.0, 'ZERO', s.WARM, 1.0))
+        for i, (name, lo, hi, mid, sc, warm, verdict) in enumerate(rows):
+            a = float(np.clip(grow - i, 0, 1)); a = 1 - (1 - a) ** 3; y = 0.36 - i * 0.72; X = lambda v: 0.45 + v / sc; col = s.CORAL * 1.8 if warm else teal * 1.2; b = slice(3000 + m * i, 3000 + m * (i + 1)); q = int(m * 0.7); bar = slice(b.start, b.start + q); dot = slice(b.start + q, b.stop)
+            xl = X(mid) + (X(lo) - X(mid)) * a; xh = X(mid) + (X(hi) - X(mid)) * a; P[bar, 0] = xl + (xh - xl) * r[bar, 0]; P[bar, 1] = y + (r[bar, 1] - 0.5) * 0.05; C[bar] = col[None, :] * (0.45 + 0.4 * r[bar, 2])[:, None]; S[bar] = 0.9
+            rad = np.sqrt(r[dot, 0]) * 0.05; th = r[dot, 1] * 2 * math.pi; P[dot, 0] = X(mid) + rad * np.cos(th); P[dot, 1] = y + rad * np.sin(th); C[dot] = s.WARM * 1.5; S[dot] = 0.9
+            s.lab += [(-0.45, y + 0.2, 0.0, name, s.WARM, 1.0), (-0.45, y - 0.2, 0.0, verdict, s.CORAL if warm else teal * 1.1, a)]
+        return P, C, S, 0.0, 0.0
+    def k_slopes(s, cfg, u, tau, t):
+        """Accuracy against how sure the guesser was: one line that climbs ('up': percent at the unsure end, percent at the sure end; drawn dotted, since only its two ends are reported) and one that stays level ('flat': percent). Both draw from left to right ('grow')."""
+        n, r, g, P, C, S = s.base(); u0, u1 = cfg.get('up', [5, 80]); fl = cfg.get('flat', 20); grow = s.kv(cfg, 'grow', u, [0, 1], [0.1, 0.55]); Y = lambda pc: -0.6 + 1.25 * pc / 100.0; teal = np.array([0.4, 1.0, 0.85], 'float32'); m = (n - 5000) // 2
+        ax = slice(0, 5000); half = r[ax, 2] < 0.5; P[ax, 0] = np.where(half, -0.95 + 1.9 * r[ax, 0], -0.95 + g[ax, 0] * 0.003); P[ax, 1] = np.where(half, Y(0) + g[ax, 1] * 0.003, Y(0) + 1.3 * r[ax, 1]); C[ax] = s.BLUE * 0.6; S[ax] = 0.85
+        a = slice(5000, 5000 + m); f = r[a, 0] * grow; P[a, 0] = -0.9 + 1.8 * f; P[a, 1] = Y(u0 + (u1 - u0) * f) + g[a, 1] * 0.006; C[a] = teal[None, :] * (1.5 * (np.sin(f * 70) > -0.2))[:, None]; S[a] = 0.9
+        b = slice(5000 + m, n); f = r[b, 0] * grow; P[b, 0] = -0.9 + 1.8 * f; P[b, 1] = Y(fl) + g[b, 1] * 0.006; C[b] = s.CORAL * 1.7; S[b] = 0.9
+        e = float(np.clip(grow * 2 - 1, 0, 1))
+        s.lab += [(-0.9, Y(u0) - 0.1, 0.0, '%d%%' % u0, teal * 1.1, 1.0), (0.84, Y(u1) + 0.1, 0.0, cfg.get('up_label', 'EXPERTS') + ': %d%%' % u1, teal * 1.1, e), (0.5, Y(fl) + 0.1, 0.0, cfg.get('flat_label', 'MODELS') + ': ABOUT %d%%' % fl, s.CORAL, e), (-0.7, Y(0) - 0.12, 0.0, 'UNSURE', s.BLUE * 1.4, 1.0), (0.78, Y(0) - 0.12, 0.0, 'SURE', s.BLUE * 1.4, 1.0), (-1.1, Y(100) + 0.1, 0.0, 'RIGHT', s.BLUE * 1.4, 1.0)]
+        return P, C, S, 0.0, 0.0
+    def k_walk(s, cfg, u, tau, t):
+        """Every verdict in order ('seq', a string of 1 and 0): one step up for a guess that came true, one step down for one that did not, drawn left to right ('grow'). Steps from index 'mark' on are coral. A dashed line marks level ground."""
+        n, r, g, P, C, S = s.base(); seq = cfg['seq']; K = len(seq); mark = cfg.get('mark', K); grow = s.kv(cfg, 'grow', u, [0, K], [0.05, 0.7]); m = (n - 2400) // K; dy = cfg.get('dy', 0.03); y = cfg.get('y0', -0.45); teal = np.array([0.4, 1.0, 0.85], 'float32'); ym = None
+        for i, ch in enumerate(seq):
+            a = float(np.clip(grow - i, 0, 1)); y2 = y + (dy if ch == '1' else -dy); b = slice(m * i, m * (i + 1)); f = r[b, 0] * a; x0 = -1.1 + 2.2 * i / K; P[b, 0] = x0 + 2.2 / K * f; P[b, 1] = y + (y2 - y) * f + g[b, 1] * 0.004; P[b, 2] = 0; C[b] = (s.CORAL * 1.9 if i >= mark else teal * 1.25)[None, :] * (1.0 if a > 0 else 0.0); S[b] = 0.9
+            if i == mark: ym = y
+            y = y2
+        ln = slice(m * K, n); f = r[ln, 0]; P[ln, 0] = -1.15 + 2.3 * f; P[ln, 1] = cfg.get('y0', -0.45) + g[ln, 1] * 0.003; C[ln] = s.BLUE[None, :] * (0.8 * (np.sin(f * 110) > 0))[:, None]; S[ln] = 0.85
+        e = float(np.clip(grow - mark, 0, 1)); xm = -1.1 + 2.2 * mark / K
+        s.lab += [(-0.6, cfg.get('y0', -0.45) - 0.12, 0.0, 'LEVEL: AS MANY MISSES AS HITS', s.BLUE * 1.4, 1.0), (xm - 0.35, (ym if ym is not None else 0) + 0.3, 0.0, cfg.get('before', ''), teal * 1.1, float(np.clip(grow / max(1, mark), 0, 1))), (xm + 0.2, y + 0.14, 0.0, cfg.get('after', ''), s.CORAL, e)]
+        return P, C, S, 0.0, 0.0
+    def k_inrange(s, cfg, u, tau, t):
+        """Bars on a track from 0 to 100 percent, one for each of 'rows' (name, percent): how often something landed inside a range stated beforehand. The bars fill one after another ('grow')."""
+        n, r, g, P, C, S = s.base(); rows = cfg['rows']; K = len(rows); grow = s.kv(cfg, 'grow', u, [0, K], [0.1, 0.7]); m = n // K; teal = np.array([0.4, 1.0, 0.85], 'float32')
+        for i, (name, pc) in enumerate(rows):
+            a = float(np.clip(grow - i, 0, 1)); a = 1 - (1 - a) ** 3; y = 0.42 - i * 0.24; b = slice(m * i, m * (i + 1)); q = m // 3; tr = slice(b.start, b.start + q); bar = slice(b.start + q, b.stop)
+            P[tr, 0] = -0.7 + 1.5 * r[tr, 0]; P[tr, 1] = y + (r[tr, 1] - 0.5) * 0.085; C[tr] = s.BLUE * 0.28; S[tr] = 0.85
+            P[bar, 0] = -0.7 + 1.5 * pc / 100.0 * a * r[bar, 0]; P[bar, 1] = y + (r[bar, 1] - 0.5) * 0.085; C[bar] = s.CORAL[None, :] * (1.5 * (0.5 + 0.5 * r[bar, 2]))[:, None]; S[bar] = 0.9
+            s.lab += [(-0.92, y - 0.02, 0.0, name, s.WARM, 1.0), (-0.7 + 1.5 * pc / 100.0 + 0.12, y - 0.02, 0.0, '%d%%' % pc, s.CORAL, a)]
+        s.lab += [(-0.7, -0.72, 0.0, '0%', s.BLUE * 1.4, 1.0), (0.8, -0.72, 0.0, '100%', s.BLUE * 1.4, 1.0), (0.05, 0.62, 0.0, cfg.get('head', ''), teal * 1.1, 1.0)]
+        return P, C, S, 0.0, 0.0
+    def k_verdicts(s, cfg, u, tau, t):
+        """Cards side by side, one for each of 'cards' (how sure, two lines of the guess, the verdict, a detail, 1 if wrong): each card's verdict is stamped inside a ring that closes, one card after another ('grow', or 'show_at' and 'stamp_at', one time for each card)."""
+        n, r, g, P, C, S = s.base(); cards = cfg['cards']; K = len(cards); grow = s.kv(cfg, 'grow', u, [0, K], [0.1, 0.8]); m = n // K; teal = np.array([0.4, 1.0, 0.85], 'float32')
+        for i, (sure, l1, l2, verdict, detail, warm) in enumerate(cards):
+            cx = -0.6 + 1.2 * i / max(1, K - 1); a = float(np.clip(grow - i, 0, 1)); st = float(ease((a - 0.35) / 0.5))
+            if 'show_at' in cfg: a = float(ease((u - cfg['show_at'][i]) / 0.05)); st = float(ease((u - cfg['stamp_at'][i]) / 0.05))
+            pass; b0 = m * i; q = int(m * 0.55); col = s.CORAL * 1.9 if warm else teal * 1.3
+            fr = slice(b0, b0 + q); f4 = r[fr, 0] * 4; sd = f4.astype(int); w = f4 - sd; x0, x1, y0, y1 = cx - 0.5, cx + 0.5, 0.44, -0.5
+            P[fr, 0] = np.select([sd == 0, sd == 1, sd == 2], [x0 + (x1 - x0) * w, x1 + 0 * w, x1 - (x1 - x0) * w], x0 + 0 * w) + g[fr, 0] * 0.002; P[fr, 1] = np.select([sd == 0, sd == 1, sd == 2], [y0 + 0 * w, y0 + (y1 - y0) * w, y1 + 0 * w], y1 - (y1 - y0) * w) + g[fr, 1] * 0.002; P[fr, 2] = 0; C[fr] = s.BLUE * (0.5 + 0.5 * min(1.0, a * 3)); S[fr] = 0.85
+            rg = slice(b0 + q, b0 + m); th = r[rg, 0] * 2 * math.pi * st; rad = 0.15 + (r[rg, 1] - 0.5) * 0.02; P[rg, 0] = cx + rad * np.sin(th); P[rg, 1] = -0.17 + rad * np.cos(th); P[rg, 2] = 0; C[rg] = col[None, :] * (1.0 if st > 0 else 0.0); S[rg] = 0.9
+            s.lab += [(cx, 0.31, 0.0, sure, s.WARM, min(1.0, a * 3)), (cx, 0.17, 0.0, l1, s.BLUE * 1.5, min(1.0, a * 3)), (cx, 0.08, 0.0, l2, s.BLUE * 1.5, min(1.0, a * 3)), (cx, -0.19, 0.0, verdict, s.CORAL if warm else teal * 1.1, st), (cx, -0.41, 0.0, detail, s.WARM, st)]
+        return P, C, S, 0.0, 0.0
     def k_twin(s, cfg, u, tau, t):
         """Two columns growing side by side from the same floor over the same years ('grow'): the median paper in pages and the mean abstract in words, each drawn against its own 2019 height, so the two rises can be compared."""
         n, r, g, P, C, S = s.base(); grow = s.kv(cfg, 'grow', u, [0, 1], [0.1, 0.65]); cols = ((-0.5, 11, 18, 'THE PAPER', '%d PAGES', s.CORAL * 2.0), (0.5, 144, 180, 'ITS ABSTRACT', '%d WORDS', np.array([0.4, 1.0, 0.85], 'float32') * 1.5)); m = (n - 2000) // 2; base = -0.62

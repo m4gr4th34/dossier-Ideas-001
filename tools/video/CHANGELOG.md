@@ -237,6 +237,23 @@ claim was tightened to what the study counted (about half of messages are asking
      One video, one idea or one remake in hand; no second is started until the first is finished and logged. Videos
      uploaded before the one-hour rule are a remake queue, taken from the top, one per free hour.
 
+110. 29 Dec: idea 79 (the drafter's own record) made under the one-hour rule, research first. Three further looks,
+     each written before its one run: a recount from printed verdicts (18 of 21 cards traced, all agree), the first
+     scoring of the 29 predictions that carry a probability, resampling by whole looks and ideas, and the stated
+     probabilities against a running hit rate (0.201 to 0.207). The research changed the video three times: two
+     sources were read past their excerpts and one claim corrected (models 14 to 26 percent, experts about 20); the
+     headline "its confidence ran backwards" was withdrawn when the outputs showed five of the six low-probability
+     guesses belong to one idea, and became "sorted nothing"; and a study that counts against the idea got a scene of
+     its own. Four free-voice drafts, three paid takes (takes 1 and 2 had scenes at 214 and 141 Hz), two builds;
+     frames viewed; 1920x1080; mean volume -17.4 dB. Not judged: sound, motion.
+111. 29 Dec: ten new picture kinds made for it: `tally` (a column of cells for each test), `coin` (a spinning coin over
+     a scale with its band), `receipts` (card against printed verdicts, joined or broken), `beads` (one bead for each
+     guess, placed by the probability stated, rising or sinking, then gathering into two groups), `verdicts` (two cards
+     stamped in turn, each timed to the voice), `track` (scores as pins on a line, heights set by hand so labels
+     clear), `whiskers` (ranges against a line at zero), `slopes` (a climbing dotted line whose two ends only are
+     reported, and a level one), `inrange` (bars for five variants of an agent) and `walk` (every verdict as a step up
+     or down, in order).
+
 Known rough edges: the worlds are stylised (boards, crowds, sheets and the lattice are not maps of real data except where 41 says
 so). The ledger episode's two columns stand partly off the frame. The three chess-engine episodes share one board. A 90-second
 episode is about 15 MB; the connector that uploads to YouTube takes 100 MB at most. Motion and sound are judged only on sampled
