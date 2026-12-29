@@ -25,8 +25,9 @@ SPEC = {'s1': {'glow_at': ('One study', '!a year'), 'unglow_at': ('But how dark'
         's6': {'link_at': ('So take one person', '!sites'), 'res_at': ('Same eyes', 'And their darker')},
         's7': {'line_at': ('It borrowed a straight', '!gets darker'), 'curve_at': ('Under moonlight', '!it flattens'), 'nshow_at': ('So the straight line', 'overstates')},
         's8': {'law_at': ('With the curve', 'of a magnitude')},
-        's9': {'law_at': ('the curve halves', 'But where'), 'hl_at': ('But where the map', 'the watchers'), 's1_at': ('Haze does not', 'explain it'), 's2_at': ('Neither do the years', 'those skies'), 's3_at': ('So I asked', 'the watchers would'), 'move_at': ('The answer', 'A meteor watcher')},
-        's10': {'show_at': ('a sky meter', 'next to a watcher')}}
+        's9': {'law_at': ('the curve halves', 'But where'), 'hl_at': ('But where the map', 'the watchers')},
+        's10': {'s1_at': ('Haze does not', 'explain it'), 's2_at': ('Neither do the years', 'those skies'), 'walk_at': ('So I asked', 'A meteor watcher'), 'walk2_at': ('A meteor watcher', '!they did')},
+        's11': {'show_at': ('a sky meter', 'next to a watcher')}}
 for k, sc in enumerate(S):
     t0, i0 = starts[k]; t1, i1 = starts[k + 1]; D = t1 - t0
     for key, (a, b) in SPEC.get(sc['id'], {}).items():

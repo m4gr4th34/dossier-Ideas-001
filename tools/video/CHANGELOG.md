@@ -274,13 +274,15 @@ claim was tightened to what the study counted (about half of messages are asking
      against the line where ledger and yardstick would agree) and `ranges2` (how far a kept score ran above the true
      one). `diverge` is used twice and `mill` returns at the end in a new state: in both the subject returns.
 
-114. Idea 52 remade under the one-hour rule (29 December 2026), ten picture kinds made for it: nightlog (a counting triangle in a
+114. Idea 52 remade under the one-hour rule (29 December 2026), eleven picture kinds made for it: nightlog (a counting triangle in a
 star field, a sky that brightens and is wound back, a strip of notes), eyes (three watchers' limits on one column of stars), lamp
 (the Moon rising between a dark site and a bright one), steps (four Moons and the magnitudes lost under each), shuffle (every
 other note lifted out to sort the sites and thrown away), twosites (one arc per watcher who observed from two places), bend (the
 straight line against the curve in the paper), beams (a dim Moon and a bright Moon pointing at the sky they imply), ladder (five
-groups against a satellite-based map, the last tick moving to the darkest spot within 17 km) and meter (an eye and a sky meter
-under the same stars). Not to be reused in coming days.
+groups against a satellite-based map), reach (the gap to the map against distance from the spot on record, drawn as a watcher
+walks away from a town's glow) and meter (an eye and a sky meter under the same stars). Not to be reused in coming days. The
+first build was judged and the long last-but-one scene was split in two, with reach made for the second half; the thumbnail
+was remade from the lamp picture so that it shows the Moon.
 115. Picture timing is now set from the take's word times by a small script kept beside the episode (episodes/idea-052.times.py):
 each key names the phrase it starts on and the phrase it ends on, so a new take needs no hand timing. Numbers are matched as the
 transcriber writes them (digits), with the scene's second to fourth words as a fallback.

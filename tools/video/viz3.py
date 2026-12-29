@@ -988,6 +988,22 @@ class Viz:
             c = slice(q0, q0 + 3500); q0 += 3500; f = r[c, 0]; P[c, 0] = x0 + (r[c, 1] - 0.5) * 0.7 * f + (0.3 * gaze * f if j == 0 else 0.0); P[c, 1] = -0.16 + 0.85 * f; C[c] = (s.WARM if j == 0 else teal)[None, :] * (0.16 * (1 - f) * (1.0 if j == 0 else show))[:, None]; S[c] = 0.85
         s.lab += [(-0.4, -0.52, 0.0, 'A WATCHER', s.WARM, 1.0), (0.4, -0.52, 0.0, 'A SKY METER', teal * 1.1, show), (0.4, -0.32, 0.0, cfg.get('read', '21.4'), teal * 1.1, show), (0.0, -0.72, 0.0, cfg.get('foot', 'THE SAME SKY, THE SAME NIGHT'), s.BLUE * 1.4, show)]
         return P, C, S, 0.0, 0.0
+    def k_reach(s, cfg, u, tau, t):
+        """How far from the spot on record a watcher would have had to stand: the gap between the map and the Moon method ('pts': km, gap) against distance, drawn as a watcher's dot walks away from a town's glow ('walk', then 'walk2'). Where the line meets zero the two agree. Two struck suspects are named first ('s1', 's2')."""
+        n, r, g, P, C, S = s.base(); teal = np.array([0.4, 1.0, 0.85], 'float32'); pts = cfg.get('pts', [[0, 1.51], [6, 0.97], [17, 0.27], [33, -0.37]]); kmax = 36.0; w = s.kv(cfg, 'walk', u, [0, 0.65], [0.4, 0.7]) + 0.35 * s.kv(cfg, 'walk2', u, [0, 1], [0.8, 0.95]); far = w * 34.0
+        X = lambda km: -0.95 + 1.9 * km / kmax; Y = lambda gp: -0.2 + 0.46 * gp; ks = np.array([q[0] for q in pts], float); gs = np.array([q[1] for q in pts], float)
+        gd = slice(0, 2500); P[gd, 0] = -1.05 + 2.1 * r[gd, 0]; P[gd, 1] = -0.6 + g[gd, 1] * 0.003; C[gd] = s.BLUE * 0.7; S[gd] = 0.85
+        gl = slice(2500, 8500); P[gl, 0] = X(0) - 0.1 + -np.log(np.maximum(r[gl, 0], 1e-4)) * 0.3; P[gl, 1] = -0.6 - np.log(np.maximum(r[gl, 1], 1e-4)) * 0.11; C[gl] = s.CORAL[None, :] * (0.5 * (P[gl, 0] < 1.0))[:, None]; S[gl] = 0.85
+        z = slice(8500, 11000); P[z, 0] = -1.0 + 2.0 * r[z, 0]; P[z, 1] = Y(0) + g[z, 1] * 0.003; C[z] = teal[None, :] * (0.9 * (np.sin(r[z, 0] * 80) > 0))[:, None]; S[z] = 0.85
+        c = slice(11000, 19000); km = r[c, 0] * 34.0; P[c, 0] = X(km); P[c, 1] = Y(np.interp(km, ks, gs)) + g[c, 1] * 0.006; C[c] = s.CORAL[None, :] * (1.7 * (km <= far))[:, None]; S[c] = 0.9
+        d = slice(19000, 20200); rad = np.sqrt(r[d, 0]) * 0.035; ph = r[d, 1] * 2 * math.pi; P[d, 0] = X(far) + rad * np.cos(ph); P[d, 1] = -0.56 + rad * np.sin(ph) + 0.01 * math.sin(7 * tau); C[d] = teal * 1.6; S[d] = 0.9
+        m = slice(20200, 21400); rad = np.sqrt(r[m, 0]) * 0.03; ph = r[m, 1] * 2 * math.pi; P[m, 0] = X(far) + rad * np.cos(ph); P[m, 1] = Y(float(np.interp(far, ks, gs))) + rad * np.sin(ph); C[m] = s.WARM * 1.8; S[m] = 0.9
+        st = slice(21400, n); k0 = (r[st, 0] * 70).astype(int); xs = -0.95 + 1.9 * ((k0 * 0.6180339) % 1.0); ys = 0.58 + 0.12 * ((k0 * 0.7548) % 1.0); rad = np.sqrt(r[st, 1]) * 0.012; ph = r[st, 2] * 2 * math.pi
+        P[st, 0] = xs + rad * np.cos(ph); P[st, 1] = ys + rad * np.sin(ph); C[st] = s.WARM[None, :] * (1.0 * np.clip((xs - X(0)) / 1.9 * 1.6 - 0.1 + 0.25 * ((k0 * 0.137) % 1.0), 0, 1))[:, None]; S[st] = 0.9
+        for i, (kq, gq) in enumerate(pts):
+            a = float(np.clip((far - kq) / 1.5 + 1, 0, 1)) if kq > 0 else 1.0; txt = ('%.1f APART' % gq) if gq > 0 else ('%.1f PAST IT' % -gq); s.lab += [(X(kq) + 0.19, Y(gq) + 0.08, 0.0, txt, s.CORAL if gq > 0.6 else (teal * 1.1 if gq > 0 else s.WARM), a), (X(kq), -0.68, 0.0, ('0' if kq == 0 else '%d KM' % kq), s.BLUE * 1.4, a)]
+        s.lab += [(0.0, -0.78, 0.0, cfg.get('axis', 'KILOMETRES FROM THE SPOT ON RECORD'), s.BLUE * 1.4, 1.0), (0.6, Y(0) + 0.13, 0.0, cfg.get('zero', 'HERE THE MAP AND THE MOON AGREE'), teal * 1.1, 1.0), (0.5, 0.5, 0.0, 'HAZE?  NO', s.CORAL, s.kv(cfg, 's1', u, [0, 1], [0.05, 0.1])), (0.5, 0.38, 0.0, 'YEARS GONE BY?  NO', s.CORAL, s.kv(cfg, 's2', u, [0, 1], [0.15, 0.2])), (0.5, 0.26, 0.0, 'STOOD SOMEWHERE DARKER?', s.WARM, float(np.clip(w * 20, 0, 1)))]
+        return P, C, S, 0.0, 0.0
     def k_twin(s, cfg, u, tau, t):
         """Two columns growing side by side from the same floor over the same years ('grow'): the median paper in pages and the mean abstract in words, each drawn against its own 2019 height, so the two rises can be compared."""
         n, r, g, P, C, S = s.base(); grow = s.kv(cfg, 'grow', u, [0, 1], [0.1, 0.65]); cols = ((-0.5, 11, 18, 'THE PAPER', '%d PAGES', s.CORAL * 2.0), (0.5, 144, 180, 'ITS ABSTRACT', '%d WORDS', np.array([0.4, 1.0, 0.85], 'float32') * 1.5)); m = (n - 2000) // 2; base = -0.62

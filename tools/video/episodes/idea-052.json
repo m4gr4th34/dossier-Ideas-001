@@ -359,10 +359,6 @@
    [
     "Now the catch. Against a satellite-based map of sky brightness, the curve halves the gap at the darkest sites. But where the map says the sky is brightest, the watchers' skies read one and a half magnitudes darker than the map.",
     0
-   ],
-   [
-    "Haze does not explain it. Neither do the years: those skies showed no sign of getting brighter. So I asked how far the watchers would have had to stand from the spot on record for the map to agree. The answer: at the darkest place within about twenty kilometres. A meteor watcher might well drive that far. But nothing shows that they did.",
-    1
    ]
   ],
   "screen": [
@@ -381,43 +377,79 @@
    ],
    "R": 400,
    "kind": "ladder",
-   "move": [
-    0,
-    1
-   ],
    "law_at": [
-    0.123,
-    0.189
-   ],
-   "s1_at": [
-    0.404,
-    0.429
-   ],
-   "s2_at": [
-    0.451,
-    0.493
-   ],
-   "s3_at": [
-    0.569,
-    0.608
-   ],
-   "move_at": [
-    0.735,
-    0.85
+    0.303,
+    0.467
    ],
    "hl": [
     0,
     1
    ],
    "hl_at": [
-    0.189,
-    0.267
+    0.467,
+    0.661
+   ],
+   "s1": [
+    0,
+    0
+   ],
+   "s2": [
+    0,
+    0
+   ],
+   "s3": [
+    0,
+    0
    ]
   },
   "layout": "hero"
  },
  {
   "id": "s10",
+  "label": "HOW FAR?",
+  "layout": "hero",
+  "parts": [
+   [
+    "Haze does not explain it. Neither do the years: those skies showed no sign of getting brighter. So I asked how far the watchers would have had to stand from the spot on record for the map to agree. The answer: at the darkest place within about twenty kilometres. A meteor watcher might well drive that far. But nothing shows that they did.",
+    0
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "How far would they have had to stand?",
+    "st": 0,
+    "size": 62,
+    "reveal": "words"
+   }
+  ],
+  "viz": {
+   "kind": "reach",
+   "c": [
+    960,
+    600
+   ],
+   "R": 400,
+   "s1_at": [
+    0.0,
+    0.041
+   ],
+   "s2_at": [
+    0.078,
+    0.148
+   ],
+   "walk_at": [
+    0.276,
+    0.749
+   ],
+   "walk2_at": [
+    0.749,
+    0.955
+   ]
+  }
+ },
+ {
+  "id": "s11",
   "label": "WHERE IT STANDS",
   "parts": [
    [
