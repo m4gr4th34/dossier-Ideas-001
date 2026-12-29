@@ -230,6 +230,9 @@ claim was tightened to what the study counted (about half of messages are asking
      earlier year first, each group with its own timing) and `twin` (two columns; replaced by `sheaf` after the draft
      because three scenes in a row were columns, and left in the file unused). `ceiling` returns in the last scene on
      the other side of the frame: the picture is the subject.
+     Judged again after the final build: the monthly scene held a finished picture for its last 17 seconds while the
+     voice turned to solo against team papers, so `comb` gained two marks (`split`) that arrive with those words; and
+     the check scene began on an empty frame, so `bands` raises the earlier year's columns at once.
 109. 29 Dec: RULE (the author): one topic at a time, done properly, for as long as the tools only carry one properly.
      One video, one idea or one remake in hand; no second is started until the first is finished and logged. Videos
      uploaded before the one-hour rule are a remake queue, taken from the top, one per free hour.

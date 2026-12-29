@@ -625,12 +625,18 @@ class Viz:
         s.lab += [(0.97, 0.8, 0.0, 'THE LIMIT', np.array([1.0, 0.93, 0.7], 'float32'), 1.0), (xm, 0.56, 0.0, ('2026: MEAN 180 WORDS' if late else '2019: MEAN 144 WORDS'), s.WARM, fade), (xm, -0.76, 0.0, ('SPREAD: 50 WORDS' if late else 'SPREAD: 53 WORDS'), s.acc * 1.3, fade)]
         return P, C, S, 0.04 * math.sin(0.3 * t), 0.02
     def k_comb(s, cfg, u, tau, t):
-        """Thirty-five months as the teeth of a comb, each as tall as that month's share of abstracts near the limit ('vals', percent), rising left to right ('grow'). A dashed line marks the tallest tooth of the first year; teeth from 'turn' on are coral."""
+        """Thirty-five months as the teeth of a comb, each as tall as that month's share of abstracts near the limit ('vals', percent), rising left to right ('grow'). A dashed line marks the tallest tooth of the first year; teeth from 'turn' on are coral. 'split' (name, percent, warm) adds marks beside the last tooth late in the scene ('show')."""
         n, r, g, P, C, S = s.base(); V = cfg['vals']; N = len(V); grow = s.kv(cfg, 'grow', u, [0, N], [0.05, 0.7]); turn = cfg.get('turn', N); cap = max(V[:12]); top = max(V) * 1.08; m = (n - 3200) // N; base = -0.62
         for i in range(N):
             b = slice(m * i, m * (i + 1)); a = float(np.clip(grow - i, 0, 1)); x = -1.1 + 2.2 * (i + 0.5) / N; hh = V[i] / top * 1.2 * (1 - (1 - a) ** 3); P[b, 0] = x + (r[b, 1] - 0.5) * 0.034; P[b, 1] = base + r[b, 0] * hh; P[b, 2] = 0; C[b] = (s.CORAL * 2.2 if i >= turn else s.acc * 1.4)[None, :] * (a * (0.5 + 0.5 * r[b, 0]))[:, None]; S[b] = 0.95
         o = m * N; cl = slice(o, o + 1600); f = r[cl, 0]; P[cl, 0] = -1.1 + 2.2 * f; P[cl, 1] = base + cap / top * 1.2 + g[cl, 1] * 0.002; C[cl] = s.BLUE[None, :] * (1.0 * (np.sin(f * 120) > 0))[:, None]; S[cl] = 0.85
         bl = slice(o + 1600, n); P[bl, 0] = -1.15 + r[bl, 0] * 2.3; P[bl, 1] = base + g[bl, 1] * 0.003; C[bl] = s.BLUE * 0.6; S[bl] = 0.85
+        sp = cfg.get('split')
+        if sp:
+            a2 = s.kv(cfg, 'show', u, [0, 1], [0.6, 0.72]); h = (n - o - 1600) // 2; q = (n - o - 1600 - h) // len(sp)
+            for j, (name, v, warm) in enumerate(sp):
+                d = slice(o + 1600 + h + q * j, o + 1600 + h + q * (j + 1)); y = base + v / top * 1.2; col = s.CORAL * 2.2 if warm else s.acc * 1.5; P[d, 0] = 1.04 + r[d, 0] * 0.12; P[d, 1] = y + g[d, 1] * 0.004; P[d, 2] = 0; C[d] = col[None, :] * a2; S[d] = 0.9
+                s.lab.append((1.34, y + 0.035, 0.0, '%s %.1f%%' % (name, v), s.CORAL if warm else s.acc * 1.3, a2))
         for i in range(0, N, 12): s.lab.append((-1.1 + 2.2 * (i + 0.5) / N + 0.05, base - 0.1, 0.0, str(cfg.get('y0', 2024) + i // 12), s.BLUE * 1.4, float(np.clip(grow - i, 0, 1))))
         s.lab += [(-0.72, base + cap / top * 1.2 + 0.09, 0.0, '%d HIGH: %.1f%%' % (cfg.get('y0', 2024), cap), s.BLUE * 1.5, float(np.clip(grow / 12 - 0.5, 0, 1))), (-1.1 + 2.2 * (N - 0.5) / N - 0.08, base + V[-1] / top * 1.2 + 0.17, 0.0, '%.1f%%' % V[-1], s.CORAL, float(np.clip(grow - N + 1, 0, 1)))]
         if turn < N: s.lab.append((-1.1 + 2.2 * (turn + 0.5) / N - 0.25, base + V[turn] / top * 1.2 + 0.2, 0.0, cfg.get('turn_label', ''), s.CORAL, float(np.clip(grow - turn, 0, 1))))
