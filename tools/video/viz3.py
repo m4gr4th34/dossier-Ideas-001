@@ -365,6 +365,118 @@ class Viz:
         P[:, 0] = (cx + g[:, 0] * 0.045) * (1 - w) + (hx + g[:, 0] * 0.007) * w; P[:, 1] = (cy + g[:, 1] * 0.045) * (1 - w) + (hy + g[:, 1] * 0.007) * w; P[:, 2] = (cz + g[:, 2] * 0.03) * (1 - w) + (hz + g[:, 2] * 0.007) * w
         run = np.exp(-((f - (0.12 * t) % 1.2) ** 2) / 0.002); C[:] = s.WARM[None, :] * ((1 - w) * 2.6 * flare + w * (0.8 + 2.2 * run))[:, None]; S[:] = 1.0
         return P, C, S, 0.2 + 0.07 * t, 0.28
+    def kv(s, cfg, key, u, default, at=None):
+        a, b = cfg.get(key, default); u0, u1 = cfg.get(key + '_at', at or cfg.get('at', [0.15, 0.85])); return a + (b - a) * float(ease((u - u0) / max(1e-6, u1 - u0)))
+    def k_sheet(s, cfg, u, tau, t):
+        """Gravity as a sheet dented by a weight. 'split': the sheet itself comes apart into two faint copies, dented in two different places (a field in two states at once). 'noise': one sheet that shivers. 'tie': two marked spots that shiver in step, joined by an arc."""
+        n, r, g, P, C, S = s.base(); split = s.kv(cfg, 'split', u, [0, 0]); noise = s.kv(cfg, 'noise', u, [0, 0]); tie = s.kv(cfg, 'tie', u, [0, 0]); ns = 16000; TEAL = np.array([0.4, 1.0, 0.85], 'float32')
+        b = slice(0, ns); cp = np.where(r[b, 4] < 0.5, -1.0, 1.0); ax = r[b, 3] < 0.5
+        x = np.where(ax, r[b, 0] * 2.3 - 1.15, np.round((r[b, 0] * 2.3 - 1.15) / 0.115) * 0.115); z = np.where(ax, np.round((r[b, 1] * 1.7 - 0.85) / 0.115) * 0.115, r[b, 1] * 1.7 - 0.85)
+        xc = cp * 0.45 * split; d2 = (x - xc) ** 2 + z ** 2; shiver = noise * 0.03 * (np.sin(7 * x + 2.6 * t) * np.sin(6 * z - 2.1 * t) + 0.6 * np.sin(11 * x - 3.3 * t + 2 * z))
+        P[b, 0] = x; P[b, 2] = z; P[b, 1] = -0.2 - 0.42 * np.exp(-d2 / 0.085) + shiver + cp * 0.13 * split
+        col = np.where((cp < 0)[:, None], (s.BLUE * (1 - split) + TEAL * split)[None, :], (s.BLUE * (1 - split) + s.WARM * split)[None, :]); flick = 1 - 0.3 * split * (0.5 + 0.5 * np.sin(2.4 * t + cp * 1.57))
+        C[b] = col * ((0.5 + 1.0 * np.exp(-d2 / 0.2) + 0.9 * noise * np.abs(np.sin(7 * x + 2.6 * t) * np.sin(6 * z - 2.1 * t))) * flick * (1 + 0.9 * split))[:, None]; S[b] = 0.95
+        m = slice(ns, ns + 4000); cm = np.where(r[m, 4] < 0.5, -1.0, 1.0); P[m] = s.gn[m] * 0.085 * r[m, 0:1] ** 0.33; P[m, 0] += cm * 0.45 * split; P[m, 1] += -0.2 - 0.42 + 0.08 + cm * 0.13 * split + noise * 0.012 * math.sin(4.2 * t)
+        C[m] = s.acc[None, :] * ((2.6 - 1.1 * split) * (1 - 0.4 * split * (0.5 + 0.5 * np.sin(2.4 * t + cm * 1.57))) * cfg.get('mass', 1.0))[:, None]; S[m] = 1.15
+        o = ns + 4000; pul = 0.5 + 0.5 * math.sin(4.2 * t)
+        for j, sx_ in enumerate((-0.7, 0.7)):
+            q = slice(o + 1400 * j, o + 1400 * (j + 1)); th = r[q, 0] * 6.2832; rad = 0.1 * (1 + 0.3 * pul) + g[q, 0] * 0.006; P[q, 0] = sx_ + rad * np.cos(th); P[q, 2] = rad * np.sin(th); P[q, 1] = -0.2 - 0.42 * math.exp(-(sx_ ** 2) / 0.085) + 0.02 + 0.06 * tie * (pul - 0.5); C[q] = s.CORAL * (tie * (0.8 + 2.4 * pul)); S[q] = 1.1
+        a_ = slice(o + 2800, o + 4400); f = r[a_, 0] * 2 - 1; P[a_, 0] = f * 0.7; P[a_, 1] = -0.16 + 0.5 * (1 - f * f) + g[a_, 1] * 0.005; P[a_, 2] = g[a_, 2] * 0.005; C[a_] = s.CORAL * (tie * (0.7 + 1.9 * pul)); S[a_] = 1.0
+        rest = slice(o + 4400, n); P[rest, 0] = r[rest, 0] * 2.6 - 1.3; P[rest, 1] = r[rest, 1] * 1.3 - 0.4; P[rest, 2] = r[rest, 2] * 2 - 1; C[rest] = s.acc * 0.05; S[rest] = 0.8
+        if split > 0.02: s.lab.append((0.0, 0.34, 0.0, cfg.get('q', 'THE FIELD ITSELF, IN TWO STATES AT ONCE?'), s.WARM, split))
+        if tie > 0.02: s.lab += [(-0.7, 0.1, 0.0, 'A JITTER HERE', s.CORAL, tie), (0.7, 0.1, 0.0, 'THE SAME JITTER THERE', s.CORAL, tie)]
+        if cfg.get('name'): s.lab.append((0.0, 0.56, 0.0, cfg['name'], s.BLUE * 1.3, float(min(1.0, max(0.0, (u - 0.05) / 0.1))) * (1 - split)))
+        return P, C, S, 0.18 * math.sin(0.22 * t) + 0.1, 0.5
+    def k_pair(s, cfg, u, tau, t):
+        """The tabletop test. Two small weights; each is put in two places at once ('sup'); gravity pulls between every pairing, hardest where they are closest ('pull'); a braid then ties the two ('knot')."""
+        n, r, g, P, C, S = s.base(); sup = s.kv(cfg, 'sup', u, [0, 1], [0.12, 0.35]); pull = s.kv(cfg, 'pull', u, [0, 1], [0.42, 0.6]); knot = s.kv(cfg, 'knot', u, [0, 1], [0.7, 0.92]); m = 4200; cen = (-0.55, 0.55); cols = (s.WARM, s.BLUE); dx = 0.2
+        for j in range(2):
+            b = slice(m * j, m * (j + 1)); side = np.where(r[b, 4] < 0.5, -1.0, 1.0); P[b] = s.gn[b] * 0.11 * r[b, 0:1] ** 0.33; P[b, 0] += cen[j] + side * dx * sup; P[b, 1] += 0.02 * math.sin(1.3 * t + j)
+            C[b] = cols[j][None, :] * (2.1 * (1 - 0.5 * sup * (0.5 + 0.5 * np.sin(3.0 * t + side * 1.57 + j))))[:, None]; S[b] = 1.15
+            s.lab.append((cen[j], 0.36, 0.0, 'WEIGHT ' + 'AB'[j], cols[j], 1.0))
+        o = 2 * m; k = 2600
+        for q, (sa, sb) in enumerate(((-1, -1), (-1, 1), (1, -1), (1, 1))):
+            b = slice(o + k * q, o + k * (q + 1)); xa = cen[0] + sa * dx; xb = cen[1] + sb * dx; d = xb - xa; f = (r[b, 0] + 0.12 * t * (0.6 + r[b, 1])) % 1; st = (0.7 / d) ** 2; bow = (q - 1.5) * 0.15
+            P[b, 0] = xa + d * f; P[b, 1] = bow * np.sin(np.pi * f) + g[b, 1] * 0.012; P[b, 2] = g[b, 2] * 0.012; C[b] = s.acc[None, :] * (pull * min(2.6, 2.0 * st) * (0.3 + 0.7 * np.sin(np.pi * f)))[:, None]; S[b] = 0.9
+        b = slice(o + 4 * k, n); f = r[b, 0]; ph = np.where(r[b, 1] < 0.5, 0.0, np.pi); grow = np.clip(knot * 1.25 - np.abs(f - 0.5) * 0.5, 0, 1); w_ = f * 6.2832 * 6 + ph + 1.5 * t
+        P[b, 0] = -0.55 + 1.1 * f; P[b, 1] = -0.42 - 0.12 * np.sin(np.pi * f) + 0.05 * np.sin(w_); P[b, 2] = 0.05 * np.cos(w_); C[b] = np.array([1.0, 0.93, 0.7], 'float32')[None, :] * (2.6 * grow)[:, None]; S[b] = 1.0
+        s.lab.append((0.0, -0.72, 0.0, 'ENTANGLED', np.array([1.0, 0.93, 0.7], 'float32'), knot))
+        if sup > 0.02 and knot < 0.5: s.lab.append((0.0, 0.58, 0.0, 'EACH ONE IN TWO PLACES AT ONCE', s.acc * 1.2, sup * (1 - 2 * knot)))
+        return P, C, S, 0.12 * math.sin(0.25 * t), 0.08
+    def k_plates(s, cfg, u, tau, t):
+        """Two thin plates, each in two places at once, slid between each other like the fingers of two hands ('mesh'): plate A warm, plate B blue, in the order A B A B. Motes between them flicker in step (the linked jitter). A braid then ties the plates ('knot')."""
+        n, r, g, P, C, S = s.base(); mesh = s.kv(cfg, 'mesh', u, [0, 1], [0.1, 0.4]); knot = s.kv(cfg, 'knot', u, [0, 1], [0.6, 0.85]); jit = s.kv(cfg, 'jit', u, [0, 1], [0.84, 0.92]); m = 3800; xs = [-0.6, -0.2, 0.2, 0.6]; who = [0, 1, 0, 1]; cols = (s.WARM, s.BLUE); GOLD = np.array([1.0, 0.93, 0.7], 'float32')
+        for j in range(4):
+            b = slice(m * j, m * (j + 1)); w = who[j]; off = (1.05 if w == 0 else -1.05) * (1 - mesh); edge = r[b, 3] < 0.32; yy = r[b, 0] * 1.0 - 0.5; zz = r[b, 1] * 0.6 - 0.3
+            yy = np.where(edge & (r[b, 2] < 0.5), np.where(r[b, 4] < 0.5, -0.5, 0.5), yy); zz = np.where(edge & (r[b, 2] >= 0.5), np.where(r[b, 4] < 0.5, -0.3, 0.3), zz)
+            P[b, 0] = xs[j] + g[b, 0] * 0.006; P[b, 1] = yy + off; P[b, 2] = zz; sh = 0.5 + 0.5 * math.sin(2.6 * t + (0 if j < 2 else math.pi) + w * 0.8)
+            C[b] = cols[w][None, :] * ((0.7 + 0.9 * sh) * np.where(edge, 1.7, 0.6))[:, None]; S[b] = 1.0
+        o = 4 * m; q = slice(o, o + 6000); pul = 0.5 + 0.5 * math.sin(5.0 * t); P[q, 0] = r[q, 0] * 1.5 - 0.75 + 0.012 * math.sin(5.0 * t); P[q, 1] = r[q, 1] * 1.0 - 0.5 + 0.012 * math.cos(5.0 * t); P[q, 2] = r[q, 2] * 0.6 - 0.3; C[q] = s.CORAL * (mesh * (0.15 + 1.25 * pul) * (1 + 2.2 * jit)); S[q] = 0.9 + 0.25 * jit
+        b = slice(o + 6000, n); f = r[b, 0]; ph = np.where(r[b, 1] < 0.5, 0.0, np.pi); grow = np.clip(knot * 1.25 - np.abs(f - 0.5) * 0.5, 0, 1); w_ = f * 6.2832 * 5 + ph + 1.5 * t
+        P[b, 0] = -0.6 + 1.2 * f; P[b, 1] = 0.66 + 0.05 * np.sin(w_); P[b, 2] = 0.05 * np.cos(w_); C[b] = GOLD[None, :] * (2.6 * grow)[:, None]; S[b] = 1.0
+        s.lab += [(0.0, 0.84, 0.0, 'ENTANGLED', GOLD, knot), (-1.14, 0.2, 0.0, 'PLATE A', s.WARM, mesh), (1.0, -0.2, 0.0, 'PLATE B', s.BLUE * 1.3, mesh), (0.0, -0.8, 0.0, 'EACH ONE IN TWO PLACES AT ONCE', s.acc * 1.2, mesh * (1 - knot)), (0.0, -0.8, 0.0, 'THE LINKED JITTER: NOT LOCAL', s.CORAL, jit)]
+        return P, C, S, 0.36 + 0.1 * math.sin(0.3 * t), 0.14
+    def k_dial(s, cfg, u, tau, t):
+        """A gauge of how fast entanglement builds. The warm needle climbs ('v') and stops at a coral block: root two minus one, 41 percent of the quantum-gravity rate, the ceiling for classical gravity. A pale needle at 100 percent is quantum gravity ('q')."""
+        n, r, g, P, C, S = s.base(); v = s.kv(cfg, 'v', u, [0, 1], [0.1, 0.45]); q = s.kv(cfg, 'q', u, [0, 1], [0.02, 0.12]); cap = math.sqrt(2) - 1; R_ = 0.85; cy = -0.5; push = s.kv(cfg, 'push', u, [0, 1], [0.55, 0.95]); back = abs(math.sin(push * math.pi * 3)) * (1 - 0.4 * push) if 0 < push < 1 else 0.0; v = v * (1 - 0.1 * back); TEAL = np.array([0.4, 1.0, 0.85], 'float32')
+        a = slice(0, 9000); p = r[a, 0]; tick = r[a, 1] < 0.35; pt = np.round(p * 10) / 10; pp = np.where(tick, pt, p); th = np.pi * (1 - pp); rad = np.where(tick, R_ - 0.02 - r[a, 2] * 0.09, R_ + g[a, 0] * 0.008)
+        P[a, 0] = rad * np.cos(th); P[a, 1] = cy + rad * np.sin(th); P[a, 2] = g[a, 2] * 0.005; lit = pp <= cap * v + 1e-3; C[a] = np.where(lit[:, None], s.acc[None, :] * 2.4, s.BLUE[None, :] * 0.55); S[a] = 1.0
+        nd = slice(9000, 14000); f = r[nd, 0]; tn = math.pi * (1 - cap * v); wid = (1 - f) * 0.022; P[nd, 0] = f * (R_ - 0.06) * math.cos(tn) + g[nd, 0] * wid; P[nd, 1] = cy + f * (R_ - 0.06) * math.sin(tn) + g[nd, 1] * wid; P[nd, 2] = 0.01; C[nd] = s.WARM * 2.7; S[nd] = 1.1
+        qn = slice(14000, 17000); f = r[qn, 0]; P[qn, 0] = f * (R_ - 0.06) + g[qn, 0] * 0.004; P[qn, 1] = cy + g[qn, 1] * (1 - f) * 0.02; P[qn, 2] = -0.01; C[qn] = TEAL * (1.5 * q); S[qn] = 1.0
+        sb = slice(17000, 20000); f = r[sb, 0]; ts = math.pi * (1 - cap) - 0.022; hit = float(min(1.0, max(0.0, (v - 0.9) / 0.1))) * (1.0 if not (0 < push < 1) else 0.35 + 0.65 * math.exp(-back * back / 0.03)); rr = R_ + 0.02 + f * 0.2; P[sb, 0] = rr * math.cos(ts) + g[sb, 0] * 0.008; P[sb, 1] = cy + rr * math.sin(ts) + g[sb, 1] * 0.008; P[sb, 2] = 0; C[sb] = s.CORAL * (1.0 + 2.2 * hit * (0.7 + 0.3 * math.sin(6 * t))); S[sb] = 1.1
+        hb = slice(20000, 22000); P[hb] = s.gn[hb] * 0.05 * r[hb, 0:1] ** 0.33; P[hb, 1] += cy; C[hb] = s.WARM * 2.0
+        rest = slice(22000, n); P[rest, 0] = r[rest, 0] * 2.6 - 1.3; P[rest, 1] = r[rest, 1] * 1.6 - 0.8; P[rest, 2] = r[rest, 2] - 0.5; C[rest] = s.acc * 0.05; S[rest] = 0.8
+        s.lab += [(-R_ - 0.1, cy, 0.0, '0', s.BLUE * 1.3, 1.0), (R_ - 0.12, cy - 0.11, 0.0, 'QUANTUM GRAVITY: 100%', TEAL, q), (1.2 * math.cos(ts), cy + 1.2 * math.sin(ts), 0.0, 'CLASSICAL CEILING: 41%', s.CORAL, float(min(1.0, v * 1.5))), (0.34, cy + 0.2, 0.0, '\u221a2 \u2212 1 = 0.414', s.WARM, float(min(1.0, v * 1.5)))]
+        return P, C, S, 0.06 * math.sin(0.3 * t), 0.0
+    def k_suspects(s, cfg, u, tau, t):
+        """One clue, two suspects. A knot of entanglement below; a thread to a doubled orb (quantum gravity) lights first ('one'); a second thread, to a single shivering orb (classical gravity with jitter), lights with 'both'."""
+        n, r, g, P, C, S = s.base(); one = s.kv(cfg, 'one', u, [0, 1], [0.05, 0.3]); both = s.kv(cfg, 'both', u, [0, 1], [0.45, 0.7]); much = s.kv(cfg, 'much', u, [0, 1], [0.74, 0.9]); GOLD = np.array([1.0, 0.93, 0.7], 'float32'); TEAL = np.array([0.4, 1.0, 0.85], 'float32')
+        k = slice(0, 5000); th = r[k, 0] * 6.2832; sc = 0.06 * (1 + 0.06 * math.sin(2 * t)); P[k, 0] = sc * (np.sin(th) + 2 * np.sin(2 * th)); P[k, 1] = -0.5 + sc * (np.cos(th) - 2 * np.cos(2 * th)); P[k, 2] = -sc * np.sin(3 * th); P[k] += g[k] * 0.006; C[k] = GOLD * 2.5; S[k] = 1.05
+        a = slice(5000, 10000); sd = np.where(r[a, 4] < 0.5, -1.0, 1.0); P[a] = s.gn[a] * 0.17; P[a, 0] += -0.72 + sd * 0.06; P[a, 1] += 0.38 + sd * 0.03; C[a] = np.where((sd < 0)[:, None], TEAL[None, :], s.WARM[None, :]) * ((0.25 + 1.3 * one) * (1 - 0.4 * (0.5 + 0.5 * np.sin(2.4 * t + sd * 1.57))))[:, None]
+        b = slice(10000, 15000); wob = 1 + 0.07 * np.sin(9 * s.gn[b, 0] + 5 * t) * np.sin(8 * s.gn[b, 1] - 4 * t); P[b] = s.gn[b] * (0.19 * wob)[:, None]; P[b, 0] += 0.72; P[b, 1] += 0.38; C[b] = s.BLUE * (0.25 + 1.5 * both)
+        for sl, T, lv, wd, br in ((slice(15000, 20500), np.array([-0.72, 0.38, 0], 'float32'), one, 0.007 + 0.02 * much, 1 + 0.5 * much), (slice(20500, 26000), np.array([0.72, 0.38, 0], 'float32'), both, 0.007 - 0.003 * much, 1 - 0.5 * much)):
+            f = r[sl, 0]; K0 = np.array([0, -0.5, 0], 'float32'); P[sl] = K0[None, :] + (T - K0)[None, :] * f[:, None] + g[sl] * wd; P[sl, 0] += np.sign(T[0]) * 0.12 * np.sin(np.pi * f); run = np.exp(-((f - (0.3 * t) % 1.15) ** 2) / 0.004)
+            C[sl] = GOLD[None, :] * (lv * br * (0.5 + 1.8 * run) * (f < lv * 1.2))[:, None]; S[sl] = 0.95
+        rest = slice(26000, n); P[rest] = g[rest] * 0.02 + np.array([0, -0.5, 0], 'float32'); C[rest] = GOLD * 1.0
+        s.lab += [(0.0, -0.78, 0.0, 'ENTANGLEMENT IS SEEN', GOLD, 1.0), (-0.72, 0.68, 0.0, 'QUANTUM GRAVITY', TEAL, one), (0.72, 0.68, 0.0, 'CLASSICAL, BUT JITTERY', s.BLUE * 1.4, both), (-0.72, 0.08, 0.0, 'THE FULL RATE', TEAL, much), (0.78, 0.08, 0.0, 'AT MOST 41% OF IT', s.BLUE * 1.4, much)]
+        return P, C, S, 0.1 * math.sin(0.25 * t), 0.05
+    def k_balance(s, cfg, u, tau, t):
+        """A balance. A small amber weight (the pull of gravity between the plates) against a large coral one (the Casimir force, which takes over when plates sit very close). 'tip' lets the beam fall to the heavy side."""
+        n, r, g, P, C, S = s.base(); grow = s.kv(cfg, 'grow', u, [0, 1], [0.55, 0.8]); tip = grow; th = -0.3 * tip * (1 + 0.1 * math.sin(9 * max(0.0, u - 0.8)) * math.exp(-6 * max(0.0, u - 0.8))) + 0.012 * math.sin(1.7 * t); L = 0.8; py = 0.4
+        po = slice(0, 2600); P[po, 0] = g[po, 0] * 0.008; P[po, 1] = -0.72 + r[po, 0] * (py + 0.72); P[po, 2] = g[po, 2] * 0.008; C[po] = s.BLUE * 1.0
+        ba = slice(2600, 4600); P[ba, 0] = (r[ba, 0] - 0.5) * 0.6; P[ba, 1] = -0.72 + g[ba, 1] * 0.006; P[ba, 2] = (r[ba, 1] - 0.5) * 0.3; C[ba] = s.BLUE * 0.8
+        be = slice(4600, 8600); f = r[be, 0] * 2 - 1; P[be, 0] = f * L * math.cos(th); P[be, 1] = py + f * L * math.sin(th) + g[be, 1] * 0.006; P[be, 2] = g[be, 2] * 0.006; C[be] = s.WARM * 1.4
+        for j, (sg, rad, col, cnt, o) in enumerate(((-1, 0.07, s.acc * 2.8, 3000, 8600), (1, 0.07 + 0.2 * grow, s.CORAL * (0.5 + 1.4 * grow), 11000, 11600))):
+            ex = sg * L * math.cos(th); ey = py + sg * L * math.sin(th); hang = 0.44; st = slice(o, o + 800); f = r[st, 0]; P[st, 0] = ex + g[st, 0] * 0.004; P[st, 1] = ey - f * (hang - rad); P[st, 2] = 0; C[st] = s.WARM * 0.9
+            ob = slice(o + 800, o + cnt); P[ob] = s.gn[ob] * rad * r[ob, 0:1] ** 0.33; P[ob, 0] += ex; P[ob, 1] += ey - hang; C[ob] = col; S[ob] = 1.1
+            s.lab.append((ex, ey - hang - rad - 0.09, 0.0, ['GRAVITY', 'THE CASIMIR FORCE'][j], [s.acc * 1.3, s.CORAL][j], [1.0, grow][j]))
+            if j == 1 and grow < 0.98: s.lab.append((ex, ey - hang - rad - 0.09, 0.0, 'OTHER FORCES', s.CORAL, 1 - grow))
+        rest = slice(22600, n); P[rest, 0] = r[rest, 0] * 2.6 - 1.3; P[rest, 1] = r[rest, 1] * 1.6 - 0.8; P[rest, 2] = r[rest, 2] - 0.5; C[rest] = s.acc * 0.05; S[rest] = 0.8
+        return P, C, S, 0.14 * math.sin(0.25 * t) + 0.1, 0.06
+    def k_tug(s, cfg, u, tau, t):
+        """A rope pulled from both ends: 'it can' on the left, 'it cannot, by local means' on the right. The bright knot in the middle drifts one way, then the other, across a faint centre line: nobody has won."""
+        n, r, g, P, C, S = s.base(); GOLD = np.array([1.0, 0.93, 0.7], 'float32'); sway = 0.2 * math.sin(0.9 * t) * (0.3 + 0.7 * min(1.0, u * 4))
+        ro = slice(0, 9000); f = r[ro, 0] * 2 - 1; ph = np.where(r[ro, 1] < 0.5, 0.0, np.pi); P[ro, 0] = f * 0.95 + sway * (1 - np.abs(f)); P[ro, 1] = 0.016 * np.sin(46 * f + ph) + 0.01 * np.sin(9 * f + 5 * t) * (1 - np.abs(f)); P[ro, 2] = 0.016 * np.cos(46 * f + ph); C[ro] = GOLD * 1.2; S[ro] = 0.95
+        kn = slice(9000, 12500); P[kn] = s.gn[kn] * 0.065 * r[kn, 0:1] ** 0.33; P[kn, 0] += sway; C[kn] = GOLD * 2.8; S[kn] = 1.15
+        for sl, sg, col, win in ((slice(12500, 19000), -1.0, s.WARM, max(0.0, -math.sin(0.9 * t))), (slice(19000, 25500), 1.0, s.BLUE * 1.3, max(0.0, math.sin(0.9 * t)))):
+            f = (r[sl, 0] + 0.35 * t * (0.5 + r[sl, 1])) % 1; an = (r[sl, 2] - 0.5) * 1.1; P[sl, 0] = sg * (0.95 + 0.34 * f * np.cos(an)); P[sl, 1] = 0.34 * f * np.sin(an); P[sl, 2] = (r[sl, 3] - 0.5) * 0.2 * f; C[sl] = col[None, :] * ((1 - f) * (1.1 + 1.6 * win))[:, None]; S[sl] = 1.0
+        ce = slice(25500, n); P[ce, 0] = g[ce, 0] * 0.004; P[ce, 1] = (np.round(r[ce, 0] * 14) / 14 - 0.5) * 0.7; P[ce, 2] = 0; C[ce] = s.acc * 0.9; S[ce] = 0.9
+        s.lab += [(-0.86, 0.42, 0.0, 'IT CAN', s.WARM, 1.0), (0.66, 0.42, 0.0, 'IT CANNOT, BY LOCAL MEANS', s.BLUE * 1.3, 1.0), (0.0, -0.46, 0.0, 'NOT SETTLED', GOLD, 1.0)]
+        return P, C, S, 0.1 * math.sin(0.25 * t), 0.06
+    def k_proof(s, cfg, u, tau, t):
+        """A page of proof: lines written one after another ('n'), some in the authors' hand (warm), some in the machine's (teal), each ticked once it is checked. At the foot the authors sign ('sign'): they answer for all of it."""
+        n, r, g, P, C, S = s.base(); N = s.kv(cfg, 'n', u, [0, 9], [0.04, 0.5]); sign = s.kv(cfg, 'sign', u, [0, 1], [0.5, 0.66]); TEAL = np.array([0.4, 1.0, 0.85], 'float32'); GOLD = np.array([1.0, 0.93, 0.7], 'float32'); m = 2300; ai = [0, 1, 0, 1, 1, 0, 1, 0, 1]
+        for j in range(9):
+            b = slice(m * j, m * (j + 1)); a = float(np.clip(N - j, 0, 1)); ln = 0.9 + 0.5 * float(s.rnd[j, 0]); f = r[b, 0]; y0 = 0.6 - 0.13 * j; tick = r[b, 3] < 0.14; tf = r[b, 1]
+            x = -0.8 + ln * f; y = y0 + 0.02 * np.sin(f * ln * 38 + j) * (np.sin(f * ln * 9 + 2 * j) > -0.5) + g[b, 1] * 0.004
+            tx = np.where(tf < 0.35, 0.80 + tf / 0.35 * 0.03, 0.83 + (tf - 0.35) / 0.65 * 0.07); ty = y0 + np.where(tf < 0.35, -tf / 0.35 * 0.03, -0.03 + (tf - 0.35) / 0.65 * 0.09)
+            vis = np.where(tick, float(np.clip((N - j - 0.8) / 0.2, 0, 1)), (f < a).astype('float32')); P[b, 0] = np.where(tick, tx + g[b, 0] * 0.004, x); P[b, 1] = np.where(tick, ty + g[b, 1] * 0.004, y); P[b, 2] = 0
+            col = TEAL if ai[j] else s.WARM; band = 0.7 - ((0.22 * t) % 1.0) * 1.5; sweep = 1 + 0.9 * sign * math.exp(-((y0 - band) ** 2) / 0.008); C[b] = np.where(tick[:, None], GOLD[None, :] * 2.4, col[None, :] * 1.5) * vis[:, None] * sweep; S[b] = 1.0
+        o = 9 * m; sg = slice(o, o + 4000); f = r[sg, 0]; P[sg, 0] = 0.1 + 0.62 * f; P[sg, 1] = -0.7 + 0.075 * np.sin(f * 23) * (1 - f) + 0.05 * f + g[sg, 1] * 0.004; P[sg, 2] = 0; C[sg] = s.WARM[None, :] * (2.4 * (f < sign))[:, None]; S[sg] = 1.05
+        fr = slice(o + 4000, n); q = r[fr, 0] * 4; side = np.floor(q); f = q - side; x0, x1, y0_, y1 = -0.98, 1.02, -0.84, 0.74
+        P[fr, 0] = np.where(side == 0, x0 + (x1 - x0) * f, np.where(side == 1, x1, np.where(side == 2, x1 - (x1 - x0) * f, x0))); P[fr, 1] = np.where(side == 0, y1, np.where(side == 1, y1 - (y1 - y0_) * f, np.where(side == 2, y0_, y0_ + (y1 - y0_) * f))); P[fr, 2] = 0; C[fr] = s.BLUE * 0.6; S[fr] = 0.9
+        s.lab += [(-0.55, 0.86, 0.0, 'THE AUTHORS', s.WARM, 1.0), (0.4, 0.86, 0.0, 'AN AI SYSTEM', TEAL, 1.0), (0.42, -0.95, 0.0, 'SIGNED: THE AUTHORS', s.WARM, sign)]
+        return P, C, S, 0.1 * math.sin(0.25 * t), 0.04
     def k_lattice(s, cfg, u, tau, t):
         """A five-by-five lattice of qubits. Errors flash coral: each on its own, or spreading to neighbours as a ring when 'corr' is 1."""
         n, r, g, P, C, S = s.base(); jj = np.arange(25); nx = (jj % 5 - 2) * 0.42; nz = (jj // 5 - 2) * 0.42; cr = cfg.get('corr', 0.0)

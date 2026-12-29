@@ -178,6 +178,25 @@ claim was tightened to what the study counted (about half of messages are asking
 `"thumb_at"` on the first scene sets the moment of its picture used on the thumbnail. Four voice takes were made in all
 (about $0.14). Final build 148 s, 21.9 MB, voice check 0 scenes out of range, 2 cuts without a pause in the voice.
 
+101. 29 Dec: eight new picture kinds, made for the Epic result of 29 December (arXiv 2612.39828: a classical model of gravity
+     reported to entangle two plates): `sheet` (gravity as a dented sheet that can split into two faint copies, or shiver,
+     with two spots that shiver in step), `pair` (two weights, each in two places, pulled together, then tied by a braid),
+     `plates` (four slabs in the order A B A B sliding together like the fingers of two hands), `dial` (a gauge whose needle
+     stops at root two minus one and is thrown back when it pushes on), `suspects` (one knot, two threads: a thick one to
+     quantum gravity, a thin one to classical gravity), `balance` (gravity against the Casimir force, which swells and tips
+     the beam), `tug` (a rope pulled both ways across a centre line), `proof` (a page of proof lines in two hands, ticked,
+     then signed). A helper `kv` lets each key of a picture have its own timing (`"<key>_at": [from, to]`).
+102. 29 Dec: how that video was made, as a record of the one-hour rule. Draft 1 (eight scenes, first voice take) was judged in
+     writing: pictures too small, labels colliding, one 39-second scene on a single still picture. Before draft 2 the source
+     was read past the abstract, through its Discussion, and two things found there went into the script: by the authors'
+     own account the noise needs entangled resources behind it, and they state that an AI system helped develop and check
+     the proofs. Ten scenes, second voice take. Draft 3 fixed a dim thumbnail picture and gave the "how much" line something
+     that moves. After the upload the opposing papers were read and the description corrected: they answer an earlier claim,
+     not this paper. Two voice takes, about $0.13. The video went up at minute 38 of the hour, which was too early.
+103. 29 Dec, the author: the hour covers the research as well as the video, and nothing is uploaded that has not been through
+     it. Working order from now on: research first; drafts on the free voice as a timing track; judge in writing; go back
+     to the research; one final take in the paid voice when the script has stopped changing; upload last.
+
 Known rough edges: the worlds are stylised (boards, crowds, sheets and the lattice are not maps of real data except where 41 says
 so). The ledger episode's two columns stand partly off the frame. The three chess-engine episodes share one board. A 90-second
 episode is about 15 MB; the connector that uploads to YouTube takes 100 MB at most. Motion and sound are judged only on sampled

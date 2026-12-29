@@ -1,0 +1,541 @@
+[
+ {
+  "id": "s1",
+  "label": "EPIC RESULT OF THE DAY",
+  "look": "particles",
+  "theme": "amber",
+  "series": "EPIC RESULT OF THE DAY  ·  29 DEC 2026",
+  "layout": "hero",
+  "thumb_at": 0.8,
+  "viz": {
+   "kind": "sheet",
+   "split": [
+    0,
+    1
+   ],
+   "split_at": [
+    0.34,
+    0.62
+   ],
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "at": [
+    0.0,
+    1.0
+   ],
+   "c": [
+    960,
+    620
+   ],
+   "R": 310
+  },
+  "parts": [
+   [
+    "Epic result of the day.",
+    0
+   ],
+   [
+    "Is gravity quantum? For almost ten years, physicists have had a plan to find out on a tabletop.",
+    1
+   ],
+   [
+    "A new paper says the plan has a hole in it.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "tag",
+    "text": "29 DECEMBER 2026",
+    "st": 0,
+    "col": "coral"
+   },
+   {
+    "t": "title",
+    "text": "Entangled, by classical gravity?",
+    "st": 1,
+    "size": 70,
+    "reveal": "words"
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "label": "THE PLAN",
+  "viz": {
+   "kind": "pair",
+   "c": [
+    1400,
+    520
+   ],
+   "R": 380
+  },
+  "parts": [
+   [
+    "The plan goes like this. Take two tiny weights, and put each one in two places at once.",
+    0
+   ],
+   [
+    "Let them feel nothing but each other's gravity.",
+    1
+   ],
+   [
+    "If they come out entangled, gravity must be quantum. Because a classical messenger, passing local notes, cannot entangle anything.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "The tabletop test",
+    "st": 0,
+    "size": 72
+   },
+   {
+    "t": "bar",
+    "text": "Only gravity acts between them.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Entangled? Then gravity is quantum.",
+    "st": 2,
+    "col": "white",
+    "size": 46
+   },
+   {
+    "t": "src",
+    "text": "PROPOSED IN 2017  ·  PHYS. REV. LETT. 119, 240401 AND 240402",
+    "st": 0
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "label": "THE RIVAL",
+  "layout": "right",
+  "viz": {
+   "kind": "sheet",
+   "name": "ONE DEFINITE FIELD",
+   "noise": [
+    0,
+    1
+   ],
+   "noise_at": [
+    0.38,
+    0.6
+   ],
+   "tie": [
+    0,
+    1
+   ],
+   "tie_at": [
+    0.62,
+    0.82
+   ],
+   "c": [
+    520,
+    560
+   ],
+   "R": 330
+  },
+  "parts": [
+   [
+    "Now meet the rival. In the standard classical model, named after Diósi and Penrose, gravity is one definite field. Never in two states at once.",
+    0
+   ],
+   [
+    "But it jitters.",
+    1
+   ],
+   [
+    "And the jitter here is tied to the jitter over there.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Classical gravity, with a jitter",
+    "st": 0,
+    "size": 66
+   },
+   {
+    "t": "bar",
+    "text": "The jitter is linked across space.",
+    "st": 2,
+    "col": "coral",
+    "size": 46
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "label": "WHAT THEY FOUND",
+  "viz": {
+   "kind": "plates",
+   "c": [
+    1410,
+    520
+   ],
+   "R": 350
+  },
+  "parts": [
+   [
+    "Isaac Layton and Emanuele Panella worked out what that linked jitter can do.",
+    0
+   ],
+   [
+    "Take two thin plates, each in two places at once, interleaved like the fingers of two hands.",
+    1
+   ],
+   [
+    "They report that the plates come out entangled. No quantum gravity needed.",
+    2
+   ],
+   [
+    "The linked jitter is the loophole. The old argument only covers local messengers.",
+    3
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Classical gravity ties the knot too",
+    "st": 0,
+    "size": 64
+   },
+   {
+    "t": "bar",
+    "text": "No quantum gravity needed.",
+    "st": 2,
+    "col": "teal",
+    "size": 46
+   },
+   {
+    "t": "bar",
+    "text": "The loophole: jitter that is not local.",
+    "st": 3,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "LAYTON AND PANELLA  ·  ARXIV 2612.39828  ·  23 DEC 2026  ·  A PREPRINT",
+    "st": 0
+   }
+  ]
+ },
+ {
+  "id": "s5",
+  "label": "THE NUMBER",
+  "layout": "hero",
+  "viz": {
+   "kind": "dial",
+   "zoom": [
+    1.0,
+    1.0
+   ],
+   "c": [
+    960,
+    650
+   ],
+   "R": 330
+  },
+  "parts": [
+   [
+    "How strong is it? Root two, minus one. About forty-one percent of the rate that quantum gravity would give.",
+    0
+   ],
+   [
+    "And they derive a ceiling. In their framework, no classical theory of gravity can do better.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "41% of the quantum rate. And a ceiling.",
+    "st": 0,
+    "size": 66,
+    "reveal": "words"
+   }
+  ]
+ },
+ {
+  "id": "s6",
+  "label": "WHY IT IS EPIC",
+  "layout": "right",
+  "viz": {
+   "kind": "suspects",
+   "c": [
+    500,
+    520
+   ],
+   "R": 340
+  },
+  "parts": [
+   [
+    "So why is this epic? Because the logic of the test was simple. See entanglement, and gravity is quantum.",
+    0
+   ],
+   [
+    "If this holds, seeing it is not enough. One clue, two suspects.",
+    1
+   ],
+   [
+    "But the ceiling for classical gravity sits below what quantum gravity predicts. So the question shifts: from whether, to how much.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "One clue, two suspects",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "bar",
+    "text": "Seeing entanglement would not settle it.",
+    "st": 1,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "From whether, to how much.",
+    "st": 2,
+    "col": "teal",
+    "size": 46
+   }
+  ]
+ },
+ {
+  "id": "s7",
+  "label": "THE CATCH",
+  "viz": {
+   "kind": "balance",
+   "c": [
+    1440,
+    540
+   ],
+   "R": 360,
+   "grow_at": [
+    0.62,
+    0.82
+   ]
+  },
+  "parts": [
+   [
+    "The catch. This is a calculation, not an experiment, and it has not been peer reviewed.",
+    0
+   ],
+   [
+    "The interleaved plates would be far harder to build than the original test. They must sit so close that another force, the Casimir force, would likely drown out gravity.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "The catch",
+    "st": 0,
+    "size": 74
+   },
+   {
+    "t": "step",
+    "pt": 13,
+    "text": "A calculation. Not yet peer reviewed.",
+    "st": 0
+   },
+   {
+    "t": "step",
+    "pt": 12,
+    "text": "Harder to build than the original test.",
+    "st": 1
+   }
+  ]
+ },
+ {
+  "id": "s8",
+  "label": "STILL OPEN",
+  "viz": {
+   "kind": "tug",
+   "c": [
+    1420,
+    520
+   ],
+   "R": 340
+  },
+  "parts": [
+   [
+    "And the argument is not over. By the authors' own account, a jitter like this needs entangled resources behind it.",
+    0
+   ],
+   [
+    "So is that gravity still classical? Others have argued that classical gravity cannot entangle by local means.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "The argument is not over",
+    "st": 0,
+    "size": 68
+   },
+   {
+    "t": "bar",
+    "text": "The jitter needs entangled resources behind it.",
+    "st": 0,
+    "col": "coral",
+    "size": 42
+   },
+   {
+    "t": "bar",
+    "text": "So is it still classical?",
+    "st": 1,
+    "col": "white",
+    "size": 46
+   }
+  ]
+ },
+ {
+  "id": "s9",
+  "label": "A FOOTNOTE",
+  "layout": "right",
+  "viz": {
+   "kind": "proof",
+   "c": [
+    500,
+    540
+   ],
+   "R": 330
+  },
+  "parts": [
+   [
+    "A footnote for this channel. The authors say an AI system helped develop and check the proofs, and that they take full responsibility.",
+    0
+   ],
+   [
+    "Today it beat two contenders: a photon chip that tests the rules of quantum mechanics. And a lab run of a new quantum optimization method.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Proofs, with an AI system",
+    "st": 0,
+    "size": 66
+   },
+   {
+    "t": "bar",
+    "text": "The authors take full responsibility.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "rule",
+    "st": 1
+   },
+   {
+    "t": "para",
+    "text": "It beat two contenders: a photon chip that tests quantum rules, and a quantum optimizer in the lab.",
+    "st": 1,
+    "col": "white",
+    "size": 38,
+    "font": "serif"
+   }
+  ]
+ },
+ {
+  "id": "s10",
+  "label": "THE SCORE",
+  "viz": {
+   "kind": "sheet",
+   "split": [
+    0.5,
+    0.5
+   ],
+   "noise": [
+    0.6,
+    0.6
+   ],
+   "q": "QUANTUM, OR CLASSICAL WITH A JITTER?",
+   "c": [
+    1360,
+    680
+   ],
+   "R": 250
+  },
+  "parts": [
+   [
+    "The score. Size, if it holds: four out of five.",
+    0
+   ],
+   [
+    "Proof: two. A preprint, in a live dispute. I read the main text, not the appendices.",
+    1
+   ],
+   [
+    "Reach: two. Eight out of fifteen.",
+    2
+   ],
+   [
+    "The cleanest test of quantum gravity just got less clean. That is the kind of week this is.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "The score",
+    "st": 0,
+    "size": 76
+   },
+   {
+    "t": "dots",
+    "met": 4,
+    "of": 5,
+    "text": "SIZE, IF IT HOLDS",
+    "st": 0
+   },
+   {
+    "t": "dots",
+    "met": 2,
+    "of": 5,
+    "text": "PROOF",
+    "st": 1
+   },
+   {
+    "t": "dots",
+    "met": 2,
+    "of": 5,
+    "text": "REACH",
+    "st": 2
+   },
+   {
+    "t": "bar",
+    "text": "8 out of 15",
+    "st": 2,
+    "col": "teal",
+    "size": 60
+   },
+   {
+    "t": "para",
+    "text": "Scores are the AI's own judgment.",
+    "st": 2,
+    "col": "coral",
+    "size": 40,
+    "font": "serif"
+   }
+  ]
+ }
+]
