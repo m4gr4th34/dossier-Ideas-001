@@ -1,0 +1,12 @@
+count periods with place and time 185406
+Sun below -12 deg at mid-period: 99.6% of periods; below 0 deg: 100.0%
+places 2517 with an atlas value 2516 tiles read 304 tiles missing 0
+atlas value over places: min 16.97, median 21.09, max 22.00
+brightest atlas group: reading with the full curve 20.95, atlas (median of the square) 19.44, gap +1.51 | places 521
+darkest atlas group  : reading with the full curve 21.45, atlas (median of the square) 21.89, gap -0.44
+brightest group, darkest atlas point within 0.05 degrees (about 6 km) each way: atlas 19.98, gap +0.97
+brightest group, darkest atlas point within 0.15 degrees (about 17 km) each way: atlas 20.68, gap +0.27
+brightest group, darkest atlas point within 0.30 degrees (about 33 km) each way: atlas 21.32, gap -0.37
+T1 (square: gap stays above 1.0): NOT MET
+T2 (0.15 degrees: gap still above 0.5): NOT MET
+T3 (0.30 degrees: gap still above 0.5): NOT MET

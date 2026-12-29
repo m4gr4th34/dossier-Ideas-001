@@ -1744,6 +1744,18 @@
     "hi": 65.0
    },
    {
+    "label": "Idea 52: with none of three in the fourth look, eleven of twenty predictions met, 55 percent",
+    "expr": "(6 + 3 + 2 + 0) * 100 / (8 + 5 + 4 + 3)",
+    "lo": 55.0,
+    "hi": 55.0
+   },
+   {
+    "label": "Idea 52: taking the darkest atlas point in the recorded square moves the brightest group’s gap from 1.51 to 0.97, by 0.54",
+    "expr": "(151 - 97) / 100",
+    "lo": 0.54,
+    "hi": 0.54
+   },
+   {
     "label": "Idea 53 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
     "expr": "3 + 2 + 5 + 5",
     "lo": 15,
