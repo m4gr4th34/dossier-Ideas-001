@@ -1,0 +1,474 @@
+[
+ {
+  "id": "s1",
+  "label": "WHY CARE",
+  "look": "particles",
+  "theme": "teal",
+  "series": "IDEA LOG  ·  IDEA 81",
+  "thumb_at": 0.93,
+  "viz": {
+   "kind": "ceiling",
+   "c": [
+    1400,
+    540
+   ],
+   "R": 360,
+   "yr_at": [
+    0.5,
+    0.82
+   ]
+  },
+  "parts": [
+   [
+    "arXiv lets an abstract run to one thousand nine hundred and twenty characters. For years, about one quantum physics abstract in twenty came close.",
+    0
+   ],
+   [
+    "This October, one in seven sat just under that ceiling.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "The abstract hits the ceiling",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "bar",
+    "text": "One in seven now ends within 220 characters of it.",
+    "st": 1,
+    "col": "coral",
+    "size": 42
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "label": "THE BET",
+  "layout": "right",
+  "viz": {
+   "kind": "fill",
+   "c": [
+    520,
+    540
+   ],
+   "R": 340
+  },
+  "parts": [
+   [
+    "The bet: a language model asked for an abstract fills the space it is given. If models are drafting abstracts, more should press against the limit.",
+    0
+   ],
+   [
+    "I wrote four predictions down. Then I measured every quantum physics abstract posted in eight Octobers.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "A model fills the box",
+    "st": 0,
+    "size": 70
+   },
+   {
+    "t": "bar",
+    "text": "Four predictions, written first.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "7,096 abstracts measured. None read.",
+    "st": 1,
+    "col": "white",
+    "size": 42
+   }
+  ]
+ },
+ {
+  "id": "s3",
+  "label": "THE COUNT",
+  "layout": "hero",
+  "viz": {
+   "kind": "strips",
+   "c": [
+    960,
+    625
+   ],
+   "R": 400,
+   "rows": [
+    [
+     2019,
+     20.3,
+     4.37
+    ],
+    [
+     2020,
+     18.4,
+     5.79
+    ],
+    [
+     2021,
+     16.7,
+     5.62
+    ],
+    [
+     2022,
+     13.0,
+     5.53
+    ],
+    [
+     2023,
+     12.0,
+     7.03
+    ],
+    [
+     2024,
+     11.0,
+     6.85
+    ],
+    [
+     2025,
+     8.7,
+     9.91
+    ],
+    [
+     2026,
+     5.3,
+     15.02
+    ]
+   ],
+   "grow_at": [
+    0.05,
+    0.6
+   ]
+  },
+  "parts": [
+   [
+    "Near the limit: one abstract in eighteen in 2022. One in seven now.",
+    0
+   ],
+   [
+    "And the short abstract is dying out. Under a hundred words: one in five in 2019. One in nineteen now.",
+    1
+   ],
+   [
+    "Three of my four predictions held.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Short ones vanish. Long ones pile up.",
+    "st": 0,
+    "size": 66,
+    "reveal": "words"
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "label": "A CLOSER LOOK",
+  "viz": {
+   "kind": "slide",
+   "c": [
+    1390,
+    560
+   ],
+   "R": 350,
+   "yr_at": [
+    0.3,
+    0.75
+   ]
+  },
+  "parts": [
+   [
+    "One of them needs a closer look. I predicted abstracts would grow more alike in length, and by the measure I wrote down, they did.",
+    0
+   ],
+   [
+    "But the spread in words barely moved. The whole pile simply slid toward the wall.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Not more alike. Just longer.",
+    "st": 0,
+    "size": 68
+   },
+   {
+    "t": "bar",
+    "text": "Spread: 53 words, then 50.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Mean: 144 words, then 180.",
+    "st": 1,
+    "col": "coral",
+    "size": 44
+   }
+  ]
+ },
+ {
+  "id": "s5",
+  "label": "WHEN, AND WHO",
+  "layout": "hero",
+  "viz": {
+   "kind": "comb",
+   "c": [
+    960,
+    560
+   ],
+   "R": 420,
+   "vals": [
+    5.23,
+    6.76,
+    6.14,
+    7.13,
+    6.63,
+    5.1,
+    6.21,
+    6.25,
+    7.42,
+    6.85,
+    7.08,
+    6.88,
+    5.86,
+    7.8,
+    7.35,
+    7.42,
+    6.3,
+    5.65,
+    7.34,
+    8.94,
+    7.96,
+    9.91,
+    7.68,
+    9.36,
+    8.19,
+    9.82,
+    9.29,
+    13.25,
+    12.87,
+    12.31,
+    15.13,
+    14.87,
+    16.3,
+    15.02,
+    15.04
+   ],
+   "turn": 27,
+   "turn_label": "APRIL 2026",
+   "y0": 2024,
+   "grow_at": [
+    0.08,
+    0.5
+   ]
+  },
+  "parts": [
+   [
+    "When did it start? Month by month: through 2024, the share near the limit never passes seven and a half percent. In 2025 it creeps up. Then in April 2026 it jumps to thirteen percent, and it has stayed above twelve since.",
+    0
+   ],
+   [
+    "April is also when papers with a single author stepped up, in an earlier count of mine. And solo abstracts do press hardest: nineteen percent, against fourteen for teams. But the teams' share more than doubled in two years too.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "A creep in 2025. A jump in April 2026.",
+    "st": 0,
+    "size": 64,
+    "reveal": "words"
+   }
+  ]
+ },
+ {
+  "id": "s6",
+  "label": "THE ORDINARY EXPLANATION",
+  "layout": "right",
+  "viz": {
+   "kind": "sheaf",
+   "c": [
+    500,
+    560
+   ],
+   "R": 340,
+   "grow_at": [
+    0.15,
+    0.75
+   ]
+  },
+  "parts": [
+   [
+    "The ordinary explanation: papers themselves got longer. Among papers that state a length, the typical one grew from eleven pages to eighteen. A longer paper may just need a longer abstract.",
+    0
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Or: longer papers, longer abstracts",
+    "st": 0,
+    "size": 62
+   },
+   {
+    "t": "bar",
+    "text": "Median paper: 11 pages, then 18.",
+    "st": 0,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Mean abstract: 144 words, then 180.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "IDEA 80  ·  PAPERS THAT STATE A PAGE COUNT",
+    "st": 0
+   }
+  ]
+ },
+ {
+  "id": "s7",
+  "label": "THE CHECK THAT COULD SINK IT",
+  "layout": "hero",
+  "viz": {
+   "kind": "bands",
+   "c": [
+    960,
+    560
+   ],
+   "R": 380,
+   "rows": [
+    [
+     "UNDER 10 PAGES",
+     1.53,
+     4.89
+    ],
+    [
+     "10 TO 20 PAGES",
+     5.61,
+     12.01
+    ],
+    [
+     "OVER 20 PAGES",
+     14.02,
+     24.06
+    ]
+   ],
+   "grow_at": [
+    0.43,
+    0.58
+   ],
+   "rise_at": [
+    0.05,
+    0.28
+   ]
+  },
+  "parts": [
+   [
+    "So I ran a check that could have sunk the bet. Hold the length of the paper fixed. If longer papers were the whole story, papers of ten to twenty pages would show no change.",
+    0
+   ],
+   [
+    "They doubled: from under six percent to twelve. Every band rose.",
+    1
+   ],
+   [
+    "Longer papers explain about a third of the rise. Two thirds happened at fixed length. The bands are coarse, so take that split loosely.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Same length of paper. Twice the pile-up.",
+    "st": 0,
+    "size": 64,
+    "reveal": "words"
+   }
+  ]
+ },
+ {
+  "id": "s8",
+  "label": "THE CATCH",
+  "viz": {
+   "kind": "ceiling",
+   "c": [
+    520,
+    560
+   ],
+   "R": 360,
+   "yr": [
+    1,
+    1
+   ]
+  },
+  "parts": [
+   [
+    "The catch: I measured lengths. Nobody read an abstract, so that models did this is a conjecture.",
+    0
+   ],
+   [
+    "And in the one experiment I found, the authors report that abstracts rewritten by a model came out shorter, not longer. If models are behind this, it is not by padding.",
+    1
+   ],
+   [
+    "Eleven of my twelve guesses held, each written before its one run. Next: fields where a short abstract is the custom.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Lengths measured, not causes",
+    "st": 0,
+    "size": 66
+   },
+   {
+    "t": "bar",
+    "text": "That models did it: a conjecture.",
+    "st": 0,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "One experiment: model rewrites came out shorter.",
+    "st": 1,
+    "col": "white",
+    "size": 40
+   },
+   {
+    "t": "bar",
+    "text": "Next: fields with short abstracts.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "IDEA 81  ·  ARXIV ABSTRACT LENGTHS, QUANT-PH  ·  AKPINAR ET AL., ARXIV 2601.15556",
+    "st": 0
+   }
+  ],
+  "layout": "right"
+ }
+]

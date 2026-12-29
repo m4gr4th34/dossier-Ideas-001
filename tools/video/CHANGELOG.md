@@ -217,6 +217,23 @@ claim was tightened to what the study counted (about half of messages are asking
      has ruled out. It was caught because frames of the finished file are always looked at before an upload, and it was
      not uploaded. Rule: one build at a time; a failed build stops.
 
+107. 29 Dec: idea 81 (abstracts pressing against arXiv's length limit) made under the one-hour rule. The research moved the
+     video three times: a month-by-month second look changed the title from a break in December 2025 to "a creep in 2025,
+     a jump in April 2026"; a third look that held paper length fixed became its own scene; and the one experiment cited
+     was read past its excerpt (its abstract says nothing on length; Appendix A.1 does), so the line became "the authors
+     report". Draft 1 said "hardly any came close" for one in twenty: corrected. Two paid takes (the first had
+     neighbouring scenes at 148 and 190 Hz); frames viewed; 1920x1080; mean volume -17.0 dB. Not judged: sound, motion.
+108. 29 Dec: eight new picture kinds made for it: `ceiling` (a curtain of abstracts under the limit line, one October then
+     another), `fill` (a writer's page and a model's page), `strips` (one strip a year, short end and long end), `slide`
+     (the pile of lengths sliding toward the wall, spread printed), `comb` (35 months as teeth, the 2024 high dashed),
+     `sheaf` (a stack of sheets beside a page of lines, both growing), `bands` (pairs of columns by paper length, the
+     earlier year first, each group with its own timing) and `twin` (two columns; replaced by `sheaf` after the draft
+     because three scenes in a row were columns, and left in the file unused). `ceiling` returns in the last scene on
+     the other side of the frame: the picture is the subject.
+109. 29 Dec: RULE (the author): one topic at a time, done properly, for as long as the tools only carry one properly.
+     One video, one idea or one remake in hand; no second is started until the first is finished and logged. Videos
+     uploaded before the one-hour rule are a remake queue, taken from the top, one per free hour.
+
 Known rough edges: the worlds are stylised (boards, crowds, sheets and the lattice are not maps of real data except where 41 says
 so). The ledger episode's two columns stand partly off the frame. The three chess-engine episodes share one board. A 90-second
 episode is about 15 MB; the connector that uploads to YouTube takes 100 MB at most. Motion and sound are judged only on sampled

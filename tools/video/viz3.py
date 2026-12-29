@@ -579,6 +579,98 @@ class Viz:
         C[:] = np.where((mult > 1)[:, None], s.CORAL[None, :] * 2.4, s.WARM[None, :] * 1.3) * a[:, None]; S[:] = 1.0
         s.lab += [(0.0, 0.72, 0.0, cfg.get('head', ''), s.WARM, 1.0), (0.0, 0.55 - rows * 0.095 - 0.06, 0.0, cfg.get('foot', ''), s.CORAL, float(np.clip((grow - 0.6) / 0.3, 0, 1)))]
         return P, C, S, 0.04 * math.sin(0.3 * t), 0.0
+    def k_ceiling(s, cfg, u, tau, t):
+        """A hundred and twenty abstracts as upright bars under a ceiling: arXiv's limit of 1,920 characters. 'yr' moves them from October 2019 (0) to October 2026 (1): the short ones (blue, under 100 words) grow scarce, and more press into the coral band just under the ceiling. The number in each band is the counted share of 120; the other heights are drawn to the measured mean and spread."""
+        n, r, g, P, C, S = s.base(); yr = s.kv(cfg, 'yr', u, [0, 1], [0.3, 0.7]); N = 120; per = (n - 3000) // N; k = np.minimum(np.arange(n - 3000) // per, N - 1); q = s.rnd[:N, 1]
+        def hts(short, near, mean):
+            h = np.empty(N); o = np.argsort(q); ns = int(round(short * N)); nn = int(round(near * N)); mid = N - ns - nn
+            h[o[:ns]] = 0.2 + 0.14 * np.linspace(0, 1, max(ns, 1))[:ns]; h[o[ns:ns + mid]] = 0.36 + (0.86 - 0.36) * (np.linspace(0, 1, mid) ** (1.25 - 0.5 * (mean - 144) / 36)); h[o[ns + mid:]] = 0.9 + 0.09 * np.linspace(0, 1, max(nn, 1))[:nn]; return h
+        h0 = hts(0.203, 0.0437, 144.4); h1 = hts(0.053, 0.1502, 179.8); h = h0 + (h1 - h0) * yr; base = -0.68; top = 0.62; H = top - base
+        b = slice(0, n - 3000); x = -1.05 + 2.1 * (k + 0.5) / N; f = r[b, 0]; P[b, 0] = x + (r[b, 2] - 0.5) * 0.009; P[b, 1] = base + f * h[k] * H; P[b, 2] = 0
+        col = np.where((h[k] >= 0.885)[:, None], s.CORAL[None, :] * 2.4, np.where((h[k] < 0.35)[:, None], s.BLUE[None, :] * 1.5, s.WARM[None, :] * 0.95)); C[b] = col * (0.45 + 0.55 * f)[:, None]; S[b] = 0.95
+        c = slice(n - 3000, n - 1500); P[c, 0] = -1.12 + r[c, 0] * 2.24; P[c, 1] = top + g[c, 1] * 0.004; C[c] = np.array([1.0, 0.93, 0.7], 'float32') * 1.9; S[c] = 1.0
+        z = slice(n - 1500, n); P[z, 0] = -1.12 + r[z, 0] * 2.24; P[z, 1] = base + 0.885 * H + g[z, 1] * 0.002; C[z] = s.CORAL[None, :] * (0.9 * (np.sin(r[z, 0] * 150) > 0))[:, None]; S[z] = 0.85
+        late = yr >= 0.5; fade = float(min(1.0, abs(yr - 0.5) / 0.25))
+        s.lab += [(0.0, top + 0.1, 0.0, 'THE LIMIT: 1,920 CHARACTERS', np.array([1.0, 0.93, 0.7], 'float32'), 1.0), (0.0, base - 0.1, 0.0, ('OCTOBER 2026' if late else 'OCTOBER 2019'), s.acc * 1.3, fade),
+                  (0.72, base + 0.8 * H, 0.0, ('NEAR THE LIMIT: 15.0%' if late else 'NEAR THE LIMIT: 4.4%'), s.CORAL, fade), (-0.78, base + 0.42 * H, 0.0, ('UNDER 100 WORDS: 5.3%' if late else 'UNDER 100 WORDS: 20.3%'), s.BLUE * 1.5, fade)]
+        return P, C, S, 0.04 * math.sin(0.3 * t), 0.0
+    def k_fill(s, cfg, u, tau, t):
+        """The bet as two boxes of the same size. In the left one, lines of text stop when the writer is done. In the right one, the lines keep coming until the box is full ('fill')."""
+        n, r, g, P, C, S = s.base(); fill = s.kv(cfg, 'fill', u, [0, 1], [0.15, 0.7]); m = (n - 4000) // 2
+        for j, (cx, lv, col, name) in enumerate(((-0.6, 0.55, s.WARM * 1.3, 'A WRITER: STOPS WHEN DONE'), (0.6, 0.97, np.array([0.4, 1.0, 0.85], 'float32') * 1.4, 'A MODEL: FILLS THE BOX'))):
+            b = slice(m * j, m * (j + 1)); rows = 16; ln = np.floor(r[b, 1] * rows); done = min(lv, fill * 1.05) * rows; f = r[b, 0]; wid = 0.82 * (1 - 0.35 * ((ln * 7919) % 5 == 4))
+            P[b, 0] = cx - 0.41 + f * wid; P[b, 1] = 0.5 - (ln + 0.5) * (1.1 / rows) + 0.008 * np.sin(f * 60 + ln); C[b] = col[None, :] * (np.clip(done - ln, 0, 1) * (f < np.clip(done - ln, 0, 1) + 0.001))[:, None]; S[b] = 0.95
+            fr = slice(2 * m + 2000 * j, 2 * m + 2000 * (j + 1)); qq = r[fr, 0] * 4; sd = np.floor(qq); ff = qq - sd; x0, x1, y0, y1 = cx - 0.46, cx + 0.46, -0.62, 0.54
+            P[fr, 0] = np.where(sd == 0, x0 + (x1 - x0) * ff, np.where(sd == 1, x1, np.where(sd == 2, x1 - (x1 - x0) * ff, x0))); P[fr, 1] = np.where(sd == 0, y1, np.where(sd == 1, y1 - (y1 - y0) * ff, np.where(sd == 2, y0, y0 + (y1 - y0) * ff))); C[fr] = s.BLUE * 0.9; S[fr] = 0.9
+            s.lab.append((cx, -0.76, 0.0, name, col / float(np.max(col)) * 1.2, 1.0))
+        return P, C, S, 0.06 * math.sin(0.3 * t), 0.02
+    def k_strips(s, cfg, u, tau, t):
+        """One strip a year, each a hundred abstracts wide: at the left end the share under 100 words (blue), at the right end the share of 1,700 characters or more (coral), the rest between. The strips appear year by year ('grow'): the blue end shrinks and the coral end grows."""
+        n, r, g, P, C, S = s.base(); rows = cfg['rows']; K = len(rows); grow = s.kv(cfg, 'grow', u, [0, K], [0.05, 0.7]); m = n // K
+        for i, (yr_, sh, nr) in enumerate(rows):
+            b = slice(m * i, m * (i + 1)); a = float(np.clip(grow - i, 0, 1)); f = r[b, 0]; y = 0.58 - i * 0.165; P[b, 0] = -0.85 + 1.9 * f * (1 - (1 - a) ** 2); P[b, 1] = y + (r[b, 1] - 0.5) * 0.085; P[b, 2] = 0
+            col = np.where((f < sh / 100.0)[:, None], s.BLUE[None, :] * 1.6, np.where((f > 1 - nr / 100.0)[:, None], s.CORAL[None, :] * 2.3, s.WARM[None, :] * 0.5)); C[b] = col * a; S[b] = 0.95
+            s.lab += [(-1.02, y - 0.02, 0.0, str(yr_), s.WARM, a), (-0.85 + 1.9 * sh / 200.0, y - 0.02, 0.0, '%.0f%%' % sh, np.array([0.85, 0.93, 1.0], 'float32'), a if sh >= 8 else 0.0), (1.05 + 0.1, y - 0.02, 0.0, '%.1f%%' % nr, s.CORAL, a)]
+        s.lab += [(-0.6, 0.76, 0.0, 'UNDER 100 WORDS', s.BLUE * 1.5, 1.0), (0.78, 0.76, 0.0, 'NEAR THE LIMIT', s.CORAL, 1.0)]
+        return P, C, S, 0.03 * math.sin(0.3 * t), 0.0
+    def k_slide(s, cfg, u, tau, t):
+        """Abstract lengths as a mound of grains on a floor, with a wall at the limit. From 2019 to 2026 ('yr') the mound keeps almost its width and slides toward the wall, piling against it; the thin end of short abstracts empties."""
+        n, r, g, P, C, S = s.base(); yr = s.kv(cfg, 'yr', u, [0, 1], [0.2, 0.7]); mean = 144.4 + (179.8 - 144.4) * yr; sd = 52.7 + (50.2 - 52.7) * yr; lim = 290.0
+        b = slice(0, n - 4000); w = np.clip(mean + sd * s.bxn[b] * 1.0, 25, None); over = w > lim; w = np.where(over, lim - np.abs(s.gau[b, 1]) * 9, w); x = -1.05 + 2.0 * (w - 25) / (lim - 25)
+        dens = np.exp(-0.5 * ((w - mean) / sd) ** 2); P[b, 0] = x; P[b, 1] = -0.6 + r[b, 0] * (0.12 + 0.95 * dens + 0.5 * over); P[b, 2] = (r[b, 1] - 0.5) * 0.12
+        C[b] = np.where((w < 100)[:, None], s.BLUE[None, :] * 1.5, np.where((w > 0.885 * lim)[:, None], s.CORAL[None, :] * 2.2, s.WARM[None, :] * 0.9)); S[b] = 0.95
+        wl = slice(n - 4000, n - 2000); P[wl, 0] = 0.97 + g[wl, 0] * 0.004; P[wl, 1] = -0.62 + r[wl, 0] * 1.3; C[wl] = np.array([1.0, 0.93, 0.7], 'float32') * 1.9
+        fl = slice(n - 2000, n); P[fl, 0] = -1.1 + r[fl, 0] * 2.1; P[fl, 1] = -0.62 + g[fl, 1] * 0.003; C[fl] = s.BLUE * 0.6; S[fl] = 0.85
+        late = yr >= 0.5; fade = float(min(1.0, abs(yr - 0.5) / 0.25)); xm = -1.05 + 2.0 * (mean - 25) / (lim - 25)
+        s.lab += [(0.97, 0.8, 0.0, 'THE LIMIT', np.array([1.0, 0.93, 0.7], 'float32'), 1.0), (xm, 0.56, 0.0, ('2026: MEAN 180 WORDS' if late else '2019: MEAN 144 WORDS'), s.WARM, fade), (xm, -0.76, 0.0, ('SPREAD: 50 WORDS' if late else 'SPREAD: 53 WORDS'), s.acc * 1.3, fade)]
+        return P, C, S, 0.04 * math.sin(0.3 * t), 0.02
+    def k_comb(s, cfg, u, tau, t):
+        """Thirty-five months as the teeth of a comb, each as tall as that month's share of abstracts near the limit ('vals', percent), rising left to right ('grow'). A dashed line marks the tallest tooth of the first year; teeth from 'turn' on are coral."""
+        n, r, g, P, C, S = s.base(); V = cfg['vals']; N = len(V); grow = s.kv(cfg, 'grow', u, [0, N], [0.05, 0.7]); turn = cfg.get('turn', N); cap = max(V[:12]); top = max(V) * 1.08; m = (n - 3200) // N; base = -0.62
+        for i in range(N):
+            b = slice(m * i, m * (i + 1)); a = float(np.clip(grow - i, 0, 1)); x = -1.1 + 2.2 * (i + 0.5) / N; hh = V[i] / top * 1.2 * (1 - (1 - a) ** 3); P[b, 0] = x + (r[b, 1] - 0.5) * 0.034; P[b, 1] = base + r[b, 0] * hh; P[b, 2] = 0; C[b] = (s.CORAL * 2.2 if i >= turn else s.acc * 1.4)[None, :] * (a * (0.5 + 0.5 * r[b, 0]))[:, None]; S[b] = 0.95
+        o = m * N; cl = slice(o, o + 1600); f = r[cl, 0]; P[cl, 0] = -1.1 + 2.2 * f; P[cl, 1] = base + cap / top * 1.2 + g[cl, 1] * 0.002; C[cl] = s.BLUE[None, :] * (1.0 * (np.sin(f * 120) > 0))[:, None]; S[cl] = 0.85
+        bl = slice(o + 1600, n); P[bl, 0] = -1.15 + r[bl, 0] * 2.3; P[bl, 1] = base + g[bl, 1] * 0.003; C[bl] = s.BLUE * 0.6; S[bl] = 0.85
+        for i in range(0, N, 12): s.lab.append((-1.1 + 2.2 * (i + 0.5) / N + 0.05, base - 0.1, 0.0, str(cfg.get('y0', 2024) + i // 12), s.BLUE * 1.4, float(np.clip(grow - i, 0, 1))))
+        s.lab += [(-0.72, base + cap / top * 1.2 + 0.09, 0.0, '%d HIGH: %.1f%%' % (cfg.get('y0', 2024), cap), s.BLUE * 1.5, float(np.clip(grow / 12 - 0.5, 0, 1))), (-1.1 + 2.2 * (N - 0.5) / N - 0.08, base + V[-1] / top * 1.2 + 0.17, 0.0, '%.1f%%' % V[-1], s.CORAL, float(np.clip(grow - N + 1, 0, 1)))]
+        if turn < N: s.lab.append((-1.1 + 2.2 * (turn + 0.5) / N - 0.25, base + V[turn] / top * 1.2 + 0.2, 0.0, cfg.get('turn_label', ''), s.CORAL, float(np.clip(grow - turn, 0, 1))))
+        return P, C, S, 0.04 * math.sin(0.3 * t), 0.0
+    def k_bands(s, cfg, u, tau, t):
+        """Pairs of columns, one pair for each length of paper ('rows': name, share then, share now, in percent): the left column of a pair is the earlier year, the right the later ('rise' raises the earlier ones, then 'grow' the later ones, each with its own timing)."""
+        n, r, g, P, C, S = s.base(); rows = cfg['rows']; K = len(rows); grow = s.kv(cfg, 'rise', u, [0, 1], [0.03, 0.25]) + s.kv(cfg, 'grow', u, [0, 1], [0.45, 0.62]); top = max(max(a, b) for _, a, b in rows) * 1.1; m = (n - 1500) // (2 * K); base = -0.62
+        for i, (name, a, b) in enumerate(rows):
+            cx = -0.8 + 1.6 * i / max(1, K - 1)
+            for j, v in enumerate((a, b)):
+                q = slice(m * (2 * i + j), m * (2 * i + j + 1)); e = float(np.clip(grow - j, 0, 1)); e = 1 - (1 - e) ** 3; hh = v / top * 1.25 * e; x = cx + (j - 0.5) * 0.26
+                P[q, 0] = x + (r[q, 1] - 0.5) * 0.2; P[q, 1] = base + r[q, 0] * hh; P[q, 2] = (r[q, 2] - 0.5) * 0.08; C[q] = (s.CORAL * 2.1 if j else s.BLUE * 1.3)[None, :] * (e * (0.4 + 0.6 * r[q, 0]))[:, None]; S[q] = 0.95
+                s.lab.append((x, base + hh + 0.08, 0.0, '%.1f%%' % v, s.CORAL if j else s.BLUE * 1.5, e))
+            s.lab.append((cx, base - 0.1, 0.0, name, s.WARM, 1.0))
+        fl = slice(2 * K * m, n); P[fl, 0] = -1.2 + r[fl, 0] * 2.4; P[fl, 1] = base + g[fl, 1] * 0.003; P[fl, 2] = 0; C[fl] = s.BLUE * 0.6; S[fl] = 0.85
+        s.lab += [(-0.93, base - 0.21, 0.0, str(cfg.get('then', 2022)), s.BLUE * 1.5, 1.0), (-0.67, base - 0.21, 0.0, str(cfg.get('now', 2026)), s.CORAL, float(np.clip(grow - 1, 0, 1)))]
+        return P, C, S, 0.03 * math.sin(0.3 * t), 0.0
+    def k_sheaf(s, cfg, u, tau, t):
+        """A paper and its abstract growing together ('grow'): on the left a stack of sheets, one for each page of the median paper ('pages': 11, then 18, the added sheets in coral); on the right a page whose lines of writing are the mean abstract ('words': 144, then 180, sixteen words to a line, the added lines in coral)."""
+        n, r, g, P, C, S = s.base(); grow = s.kv(cfg, 'grow', u, [0, 1], [0.1, 0.7]); p0, p1 = cfg.get('pages', [11, 18]); w0, w1 = cfg.get('words', [144, 180]); m = n // 2; per = m // p1; base = -0.6; dy = 0.058
+        for i in range(p1):
+            b = slice(per * i, per * (i + 1)); a = 1.0 if i < p0 else float(np.clip(grow * (p1 - p0) - (i - p0), 0, 1)); P[b, 0] = -0.62 + (r[b, 0] - 0.5) * 0.62; P[b, 2] = (r[b, 1] - 0.5) * 0.1; P[b, 1] = base + i * dy + (1 - a) * 0.5 + g[b, 2] * 0.0015
+            C[b] = (s.CORAL * 2.0 if i >= p0 else s.WARM * 0.9)[None, :] * (a * (0.55 + 0.45 * r[b, 2]))[:, None]; S[b] = 0.9
+        pages = p0 + (p1 - p0) * grow; words = w0 + (w1 - w0) * grow; pl = 16.0; L1 = int(math.ceil(w1 / pl)); q0 = per * p1; ql = (n - q0 - 1600) // L1; teal = np.array([0.4, 1.0, 0.85], 'float32')
+        for j in range(L1):
+            b = slice(q0 + ql * j, q0 + ql * (j + 1)); full = float(np.clip(words / pl - j, 0, 1)); f = r[b, 0]; P[b, 0] = 0.3 + f * 0.66 * full; P[b, 1] = 0.42 - j * 0.085 + 0.012 * np.sin(f * 60 + j) + g[b, 1] * 0.002; P[b, 2] = 0
+            C[b] = np.where((((j + f * full) * pl) > w0)[:, None], s.CORAL[None, :] * 2.1, teal[None, :] * 1.2) * (1.0 if full > 0 else 0.0); S[b] = 0.85
+        fr = slice(n - 1600, n); f4 = r[fr, 0] * 4; sd = f4.astype(int); w = f4 - sd; x0, x1, y0, y1 = 0.24, 1.02, 0.52, 0.42 - L1 * 0.085 - 0.02
+        P[fr, 0] = np.select([sd == 0, sd == 1, sd == 2], [x0 + (x1 - x0) * w, x1 + 0 * w, x1 - (x1 - x0) * w], x0 + 0 * w); P[fr, 1] = np.select([sd == 0, sd == 1, sd == 2], [y0 + 0 * w, y0 + (y1 - y0) * w, y1 + 0 * w], y1 - (y1 - y0) * w); P[fr, 2] = 0; C[fr] = s.BLUE * 0.9; S[fr] = 0.8
+        e = float(np.clip(grow * 3 - 2, 0, 1)); tp = base + pages * dy
+        s.lab += [(-0.62, base - 0.14, 0.0, 'THE PAPER', s.WARM, 1.0), (-0.62, tp + 0.12, 0.0, '%d PAGES' % round(pages), s.CORAL, 1.0), (-0.62, tp + 0.24, 0.0, '+%d%%' % round(100.0 * (p1 - p0) / p0), s.acc * 1.3, e), (0.63, y1 - 0.1, 0.0, 'ITS ABSTRACT', s.WARM, 1.0), (0.63, y0 + 0.1, 0.0, '%d WORDS' % round(words), teal * 1.1, 1.0), (0.63, y0 + 0.22, 0.0, '+%d%%' % round(100.0 * (w1 - w0) / w0), s.acc * 1.3, e)]
+        return P, C, S, 0.22 + 0.05 * math.sin(0.3 * t), 0.28
+    def k_twin(s, cfg, u, tau, t):
+        """Two columns growing side by side from the same floor over the same years ('grow'): the median paper in pages and the mean abstract in words, each drawn against its own 2019 height, so the two rises can be compared."""
+        n, r, g, P, C, S = s.base(); grow = s.kv(cfg, 'grow', u, [0, 1], [0.1, 0.65]); cols = ((-0.5, 11, 18, 'THE PAPER', '%d PAGES', s.CORAL * 2.0), (0.5, 144, 180, 'ITS ABSTRACT', '%d WORDS', np.array([0.4, 1.0, 0.85], 'float32') * 1.5)); m = (n - 2000) // 2; base = -0.62
+        for j, (cx, v0, v1, name, fmt, col) in enumerate(cols):
+            b = slice(m * j, m * (j + 1)); v = v0 + (v1 - v0) * grow; hh = 0.6 * v / v0; P[b, 0] = cx + (r[b, 1] - 0.5) * 0.34; P[b, 1] = base + r[b, 0] * hh; P[b, 2] = (r[b, 2] - 0.5) * 0.12; C[b] = col[None, :] * (0.35 + 0.65 * r[b, 0])[:, None] * (1.0 - 0.45 * (r[b, 0] * hh < 0.6))[:, None]; S[b] = 0.95
+            s.lab += [(cx, base - 0.1, 0.0, name, s.WARM, 1.0), (cx, base + hh + 0.1, 0.0, fmt % round(v), col / float(np.max(col)) * 1.2, 1.0), (cx, base + hh + 0.22, 0.0, '+%d%%' % round(100 * (v / v0 - 1)), s.acc * 1.3, float(np.clip(grow * 2 - 1, 0, 1)))]
+        fl = slice(2 * m, 2 * m + 1000); P[fl, 0] = -1.1 + r[fl, 0] * 2.2; P[fl, 1] = base + g[fl, 1] * 0.003; P[fl, 2] = 0; C[fl] = s.BLUE * 0.6; S[fl] = 0.85; dl = slice(2 * m + 1000, n); f = r[dl, 0]; P[dl, 0] = -1.0 + 2.0 * f; P[dl, 1] = base + 0.6 + g[dl, 1] * 0.002; P[dl, 2] = 0; C[dl] = s.BLUE[None, :] * (1.1 * (np.sin(f * 90) > 0))[:, None]; S[dl] = 0.85; s.lab.append((0.0, base + 0.6 + 0.07, 0.0, 'HEIGHT IN 2019', s.BLUE * 1.5, 1.0))
+        return P, C, S, 0.03 * math.sin(0.25 * t), 0.0
     def k_lattice(s, cfg, u, tau, t):
         """A five-by-five lattice of qubits. Errors flash coral: each on its own, or spreading to neighbours as a ring when 'corr' is 1."""
         n, r, g, P, C, S = s.base(); jj = np.arange(25); nx = (jj % 5 - 2) * 0.42; nz = (jj // 5 - 2) * 0.42; cr = cfg.get('corr', 0.0)
