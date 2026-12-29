@@ -733,20 +733,26 @@ class Logo5:
         if u < ts:
             q = float(np.interp(u - t0, T, qs)); v = float(np.interp(q, qs, V)); w4 = ((1 - q) ** 3, 3 * q * (1 - q) ** 2, 3 * q * q * (1 - q), q ** 3)
             dx = 3 * ((1 - q) ** 2 * (B4[1][0] - B4[0][0]) + 2 * q * (1 - q) * (B4[2][0] - B4[1][0]) + q * q * (B4[3][0] - B4[2][0])); dy = 3 * ((1 - q) ** 2 * (B4[1][1] - B4[0][1]) + 2 * q * (1 - q) * (B4[2][1] - B4[1][1]) + q * q * (B4[3][1] - B4[2][1]))
+            def bendat(tt):                                           # how hard the path is turning, and how fast the bird is going, a moment ago: flesh answers late
+                q_ = float(np.interp(max(0.0, tt - t0), T, qs)); v_ = float(np.interp(q_, qs, V)); d1 = [3 * ((1 - q_) ** 2 * (B4[1][c] - B4[0][c]) + 2 * q_ * (1 - q_) * (B4[2][c] - B4[1][c]) + q_ * q_ * (B4[3][c] - B4[2][c])) for c in (0, 1)]
+                d2 = [6 * ((1 - q_) * (B4[2][c] - 2 * B4[1][c] + B4[0][c]) + q_ * (B4[3][c] - 2 * B4[2][c] + B4[1][c])) for c in (0, 1)]; return v_, (d1[0] * d2[1] - d1[1] * d2[0]) / (d1[0] ** 2 + d1[1] ** 2 + 1e-6) ** 1.5
+            vb, kb = bendat(u - 0.06); k2 = max(-3.0, min(3.0, -0.0009 * vb * vb * kb)); k3 = max(-1.2, min(1.2, -0.28 * vb * kb)); load = k2 / 2.6                                                                    # pulling up, the head and tail sag behind the middle and lag the turn; diving over, they lift
             climb = sm((q - 0.55) / 0.3); top = sm((q - 0.88) / 0.12); br = 0.5 + 0.5 * math.sin(4.2 * u); gw = s.mixw(s.mixw(s.mixw(s.GL, s.DV, sm(q / 0.25) * (1 - climb)), UP, climb), ((-2, -15), (-4, -34), (-8, -64), 0.9), 0.14 * br * (1 - climb))      # wings out; swept back in the dive; wide and high as it pulls up
-            return dict(off=(sum(a * b[0] for a, b in zip(w4, B4)), sum(a * b[1] for a, b in zip(w4, B4))), feet=0.0, th=(rad(30) + 0.8 * max(-0.9, min(0.7, math.atan2(dy, dx)))) * (1 - top) - rad(14) * top, wings=(sh(gw, 3), gw), lf=sm((q - 0.82) / 0.15), caw=0.0, puff=0.0, ht=0.0, sy=1 - 0.08 * min(1.0, v / 1000), tail=(0.2 + 0.8 * climb, 12 * climb))     # stretched out when it is fast
-        if u < tp: v = (u - ts) / (tp - ts); gw = s.mixw(UP, s.lift(1.05, 1.15), sm(v)); return dict(off=(-6 * (1 - v), -60 + 60 * v * v), feet=sm(v), th=-rad(14), wings=(sh(gw, 3), gw), lf=1.0, caw=0.0, puff=0.0, ht=0.0, sy=1.0 + 0.10 * v, tail=(1.0, 12 - 20 * v))     # the fall: slow at first, then quick; wings and tail left up behind it, body stretched
-        tau = u - tp; o = dict(off=(0.0, 0.0), feet=1.0, lf=1.0, caw=0.0, puff=0.0, ht=0.0)
+            gw = ((gw[0][0], gw[0][1] - 1.5 * load), (gw[1][0], gw[1][1] - 4 * load), (gw[2][0] - 3 * load, gw[2][1] - 11 * load), gw[3])                    # the wing bows upward under the bird's weight, most at the tip
+            return dict(bend=(k2, k3), neck=4 * (1 - climb) * sm(q / 0.2) - 2.5 * climb, air=(0.0, 0.9 * load + 0.22 * math.sin(11 * u)), off=(sum(a * b[0] for a, b in zip(w4, B4)), sum(a * b[1] for a, b in zip(w4, B4))), feet=0.0, th=(rad(30) + 0.8 * max(-0.9, min(0.7, math.atan2(dy, dx)))) * (1 - top) - rad(14) * top, wings=(sh(gw, 3), gw), lf=sm((q - 0.82) / 0.15), caw=0.0, puff=0.0, ht=0.0, sy=1 - 0.08 * min(1.0, v / 1000), tail=(0.2 + 0.8 * climb, 12 * climb))     # stretched out when it is fast
+        if u < tp: v = (u - ts) / (tp - ts); gw = s.mixw(UP, s.lift(1.05, 1.15), sm(v)); return dict(bend=(-1.2 * v, 0.0), neck=-2.5, air=(0.0, -0.8 * v), off=(-6 * (1 - v), -60 + 60 * v * v), feet=sm(v), th=-rad(14), wings=(sh(gw, 3), gw), lf=1.0, caw=0.0, puff=0.0, ht=0.0, sy=1.0 + 0.10 * v, tail=(1.0, 12 - 20 * v))     # the fall: slow at first, then quick; wings and tail left up behind it, body stretched
+        tau = u - tp; o = dict(off=(0.0, 0.0), feet=1.0, lf=1.0, caw=0.0, puff=0.0, ht=0.0, air=(0.0, 0.0)); o['bend'] = (math.exp(-6 * tau) * (-1.2 * math.cos(14 * tau) + 3.2 * math.sin(14 * tau)), 0.0); o['neck'] = -2.5 * math.exp(-8 * tau) + 5 * math.exp(-6 * tau) * math.sin(14 * tau)     # on landing the head and tail whip down after the middle and spring back; the head nods forward
         o['sy'] = 1 + math.exp(-6 * tau) * (0.10 * math.cos(16 * tau) - 0.36 * math.sin(16 * tau)); o['th'] = -rad(14) * math.exp(-5 * tau) * math.cos(13 * tau); o['tail'] = (math.exp(-3 * tau), -8 + 26 * math.exp(-5 * tau) * math.sin(14 * tau + 0.3))        # the landing: squashed flat into its feet, sprung back taller, settled; it rocks forward and back; the tail whips down after the body and comes back
         E = lambda c_: -math.cos(math.pi * (c_ % 1.0) / 0.56) if (c_ % 1.0) < 0.56 else math.cos(math.pi * ((c_ % 1.0) - 0.56) / 0.44); amp = 0.30 * (1 - 0.6 * sm(tau / 0.85)); fall = lambda t_, w_: 0.55 * math.exp(-((tau - t_) / w_) ** 2)      # the wings carry on down when the body stops, the hand after the arm, and come back up into the flutter
         fl = lambda k_: s.lift(0.70 + amp * E(5.5 * tau + k_ + 0.5) - fall(0.10, 0.07), 0.72 + amp * E(5.5 * tau + k_ + 0.36) - fall(0.15, 0.08), 0.25 * max(0.0, E(5.5 * tau + k_ + 0.25)))
         fn, ff = sm((tau - 0.9) / 0.45), sm((tau - 0.77) / 0.45); wn = None if fn > 0.98 else s.mixw(fl(0.0), s.FO, fn); wf = None if ff > 0.98 else s.mixw(sh(fl(-0.06), 3), s.FO, ff)                                  # then folded away, the far wing first
         o['wings'] = (wf, wn); return o
-    def raven(s, u, th=0.0, wings=(None, None), lf=1.0, caw=0.0, puff=0.0, ht=0.0, sy=1.0, tail=(0.0, 0.0)):       # a raven of our own, drawn feather by feather, side on and facing along the word. th turns the body; wings are two poses (far, near) or None for folded; lf lets the legs down; caw opens the beak; puff lifts the feathers; ht tips the head; sy squashes or stretches it. Returns the picture, where the middle of its body is in it, and where its feet are
+    def raven(s, u, th=0.0, wings=(None, None), lf=1.0, caw=0.0, puff=0.0, ht=0.0, sy=1.0, tail=(0.0, 0.0), bend=(0.0, 0.0), neck=0.0):       # a raven of our own, drawn feather by feather, side on and facing along the word. th turns the body; wings are two poses (far, near) or None for folded; lf lets the legs down; caw opens the beak; puff lifts the feathers; ht tips the head; sy squashes or stretches it. Returns the picture, where the middle of its body is in it, and where its feet are
         z = 3.3; W_, H_, ax, ay, C = 300, 330, 150, 235, (-8, -40); im = Image.new('RGBA', (int(W_ * z), int(H_ * z)), (0, 0, 0, 0)); d = ImageDraw.Draw(im); P = lambda pts: [((ax + x) * z, (ay + y) * z) for x, y in pts]
         ct, st_ = math.cos(th), math.sin(th); U = lambda v: (v[0] * ct + v[1] * st_, -v[0] * st_ + v[1] * ct)                                  # a direction on screen, as it has to be drawn before the whole bird is turned
         hb = math.radians(5 * math.sin(1.1 * u) + 4 * math.sin(0.43 * u + 1)) * (1.0 if wings[0] is None and wings[1] is None else 0.25) - 0.75 * th + ht; ch, sh = math.cos(hb), math.sin(hb)
-        Hr = lambda pts: [(10 + (x - 10) * ch - (y + 58) * sh, -58 + (x - 10) * sh + (y + 58) * ch) for x, y in pts]                             # the head turns about the neck, and stays level in flight
+        Hr = lambda pts: [(10 + (x - 10) * ch - (y + 58) * sh + 0.848 * neck, -58 + (x - 10) * sh + (y + 58) * ch - 0.530 * neck) for x, y in pts]     # the head turns about the neck, stays level in flight, and reaches forward or draws back along the line of the body
+        air_ = wings[0] is not None or wings[1] is not None
         K0, K1, K2, K3, KE, FAR = (15, 18, 30), (21, 25, 41), (28, 33, 54), (36, 43, 68), (62, 75, 112), (11, 13, 22); nrm = lambda v: (v[0] / (math.hypot(*v) + 1e-6), v[1] / (math.hypot(*v) + 1e-6)); pm = 1 + 0.6 * puff; SE = (38 + int(30 * puff), 46 + int(34 * puff), 72 + int(40 * puff))
         def spl(pts, m=7):                                            # a smooth closed outline through the points
             n_, out = len(pts), []
@@ -770,7 +776,7 @@ class Logo5:
             for j_ in range(8): feather(along(((2, 0), E, W), j_ / 7), deg(tr), 9.5, 4.4, c3, tf, eg, 0.0)
             d.line(P(tf([(5, 1), E, W, (W[0] + (T[0] - W[0]) * 0.8, W[1] + (T[1] - W[1]) * 0.8)])), fill=c3 + (255,), width=max(2, int(5.5 * z)), joint='curve')
         if wings[0] is not None: spread(wings[0], (9, 2), True)
-        for i_, a_ in enumerate((146, 151, 156, 161, 166)): feather((-40, -23 + 0.6 * i_), a_ - tail[1] + (i_ - 2) * 9 * tail[0], 50 - abs(i_ - 2) * 2.5, 6.6 + 1.4 * tail[0], K0 if i_ % 2 else K1)                 # the tail: it fans to brake and to show off
+        for i_, a_ in enumerate((146, 151, 156, 161, 166)): feather((-40, -23 + 0.6 * i_), a_ - tail[1] + (i_ - 2) * 9 * tail[0] + (2.6 * math.sin(7 * u - 0.8 * i_) if air_ else 0.0), 50 - abs(i_ - 2) * 2.5, 6.6 + 1.4 * tail[0], K0 if i_ % 2 else K1, None, KE, 0.05 * math.sin(7 * u - 0.8 * i_ - 1) if air_ else 0.0)                 # the tail: it fans to brake and to show off
         for n_, lx in enumerate((7, -3)):                             # legs: tucked back under the belly in flight, let down to land; the far one first
             fx_, fy_ = lx + 3.5 * lf - 8 * (1 - lf), -1.5 * lf - 13 * (1 - lf); lc = (26, 24, 30) if n_ else (20, 19, 24); d.line(P([(lx + 2.5, -13), (fx_, fy_)]), fill=lc + (255,), width=int(2.3 * z))
             if lf > 0.5:
@@ -801,6 +807,10 @@ class Logo5:
         out = Image.fromarray(np.dstack([np.clip(rgb, 0, 255), m * 255]).astype('uint8'), 'RGBA'); de = ImageDraw.Draw(out); e_ = P(Hr([(28.5, -77.5)]))[0]
         if (u % 3.4) > 0.14: de.ellipse([e_[0] - 3.9 * z, e_[1] - 3.9 * z, e_[0] + 3.9 * z, e_[1] + 3.9 * z], fill=(84, 96, 134, 255)); de.ellipse([e_[0] - 3.1 * z, e_[1] - 3.1 * z, e_[0] + 3.1 * z, e_[1] + 3.1 * z], fill=(9, 9, 13, 255)); de.ellipse([e_[0] - 0.1 * z, e_[1] - 2.2 * z, e_[0] + 1.8 * z, e_[1] - 0.3 * z], fill=(236, 242, 255, 255)); de.ellipse([e_[0] - 1.9 * z, e_[1] + 0.7 * z, e_[0] - 1.0 * z, e_[1] + 1.6 * z], fill=(120, 134, 176, 255))
         else: de.arc([e_[0] - 3.6 * z, e_[1] - 3.2 * z, e_[0] + 3.6 * z, e_[1] + 3.2 * z], 20, 160, fill=(84, 96, 134, 255), width=int(0.9 * z))
+        if abs(bend[0]) > 0.03 or abs(bend[1]) > 0.03:                # the whole bird bends along its length like something alive: a bow (head and tail both one way) and an S (head one way, tail the other)
+            from scipy import ndimage as ndi
+            arr = np.array(out, 'float32'); YY, XX = np.mgrid[0:arr.shape[0], 0:arr.shape[1]].astype('float32'); sl = ((XX - (ax + C[0]) * z) * 0.848 - (YY - (ay + C[1]) * z) * 0.530) / z / 50.0; dsp = (bend[0] * sl ** 2 + bend[1] * sl ** 3) * z
+            co = [YY - dsp * 0.848, XX - dsp * 0.530]; out = Image.fromarray(np.clip(np.dstack([ndi.map_coordinates(arr[..., c_], co, order=1, mode='constant') for c_ in range(4)]), 0, 255).astype('uint8'), 'RGBA')
         if abs(th) > 0.003: out = out.rotate(-math.degrees(th), resample=Image.BICUBIC, center=((ax + C[0]) * z, (ay + C[1]) * z))
         g = 1.3; sx = sy ** -0.6; out = out.resize((int(W_ * g * sx), int(H_ * g * sy)), Image.LANCZOS); fx_, fy_ = -C[0] * ct + C[1] * st_, -C[0] * st_ - C[1] * ct                 # where the feet are once the body is turned
         return out, ((ax + C[0]) * g * sx, (ay + C[1]) * g * sy), ((ax + C[0] + fx_) * g * sx, (ay + C[1] + fy_) * g * sy)
@@ -825,8 +835,8 @@ class Logo5:
             for k_ in (0, 1):
                 pz, pv = A['wings'][k_], Bq['wings'][k_]
                 if pz is None: wg.append(None); continue
-                pv = pv or pz; vx, vy = (pz[2][0] - pv[2][0]) * 30 / 800, (pz[2][1] - pv[2][1]) * 30 / 800; vm = max(1.0, math.hypot(vx, vy)); wg.append(pz + ((vx / vm, vy / vm),))
-            rv, ctr, ft = s.raven(u, A['th'], tuple(wg), A['lf'], A['caw'], A['puff'], A['ht'], A['sy'], A['tail']); kf = A['feet']
+                pv = pv or pz; vx, vy = (pz[2][0] - pv[2][0]) * 30 / 800 + A['air'][0], (pz[2][1] - pv[2][1]) * 30 / 800 + A['air'][1]; vm = max(1.0, math.hypot(vx, vy)); wg.append(pz + ((vx / vm, vy / vm),))
+            rv, ctr, ft = s.raven(u, A['th'], tuple(wg), A['lf'], A['caw'], A['puff'], A['ht'], A['sy'], A['tail'], A['bend'], A['neck']); kf = A['feet']
             pcx, pcy = x0 + s.perch[0] - 8 * 1.3 + A['off'][0] - ctr[0], y0 + s.perch[1] + 2 - 40 * 1.3 + A['off'][1] - ctr[1]; pfx, pfy = x0 + s.perch[0] - ft[0], y0 + s.perch[1] + 2 + int(round(dp)) - ft[1]
             fr.paste(rv, (int(pcx + (pfx - pcx) * kf), int(pcy + (pfy - pcy) * kf)), rv)
         ox, oy = 360, 220; buf = np.zeros((s.h1 + 2 * oy, s.w1 + 2 * ox, 3), 'float32')
