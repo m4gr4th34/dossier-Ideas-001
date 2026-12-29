@@ -10,14 +10,14 @@
   "solo": 5
  },
  "thesis": "The bet, tested once: a drafter that writes down what it expects before each first look, and expects to be right, should be right most of the time. A tally run once by the AI drafter on this dossier's own cards finds 44 of 78 written-first predictions met, 56.4 percent, across 21 first looks. Two of four predictions about the tally were met; the drafter expected fewer than half. We conjecture that a hit rate this close to a coin means the drafter's confidence carries little information, and that asking it for a probability with each prediction, then scoring those, is the cheapest way to make an AI research drafter more useful.",
- "summary": "A tally run once by the AI drafter over the 23 cards in this repository before idea 78 was added [[owncards2026]] finds that 21 first looks carried 78 predictions written down first, and 44 were met: 56.4 percent. Five ideas met every prediction and three met none. Ideas the drafter scored 15 or more met 41 of 70; the two scored below met 3 of 8. The four daily-engine ideas met 8 of 16, the sprint ideas 36 of 62. Two of four predictions about this tally were met. A benchmark seen as an excerpt reports that language models predict the outcomes of real experiments about one time in four or five and cannot tell their good guesses from their bad ones [[outcomeguess2026]].",
+ "summary": "A tally run once by the AI drafter over the 23 cards in this repository before idea 78 was added [[owncards2026]] finds that 21 first looks carried 78 predictions written down first, and 44 were met: 56.4 percent. Five ideas met every prediction and three met none. Ideas the drafter scored 15 or more met 41 of 70; the two scored below met 3 of 8. The four daily-engine ideas met 8 of 16, the sprint ideas 36 of 62. Two of four predictions about this tally were met. A benchmark reports that language models predict the outcomes of real experiments 14 to 26 percent of the time, that human experts manage about 20, and that only the experts can tell their good guesses from their bad ones [[outcomeguess2026]]. A second and a third look on 29 December 2026, each run once and unchecked: 18 of the 21 cards can be traced to verdicts printed by the scripts and all 18 agree; resampling whole ideas puts the share met between 41.9 and 69.5 percent, which includes a coin. The 29 predictions that have carried a probability since idea 78 were met 75.9 percent of the time against a mean stated 63.4 percent, and those given 60 percent or more were met less often than those given less (16 of 23 against 6 of 6). Six of the eight predictions about these two looks were met.",
  "pitch": [
   "This dossier has one habit worth keeping: before each first look, the drafter writes down what it expects and what would count as a pass.",
   "Nobody had added those up. The drafter did, from the cards in the repository [[owncards2026]].",
   "Seventy-eight predictions across 21 first looks. Forty-four came true: 56.4 percent.",
   "The drafter had guessed fewer than half. It was wrong about that too, in its own favour.",
   "Five ideas passed everything and three passed nothing. Higher-scored ideas passed more often, 58.6 against 37.5 percent, but only two ideas sit in the lower group.",
-  "The predictions were not hard guesses of unknown experiments: the drafter chose them, and can choose easy ones. A benchmark seen as an excerpt finds language models right about real experiments only one time in four or five, with confidence that tells nothing [[outcomeguess2026]]; another reports that an agent's prediction intervals never improved over a run [[intervals2026]]."
+  "The predictions were not hard guesses of unknown experiments: the drafter chose them, and can choose easy ones. A benchmark finds language models right about real experiments 14 to 26 percent of the time and human experts about 20, with only the experts' confidence telling anything [[outcomeguess2026]]; another study reports that an agent's own predicted ranges held its results 32 to 61 percent of the time and never improved over a run [[intervals2026]]."
  ],
  "pitch_punch": "The AI drafter's own predictions come true 56 times in a hundred. It picks the predictions.",
  "why_now": [
@@ -25,13 +25,18 @@
   "First run, by the AI drafter, four predictions written first. Not met: fewer than half of all predictions were met (44 of 78, 56.4 percent). Met: ideas scored 15 or more met a larger share (58.6 against 37.5 percent). Not met: daily-engine ideas met a larger share than sprint ideas (50.0 against 58.1 percent). Met: at least one idea met all and at least one met none.",
   "The sample is small and uneven: 21 first looks, between 1 and 8 predictions each, all written by one drafter.",
   "The predictions are not independent and not equally hard; several within one idea rise and fall together.",
-  "Outside work, seen as excerpts, points the same way: models are poor at knowing which of their predictions to trust [[outcomeguess2026]] [[intervals2026]]."
+  "Outside work points the same way, and one part of it points against this idea. By their authors' accounts: models cannot tell which of their predictions about experiments to trust, while human experts can [[outcomeguess2026]]; five frontier models asked about real-world events were all overconfident, and only one did better than repeating the base rate [[calib2025]]. Against the idea: in a study of an agent that wrote predictions before its experiments, taking the predictions away lost nothing [[intervals2026]]. And an agent built for forecasting does beat a crowd baseline [[forecastagent2026]], so the weakness is not fixed.",
+  "Second look, 29 December 2026, run once by the AI drafter and unchecked; four predictions written first, each with a probability [[owncards2026]]. The drafter already knew the first tally and the hit counts of the later looks, and says so in the script. Met (60 percent): every card that can be traced agrees with the verdicts its scripts printed, 18 of 21 ideas, 35 of 64 predictions; ideas 50, 52 and 69 did not print all their verdicts in a form a script can count. Not met (50 percent): predictions given 60 percent or more were met less often, 16 of 23, than those given less, 6 of 6. Met (55 percent): the first verdict in an output is met more often than the last, 22 against 18 of 34. Met (50 percent): in both groups the share met is above the probability stated.",
+  "The first scoring the idea asked for, earlier than planned and on fewer predictions. Since idea 78 the drafter has written a probability beside each prediction: 29 so far, in 8 looks, 22 met (75.9 percent) against a mean stated 63.4 percent. Brier score, lower is better: 0.201 for the stated probabilities, 0.221 for always saying 56.4 percent, 0.250 for always saying 50, and 0.183 for always saying the group's own hit rate. So the drafter was too cautious, and its probabilities sorted nothing: a single number would have done better.",
+  "Third look, the same day, one run, four predictions written first: what survives when whole looks or whole ideas are resampled, since predictions come in clusters. Met (70 percent): the gain over always saying 56.4 percent, 0.020, has an interval from -0.048 to +0.007 and cannot be told from nothing. Not met (60 percent): the backwards ordering has an interval of -47.8 to -13.6 points and does not include zero; the lower group is six predictions, all met. Met (55 percent): it stays backwards whichever look is left out. Met (65 percent): for the first tally the interval is 41.9 to 69.5 percent.",
+  "Counting every verdict printed in every output up to idea 81: 71 of 112 met, 63.4 percent; for ideas 78 to 81 alone, 28 of 37, 75.7 percent. The hit rate rose when probabilities came in. The drafter may have learned, or may be writing easier predictions; this count cannot tell which."
  ],
  "why_punch": "The ledger was already there. Adding it up cost nothing and says the drafter does not know when it is right.",
  "experiment": [
   "Day 0, done once by the AI drafter and unchecked: the tally above.",
   "Days 1 to 14: from the next idea on, the drafter writes a probability beside every prediction before the run. Nothing else changes.",
   "Day 14: with about 50 scored predictions, compute the Brier score and a reliability table by rules written first, and compare with always saying 56 percent.",
+  "Done early, once, on 29 December 2026 with 29 scored predictions instead of 50: the second and third looks. The rules were written first; the hit counts were already known to the drafter.",
   "After that: a second model writes its own probabilities for the same predictions without seeing the drafter's, and the two are scored side by side."
  ],
  "exp_punch": "Make the drafter put a probability on every prediction for two weeks, then score it against a flat 56 percent.",
@@ -45,7 +50,9 @@
   "Seventy-eight predictions from one drafter over eleven days is a small, clustered sample.",
   "The tally is the drafter marking its own homework: the same system wrote the predictions, ran the tests and counted.",
   "Scores and hit rates may be tied only because the drafter scores testable ideas higher.",
-  "One run, no card re-read by a person, and no person has looked."
+  "One run, no card re-read by a person, and no person has looked.",
+  "The hit rate rose from 56.4 to 75.7 percent once probabilities were written; easier predictions would do that as well as better ones.",
+  "A study of an agent that pre-registered its predictions found that removing them lost nothing; writing probabilities may make the drafter more honest without making it more useful."
  ],
  "open": "that the drafter's confidence carries little information is a conjecture: the tally shows a hit rate, not calibration, because no probabilities were written. It is claim <span class=\"mono\">I79-C</span> in the public ledger. That no such record has been published for an AI drafter's own research predictions is claim <span class=\"mono\">I79-N</span>, true only to our knowledge after one search; benchmarks of model prediction and calibration exist.",
  "risk_punch": "The cheapest way this dies: the predictions were easy ones, and 56 percent says more about how they were chosen than about foresight.",
@@ -85,6 +92,42 @@
    "expr": "(41 + 3) / (70 + 8)",
    "lo": 0.564,
    "hi": 0.565
+  },
+  {
+   "label": "Idea 79: 22 of 29 is 75.9 percent",
+   "expr": "22 / 29",
+   "lo": 0.758,
+   "hi": 0.759
+  },
+  {
+   "label": "Idea 79: 16 of 23 is 69.6 percent",
+   "expr": "16 / 23",
+   "lo": 0.695,
+   "hi": 0.696
+  },
+  {
+   "label": "Idea 79: 71 of 112 is 63.4 percent",
+   "expr": "71 / 112",
+   "lo": 0.633,
+   "hi": 0.634
+  },
+  {
+   "label": "Idea 79: 28 of 37 is 75.7 percent",
+   "expr": "28 / 37",
+   "lo": 0.756,
+   "hi": 0.757
+  },
+  {
+   "label": "Idea 79: 0.221 less 0.201 is 0.020",
+   "expr": "0.221 - 0.201",
+   "lo": 0.0199,
+   "hi": 0.0201
+  },
+  {
+   "label": "Idea 79: 16 and 6 make 22; 23 and 6 make 29",
+   "expr": "(16 + 6) / (23 + 6)",
+   "lo": 0.758,
+   "hi": 0.759
   }
  ],
  "card_cites": [
@@ -112,20 +155,36 @@
    "read": "page"
   },
   "outcomeguess2026": {
-   "chip": "predicting experiments ’26",
-   "who": "A benchmark of language models predicting the outcomes of real experiments (April 2026)",
-   "what": "In the excerpts seen, models reach about 20 to 25 percent accuracy on 405 tasks drawn from recent empirical studies and cannot tell reliable predictions from unreliable ones, while human experts' accuracy rises with their stated confidence. Seen only as search excerpts.",
-   "src": "‘SciPredict: Can LLMs Predict the Outcomes of Scientific Experiments in Natural Sciences?’, arXiv:2604.10718",
+   "chip": "Sehwag et al. ’26",
+   "who": "Sehwag, Lau, Oskouie and fourteen others, preprint (arXiv, April 2026)",
+   "what": "A benchmark of 405 tasks from recent empirical studies in 33 sub-fields of physics, biology and chemistry. Models predict the outcome 14 to 26 percent of the time and human experts about 20. Models' accuracy stays near 20 percent however confident they are, while experts' accuracy rises from about 5 to about 80 percent with how predictable they judge an outcome. Here it is the outside measure of the same weakness.",
+   "src": "U. M. Sehwag et al., ‘SciPredict: Can LLMs Predict the Outcomes of Scientific Experiments in Natural Sciences?’, arXiv:2604.10718 (2026)",
    "kind": "paper",
-   "read": "excerpt"
+   "read": "abstract"
   },
   "intervals2026": {
-   "chip": "agent prediction intervals ’26",
-   "who": "A preprint on what the scientific method buys a language-model agent (August 2026)",
-   "what": "In the excerpt seen, an agent asked for pre-registered prediction intervals on its own results showed calibration that never improved over the life of a run. Seen only as a search excerpt.",
-   "src": "‘The Little Scientist: What Does the Scientific Method Buy an LLM Agent?’, arXiv:2608.16951",
+   "chip": "Smith ’26",
+   "who": "Smith, preprint (arXiv, August 2026, revised November 2026)",
+   "what": "An agent run through a loop of hypothesis, prediction, code and test, with pre-registered ablations. Its section on prediction calibration reports that results fell inside the agent's own predicted range 32 to 61 percent of the time, mostly below it, that this never improved over a run, and that the arm without the prediction steps lost nothing. Here it counts against the idea: predictions written first did not make that agent better.",
+   "src": "T. Smith, ‘The Little Scientist: What Does the Scientific Method Buy an LLM Agent?’, arXiv:2608.16951 (2026), Section 5.3",
    "kind": "paper",
-   "read": "excerpt"
+   "read": "abstract and part of the body"
+  },
+  "calib2025": {
+   "chip": "Nel ’25",
+   "who": "Nel, preprint (arXiv, December 2025)",
+   "what": "Three hundred prediction-market questions that resolved after the models' training ended, put to five frontier models. All five were overconfident, and only one scored better than simply repeating the base rate. Here it shows the drafter's result is the usual one: a constant would have beaten its probabilities too.",
+   "src": "L. Nel, ‘Do Large Language Models Know What They Don't Know? KalshiBench: A New Benchmark for Evaluating Epistemic Calibration via Prediction Markets’, arXiv:2512.16030 (2025)",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "forecastagent2026": {
+   "chip": "Murphy ’26",
+   "who": "Murphy, preprint (arXiv, April 2026, revised September 2026)",
+   "what": "An agent built for yes-or-no forecasting that keeps a probability and a written summary of evidence and updates both as it searches. On 400 questions from a forecasting benchmark it scores highest among the agents compared and is the only one to beat a baseline made from the crowd and past rates. Here it is the other side: with machinery made for the job, models forecast well.",
+   "src": "K. Murphy, ‘Agentic Forecasting with Structured Linguistic Beliefs’, arXiv:2604.18576 (2026)",
+   "kind": "paper",
+   "read": "abstract"
   }
  },
  "ledger": [
@@ -158,6 +217,20 @@
    "OPEN-UNVERIFIED"
   ],
   [
+   "I79-D2",
+   "Second look, one run: 18 of 21 ideas' cards traced to printed verdicts, all 18 agree (35 of 64); 29 predictions carrying a probability in 8 looks, 22 met (75.9 percent), mean stated 63.4 percent; Brier score 0.201 stated, 0.221 always 56.4 percent, 0.250 always 50 percent, 0.183 always the group's hit rate; given 60 percent or more 16 of 23 met, given less 6 of 6; first verdict met in 22 of 34 outputs and last in 18; every printed verdict to idea 81: 71 of 112, ideas 78 to 81: 28 of 37 (three of four predictions met)",
+   "EST",
+   "computed once by the AI drafter's script; printed output in ideas/first-looks; the drafter counted its own record; not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I79-D3",
+   "Third look, one run, seed 79, 10,000 resamples of whole looks or whole ideas: Brier difference, stated minus always 56.4 percent, -0.020 (95 percent -0.048 to +0.007); share met, 60 percent or more minus under 60, -30.4 points (-47.8 to -13.6), negative whichever look is left out; first tally 56.4 percent (41.9 to 69.5) (three of four predictions met)",
+   "EST",
+   "computed once by the AI drafter's script; printed output in ideas/first-looks; not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
    "I79-X1",
    "Assumptions: each card's count of predictions written and met is right; predictions are counted equally whatever their difficulty; a prediction met is a prediction that was worth making",
    "EST",
@@ -166,7 +239,7 @@
   ],
   [
    "I79-N1",
-   "Sums only: 44 / 78 is 0.564; 41 / 70 is 0.586; 3 / 8 is 0.375; 36 / 62 is 0.581",
+   "Sums only: 44 / 78 is 0.564; 41 / 70 is 0.586; 3 / 8 is 0.375; 36 / 62 is 0.581; 22 / 29 is 0.759; 16 / 23 is 0.696; 71 / 112 is 0.634; 28 / 37 is 0.757; 0.221 - 0.201 is 0.020",
    "NUM",
    "verify_numbers.py (declared in avenues.json)",
    "VERIFIED"
@@ -180,10 +253,17 @@
   ],
   [
    "I79-S2",
-   "Language models predict real experimental outcomes about 20 to 25 percent of the time and are poorly calibrated (arXiv:2604.10718); an agent's pre-registered prediction intervals never improved over a run (arXiv:2608.16951)",
+   "By their authors' accounts: models predict experimental outcomes 14 to 26 percent of the time, experts about 20, and only experts' confidence tracks accuracy (Sehwag et al., arXiv:2604.10718, abstract); an agent's results fell inside its predicted range 32 to 61 percent of the time, never improving, and removing the prediction steps lost nothing (Smith, arXiv:2608.16951, abstract and Section 5.3)",
    "CITE",
-   "search-engine excerpts only; pages not opened",
-   "OPEN-UNVERIFIED"
+   "arXiv abstract pages, and for arXiv:2608.16951 the full-text page, fetched once by an automated reader on 29 December 2026 (stored copies); no person opened them",
+   "VERIFIED"
+  ],
+  [
+   "I79-S3",
+   "By their authors' accounts: five frontier models all overconfident on 300 prediction-market questions, one better than the base rate (Nel, arXiv:2512.16030); a forecasting agent scoring highest among compared agents on 400 benchmark questions (Murphy, arXiv:2604.18576)",
+   "CITE",
+   "arXiv abstract pages fetched once by an automated reader on 29 December 2026 (stored copies, abstracts only); no person opened them",
+   "VERIFIED"
   ]
  ]
 }

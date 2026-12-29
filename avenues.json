@@ -2582,6 +2582,42 @@
     "hi": 0.565
    },
    {
+    "label": "Idea 79: 22 of 29 is 75.9 percent",
+    "expr": "22 / 29",
+    "lo": 0.758,
+    "hi": 0.759
+   },
+   {
+    "label": "Idea 79: 16 of 23 is 69.6 percent",
+    "expr": "16 / 23",
+    "lo": 0.695,
+    "hi": 0.696
+   },
+   {
+    "label": "Idea 79: 71 of 112 is 63.4 percent",
+    "expr": "71 / 112",
+    "lo": 0.633,
+    "hi": 0.634
+   },
+   {
+    "label": "Idea 79: 28 of 37 is 75.7 percent",
+    "expr": "28 / 37",
+    "lo": 0.756,
+    "hi": 0.757
+   },
+   {
+    "label": "Idea 79: 0.221 less 0.201 is 0.020",
+    "expr": "0.221 - 0.201",
+    "lo": 0.0199,
+    "hi": 0.0201
+   },
+   {
+    "label": "Idea 79: 16 and 6 make 22; 23 and 6 make 29",
+    "expr": "(16 + 6) / (23 + 6)",
+    "lo": 0.758,
+    "hi": 0.759
+   },
+   {
     "label": "Idea 80 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
     "expr": "3 + 2 + 5 + 5",
     "lo": 15,

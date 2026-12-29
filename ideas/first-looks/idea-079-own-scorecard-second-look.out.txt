@@ -1,0 +1,75 @@
+Idea 79 second look: can the drafter's record be traced to its printed outputs, and do its stated probabilities mean anything?
+
+Written on 29 December 2026 BEFORE this script was run. What the drafter already knew when writing it, and so does NOT
+count as prediction: the first tally (44 of 78); roughly how many verdicts each printed output holds (it had counted the
+lines, with the verdicts hidden); and the hit counts of the looks that carry probabilities (9 of 13, 2 of 4, 3 of 4,
+4 of 4, 4 of 4), so that their overall hit rate and the direction of any under-confidence were known. What it had not
+seen: which verdicts sit in which file, the hit rate by stated probability, any Brier score. One run. Everything printed
+is reported.
+
+Data: this repository. (1) Every ideas/idea-NNN.json with a card and a number below 78: the card's count of predictions
+written (`of`) and met (`met`). (2) Every printed output ideas/first-looks/idea-NNN-*.out.txt, except the one named
+first-run-with-error: each verdict is the word MET, or the words NOT MET, in capitals. (3) Every script there whose
+predictions carry a probability, written as a label, then "(NN percent)"; its verdict is the output line that starts
+with the same label.
+
+Predictions, each with the drafter's probability, and pass marks:
+  A1 (60 percent)  Traceable: in every idea below 78 whose outputs print as many verdicts as its card counts
+                   predictions, the number printed as MET equals the card's number met.
+  B2 (50 percent)  Predictions given 60 percent or more were met more often than predictions given less than 60 percent.
+  D1 (55 percent)  Among outputs with two or more verdicts, the first verdict is MET more often than the last.
+  E1 (50 percent)  Under-confident in both groups: among predictions given 60 percent or more, and among those given
+                   less, the share met is above the mean probability stated.
+
+A. Cards against printed verdicts (ideas below 78 with written predictions)
+idea 50  card 0 of 1  printed 0 of 0  verdicts not all printed in this form
+idea 52  card 6 of 8  printed 4 of 4  verdicts not all printed in this form
+idea 53  card 1 of 5  printed 1 of 5  same count, same met
+idea 54  card 2 of 4  printed 2 of 4  same count, same met
+idea 55  card 4 of 4  printed 4 of 4  same count, same met
+idea 56  card 0 of 3  printed 0 of 3  same count, same met
+idea 57  card 0 of 2  printed 0 of 2  same count, same met
+idea 58  card 2 of 3  printed 2 of 3  same count, same met
+idea 61  card 4 of 4  printed 4 of 4  same count, same met
+idea 62  card 2 of 4  printed 2 of 4  same count, same met
+idea 64  card 1 of 3  printed 1 of 3  same count, same met
+idea 68  card 3 of 3  printed 3 of 3  same count, same met
+idea 69  card 3 of 5  printed 4 of 7  verdicts not all printed in this form
+idea 70  card 3 of 3  printed 3 of 3  same count, same met
+idea 71  card 1 of 2  printed 1 of 2  same count, same met
+idea 72  card 3 of 4  printed 3 of 4  same count, same met
+idea 73  card 1 of 4  printed 1 of 4  same count, same met
+idea 74  card 4 of 4  printed 4 of 4  same count, same met
+idea 75  card 2 of 4  printed 2 of 4  same count, same met
+idea 76  card 1 of 4  printed 1 of 4  same count, same met
+idea 77  card 1 of 4  printed 1 of 4  same count, same met
+ideas whose outputs print as many verdicts as the card counts: 18 of 21; of those, met counts agree: 18
+card totals in those ideas: 35 of 64; printed totals: 35 of 64
+every printed verdict in every output, ideas 49 to 81, all looks: 71 of 112 MET, 63.4 percent
+of which ideas 78 to 81, all looks: 28 of 37 MET, 75.7 percent
+B. Predictions that carry a probability
+idea-078-solo-author-by-month.py                     predictions with a probability 3, verdicts found 3
+idea-078-solo-author-distinct.py                     predictions with a probability 3, verdicts found 3
+idea-078-solo-author-length.py                       predictions with a probability 3, verdicts found 3
+idea-078-solo-author-second-look.py                  predictions with a probability 4, verdicts found 4
+idea-080-longer-papers.py                            predictions with a probability 4, verdicts found 4
+idea-081-abstract-ceiling-second-look.py             predictions with a probability 4, verdicts found 4
+idea-081-abstract-ceiling-third-look.py              predictions with a probability 4, verdicts found 4
+idea-081-abstract-ceiling.py                         predictions with a probability 4, verdicts found 4
+predictions with a probability and a verdict: 29; met 22, 75.9 percent; mean probability stated 63.4 percent
+Brier score (lower is better): stated probabilities 0.201; always 56.4 percent 0.221; always 50 percent 0.250; always this group's own hit rate 0.183
+   stated 50 percent: 1 predictions, 1 met
+   stated 55 percent: 5 predictions, 5 met
+   stated 60 percent: 9 predictions, 4 met
+   stated 65 percent: 6 predictions, 6 met
+   stated 70 percent: 5 predictions, 3 met
+   stated 75 percent: 2 predictions, 2 met
+   stated 85 percent: 1 predictions, 1 met
+given 60 percent or more: 23 predictions, 69.6 percent met, mean stated 65.9 | given less: 6 predictions, 100.0 percent met, mean stated 54.2
+D. First verdict against last, outputs with two or more verdicts
+outputs: 34; first verdict MET in 22; last verdict MET in 18
+A1 every traceable idea agrees with its card: MET
+B2 60 percent or more met more often than under 60: NOT MET
+D1 first verdict MET more often than the last: MET
+E1 share met above mean stated probability in both groups: MET
+done

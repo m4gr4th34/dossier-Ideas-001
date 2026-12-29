@@ -356,7 +356,7 @@ Were fewer than half of the AI drafter's written-first predictions met?
 
 **The idea behind it, with sources**
 
-A tally run once by the AI drafter over the 23 cards in this repository before idea 78 was added [this dossier's cards ’26] finds that 21 first looks carried 78 predictions written down first, and 44 were met: 56.4 percent. Five ideas met every prediction and three met none. Ideas the drafter scored 15 or more met 41 of 70; the two scored below met 3 of 8. The four daily-engine ideas met 8 of 16, the sprint ideas 36 of 62. Two of four predictions about this tally were met. A benchmark seen as an excerpt reports that language models predict the outcomes of real experiments about one time in four or five and cannot tell their good guesses from their bad ones [predicting experiments ’26].
+A tally run once by the AI drafter over the 23 cards in this repository before idea 78 was added [this dossier's cards ’26] finds that 21 first looks carried 78 predictions written down first, and 44 were met: 56.4 percent. Five ideas met every prediction and three met none. Ideas the drafter scored 15 or more met 41 of 70; the two scored below met 3 of 8. The four daily-engine ideas met 8 of 16, the sprint ideas 36 of 62. Two of four predictions about this tally were met. A benchmark reports that language models predict the outcomes of real experiments 14 to 26 percent of the time, that human experts manage about 20, and that only the experts can tell their good guesses from their bad ones [Sehwag et al. ’26]. A second and a third look on 29 December 2026, each run once and unchecked: 18 of the 21 cards can be traced to verdicts printed by the scripts and all 18 agree; resampling whole ideas puts the share met between 41.9 and 69.5 percent, which includes a coin. The 29 predictions that have carried a probability since idea 78 were met 75.9 percent of the time against a mean stated 63.4 percent, and those given 60 percent or more were met less often than those given less (16 of 23 against 6 of 6). Six of the eight predictions about these two looks were met.
 
 `15 of 20 · below the bar · one unchecked first look · claims I79-C, I79-N, I79-E · chapter idea-079.html`
 
@@ -1339,6 +1339,12 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 79: 3 of 8 is 37.5 percent
 - [PASS] Idea 79: 36 of 62 is 58.1 percent
 - [PASS] Idea 79: 41 and 3 make 44; 70 and 8 make 78
+- [PASS] Idea 79: 22 of 29 is 75.9 percent
+- [PASS] Idea 79: 16 of 23 is 69.6 percent
+- [PASS] Idea 79: 71 of 112 is 63.4 percent
+- [PASS] Idea 79: 28 of 37 is 75.7 percent
+- [PASS] Idea 79: 0.221 less 0.201 is 0.020
+- [PASS] Idea 79: 16 and 6 make 22; 23 and 6 make 29
 - [PASS] Idea 80 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
 - [PASS] Idea 80: 18 pages less 14 pages is 4 pages
 - [PASS] Idea 80: 46 pages less 32 pages is 14 pages
@@ -1356,7 +1362,7 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 81: 12.01 percent over 5.61 percent is 2.14 times
 - [PASS] Idea 81: 15.89 less 12.83, over 15.89 less 6.45, is 0.32
 
-**TOTAL: 291 checks · 291 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 297 checks · 297 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 ## References
 
@@ -1454,7 +1460,7 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 
 - **this dossier's cards ’26** — This repository, as of 28 December 2026 before idea 78 was added. The 23 idea files that carry a card. Each card records how many predictions were written before the first look and how many were met; each idea carries the drafter's four scores. Read by a script; no person re-read the cards. *ideas/idea-NNN.json in this repository; script and printed output in ideas/first-looks*
 
-- **predicting experiments ’26** — A benchmark of language models predicting the outcomes of real experiments (April 2026). In the excerpts seen, models reach about 20 to 25 percent accuracy on 405 tasks drawn from recent empirical studies and cannot tell reliable predictions from unreliable ones, while human experts' accuracy rises with their stated confidence. Seen only as search excerpts. *‘SciPredict: Can LLMs Predict the Outcomes of Scientific Experiments in Natural Sciences?’, arXiv:2604.10718*
+- **Sehwag et al. ’26** — Sehwag, Lau, Oskouie and fourteen others, preprint (arXiv, April 2026). A benchmark of 405 tasks from recent empirical studies in 33 sub-fields of physics, biology and chemistry. Models predict the outcome 14 to 26 percent of the time and human experts about 20. Models' accuracy stays near 20 percent however confident they are, while experts' accuracy rises from about 5 to about 80 percent with how predictable they judge an outcome. Here it is the outside measure of the same weakness. *U. M. Sehwag et al., ‘SciPredict: Can LLMs Predict the Outcomes of Scientific Experiments in Natural Sciences?’, arXiv:2604.10718 (2026)*
 
 - **arXiv page counts ’26** — arXiv's public query interface, queried 29 December 2026. For each October from 2019 to 2026, every paper listed in quant-ph by date of first submission whose home category is quant-ph, 7,096 in all, and the page count typed in its comment field where one is given. Read by a script; no person read any paper. *export.arxiv.org/api/query; script and printed output in ideas/first-looks (idea 80)*
 
