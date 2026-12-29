@@ -11,7 +11,7 @@
  },
  "tried": "One test with four predictions written down first was run by the AI drafter on a chess engine’s public commit history. The first run counted some changes twice; the error was corrected and the script run again, and both outputs are published. In the corrected run all four predictions were met. Nobody has checked it. A later fit of a correction to the same record, with its own predictions written first, is reported on the page of idea 58 and summarised here.",
  "thesis": "The bet, partly tested: automated research is becoming a loop: propose a change, test it, keep it if it passes. Every such loop keeps a ledger of the gains it accepted, and the ledger flatters it, because a noisy test is passed most easily by a lucky run. One human-run loop has kept its ledger in public for thirteen years, with an independent yardstick beside it. In a test fixed in advance, run by the AI drafter and unchecked, the gains recorded for the accepted changes summed to 3.4 times the progress the yardstick measured (interval 2.8 to 4.2). We conjecture that the same accounting, applied to AI research loops, is expected to show a comparable overstatement, and that this record can calibrate a correction.",
- "summary": "Each accepted change to one chess engine carries, in its commit message, the result of the sequential tests it passed [[sfrepo]], and the project separately measures the development version against its last release in fixed matches of tens of thousands of games [[sfregression]]. By one preprint, seen as an excerpt, language-model loops that keep a change when it scores better overstate their gains through selection under noise [[winnerscurse2026]]. In a test fixed in advance and unchecked, the engine’s recorded gains summed to 3.4 times its measured progress. We conjecture that the record can calibrate a correction for AI research loops. Three further looks on 29 December 2026, each run once and unchecked, tried to explain the gap away. It does not shrink just after a release, when the yardstick's scale is least compressed (3.49 in the closer half of the intervals, 3.34 in the farther). A second yardstick played with eight threads measures less progress, not more. Where the two kinds of test used the same kind of openings the ratio is 3.15, and counting only changes tested as gains 2.43 (1.97 to 2.98). The project's own notes say the estimates of passing changes are biased [[fishtestnotes2026]]. The preprint on language-model loops, now read as an abstract, reports that scoring on items never used for selection removes the average bias [[hutang2026]]: the same cure as the engine's yardstick. Four of six new predictions were met.",
+ "summary": "Each accepted change to one chess engine carries, in its commit message, the result of the sequential tests it passed [[sfrepo]], and the project separately measures the development version against its last release in fixed matches of tens of thousands of games [[sfregression]]. By one preprint, seen as an excerpt, language-model loops that keep a change when it scores better overstate their gains through selection under noise [[winnerscurse2026]]. In a test fixed in advance and unchecked, the engine’s recorded gains summed to 3.4 times its measured progress. We conjecture that the record can calibrate a correction for AI research loops. Three further looks on 29 December 2026, each run once and unchecked, tried to explain the gap away. It does not shrink just after a release, when the yardstick's scale is least compressed (3.49 in the closer half of the intervals, 3.34 in the farther). A second yardstick played with eight threads measures less progress, not more. Where the two kinds of test used the same kind of openings the ratio is 3.15, and counting only changes tested as gains 2.43 (1.97 to 2.98). The project's own notes say the estimates of passing changes are biased [[fishtestnotes2026]]. The preprint on language-model loops, now read as an abstract, reports that scoring on items never used for selection removes the average bias [[hutang2026]]: the same cure as the engine's yardstick. In a textbook version of the test, simulated, a change worth half of what the test looks for is written down at 2.23 times its worth when it passes. Seven of nine new predictions were met.",
  "pitch": [
   "Automated research is turning into a loop. Propose a change, test it, keep it if it passes, repeat. Each kept change comes with a number: how much it helped.",
   "Add those numbers up and you get the loop’s own account of its progress. That account is too rosy. A noisy test is passed most easily by a change that got lucky, so the recorded gain of a winner overstates what it is worth.",
@@ -32,13 +32,14 @@
   "Second look, 29 December 2026, run once by the AI drafter and unchecked; four predictions written first, each with a probability. It tested the rival the first look named and left alone: a rating difference against one fixed release shrinks as the gap grows, so the ledger and the yardstick should agree better just after a release. They do not. Not met (60 percent): measured progress per recorded point is no lower in the half of the intervals that begin farther ahead of the release (0.299) than in the half that begin closer (0.287). Met (55 percent): in the closer half alone the ledger records 3.49 times the measured progress (2.54 to 4.75). Not met (55 percent): that is not below the 3.42 of the whole record. Met (50 percent): in the closest quarter, 3.81. The yardstick's scale is not what makes the ledger look large.",
   "Third look, the same day, one run, two predictions written first, both met. Since late 2018 the regression table has a second column, the same match with eight threads. Over the 93 intervals that have both, the one-thread yardstick measured 273.8 rating points and the eight-thread one 233.0 (60 percent: it would measure less), against 1,012.8 recorded: a ratio of 4.35 (2.65 to 7.58; 70 percent: at least 2.0). A second yardstick makes the gap larger.",
   "Opening books, described without a prediction, because the drafter knew the ratios by period. From the start of 2021 the ledger's tests used unbalanced openings; the yardstick kept a balanced book until 29 June 2023. In those two and a half years the ratio is 6.08 (3.97 to 10.53). Where both used the same kind of openings it is 3.15 (2.55 to 3.91): 2.85 while both were balanced and 4.40 since both are unbalanced. So mismatched openings inflate the middle years and do not explain the rest.",
-  "The most cautious reading, also a description: count only changes tested as gains, leaving out the 820 simplifications whose recorded results sum to 633.6 though nobody claimed them as gains, and keep only the intervals with the same kind of openings. The ratio is then 2.43 (1.97 to 2.98). Each change tested as a gain records 2.48 rating points on average; the yardstick finds 0.93 per such change."
+  "The most cautious reading, also a description: count only changes tested as gains, leaving out the 820 simplifications whose recorded results sum to 633.6 though nobody claimed them as gains, and keep only the intervals with the same kind of openings. The ratio is then 2.43 (1.97 to 2.98). Each change tested as a gain records 2.48 rating points on average; the yardstick finds 0.93 per such change.",
+  "What luck alone writes down, in a textbook version of the test; a fourth look, one run, three predictions written first, all met. This is not the engine's exact rule. Results arrive one at a time with noise, and the test stops when the evidence for 'worth the full amount it is looking for' is 19 times the evidence for 'worth nothing', or the reverse. In 20,000 simulated tests each: 5.1 percent of changes worth nothing pass, and those are written down as worth 1.37 times the full amount, the same as a passing change that really is worth it (ratio 0.997). A change worth half the amount passes half the time and is written down at 2.23 times its worth. So luck alone, in the plainest version of such a test, produces a gap of the size the engine's record shows."
  ],
  "why_punch": "Run this hour on 7,297 commits: recorded gains 2,907 rating points, measured progress 850. The ledger overstates by 3.4 times. Four predictions written first, four met.",
  "experiment": [
   "Day 0: done this hour, unchecked. One test, four predictions written first, all met after one corrected error. Script and both printed outputs are published with this page.",
   "Days 1 to 4: separate luck from the rest. Restrict to periods where both kinds of test used the same opening positions and time control, and model the shrinkage of rating differences, to isolate what selection alone did.",
-  "Done in part on 29 December 2026, once, unchecked: the shrinking scale and a second yardstick were tested with predictions written first, and matching openings were described. Not done: a simulation of what the testing rule alone would produce, and the failed tests, which sit on a server that was not read.",
+  "Done in part on 29 December 2026, once, unchecked: the shrinking scale and a second yardstick were tested with predictions written first, matching openings were described, and luck alone was simulated for a textbook version of the test. Not done: the same simulation under the engine's own rule, and the failed tests, which sit on a server that was not read.",
   "Days 5 to 9: fit a correction: shrink each recorded gain toward zero by an amount learned on the first half of the record, and check that the corrected ledger matches the yardstick on the second half.",
   "Days 10 to 14: apply the same accounting to a public AI research loop that reports per-step gains and a held-out score, and publish both ledgers."
  ],
@@ -49,7 +50,7 @@
   "A long, clean record of one research programme: thousands of ideas, each with a measured effect, an author and a date."
  ],
  "risks": [
-  "The ratio mixes several causes. Two were looked at on 29 December 2026: the yardstick's shrinking scale does not explain it, and mismatched openings explain part of the middle years. Changes that do not add up, and what the testing rule alone would produce, have not been separated.",
+  "The ratio mixes several causes. Two were looked at on 29 December 2026: the yardstick's shrinking scale does not explain it, and mismatched openings explain part of the middle years. Luck alone was simulated only for a textbook test, not under the engine's own rule, and changes that do not add up have not been separated.",
   "It is known where it happens. The framework's own notes say the estimates of passing changes are biased, chess programmers discussed the gap years ago, and selection in AI self-improvement loops has several 2026 papers. Only the thirteen-year measurement with a yardstick was not found.",
   "Only accepted changes are in the record. Failed tests live on a server that was not read.",
   "A chess engine is one objective with a cheap test. Research loops with slower, vaguer tests may behave differently.",
@@ -134,6 +135,18 @@
    "expr": "849.9 / 918",
    "lo": 0.92,
    "hi": 0.93
+  },
+  {
+   "label": "Idea 55: 0.0686 over 0.05 is 1.37",
+   "expr": "0.0686 / 0.05",
+   "lo": 1.37,
+   "hi": 1.38
+  },
+  {
+   "label": "Idea 55: 0.0558 over 0.025 is 2.23",
+   "expr": "0.0558 / 0.025",
+   "lo": 2.23,
+   "hi": 2.24
   }
  ],
  "card_cites": [
@@ -301,6 +314,13 @@
    "OPEN-UNVERIFIED"
   ],
   [
+   "I55-D6",
+   "Fourth look, a simulation of a textbook sequential test (not the engine's rule), one run, seed 55, 20,000 tests each: changes worth nothing pass 5.1 percent of the time and are recorded at 0.0686 against a full amount of 0.05 (1.37 times); changes worth the full amount pass 95.2 percent of the time and are recorded at 0.0688; changes worth half pass 49.3 percent of the time and are recorded at 0.0558, 2.23 times their worth (three of three predictions met)",
+   "EST",
+   "computed once by the AI drafter's script; printed output in ideas/first-looks; not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
    "I55-X1",
    "Assumptions in the test: a change's recorded gain is the Elo point estimate from the wins, losses and draws of its long test; regression tests are matched to commits by title and date; rating differences are treated as additive within one release cycle; differences in opening positions between the two kinds of test are ignored",
    "EST",
@@ -309,7 +329,7 @@
   ],
   [
    "I55-N1",
-   "Sums only: 2,906.5 / 849.9 is 3.42; 2,272.9 / 849.9 is 2.67; 331 - 294 is 37; 1,600.0 / 458.9 is 3.49; 1,306.4 / 390.9 is 3.34; 1,012.8 / 233.0 is 4.35; 2,438.2 / 772.9 is 3.15; 468.3 / 77.0 is 6.08; 1,880.3 / 772.9 is 2.43; 2,272.9 / 918 is 2.48; 849.9 / 918 is 0.93",
+   "Sums only: 2,906.5 / 849.9 is 3.42; 2,272.9 / 849.9 is 2.67; 331 - 294 is 37; 1,600.0 / 458.9 is 3.49; 1,306.4 / 390.9 is 3.34; 1,012.8 / 233.0 is 4.35; 2,438.2 / 772.9 is 3.15; 468.3 / 77.0 is 6.08; 1,880.3 / 772.9 is 2.43; 2,272.9 / 918 is 2.48; 849.9 / 918 is 0.93; 0.0686 / 0.05 is 1.37; 0.0558 / 0.025 is 2.23",
    "NUM",
    "verify_numbers.py (declared in avenues.json)",
    "VERIFIED"

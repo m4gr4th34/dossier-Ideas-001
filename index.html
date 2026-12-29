@@ -488,7 +488,7 @@
 
 <details class="deeper reveal"><summary>See what happened</summary><div class="body"><b>No.</b> <b>850</b> rating points by the engine’s own yardstick: the ledger records 3.4 times what was measured (interval 2.8 to 4.2). The first run counted some changes twice; this is the corrected run. <span class="mono">●●●● 4 of 4 predictions written first were met</span> <em>First look, run once by the AI drafter. Nobody has checked it.</em></div></details>
 
-<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">Each accepted change to one chess engine carries, in its commit message, the result of the sequential tests it passed <button class="cite" data-c="sfrepo">engine commit log</button>, and the project separately measures the development version against its last release in fixed matches of tens of thousands of games <button class="cite" data-c="sfregression">engine regression tests</button>. By one preprint, seen as an excerpt, language-model loops that keep a change when it scores better overstate their gains through selection under noise <button class="cite" data-c="winnerscurse2026">winner’s curse in loops ’26</button>. In a test fixed in advance and unchecked, the engine’s recorded gains summed to 3.4 times its measured progress. We conjecture that the record can calibrate a correction for AI research loops. Three further looks on 29 December 2026, each run once and unchecked, tried to explain the gap away. It does not shrink just after a release, when the yardstick's scale is least compressed (3.49 in the closer half of the intervals, 3.34 in the farther). A second yardstick played with eight threads measures less progress, not more. Where the two kinds of test used the same kind of openings the ratio is 3.15, and counting only changes tested as gains 2.43 (1.97 to 2.98). The project's own notes say the estimates of passing changes are biased <button class="cite" data-c="fishtestnotes2026">fishtest notes, read ’26</button>. The preprint on language-model loops, now read as an abstract, reports that scoring on items never used for selection removes the average bias <button class="cite" data-c="hutang2026">Hu & Tang ’26</button>: the same cure as the engine's yardstick. Four of six new predictions were met.</div></details>
+<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">Each accepted change to one chess engine carries, in its commit message, the result of the sequential tests it passed <button class="cite" data-c="sfrepo">engine commit log</button>, and the project separately measures the development version against its last release in fixed matches of tens of thousands of games <button class="cite" data-c="sfregression">engine regression tests</button>. By one preprint, seen as an excerpt, language-model loops that keep a change when it scores better overstate their gains through selection under noise <button class="cite" data-c="winnerscurse2026">winner’s curse in loops ’26</button>. In a test fixed in advance and unchecked, the engine’s recorded gains summed to 3.4 times its measured progress. We conjecture that the record can calibrate a correction for AI research loops. Three further looks on 29 December 2026, each run once and unchecked, tried to explain the gap away. It does not shrink just after a release, when the yardstick's scale is least compressed (3.49 in the closer half of the intervals, 3.34 in the farther). A second yardstick played with eight threads measures less progress, not more. Where the two kinds of test used the same kind of openings the ratio is 3.15, and counting only changes tested as gains 2.43 (1.97 to 2.98). The project's own notes say the estimates of passing changes are biased <button class="cite" data-c="fishtestnotes2026">fishtest notes, read ’26</button>. The preprint on language-model loops, now read as an abstract, reports that scoring on items never used for selection removes the average bias <button class="cite" data-c="hutang2026">Hu & Tang ’26</button>: the same cure as the engine's yardstick. In a textbook version of the test, simulated, a change worth half of what the test looks for is written down at 2.23 times its worth when it passes. Seven of nine new predictions were met.</div></details>
 
 <p class="meta"><span class="mono">15 of 20 · below the bar · one unchecked first look · claims I55-C, I55-N, I55-E · chapter idea-055.html</span></p>
 
@@ -1255,7 +1255,7 @@
   <p class="lede">A survey's verification weight sits mostly in the <a href="dossier.html">citation audit</a>; the console here runs the <em>consistency</em> checks — cross-avenue totals, internal arithmetic, and the rule that every forecast carries a dated signpost. Same arithmetic as <span class="mono">verification/verify_numbers.py</span>, which CI reruns on every commit.</p>
   <div class="console">
     <div class="console-head">
-      <span class="label">consistency console · <span id="ncheck">307</span> checks</span>
+      <span class="label">consistency console · <span id="ncheck">309</span> checks</span>
       <button id="run">Run all checks</button>
     </div>
     <div id="log" aria-live="polite" data-baked="1">
@@ -1411,162 +1411,164 @@
       <div class="row"><span class="badge p">PASS</span><span class="what">150 · Idea 55: 1,880.3 over 772.9 is 2.43</span></div>
       <div class="row"><span class="badge p">PASS</span><span class="what">151 · Idea 55: 2,272.9 over 918 changes is 2.48</span></div>
       <div class="row"><span class="badge p">PASS</span><span class="what">152 · Idea 55: 849.9 over 918 changes is 0.93</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">153 · Idea 56 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">154 · Idea 56: 61 of 146 contributors, about 42 percent, have exactly one accepted gain</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">155 · Idea 56: the largest gain sits at 0.485, which is 0.015 short of the 0.5 chance gives</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">156 · Idea 57 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">157 · Idea 57: 21,218 failures in 175,200 zone-shots is about 12 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">158 · Idea 57: a ratio of at most 1.003 with about 4.5 zones leaves an average pairwise correlation of roughly one in a thousand</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">159 · Idea 57: fifteen files less three unreadable leaves twelve</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">160 · Idea 58 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">161 · Idea 58: 500.2 rating points predicted over 393.7 measured is a ratio of about 1.27</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">162 · Idea 58: a loss of 0.082 per simplification over 820 simplifications would be about 67 rating points</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">163 · Idea 58: 1,019 gains plus 899 simplifications make 1,918 changes with a long test</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">164 · Idea 59 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">165 · Idea 59: a ten-minute experiment gives about 144 slots in a day</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">166 · Idea 59: 600 test episodes in 12 categories is 50 in each</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">167 · Idea 60 total: upside 3 + novelty 3 + data speed 4 + solo fit 5 = 15 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">168 · Idea 60: a rating every 15 minutes for eight hours is 32 ratings</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">169 · Idea 60: one reading a minute for 24 hours on ten fragrances is 14,400 readings</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">170 · Idea 61 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">171 · Idea 61: 96 refuted of 424 recorded outcomes is 22.6 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">172 · Idea 61: 122 outcomes dated 2026 against 33 dated 2025 is a ratio of 3.7</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">173 · Idea 61: 424 outcome lines of 6,392 conjecture lines is 6.6 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">174 · Idea 61: refuted share in comments, 87 of 289, is 30.1 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">175 · Idea 61: refuted share in formulas, 7 of 131, is 5.3 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">176 · Idea 61: 147 of 492 conjectures settled is about 30 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">177 · Idea 62 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">178 · Idea 62: Laplace’s rule after 20 agreements is 1 in 22, 4.5 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">179 · Idea 62: a pair break rate of 0.208 at 20 terms is 4.6 times the rule</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">180 · Idea 62: a group break rate of 0.0962 at 20 terms is 2.1 times the rule</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">181 · Idea 62: 4,792 of 1,208,639 pairs still agreeing at 40 terms is 0.4 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">182 · Idea 62: the rule’s survival from 10 to 40 terms, 11 in 41, is 27 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">183 · Idea 62: late break rate over early break rate, 0.0647 over 0.3976, is 0.16</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">184 · Idea 63 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">185 · Idea 63: 45 kilopascals on one square centimetre is 4.5 newtons</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">186 · Idea 63: 4.5 newtons is the weight of about 0.46 kilograms</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">187 · Idea 63: four touched squares against four untouched is 16 pairings</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">188 · Idea 63: 13 or more of 16 by chance is 697 in 65,536, about 1 in 94</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">189 · Idea 64 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">190 · Idea 64: 587 of 1,272 articles with a reply is 46 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">191 · Idea 64: 1,279 marker sentences in 1,400 articles scale to about 18,084 in 19,795</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">192 · Idea 64: 14 in 30 of those is about 8,439</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">193 · Idea 64: 4 in 30 of those is about 2,411</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">194 · Idea 64: 50 of 66 articles in 2026 is 76 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">195 · Idea 65 total: upside 4 + novelty 3 + data speed 3 + solo fit 3 = 13 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">196 · Idea 65: coils of half a metre radius with 20 turns and half an ampere give about 18 microtesla</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">197 · Idea 65: a quarter-turn swing of a 25 microtesla field needs about 17.7 microtesla sideways</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">198 · Idea 65: eight runs of 100 trials is 800 trials</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">199 · Idea 66 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">200 · Idea 66: four states, two settings and two outcomes give 16 observable frequencies</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">201 · Idea 66: eight states, two settings and four outcomes give 64 observable frequencies</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">202 · Idea 67 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">203 · Idea 67: 30.0 million megawatt-hours over a year of 8,760 hours is about 3,425 megawatts</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">204 · Idea 67: a summer peak of 23,905 megawatts that is 23 percent above 2019 has risen by about 4,470 megawatts</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">205 · Idea 67: a winter peak of 25,413 megawatts that is 45 percent above has risen by about 7,887 megawatts</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">206 · Idea 68 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">207 · Idea 68: ten photons in 20 modes give 20,030,010 detection patterns</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">208 · Idea 68: 49/64 is 0.766</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">209 · Idea 68: 25/32 is 0.781</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">210 · Idea 68: 7/12 is 0.583 and 5/9 is 0.556, a gap of 0.028</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">211 · Idea 69 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">212 · Idea 69: the 2021 to 2024 yearly mean of extension notes is 2,651</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">213 · Idea 69: 5,173 notes in 2026 is 1.95 times that mean</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">214 · Idea 69: for hard entries, 2,722 against a mean of 1,148 is 2.37 times</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">215 · Idea 69: 462 signers against a mean of 168 is 2.75 times</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">216 · Idea 69: 321 newcomers of 462 signers is 69 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">217 · Idea 69: 1,144 notes by newcomers of 5,173 is 22 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">218 · Idea 69: 16,127 signed comments and formulas in 2026 is 1.69 times their 2021 to 2024 mean of 9,565</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">219 · Idea 69: 878 signers of comments and formulas in 2026 is 1.85 times their mean of 475</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">220 · Idea 70 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">221 · Idea 70: 1,359 matches of 1,500 testable entries is 90.6 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">222 · Idea 70: 1,359 plus 132 of 1,500 is 99.4 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">223 · Idea 70: 1,359 + 132 + 9 is 1,500</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">224 · Idea 71 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">225 · Idea 71: 498 open rows of 1,222 is 40.8 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">226 · Idea 71: 219 open rows of 288 in one dossier is 76 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">227 · Idea 71: 4 in 30 of 498 open rows is about 66</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">228 · Idea 72 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">229 · Idea 72: 18.1 percent is about four times the 4.55 percent a normal distribution gives</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">230 · Idea 72: 143 of 527 properties moved, 27.1 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">231 · Idea 72: 75 of 215 is 34.9 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">232 · Idea 72: 68 of 312 is 21.8 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">233 · Idea 72: the ratio of those two shares is 1.60</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">234 · Idea 72: single-technique ratio, 9 of 45 against 123 of 443, is 0.72</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">235 · Idea 73 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">236 · Idea 73: 122 of 958 limits is 12.7 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">237 · Idea 73: 56 of 463 is 12.1 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">238 · Idea 73: 80 of 958 is 8.4 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">239 · Idea 73: 78 of 222 is 35.1 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">240 · Idea 73: 65 of 847 is 7.7 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">241 · Idea 73: 51 of 431 is 11.8 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">242 · Idea 73: 26 of 847 is 3.1 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">243 · Idea 73: 21 of 431 is 4.9 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">244 · Idea 74 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">245 · Idea 74: 326 of 610 abstracts is 53.4 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">246 · Idea 74: 20 of 326 is 6.1 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">247 · Idea 74: 158 of 610 is 25.9 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">248 · Idea 74: 18 of 357 is 5.0 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">249 · Idea 74: 6 of 253 is 2.4 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">250 · Idea 75 total: upside 2 + novelty 2 + data speed 5 + solo fit 5 = 14 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">251 · Idea 75: 97 qubits over a forecast of 50.9 is a ratio of 1.91</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">252 · Idea 75: 95 rows less 51 with a qubit count is 44</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">253 · Idea 76 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">254 · Idea 76: 39 of 223 front pages is 17.5 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">255 · Idea 76: 179 of 223 is 80.3 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">256 · Idea 76: 33 of 179 is 18.4 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">257 · Idea 76: 85 of 223 is 38.1 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">258 · Idea 76: 160 of 184 is 87.0 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">259 · Idea 77 total: upside 2 + novelty 1 + data speed 5 + solo fit 5 = 13 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">260 · Idea 77: 23 of 2,276 abstracts is 1.01 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">261 · Idea 77: 4 of 1,606 abstracts is 0.25 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">262 · Idea 77: the December share rose 4.06 times</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">263 · Idea 77: 22,202 papers over 16,002 is 1.39</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">264 · Idea 77: second half of 2026, 136 of 12,783 is 1.06 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">265 · Idea 78 total: upside 3 + novelty 1 + data speed 5 + solo fit 5 = 14 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">266 · Idea 78: 356 of 2,249 papers is 15.83 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">267 · Idea 78: 141 of 1,300 papers is 10.85 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">268 · Idea 78: the share rose by 4.98 points</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">269 · Idea 78: 356 over 141 is 2.52</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">270 · Idea 78: 109 of 762 papers is 14.30 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">271 · Idea 78: 276 of 1,751 papers is 15.76 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">272 · Idea 78: 100 of 964 papers is 10.37 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">273 · Idea 78: 276 over 100 is 2.76</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">274 · Idea 78: 314 of 1,682 papers is 18.67 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">275 · Idea 78: 1,475 over 864 is 1.71</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">276 · Idea 78: 276 papers over 259 names is 1.07</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">277 · Idea 78: 259 names over 94 is 2.76</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">278 · Idea 79 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">279 · Idea 79: 44 of 78 predictions is 56.4 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">280 · Idea 79: 41 of 70 is 58.6 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">281 · Idea 79: 3 of 8 is 37.5 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">282 · Idea 79: 36 of 62 is 58.1 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">283 · Idea 79: 41 and 3 make 44; 70 and 8 make 78</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">284 · Idea 79: 22 of 29 is 75.9 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">285 · Idea 79: 16 of 23 is 69.6 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">286 · Idea 79: 71 of 112 is 63.4 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">287 · Idea 79: 28 of 37 is 75.7 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">288 · Idea 79: 0.221 less 0.201 is 0.020</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">289 · Idea 79: 16 and 6 make 22; 23 and 6 make 29</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">290 · Idea 79: 49 of 83 is 59.0 percent</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">291 · Idea 79: 0.207 less 0.201 is 0.006</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">292 · Idea 80 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">293 · Idea 80: 18 pages less 14 pages is 4 pages</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">294 · Idea 80: 46 pages less 32 pages is 14 pages</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">295 · Idea 80: 18 pages over 11 pages is 1.64</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">296 · Idea 81 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">297 · Idea 81: 179.8 words less 157.1 words is 22.7 words</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">298 · Idea 81: 15.02 percent over 5.53 percent is 2.72</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">299 · Idea 81: 1,700 characters is 88.5 percent of 1,920</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">300 · Idea 81: 179.8 words less 164.5 words is 15.3 words</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">301 · Idea 81: 164.5 words less 144.4 words is 20.1 words</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">302 · Idea 81: 174.3 words less 147.6 words is 26.7 words</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">303 · Idea 81: 180.9 words less 160.9 words is 20.0 words</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">304 · Idea 81: 144.4 words times 0.365 is 52.7 words</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">305 · Idea 81: 179.8 words times 0.279 is 50.2 words</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">306 · Idea 81: 12.01 percent over 5.61 percent is 2.14 times</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">307 · Idea 81: 15.89 less 12.83, over 15.89 less 6.45, is 0.32</span></div>
-      <div class="tally">TOTAL: 307 checks · 307 pass · 0 fail — All checks pass — the survey is internally consistent.</div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">153 · Idea 55: 0.0686 over 0.05 is 1.37</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">154 · Idea 55: 0.0558 over 0.025 is 2.23</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">155 · Idea 56 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">156 · Idea 56: 61 of 146 contributors, about 42 percent, have exactly one accepted gain</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">157 · Idea 56: the largest gain sits at 0.485, which is 0.015 short of the 0.5 chance gives</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">158 · Idea 57 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">159 · Idea 57: 21,218 failures in 175,200 zone-shots is about 12 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">160 · Idea 57: a ratio of at most 1.003 with about 4.5 zones leaves an average pairwise correlation of roughly one in a thousand</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">161 · Idea 57: fifteen files less three unreadable leaves twelve</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">162 · Idea 58 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">163 · Idea 58: 500.2 rating points predicted over 393.7 measured is a ratio of about 1.27</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">164 · Idea 58: a loss of 0.082 per simplification over 820 simplifications would be about 67 rating points</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">165 · Idea 58: 1,019 gains plus 899 simplifications make 1,918 changes with a long test</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">166 · Idea 59 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">167 · Idea 59: a ten-minute experiment gives about 144 slots in a day</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">168 · Idea 59: 600 test episodes in 12 categories is 50 in each</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">169 · Idea 60 total: upside 3 + novelty 3 + data speed 4 + solo fit 5 = 15 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">170 · Idea 60: a rating every 15 minutes for eight hours is 32 ratings</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">171 · Idea 60: one reading a minute for 24 hours on ten fragrances is 14,400 readings</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">172 · Idea 61 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">173 · Idea 61: 96 refuted of 424 recorded outcomes is 22.6 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">174 · Idea 61: 122 outcomes dated 2026 against 33 dated 2025 is a ratio of 3.7</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">175 · Idea 61: 424 outcome lines of 6,392 conjecture lines is 6.6 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">176 · Idea 61: refuted share in comments, 87 of 289, is 30.1 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">177 · Idea 61: refuted share in formulas, 7 of 131, is 5.3 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">178 · Idea 61: 147 of 492 conjectures settled is about 30 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">179 · Idea 62 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">180 · Idea 62: Laplace’s rule after 20 agreements is 1 in 22, 4.5 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">181 · Idea 62: a pair break rate of 0.208 at 20 terms is 4.6 times the rule</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">182 · Idea 62: a group break rate of 0.0962 at 20 terms is 2.1 times the rule</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">183 · Idea 62: 4,792 of 1,208,639 pairs still agreeing at 40 terms is 0.4 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">184 · Idea 62: the rule’s survival from 10 to 40 terms, 11 in 41, is 27 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">185 · Idea 62: late break rate over early break rate, 0.0647 over 0.3976, is 0.16</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">186 · Idea 63 total: upside 4 + novelty 3 + data speed 4 + solo fit 4 = 15 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">187 · Idea 63: 45 kilopascals on one square centimetre is 4.5 newtons</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">188 · Idea 63: 4.5 newtons is the weight of about 0.46 kilograms</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">189 · Idea 63: four touched squares against four untouched is 16 pairings</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">190 · Idea 63: 13 or more of 16 by chance is 697 in 65,536, about 1 in 94</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">191 · Idea 64 total: upside 4 + novelty 3 + data speed 5 + solo fit 4 = 16 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">192 · Idea 64: 587 of 1,272 articles with a reply is 46 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">193 · Idea 64: 1,279 marker sentences in 1,400 articles scale to about 18,084 in 19,795</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">194 · Idea 64: 14 in 30 of those is about 8,439</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">195 · Idea 64: 4 in 30 of those is about 2,411</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">196 · Idea 64: 50 of 66 articles in 2026 is 76 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">197 · Idea 65 total: upside 4 + novelty 3 + data speed 3 + solo fit 3 = 13 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">198 · Idea 65: coils of half a metre radius with 20 turns and half an ampere give about 18 microtesla</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">199 · Idea 65: a quarter-turn swing of a 25 microtesla field needs about 17.7 microtesla sideways</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">200 · Idea 65: eight runs of 100 trials is 800 trials</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">201 · Idea 66 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">202 · Idea 66: four states, two settings and two outcomes give 16 observable frequencies</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">203 · Idea 66: eight states, two settings and four outcomes give 64 observable frequencies</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">204 · Idea 67 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">205 · Idea 67: 30.0 million megawatt-hours over a year of 8,760 hours is about 3,425 megawatts</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">206 · Idea 67: a summer peak of 23,905 megawatts that is 23 percent above 2019 has risen by about 4,470 megawatts</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">207 · Idea 67: a winter peak of 25,413 megawatts that is 45 percent above has risen by about 7,887 megawatts</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">208 · Idea 68 total: upside 4 + novelty 3 + data speed 4 + solo fit 5 = 16 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">209 · Idea 68: ten photons in 20 modes give 20,030,010 detection patterns</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">210 · Idea 68: 49/64 is 0.766</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">211 · Idea 68: 25/32 is 0.781</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">212 · Idea 68: 7/12 is 0.583 and 5/9 is 0.556, a gap of 0.028</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">213 · Idea 69 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">214 · Idea 69: the 2021 to 2024 yearly mean of extension notes is 2,651</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">215 · Idea 69: 5,173 notes in 2026 is 1.95 times that mean</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">216 · Idea 69: for hard entries, 2,722 against a mean of 1,148 is 2.37 times</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">217 · Idea 69: 462 signers against a mean of 168 is 2.75 times</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">218 · Idea 69: 321 newcomers of 462 signers is 69 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">219 · Idea 69: 1,144 notes by newcomers of 5,173 is 22 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">220 · Idea 69: 16,127 signed comments and formulas in 2026 is 1.69 times their 2021 to 2024 mean of 9,565</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">221 · Idea 69: 878 signers of comments and formulas in 2026 is 1.85 times their mean of 475</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">222 · Idea 70 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">223 · Idea 70: 1,359 matches of 1,500 testable entries is 90.6 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">224 · Idea 70: 1,359 plus 132 of 1,500 is 99.4 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">225 · Idea 70: 1,359 + 132 + 9 is 1,500</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">226 · Idea 71 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">227 · Idea 71: 498 open rows of 1,222 is 40.8 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">228 · Idea 71: 219 open rows of 288 in one dossier is 76 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">229 · Idea 71: 4 in 30 of 498 open rows is about 66</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">230 · Idea 72 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">231 · Idea 72: 18.1 percent is about four times the 4.55 percent a normal distribution gives</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">232 · Idea 72: 143 of 527 properties moved, 27.1 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">233 · Idea 72: 75 of 215 is 34.9 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">234 · Idea 72: 68 of 312 is 21.8 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">235 · Idea 72: the ratio of those two shares is 1.60</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">236 · Idea 72: single-technique ratio, 9 of 45 against 123 of 443, is 0.72</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">237 · Idea 73 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">238 · Idea 73: 122 of 958 limits is 12.7 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">239 · Idea 73: 56 of 463 is 12.1 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">240 · Idea 73: 80 of 958 is 8.4 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">241 · Idea 73: 78 of 222 is 35.1 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">242 · Idea 73: 65 of 847 is 7.7 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">243 · Idea 73: 51 of 431 is 11.8 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">244 · Idea 73: 26 of 847 is 3.1 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">245 · Idea 73: 21 of 431 is 4.9 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">246 · Idea 74 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">247 · Idea 74: 326 of 610 abstracts is 53.4 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">248 · Idea 74: 20 of 326 is 6.1 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">249 · Idea 74: 158 of 610 is 25.9 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">250 · Idea 74: 18 of 357 is 5.0 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">251 · Idea 74: 6 of 253 is 2.4 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">252 · Idea 75 total: upside 2 + novelty 2 + data speed 5 + solo fit 5 = 14 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">253 · Idea 75: 97 qubits over a forecast of 50.9 is a ratio of 1.91</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">254 · Idea 75: 95 rows less 51 with a qubit count is 44</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">255 · Idea 76 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">256 · Idea 76: 39 of 223 front pages is 17.5 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">257 · Idea 76: 179 of 223 is 80.3 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">258 · Idea 76: 33 of 179 is 18.4 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">259 · Idea 76: 85 of 223 is 38.1 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">260 · Idea 76: 160 of 184 is 87.0 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">261 · Idea 77 total: upside 2 + novelty 1 + data speed 5 + solo fit 5 = 13 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">262 · Idea 77: 23 of 2,276 abstracts is 1.01 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">263 · Idea 77: 4 of 1,606 abstracts is 0.25 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">264 · Idea 77: the December share rose 4.06 times</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">265 · Idea 77: 22,202 papers over 16,002 is 1.39</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">266 · Idea 77: second half of 2026, 136 of 12,783 is 1.06 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">267 · Idea 78 total: upside 3 + novelty 1 + data speed 5 + solo fit 5 = 14 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">268 · Idea 78: 356 of 2,249 papers is 15.83 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">269 · Idea 78: 141 of 1,300 papers is 10.85 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">270 · Idea 78: the share rose by 4.98 points</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">271 · Idea 78: 356 over 141 is 2.52</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">272 · Idea 78: 109 of 762 papers is 14.30 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">273 · Idea 78: 276 of 1,751 papers is 15.76 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">274 · Idea 78: 100 of 964 papers is 10.37 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">275 · Idea 78: 276 over 100 is 2.76</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">276 · Idea 78: 314 of 1,682 papers is 18.67 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">277 · Idea 78: 1,475 over 864 is 1.71</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">278 · Idea 78: 276 papers over 259 names is 1.07</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">279 · Idea 78: 259 names over 94 is 2.76</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">280 · Idea 79 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">281 · Idea 79: 44 of 78 predictions is 56.4 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">282 · Idea 79: 41 of 70 is 58.6 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">283 · Idea 79: 3 of 8 is 37.5 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">284 · Idea 79: 36 of 62 is 58.1 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">285 · Idea 79: 41 and 3 make 44; 70 and 8 make 78</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">286 · Idea 79: 22 of 29 is 75.9 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">287 · Idea 79: 16 of 23 is 69.6 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">288 · Idea 79: 71 of 112 is 63.4 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">289 · Idea 79: 28 of 37 is 75.7 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">290 · Idea 79: 0.221 less 0.201 is 0.020</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">291 · Idea 79: 16 and 6 make 22; 23 and 6 make 29</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">292 · Idea 79: 49 of 83 is 59.0 percent</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">293 · Idea 79: 0.207 less 0.201 is 0.006</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">294 · Idea 80 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">295 · Idea 80: 18 pages less 14 pages is 4 pages</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">296 · Idea 80: 46 pages less 32 pages is 14 pages</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">297 · Idea 80: 18 pages over 11 pages is 1.64</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">298 · Idea 81 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">299 · Idea 81: 179.8 words less 157.1 words is 22.7 words</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">300 · Idea 81: 15.02 percent over 5.53 percent is 2.72</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">301 · Idea 81: 1,700 characters is 88.5 percent of 1,920</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">302 · Idea 81: 179.8 words less 164.5 words is 15.3 words</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">303 · Idea 81: 164.5 words less 144.4 words is 20.1 words</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">304 · Idea 81: 174.3 words less 147.6 words is 26.7 words</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">305 · Idea 81: 180.9 words less 160.9 words is 20.0 words</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">306 · Idea 81: 144.4 words times 0.365 is 52.7 words</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">307 · Idea 81: 179.8 words times 0.279 is 50.2 words</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">308 · Idea 81: 12.01 percent over 5.61 percent is 2.14 times</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">309 · Idea 81: 15.89 less 12.83, over 15.89 less 6.45, is 0.32</span></div>
+      <div class="tally">TOTAL: 309 checks · 309 pass · 0 fail — All checks pass — the survey is internally consistent.</div>
     </div>
   </div>
 </section>

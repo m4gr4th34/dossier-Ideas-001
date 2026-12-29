@@ -1,0 +1,29 @@
+Idea 55, fourth look: what does luck alone write into the ledger? An idealised sequential test, simulated.
+
+Written on 29 December 2026 BEFORE this was run. This is NOT the engine's exact rule (its framework uses a generalised
+test on pairs of games, with bounds that changed over the years). It is the textbook version of the same kind of test:
+results arrive one at a time with noise; the test compares "worth nothing" with "worth the full amount d" and stops as
+soon as the evidence for one is 19 times the evidence for the other (the usual 5 percent error rates). The recorded gain
+of a change is its average result when the test stops.
+
+The question: when a change that is truly worth NOTHING passes by luck, what gain is written down for it? The drafter's
+belief before the run, from the symmetry of such tests: about the same as for a change truly worth the full amount.
+
+Simulation: 20,000 tests of a change worth nothing and 20,000 of a change worth d, with d = 0.05 standard deviations per
+result, seed 55. One run. Everything printed is reported.
+
+Predictions, each with the drafter's probability, and pass marks:
+  Z1 (85 percent)  Among tests that pass, the mean recorded gain of changes worth nothing is within 10 percent of the
+                   mean recorded gain of changes worth the full amount d.
+  Z2 (80 percent)  Both of those means are above d: every passing change is written down as worth more than the full
+                   amount the test was looking for.
+  Z3 (75 percent)  Between 3 and 7 percent of the changes worth nothing pass.
+
+worth nothing            passed 5.1 percent of 20000 tests; mean recorded gain of those that passed 0.0686 (1.37 times d); mean results before stopping 2133
+worth half of d          passed 49.3 percent of 20000 tests; mean recorded gain of those that passed 0.0558 (1.12 times d); mean results before stopping 3491
+worth the full amount d  passed 95.2 percent of 20000 tests; mean recorded gain of those that passed 0.0688 (1.38 times d); mean results before stopping 2137
+recorded gain of a passing change worth nothing, over that of a passing change worth d: 0.997
+Z1 within 10 percent of each other: MET
+Z2 both means above d: MET
+Z3 between 3 and 7 percent of the changes worth nothing pass: MET
+done

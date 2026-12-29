@@ -20,7 +20,7 @@ A chess engine’s ledger of accepted improvements adds up to about 2,900 rating
 
 **The idea behind it, with sources**
 
-Each accepted change to one chess engine carries, in its commit message, the result of the sequential tests it passed [engine commit log], and the project separately measures the development version against its last release in fixed matches of tens of thousands of games [engine regression tests]. By one preprint, seen as an excerpt, language-model loops that keep a change when it scores better overstate their gains through selection under noise [winner’s curse in loops ’26]. In a test fixed in advance and unchecked, the engine’s recorded gains summed to 3.4 times its measured progress. We conjecture that the record can calibrate a correction for AI research loops. Three further looks on 29 December 2026, each run once and unchecked, tried to explain the gap away. It does not shrink just after a release, when the yardstick's scale is least compressed (3.49 in the closer half of the intervals, 3.34 in the farther). A second yardstick played with eight threads measures less progress, not more. Where the two kinds of test used the same kind of openings the ratio is 3.15, and counting only changes tested as gains 2.43 (1.97 to 2.98). The project's own notes say the estimates of passing changes are biased [fishtest notes, read ’26]. The preprint on language-model loops, now read as an abstract, reports that scoring on items never used for selection removes the average bias [Hu & Tang ’26]: the same cure as the engine's yardstick. Four of six new predictions were met.
+Each accepted change to one chess engine carries, in its commit message, the result of the sequential tests it passed [engine commit log], and the project separately measures the development version against its last release in fixed matches of tens of thousands of games [engine regression tests]. By one preprint, seen as an excerpt, language-model loops that keep a change when it scores better overstate their gains through selection under noise [winner’s curse in loops ’26]. In a test fixed in advance and unchecked, the engine’s recorded gains summed to 3.4 times its measured progress. We conjecture that the record can calibrate a correction for AI research loops. Three further looks on 29 December 2026, each run once and unchecked, tried to explain the gap away. It does not shrink just after a release, when the yardstick's scale is least compressed (3.49 in the closer half of the intervals, 3.34 in the farther). A second yardstick played with eight threads measures less progress, not more. Where the two kinds of test used the same kind of openings the ratio is 3.15, and counting only changes tested as gains 2.43 (1.97 to 2.98). The project's own notes say the estimates of passing changes are biased [fishtest notes, read ’26]. The preprint on language-model loops, now read as an abstract, reports that scoring on items never used for selection removes the average bias [Hu & Tang ’26]: the same cure as the engine's yardstick. In a textbook version of the test, simulated, a change worth half of what the test looks for is written down at 2.23 times its worth when it passes. Seven of nine new predictions were met.
 
 `15 of 20 · below the bar · one unchecked first look · claims I55-C, I55-N, I55-E · chapter idea-055.html`
 
@@ -1216,6 +1216,8 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 55: 1,880.3 over 772.9 is 2.43
 - [PASS] Idea 55: 2,272.9 over 918 changes is 2.48
 - [PASS] Idea 55: 849.9 over 918 changes is 0.93
+- [PASS] Idea 55: 0.0686 over 0.05 is 1.37
+- [PASS] Idea 55: 0.0558 over 0.025 is 2.23
 - [PASS] Idea 56 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20
 - [PASS] Idea 56: 61 of 146 contributors, about 42 percent, have exactly one accepted gain
 - [PASS] Idea 56: the largest gain sits at 0.485, which is 0.015 short of the 0.5 chance gives
@@ -1372,7 +1374,7 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 81: 12.01 percent over 5.61 percent is 2.14 times
 - [PASS] Idea 81: 15.89 less 12.83, over 15.89 less 6.45, is 0.32
 
-**TOTAL: 307 checks · 307 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 309 checks · 309 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 ## References
 

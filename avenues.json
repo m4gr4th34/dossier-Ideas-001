@@ -1846,6 +1846,18 @@
     "hi": 0.93
    },
    {
+    "label": "Idea 55: 0.0686 over 0.05 is 1.37",
+    "expr": "0.0686 / 0.05",
+    "lo": 1.37,
+    "hi": 1.38
+   },
+   {
+    "label": "Idea 55: 0.0558 over 0.025 is 2.23",
+    "expr": "0.0558 / 0.025",
+    "lo": 2.23,
+    "hi": 2.24
+   },
+   {
     "label": "Idea 56 total: upside 3 + novelty 3 + data speed 5 + solo fit 5 = 16 of 20",
     "expr": "3 + 3 + 5 + 5",
     "lo": 16,
