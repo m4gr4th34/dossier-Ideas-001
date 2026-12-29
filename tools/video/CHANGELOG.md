@@ -274,6 +274,17 @@ claim was tightened to what the study counted (about half of messages are asking
      against the line where ledger and yardstick would agree) and `ranges2` (how far a kept score ran above the true
      one). `diverge` is used twice and `mill` returns at the end in a new state: in both the subject returns.
 
+114. Idea 52 remade under the one-hour rule (29 December 2026), ten picture kinds made for it: nightlog (a counting triangle in a
+star field, a sky that brightens and is wound back, a strip of notes), eyes (three watchers' limits on one column of stars), lamp
+(the Moon rising between a dark site and a bright one), steps (four Moons and the magnitudes lost under each), shuffle (every
+other note lifted out to sort the sites and thrown away), twosites (one arc per watcher who observed from two places), bend (the
+straight line against the curve in the paper), beams (a dim Moon and a bright Moon pointing at the sky they imply), ladder (five
+groups against a satellite-based map, the last tick moving to the darkest spot within 17 km) and meter (an eye and a sky meter
+under the same stars). Not to be reused in coming days.
+115. Picture timing is now set from the take's word times by a small script kept beside the episode (episodes/idea-052.times.py):
+each key names the phrase it starts on and the phrase it ends on, so a new take needs no hand timing. Numbers are matched as the
+transcriber writes them (digits), with the scene's second to fourth words as a fallback.
+
 Known rough edges: the worlds are stylised (boards, crowds, sheets and the lattice are not maps of real data except where 41 says
 so). The ledger episode's two columns stand partly off the frame. The three chess-engine episodes share one board. A 90-second
 episode is about 15 MB; the connector that uploads to YouTube takes 100 MB at most. Motion and sound are judged only on sampled

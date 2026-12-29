@@ -855,6 +855,139 @@ class Viz:
             s.lab += [(X(mid), y + 0.16, 0.0, name, s.WARM, min(1.0, a * 4)), (X(mid), y - 0.15, 0.0, '+%d TO +%d POINTS' % (lo, hi), s.CORAL, a)]
         s.lab += [(X(0), 0.66, 0.0, cfg.get('zero', 'THE TRUE SCORE'), teal * 1.1, 1.0)]
         return P, C, S, 0.0, 0.0
+    def k_nightlog(s, cfg, u, tau, t):
+        """A patch of night sky with a counting triangle: the stars inside light up and are counted ('count'), the faintest one is written down ('note'), and a strip of such notes fills from 1984 to 2011 ('log')."""
+        n, r, g, P, C, S = s.base(); teal = np.array([0.4, 1.0, 0.85], 'float32'); K = 150; m = 60; rs = np.random.RandomState(52)
+        sx = rs.uniform(-1.0, 1.0, K); sy = rs.uniform(-0.25, 0.74, K); mag = np.clip(6.8 + np.log10(rs.uniform(0.004, 1, K)) / 0.5, 2.0, 6.8)
+        tri = np.array([[-0.5, -0.05], [0.42, 0.1], [-0.05, 0.66]]); show = s.kv(cfg, 'tri', u, [0, 1], [0.22, 0.3]); count = s.kv(cfg, 'count', u, [0, 1], [0.3, 0.5]); note = s.kv(cfg, 'note', u, [0, 1], [0.5, 0.56]); log = s.kv(cfg, 'log', u, [0, 1], [0.6, 0.95]); eff = s.kv(cfg, 'glow', u, [0, 0], [0.1, 0.3]) * (1 - s.kv(cfg, 'unglow', u, [0, 1], [0.4, 0.45]))
+        d = lambda a, b: (sx - b[0]) * (a[1] - b[1]) - (a[0] - b[0]) * (sy - b[1]); d1, d2, d3 = d(tri[0], tri[1]), d(tri[1], tri[2]), d(tri[2], tri[0])
+        ins = ~(((d1 < 0) | (d2 < 0) | (d3 < 0)) & ((d1 > 0) | (d2 > 0) | (d3 > 0))); order = np.argsort(np.where(ins, sx, 99)); rank = np.empty(K, int); rank[order] = np.arange(K); got = ins & (rank < count * ins.sum())
+        for i in range(K):
+            b = slice(m * i, m * (i + 1)); q = (6.9 - mag[i]) / 4.9; rad = np.sqrt(r[b, 0]) * (0.008 + 0.016 * q); ph = r[b, 1] * 2 * math.pi; P[b, 0] = sx[i] + rad * np.cos(ph); P[b, 1] = sy[i] + rad * np.sin(ph)
+            C[b] = (s.CORAL * 2.2 if got[i] else s.WARM * (0.35 + 1.3 * q * q)) * (0.85 + 0.15 * math.sin(1.7 * t + i)) * float(np.clip((6.9 - 2.0 * eff - mag[i]) / 0.15, 0, 1)); S[b] = 0.9
+        e = slice(m * K, m * K + 3000); k3 = (r[e, 0] * 3).astype(int) % 3; f = r[e, 1]; A = tri[k3]; B = tri[(k3 + 1) % 3]; P[e, 0] = A[:, 0] + (B[:, 0] - A[:, 0]) * f; P[e, 1] = A[:, 1] + (B[:, 1] - A[:, 1]) * f; C[e] = teal[None, :] * (0.9 * show * (np.sin(f * 70) > 0))[:, None]; S[e] = 0.85
+        T = 27; q0 = m * K + 3000; mm = (n - q0) // T
+        for j in range(T):
+            b = slice(q0 + mm * j, q0 + mm * (j + 1)); a = float(np.clip(log * T - j, 0, 1)); x = -1.0 + 2.0 * (j + 0.5) / T; hgt = 0.05 + 0.12 * (0.5 + 0.5 * math.sin(j * 1.9 + 1.0)); P[b, 0] = x + (r[b, 0] - 0.5) * 0.05; P[b, 1] = -0.62 + r[b, 1] * hgt * a; C[b] = teal[None, :] * (0.9 * a * (0.4 + 0.6 * r[b, 2]))[:, None]; S[b] = 0.85
+        if eff > 0: hz = slice(q0, n); P[hz, 0] = -1.05 + 2.1 * r[hz, 0]; P[hz, 1] = -0.3 - np.log(np.maximum(r[hz, 1], 1e-4)) * 0.3 * eff; C[hz] = s.CORAL[None, :] * (0.42 * eff * np.sin(math.pi * r[hz, 0]) ** 0.6)[:, None]; S[hz] = 0.85; s.lab.append((0.0, -0.45, 0.0, cfg.get('glow_text', 'NEARLY 10% BRIGHTER A YEAR, BY ONE 2023 STUDY'), s.CORAL, eff))
+        s.lab += [(0.0, 0.92, 0.0, 'STARS IN THE TRIANGLE: %d' % int(got.sum()), s.CORAL, show), (0.0, 0.82, 0.0, 'FAINTEST STAR SEEN: %.1f' % cfg.get('faint', 6.2), s.WARM, note), (-1.0, -0.72, 0.0, '1984', s.BLUE * 1.4, min(1.0, log * 20)), (1.0, -0.72, 0.0, '2011', s.BLUE * 1.4, float(np.clip(log * 20 - 19, 0, 1))), (0.0, -0.72, 0.0, cfg.get('foot', '184,580 NOTES'), teal * 1.1, min(1.0, log * 4))]
+        return P, C, S, 0.0, 0.0
+    def k_eyes(s, cfg, u, tau, t):
+        """The same column of stars, brightest at the top, seen by three watchers: each one's line falls ('cut') to the faintest star that watcher reports, and the stars under it go dark for them."""
+        n, r, g, P, C, S = s.base(); who = cfg.get('who', [['WATCHER A', 6.5], ['WATCHER B', 6.1], ['WATCHER C', 5.7]]); cut = s.kv(cfg, 'cut', u, [0, 1], [0.2, 0.6]); K = 16; m = 90; Y = lambda mg: 0.6 - (mg - 3.0) / 4.0 * 1.15
+        for w, (name, lim) in enumerate(who):
+            x0 = -0.82 + 0.82 * w; a = float(np.clip(cut * 3 - w, 0, 1)); a = 1 - (1 - a) ** 3; line = 3.0 + (lim - 3.0) * a
+            for i in range(K):
+                mg = 3.0 + 4.0 * (i + 0.5) / K; b = slice((w * K + i) * m, (w * K + i + 1) * m); q = (7.2 - mg) / 4.2; rad = np.sqrt(r[b, 0]) * (0.008 + 0.02 * q); ph = r[b, 1] * 2 * math.pi
+                P[b, 0] = x0 + 0.16 * math.sin(i * 2.4) + rad * np.cos(ph); P[b, 1] = Y(mg) + rad * np.sin(ph); C[b] = s.WARM * ((0.45 + 1.4 * q * q) * (1.0 if mg <= lim else 1.0 - 0.93 * a)); S[b] = 0.9
+            e = slice(3 * K * m + 2500 * w, 3 * K * m + 2500 * (w + 1)); P[e, 0] = x0 + (r[e, 0] - 0.5) * 0.6; P[e, 1] = Y(line) - 0.036 + g[e, 1] * 0.003; C[e] = s.CORAL * (1.6 * min(1.0, a * 5)); S[e] = 0.85
+            s.lab += [(x0, 0.74, 0.0, name, s.WARM, 1.0), (x0, Y(line) - 0.11, 0.0, 'FAINTEST: %.1f' % line, s.CORAL, min(1.0, a * 5))]
+        s.lab.append((0.0, -0.74, 0.0, cfg.get('foot', 'THE SAME SKY, THREE PAIRS OF EYES'), s.BLUE * 1.4, 1.0))
+        return P, C, S, 0.0, 0.0
+    def k_lamp(s, cfg, u, tau, t):
+        """An illustration, not data: two patches of sky, a dark site and a bright one, and the Moon rising between them ('moon'). A star stays lit while it is brighter than that site's limit: the dark site loses many, the bright site few ('verdict')."""
+        n, r, g, P, C, S = s.base(); teal = np.array([0.4, 1.0, 0.85], 'float32'); moon = s.kv(cfg, 'moon', u, [0, 1], [0.3, 0.7]); verdict = s.kv(cfg, 'verdict', u, [0, 1], [0.75, 0.82]); K = 130; m = 55; rs = np.random.RandomState(152)
+        lims = [(6.6, 1.15), (5.6, 0.3)]; names = cfg.get('names', ['A DARK SITE', 'A BRIGHT SITE']); words = cfg.get('words', ['LOSES MANY', 'LOSES FEW'])
+        for w in range(2):
+            xc = -0.64 + 1.28 * w; sx = xc + rs.uniform(-0.4, 0.4, K); sy = rs.uniform(-0.36, 0.44, K); mag = 6.6 + np.log10(rs.uniform(0.002, 1, K)) / 0.5; vis = np.clip((lims[w][0] - lims[w][1] * moon - mag) / 0.08, 0, 1)
+            for i in range(K):
+                b = slice((w * K + i) * m, (w * K + i + 1) * m); q = float(np.clip((6.9 - mag[i]) / 4.5, 0, 1)); rad = np.sqrt(r[b, 0]) * (0.007 + 0.016 * q); ph = r[b, 1] * 2 * math.pi; P[b, 0] = sx[i] + rad * np.cos(ph); P[b, 1] = sy[i] + rad * np.sin(ph); C[b] = s.WARM * ((0.4 + 1.3 * q * q) * vis[i] * (0.85 + 0.15 * math.sin(1.9 * t + i))); S[b] = 0.9
+            hz = slice(2 * K * m + 3000 * w, 2 * K * m + 3000 * (w + 1)); half = r[hz, 2] < 0.4; P[hz, 0] = xc + (r[hz, 0] - 0.5) * 0.9; P[hz, 1] = -0.44 + np.where(half, g[hz, 1] * 0.003, -np.log(np.maximum(r[hz, 1], 1e-4)) * 0.07 * w); C[hz] = np.where(half[:, None], s.BLUE[None, :] * 0.7, s.CORAL[None, :] * 0.4 * w); S[hz] = 0.85
+            s.lab += [(xc, 0.58, 0.0, names[w], s.WARM, 1.0), (xc, -0.55, 0.0, 'STARS IN VIEW: %d' % int((vis > 0.5).sum()), teal * 1.1, 1.0), (xc, -0.66, 0.0, words[w], s.CORAL, verdict)]
+        q0 = 2 * K * m + 6000; peek = s.kv(cfg, 'peek', u, [0, 1], [0.1, 0.2]); my = -0.6 + 0.16 * peek + 0.94 * moon; d = slice(q0, q0 + 5000); rad = np.sqrt(r[d, 0]) * 0.13; ph = r[d, 1] * 2 * math.pi; P[d, 0] = rad * np.cos(ph); P[d, 1] = my + rad * np.sin(ph); C[d] = s.WARM[None, :] * (2.0 * (0.6 + 0.4 * r[d, 2]) * min(1.0, peek * 3 + moon * 10))[:, None]; S[d] = 0.95
+        h = slice(q0 + 5000, n); P[h, 0] = g[h, 0] * 0.42; P[h, 1] = my + g[h, 1] * 0.3; C[h] = s.BLUE * (0.22 * max(moon, 0.4 * peek)); S[h] = 0.85
+        s.lab.append((0.0, -0.77, 0.0, cfg.get('foot', 'AN ILLUSTRATION OF THE IDEA, NOT DATA'), s.BLUE * 1.4, 1.0))
+        return P, C, S, 0.0, 0.0
+    def k_steps(s, cfg, u, tau, t):
+        """Four Moons from a crescent to nearly full, and under each the magnitudes watchers lost ('vals'), hanging from the Moon-down line and growing one after another ('grow')."""
+        n, r, g, P, C, S = s.base(); teal = np.array([0.4, 1.0, 0.85], 'float32'); vals = cfg.get('vals', [0.14, 0.29, 0.49, 0.78]); lit = cfg.get('lit', [0.125, 0.375, 0.625, 0.875]); names = cfg.get('names', ['0-25% LIT', '25-50%', '50-75%', '75-100%']); K = 4; grow = s.kv(cfg, 'grow', u, [0, K], [0.15, 0.7]); m = 4500; y0 = 0.24
+        for i in range(K):
+            x = -0.78 + 0.52 * i; a = float(np.clip(grow - i, 0, 1)); a = 1 - (1 - a) ** 3; d = slice(m * i, m * i + 2600); rad = np.sqrt(r[d, 0]) * 0.12; ph = r[d, 1] * 2 * math.pi; lx = rad * np.cos(ph); ly = rad * np.sin(ph)
+            on = lx > (1 - 2 * lit[i]) * np.sqrt(np.maximum(0.12 ** 2 - ly ** 2, 0)); P[d, 0] = x + lx; P[d, 1] = 0.53 + ly; C[d] = np.where(on[:, None], s.WARM[None, :] * 1.7, s.BLUE[None, :] * 0.25) * (0.7 + 0.3 * r[d, 2])[:, None]; S[d] = 0.9
+            b = slice(m * i + 2600, m * (i + 1)); L = 0.95 * vals[i] * a; P[b, 0] = x + (r[b, 0] - 0.5) * 0.16; P[b, 1] = y0 - r[b, 1] * L; C[b] = s.CORAL[None, :] * (1.6 * (0.4 + 0.6 * r[b, 2]) * min(1.0, a * 4))[:, None]; S[b] = 0.9
+            s.lab += [(x, y0 - L - 0.08, 0.0, '-%.2f' % (vals[i] * a), s.CORAL, min(1.0, a * 4)), (x, 0.74, 0.0, names[i], s.WARM, 1.0)]
+        ln = slice(m * K, m * K + 3000); P[ln, 0] = -1.08 + 2.16 * r[ln, 0]; P[ln, 1] = y0 + g[ln, 1] * 0.003; C[ln] = teal[None, :] * (0.9 * (np.sin(r[ln, 0] * 90) > 0))[:, None]; S[ln] = 0.85
+        s.lab += [(0.0, -0.74, 0.0, cfg.get('foot', 'MAGNITUDES LOST WITH THE MOON UP'), s.BLUE * 1.4, 1.0), (-0.6, -0.42, 0.0, cfg.get('n1', 'DARK SITES: 1.25 DARKER'), teal * 1.1, s.kv(cfg, 'n1', u, [0, 1], [0.7, 0.75])), (-0.6, -0.54, 0.0, cfg.get('n2', '5 GUESSES, 5 HELD'), s.WARM, s.kv(cfg, 'n2', u, [0, 1], [0.85, 0.9]))]
+        return P, C, S, 0.0, 0.0
+    def k_shuffle(s, cfg, u, tau, t):
+        """Moon-down notes in time order: every other one is lifted out to sort the sites ('deal') and then thrown away ('drop'); the rest stay to be measured. Two bars then give the gap between dark and bright sites, before and after ('res')."""
+        n, r, g, P, C, S = s.base(); teal = np.array([0.4, 1.0, 0.85], 'float32'); K = 30; m = 300; deal = s.kv(cfg, 'deal', u, [0, 1], [0.3, 0.5]); drop = s.kv(cfg, 'drop', u, [0, 1], [0.55, 0.65]); res = s.kv(cfg, 'res', u, [0, 1], [0.75, 0.85]); vals = cfg.get('vals', [1.25, 1.15]); bn = cfg.get('bars', ['SORTED ON THE SAME NOTES', 'SORTED ON HELD-OUT NOTES'])
+        for i in range(K):
+            b = slice(m * i, m * (i + 1)); x = -1.0 + 2.0 * (i + 0.5) / K; odd = i % 2 == 0; a = float(np.clip(deal * 1.6 - 0.6 * i / K, 0, 1)); a = a * a * (3 - 2 * a); rad = np.sqrt(r[b, 0]) * 0.024; ph = r[b, 1] * 2 * math.pi
+            scan = 1 + 1.6 * math.exp(-((x - (-1.2 + (0.9 * tau) % 2.6)) / 0.12) ** 2) * (1 - min(1.0, deal * 4)); P[b, 0] = x + rad * np.cos(ph); P[b, 1] = 0.2 + (0.34 * a + 0.3 * drop if odd else 0.0) + rad * np.sin(ph); C[b] = (((s.WARM * (1 - a) + teal * 1.3 * a) * (1 - drop)) if odd else s.WARM * 1.25) * scan; S[b] = 0.9
+        for j in range(2):
+            b = slice(m * K + 5000 * j, m * K + 5000 * (j + 1)); a = float(np.clip(res * 2 - j, 0, 1)); L = 0.8 * vals[j] * a; yb = -0.3 - 0.2 * j; P[b, 0] = -0.2 + r[b, 0] * L; P[b, 1] = yb + (r[b, 1] - 0.5) * 0.07; C[b] = (s.WARM * 0.8 if j == 0 else teal * 1.3)[None, :] * ((0.4 + 0.6 * r[b, 2]) * min(1.0, a * 4))[:, None]; S[b] = 0.9
+            s.lab += [(-0.62, yb - 0.02, 0.0, bn[j], s.WARM if j == 0 else teal * 1.1, min(1.0, a * 4)), (-0.2 + L + 0.12, yb - 0.02, 0.0, '%.2f' % (vals[j] * a), s.WARM if j == 0 else teal * 1.1, min(1.0, a * 4))]
+        s.lab += [(0.0, 0.4, 0.0, cfg.get('start', "A WATCHER'S MOON-DOWN NOTES, IN TIME ORDER"), s.WARM, 1 - min(1.0, deal * 4)), (0.0, 0.7, 0.0, cfg.get('up', 'USED ONLY TO SORT THE SITES, THEN THROWN AWAY'), teal * 1.1, min(1.0, deal * 3) * (1 - 0.6 * drop)), (0.0, 0.06, 0.0, cfg.get('down', 'USED TO MEASURE THE FALL'), s.WARM, min(1.0, deal * 3)), (0.0, -0.72, 0.0, cfg.get('foot', 'HOW MUCH DARKER THE DARK SITES COME OUT'), s.BLUE * 1.4, min(1.0, res * 4))]
+        return P, C, S, 0.0, 0.0
+    def k_twosites(s, cfg, u, tau, t):
+        """Each arc is one watcher who observed from two places: a darker site on the left under many stars, a brighter one on the right under few. The arcs draw in ('link'), a bead rides each one, and the result appears ('res')."""
+        n, r, g, P, C, S = s.base(); teal = np.array([0.4, 1.0, 0.85], 'float32'); K = 22; m = 450; link = s.kv(cfg, 'link', u, [0, 1], [0.25, 0.6]); res = s.kv(cfg, 'res', u, [0, 1], [0.75, 0.82]); rs = np.random.RandomState(252); q0 = 0
+        for w, ns in enumerate((70, 12)):
+            xs = (-0.65 if w == 0 else 0.65) + rs.uniform(-0.36, 0.36, ns); ys = rs.uniform(0.3, 0.68, ns); mg = rs.uniform(0, 1, ns)
+            for i in range(ns):
+                b = slice(q0, q0 + 40); q0 += 40; rad = np.sqrt(r[b, 0]) * (0.008 + 0.014 * mg[i]); ph = r[b, 1] * 2 * math.pi; P[b, 0] = xs[i] + rad * np.cos(ph); P[b, 1] = ys[i] + rad * np.sin(ph); C[b] = s.WARM * ((0.4 + 1.2 * mg[i] ** 2) * (0.85 + 0.15 * math.sin(1.8 * t + i))); S[b] = 0.9
+        gl = slice(q0, q0 + 2500); q0 += 2500; P[gl, 0] = 0.65 + (r[gl, 0] - 0.5) * 0.8; P[gl, 1] = -0.42 - np.log(np.maximum(r[gl, 1], 1e-4)) * 0.1; C[gl] = s.CORAL * 0.45; S[gl] = 0.85
+        gr = slice(q0, q0 + 3000); q0 += 3000; x = -1.05 + 2.1 * r[gr, 0]; P[gr, 0] = x; P[gr, 1] = -0.42 + 0.1 * np.exp(-((x + 0.65) / 0.25) ** 2) + g[gr, 1] * 0.004; C[gr] = s.BLUE * 0.7; S[gr] = 0.85
+        for k in range(K):
+            xa = -0.65 + rs.uniform(-0.2, 0.2); xb = 0.65 + rs.uniform(-0.2, 0.2); hgt = 0.12 + 0.5 * (k + 0.5) / K; a = float(np.clip(link * K - k, 0, 1)); b = slice(q0, q0 + m - 70); q0 += m - 70; f = r[b, 0]
+            P[b, 0] = xa + (xb - xa) * f; P[b, 1] = -0.34 + hgt * 4 * f * (1 - f); C[b] = s.BLUE[None, :] * (0.75 * (f <= a))[:, None]; S[b] = 0.85
+            b = slice(q0, q0 + 70); q0 += 70; f0 = 0.5 + 0.5 * math.sin(0.55 * t + 1.7 * k); rad = np.sqrt(r[b, 0]) * 0.018; ph = r[b, 1] * 2 * math.pi; P[b, 0] = xa + (xb - xa) * f0 + rad * np.cos(ph); P[b, 1] = -0.34 + hgt * 4 * f0 * (1 - f0) + rad * np.sin(ph); C[b] = teal * (1.5 * float(a >= 1.0)); S[b] = 0.9
+        s.lab += [(-0.65, 0.77, 0.0, cfg.get('left', 'THEIR DARKER SITE'), s.WARM, 1.0), (0.65, 0.77, 0.0, cfg.get('right', 'THEIR BRIGHTER SITE'), s.WARM, 1.0), (0.0, -0.6, 0.0, cfg.get('foot', '1,358 WATCHERS, EACH AT TWO OR MORE SITES'), s.BLUE * 1.4, min(1.0, link * 4)), (0.0, -0.73, 0.0, cfg.get('res_text', 'SAME EYES: THE DARKER SITE READS 1.05 DARKER'), s.CORAL, res)]
+        return P, C, S, 0.0, 0.0
+    def k_bend(s, cfg, u, tau, t):
+        """The faintest star the eye can see against the brightness of the sky: the straight line the first test borrowed ('line'), the dark skies it was fitted for, and the full curve from the same paper ('curve'), which flattens under moonlit skies."""
+        n, r, g, P, C, S = s.base(); teal = np.array([0.4, 1.0, 0.85], 'float32'); line = s.kv(cfg, 'line', u, [0, 1], [0.1, 0.35]); curve = s.kv(cfg, 'curve', u, [0, 1], [0.6, 0.85])
+        def m0(mu): B = 10 ** (-0.4 * (mu - 12.58)); return -2.5 * np.log10((6.505e-4 * B ** 0.25 - 8.461e-4 * B ** 0.5) ** 2)
+        ref = m0(21.83); cur = lambda mu: 6.2 + m0(mu) - ref; lin = lambda mu: 6.2 + 0.426 * (mu - 21.83); X = lambda mu: -1.0 + 2.0 * (23.0 - mu) / 6.0; Y = lambda mg: -0.6 + 1.25 * (mg - 4.0) / 2.9
+        ax = slice(0, 2500); P[ax, 0] = -1.05 + 2.1 * r[ax, 0]; P[ax, 1] = -0.6 + g[ax, 1] * 0.003; C[ax] = s.BLUE * 0.6; S[ax] = 0.85
+        bd = slice(2500, 7000); P[bd, 0] = X(23.0) + (X(21.0) - X(23.0)) * r[bd, 0]; P[bd, 1] = -0.58 + 1.25 * r[bd, 1]; C[bd] = teal * 0.3; S[bd] = 0.85
+        mz = slice(7000, 11000); P[mz, 0] = X(20.0) + (X(17.0) - X(20.0)) * r[mz, 0]; P[mz, 1] = -0.58 + 1.25 * r[mz, 1]; C[mz] = s.WARM * (0.24 * min(1.0, line * 3)); S[mz] = 0.85
+        a = slice(11000, 18000); f = r[a, 0]; mu = 23.0 - 6.0 * f; P[a, 0] = X(mu); P[a, 1] = Y(lin(mu)) + g[a, 1] * 0.005; C[a] = s.CORAL[None, :] * (1.7 * (f <= line))[:, None]; S[a] = 0.9
+        b = slice(18000, n); f = r[b, 0]; mu = 23.0 - 6.0 * f; P[b, 0] = X(mu); P[b, 1] = Y(cur(mu)) + g[b, 1] * 0.005; C[b] = teal[None, :] * (1.4 * (f <= curve))[:, None]; S[b] = 0.9
+        s.lab += [(X(22.0), 0.74, 0.0, cfg.get('fit', 'DARK SKIES: THE LINE BELONGS HERE'), teal * 1.1, 1.0), (X(18.5), 0.74, 0.0, cfg.get('moonlit', 'MOONLIT SKIES'), s.WARM, min(1.0, line * 3)), (X(19.2), Y(lin(19.2)) - 0.15, 0.0, 'THE STRAIGHT LINE', s.CORAL, float(np.clip(line * 6 - 5, 0, 1))), (0.66, Y(cur(18.0)) + 0.2, 0.0, 'THE CURVE IN THE PAPER', teal * 1.1, float(np.clip(curve * 6 - 5, 0, 1))),
+                  (-0.86, -0.72, 0.0, 'DARKER SKY', s.BLUE * 1.4, 1.0), (0.84, -0.72, 0.0, 'BRIGHTER SKY', s.BLUE * 1.4, 1.0), (-0.62, -0.46, 0.0, 'HIGHER: FAINTER STARS IN REACH', s.BLUE * 1.4, 1.0), (0.52, 0.42, 0.0, cfg.get('note', 'THE LINE OVERSTATES THE LOSS'), s.CORAL, s.kv(cfg, 'nshow', u, [0, 1], [0.88, 0.93]))]
+        return P, C, S, 0.0, 0.0
+    def k_beams(s, cfg, u, tau, t):
+        """Two Moons, a dim crescent and a bright one, each pointing a beam at the dark-sky brightness it implies on a scale, with its range. 'law' goes from the straight line (two answers) to the curve (one answer)."""
+        n, r, g, P, C, S = s.base(); teal = np.array([0.4, 1.0, 0.85], 'float32'); law = s.kv(cfg, 'law', u, [0, 1], [0.45, 0.6]); A0 = cfg.get('line', [[21.10, 21.00, 21.20], [20.90, 20.80, 21.00]]); A1 = cfg.get('curve', [[21.25, 21.20, 21.35], [21.35, 21.25, 21.48]])
+        X = lambda v: -0.9 + 1.8 * (v - 20.6) / 1.0; ys = -0.42; sc = slice(0, 3000); P[sc, 0] = -0.98 + 1.96 * r[sc, 0]; P[sc, 1] = ys + g[sc, 1] * 0.003; C[sc] = s.BLUE * 0.7; S[sc] = 0.85
+        for k in range(6): s.lab.append((X(20.6 + 0.2 * k), ys - 0.1, 0.0, '%.1f' % (20.6 + 0.2 * k), s.BLUE * 1.4, 1.0))
+        col = s.CORAL * 1.6 * (1 - law) + teal * 1.3 * law; q0 = 3000
+        for j in range(2):
+            mx = -0.5 + 1.0 * j; v, lo, hi = [A0[j][i] + (A1[j][i] - A0[j][i]) * law for i in range(3)]; d = slice(q0, q0 + 2600); q0 += 2600; rad = np.sqrt(r[d, 0]) * 0.12; ph = r[d, 1] * 2 * math.pi; lx = rad * np.cos(ph); ly = rad * np.sin(ph)
+            on = lx > (1 - 2 * (0.18, 0.85)[j]) * np.sqrt(np.maximum(0.12 ** 2 - ly ** 2, 0)); P[d, 0] = mx + lx; P[d, 1] = 0.5 + ly; C[d] = np.where(on[:, None], s.WARM[None, :] * 1.7, s.BLUE[None, :] * 0.25) * (0.7 + 0.3 * r[d, 2])[:, None]; S[d] = 0.9
+            b = slice(q0, q0 + 3500); q0 += 3500; f = r[b, 0]; P[b, 0] = mx + (X(v) - mx) * f + g[b, 0] * 0.012 * f; P[b, 1] = 0.36 + (ys + 0.04 - 0.36) * f; C[b] = (s.BLUE * 0.8 if j == 0 else s.WARM * 0.7)[None, :] * ((0.3 + 0.7 * r[b, 2]) * (0.55 + 0.75 * np.sin(9 * f - 2.5 * t) ** 2))[:, None]; S[b] = 0.85
+            b = slice(q0, q0 + 2000); q0 += 2000; P[b, 0] = X(lo) + (X(hi) - X(lo)) * r[b, 0]; P[b, 1] = ys + 0.04 + 0.05 * j + (r[b, 1] - 0.5) * 0.03; C[b] = col[None, :] * (0.5 + 0.5 * r[b, 2])[:, None]; S[b] = 0.9
+            b = slice(q0, q0 + 700); q0 += 700; rad = np.sqrt(r[b, 0]) * 0.03; ph = r[b, 1] * 2 * math.pi; P[b, 0] = X(v) + rad * np.cos(ph); P[b, 1] = ys + 0.04 + 0.05 * j + rad * np.sin(ph); C[b] = s.WARM * 1.7; S[b] = 0.9
+            s.lab += [(X(v) + (-0.08 if j == 0 else 0.08) * law, ys + 0.2, 0.0, '%.2f' % v, col / float(np.max(col)) * 1.1, 1.0), (mx + (-0.36 if j == 0 else 0.36), 0.5, 0.0, cfg.get('names', ['A DIM MOON', 'A BRIGHT MOON'])[j], s.WARM, 1.0)]
+        s.lab += [(0.0, 0.76, 0.0, cfg.get('t0', 'STRAIGHT LINE: TWO ANSWERS, 0.20 APART'), s.CORAL, 1 - law), (0.0, 0.76, 0.0, cfg.get('t1', 'CURVE: ONE ANSWER, WITHIN 0.10'), teal * 1.1, law), (0.0, -0.66, 0.0, cfg.get('foot', 'HOW DARK THE SAME SKY COMES OUT (A BIGGER NUMBER IS DARKER)'), s.BLUE * 1.4, 1.0)]
+        return P, C, S, 0.0, 0.0
+    def k_ladder(s, cfg, u, tau, t):
+        """Five groups of sites from the darkest to the brightest on a satellite-based map (ticks) and the Moon method's reading for each (dots); the coral bars are the gaps. 'law' moves the dots from the straight-line readings to the curve's. Three suspects are then named ('s1', 's2', 's3')."""
+        n, r, g, P, C, S = s.base(); teal = np.array([0.4, 1.0, 0.85], 'float32'); atlas = cfg.get('atlas', [21.89, 21.60, 21.25, 20.58, 19.44]); a0 = cfg.get('line', [21.00, 21.30, 21.30, 20.75, 20.45]); a1 = cfg.get('curve', [21.45, 21.70, 21.65, 21.15, 20.95])
+        show = s.kv(cfg, 'show', u, [0, 1], [0.02, 0.12]); law = s.kv(cfg, 'law', u, [0, 1], [0.2, 0.35]); move = s.kv(cfg, 'move', u, [0, 0], [0.8, 0.9]); atlas = list(atlas); atlas[4] = atlas[4] + (cfg.get('moved', 20.68) - atlas[4]) * move; Y = lambda v: -0.6 + 1.25 * (v - 19.2) / 2.9; m = 4200
+        for i in range(5):
+            x = -0.8 + 0.4 * i; v = a0[i] + (a1[i] - a0[i]) * law; a = float(np.clip(show * 5 - i * 0.8, 0, 1)); tk = slice(m * i, m * i + 1300); P[tk, 0] = x + (r[tk, 0] - 0.5) * 0.26; P[tk, 1] = Y(atlas[i]) + g[tk, 1] * 0.004; C[tk] = s.BLUE * (1.6 * a); S[tk] = 0.9
+            d = slice(m * i + 1300, m * i + 2300); rad = np.sqrt(r[d, 0]) * 0.036; ph = r[d, 1] * 2 * math.pi; P[d, 0] = x + rad * np.cos(ph); P[d, 1] = Y(v) + rad * np.sin(ph); C[d] = teal * (1.5 * a); S[d] = 0.9
+            b = slice(m * i + 2300, m * (i + 1)); P[b, 0] = x + (r[b, 0] - 0.5) * 0.028; P[b, 1] = Y(atlas[i]) + (Y(v) - Y(atlas[i])) * r[b, 1]; C[b] = s.CORAL[None, :] * (1.2 * a * (0.4 + 0.6 * r[b, 2]) * (1 + (1.6 * s.kv(cfg, 'hl', u, [0, 0], [0.2, 0.3]) * (0.5 + 0.5 * math.sin(6 * tau)) if i == 4 else 0.0)))[:, None]; S[b] = 0.85
+            if i in (0, 4): s.lab.append((x + (-0.29 if i == 0 else 0.3), (Y(v) + Y(atlas[i])) / 2, 0.0, '%.1f APART' % abs(v - atlas[i]), s.CORAL, a * (1 - move if i == 4 else 1.0)))
+        s.lab += [(-0.8, 0.77, 0.0, 'DARKEST SITES', s.WARM, 1.0), (0.8, 0.77, 0.0, 'BRIGHTEST SITES', s.WARM, 1.0), (0.0, 0.77, 0.0, 'HIGHER IS A DARKER SKY', s.BLUE * 1.4, 1.0), (0.55, -0.62, 0.0, cfg.get('moved_text', 'DARKEST SPOT WITHIN 17 KM: 0.3 APART'), teal * 1.1, float(np.clip(move * 4 - 3, 0, 1))), (-0.5, -0.74, 0.0, 'TICKS: THE SATELLITE MAP', s.BLUE * 1.5, 1.0), (0.45, -0.74, 0.0, 'DOTS: THE MOON METHOD', teal * 1.1, 1.0)]
+        for k, key in enumerate(('s1', 's2', 's3')): s.lab.append((-0.38, -0.22 - 0.12 * k, 0.0, cfg.get('suspects', ['HAZE?  NO', 'YEARS GONE BY?  NO', 'STOOD SOMEWHERE DARKER?  HOW FAR?'])[k], s.CORAL if k < 2 else s.WARM, s.kv(cfg, key, u, [0, 1], [0.6 + 0.1 * k, 0.65 + 0.1 * k])))
+        return P, C, S, 0.0, 0.0
+    def k_meter(s, cfg, u, tau, t):
+        """What would settle it: a watcher's eye and a sky meter side by side under the same stars, each looking up ('show')."""
+        n, r, g, P, C, S = s.base(); teal = np.array([0.4, 1.0, 0.85], 'float32'); show = s.kv(cfg, 'show', u, [0, 1], [0.35, 0.5]); rs = np.random.RandomState(352); ns = 90; q0 = 0; xs = rs.uniform(-1.0, 1.0, ns); ys = rs.uniform(0.25, 0.75, ns); mg = rs.uniform(0, 1, ns)
+        for i in range(ns):
+            b = slice(q0, q0 + 45); q0 += 45; rad = np.sqrt(r[b, 0]) * (0.008 + 0.014 * mg[i]); ph = r[b, 1] * 2 * math.pi; P[b, 0] = xs[i] + rad * np.cos(ph); P[b, 1] = ys[i] + rad * np.sin(ph); C[b] = s.WARM * ((0.4 + 1.2 * mg[i] ** 2) * (0.85 + 0.15 * math.sin(1.8 * t + i))); S[b] = 0.9
+        e = slice(q0, q0 + 3000); q0 += 3000; th = (r[e, 0] - 0.5) * 2; up = r[e, 2] < 0.5; P[e, 0] = -0.4 + 0.2 * th; P[e, 1] = -0.3 + np.where(up, 1, -1) * 0.09 * (1 - th ** 2) + g[e, 1] * 0.004; C[e] = s.WARM * 1.3; S[e] = 0.9
+        p = slice(q0, q0 + 1500); q0 += 1500; rad = np.sqrt(r[p, 0]) * 0.055; ph = r[p, 1] * 2 * math.pi; gaze = math.sin(0.55 * t); P[p, 0] = -0.4 + 0.045 * gaze + rad * np.cos(ph); P[p, 1] = -0.3 + rad * np.sin(ph); C[p] = teal * 1.4; S[p] = 0.9
+        bx = slice(q0, q0 + 4000); q0 += 4000; side = (r[bx, 0] * 4).astype(int) % 4; f = r[bx, 1]; w, hh = 0.17, 0.11; P[bx, 0] = 0.4 + np.where(side == 0, -w, np.where(side == 1, w, -w + 2 * w * f)); P[bx, 1] = -0.3 + np.where(side == 2, -hh, np.where(side == 3, hh, -hh + 2 * hh * f)); C[bx] = teal * (1.3 * show); S[bx] = 0.9
+        ln = slice(q0, q0 + 1200); q0 += 1200; ph = r[ln, 1] * 2 * math.pi; P[ln, 0] = 0.4 + 0.05 * np.cos(ph); P[ln, 1] = -0.16 + 0.03 * np.sin(ph); C[ln] = s.WARM * (1.5 * show); S[ln] = 0.9
+        for j, x0 in enumerate((-0.4, 0.4)):
+            c = slice(q0, q0 + 3500); q0 += 3500; f = r[c, 0]; P[c, 0] = x0 + (r[c, 1] - 0.5) * 0.7 * f + (0.3 * gaze * f if j == 0 else 0.0); P[c, 1] = -0.16 + 0.85 * f; C[c] = (s.WARM if j == 0 else teal)[None, :] * (0.16 * (1 - f) * (1.0 if j == 0 else show))[:, None]; S[c] = 0.85
+        s.lab += [(-0.4, -0.52, 0.0, 'A WATCHER', s.WARM, 1.0), (0.4, -0.52, 0.0, 'A SKY METER', teal * 1.1, show), (0.4, -0.32, 0.0, cfg.get('read', '21.4'), teal * 1.1, show), (0.0, -0.72, 0.0, cfg.get('foot', 'THE SAME SKY, THE SAME NIGHT'), s.BLUE * 1.4, show)]
+        return P, C, S, 0.0, 0.0
     def k_twin(s, cfg, u, tau, t):
         """Two columns growing side by side from the same floor over the same years ('grow'): the median paper in pages and the mean abstract in words, each drawn against its own 2019 height, so the two rises can be compared."""
         n, r, g, P, C, S = s.base(); grow = s.kv(cfg, 'grow', u, [0, 1], [0.1, 0.65]); cols = ((-0.5, 11, 18, 'THE PAPER', '%d PAGES', s.CORAL * 2.0), (0.5, 144, 180, 'ITS ABSTRACT', '%d WORDS', np.array([0.4, 1.0, 0.85], 'float32') * 1.5)); m = (n - 2000) // 2; base = -0.62

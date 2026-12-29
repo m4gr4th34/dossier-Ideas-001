@@ -1,367 +1,479 @@
 [
  {
   "id": "s1",
-  "label": "WHY IT MATTERS",
+  "label": "WHY CARE",
   "parts": [
    [
-    "Can you measure light pollution with nothing but your eyes?",
-    1
-   ],
-   [
-    "Meteor watchers have written down the faintest star they could see, at every watch, for decades. But eyes differ, and nobody calibrated them.",
-    2
-   ]
-  ],
-  "screen": [
-   {
-    "t": "title",
-    "text": "Can you measure light pollution with nothing but your eyes?",
-    "st": 1,
-    "size": 70
-   },
-   {
-    "t": "gap",
-    "h": 10
-   },
-   {
-    "t": "para",
-    "text": "Meteor watchers have noted the faintest star they could see, at every watch, for decades. But eyes differ.",
-    "st": 2,
-    "col": "soft",
-    "size": 46,
-    "font": "body"
-   }
-  ],
-  "icons": [
-   "moon",
-   "eye",
-   "chart"
-  ],
-  "icon": "moon",
-  "look": "particles",
-  "viz": {
-   "kind": "moon",
-   "c": [
-    1420,
-    500
-   ],
-   "R": 310,
-   "phase": [
-    128,
-    118
-   ],
-   "fade": false
-  },
-  "theme": "violet"
- },
- {
-  "id": "s2",
-  "label": "GUESS FIRST",
-  "parts": [
-   [
-    "Here is the trick. The Moon is a lamp of known brightness. Its light can be computed for any place and hour.",
+    "The night sky is getting brighter. One study of stargazers' reports, published in twenty twenty-three, put it at nearly ten percent a year. But how dark was it thirty years ago? At most places, nobody measured it.",
     0
    ],
    [
-    "So guess: does the faintest star a watcher can see fall in step with the Moon?",
+    "But meteor watchers kept notes. Several times a night, they counted the stars inside a triangle of sky, and wrote down the faintest one they could see. A hundred and eighty thousand of those notes are public, from nineteen eighty-four to two thousand and eleven.",
     1
    ]
   ],
   "screen": [
    {
     "t": "title",
-    "text": "The trick: the Moon",
+    "text": "Can the Moon measure the night sky?",
     "st": 0,
-    "size": 70
-   },
-   {
-    "t": "para",
-    "text": "A lamp of known brightness, computable for any place and hour.",
-    "st": 0,
-    "col": "white",
-    "size": 50,
-    "font": "serif"
-   },
-   {
-    "t": "rule",
-    "st": 1
-   },
-   {
-    "t": "tag",
-    "text": "GUESS FIRST",
-    "st": 1,
-    "col": "coral"
-   },
-   {
-    "t": "para",
-    "text": "Does the faintest star a watcher can see fall in step with the Moon?",
-    "st": 1,
-    "col": "coral",
-    "size": 50,
-    "font": "serif"
-   }
-  ],
-  "icon": "eye",
-  "viz": {
-   "kind": "moon",
-   "c": [
-    1420,
-    450
-   ],
-   "R": 290,
-   "phase": [
-    150,
-    4
-   ],
-   "at": [
-    0.3,
-    0.95
-   ],
-   "fade": false,
-   "hud": true
-  }
- },
- {
-  "id": "s3",
-  "label": "THE RUN",
-  "parts": [
-   [
-    "Five predictions written first. A hundred and fifty thousand watch periods, from five thousand observers.",
-    0
-   ]
-  ],
-  "screen": [
-   {
-    "t": "title",
-    "text": "The run",
-    "st": 0,
-    "size": 70
-   },
-   {
-    "t": "tag",
-    "text": "5 PREDICTIONS WRITTEN FIRST",
-    "st": 0,
-    "col": "teal"
-   },
-   {
-    "t": "gap",
-    "h": 10
-   },
-   {
-    "t": "big",
-    "text": "150,789",
-    "cap": [
-     "WATCH PERIODS,",
-     "5,140 OBSERVERS"
-    ],
-    "st": 0,
-    "col": "white",
-    "size": 160
-   }
-  ],
-  "icon": "people",
-  "viz": {
-   "kind": "globe",
-   "c": [
-    1500,
-    800
-   ],
-   "R": 430,
-   "obs": [
-    0,
-    1
-   ],
-   "at": [
-    0.08,
-    0.8
-   ],
-   "enter": "swirl"
-  }
- },
- {
-  "id": "s4",
-  "label": "THE RESULT",
-  "parts": [
-   [
-    "Yes. All five held.",
-    0
-   ],
-   [
-    "With a bright Moon up, watchers lost about seven tenths of a magnitude. And the loss grew step by step as the Moon filled, by the amount vision research predicts.",
-    1
-   ]
-  ],
-  "screen": [
-   {
-    "t": "title",
-    "text": "Yes. All five held.",
-    "st": 0,
-    "size": 70
-   },
-   {
-    "t": "dots",
-    "met": 5,
-    "of": 5,
-    "text": "5 OF 5 PREDICTIONS MET",
-    "st": 0
-   },
-   {
-    "t": "big",
-    "text": "\u22120.68",
-    "cap": [
-     "MAGNITUDES LOST",
-     "UNDER A BRIGHT MOON"
-    ],
-    "st": 1,
-    "col": "coral",
-    "size": 180
-   },
-   {
-    "t": "para",
-    "text": "The loss grew step by step as the Moon filled, as vision research predicts.",
-    "st": 1,
-    "col": "soft",
-    "size": 44,
-    "font": "body"
-   }
-  ],
-  "icon": "hit",
-  "viz": {
-   "kind": "moon",
-   "c": [
-    1655,
-    790
-   ],
-   "R": 210,
-   "phase": [
-    150,
-    4
-   ],
-   "at": [
-    0.12,
-    0.78
-   ],
-   "hud": true,
-   "hud_xy": [
-    1225,
-    770
-   ]
-  }
- },
- {
-  "id": "s5",
-  "label": "THE HARDER TEST",
-  "parts": [
-   [
-    "Then came the harder test: turning that into the brightness of each site's moonless sky, and comparing with a satellite-based atlas. One prediction of three held. The two agree in the middle, and part ways at the darkest and the brightest sites.",
-    0
-   ],
-   [
-    "No instrument has been compared, and no person has checked it.",
-    1
-   ]
-  ],
-  "screen": [
-   {
-    "t": "title",
-    "text": "The harder test",
-    "st": 0,
-    "size": 70
-   },
-   {
-    "t": "para",
-    "text": "Each site\u2019s moonless sky, compared with a satellite-based atlas:",
-    "st": 0,
-    "col": "soft",
-    "size": 44,
-    "font": "body"
-   },
-   {
-    "t": "dots",
-    "met": 1,
-    "of": 3,
-    "text": "1 OF 3 PREDICTIONS MET",
-    "st": 0
-   },
-   {
-    "t": "para",
-    "text": "Agreement in the middle. About 1 magnitude apart at the darkest and brightest sites.",
-    "st": 0,
-    "col": "soft",
-    "size": 44,
-    "font": "body"
-   },
-   {
-    "t": "para",
-    "text": "No instrument compared. No person has checked it.",
-    "st": 1,
-    "col": "coral",
-    "size": 48,
-    "font": "serif"
-   }
-  ],
-  "icon": "satellite",
-  "viz": {
-   "kind": "globe",
-   "c": [
-    1440,
-    690
-   ],
-   "R": 300,
-   "sat": true,
-   "enter": "rain"
-  }
- },
- {
-  "id": "s6",
-  "label": "YOUR CALL",
-  "parts": [
-   [
-    "Still, the Moon half works: old notebooks, read as measurements.",
-    0
-   ],
-   [
-    "Would you trust five thousand pairs of eyes over a satellite?",
-    1
-   ]
-  ],
-  "screen": [
-   {
-    "t": "title",
-    "text": "Old notebooks, read as measurements",
-    "st": 0,
-    "size": 70
-   },
-   {
-    "t": "gap",
-    "h": 40
+    "size": 66
    },
    {
     "t": "bar",
-    "text": "Would you trust five thousand pairs of eyes over a satellite?",
+    "text": "180,000 stargazers' notes. 1984 to 2011.",
     "st": 1,
     "col": "teal",
+    "size": 42
+   }
+  ],
+  "viz": {
+   "kind": "nightlog",
+   "c": [
+    1400,
+    540
+   ],
+   "R": 340,
+   "tri_at": [
+    0.589,
+    0.626
+   ],
+   "count_at": [
+    0.626,
+    0.686
+   ],
+   "note_at": [
+    0.691,
+    0.734
+   ],
+   "log_at": [
+    0.837,
+    0.966
+   ],
+   "glow": [
+    0,
+    1
+   ],
+   "glow_at": [
+    0.083,
+    0.28
+   ],
+   "unglow_at": [
+    0.303,
+    0.397
+   ]
+  },
+  "look": "particles",
+  "theme": "teal",
+  "series": "IDEA LOG  ·  IDEA 52",
+  "thumb_at": 0.97
+ },
+ {
+  "id": "s2",
+  "label": "THE PROBLEM",
+  "parts": [
+   [
+    "The trouble is that eyes differ. One watcher's six point five is another's five point seven, and nobody ever calibrated them. So the notes were never used as measurements.",
+    0
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Eyes differ. Nobody calibrated them.",
+    "st": 0,
+    "size": 62,
+    "reveal": "words"
+   }
+  ],
+  "viz": {
+   "c": [
+    960,
+    600
+   ],
+   "R": 400,
+   "kind": "eyes",
+   "cut_at": [
+    0.185,
+    0.515
+   ]
+  },
+  "layout": "hero"
+ },
+ {
+  "id": "s3",
+  "label": "THE TRICK",
+  "parts": [
+   [
+    "Here is the idea. The Moon is a lamp of known brightness. Its light can be worked out for any place and any hour.",
+    0
+   ],
+   [
+    "Under a dark sky, moonrise wipes out a lot of faint stars. Under a bright sky it wipes out few: that sky was bright already. So the size of the loss tells you how dark the sky was to begin with, and the watcher's own eyesight cancels out.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "A lamp of known brightness: the Moon",
+    "st": 0,
+    "size": 62,
+    "reveal": "words"
+   }
+  ],
+  "viz": {
+   "c": [
+    960,
+    600
+   ],
+   "R": 400,
+   "kind": "lamp",
+   "moon_at": [
+    0.393,
+    0.671
+   ],
+   "verdict_at": [
+    0.671,
+    0.746
+   ],
+   "peek_at": [
+    0.064,
+    0.171
+   ]
+  },
+  "layout": "hero"
+ },
+ {
+  "id": "s4",
+  "label": "THE FIRST TEST",
+  "parts": [
+   [
+    "Ten days ago, the first test. With the Moon up, watchers lost more stars the fuller it was, step by step: from a seventh of a magnitude under a thin crescent to more than three quarters near full.",
+    0
+   ],
+   [
+    "And dark sites came out about one and a quarter magnitudes darker than bright ones. Five guesses written first. Five held.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "The fuller the Moon, the more stars lost",
+    "st": 0,
+    "size": 62,
+    "reveal": "words"
+   }
+  ],
+  "viz": {
+   "c": [
+    960,
+    600
+   ],
+   "R": 400,
+   "kind": "steps",
+   "grow_at": [
+    0.141,
+    0.58
+   ],
+   "n1_at": [
+    0.608,
+    0.728
+   ],
+   "n2_at": [
+    0.862,
+    0.954
+   ]
+  },
+  "layout": "hero"
+ },
+ {
+  "id": "s5",
+  "label": "TRY TO SINK IT, 1",
+  "parts": [
+   [
+    "This hour went on trying to sink it. First worry: the sites were sorted into dark and bright using the very notes that were then measured. That can flatter a result.",
+    0
+   ],
+   [
+    "So every other note was used only for sorting, and then thrown away. The gap held: one point one five, where it had been one point two five.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Was the sorting flattering it? No.",
+    "st": 0,
+    "size": 62,
+    "reveal": "words"
+   }
+  ],
+  "viz": {
+   "c": [
+    960,
+    600
+   ],
+   "R": 400,
+   "kind": "shuffle",
+   "deal_at": [
+    0.51,
+    0.657
+   ],
+   "drop_at": [
+    0.657,
+    0.735
+   ],
+   "res_at": [
+    0.735,
+    0.947
+   ]
+  },
+  "layout": "hero"
+ },
+ {
+  "id": "s6",
+  "label": "TRY TO SINK IT, 2",
+  "parts": [
+   [
+    "Second worry: maybe it is the eyes, and not the sky. So take one person at two places. More than thirteen hundred watchers observed from at least two sites.",
+    0
+   ],
+   [
+    "Same eyes. And their darker site still came out about one magnitude darker.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Eyes, not sky? One person, two sites.",
+    "st": 0,
+    "size": 62,
+    "reveal": "words"
+   }
+  ],
+  "viz": {
+   "c": [
+    960,
+    600
+   ],
+   "R": 400,
+   "kind": "twosites",
+   "link_at": [
+    0.225,
+    0.615
+   ],
+   "res_at": [
+    0.647,
+    0.722
+   ]
+  },
+  "layout": "hero"
+ },
+ {
+  "id": "s7",
+  "label": "A MISTAKE, FOUND",
+  "parts": [
+   [
+    "Then, a mistake in the first test. It borrowed a straight line from vision research: how much fainter the eye can reach as the sky gets darker.",
+    0
+   ],
+   [
+    "This time I read the paper itself. Its author gives that line only for skies darker than a moonlit one. Under moonlight, the real relation is a curve, and it flattens. So the straight line overstates what moonlight takes away.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "The borrowed line was the wrong shape",
+    "st": 0,
+    "size": 62,
+    "reveal": "words"
+   }
+  ],
+  "viz": {
+   "c": [
+    960,
+    600
+   ],
+   "R": 400,
+   "kind": "bend",
+   "line_at": [
+    0.093,
+    0.332
+   ],
+   "curve_at": [
+    0.645,
+    0.822
+   ],
+   "nshow_at": [
+    0.853,
+    0.896
+   ]
+  },
+  "layout": "hero"
+ },
+ {
+  "id": "s8",
+  "label": "THE REPAIR",
+  "parts": [
+   [
+    "The curve fixed something. With the straight line, a dim Moon and a bright Moon gave two different answers for the same sky.",
+    0
+   ],
+   [
+    "With the curve, they agree, to within a tenth of a magnitude. The lamp is consistent with itself.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Now the lamp agrees with itself",
+    "st": 0,
+    "size": 62,
+    "reveal": "words"
+   }
+  ],
+  "viz": {
+   "c": [
+    960,
+    600
+   ],
+   "R": 400,
+   "kind": "beams",
+   "law_at": [
+    0.515,
+    0.734
+   ]
+  },
+  "layout": "hero"
+ },
+ {
+  "id": "s9",
+  "label": "THE CATCH",
+  "parts": [
+   [
+    "Now the catch. Against a satellite-based map of sky brightness, the curve halves the gap at the darkest sites. But where the map says the sky is brightest, the watchers' skies read one and a half magnitudes darker than the map.",
+    0
+   ],
+   [
+    "Haze does not explain it. Neither do the years: those skies showed no sign of getting brighter. So I asked how far the watchers would have had to stand from the spot on record for the map to agree. The answer: at the darkest place within about twenty kilometres. A meteor watcher might well drive that far. But nothing shows that they did.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Dark end: closer. Bright end: worse.",
+    "st": 0,
+    "size": 62,
+    "reveal": "words"
+   }
+  ],
+  "viz": {
+   "c": [
+    960,
+    600
+   ],
+   "R": 400,
+   "kind": "ladder",
+   "move": [
+    0,
+    1
+   ],
+   "law_at": [
+    0.123,
+    0.189
+   ],
+   "s1_at": [
+    0.404,
+    0.429
+   ],
+   "s2_at": [
+    0.451,
+    0.493
+   ],
+   "s3_at": [
+    0.569,
+    0.608
+   ],
+   "move_at": [
+    0.735,
+    0.85
+   ],
+   "hl": [
+    0,
+    1
+   ],
+   "hl_at": [
+    0.189,
+    0.267
+   ]
+  },
+  "layout": "hero"
+ },
+ {
+  "id": "s10",
+  "label": "WHERE IT STANDS",
+  "parts": [
+   [
+    "So where does it stand? Eleven of my twenty guesses held. Three of the misses came in the last test, and they went the idea's way. The Moon half works, and it survived two attempts to break it.",
+    0
+   ],
+   [
+    "The absolute scale is not settled. One thing can settle it: a sky meter, standing next to a watcher, on the same night. Old notebooks, read as measurements. Almost.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "The Moon half works. The scale is not settled.",
+    "st": 0,
     "size": 60
    },
    {
-    "t": "gap",
-    "h": 30
+    "t": "bar",
+    "text": "Survived two attempts to break it.",
+    "st": 0,
+    "col": "teal",
+    "size": 42
+   },
+   {
+    "t": "bar",
+    "text": "11 of 20 guesses held.",
+    "st": 0,
+    "col": "white",
+    "size": 42
+   },
+   {
+    "t": "bar",
+    "text": "Next: a sky meter beside a watcher.",
+    "st": 1,
+    "col": "coral",
+    "size": 42
    },
    {
     "t": "src",
-    "text": "IDEA 52 OF 73, FROM A 72-HOUR IDEA SPRINT",
+    "text": "IDEA 52  ·  184,580 STAR COUNTS BY METEOR WATCHERS, 1984 TO 2011  ·  ONE RUN OF EACH TEST",
     "st": 0
    }
   ],
-  "icon": "ledger",
   "viz": {
-   "kind": "globe",
+   "kind": "meter",
    "c": [
-    1410,
-    520
+    1400,
+    560
    ],
-   "R": 320,
-   "sat": true
+   "R": 340,
+   "show_at": [
+    0.672,
+    0.732
+   ]
   }
  }
 ]
