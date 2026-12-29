@@ -575,7 +575,7 @@ class Logo5:
         s.nx, s.ny, s.nt = pen if pen else (s.ox, s.oy, s.ot); n = len(s.ox)   # the nib's own path, which may go back over a line
         if spell and pen is not None:                                   # the hand of an old book: the letters are drawn again along the pen's own path, heavy where the pen comes down and fine where it rises or runs sideways, never quite even, with ink pooled where the pen was set down and lifted
             hpx, hpy = pen[0], pen[1]; rg0 = np.random.default_rng(21); dxp, dyp = np.gradient(ndi.gaussian_filter1d(hpx, 4)), np.gradient(ndi.gaussian_filter1d(hpy, 4)); down = np.clip(dyp / (np.hypot(dxp, dyp) + 1e-6), 0, 1)
-            hw0 = ndi.distance_transform_edt(a)[hpy.astype(int), hpx.astype(int)]; wob = ndi.gaussian_filter1d(rg0.standard_normal(len(hpx)), 30); rad_ = ndi.gaussian_filter1d((0.35 * hw0 + 0.65 * float(np.median(hw0))) * (0.30 + 0.74 * down ** 1.3), 7) * (1 + 0.14 * wob / np.abs(wob).max())
+            hw0 = ndi.distance_transform_edt(a)[hpy.astype(int), hpx.astype(int)]; wob = ndi.gaussian_filter1d(rg0.standard_normal(len(hpx)), 30); rad_ = ndi.gaussian_filter1d((0.35 * hw0 + 0.65 * float(np.median(hw0))) * (0.44 + 1.0 * down ** 1.2), 7) * (1 + 0.32 * wob / np.abs(wob).max())
             nw = Image.new('L', (s.W2, s.H2), 0); dd = ImageDraw.Draw(nw); hop = [0] + [i_ for i_ in range(1, len(hpx)) if abs(hpx[i_] - hpx[i_ - 1]) > 1.5 or abs(hpy[i_] - hpy[i_ - 1]) > 1.5] + [len(hpx) - 1]
             for x_, y_, r_ in zip(hpx[::2], hpy[::2], rad_[::2]): dd.ellipse([x_ - r_, y_ - r_, x_ + r_, y_ + r_], fill=255)
             for i_ in hop + [h_ - 1 for h_ in hop[1:-1]]: r_ = float(np.median(hw0)) * rg0.uniform(0.8, 1.05); dd.ellipse([hpx[i_] - r_, hpy[i_] - r_ * 0.9, hpx[i_] + r_, hpy[i_] + r_ * 0.9], fill=255)
@@ -610,8 +610,12 @@ class Logo5:
                 e_ = n - 1; b_ = max(0, e_ - 18); volute(float(s.ox[e_]), float(s.oy[e_]), math.atan2(s.oy[e_] - s.oy[b_], s.ox[e_] - s.ox[b_]), -1, Hd * 0.085, 7.0)
                 volute(float(s.ox[0]), float(s.oy[0]), math.atan2(s.oy[0] - s.oy[18], s.ox[0] - s.ox[18]), 1, Hd * 0.06, 6.0)
             taum = tau[idx[iy, ix]] + dist2.astype('float32') * (0.0007 if baroque else 0.0010); H_, W_ = a.shape                                  # the clock runs on a little with distance from the line, so twigs grow outward
-            f1 = ndi.gaussian_filter(rng.standard_normal((2, H_, W_)), (0, 16, 16)); f1 = f1 / np.abs(f1).max() * 5.0; f2 = ndi.gaussian_filter(rng.standard_normal((2, H_, W_)), (0, 5, 5)); f2 = f2 / np.abs(f2).max() * 1.6; s.disp = (f1 + f2).astype('float32')
-            Y, X = np.mgrid[0:H_, 0:W_].astype('float32'); co = [Y + s.disp[0], X + s.disp[1]]; s.wordf = ndi.map_coordinates(np.array(m_, 'float32'), co, order=1); s.tau = ndi.map_coordinates(taum, co, order=1)
+            f1 = ndi.gaussian_filter(rng.standard_normal((2, H_, W_)), (0, 16, 16)); f1 = f1 / np.abs(f1).max() * (10.0 if spell else 5.0); f2 = ndi.gaussian_filter(rng.standard_normal((2, H_, W_)), (0, 5, 5)); f2 = f2 / np.abs(f2).max() * (3.0 if spell else 1.6); s.disp = (f1 + f2).astype('float32')
+            Y, X = np.mgrid[0:H_, 0:W_].astype('float32')
+            if spell:                                                   # no two letters the same size: each letter is a little taller or shorter than its neighbours, sits a little above or below the line, and leans a little more or less, as in a word written by hand. The S is left as it is, for the raven
+                fxw = (X[0] - pad) / Wd; cen = np.array([0.14, 0.35, 0.47, 0.62, 0.74, 0.84, 0.94]); itp = lambda v: ndi.gaussian_filter1d(np.interp(fxw, cen, np.array(v, 'float32')), 0.03 * Wd); yb = pad + 0.77 * Hd
+                sc_, bs_, sh_ = itp([1.0, 1.2, 0.84, 1.22, 0.8, 1.1, 0.84]), itp([0, -10, 12, -8, 14, -6, 16]) * Hd / 638.0, itp([0, 0.07, -0.05, 0.08, -0.06, 0.05, -0.07]); s.disp[0] += (Y - yb) * (1 / sc_[None, :] - 1) - bs_[None, :]; s.disp[1] += -sh_[None, :] * (Y - yb)
+            co = [Y + s.disp[0], X + s.disp[1]]; s.wordf = ndi.map_coordinates(np.array(m_, 'float32'), co, order=1); s.tau = ndi.map_coordinates(taum, co, order=1)
             ring = Image.new('L', (W_, H_), 0); dr = ImageDraw.Draw(ring)
             for x0, y0, rk in knots: dr.ellipse([x0 - rk * 0.42, y0 - rk * 0.36, x0 + rk * 0.42, y0 + rk * 0.36], outline=255, width=2); dr.arc([x0 - rk * 0.82, y0 - rk * 0.72, x0 + rk * 0.82, y0 + rk * 0.72], 200, 340, fill=170, width=2)
             din3 = ndi.distance_transform_edt(s.wordf > 128); sh = 0.70 + 0.30 * np.clip(din3 / 5.0, 0, 1); gr = ndi.gaussian_filter(rng.standard_normal((H_, W_)), (1.2, 11)); sh *= 1 + (0.0 if spell else 0.08) * gr / np.abs(gr).max(); sh *= 1 - 0.32 * ndi.map_coordinates(np.array(ring, 'float32'), co, order=1) / 255
@@ -661,6 +665,7 @@ class Logo5:
             if all(np.hypot(s.ox[m] - z[0], s.oy[m] - z[1]) > 0.09 * Hd for z in s.leaf): s.leaf.append((float(s.ox[m]), float(s.oy[m]), ang, 0.085 * Hd, float(s.ot[m])))
         s.leaf += extra
         if s.disp is not None: s.leaf = [(x - float(s.disp[1][int(min(s.H2 - 1, max(0, y))), int(min(s.W2 - 1, max(0, x)))]), y - float(s.disp[0][int(min(s.H2 - 1, max(0, y))), int(min(s.W2 - 1, max(0, x)))]), ang, L, tq) for x, y, ang, L, tq in s.leaf]
+        if s.disp is not None and spell: ii_ = (np.clip(s.ny.astype(int), 0, s.H2 - 1), np.clip(s.nx.astype(int), 0, s.W2 - 1)); s.nx, s.ny = s.nx - s.disp[1][ii_], s.ny - s.disp[0][ii_]      # the nib's light follows the letters as they now sit
         s.fall = {5: 3.7, 9: 4.3, 13: 4.9} if baroque else {}; s.kind = None; s.ls = 1.5 if baroque else 1.0      # leaf size: larger in the ornate styles, by the author's wish
         if seasons:                                                     # spring: blossom and pale new leaves; summer: big dark leaves; autumn: amber and russet, some of them falling; winter: bare twigs with a few red berries
             s.kind = []; au = []
@@ -673,6 +678,7 @@ class Logo5:
             s.fall = {au[j]: 3.9 + 0.5 * c_ for c_, j in enumerate(np.linspace(0, len(au) - 1, min(4, len(au))).astype(int))} if au else {}
         s.ink = (255, 243, 220); s.lc = ([(110, 170, 100), (160, 182, 104), (222, 168, 84), (196, 118, 72), (150, 104, 66)] if baroque else [(120, 186, 108), (172, 198, 112), (232, 180, 92), (214, 136, 86)]) if gnarl else [(128, 198, 116), (182, 214, 124), (236, 190, 98)]; s.T0, s.TW = 0.75, 2.5; s.final = s.art(2.0, 99.0); s.bbox = s.final.getbbox()
         rng = np.random.default_rng(5); my, mx = np.nonzero(a); nP = 4200; pick = rng.integers(0, len(my), nP); s.tx = mx[pick] / k; s.ty = my[pick] / k; s.ta = s.T0 + s.TW * s.tau[my[pick], mx[pick]] - 0.03
+        if s.disp is not None and spell: s.tx = (mx[pick] - s.disp[1][my[pick], mx[pick]]) / k; s.ty = (my[pick] - s.disp[0][my[pick], mx[pick]]) / k
         s.cx, s.cy = s.w1 / 2, s.h1 / 2; s.r0 = rng.uniform(80, 520, nP); s.th = rng.uniform(0, 6.283, nP); s.om = rng.uniform(0.45, 1.0, nP); s.d0 = rng.uniform(0, 0.45, nP); s.ph = rng.uniform(0, 6.283, nP)
         m = 18; s.fx = rng.uniform(s.w1 * 0.06, s.w1 * 0.94, m); s.fy = rng.uniform(10, s.h1 * 0.45, m); s.fp = rng.uniform(0, 6.28, m); s.fr = rng.uniform(2.2, 4.4, m); s.air = None
         if seasons:                                                     # petals drift over the spring letters, fireflies gather over summer, leaves come down in autumn, snow falls on winter
