@@ -154,6 +154,21 @@ from any angle. Idea 55 rebuilt with three stretches of the game and three camer
 more handsome). The old hand keeps the strokes made for this word and the fuller downstrokes, and loses the wobble, the ink
 blots and most of the uneven letter sizes; upstrokes stay fine, the line runs a little truer, and the stroke is shaded round
 like polished wood. `HAND=crooked` gives the earlier ageing. Checked on sampled frames only.
+98. 28 Dec: `"series": "SIDE QUEST"` on a video's first scene sets the small heading on its thumbnail (default "RESEARCH LOG").
+99. 28 Dec: the side quest "What is AI actually for?" was first made in about ten minutes from six pictures already seen in
+earlier videos (tiles, podium, crowd, board, sand, skyline). The author's verdict: decent, a rehash; and a rule: do not reuse
+old animations without excellent cause. It was rebuilt in an hour around one idea (we use AI like a search box; three jobs that
+make you think harder: opponent, mirror, witness) with eight pictures coded for it, none used before: `bubbles` (a search box
+typed into, one question and one answer that vanish, then three hundred chat bubbles falling into two piles, 3 in 10 work and
+7 in 10 not), `orbit` (one person, a companion that brightens while a ring of other people drifts away and dims), `stairs` (a
+learner lifted to the top on a disc of light, then at rest on the same step as one who climbed alone), `triad` (three lights
+with their own signs), `clash` (a plan's stream meeting the case against it and tightening), `rings` (a tree's cut face
+putting on a ring a year), `calib` (twenty predictions dropping into a glass, eleven stacking below the line that marks
+"eighty percent sure"; the eleven is an invented example and the video says "might"), `thread` (sparks that flare and die
+drawn into one winding thread). `fig()` draws a standing figure. Self-review: monotony, three layouts and eight different
+pictures, but every scene is still a title with one or two lines under it and one steady voice; eye-opening, the top use and
+the loneliness finding side by side, and the tutor that helped on the spot with no gain ten weeks later; still weak, no chart
+of real data on screen, and the three jobs are the AI's own untested suggestions. Checked on frames from the built file.
 
 Known rough edges: the worlds are stylised (boards, crowds, sheets and the lattice are not maps of real data except where 41 says
 so). The ledger episode's two columns stand partly off the frame. The three chess-engine episodes share one board. A 90-second

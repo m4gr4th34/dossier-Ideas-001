@@ -270,6 +270,100 @@ class Viz:
             for k, v in enumerate(vals):
                 b = slice(c0 + mm * k, c0 + mm * (k + 1)); P[b, 0] = 1.28 + g[b, 0] * 0.035; P[b, 2] = -0.35 + 0.7 * k + g[b, 2] * 0.035; P[b, 1] = -0.45 + r[b, 2] * 1.5 * v / max(vals) * grow; C[b] = (s.CORAL * 2.6 if k == 0 else s.acc * 2.2); S[b] = 1.6
         return P, C, S, cfg.get('yaw', 0.6) + cfg.get('turn', 0.3) * (u - 0.5), cfg.get('pitch', 0.58)
+    def fig(s, P, b, x, y, z, h=0.34):
+        """A standing figure in grains: a round head on a tapering body."""
+        r = s.rnd; head = r[b, 3] < 0.32; hh = r[b, 2]; ang = r[b, 4] * 6.2832; rad = h * (0.2 - 0.12 * hh) * np.sqrt(r[b, 0])
+        P[b, 0] = x + np.where(head, s.gn[b, 0] * h * 0.16, rad * np.cos(ang)); P[b, 2] = z + np.where(head, s.gn[b, 2] * h * 0.16, rad * np.sin(ang)); P[b, 1] = y + np.where(head, h * 0.86 + s.gn[b, 1] * h * 0.16, h * 0.68 * hh)
+    def k_bubbles(s, cfg, u, tau, t):
+        """Three hundred chat bubbles falling into two piles: the three in ten about work (blue, left) and the seven in ten about the rest of life (warm, right). 'fill' is how many have landed."""
+        n, r, g, P, C, S = s.base(); fill = s.kf(cfg, 'fill', u, [0, 1]); N = 300; per = n // N; k = np.minimum(np.arange(n) // per, N - 1)
+        j = np.arange(N); work = j < 90; col = np.where(work, j % 6, (j - 90) % 14); row = np.where(work, j // 6, (j - 90) // 14); sx = np.where(work, -0.98 + col * 0.085, -0.25 + col * 0.085); sy = -0.72 + row * 0.085
+        order = s.rnd[:N, 1] * 0.7 + 0.3 * row / 15.0; a = np.clip((fill * 1.3 - order) / 0.3, 0, 1); a = 1 - (1 - a) ** 3; y = sy + (1 - a) * (1.9 + order); wob = 0.02 * np.sin(3 * t + j) * (1 - a)
+        P[:, 0] = (sx + wob)[k] + s.gn[:, 0] * 0.034; P[:, 1] = y[k] + s.gn[:, 1] * 0.026; P[:, 2] = s.gn[:, 2] * 0.012
+        tl = r[:, 3] < 0.13; P[:, 0] = np.where(tl, (sx + wob)[k] - 0.016 - r[:, 4] * 0.016, P[:, 0]); P[:, 1] = np.where(tl, y[k] - 0.02 - r[:, 4] * 0.022 + (r[:, 2] - 0.5) * 0.012 * (1 - r[:, 4]), P[:, 1])      # each bubble's little tail, so it reads as speech
+        C[:] = (np.where(work[:, None], s.BLUE[None, :] * 1.5, s.WARM[None, :] * 1.4) * (0.2 + 0.8 * a)[:, None])[k]; S[:] = 1.05
+        if u >= cfg.get('intro', 0.0): la_ = float(min(1.0, max(0.0, (fill - 0.15) / 0.3))); s.lab += [(-0.76, -0.80, 0, 'WORK  ·  3 IN 10', s.BLUE, la_), (0.30, -0.80, 0, 'NOT WORK  ·  7 IN 10', s.WARM, la_)]
+        if u < cfg.get('intro', 0.0):                                # before the count: a search box being typed into, then one question, one answer, and both gone
+            U = u / cfg['intro']; cl = lambda v: float(min(1.0, max(0.0, v))); ab = cl((0.50 - U) / 0.06); typed = 1.05 * cl(U / 0.42); aq = cl((U - 0.50) / 0.05) * cl((0.97 - U) / 0.07); aa = cl((U - 0.68) / 0.05) * cl((0.97 - U) / 0.07)
+            ib = slice(0, 4400); q = r[ib, 0]; W_, H_ = 0.66, 0.1; f4 = np.where(q < 0.43, q / 0.43, np.where(q < 0.5, (q - 0.43) / 0.07, np.where(q < 0.93, (q - 0.5) / 0.43, (q - 0.93) / 0.07)))
+            P[ib, 0] = np.where(q < 0.43, -W_ + 2 * W_ * f4, np.where(q < 0.5, W_, np.where(q < 0.93, W_ - 2 * W_ * f4, -W_))) + g[ib, 0] * 0.004; P[ib, 1] = 0.1 + np.where(q < 0.43, H_, np.where(q < 0.5, H_ - 2 * H_ * f4, np.where(q < 0.93, -H_, -H_ + 2 * H_ * f4))) + g[ib, 1] * 0.004; P[ib, 2] = 0; C[ib] = s.acc * (1.5 * ab)
+            it = slice(4400, 6400); P[it, 0] = -0.58 + r[it, 0] * typed; P[it, 1] = 0.1 + g[it, 1] * 0.014 * (np.sin(r[it, 0] * 60) > -0.3); P[it, 2] = 0; C[it] = s.WARM * (1.3 * ab); cr = slice(6400, 6800); P[cr, 0] = -0.58 + typed + 0.02; P[cr, 1] = 0.1 + (r[cr, 0] - 0.5) * 0.13; P[cr, 2] = 0; C[cr] = np.array([1, 1, 1], 'float32') * (2.0 * ab * (math.sin(7 * t) > -0.2))
+            for sl, cx_, cy_, rx_, ry_, sg, col_, al in ((slice(6800, 11600), -0.32, 0.22, 0.30, 0.17, -1.0, s.BLUE * 1.9, aq), (slice(11600, 16400), 0.30, -0.2, 0.38, 0.21, 1.0, s.WARM * 1.7, aa)):
+                th = r[sl, 0] * 6.2832; txt = r[sl, 1] < 0.3; tail = (r[sl, 1] >= 0.3) & (r[sl, 1] < 0.4); pop = 0.85 + 0.15 * cl(al * 3)
+                P[sl, 0] = cx_ + np.where(txt, (r[sl, 2] * 2 - 1) * rx_ * 0.62 * (0.6 + 0.4 * (np.floor(r[sl, 3] * 3) != 2)), np.where(tail, sg * (rx_ * 0.55 + r[sl, 2] * 0.07), rx_ * np.cos(th))) * pop
+                P[sl, 1] = cy_ + np.where(txt, (np.floor(r[sl, 3] * 3) - 1) * ry_ * 0.36 + g[sl, 1] * 0.006, np.where(tail, -ry_ * 0.8 - r[sl, 2] * 0.09 + (r[sl, 4] - 0.5) * 0.05 * (1 - r[sl, 2]), ry_ * np.sin(th))) * pop; P[sl, 2] = g[sl, 2] * 0.004; C[sl] = col_[None, :] * (al * np.where(txt, 0.75, 1.0))[:, None]
+            C[16400:] *= 0.0
+        return P, C, S, 0.10 * math.sin(0.25 * t), 0.06
+    def k_orbit(s, cfg, u, tau, t):
+        """One person with a bright companion close by, inside a ring of other people. As 'use' rises the companion grows brighter and the others drift outward and dim."""
+        n, r, g, P, C, S = s.base(); use = s.kf(cfg, 'use', u, [0, 1]); m = 1500; s.fig(P, slice(0, 2600), 0.0, -0.5, 0.0, 0.5); C[0:2600] = s.WARM * 1.5
+        b = slice(2600, 6600); pul = 1 + 0.12 * math.sin(2.2 * t); P[b] = s.gn[b] * (0.09 + 0.08 * use) * pul * r[b, 0:1] ** 0.33 + np.array([0.27, -0.1, 0.14], 'float32'); C[b] = s.acc * (1.2 + 2.8 * use); S[b] = 1.2
+        R = 0.6 + 0.8 * use; s.lab += [(0.27, 0.2 + 0.08 * use, 0.14, 'THE CHATBOT', s.acc * 1.3, 1.0), (0.0, -0.52, -(R + 0.16), 'OTHER PEOPLE', s.BLUE, 1.0 - 0.75 * use)]
+        for j in range(12):
+            b = slice(6600 + m * j, 6600 + m * (j + 1)); an = 6.2832 * j / 12 + 0.05 * t; s.fig(P, b, R * math.cos(an), -0.5, R * math.sin(an), 0.36); C[b] = s.BLUE * (1.4 * (1 - 0.88 * use))
+        b = slice(6600 + m * 12, n); th = r[b, 0] * 6.2832; rr = 0.2 + 1.3 * r[b, 1]; P[b, 0] = rr * np.cos(th); P[b, 2] = rr * np.sin(th); P[b, 1] = -0.5; C[b] = s.acc * 0.12; S[b] = 0.8
+        return P, C, S, 0.5 + 0.2 * (u - 0.5), 0.42
+    def k_stairs(s, cfg, u, tau, t):
+        """A staircase and two learners. One is lifted to the top on a disc of light (help in the moment); when the light goes it comes to rest on the same step as the other, who climbed alone. 'ph' runs 0 to 1 for the lift and 1 to 2 for the return."""
+        n, r, g, P, C, S = s.base(); ph = s.kf(cfg, 'ph', u, [0, 2]); ns = 8; m = 1800; sx = lambda q: -0.95 + 0.24 * q; sy = lambda q: -0.75 + 0.16 * q
+        for q in range(ns):
+            b = slice(m * q, m * (q + 1)); top = r[b, 3] < 0.6; P[b, 0] = sx(q) + r[b, 0] * 0.24; P[b, 2] = (r[b, 1] - 0.5) * 0.7; P[b, 1] = sy(q) - np.where(top, 0.0, r[b, 2] * 0.16); P[b, 0] = np.where(top, P[b, 0], sx(q)); C[b] = s.acc[None, :] * np.where(top, 0.5, 0.28)[:, None]; S[b] = 1.0
+        lift = float(ease(min(ph, 1.0))); back = float(ease(max(ph - 1.0, 0.0)) ); q1 = 1 + 6 * lift - 4 * back; q2 = 1 + 2 * min(ph / 2.0, 1.0); qi = int(q2); fr = float(ease(q2 - qi)); o = m * ns
+        s.fig(P, slice(o, o + 2400), sx(q1) + 0.12, sy(q1) + 0.03, 0.17, 0.36); C[o:o + 2400] = s.WARM * 1.7; s.lab += [(sx(q1) + 0.12, sy(q1) + 0.62, 0.17, 'WITH THE TUTOR', s.WARM, 1.0), (sx(qi) + 0.12 + 0.24 * fr, sy(qi) + 0.16 * fr - 0.1, -0.5, 'ON ITS OWN', s.BLUE, 1.0)]
+        s.fig(P, slice(o + 2400, o + 4800), sx(qi) + 0.12 + 0.24 * fr, sy(qi) + 0.16 * fr + 0.07 * math.sin(math.pi * fr), -0.17, 0.36); C[o + 2400:o + 4800] = s.BLUE * 1.5
+        b = slice(o + 4800, n); glow = (1 - back) * (0.25 + 0.75 * lift); beam = r[b, 3] < 0.45; th = r[b, 0] * 6.2832; rr = 0.17 * np.sqrt(r[b, 1]) * np.where(beam, 0.5, 1.0)
+        P[b, 0] = sx(q1) + 0.12 + rr * np.cos(th); P[b, 2] = 0.17 + rr * np.sin(th); P[b, 1] = sy(q1) + 0.02 - np.where(beam, r[b, 2] * 0.7, 0.0); C[b] = s.CORAL[None, :] * (2.6 * glow * np.where(beam, 0.5 * (1 - r[b, 2]), 1.0))[:, None]; S[b] = 1.1
+        return P, C, S, 0.32 + 0.14 * (u - 0.5), 0.22
+    def k_triad(s, cfg, u, tau, t):
+        """Three lights at the corners of a triangle, joined by threads and lit one after another ('on' runs 0 to 3), each with its own sign inside: crossed strokes for the opponent (coral), a ring for the mirror (blue), ruled lines for the witness (warm)."""
+        n, r, g, P, C, S = s.base(); on = s.kf(cfg, 'on', u, [0, 3]); V = np.array([[-0.9, -0.3, 0], [0.0, 0.5, 0], [0.9, -0.3, 0]], 'float32'); cols = [s.CORAL * 2.2, s.BLUE * 2.0, s.WARM * 2.0]; m = 6000
+        for j in range(3):
+            b = slice(m * j, m * (j + 1)); lit = float(ease(on - j)); sign = r[b, 1] < 0.42; v = r[b, 2] * 2 - 1; w_ = np.where(r[b, 3] < 0.5, 1.0, -1.0); th = r[b, 2] * 6.2832
+            ex = [v * 0.13, 0.13 * np.cos(th), v * 0.14][j]; ey = [v * 0.13 * w_, 0.13 * np.sin(th), (np.floor(r[b, 3] * 3) - 1) * 0.07][j]
+            sh = s.gn[b] * (0.24 + 0.02 * math.sin(1.6 * t + j)); P[b, 0] = V[j, 0] + np.where(sign, ex + g[b, 0] * 0.006, sh[:, 0]); P[b, 1] = V[j, 1] + np.where(sign, ey + g[b, 1] * 0.006, sh[:, 1]); P[b, 2] = np.where(sign, g[b, 2] * 0.006, sh[:, 2])
+            C[b] = cols[j][None, :] * ((0.1 + 0.9 * lit) * np.where(sign, 1.5, 0.45))[:, None]; S[b] = 1.15; s.lab.append((float(V[j, 0]), float(V[j, 1]) - 0.3, 0.0, ['OPPONENT', 'MIRROR', 'WITNESS'][j], cols[j] / 2.0, lit))
+            e = slice(18000 + 2600 * j, 18000 + 2600 * (j + 1)); A, B = V[j], V[(j + 1) % 3]; f = r[e, 0]; P[e] = A[None, :] + (B - A)[None, :] * f[:, None] + g[e] * 0.006; pulse = np.exp(-((f - (0.35 * t + j / 3.0) % 1) ** 2) / 0.004); C[e] = s.acc[None, :] * ((0.2 + 1.5 * pulse) * min(1.0, on / 3 + 0.12))[:, None]; S[e] = 0.9
+        b = slice(25800, n); P[b] = g[b] * 0.02 + np.array([0, -0.03, 0], 'float32'); C[b] = s.acc * 1.0
+        return P, C, S, 0.22 * math.sin(0.3 * t), 0.05
+    def k_clash(s, cfg, u, tau, t):
+        """Two streams meeting head on: your plan from the left (warm) and the case against it from the right (coral). Sparks fly where they meet. As 'push' rises the opposing stream grows, the meeting point gives way and recovers, and the plan's stream draws into a tighter, brighter beam."""
+        n, r, g, P, C, S = s.base(); push = s.kf(cfg, 'push', u, [0, 1]); h = 11000; xm = 0.05 - 0.3 * math.sin(push * math.pi) * (1 - 0.3 * push)
+        a = slice(0, h); f = (r[a, 0] + 0.2 * t * (0.6 + 0.8 * r[a, 1])) % 1; w = 0.36 * (1 - 0.7 * push) * (0.35 + 0.65 * (1 - f)); P[a, 0] = -1.2 + (xm + 1.2) * f; P[a, 1] = g[a, 1] * w * 0.5; P[a, 2] = g[a, 2] * w * 0.5; C[a] = s.WARM[None, :] * ((0.45 + 1.7 * push) * (0.3 + 0.7 * f))[:, None]; S[a] = 1.0
+        b = slice(h, 2 * h); f = (r[b, 0] + 0.2 * t * (0.6 + 0.8 * r[b, 1])) % 1; on = r[b, 2] < 0.2 + 0.8 * math.sin(min(1.0, push * 1.4) * math.pi / 2); P[b, 0] = 1.2 - (1.2 - xm) * f; P[b, 1] = g[b, 1] * 0.09 + 0.3 * np.sin(5 * f + r[b, 3] * 6.28) * (1 - f); P[b, 2] = g[b, 2] * 0.12; C[b] = s.CORAL[None, :] * (2.0 * on * (0.3 + 0.7 * f))[:, None]; S[b] = 1.0
+        s.lab += [(-0.75, 0.34, 0, 'YOUR PLAN', s.WARM, 1.0), (0.72, 0.42, 0, 'THE CASE AGAINST IT', s.CORAL, 1.0)]
+        c = slice(2 * h, n); f = (r[c, 0] + 0.5 * t * (0.5 + r[c, 1])) % 1; th = r[c, 2] * 6.2832; sp = 0.2 + 0.5 * math.sin(push * math.pi); P[c, 0] = xm + sp * f * np.cos(th) * 0.45; P[c, 1] = sp * f * np.sin(th) + 0.2 * f * f; P[c, 2] = sp * f * (r[c, 3] - 0.5); C[c] = np.array([1.0, 0.95, 0.85], 'float32')[None, :] * (2.8 * (1 - f) ** 2 * (0.25 + 0.75 * math.sin(push * math.pi)))[:, None]; S[c] = 1.1
+        return P, C, S, 0.16 * math.sin(0.2 * t) + 0.12, 0.1
+    def k_rings(s, cfg, u, tau, t):
+        """The cut face of a tree trunk putting on a ring a year ('years'): each ring a year's answers. The newest ring glows; a line of small upright marks from the heart to the bark is the same question, asked every year."""
+        n, r, g, P, C, S = s.base(); yrs = s.kf(cfg, 'years', u, [1, 20]); K = 20; m = 1150; dr = 0.046
+        for k in range(K):
+            b = slice(m * k, m * (k + 1)); th = r[b, 0] * 6.2832; grow = float(np.clip(yrs - k, 0, 1)); wob = 1 + 0.035 * np.sin(3 * th + 1.7 * k) + 0.02 * np.sin(7 * th + 0.6 * k)
+            rad = dr * (k + grow) * wob + g[b, 0] * 0.004 * (1 + (r[b, 1] < 0.3) * 2.0); P[b, 0] = rad * np.cos(th); P[b, 2] = rad * np.sin(th); P[b, 1] = -0.2 + g[b, 1] * 0.004
+            new = float(np.clip(1 - abs(yrs - k - 0.5) / 1.2, 0, 1)); C[b] = (s.WARM * (0.55 + 0.4 * (k % 2)) * (1 - new) + s.acc * 2.8 * new) * grow; S[b] = 1.0
+        o = m * K; b = slice(o, o + 2400); kk = np.arange(2400) * K // 2400; P[b, 0] = dr * (kk + 0.5); P[b, 2] = g[b, 2] * 0.01; P[b, 1] = -0.19 + r[b, 1] * 0.09 * (1 + 0.7 * np.sin(kk * 1.3)); C[b] = s.CORAL[None, :] * (2.2 * (kk < yrs))[:, None]; S[b] = 1.1
+        b = slice(o + 2400, n); th = r[b, 0] * 6.2832; rad = dr * (min(yrs, K) + 0.25) * (1 + 0.035 * np.sin(3 * th)) + np.abs(g[b, 0]) * 0.012; P[b, 0] = rad * np.cos(th); P[b, 2] = rad * np.sin(th); P[b, 1] = -0.2 - r[b, 1] * 0.3; C[b] = s.WARM * 0.32; S[b] = 0.9
+        s.lab.append((dr * (min(yrs, K) + 3.2), -0.12, 0.0, 'YEAR %d' % int(min(yrs, K)), s.CORAL, 1.0))
+        return P, C, S, 0.4 + 0.3 * (u - 0.5), 0.74
+    def k_calib(s, cfg, u, tau, t):
+        """Twenty predictions dropping into a tall glass one by one ('n'). The ones that came true stack up bright; the ones that did not turn coral and fall aside. A warm ring marks how sure you said you were (sixteen of twenty); the stack ends at eleven."""
+        n, r, g, P, C, S = s.base(); N = s.kf(cfg, 'n', u, [0, 20]); hits = [1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0]; m = 1000; dy = 0.075; stack = 0; miss = 0
+        for j in range(20):
+            b = slice(m * j, m * (j + 1)); a = float(np.clip(N - j, 0, 1)); e = 1 - (1 - a) ** 3; th = r[b, 0] * 6.2832; rad = 0.17 * np.sqrt(r[b, 1])
+            if hits[j]: tx, ty, col, sc = -0.15, -0.72 + dy * stack, s.acc * 2.0, 1.0; stack += 1
+            else: tx, ty, col, sc = 0.45 + 0.13 * (miss % 3), -0.72 + 0.06 * (miss // 3), s.CORAL * 1.7, 0.6; miss += 1
+            x = -0.15 + (tx + 0.15) * e; y = ty + (1 - e) * 1.7; P[b, 0] = x + rad * np.cos(th) * sc; P[b, 2] = rad * np.sin(th) * sc; P[b, 1] = y + (r[b, 2] - 0.5) * dy * 0.55; C[b] = col * (0.4 + 0.6 * e) * (1.0 if a > 0 else 0.0); S[b] = 1.1
+        o = 20000; b = slice(o, o + 4200); th = r[b, 0] * 6.2832; P[b, 0] = -0.15 + 0.2 * np.cos(th); P[b, 2] = 0.2 * np.sin(th); P[b, 1] = -0.76 + r[b, 1] * 20 * dy; C[b] = np.array([0.8, 0.9, 1.0], 'float32') * 0.2; S[b] = 0.8
+        b = slice(o + 4200, n); th = r[b, 0] * 6.2832; P[b, 0] = -0.15 + 0.235 * np.cos(th); P[b, 2] = 0.235 * np.sin(th); P[b, 1] = -0.76 + 16 * dy + g[b, 1] * 0.004; C[b] = s.WARM * 2.4; S[b] = 1.1
+        dn = int(N); s.lab += [(0.66, -0.76 + 16 * dy + 0.035, 0.0, 'YOU SAID: 80% SURE', s.WARM, 1.0), (-0.72, -0.72 + dy * max(1, sum(hits[:dn])) + 0.03, 0.0, 'CAME TRUE: %d OF %d' % (sum(hits[:dn]), dn), s.acc * 1.3, 1.0 if dn > 0 else 0.0), (0.6, -0.84, 0.0, 'DID NOT', s.CORAL, 1.0 if dn - sum(hits[:dn]) > 0 else 0.0)]
+        return P, C, S, 0.35 + 0.25 * (u - 0.5), 0.2
+    def k_thread(s, cfg, u, tau, t):
+        """Single sparks that flare and die (one question, one answer, gone) are drawn together ('join') into one long thread winding upward: a conversation kept for years."""
+        n, r, g, P, C, S = s.base(); join = s.kf(cfg, 'join', u, [0, 1]); f = np.arange(n) / n; th = f * 6.2832 * 7; rad = 0.8 * (1 - 0.55 * f); hx = rad * np.cos(th); hz = rad * np.sin(th); hy = -0.75 + 1.5 * f
+        K = 150; k = (f * K).astype(int); cx = (s.rnd[:K, 0] * 2 - 1)[k]; cy = (s.rnd[:K, 1] * 2 - 1)[k] * 0.75; cz = (s.rnd[:K, 2] * 2 - 1)[k] * 0.6; ph = (t * 0.4 + s.rnd[:K, 3][k]) % 1; flare = 0.10 + np.exp(-((ph - 0.2) ** 2) / 0.02)
+        w = np.clip(float(ease(join)) * 1.35 - 0.35 * f, 0, 1); w = w * w * (3 - 2 * w)
+        P[:, 0] = (cx + g[:, 0] * 0.045) * (1 - w) + (hx + g[:, 0] * 0.007) * w; P[:, 1] = (cy + g[:, 1] * 0.045) * (1 - w) + (hy + g[:, 1] * 0.007) * w; P[:, 2] = (cz + g[:, 2] * 0.03) * (1 - w) + (hz + g[:, 2] * 0.007) * w
+        run = np.exp(-((f - (0.12 * t) % 1.2) ** 2) / 0.002); C[:] = s.WARM[None, :] * ((1 - w) * 2.6 * flare + w * (0.8 + 2.2 * run))[:, None]; S[:] = 1.0
+        return P, C, S, 0.2 + 0.07 * t, 0.28
     def k_lattice(s, cfg, u, tau, t):
         """A five-by-five lattice of qubits. Errors flash coral: each on its own, or spreading to neighbours as a ring when 'corr' is 1."""
         n, r, g, P, C, S = s.base(); jj = np.arange(25); nx = (jj % 5 - 2) * 0.42; nz = (jj // 5 - 2) * 0.42; cr = cfg.get('corr', 0.0)
@@ -359,7 +453,7 @@ class Viz:
         return P, C, S, 0.12 * math.sin(0.3 * t), 0.05
     def state(s, i, tau, t):
         cfg = s.cfgs[i]; u = tau / s.durs[i]; NB, NS, NT, NG = s.NB, s.NS, s.NT, s.NG; cx, cy = cfg['c']; R = cfg['R'] * s.kf(cfg, 'zoom', u, [1, 1]); n = NB + NS + NT + NG
-        X = np.zeros(n, 'float32'); Y = np.zeros(n, 'float32'); S = np.ones(n, 'float32'); C = np.zeros((n, 3), 'float32'); extra = []
+        X = np.zeros(n, 'float32'); Y = np.zeros(n, 'float32'); S = np.ones(n, 'float32'); C = np.zeros((n, 3), 'float32'); extra = []; s.lab = []; s.labxy = []
         if cfg['kind'] == 'moon':
             al = math.radians(s.kf(cfg, 'phase', u, [120, 120])); ill = (1 + math.cos(al)) / 2; N = s.P @ rot_y(0.07 * math.sin(0.25 * t)).T
             Ld = np.array([math.sin(al), 0.12, -math.cos(al)], 'float32'); Ld /= np.linalg.norm(Ld); lit = np.clip(N @ Ld, 0, 1) ** 0.85; vis = np.clip(-N[:, 2] * 4, 0, 1)
@@ -381,6 +475,8 @@ class Viz:
             if cfg.get('scan'): Cc = Cc * (1 + 4 * np.exp(-((P3[:, 0] - 0.95 * math.sin(0.8 * t)) / 0.07) ** 2))[:, None]      # a sheet of light sweeping across: checking
             Q = P3 @ (rot_x(-pitch) @ rot_y(yaw)).T; per = 1 / np.clip(1 + 0.35 * Q[:, 2], 0.4, 3.0)
             X[:] = cx + R * Q[:, 0] * per; Y[:] = cy - R * Q[:, 1] * per; S[:] = Sz * per * (0.6 + 0.4 * R / 300); C[:] = Cc * (np.clip(1 - 0.4 * Q[:, 2], 0.3, 1.5) * dim)[:, None]
+            for lx_, ly_, lz_, txt_, col_, al_ in s.lab:               # small words standing in the picture itself, placed in its own space so they turn with it
+                q_ = np.array([lx_, ly_, lz_], 'float32') @ (rot_x(-pitch) @ rot_y(yaw)).T; p_ = 1 / float(np.clip(1 + 0.35 * q_[2], 0.4, 3.0)); s.labxy.append((cx + R * q_[0] * p_, cy - R * q_[1] * p_, txt_, col_, al_))
             extra.append((cx, cy, R * 0.9, s.acc * 1.2e4 * dim * (R / 300) ** 2)); s.hud = None
         else:
             M = rot_x(0.42) @ rot_y(0.22 * t + 1.0); N = s.P @ M.T; On = s.O @ M.T; vis = np.clip(-N[:, 2] * 4, 0, 1)
@@ -398,7 +494,7 @@ class Viz:
             extra.append((cx - R * 0.2, cy - R * 0.2, R * 0.9, np.array([0.2, 0.75, 0.8]) * 3e4 * (R / 300) ** 2)); s.hud = None
         return X, Y, S, C, extra
     def layer(s, fr, i, tau, t):
-        X, Y, S, C, extra = s.state(i, tau, t); Tm = 1.5
+        X, Y, S, C, extra = s.state(i, tau, t); Tm = 1.5; labs = list(getattr(s, 'labxy', []))
         if tau < Tm:                                             # the cloud reshapes itself from the last scene's picture
             if i not in s.ends:
                 if i == 0: s.ends[i] = (s.start[0], s.start[1], np.full(len(X), 6.0, 'float32'), np.zeros_like(C))
@@ -425,6 +521,11 @@ class Viz:
         base = np.ascontiguousarray(np.asarray(fr, 'uint8'))
         LIB.tone(fp(s.buf), fp(np.ascontiguousarray(glow)), base.ctypes.data_as(UP), s.out.ctypes.data_as(UP), W * H * 3, ctypes.c_float(0.9))
         fr = Image.fromarray(s.out.copy(), 'RGB')
+        if labs:
+            dr = ImageDraw.Draw(fr); f = s.mono(22); fa = min(1.0, max(0.0, (tau - 1.0) / 0.6)) * min(1.0, max(0.0, (s.durs[i] - tau) / 0.4))
+            for x_, y_, txt_, col_, al_ in labs:
+                a_ = fa * al_
+                if a_ > 0.03: w_ = dr.textlength(txt_, font=f); dr.text((x_ - w_ / 2, y_), txt_, font=f, fill=tuple(int(255 * min(1.0, float(c_) * a_)) for c_ in col_))
         if s.hud and tau > 0.8:                                  # a small readout beside the Moon, in the test's own numbers
             ill, cfg = s.hud; pct = ill * 100; x, y = cfg.get('hud_xy', [cfg['c'][0], cfg['c'][1] + cfg['R'] + 60]); dr = ImageDraw.Draw(fr); f = s.mono(24); acc = tuple(int(v * 255) for v in s.acc)
             l1 = 'MOON %d%% LIT' % round(pct); l2 = 'FAINTEST STAR: ?' if not cfg.get('fade', True) else 'FAINT STARS LOST: %.2f MAG' % next(v for a, b, v in STEPS if pct <= b or b == 100)
