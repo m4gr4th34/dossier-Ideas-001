@@ -1738,6 +1738,12 @@
     "hi": 69.5
    },
    {
+    "label": "Idea 52: with two of four more in the third look, eleven of seventeen predictions met, about 65 percent",
+    "expr": "(6 + 3 + 2) / (8 + 5 + 4) * 100",
+    "lo": 64.5,
+    "hi": 65.0
+   },
+   {
     "label": "Idea 53 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
     "expr": "3 + 2 + 5 + 5",
     "lo": 15,

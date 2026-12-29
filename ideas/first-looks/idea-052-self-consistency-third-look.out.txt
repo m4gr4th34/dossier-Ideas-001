@@ -1,0 +1,31 @@
+count periods with place and time 185406
+Sun below -12 deg at mid-period: 99.6% of periods; below 0 deg: 100.0%
+places 2517 with an atlas value 2516 tiles read 304 tiles missing 0
+atlas value over places: min 16.97, median 21.09, max 22.00
+== R1, R2: a dim Moon against a bright Moon, all pairs
+median added moonlight among Moon-up periods: 182.1 nL; that brightens a 21.5 sky by 1.24 mag/arcsec2
+dim-Moon periods, full curve: 21.25 (95% 21.20 to 21.35) | periods 152099, Moon-up 21752, observers 4946
+bright-Moon periods, full curve: 21.35 (95% 21.25 to 21.48) | periods 152099, Moon-up 21752, observers 5121
+bright-Moon minus dim-Moon reading, full curve: +0.10 (95% -0.05 to +0.25)
+dim-Moon periods, fixed slope 0.426: 21.10 (95% 21.00 to 21.20) | periods 152099, Moon-up 21752, observers 4946
+bright-Moon periods, fixed slope 0.426: 20.90 (95% 20.80 to 21.00) | periods 152099, Moon-up 21752, observers 5121
+bright-Moon minus dim-Moon reading, fixed slope 0.426: -0.20 (95% -0.35 to -0.05)
+R1 (within 0.3 under the curve): MET
+R2 (closer under the curve than under the fixed slope): MET
+== R3: haze, brightest and darkest atlas groups, full curve
+brightest atlas group (median 19.44), haze 0.15: 21.15 (95% 20.90 to 21.35) | periods 26083, Moon-up 7446, observers 1395
+darkest atlas group (median 21.89), haze 0.15: 21.60 (95% 21.35 to 21.88) | periods 14505, Moon-up 2843, observers 691
+brightest atlas group (median 19.44), haze 0.25: 20.95 (95% 20.70 to 21.20) | periods 26083, Moon-up 7446, observers 1395
+darkest atlas group (median 21.89), haze 0.25: 21.45 (95% 21.20 to 21.70) | periods 14505, Moon-up 2843, observers 691
+brightest atlas group (median 19.44), haze 0.35: 20.90 (95% 20.65 to 21.15) | periods 26083, Moon-up 7446, observers 1395
+darkest atlas group (median 21.89), haze 0.35: 21.40 (95% 21.20 to 21.70) | periods 14505, Moon-up 2843, observers 691
+brightest atlas group (median 19.44), haze 0.50: 20.95 (95% 20.70 to 21.20) | periods 26083, Moon-up 7446, observers 1395
+darkest atlas group (median 21.89), haze 0.50: 21.50 (95% 21.25 to 21.78) | periods 14505, Moon-up 2843, observers 691
+reading minus atlas by haze level, brightest group: 0.15: +1.71 0.25: +1.51 0.35: +1.46 0.50: +1.51
+reading minus atlas by haze level, darkest group  : 0.15: -0.29 0.25: -0.44 0.35: -0.49 0.50: -0.39
+R3 (brightest group within 0.5 of the atlas at haze 0.50): NOT MET
+== R4: time, brightest atlas group, full curve
+brightest atlas group, 1984-1997: 20.85 (95% 20.65 to 21.05) | periods 8915, Moon-up 2485, observers 693
+brightest atlas group, 1998-2011: 21.00 (95% 20.65 to 21.30) | periods 17168, Moon-up 4961, observers 864
+later minus earlier (negative means brighter later): +0.15 (95% -0.25 to +0.60)
+R4 (at least 0.3 brighter later): NOT MET
