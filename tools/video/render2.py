@@ -8,10 +8,10 @@ import json, sys, os, re, math, subprocess, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 O = '/tmp/recap/out/'; W, H, FPS = 1920, 1080, 30; LEAD, TAIL = 0.40, 0.70; Z = 2
 name = sys.argv[1] if len(sys.argv) > 1 else 'recap'
-CHANNEL = 'Skytree'; DIRECTOR = 'Irfan Ali-Khan'; AI_NOTE = 'MADE WITH AI, WHICH CAN MAKE MISTAKES  ·  SOURCES IN THE DESCRIPTION'; _LS = os.environ.get('LOGO_STYLE', 'four-seasons'); _LS = {'four-seasons': 'v8', 'four seasons': 'v8', 'fourseasons': 'v8', 'spell-book': 'v9', 'spellbook': 'v9'}.get(_LS.lower(), _LS); _SPELL = _LS == 'v9'; _LS = 'v8' if _SPELL else _LS     # 'spell-book' (v9) is Four Seasons with the letters redrawn as an old hand in ink: a trial
+CHANNEL = 'Skytree'; DIRECTOR = 'Irfan Ali-Khan'; AI_NOTE = 'MADE WITH AI, WHICH CAN MAKE MISTAKES  ·  SOURCES IN THE DESCRIPTION'; _LS = os.environ.get('LOGO_STYLE', 'four-seasons'); _LS = {'four-seasons': 'v8', 'four seasons': 'v8', 'fourseasons': 'v8', 'spell-book': 'v9', 'spellbook': 'v9', 'aged-across': 'v9a', 'aged-time': 'v9t'}.get(_LS.lower(), _LS); _AGE = {'v9a': 'across', 'v9t': 'time'}.get(_LS, 1.0); _SPELL = _LS in ('v9', 'v9a', 'v9t'); _LS = 'v8' if _SPELL else _LS     # 'spell-book' (v9) is Four Seasons with the letters redrawn as an old hand in ink: a trial
 if _LS == 'v8' and not os.path.exists('/tmp/fonts/AlexBrush.ttf') and os.path.exists('/home/claude/fonts/AlexBrush.ttf'): os.makedirs('/tmp/fonts', exist_ok=True); open('/tmp/fonts/AlexBrush.ttf', 'wb').write(open('/home/claude/fonts/AlexBrush.ttf', 'rb').read())
 if _LS == 'v8' and not os.path.exists('/tmp/fonts/AlexBrush.ttf'): _LS = 'v2'; print('NOTE: the Alex Brush typeface is missing, so the ending falls back to version 2')
-END = {'v1': 4.8, 'v3': 5.6, 'v4': 5.6, 'v5': 6.2, 'v6': 6.2, 'v7': 6.8, 'v8': 7.4}.get(_LS, 5.2)                                   # the channel name signs every frame and the end card; END seconds of end card follow the last scene
+END = 8.2 if _AGE == 'time' else {'v1': 4.8, 'v3': 5.6, 'v4': 5.6, 'v5': 6.2, 'v6': 6.2, 'v7': 6.8, 'v8': 7.4}.get(_LS, 5.2)                                   # the channel name signs every frame and the end card; END seconds of end card follow the last scene
 scenes = json.load(open('/tmp/recap/src/script.json')); T = json.load(open(O + 'timings.json'))
 for sc_ in scenes:                                               # "skip": [words dropped at the start, words dropped at the end] of a scene's take, to reuse a voice take without a line
     if sc_.get('skip'):
@@ -543,7 +543,7 @@ class Logo5:
     """Version 5 (trial): the name in a formal pointed-pen script, written the way a pen writes it. The centre line of every stroke is found and followed in order, so the word
     appears along the path of the nib, not as a wipe. Thick strokes thin out into hairlines like branches into twigs; slender leaves open at the ends of strokes and along them
     after the pen has passed. Motes come into being inside the frame and settle into the line just ahead of the nib."""
-    def __init__(s, px=318, font=None, gnarl=False, baroque=False, seasons=False, spell=False):
+    def __init__(s, px=318, font=None, gnarl=False, baroque=False, seasons=False, spell=False, age=1.0):
         from skimage.morphology import skeletonize
         from scipy import ndimage as ndi
         from PIL import ImageFilter as _F
@@ -574,12 +574,13 @@ class Logo5:
             from scipy.spatial import cKDTree
             rest = np.nonzero(tau < 0)[0]; tau[rest] = s.ot[cKDTree(np.c_[s.ox, s.oy]).query(np.c_[xs[rest], ys[rest]])[1]]
         s.nx, s.ny, s.nt = pen if pen else (s.ox, s.oy, s.ot); n = len(s.ox)   # the nib's own path, which may go back over a line
+        _sm = lambda v_: np.clip(v_, 0, 1) ** 2 * (3 - 2 * np.clip(v_, 0, 1)); wfn = (lambda xs_: _sm(((np.asarray(xs_, 'float32') - pad) / Wd - 0.16) / 0.70)) if age == 'across' else (lambda xs_: np.full(np.shape(xs_), float(age), 'float32'))      # how old the hand is: the same everywhere (age 0 is the plain typeface, 1 the full crooked hand), or growing older along the word ('across')
         if spell and pen is not None:                                   # the hand of an old book: the letters are drawn again along the pen's own path, heavy where the pen comes down and fine where it rises or runs sideways, never quite even, with ink pooled where the pen was set down and lifted
             hpx, hpy = pen[0], pen[1]; rg0 = np.random.default_rng(21); dxp, dyp = np.gradient(ndi.gaussian_filter1d(hpx, 4)), np.gradient(ndi.gaussian_filter1d(hpy, 4)); down = np.clip(dyp / (np.hypot(dxp, dyp) + 1e-6), 0, 1)
-            hw0 = ndi.distance_transform_edt(a)[hpy.astype(int), hpx.astype(int)]; wob = ndi.gaussian_filter1d(rg0.standard_normal(len(hpx)), 30); rad_ = ndi.gaussian_filter1d((0.35 * hw0 + 0.65 * float(np.median(hw0))) * (0.60 + 1.15 * down ** 1.2), 7) * (1 + 0.46 * wob / np.abs(wob).max())
+            hw0 = ndi.distance_transform_edt(a)[hpy.astype(int), hpx.astype(int)]; wob = ndi.gaussian_filter1d(rg0.standard_normal(len(hpx)), 30); rad_ = ndi.gaussian_filter1d((0.35 * hw0 + 0.65 * float(np.median(hw0))) * (0.60 + 1.15 * down ** 1.2), 7) * (1 + 0.46 * wob / np.abs(wob).max()); wp = wfn(hpx); rad_ = hw0 * (1 - wp) + rad_ * wp
             nw = Image.new('L', (s.W2, s.H2), 0); dd = ImageDraw.Draw(nw); hop = [0] + [i_ for i_ in range(1, len(hpx)) if abs(hpx[i_] - hpx[i_ - 1]) > 1.5 or abs(hpy[i_] - hpy[i_ - 1]) > 1.5] + [len(hpx) - 1]
             for x_, y_, r_ in zip(hpx[::2], hpy[::2], rad_[::2]): dd.ellipse([x_ - r_, y_ - r_, x_ + r_, y_ + r_], fill=255)
-            for i_ in hop + [h_ - 1 for h_ in hop[1:-1]]: r_ = float(np.median(hw0)) * rg0.uniform(0.8, 1.05); dd.ellipse([hpx[i_] - r_, hpy[i_] - r_ * 0.9, hpx[i_] + r_, hpy[i_] + r_ * 0.9], fill=255)
+            for i_ in hop + [h_ - 1 for h_ in hop[1:-1]]: r_ = float(np.median(hw0)) * rg0.uniform(0.8, 1.05) * float(wp[i_]); dd.ellipse([hpx[i_] - r_, hpy[i_] - r_ * 0.9, hpx[i_] + r_, hpy[i_] + r_ * 0.9], fill=255)
             mt = pen[2].astype('float32'); ax_, ay_, at_ = [hpx], [hpy], [mt]; nbx, nby, nbt = [hpx], [hpy], [mt]
             if bsp:                                                     # strokes made for this word alone (see ductus.BESPOKE)
                 from scipy.interpolate import CubicSpline
@@ -592,7 +593,8 @@ class Logo5:
                     if kd_ == 'after': tnow += 0.06 * Hd / L2; tt_ = tnow + v_ * ln_ / L2; tnow = float(tt_[-1]); nbx.append(cx_); nby.append(cy_); nbt.append(tt_)
                     else: tt_ = float(mt[int(np.argmin((hpx - cx_[-1]) ** 2 + (hpy - cy_[-1]) ** 2))]) - (1 - v_) * ln_ / L2
                     ax_.append(cx_); ay_.append(cy_); at_.append(tt_.astype('float32'))
-                    for x_, y_, r_ in zip(cx_[::2], cy_[::2], rr_[::2]): dd.ellipse([x_ - r_, y_ - r_, x_ + r_, y_ + r_], fill=255)
+                    for x_, y_, r_ in zip(cx_[::2], cy_[::2], (rr_ * wfn(cx_))[::2]):
+                        if r_ > 1.2: dd.ellipse([x_ - r_, y_ - r_, x_ + r_, y_ + r_], fill=255)
             allx, ally, allt = np.concatenate(ax_), np.concatenate(ay_), np.concatenate(at_); ti = np.full((s.H2, s.W2), np.inf, 'float32'); np.minimum.at(ti, (np.clip(np.rint(ally).astype(int), 0, s.H2 - 1), np.clip(np.rint(allx).astype(int), 0, s.W2 - 1)), allt.astype('float32'))
             dist2s, (jy, jx) = ndi.distance_transform_edt(~np.isfinite(ti), return_indices=True); tmap_s = ti[jy, jx]; s.nx, s.ny, s.nt = np.concatenate(nbx).astype('float32'), np.concatenate(nby).astype('float32'), np.concatenate(nbt).astype('float32')      # every part of the picture appears when the pen is nearest to it, extra strokes included
             s.word = nw.filter(_F.GaussianBlur(1.3)); a = np.array(s.word) > 110
@@ -628,11 +630,11 @@ class Logo5:
                 e_ = n - 1; b_ = max(0, e_ - 18); volute(float(s.ox[e_]), float(s.oy[e_]), math.atan2(s.oy[e_] - s.oy[b_], s.ox[e_] - s.ox[b_]), -1, Hd * 0.085, 7.0)
                 volute(float(s.ox[0]), float(s.oy[0]), math.atan2(s.oy[0] - s.oy[18], s.ox[0] - s.ox[18]), 1, Hd * 0.06, 6.0)
             taum = tmap + dist2.astype('float32') * (0.0007 if baroque else 0.0010); H_, W_ = a.shape                                  # the clock runs on a little with distance from the line, so twigs grow outward
-            f1 = ndi.gaussian_filter(rng.standard_normal((2, H_, W_)), (0, 16, 16)); f1 = f1 / np.abs(f1).max() * (15.0 if spell else 5.0); f2 = ndi.gaussian_filter(rng.standard_normal((2, H_, W_)), (0, 5, 5)); f2 = f2 / np.abs(f2).max() * (5.5 if spell else 1.6); s.disp = (f1 + f2).astype('float32')
+            f1 = ndi.gaussian_filter(rng.standard_normal((2, H_, W_)), (0, 16, 16)); f1 = f1 / np.abs(f1).max() * 5.0; f2 = ndi.gaussian_filter(rng.standard_normal((2, H_, W_)), (0, 5, 5)); f2 = f2 / np.abs(f2).max() * 1.6; s.disp = (f1 + f2).astype('float32')
             Y, X = np.mgrid[0:H_, 0:W_].astype('float32')
             if spell:                                                   # no two letters the same size: each letter is a little taller or shorter than its neighbours, sits a little above or below the line, and leans a little more or less, as in a word written by hand. The S is left as it is, for the raven
-                fxw = (X[0] - pad) / Wd; cen = np.array([0.14, 0.35, 0.47, 0.62, 0.74, 0.84, 0.94]); itp = lambda v: ndi.gaussian_filter1d(np.interp(fxw, cen, np.array(v, 'float32')), 0.03 * Wd); yb = pad + 0.77 * Hd
-                sc_, bs_, sh_ = itp([1.0, 1.2, 0.84, 1.22, 0.8, 1.1, 0.84]), itp([0, -10, 12, -8, 14, -6, 16]) * Hd / 638.0, itp([0, 0.07, -0.05, 0.08, -0.06, 0.05, -0.07]); s.disp[0] += (Y - yb) * (1 / sc_[None, :] - 1) - bs_[None, :]; s.disp[1] += -sh_[None, :] * (Y - yb)
+                fxw = (X[0] - pad) / Wd; wc = wfn(X[0]); s.disp *= (1 + 2.2 * wc)[None, None, :]; cen = np.array([0.14, 0.35, 0.47, 0.62, 0.74, 0.84, 0.94]); itp = lambda v: ndi.gaussian_filter1d(np.interp(fxw, cen, np.array(v, 'float32')), 0.03 * Wd); yb = pad + 0.77 * Hd
+                sc_, bs_, sh_ = 1 + (itp([1.0, 1.2, 0.84, 1.22, 0.8, 1.1, 0.84]) - 1) * wc, itp([0, -10, 12, -8, 14, -6, 16]) * Hd / 638.0 * wc, itp([0, 0.07, -0.05, 0.08, -0.06, 0.05, -0.07]) * wc; s.disp[0] += (Y - yb) * (1 / sc_[None, :] - 1) - bs_[None, :]; s.disp[1] += -sh_[None, :] * (Y - yb)
             co = [Y + s.disp[0], X + s.disp[1]]; s.wordf = ndi.map_coordinates(np.array(m_, 'float32'), co, order=1); s.tau = ndi.map_coordinates(taum, co, order=1)
             ring = Image.new('L', (W_, H_), 0); dr = ImageDraw.Draw(ring)
             for x0, y0, rk in knots: dr.ellipse([x0 - rk * 0.42, y0 - rk * 0.36, x0 + rk * 0.42, y0 + rk * 0.36], outline=255, width=2); dr.arc([x0 - rk * 0.82, y0 - rk * 0.72, x0 + rk * 0.82, y0 + rk * 0.72], 200, 340, fill=170, width=2)
@@ -871,7 +873,7 @@ class Logo5:
             ma = ease((u - 0.1) / 1.7); mo = s.moon; fr.paste(mo, (int(x0 + s.perch[0] + 36 - mo.width / 2), int(y0 + s.perch[1] - 60 + 16 * (1 - ma) - mo.height / 2)), mo.getchannel('A').point(lambda v_: int(v_ * ma)))
         dp = s.dip(u) if s.perch is not None else 0.0
         if front > 0:
-            im = s.art(front, u).resize((s.w1, s.h1), Image.LANCZOS)
+            ar_ = s.art(front, u); mx_ = getattr(s, 'mix', None); ar_ = Image.blend(ar_, mx_[0].art(front, u), mx_[1]) if mx_ and mx_[1] > 0.004 else ar_; im = ar_.resize((s.w1, s.h1), Image.LANCZOS)
             if abs(dp) >= 0.5:                                        # the letter gives where the bird came down, most at the perch and less to either side
                 a_ = np.array(im); shf = np.rint(dp * np.exp(-((np.arange(s.w1) - s.perch[0]) / 170.0) ** 2)).astype(int)
                 for k_ in np.unique(shf):
@@ -915,14 +917,23 @@ class Logo5:
                 yy = (ay[i_] + av[i_] * u) % span; xx = ax[i_] + (7 if kn == 2 else 15) * math.sin(0.9 * u + ap[i_]) + (5 * u if kn == 0 else 0); fd = a_ * min(1.0, yy / 40) * min(1.0, (span - yy) / 60); rx = ar[i_] * (1 if kn == 2 else 1.5)
                 d.ellipse([x0 + xx - rx, y0 + yy - ar[i_], x0 + xx + rx, y0 + yy + ar[i_]], fill=ac + (int((215 if kn == 2 else 190) * fd),))
         return fr
+class LogoAged:
+    """The name written in the smooth hand, which then grows old: the same wordmark built at several ages, shown one after another with each melting into the next."""
+    def __init__(s, ages=(0.0, 0.34, 0.67, 1.0), t0=3.9, dur=2.3, **kw): s.L = [Logo5(age=a_, **kw) for a_ in ages]; s.t0, s.dur = t0, dur
+    def __getattr__(s, k): return getattr(s.L[-1], k)
+    def put(s, fr, u, cx, cy):
+        a_ = clamp((u - s.t0) / s.dur); a_ = a_ * a_ * (3 - 2 * a_) * (len(s.L) - 1); i_ = min(len(s.L) - 2, int(a_)); f_ = a_ - i_; A, B = s.L[i_], s.L[i_ + 1]; p0 = A.perch
+        A.mix = (B, f_); A.perch = (p0[0] + (B.perch[0] - p0[0]) * f_, p0[1] + (B.perch[1] - p0[1]) * f_)
+        try: return A.put(fr, u, cx, cy)
+        finally: A.perch = p0; A.mix = None
 LOGO_STYLE = _LS                                                 # 'v8', called "Four Seasons", is the one in use (the author's choice, 28 Dec 2026); the earlier ones are kept and can be asked for by LOGO_STYLE
 if LOGO_STYLE == 'v2' and not os.path.exists('/tmp/fonts/Fraunces.ttf'): LOGO_STYLE = 'v1'; END = 4.8          # without its typeface, fall back to version 1
 if LOGO_STYLE == 'v3': LOGO = Logo3(); SIG = LOGO.small(54)
 elif LOGO_STYLE == 'v4': LOGO = Logo4(); SIG = LOGO.small(60)
 elif LOGO_STYLE == 'v5': LOGO = Logo5(); SIG = LOGO.small(70)
-elif LOGO_STYLE in ('v6', 'v7', 'v8'): LOGO = Logo5(px=384, font=os.environ.get('LOGO_FONT', 'AlexBrush'), gnarl=True, baroque=LOGO_STYLE != 'v6', seasons=LOGO_STYLE == 'v8', spell=_SPELL); SIG = LOGO.emblem(104) if LOGO.moon is not None and os.environ.get('CORNER') != 'word' else LOGO.small(70)      # in the corner: the raven on its branch in the moon; CORNER=word puts the written name there instead
-if os.environ.get('EMBLEM_OUT'): LOGO.emblem(1024).save(os.environ['EMBLEM_OUT'])
+elif LOGO_STYLE in ('v6', 'v7', 'v8'): LOGO = LogoAged(px=384, font='AlexBrush', gnarl=True, baroque=True, seasons=True, spell=True) if _AGE == 'time' else Logo5(px=384, font=os.environ.get('LOGO_FONT', 'AlexBrush'), gnarl=True, baroque=LOGO_STYLE != 'v6', seasons=LOGO_STYLE == 'v8', spell=_SPELL, age=(_AGE if _SPELL else 1.0)); SIG = LOGO.emblem(104) if LOGO.moon is not None and os.environ.get('CORNER') != 'word' else LOGO.small(70)      # in the corner: the raven on its branch in the moon; CORNER=word puts the written name there instead
 else: LOGO = Logo(style=LOGO_STYLE); _lg = LOGO.draw(); _lg = _lg.crop(_lg.getbbox()); SIG = _lg.resize((int(_lg.width * 44 / _lg.height), 44), Image.LANCZOS)
+if os.environ.get('EMBLEM_OUT') and hasattr(LOGO, 'emblem'): LOGO.emblem(1024).save(os.environ['EMBLEM_OUT'])
 SIG.putalpha(SIG.getchannel('A').point(lambda v_: int(v_ * 0.8)))   # the only standing mark on a frame: the wordmark, small and quiet
 DUR = {'big': 0.8, 'dots': 0.8, 'curve': 1.4, 'icon': 1.5}; ICS = {'i': -1, 'c': {}}; LOOP = 3.6; NST = 108
 def put(fr, sp, x, y, a):
