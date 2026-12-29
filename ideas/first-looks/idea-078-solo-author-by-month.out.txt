@@ -1,0 +1,59 @@
+Idea 78, second look, part B: in which month did the single-author share turn?
+
+Written on 29 December 2026 AFTER the October counts split by home category were seen (idea-078-solo-author-second-look.py)
+and BEFORE any monthly count was seen. One run. Everything printed is reported. This is the idea's own "days 1 to 3" step.
+
+Why: the October counts put the jump between October 2025 and October 2026. A preprint on the growth of arXiv
+(arXiv:2610.34449, abstract read) dates a break in submissions outside computer science to between December 2025 and
+February 2026. If the turn in quant-ph falls in the same months, the two counts agree; if it falls elsewhere, they do not.
+
+Data: the arXiv API (export.arxiv.org), every month from January 2024 to November 2026, papers listed in quant-ph by date of
+first submission; counted here: papers whose home category is quant-ph, and how many of those list one author.
+
+Predictions, each with the drafter's probability, and pass marks:
+  M1 (60 percent)  The first month from January 2025 on in which the single-author share of home papers is 13.0 percent or
+                   more falls between December 2025 and March 2026, both included.
+  M2 (75 percent)  Every month from June 2026 to November 2026 has a higher share than every month of 2024.
+  M3 (70 percent)  No month of 2024 has a share of 13.0 percent or more.
+
+2024-01  listed   964 (read   964)  home   669  single-author   70  share 10.46 percent
+2024-02  listed  1113 (read  1113)  home   814  single-author   93  share 11.43 percent
+2024-03  listed  1083 (read  1083)  home   782  single-author   90  share 11.51 percent
+2024-04  listed  1097 (read  1097)  home   828  single-author   78  share 9.42 percent
+2024-05  listed  1209 (read  1209)  home   875  single-author   88  share 10.06 percent
+2024-06  listed  1113 (read  1113)  home   824  single-author   75  share 9.10 percent
+2024-07  listed  1184 (read  1184)  home   853  single-author   85  share 9.96 percent
+2024-08  listed  1093 (read  1093)  home   784  single-author   92  share 11.73 percent
+2024-09  listed  1118 (read  1118)  home   822  single-author   79  share 9.61 percent
+2024-10  listed  1300 (read  1300)  home   964  single-author  100  share 10.37 percent
+2024-11  listed  1216 (read  1216)  home   890  single-author   80  share 8.99 percent
+2024-12  listed  1255 (read  1255)  home   872  single-author   91  share 10.44 percent
+2025-01  listed  1062 (read  1062)  home   768  single-author  104  share 13.54 percent
+2025-02  listed  1073 (read  1073)  home   795  single-author   79  share 9.94 percent
+2025-03  listed  1333 (read  1333)  home   980  single-author   89  share 9.08 percent
+2025-04  listed  1312 (read  1312)  home   971  single-author   97  share 9.99 percent
+2025-05  listed  1265 (read  1265)  home   968  single-author   98  share 10.12 percent
+2025-06  listed  1352 (read  1352)  home   991  single-author  111  share 11.20 percent
+2025-07  listed  1411 (read  1411)  home  1036  single-author  115  share 11.10 percent
+2025-08  listed  1231 (read  1231)  home   906  single-author  104  share 11.48 percent
+2025-09  listed  1412 (read  1412)  home  1081  single-author  132  share 12.21 percent
+2025-10  listed  1595 (read  1595)  home  1211  single-author  130  share 10.73 percent
+2025-11  listed  1350 (read  1350)  home   989  single-author  116  share 11.73 percent
+2025-12  listed  1606 (read  1606)  home  1186  single-author  159  share 13.41 percent
+2026-01  listed  1313 (read  1313)  home   977  single-author  136  share 13.92 percent
+2026-02  listed  1276 (read  1276)  home   947  single-author  128  share 13.52 percent
+2026-03  listed  1703 (read  1703)  home  1292  single-author  165  share 12.77 percent
+2026-04  listed  1716 (read  1716)  home  1321  single-author  206  share 15.59 percent
+2026-05  listed  1744 (read  1744)  home  1360  single-author  216  share 15.88 percent
+2026-06  listed  1667 (read  1667)  home  1259  single-author  182  share 14.46 percent
+2026-07  listed  1965 (read  1965)  home  1520  single-author  222  share 14.61 percent
+2026-08  listed  1784 (read  1784)  home  1345  single-author  249  share 18.51 percent
+2026-09  listed  2308 (read  2308)  home  1816  single-author  284  share 15.64 percent
+2026-10  listed  2249 (read  2249)  home  1751  single-author  276  share 15.76 percent
+2026-11  listed  2201 (read  2201)  home  1682  single-author  314  share 18.67 percent
+first month from January 2025 with a share of 13.0 percent or more: 2025-01
+M1 that month is between December 2025 and March 2026: NOT MET
+highest month of 2024: 11.73 percent; lowest month of June to November 2026: 14.46 percent
+M2 every month June to November 2026 above every month of 2024: MET
+M3 no month of 2024 at 13.0 percent or more: MET
+papers read against papers reported, all months: 49673 of 49673

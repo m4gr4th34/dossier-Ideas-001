@@ -1,0 +1,42 @@
+Idea 78 second look: does the rise in single-author papers survive when only papers whose HOME category is quant-ph
+are counted?
+
+Written on 29 December 2026 BEFORE any count split by home category was seen (the parsing of the home category was tested
+once on an unrelated category, number theory, for five papers of January 2025). One run. Everything printed is reported.
+The first look (idea-078-solo-author.py, 28 December 2026), its numbers and its four pass marks are not changed by this.
+
+Why this check: the first look counted every paper LISTED in quant-ph, which includes papers cross-listed from other fields.
+The listing grew from 1,300 papers in October 2024 to 2,249 in October 2026. If that growth is mostly cross-listed papers from
+fields where one author is common (mathematics, computer science), the headline "more quantum physics papers carry one name"
+would be a change in who is listed, not in how quantum physicists work. This check could sink the headline.
+
+Data: the arXiv API (export.arxiv.org), the same eight Octobers, 2019 to 2026, the same query. For each paper: the number of
+authors listed and whether its primary category is quant-ph. No name is kept or printed.
+
+Predictions, each with the drafter's probability, and pass marks:
+  S1 (70 percent)  Among papers whose home category is quant-ph, the single-author share in October 2026 is higher than in
+                   October 2024 by at least 1.0 percentage point. If this fails, the headline of the first look does not hold
+                   for quantum physics proper.
+  S2 (60 percent)  The rise in the single-author share from October 2024 to October 2026, in percentage points, is larger
+                   among cross-listed papers than among home papers.
+  S3 (65 percent)  The number of single-author home papers in October 2026 is at least 1.5 times the number in October 2024.
+  S4 (85 percent)  The totals reproduce the first look within 2 percent: about 1,300 papers and 141 single-author in October
+                   2024, about 2,249 and 356 in October 2026 (papers can be re-listed after the first run).
+
+October 2019  listed   762 (read   762)  single-author  109 (14.30%) | home quant-ph   503  single   67 (13.32%) | cross-listed   259  single   42 (16.22%) | home category not found 0
+October 2020  listed   817 (read   817)  single-author  124 (15.18%) | home quant-ph   553  single   97 (17.54%) | cross-listed   264  single   27 (10.23%) | home category not found 0
+October 2021  listed   890 (read   890)  single-author  113 (12.70%) | home quant-ph   641  single   80 (12.48%) | cross-listed   249  single   33 (13.25%) | home category not found 0
+October 2022  listed   964 (read   964)  single-author  117 (12.14%) | home quant-ph   705  single   78 (11.06%) | cross-listed   259  single   39 (15.06%) | home category not found 0
+October 2023  listed  1076 (read  1076)  single-author  110 (10.22%) | home quant-ph   768  single   76 (9.90%) | cross-listed   308  single   34 (11.04%) | home category not found 0
+October 2024  listed  1300 (read  1300)  single-author  141 (10.85%) | home quant-ph   964  single  100 (10.37%) | cross-listed   336  single   41 (12.20%) | home category not found 0
+October 2025  listed  1595 (read  1595)  single-author  180 (11.29%) | home quant-ph  1211  single  130 (10.73%) | cross-listed   384  single   50 (13.02%) | home category not found 0
+October 2026  listed  2249 (read  2249)  single-author  356 (15.83%) | home quant-ph  1751  single  276 (15.76%) | cross-listed   498  single   80 (16.06%) | home category not found 0
+home papers, single-author share: October 2024 10.37 percent, October 2026 15.76 percent, difference +5.39 points
+cross-listed papers, single-author share: October 2024 12.20 percent, October 2026 16.06 percent, difference +3.86 points
+single-author home papers: October 2024 100, October 2026 276, ratio 2.76
+cross-listed share of the listing: October 2024 25.85 percent, October 2026 22.14 percent
+S1 home share higher by at least 1.0 point: MET
+S2 rise larger among cross-listed than home: NOT MET
+S3 single-author home papers at least 1.5 times: MET
+S4 totals reproduce the first look within 2 percent: MET
+papers read against papers reported, all years: 9653 of 9653

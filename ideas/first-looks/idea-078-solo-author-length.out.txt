@@ -1,0 +1,21 @@
+Idea 78, second look, part C: are the single-author papers of October 2026 shorter or longer than those of October 2024?
+
+Written on 29 December 2026 AFTER the counts by home category and by month were seen and BEFORE any page count was seen
+(the parsing was tested once on number theory, five papers of January 2025). One run. Everything printed is reported.
+This is a first step of the idea's "days 4 to 7": length only, taken from the page count that submitters type in the
+comment field ("12 pages, 3 figures"). No paper is opened and no name is kept or printed.
+
+Why: if the new single-author papers are much shorter than before, the rise may be notes and comments, not full papers.
+
+Predictions, each with the drafter's probability, and pass marks:
+  C1 (60 percent)  The median stated page count of single-author home papers in October 2026 is within 2 pages of the
+                   median in October 2024.
+  C2 (65 percent)  In both months at least 60 percent of home papers state a page count.
+  C3 (60 percent)  In October 2026 the median single-author home paper is not longer than the median home paper with two or
+                   more authors.
+
+October 2024  listed 1300 (read 1300)  home 964  page count stated 60.1 percent | single-author with a count 45  median 15 pages  six pages or fewer 22.2 percent | two or more authors with a count 534  median 15.0 pages
+October 2026  listed 2249 (read 2249)  home 1751  page count stated 61.1 percent | single-author with a count 168  median 21.0 pages  six pages or fewer 8.9 percent | two or more authors with a count 902  median 18.0 pages
+C1 single-author median within 2 pages of 2024: NOT MET
+C2 at least 60 percent state a page count in both months: MET
+C3 in October 2026 the single-author median is not longer than the team median: NOT MET

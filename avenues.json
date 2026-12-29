@@ -2482,6 +2482,36 @@
     "hi": 0.1431
    },
    {
+    "label": "Idea 78: 276 of 1,751 papers is 15.76 percent",
+    "expr": "276 / 1751",
+    "lo": 0.1576,
+    "hi": 0.1577
+   },
+   {
+    "label": "Idea 78: 100 of 964 papers is 10.37 percent",
+    "expr": "100 / 964",
+    "lo": 0.1037,
+    "hi": 0.1038
+   },
+   {
+    "label": "Idea 78: 276 over 100 is 2.76",
+    "expr": "276 / 100",
+    "lo": 2.755,
+    "hi": 2.765
+   },
+   {
+    "label": "Idea 78: 314 of 1,682 papers is 18.67 percent",
+    "expr": "314 / 1682",
+    "lo": 0.1866,
+    "hi": 0.1867
+   },
+   {
+    "label": "Idea 78: 1,475 over 864 is 1.71",
+    "expr": "1475 / 864",
+    "lo": 1.7,
+    "hi": 1.71
+   },
+   {
     "label": "Idea 79 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
     "expr": "3 + 2 + 5 + 5",
     "lo": 15,

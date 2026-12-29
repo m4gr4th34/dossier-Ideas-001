@@ -342,7 +342,7 @@ Is the share of single-author quantum physics papers on arXiv higher in October 
 
 **The idea behind it, with sources**
 
-In a first look run once by the AI drafter on the author lists of every quant-ph paper first submitted in eight Octobers [arXiv author lists ’26], the single-author share fell from 14.30 percent in October 2019 to 10.22 percent in October 2023, then rose to 15.83 percent in October 2026: 356 of 2,249 papers, against 141 of 1,300 in October 2024. The mean number of authors per paper went from 4.27 to 3.87. Four of four predictions written first were met. The question is taken: a preprint seen as an excerpt reports single-author papers up 70 percent in mathematics and 71 percent in condensed matter between the first nine months of 2025 and of 2026 [solo papers by field ’26].
+In a first look run once by the AI drafter on the author lists of every quant-ph paper first submitted in eight Octobers [arXiv author lists ’26], the single-author share fell from 14.30 percent in October 2019 to 10.22 percent in October 2023, then rose to 15.83 percent in October 2026: 356 of 2,249 papers, against 141 of 1,300 in October 2024. The mean number of authors per paper went from 4.27 to 3.87. Four of four predictions written first were met. The question is taken: a preprint whose abstract was read reports single-author papers up 70 percent within a year in mathematics and in condensed matter [solo papers by field ’26]. A second look on 29 December 2026, run once by the AI drafter and unchecked, found the rise among papers whose home category is quant-ph (10.37 to 15.76 percent), found every month from December 2025 above every month of 2024, and found the single-author papers that state a length longer than before; six of its ten predictions were met.
 
 `14 of 20 · below the bar · one unchecked first look · claims I78-C, I78-N, I78-E · chapter idea-078.html`
 
@@ -1296,6 +1296,11 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 78: the share rose by 4.98 points
 - [PASS] Idea 78: 356 over 141 is 2.52
 - [PASS] Idea 78: 109 of 762 papers is 14.30 percent
+- [PASS] Idea 78: 276 of 1,751 papers is 15.76 percent
+- [PASS] Idea 78: 100 of 964 papers is 10.37 percent
+- [PASS] Idea 78: 276 over 100 is 2.76
+- [PASS] Idea 78: 314 of 1,682 papers is 18.67 percent
+- [PASS] Idea 78: 1,475 over 864 is 1.71
 - [PASS] Idea 79 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
 - [PASS] Idea 79: 44 of 78 predictions is 56.4 percent
 - [PASS] Idea 79: 41 of 70 is 58.6 percent
@@ -1303,7 +1308,7 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 79: 36 of 62 is 58.1 percent
 - [PASS] Idea 79: 41 and 3 make 44; 70 and 8 make 78
 
-**TOTAL: 268 checks · 268 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 273 checks · 273 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 ## References
 
@@ -1397,7 +1402,7 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 
 - **arXiv author lists ’26** — arXiv's public query interface, queried 28 December 2026. For each October from 2019 to 2026, every paper in the category quant-ph by date of first submission, 9,653 in all, with the number of authors listed on each. The drafter's script kept only the count per paper. Read by a script; no person read any paper. *export.arxiv.org/api/query; script and printed output in ideas/first-looks*
 
-- **solo papers by field ’26** — A preprint on the growth of arXiv (October 2026). In the excerpt seen, single-author papers rose 70 percent in mathematics and 71 percent in condensed matter between January to September 2025 and the same months of 2026, against 8 and 0 percent the year before. Seen only as a search excerpt; the page was not opened. *‘Is the arXiv Apocalypse upon us? A break in preprint growth coincident with agentic AI’, arXiv:2610.34449, section on single-author papers*
+- **solo papers by field ’26** — Contaldi, a preprint on the growth of arXiv (October 2026). By its abstract: arXiv submissions outside computer science have run 17 percent above trend since December 2025, a break dated between December 2025 and February 2026; solo-authored papers rose 70 percent within a year in mathematics and in condensed matter, with no such rise in experimental particle physics; the timing is called coincident with agentic AI, not proven causal. An AI model did the data work and the first draft under the author's direction. Abstract read by an automated reader; no person read it. *‘Is the arXiv Apocalypse upon us? A break in preprint growth coincident with agentic AI’, arXiv:2610.34449, section on single-author papers*
 
 - **this dossier's cards ’26** — This repository, as of 28 December 2026 before idea 78 was added. The 23 idea files that carry a card. Each card records how many predictions were written before the first look and how many were met; each idea carries the drafter's four scores. Read by a script; no person re-read the cards. *ideas/idea-NNN.json in this repository; script and printed output in ideas/first-looks*
 
