@@ -298,7 +298,7 @@ class Viz:
         """One person with a bright companion close by, inside a ring of other people. As 'use' rises the companion grows brighter and the others drift outward and dim."""
         n, r, g, P, C, S = s.base(); use = s.kf(cfg, 'use', u, [0, 1]); m = 1500; s.fig(P, slice(0, 2600), 0.0, -0.5, 0.0, 0.5); C[0:2600] = s.WARM * 1.5
         b = slice(2600, 6600); pul = 1 + 0.12 * math.sin(2.2 * t); P[b] = s.gn[b] * (0.09 + 0.08 * use) * pul * r[b, 0:1] ** 0.33 + np.array([0.27, -0.1, 0.14], 'float32'); C[b] = s.acc * (1.2 + 2.8 * use); S[b] = 1.2
-        R = 0.6 + 0.8 * use; s.lab += [(0.27, 0.2 + 0.08 * use, 0.14, 'THE CHATBOT', s.acc * 1.3, 1.0), (0.0, -0.52, -(R + 0.16), 'OTHER PEOPLE', s.BLUE, 1.0 - 0.75 * use)]
+        R = 0.6 + 0.8 * use; s.lab += [(0.27, 0.2 + 0.08 * use, 0.14, 'THE CHATBOT', s.acc * 1.3, 1.0), (-0.06, -0.56, -0.02, 'YOU', s.WARM, 1.0), (0.0, -0.52, -(R + 0.16), 'OTHER PEOPLE', s.BLUE, (1.0 - 0.75 * use) * float(min(1.0, max(0.0, (0.45 - use) / 0.15))))]
         for j in range(12):
             b = slice(6600 + m * j, 6600 + m * (j + 1)); an = 6.2832 * j / 12 + 0.05 * t; s.fig(P, b, R * math.cos(an), -0.5, R * math.sin(an), 0.36); C[b] = s.BLUE * (1.4 * (1 - 0.88 * use))
         b = slice(6600 + m * 12, n); th = r[b, 0] * 6.2832; rr = 0.2 + 1.3 * r[b, 1]; P[b, 0] = rr * np.cos(th); P[b, 2] = rr * np.sin(th); P[b, 1] = -0.5; C[b] = s.acc * 0.12; S[b] = 0.8
@@ -307,7 +307,7 @@ class Viz:
         """A staircase and two learners. One is lifted to the top on a disc of light (help in the moment); when the light goes it comes to rest on the same step as the other, who climbed alone. 'ph' runs 0 to 1 for the lift and 1 to 2 for the return."""
         n, r, g, P, C, S = s.base(); ph = s.kf(cfg, 'ph', u, [0, 2]); ns = 8; m = 1800; sx = lambda q: -0.95 + 0.24 * q; sy = lambda q: -0.75 + 0.16 * q
         for q in range(ns):
-            b = slice(m * q, m * (q + 1)); top = r[b, 3] < 0.6; P[b, 0] = sx(q) + r[b, 0] * 0.24; P[b, 2] = (r[b, 1] - 0.5) * 0.7; P[b, 1] = sy(q) - np.where(top, 0.0, r[b, 2] * 0.16); P[b, 0] = np.where(top, P[b, 0], sx(q)); C[b] = s.acc[None, :] * np.where(top, 0.5, 0.28)[:, None]; S[b] = 1.0
+            b = slice(m * q, m * (q + 1)); top = r[b, 3] < 0.6; P[b, 0] = sx(q) + r[b, 0] * 0.24; P[b, 2] = (r[b, 1] - 0.5) * 0.7; P[b, 1] = sy(q) - np.where(top, 0.0, r[b, 2] * 0.16); P[b, 0] = np.where(top, P[b, 0], sx(q)); C[b] = s.acc[None, :] * np.where(top, 0.95, 0.42)[:, None]; S[b] = 1.0
         lift = float(ease(min(ph, 1.0))); back = float(ease(max(ph - 1.0, 0.0)) ); q1 = 1 + 6 * lift - 4 * back; q2 = 1 + 2 * min(ph / 2.0, 1.0); qi = int(q2); fr = float(ease(q2 - qi)); o = m * ns
         s.fig(P, slice(o, o + 2400), sx(q1) + 0.12, sy(q1) + 0.03, 0.17, 0.36); C[o:o + 2400] = s.WARM * 1.7; s.lab += [(sx(q1) + 0.12, sy(q1) + 0.62, 0.17, 'WITH THE TUTOR', s.WARM, 1.0), (sx(qi) + 0.12 + 0.24 * fr, sy(qi) + 0.16 * fr - 0.1, -0.5, 'ON ITS OWN', s.BLUE, 1.0)]
         s.fig(P, slice(o + 2400, o + 4800), sx(qi) + 0.12 + 0.24 * fr, sy(qi) + 0.16 * fr + 0.07 * math.sin(math.pi * fr), -0.17, 0.36); C[o + 2400:o + 4800] = s.BLUE * 1.5
@@ -320,8 +320,9 @@ class Viz:
         for j in range(3):
             b = slice(m * j, m * (j + 1)); lit = float(ease(on - j)); sign = r[b, 1] < 0.42; v = r[b, 2] * 2 - 1; w_ = np.where(r[b, 3] < 0.5, 1.0, -1.0); th = r[b, 2] * 6.2832
             ex = [v * 0.13, 0.13 * np.cos(th), v * 0.14][j]; ey = [v * 0.13 * w_, 0.13 * np.sin(th), (np.floor(r[b, 3] * 3) - 1) * 0.07][j]
-            sh = s.gn[b] * (0.24 + 0.02 * math.sin(1.6 * t + j)); P[b, 0] = V[j, 0] + np.where(sign, ex + g[b, 0] * 0.006, sh[:, 0]); P[b, 1] = V[j, 1] + np.where(sign, ey + g[b, 1] * 0.006, sh[:, 1]); P[b, 2] = np.where(sign, g[b, 2] * 0.006, sh[:, 2])
-            C[b] = cols[j][None, :] * ((0.1 + 0.9 * lit) * np.where(sign, 1.5, 0.45))[:, None]; S[b] = 1.15; s.lab.append((float(V[j, 0]), float(V[j, 1]) - 0.3, 0.0, ['OPPONENT', 'MIRROR', 'WITNESS'][j], cols[j] / 2.0, lit))
+            up = -1.0 if j == 0 else 1.0; hd = r[b, 3] < 0.4; ax_ = np.where(hd, (r[b, 2] * 2 - 1) * 0.09, 0.0); ay_ = np.where(hd, up * (0.16 - np.abs(r[b, 2] * 2 - 1) * 0.1), (r[b, 2] * 2 - 1) * 0.16); mo = float(ease(on / 0.55))      # before the lights: three arrows, for what the longest users do (fewer personal chats, harder tasks, more success); they turn into the three signs
+            ex = ax_ * (1 - mo) + ex * mo; ey = ay_ * (1 - mo) + ey * mo; sh = s.gn[b] * (0.24 + 0.02 * math.sin(1.6 * t + j)); P[b, 0] = V[j, 0] + np.where(sign, ex + g[b, 0] * 0.006, sh[:, 0]); P[b, 1] = V[j, 1] + np.where(sign, ey + g[b, 1] * 0.006, sh[:, 1]); P[b, 2] = np.where(sign, g[b, 2] * 0.006, sh[:, 2])
+            C[b] = (cols[j][None, :] * (0.1 + 0.9 * lit) * mo + s.acc[None, :] * 1.9 * (1 - mo)) * np.where(sign, 1.5, 0.45 * mo)[:, None]; S[b] = 1.15; s.lab.append((float(V[j, 0]), float(V[j, 1]) - 0.3, 0.0, ['FEWER PERSONAL CHATS', 'HARDER TASKS', 'MORE SUCCESS'][j], s.acc * 1.3, 1 - mo)); s.lab.append((float(V[j, 0]), float(V[j, 1]) - 0.3, 0.0, ['OPPONENT', 'MIRROR', 'WITNESS'][j], cols[j] / 2.0, lit))
             e = slice(18000 + 2600 * j, 18000 + 2600 * (j + 1)); A, B = V[j], V[(j + 1) % 3]; f = r[e, 0]; P[e] = A[None, :] + (B - A)[None, :] * f[:, None] + g[e] * 0.006; pulse = np.exp(-((f - (0.35 * t + j / 3.0) % 1) ** 2) / 0.004); C[e] = s.acc[None, :] * ((0.2 + 1.5 * pulse) * min(1.0, on / 3 + 0.12))[:, None]; S[e] = 0.9
         b = slice(25800, n); P[b] = g[b] * 0.02 + np.array([0, -0.03, 0], 'float32'); C[b] = s.acc * 1.0
         return P, C, S, 0.22 * math.sin(0.3 * t), 0.05

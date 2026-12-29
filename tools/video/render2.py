@@ -1060,7 +1060,7 @@ q_ = next((e['text'] for e in scenes[0]['screen'] if e['t'] == 'title'), name); 
 while len(wrap(q_, serif(fz), 1000 if LOOK else (1120 if (ICON_LIST or scenes[0].get('icon')) else 1640))) > 4 and fz > 70: fz -= 8
 for k_, l_ in enumerate(wrap(q_, serif(fz), 1000 if LOOK else (1120 if (ICON_LIST or scenes[0].get('icon')) else 1640))): dth.text((110, 540 - fz * 1.12 * len(wrap(q_, serif(fz), 1000 if LOOK else (1120 if (ICON_LIST or scenes[0].get('icon')) else 1640))) / 2 + k_ * fz * 1.12), l_, font=serif(fz), fill=WHITE)
 spaced(dth, (110, 92), scenes[0].get('series', 'RESEARCH LOG'), mono(30), ACC, 5); dth.rectangle([0, 0, W, 8], fill=ACC)
-if VIZ: VIZ.cfgs[0] = dict(VIZ.cfgs[0], c=[1480, 560], R=330, zoom=[1, 1]); th = VIZ.layer(th, 0, plan[0]['D'] * 0.7, plan[0]['D'] * 0.7); dth = ImageDraw.Draw(th)
+if VIZ: VIZ.cfgs[0] = dict(VIZ.cfgs[0], c=[1480, 560], R=330, zoom=[1, 1]); th = VIZ.layer(th, 0, plan[0]['D'] * scenes[0].get('thumb_at', 0.7), plan[0]['D'] * scenes[0].get('thumb_at', 0.7)); dth = ImageDraw.Draw(th)
 TH_ = None if LOOK else (scenes[0].get('icon') or (ICON_LIST[0] if ICON_LIST else None))
 if TH_: ic = icon_sprite({'name': TH_, 'size': 560}, 1.0, 0.3); th.paste(ic, (1290, 260), ic)
 _sg = ImageOps.mirror(SIG) if globals().get('_CN', '') == 'mark' else SIG; th.paste(_sg, (110, 1040 - SIG.height), _sg)      # on the left of the thumbnail the raven is turned, so it still looks into the picture

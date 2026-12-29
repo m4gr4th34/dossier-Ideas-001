@@ -169,6 +169,14 @@ drawn into one winding thread). `fig()` draws a standing figure. Self-review: mo
 pictures, but every scene is still a title with one or two lines under it and one steady voice; eye-opening, the top use and
 the loneliness finding side by side, and the tutor that helped on the spot with no gain ten weeks later; still weak, no chart
 of real data on screen, and the three jobs are the AI's own untested suggestions. Checked on frames from the built file.
+100. 28 Dec: further passes on the same side quest within the hour. Small words now stand inside the pictures, placed in
+the picture's own space so they turn with it (`s.lab` in a `k_` function; drawn in `layer`): the two piles, the chatbot and the
+other people, the two learners, the plan and the case against it, the year on the tree's newest ring, "you said: 80% sure",
+"came true: 11 of 20". The pivot scene gained evidence (the longest users have fewer personal chats, bring harder tasks and
+succeed more often: one company's data, an association) shown as three arrows that turn into the three lights. The opening
+claim was tightened to what the study counted (about half of messages are asking; seven in ten are not about work).
+`"thumb_at"` on the first scene sets the moment of its picture used on the thumbnail. Four voice takes were made in all
+(about $0.14). Final build 148 s, 21.9 MB, voice check 0 scenes out of range, 2 cuts without a pause in the voice.
 
 Known rough edges: the worlds are stylised (boards, crowds, sheets and the lattice are not maps of real data except where 41 says
 so). The ledger episode's two columns stand partly off the frame. The three chess-engine episodes share one board. A 90-second

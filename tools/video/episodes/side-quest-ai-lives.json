@@ -62,7 +62,8 @@
     "text": "NBER WORKING PAPER 34255  ·  1.5 MILLION CONVERSATIONS SAMPLED",
     "st": 2
    }
-  ]
+  ],
+  "thumb_at": 0.46
  },
  {
   "id": "s2",
@@ -208,7 +209,7 @@
   },
   "parts": [
    [
-    "So where is the value? One company's data gives a hint. The people who have used it longest chat less, bring it harder tasks, and succeed more often.",
+    "So where is the value? One company's data gives a hint. The people who have used it longest have fewer personal chats, bring it harder tasks, and succeed more often.",
     0
    ],
    [
@@ -223,7 +224,7 @@
   "screen": [
    {
     "t": "bar",
-    "text": "Longest users: fewer chats, harder tasks, more success.",
+    "text": "Longest users: fewer personal chats, harder tasks, more success.",
     "st": 0,
     "col": "white",
     "size": 44
