@@ -380,3 +380,15 @@ go; a frozen valley with dark power lines. The diamonds are drawn by a small ray
 the source check labelled the crystal drawing as simplified, crossed out two withdrawn earlier claims, and marked a
 temperature band as approximate. Known flaws left in: in the gem scene the rough stone is cut flat along its top for about
 seven seconds and one label sits over it for about a second. Not to be reused in other videos.
+129. 30 Dec 2026, idea 84 "One revised paper in four changes its title. I read them blind" (episode
+`episodes/idea-84-titles-between-versions.json`, timings `.times.py`). Seven new picture kinds by the Opus helper, two
+takes: a title whose letters fall off the sheet and a hall of papers counted one by one; shelves of exactly 1,000 spines,
+565 thickened and 133 warm; two word-list cards and 133 strips that gather as 8, 8 and 117; a coin, two unmarked cards
+and a key sealed under wax; the seal breaking into 39, 30, 30 and 34, then six illustrated rounds of 69 tosses against a
+line at 39; a hundred prints on drying lines, 23 of them coloured by class; seven envelopes ticked in the order the
+guesses really held. Between takes the source check replaced a key card that said the order was fixed with rows from the
+real key, put the seven guesses in their real order, showed "weaker" and "stronger" by light where take 1 had used
+length, marked the second reader as still to come, and redrew the hundred prints from the four classes rounded one by
+one. The first voice take said "thirty-four" where the script says "thirty"; the line was reworded and the take remade.
+Lesson kept: two different numbers close together in one sentence can be merged by the voice, so the transcript's digits
+are read against the script before any build. Not to be reused in other videos.
