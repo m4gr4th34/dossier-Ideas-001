@@ -2870,6 +2870,24 @@
     "hi": 75.0
    },
    {
+    "label": "Idea 82: with one of two in the third look, seven of ten predictions met, 70 percent",
+    "expr": "(3 + 3 + 1) * 100 / (5 + 3 + 2)",
+    "lo": 70.0,
+    "hi": 70.0
+   },
+   {
+    "label": "Idea 82: 9,785 sporadic meteors of magnitude 0 against 3,938 of magnitude -1 is a ratio of 2.48",
+    "expr": "9785 / 3938",
+    "lo": 2.48,
+    "hi": 2.49
+   },
+   {
+    "label": "Idea 82: 3,938 of magnitude -1 against 1,612 of magnitude -2 is a ratio of 2.44",
+    "expr": "3938 / 1612",
+    "lo": 2.44,
+    "hi": 2.45
+   },
+   {
     "label": "Idea 83 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
     "expr": "3 + 2 + 5 + 5",
     "lo": 15,

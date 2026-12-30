@@ -1,0 +1,6 @@
+sporadic watches with limits 6.0 to 6.6: 13869 | observers 1333 | meteors 296285 | median limit 6.20
+meteors by magnitude class, -6 to +7: 90 132 224 532 1612 3938 9785 21274 43994 72743 83754 49970 8190 45
+raw ratios: +1 over 0 = 2.17, +2 over +1 = 2.07, +3 over +2 = 1.65 | geometric mean 1.95
+for reference, nearer the limit (more are missed): +4 over +3 = 1.15, +5 over +4 = 0.60
+T1 (mean raw ratio below 2.9): MET
+T2 (between 2.1 and 2.6): NOT MET
