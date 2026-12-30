@@ -287,6 +287,16 @@ was remade from the lamp picture so that it shows the Moon.
 each key names the phrase it starts on and the phrase it ends on, so a new take needs no hand timing. Numbers are matched as the
 transcriber writes them (digits), with the scene's second to fourth words as a fallback.
 
+116. Idea 82 (the Moon and the meteor law) made under the one-hour rule, research first, three looks. Six picture kinds made for
+it: shower (meteors over a star field, the sky losing a magnitude, the count scaled up), moonslide (the Moon as a dimmer on an arc
+with a gauge of the limit taken), fall (predicted against written loss, then the share of meteors still counted under the usual
+and the measured factor), noisyruler (a cloud of points smearing sideways as limits are written with error, the fitted line
+flattening), slices (a placebo, eight slices dropping onto a scale, small against large losses) and staff (published values as
+notes on five lines, the Moon rolling to its own value). Not to be reused in coming days. Two builds: the first was judged, the
+published values were brought in earlier and the thumbnail was remade to show the Moon.
+117. render_thumb.py: makes a thumbnail without a build. Put the picture wanted on the thumbnail in the first scene of
+script.json (any kind, with its keys fixed at the moment wanted), run it with an output name, and restore script.json.
+
 Known rough edges: the worlds are stylised (boards, crowds, sheets and the lattice are not maps of real data except where 41 says
 so). The ledger episode's two columns stand partly off the frame. The three chess-engine episodes share one board. A 90-second
 episode is about 15 MB; the connector that uploads to YouTube takes 100 MB at most. Motion and sound are judged only on sampled

@@ -1,0 +1,331 @@
+[
+ {
+  "id": "s1",
+  "label": "WHY CARE",
+  "parts": [
+   [
+    "Almost every meteor rate you have seen quoted has been corrected. Under a hazy or moonlit sky a watcher sees fewer meteors, so the count is scaled up: by a fixed factor for every magnitude of faint stars lost.",
+    0
+   ],
+   [
+    "For meteors that belong to no shower, the factor in common use is about three. It is hard to test, because nobody can turn the brightness of the sky up and down.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "The Moon tests a rule every meteor count uses",
+    "st": 0,
+    "size": 64
+   },
+   {
+    "t": "bar",
+    "text": "The factor in common use: about 3.",
+    "st": 1,
+    "col": "teal",
+    "size": 42
+   }
+  ],
+  "viz": {
+   "kind": "shower",
+   "c": [
+    1400,
+    540
+   ],
+   "R": 340,
+   "veil": [
+    0,
+    1
+   ],
+   "fix": [
+    0,
+    1
+   ],
+   "veil_at": [
+    0.171,
+    0.352
+   ],
+   "fix_at": [
+    0.352,
+    0.611
+   ]
+  },
+  "look": "particles",
+  "theme": "teal",
+  "series": "IDEA LOG  ·  IDEA 82",
+  "thumb_at": 0.6
+ },
+ {
+  "id": "s2",
+  "label": "THE LAMP",
+  "parts": [
+   [
+    "The Moon can. It brightens the sky by an amount that can be worked out for any place and hour. So here is the test. When the Moon takes one magnitude off what a watcher can see, by what factor does that same watcher's count fall?",
+    0
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "A dimmer you can compute",
+    "st": 0,
+    "size": 62,
+    "reveal": "words"
+   }
+  ],
+  "viz": {
+   "c": [
+    960,
+    600
+   ],
+   "R": 400,
+   "kind": "moonslide",
+   "rise_at": [
+    0.081,
+    0.385
+   ],
+   "ask_at": [
+    0.789,
+    0.851
+   ]
+  },
+  "layout": "hero"
+ },
+ {
+  "id": "s3",
+  "label": "THE ANSWER",
+  "parts": [
+   [
+    "The data: nine hundred thousand of those meteors, counted by five thousand watchers over twenty-seven years. First a sanity check. The limits the watchers wrote down fall almost exactly as the Moon model says they should: ninety-seven percent of it.",
+    0
+   ],
+   [
+    "Then the answer. For each magnitude the Moon takes, the count falls by a factor of two point three five. Not three.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Not 3. The Moon says 2.35.",
+    "st": 0,
+    "size": 62,
+    "reveal": "words"
+   }
+  ],
+  "viz": {
+   "c": [
+    960,
+    600
+   ],
+   "R": 400,
+   "kind": "fall",
+   "bars_at": [
+    0.339,
+    0.567
+   ],
+   "curve_at": [
+    0.683,
+    0.815
+   ]
+  },
+  "layout": "hero"
+ },
+ {
+  "id": "s4",
+  "label": "A NOISY RULER",
+  "parts": [
+   [
+    "There is a twist. Read the same factor straight from the limits the watchers wrote down, whatever changed them, and it comes out at only one point eight. A written limit is a noisy reading, and noise flattens any slope. The Moon is the cleaner ruler.",
+    0
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Why the plain reading is too flat",
+    "st": 0,
+    "size": 62,
+    "reveal": "words"
+   }
+  ],
+  "viz": {
+   "c": [
+    960,
+    600
+   ],
+   "R": 400,
+   "kind": "noisyruler",
+   "noise_at": [
+    0.1,
+    0.583
+   ]
+  },
+  "layout": "hero"
+ },
+ {
+  "id": "s5",
+  "label": "TRY TO SINK IT",
+  "parts": [
+   [
+    "So I tried to break it. A placebo first: pretend the Moon is up when it is really below the horizon. Nothing should happen, and almost nothing does.",
+    0
+   ],
+   [
+    "Then eight separate slices of the data: early years and late, seasoned watchers and others, north and south. Every slice lands between two point two six and two point four six. And small losses give the same factor as large ones.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Three attempts to break it",
+    "st": 0,
+    "size": 62,
+    "reveal": "words"
+   }
+  ],
+  "viz": {
+   "c": [
+    960,
+    600
+   ],
+   "R": 400,
+   "kind": "slices",
+   "pl_at": [
+    0.078,
+    0.26
+   ],
+   "grow_at": [
+    0.422,
+    0.703
+   ],
+   "dose_at": [
+    0.861,
+    0.973
+   ]
+  },
+  "layout": "hero"
+ },
+ {
+  "id": "s6",
+  "label": "WHAT THE FIELD SAYS",
+  "parts": [
+   [
+    "So is the textbook wrong? It turns out there is no single textbook number. Published values for these meteors run from two point two to nearly three, and the paper I read says the measurement has known problems.",
+    0
+   ],
+   [
+    "The Moon lands near the low end, using nothing but the watchers' own counts. A further check, on how bright the same watchers' meteors were, could have contradicted it, and did not.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "There is no single textbook number",
+    "st": 0,
+    "size": 62,
+    "reveal": "words"
+   }
+  ],
+  "viz": {
+   "c": [
+    960,
+    600
+   ],
+   "R": 400,
+   "kind": "staff",
+   "grow_at": [
+    0.109,
+    0.423
+   ],
+   "roll_at": [
+    0.541,
+    0.598
+   ],
+   "chk": [
+    0,
+    1
+   ],
+   "chk_at": [
+    0.864,
+    0.955
+   ]
+  },
+  "layout": "hero"
+ },
+ {
+  "id": "s7",
+  "label": "WHAT IT MEANS",
+  "parts": [
+   [
+    "If that holds, a rate reported from a sky one magnitude worse than standard, and corrected with a factor of three, comes out about a quarter too high.",
+    0
+   ],
+   [
+    "The catch: one archive, ending in two thousand eleven. Watchers may look at the sky differently under a bright Moon, and a moving meteor may not fade into skyglow the way a star does. Seven of my ten guesses held. Next: the big showers.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "If it holds, moonlit rates run a quarter high",
+    "st": 0,
+    "size": 50
+   },
+   {
+    "t": "bar",
+    "text": "One archive, 1984 to 2011.",
+    "st": 1,
+    "col": "coral",
+    "size": 42
+   },
+   {
+    "t": "bar",
+    "text": "7 of 10 guesses held.",
+    "st": 1,
+    "col": "white",
+    "size": 42
+   },
+   {
+    "t": "bar",
+    "text": "Next: the big showers.",
+    "st": 1,
+    "col": "teal",
+    "size": 42
+   },
+   {
+    "t": "src",
+    "text": "IDEA 82  ·  921,472 SPORADIC METEORS, 5,111 WATCHERS, 1984 TO 2011  ·  ONE RUN OF EACH TEST",
+    "st": 0
+   }
+  ],
+  "viz": {
+   "kind": "shower",
+   "c": [
+    1400,
+    560
+   ],
+   "R": 340,
+   "veil": [
+    1,
+    1
+   ],
+   "fix": [
+    1,
+    1
+   ],
+   "fix2": [
+    0,
+    1
+   ],
+   "fix2_at": [
+    0.273,
+    0.343
+   ]
+  }
+ }
+]

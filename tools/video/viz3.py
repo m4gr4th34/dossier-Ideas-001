@@ -1004,6 +1004,94 @@ class Viz:
             a = float(np.clip((far - kq) / 1.5 + 1, 0, 1)) if kq > 0 else 1.0; txt = ('%.1f APART' % gq) if gq > 0 else ('%.1f PAST IT' % -gq); s.lab += [(X(kq) + 0.19, Y(gq) + 0.08, 0.0, txt, s.CORAL if gq > 0.6 else (teal * 1.1 if gq > 0 else s.WARM), a), (X(kq), -0.68, 0.0, ('0' if kq == 0 else '%d KM' % kq), s.BLUE * 1.4, a)]
         s.lab += [(0.0, -0.78, 0.0, cfg.get('axis', 'KILOMETRES FROM THE SPOT ON RECORD'), s.BLUE * 1.4, 1.0), (0.6, Y(0) + 0.13, 0.0, cfg.get('zero', 'HERE THE MAP AND THE MOON AGREE'), teal * 1.1, 1.0), (0.5, 0.5, 0.0, 'HAZE?  NO', s.CORAL, s.kv(cfg, 's1', u, [0, 1], [0.05, 0.1])), (0.5, 0.38, 0.0, 'YEARS GONE BY?  NO', s.CORAL, s.kv(cfg, 's2', u, [0, 1], [0.15, 0.2])), (0.5, 0.26, 0.0, 'STOOD SOMEWHERE DARKER?', s.WARM, float(np.clip(w * 20, 0, 1)))]
         return P, C, S, 0.0, 0.0
+    def _met(s, P, C, S, r, t, q0, K, thr, seed, m=300, box=(-1.0, 1.0, -0.2, 0.75)):
+        """K meteors streaking across a patch of sky, each on its own clock; a meteor of brightness class under 'thr' is not seen. Returns the next free grain and how many classes are in view."""
+        rs = np.random.RandomState(seed); x0 = rs.uniform(box[0], box[1] - 0.3, K); y0 = rs.uniform(box[2] + 0.25, box[3], K); ang = rs.uniform(-0.9, -0.3, K); ln = rs.uniform(0.28, 0.5, K); ph = rs.uniform(0, 1, K); cls = (np.arange(K) + 0.5) / K; sp = rs.uniform(0.28, 0.42, K)
+        for k in range(K):
+            b = slice(q0, q0 + m); q0 += m; q = (t * sp[k] + ph[k]) % 1.0; act = q < 0.3; f = q / 0.3; back = r[b, 0] ** 2 * 0.22; d = np.clip(f * ln[k] - back, 0, None)
+            P[b, 0] = x0[k] + math.cos(ang[k]) * d + r[b, 1] * 0.004; P[b, 1] = y0[k] + math.sin(ang[k]) * d + r[b, 2] * 0.004; seen = float(cls[k] >= thr) * float(act) * math.sin(math.pi * min(1.0, f)) ** 0.5
+            C[b] = s.WARM[None, :] * (seen * (0.6 + 1.6 * cls[k]) * (1 - r[b, 0] ** 2) ** 2)[:, None]; S[b] = 0.9
+        return q0, int((cls >= thr).sum())
+    def _sky(s, P, C, S, r, t, q0, ns, limit, seed, box=(-1.0, 1.0, -0.2, 0.75), m=36):
+        rs = np.random.RandomState(seed); xs = rs.uniform(box[0], box[1], ns); ys = rs.uniform(box[2], box[3], ns); mag = 6.8 + np.log10(rs.uniform(0.004, 1, ns)) / 0.5
+        for i in range(ns):
+            b = slice(q0, q0 + m); q0 += m; q = float(np.clip((6.9 - mag[i]) / 4.9, 0, 1)); rad = np.sqrt(r[b, 0]) * (0.006 + 0.013 * q); ph = r[b, 1] * 2 * math.pi; P[b, 0] = xs[i] + rad * np.cos(ph); P[b, 1] = ys[i] + rad * np.sin(ph)
+            C[b] = s.WARM * ((0.3 + 1.1 * q * q) * float(np.clip((limit - mag[i]) / 0.15, 0, 1)) * (0.85 + 0.15 * math.sin(1.7 * t + i))); S[b] = 0.9
+        return q0
+    def k_shower(s, cfg, u, tau, t):
+        """Meteors over a star field with a count; the sky loses a magnitude ('veil') and the faint ones go; the count is then scaled up by the usual factor ('fix'), and against the measured one ('fix2')."""
+        n, r, g, P, C, S = s.base(); teal = np.array([0.4, 1.0, 0.85], 'float32'); veil = s.kv(cfg, 'veil', u, [0, 0], [0.3, 0.5]); fix = s.kv(cfg, 'fix', u, [0, 0], [0.6, 0.7]); fix2 = s.kv(cfg, 'fix2', u, [0, 0], [0.8, 0.9])
+        q0 = s._sky(P, C, S, r, t, 0, 120, 6.8 - 1.0 * veil, 82); q0, _ = s._met(P, C, S, r, t, q0, 14, 0.575 * veil, 182)
+        hz = slice(q0, n); P[hz, 0] = -1.05 + 2.1 * r[hz, 0]; P[hz, 1] = -0.25 - np.log(np.maximum(r[hz, 1], 1e-4)) * 0.3; C[hz] = s.BLUE[None, :] * (0.28 * veil * (P[hz, 1] < 0.8) * np.sin(math.pi * r[hz, 0]) ** 0.5)[:, None]; S[hz] = 0.85
+        seen = int(round(12 / 2.35 ** veil))
+        s.lab += [(-0.55, -0.42, 0.0, 'COUNTED THIS HOUR: %d' % seen, s.WARM, 1.0), (0.5, -0.42, 0.0, cfg.get('veil_text', 'ONE MAGNITUDE OF SKY LOST'), s.BLUE * 1.5, veil), (0.0, -0.56, 0.0, cfg.get('fix_text', 'SCALED UP BY THE USUAL FACTOR: 5 x 3 = 15'), teal * 1.1, fix), (0.0, -0.7, 0.0, cfg.get('fix2_text', 'UNDER A DARK SKY THE SAME WATCHER COUNTED 12'), s.CORAL, fix2)]
+        return P, C, S, 0.0, 0.0
+    def k_moonslide(s, cfg, u, tau, t):
+        """The Moon as a dimmer: it slides up a dashed arc ('rise'), the stars thin, a gauge beside it reads the magnitudes of limit taken, and the question about the count appears ('ask')."""
+        n, r, g, P, C, S = s.base(); teal = np.array([0.4, 1.0, 0.85], 'float32'); rise = s.kv(cfg, 'rise', u, [0, 1], [0.3, 0.7]); ask = s.kv(cfg, 'ask', u, [0, 1], [0.75, 0.82]); loss = 1.2 * rise
+        q0 = s._sky(P, C, S, r, t, 0, 130, 6.8 - loss, 282, box=(-1.0, 0.55, -0.3, 0.75)); q0, _ = s._met(P, C, S, r, t, q0, 10, 0.6 * rise, 382, box=(-1.0, 0.5, -0.3, 0.75))
+        a = slice(q0, q0 + 2500); q0 += 2500; th = math.pi * (1.0 - 0.62 * r[a, 0]); P[a, 0] = -0.2 + 0.75 * np.cos(th); P[a, 1] = -0.45 + 1.05 * np.sin(th); C[a] = s.BLUE[None, :] * (0.8 * (np.sin(r[a, 0] * 90) > 0))[:, None]; S[a] = 0.85
+        thm = math.pi * (1.0 - 0.62 * (0.04 + 0.9 * rise)); mx = -0.2 + 0.75 * math.cos(thm); my = -0.45 + 1.05 * math.sin(thm); d = slice(q0, q0 + 4500); q0 += 4500; rad = np.sqrt(r[d, 0]) * 0.11; ph = r[d, 1] * 2 * math.pi; P[d, 0] = mx + rad * np.cos(ph); P[d, 1] = my + rad * np.sin(ph); C[d] = s.WARM[None, :] * (2.0 * (0.6 + 0.4 * r[d, 2]))[:, None]; S[d] = 0.95
+        gz = slice(q0, q0 + 5000); q0 += 5000; P[gz, 0] = 0.82 + (r[gz, 0] - 0.5) * 0.1; P[gz, 1] = -0.45 + r[gz, 1] * 0.9 * (loss / 1.2); C[gz] = s.CORAL[None, :] * (1.5 * (0.4 + 0.6 * r[gz, 2]))[:, None]; S[gz] = 0.9
+        fr = slice(q0, q0 + 2500); q0 += 2500; side = r[fr, 2] < 0.5; P[fr, 0] = 0.82 + np.where(side, -0.07, 0.07); P[fr, 1] = -0.45 + r[fr, 0] * 0.9; C[fr] = s.BLUE * 0.7; S[fr] = 0.85
+        hl = slice(q0, n); P[hl, 0] = mx + g[hl, 0] * 0.4; P[hl, 1] = my + g[hl, 1] * 0.3; C[hl] = s.BLUE * (0.2 * rise); S[hl] = 0.85
+        s.lab += [(0.82, 0.55, 0.0, 'LIMIT TAKEN', s.CORAL, 1.0), (0.82, -0.55, 0.0, '%.1f MAG' % loss, s.CORAL, 1.0), (-0.2, -0.56, 0.0, cfg.get('foot', 'THE MOON: A DIMMER WHOSE SETTING CAN BE COMPUTED'), s.BLUE * 1.4, 1.0), (-0.2, -0.7, 0.0, cfg.get('ask_text', 'FOR EACH MAGNITUDE TAKEN, THE COUNT FALLS BY A FACTOR OF ?'), teal * 1.1, ask)]
+        return P, C, S, 0.0, 0.0
+    def k_fall(s, cfg, u, tau, t):
+        """Two bars first ('bars'): the loss of limit the Moon model predicts and the loss the watchers wrote down. Then the share of meteors still counted against the magnitudes the Moon takes ('curve'): the usual factor and the measured one."""
+        n, r, g, P, C, S = s.base(); teal = np.array([0.4, 1.0, 0.85], 'float32'); bars = s.kv(cfg, 'bars', u, [0, 1], [0.1, 0.25]); curve = s.kv(cfg, 'curve', u, [0, 1], [0.5, 0.75]); fa = cfg.get('usual', 3.0); fb = cfg.get('found', 2.35)
+        for j, (name, v, col) in enumerate([('PREDICTED FROM THE MOON', 1.0, s.BLUE * 1.5), ('WRITTEN DOWN BY THE WATCHERS', cfg.get('first', 0.97), teal * 1.3)]):
+            b = slice(3000 * j, 3000 * (j + 1)); a = float(np.clip(bars * 2 - j, 0, 1)); L = 0.9 * v * a; y = 0.66 - 0.16 * j; P[b, 0] = -0.1 + r[b, 0] * L; P[b, 1] = y + (r[b, 1] - 0.5) * 0.06; C[b] = col[None, :] * ((0.4 + 0.6 * r[b, 2]) * min(1.0, a * 4))[:, None]; S[b] = 0.9
+            s.lab += [(-0.58, y - 0.02, 0.0, name, col / float(np.max(col)) * 1.1, min(1.0, a * 4)), (-0.1 + L + 0.1, y - 0.02, 0.0, '%.2f' % (v * a), col / float(np.max(col)) * 1.1, min(1.0, a * 4))]
+        X = lambda m: -0.85 + 1.6 * m / 1.5; Y = lambda sh: -0.6 + 0.85 * sh; ax = slice(6000, 9000); half = r[ax, 2] < 0.6; P[ax, 0] = np.where(half, -0.9 + 1.75 * r[ax, 0], X(0) + g[ax, 0] * 0.003); P[ax, 1] = np.where(half, -0.6 + g[ax, 1] * 0.003, -0.6 + 0.88 * r[ax, 0]); C[ax] = s.BLUE * 0.6; S[ax] = 0.85
+        for j, (f_, col, dash) in enumerate([(fa, s.WARM * 1.2, True), (fb, teal * 1.5, False)]):
+            b = slice(9000 + 6000 * j, 15000 + 6000 * j); m = r[b, 0] * 1.5; P[b, 0] = X(m); P[b, 1] = Y(f_ ** -m) + g[b, 1] * 0.005; C[b] = col[None, :] * ((r[b, 0] <= curve) * (np.sin(r[b, 0] * 110) > 0 if dash else 1.0))[:, None]; S[b] = 0.9
+        intro = min(1.0, u * 12) * (1 - min(1.0, max(bars, curve) * 5)); cu = min(1.0, u / 0.2)
+        if intro > 0: s._met(P, C, S, r, t, 23000, 10, 0.0, 582, box=(-0.8, 0.8, -0.55, 0.6)); C[23000:26000] *= intro; s.lab += [(0.0, 0.1, 0.0, format(int(921472 * cu), ',') + ' SPORADIC METEORS', s.WARM, intro), (0.0, -0.06, 0.0, format(int(5111 * cu), ',') + ' WATCHERS', teal * 1.1, intro), (0.0, -0.22, 0.0, '27 YEARS, 1984 TO 2011', s.BLUE * 1.5, intro)]
+        e = float(np.clip(curve * 6 - 5, 0, 1)); mk = slice(21000, 23000); P[mk, 0] = X(1.0) + g[mk, 0] * 0.003; P[mk, 1] = -0.6 + r[mk, 1] * (Y(fb ** -1) + 0.6); C[mk] = s.BLUE[None, :] * (0.9 * e * (np.sin(r[mk, 1] * 50) > 0))[:, None]; S[mk] = 0.85
+        s.lab += [(0.5, 0.06, 0.0, cfg.get('found_text', 'SOLID: MEASURED, 2.35 TIMES FEWER'), teal * 1.1, e), (-0.36, -0.48, 0.0, cfg.get('usual_text', 'DASHED: THE USUAL FACTOR, 3'), s.WARM, e), (X(0.0), -0.7, 0.0, '0', s.BLUE * 1.4, min(1.0, curve * 8)), (X(1.0), -0.7, 0.0, '1 MAGNITUDE TAKEN', s.BLUE * 1.4, min(1.0, curve * 8)), (0.3, 0.26, 0.0, 'SHARE OF METEORS STILL COUNTED', s.BLUE * 1.4, min(1.0, curve * 8))]
+        return P, C, S, 0.0, 0.0
+    def k_noisyruler(s, cfg, u, tau, t):
+        """An illustration, not data: counts against the true limit lie along a steep line; when each limit is written down with an error ('noise') the cloud smears sideways and the fitted line flattens, from the Moon's factor to the plain one."""
+        n, r, g, P, C, S = s.base(); teal = np.array([0.4, 1.0, 0.85], 'float32'); noise = s.kv(cfg, 'noise', u, [0, 1], [0.3, 0.7]); K = 180; m = 80; rs = np.random.RandomState(482); xt = rs.uniform(5.0, 6.6, K); e = rs.normal(0, 0.316, K); yy = math.log(2.35) * (xt - 5.8) + rs.normal(0, 0.12, K)
+        X = lambda v: -0.9 + 1.8 * (v - 4.3) / 3.0; Y = lambda v: -0.05 + 0.62 * v; xs = xt + noise * e
+        for i in range(K):
+            b = slice(m * i, m * (i + 1)); rad = np.sqrt(r[b, 0]) * 0.017; ph = r[b, 1] * 2 * math.pi; P[b, 0] = X(xs[i]) + rad * np.cos(ph); P[b, 1] = Y(yy[i]) + rad * np.sin(ph); C[b] = s.WARM * 1.1; S[b] = 0.9
+        sl = math.log(2.35) * 0.213 / (0.213 + (noise * 0.316) ** 2); ln = slice(m * K, m * K + 6000); v = 4.6 + 2.4 * r[ln, 0]; P[ln, 0] = X(v); P[ln, 1] = Y(sl * (v - 5.8)) + g[ln, 1] * 0.005; col = teal * 1.5 * (1 - noise) + s.CORAL * 1.8 * noise; C[ln] = col; S[ln] = 0.9
+        gh = slice(m * K + 6000, m * K + 9000); v = 4.6 + 2.4 * r[gh, 0]; P[gh, 0] = X(v); P[gh, 1] = Y(math.log(2.35) * (v - 5.8)) + g[gh, 1] * 0.004; C[gh] = teal[None, :] * (0.7 * noise * (np.sin(r[gh, 0] * 80) > 0))[:, None]; S[gh] = 0.85
+        ax = slice(m * K + 9000, m * K + 11000); P[ax, 0] = -0.95 + 1.9 * r[ax, 0]; P[ax, 1] = -0.6 + g[ax, 1] * 0.003; C[ax] = s.BLUE * 0.6; S[ax] = 0.85
+        s.lab += [(0.0, 0.72, 0.0, 'FACTOR PER MAGNITUDE: %.2f' % math.exp(sl), col / float(np.max(col)) * 1.1, 1.0), (0.0, -0.7, 0.0, 'THE LIMIT AS IT REALLY WAS' if noise < 0.5 else 'THE LIMIT AS WRITTEN DOWN', s.BLUE * 1.4, abs(2 * noise - 1) ** 0.5), (-0.72, 0.5, 0.0, 'METEORS COUNTED', s.BLUE * 1.4, 1.0), (0.62, -0.5, 0.0, cfg.get('foot', 'AN ILLUSTRATION OF THE EFFECT'), s.BLUE * 1.4, 1.0)]
+        return P, C, S, 0.0, 0.0
+    def k_slices(s, cfg, u, tau, t):
+        """Three attempts to break the factor: a placebo with the Moon under the horizon ('pl'), eight slices of the data dropping onto a scale ('grow'), and a small loss against a large one ('dose'). The factor in use stands at 3 as a dashed post."""
+        n, r, g, P, C, S = s.base(); teal = np.array([0.4, 1.0, 0.85], 'float32'); pl = s.kv(cfg, 'pl', u, [0, 1], [0.1, 0.25]); vals = cfg.get('vals', [2.32, 2.39, 2.40, 2.26, 2.30, 2.40, 2.33, 2.46]); K = len(vals); grow = s.kv(cfg, 'grow', u, [0, K], [0.4, 0.7]); dose = s.kv(cfg, 'dose', u, [0, 1], [0.85, 0.92])
+        hz = slice(0, 2000); P[hz, 0] = -0.95 + 0.62 * r[hz, 0]; P[hz, 1] = 0.56 + g[hz, 1] * 0.003; C[hz] = s.BLUE * (0.8 * pl); S[hz] = 0.85
+        mo = slice(2000, 4500); ph = r[mo, 1] * 2 * math.pi; rad = 0.07 + g[mo, 0] * 0.004; P[mo, 0] = -0.64 + rad * np.cos(ph); P[mo, 1] = 0.44 + rad * np.sin(ph) - 0.02 * math.sin(0.8 * t) ** 2; C[mo] = s.WARM[None, :] * (0.9 * pl * (np.sin(ph * 9) > 0))[:, None]; S[mo] = 0.85
+        X = lambda v: -0.9 + 1.8 * (v - 2.0) / 1.1; y0 = -0.42; ax = slice(4500, 7000); P[ax, 0] = -0.95 + 1.9 * r[ax, 0]; P[ax, 1] = y0 + g[ax, 1] * 0.003; C[ax] = s.BLUE * 0.7; S[ax] = 0.85
+        po = slice(7000, 9000); P[po, 0] = X(3.0) + g[po, 0] * 0.003; P[po, 1] = y0 + 0.5 * r[po, 1]; C[po] = s.WARM[None, :] * (1.0 * (np.sin(r[po, 1] * 50) > 0))[:, None]; S[po] = 0.85
+        for i, v in enumerate(vals):
+            b = slice(9000 + 900 * i, 9000 + 900 * (i + 1)); a = float(np.clip(grow - i, 0, 1)); a = 1 - (1 - a) ** 3; yy = y0 + 0.06 + 0.055 * (i % 4) + (1 - a) * 0.6; rad = np.sqrt(r[b, 0]) * 0.026; ph = r[b, 1] * 2 * math.pi; P[b, 0] = X(v) + rad * np.cos(ph); P[b, 1] = yy + rad * np.sin(ph); C[b] = teal * (1.5 * min(1.0, a * 3)); S[b] = 0.9
+        for j, v in enumerate(cfg.get('dose_vals', [2.37, 2.34])):
+            b = slice(16200 + 1200 * j, 16200 + 1200 * (j + 1)); k4 = (r[b, 0] * 4).astype(int) % 4; f = r[b, 1]; cx_ = X(v); cy_ = y0 - 0.1 - 0.0 * j; dx = np.where(k4 == 0, f, np.where(k4 == 1, 1 - f, np.where(k4 == 2, -f, f - 1))) * 0.035; dy = np.where(k4 == 0, 1 - f, np.where(k4 == 1, -f, np.where(k4 == 2, f - 1, f))) * 0.035
+            P[b, 0] = cx_ + dx + (0.0 if j == 0 else 0.0); P[b, 1] = cy_ + dy - 0.07 * j; C[b] = s.CORAL * (1.6 * dose); S[b] = 0.9
+        for k in range(6): s.lab.append((X(2.0 + 0.2 * k), y0 - 0.32, 0.0, '%.1f' % (2.0 + 0.2 * k), s.BLUE * 1.4, 1.0))
+        s.lab += [(0.36, 0.6, 0.0, cfg.get('pl1', 'PLACEBO: THE MOON BELOW THE HORIZON'), s.WARM, pl), (0.36, 0.46, 0.0, cfg.get('pl2', 'COUNT CHANGES BY 0.95: ALMOST NOTHING'), teal * 1.1, float(np.clip(pl * 3 - 2, 0, 1))), (X(2.36), y0 + 0.36, 0.0, cfg.get('g1', 'EIGHT SLICES: 2.26 TO 2.46'), teal * 1.1, float(np.clip(grow - K + 1, 0, 1))), (X(3.0), y0 + 0.57, 0.0, 'THE FACTOR IN USE', s.WARM, 1.0), (X(2.36) + 0.66, y0 - 0.14, 0.0, cfg.get('d1', 'SMALL LOSS 2.37, LARGE LOSS 2.34'), s.CORAL, dose)]
+        return P, C, S, 0.0, 0.0
+    def k_staff(s, cfg, u, tau, t):
+        """Published values of the factor as notes on five lines ('notes': year label, low, high), appearing one by one ('grow'); then the Moon rolls along the bottom line and stops at its own value ('roll')."""
+        n, r, g, P, C, S = s.base(); teal = np.array([0.4, 1.0, 0.85], 'float32'); notes = cfg.get('notes', [['A 1994 STUDY', 2.2, 2.5], ['A 2015 STUDY', 2.5, 2.5], ['A 2020 STUDY', 2.49, 2.61], ['CAMERAS, 2024', 2.37, 3.33], ['A 2006 STUDY', 2.8, 3.1]]); K = len(notes); grow = s.kv(cfg, 'grow', u, [0, K], [0.2, 0.6]); roll = s.kv(cfg, 'roll', u, [0, 1], [0.7, 0.9]); X = lambda v: -0.9 + 1.8 * (v - 2.0) / 1.4
+        for j in range(K):
+            ln = slice(1200 * j, 1200 * (j + 1)); P[ln, 0] = -0.95 + 1.9 * r[ln, 0]; P[ln, 1] = 0.55 - 0.2 * j + g[ln, 1] * 0.003; C[ln] = s.BLUE * 0.45; S[ln] = 0.85
+        for j, (name, lo, hi) in enumerate(notes):
+            a = float(np.clip(grow - j, 0, 1)); a = 1 - (1 - a) ** 3; y = 0.55 - 0.2 * j; b = slice(6000 + 2200 * j, 6000 + 2200 * (j + 1)); mid = (lo + hi) / 2; q = int(2200 * 0.55); bar = slice(b.start, b.start + q); dot = slice(b.start + q, b.stop)
+            P[bar, 0] = X(mid) + (X(lo) - X(mid) + (X(hi) - X(lo)) * r[bar, 0]) * a; P[bar, 1] = y + (r[bar, 1] - 0.5) * 0.03; C[bar] = s.WARM[None, :] * (0.9 * (0.4 + 0.6 * r[bar, 2]) * min(1.0, a * 4))[:, None]; S[bar] = 0.9
+            rad = np.sqrt(r[dot, 0]) * 0.035; ph = r[dot, 1] * 2 * math.pi; P[dot, 0] = X(mid) + rad * np.cos(ph); P[dot, 1] = y + rad * np.sin(ph); C[dot] = s.WARM * (1.6 * min(1.0, a * 4)); S[dot] = 0.9
+            s.lab.append((X(hi) + 0.05 + 0.017 * (len(name) + 6), y + 0.07, 0.0, '%s: %s' % (name, ('%.2f' % mid) if hi - lo < 0.2 else ('%.1f TO %.1f' % (lo, hi))) if name != 'CAMERAS, 2024' else 'CAMERAS, 2024: 2.85', s.WARM, min(1.0, a * 4)))
+        mv = cfg.get('moon', 2.35); mx = X(1.9 + (mv - 1.9) * roll); my = -0.5; d = slice(17000, 22000); rad = np.sqrt(r[d, 0]) * 0.1; ph = r[d, 1] * 2 * math.pi + (mx / 0.1); P[d, 0] = mx + rad * np.cos(ph); P[d, 1] = my + rad * np.sin(ph); C[d] = s.WARM[None, :] * (2.0 * (0.45 + 0.55 * (np.sin(ph * 3) > -0.3)) * min(1.0, roll * 8))[:, None]; S[d] = 0.95
+        e = float(np.clip(roll * 8 - 7, 0, 1)); vl = slice(22000, 25000); P[vl, 0] = X(mv) + g[vl, 0] * 0.003; P[vl, 1] = -0.38 + 1.05 * r[vl, 1]; C[vl] = teal[None, :] * (1.2 * e * (np.sin(r[vl, 1] * 60) > 0))[:, None]; S[vl] = 0.85
+        for k in range(8): s.lab.append((X(2.0 + 0.2 * k), -0.72, 0.0, '%.1f' % (2.0 + 0.2 * k), s.BLUE * 1.4, 1.0))
+        s.lab += [(X(mv) + 0.42, -0.5, 0.0, cfg.get('moon_text', 'THE MOON: 2.35'), teal * 1.1, e), (0.42, -0.4, 0.0, cfg.get('chk_text', 'THEIR BRIGHTNESS TALLIES: NO CONTRADICTION'), s.CORAL, s.kv(cfg, 'chk', u, [0, 0], [0.8, 0.9]))]
+        return P, C, S, 0.0, 0.0
     def k_twin(s, cfg, u, tau, t):
         """Two columns growing side by side from the same floor over the same years ('grow'): the median paper in pages and the mean abstract in words, each drawn against its own 2019 height, so the two rises can be compared."""
         n, r, g, P, C, S = s.base(); grow = s.kv(cfg, 'grow', u, [0, 1], [0.1, 0.65]); cols = ((-0.5, 11, 18, 'THE PAPER', '%d PAGES', s.CORAL * 2.0), (0.5, 144, 180, 'ITS ABSTRACT', '%d WORDS', np.array([0.4, 1.0, 0.85], 'float32') * 1.5)); m = (n - 2000) // 2; base = -0.62
