@@ -1,0 +1,9 @@
+October 2022: 3267 papers listed in cs.LG, 18 with "github" in the abstract, 0.6%
+October 2024: 4832 papers listed in cs.LG, 25 with "github" in the abstract, 0.5%
+October 2026: 7010 papers listed in cs.LG, 16 with "github" in the abstract, 0.2%
+April 2022: 1976 papers listed in cs.LG, 10 with "github" in the abstract, 0.5%
+April 2024: 2779 papers listed in cs.LG, 28 with "github" in the abstract, 1.0%
+April 2026: 3982 papers listed in cs.LG, 16 with "github" in the abstract, 0.4%
+U1 whole October, 2026 lower than 2024: MET
+U2 whole April, 2026 lower than 2024: MET
+U3 whole October 2024 within 3 points of 14.0%: NOT MET

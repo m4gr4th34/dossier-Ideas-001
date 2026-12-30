@@ -2910,6 +2910,24 @@
     "expr": "1000 / 7010 * 31",
     "lo": 4.4,
     "hi": 4.5
+   },
+   {
+    "label": "Idea 83: 632 of 4,832 abstracts in October 2024 is 13.1 percent",
+    "expr": "632 / 4832 * 100",
+    "lo": 13.0,
+    "hi": 13.1
+   },
+   {
+    "label": "Idea 83: 599 of 7,010 abstracts in October 2026 is 8.5 percent",
+    "expr": "599 / 7010 * 100",
+    "lo": 8.5,
+    "hi": 8.6
+   },
+   {
+    "label": "Idea 83: one of four, two of three and one of three is four of ten predictions met, 40 percent",
+    "expr": "(1 + 2 + 1) * 100 / (4 + 3 + 3)",
+    "lo": 40.0,
+    "hi": 40.0
    }
   ]
  }
