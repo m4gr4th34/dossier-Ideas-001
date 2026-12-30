@@ -1,0 +1,11 @@
+lab | resistance starts to fall | reaches zero | margin over the 2019 record of 250 K, by onset
+Song and others (Jilin) | above 270 K (-3 C at the figure used) | 262 K = -11 C (cooling), 287 K = +14 C (warming) | +20 K
+Wu and others (Jilin) | above 270 K (-3 C at the figure used) | 236 K = -37 C | +20 K
+Du, Guo and others (Max Planck) | 258 to 267 K (-6 C at the figure used) | 243 K = -30 C | +17 K
+Du lower end: 258 K = -15 C, margin +8 K
+old record 250 K = -23 C; kitchen freezer -18 C = 255 K; first preprint 298 K = +25 C
+zero-resistance figures: -11, -30, -37 C; mean of 262, 243, 236 = 247 K = -26 C
+Song: cooling 262 K and warming 287 K differ by 25 K; halfway is 274.5 K = +1.4 C
+labs whose zero-resistance figure is at or above 273.15 K: cooling 0 of 3; with the warming figure 1 of 3
+labs whose onset beats 250 K: 3 of 3
+pressure: 187 to 272 GPa = 1.85 to 2.68 million atmospheres = 51% to 75% of the centre of the Earth

@@ -1,0 +1,548 @@
+[
+ {
+  "id": "s1",
+  "label": "EPIC RESULT",
+  "look": "particles",
+  "theme": "silver",
+  "series": "EPIC RESULT  ·  30 DEC 2026",
+  "layout": "hero",
+  "thumb_at": 0.8,
+  "parts": [
+   [
+    "Epic result. A superconductor carries electricity with no loss at all, and it usually needs extreme cold.",
+    0
+   ],
+   [
+    "This month, three labs reported one that starts working near the freezing point of water. Not far from a kitchen freezer.",
+    1
+   ],
+   [
+    "There is a catch, and it is enormous. But first: is the headline true?",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "tag",
+    "text": "NATURE  ·  16 DECEMBER 2026",
+    "st": 0,
+    "col": "coral"
+   },
+   {
+    "t": "title",
+    "text": "Superconductivity near 0 °C. Three labs.",
+    "st": 0,
+    "px": 80,
+    "reveal": "words"
+   }
+  ],
+  "viz": {
+   "kind": "iceloop",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "clear": 1,
+   "T": {
+    "carries": 3.52,
+    "noloss": 5.02,
+    "needs": 7.32,
+    "cold": 9.12,
+    "three": 10.72,
+    "starts": 12.12,
+    "water": 15.22,
+    "kitchen": 16.82,
+    "freezer": 17.5,
+    "catch": 18.92,
+    "enormous": 20.22,
+    "headline": 23.32,
+    "true": 23.82
+   }
+  }
+ },
+ {
+  "id": "s2",
+  "label": "THE LONG WAIT",
+  "parts": [
+   [
+    "Below a certain temperature, a superconductor loses all electrical resistance. For most, that is hundreds of degrees below zero.",
+    0
+   ],
+   [
+    "In twenty nineteen, a compound of lanthanum and hydrogen, crushed between diamonds, set the record: about minus twenty-three Celsius.",
+    1
+   ],
+   [
+    "Then, for seven years, no confirmed result went higher. Two claims of room temperature were published, and withdrawn.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Seven years stuck at −23 °C",
+    "st": 0,
+    "size": 68
+   },
+   {
+    "t": "bar",
+    "text": "2019: lanthanum and hydrogen.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Two bigger claims, both withdrawn.",
+    "st": 2,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "DROZDOV AND OTHERS  ·  NATURE, 2019",
+    "st": 1
+   }
+  ],
+  "viz": {
+   "kind": "sevenyears",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "clear": 1,
+   "T": {
+    "below": 0.44,
+    "loses": 3.44,
+    "resist": 5.64,
+    "most": 6.44,
+    "hundreds": 7.44,
+    "zero": 9.53,
+    "n2019": 11.24,
+    "compound": 11.84,
+    "crushed": 14.44,
+    "diamonds": 15.34,
+    "record": 16.24,
+    "minus": 17.74,
+    "c23": 18.84,
+    "then": 20.34,
+    "seven": 21.24,
+    "years": 22.64,
+    "higher": 24.34,
+    "two": 24.84,
+    "room": 25.74,
+    "roomt": 26.64,
+    "published": 26.84,
+    "withdrawn": 28.24
+   }
+  },
+  "layout": "hero"
+ },
+ {
+  "id": "s3",
+  "label": "WHAT THREE LABS DID",
+  "parts": [
+   [
+    "In twenty twenty-four, a computer search predicted a better recipe: add scandium.",
+    0
+   ],
+   [
+    "Three teams made it, two in China and one in Germany. Each squeezed a speck of metal and a source of hydrogen between two diamonds, to about two million times the pressure of the air, and heated it with a laser.",
+    1
+   ],
+   [
+    "In every lab, the resistance began to fall near zero Celsius. Above minus three in two of them. Minus six, at best, in the third.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Add scandium. Squeeze. Heat.",
+    "st": 0,
+    "size": 68
+   },
+   {
+    "t": "bar",
+    "text": "Two million atmospheres.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Resistance starts to fall near 0 °C.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "THREE PAPERS  ·  NATURE, 16 DEC 2026",
+    "st": 1
+   }
+  ],
+  "viz": {
+   "kind": "recipe",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "clear": 1,
+   "T": {
+    "n2024": 1.25,
+    "search": 2.45,
+    "recipe": 3.95,
+    "add": 4.95,
+    "scandium": 5.45,
+    "three": 6.85,
+    "china": 8.85,
+    "germany": 10.05,
+    "each": 10.75,
+    "metal": 12.45,
+    "hydrogen": 13.85,
+    "between": 14.75,
+    "diamonds": 15.55,
+    "million": 17.25,
+    "times": 18.25,
+    "air": 19.45,
+    "laser": 21.25,
+    "every": 22.65,
+    "fall": 24.95,
+    "zero": 25.95,
+    "m3": 29.25,
+    "minus6": 29.95,
+    "six": 31.65,
+    "third": 33.08
+   }
+  },
+  "layout": "right"
+ },
+ {
+  "id": "s4",
+  "label": "MY CHECK",
+  "parts": [
+   [
+    "But starting to fall is not zero. So I lined the three papers up by the strict test: where does the resistance actually reach zero?",
+    0
+   ],
+   [
+    "Minus eleven. Minus thirty. Minus thirty-seven.",
+    1
+   ],
+   [
+    "And that minus eleven was measured while cooling. Measured while warming, the same lab got plus fourteen. The thermometer lags the sample, so the truth likely sits in between.",
+    2
+   ],
+   [
+    "So: zero resistance at the freezing point is possible in one lab, and not shown in the other two.",
+    3
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Which zero?",
+    "st": 0,
+    "size": 76
+   },
+   {
+    "t": "bar",
+    "text": "Reaches zero at −11, −30, −37 °C.",
+    "st": 1,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "One lab: −11 cooling, +14 warming.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "para",
+    "text": "My reading of three abstracts. No test run.",
+    "st": 3,
+    "size": 36,
+    "font": "serif"
+   }
+  ],
+  "viz": {
+   "kind": "threefalls",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "clear": 1,
+   "T": {
+    "starting": 0.8,
+    "fall": 1.6,
+    "notzero": 2.7,
+    "lined": 4.0,
+    "strict": 5.8,
+    "reach": 9.0,
+    "m11": 11.85,
+    "m30": 13.18,
+    "m37": 14.52,
+    "cooling": 17.4,
+    "warming": 18.8,
+    "plus": 20.9,
+    "p14": 22.7,
+    "thermo": 22.8,
+    "truth": 25.4,
+    "between": 26.5,
+    "freezing": 29.6,
+    "possible": 30.6,
+    "shown": 33.0,
+    "two": 34.37
+   }
+  }
+ },
+ {
+  "id": "s5",
+  "label": "WHY IT IS EPIC",
+  "parts": [
+   [
+    "Now look at what held up. The old record, minus twenty-three, was, as far as I can tell, also a starting point and not a zero. By that yardstick, all three labs beat it.",
+    0
+   ],
+   [
+    "A material predicted by computer was made by three teams at once. One sample was still superconducting nine months later.",
+    1
+   ],
+   [
+    "And the claim got smaller under review. Last year's first draft said room temperature: twenty-five Celsius. The published paper says above minus three. It shrank, and it survived.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "It shrank, and it survived",
+    "st": 0,
+    "size": 68
+   },
+   {
+    "t": "bar",
+    "text": "All three beat the old record.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Predicted in 2024. Made three times.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Draft: 25 °C. Print: above −3 °C.",
+    "st": 2,
+    "col": "coral",
+    "size": 44
+   }
+  ],
+  "viz": {
+   "kind": "cutgem",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "clear": 1,
+   "T": {
+    "record": 3.32,
+    "m23": 5.42,
+    "starting": 8.72,
+    "yard": 11.82,
+    "all": 12.52,
+    "beat": 13.42,
+    "predicted": 15.42,
+    "computer": 16.02,
+    "made": 17.22,
+    "once": 19.02,
+    "one": 19.12,
+    "nine": 21.82,
+    "later": 23.44,
+    "claim": 24.92,
+    "smaller": 25.62,
+    "draft": 28.42,
+    "t25": 31.62,
+    "published": 32.32,
+    "above": 33.72,
+    "m3": 36.22,
+    "shrank": 36.42,
+    "survived": 38.12
+   }
+  },
+  "layout": "right"
+ },
+ {
+  "id": "s6",
+  "label": "THE CATCH",
+  "parts": [
+   [
+    "The catch. The pressure is more than half of that at the centre of the Earth. Let go, and the material falls apart.",
+    0
+   ],
+   [
+    "The samples are smaller than the width of a hair.",
+    1
+   ],
+   [
+    "Nobody has yet shown the other signature of a superconductor: pushing a magnetic field out. And the labs do not agree on which crystal is doing the work.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "The catch: the pressure",
+    "st": 0,
+    "size": 68
+   },
+   {
+    "t": "step",
+    "text": "Over half the pressure at the Earth’s centre.",
+    "st": 0,
+    "pt": 13
+   },
+   {
+    "t": "step",
+    "text": "Samples smaller than a hair’s width.",
+    "st": 1,
+    "pt": 12
+   },
+   {
+    "t": "step",
+    "text": "No magnetic proof yet. No agreed crystal.",
+    "st": 2,
+    "pt": 11
+   }
+  ],
+  "viz": {
+   "kind": "letgo",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "clear": 1,
+   "T": {
+    "pressure": 1.77,
+    "half": 2.67,
+    "earth": 5.47,
+    "letgo": 5.57,
+    "falls": 7.27,
+    "samples": 9.17,
+    "hair": 11.74,
+    "nobody": 12.67,
+    "signature": 14.67,
+    "pushing": 17.07,
+    "out": 18.77,
+    "labs": 19.67,
+    "agree": 20.67,
+    "crystal": 21.77,
+    "work": 22.99
+   }
+  }
+ },
+ {
+  "id": "s7",
+  "label": "THE SCORE",
+  "parts": [
+   [
+    "The score. Size: four out of five. The warmest superconductor that more than one lab has seen.",
+    0
+   ],
+   [
+    "Proof: three. Three labs, but one signature is missing, and I read the summaries and reports, not the full papers.",
+    1
+   ],
+   [
+    "Reach: one. Eight out of fifteen.",
+    2
+   ],
+   [
+    "Nothing leaves the diamonds yet. But for the first time, the cold is no longer the hard part. The pressure is.",
+    3
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "The score",
+    "st": 0,
+    "size": 76
+   },
+   {
+    "t": "dots",
+    "met": 4,
+    "of": 5,
+    "text": "SIZE",
+    "st": 0
+   },
+   {
+    "t": "dots",
+    "met": 3,
+    "of": 5,
+    "text": "PROOF",
+    "st": 1
+   },
+   {
+    "t": "dots",
+    "met": 1,
+    "of": 5,
+    "text": "REACH",
+    "st": 2
+   },
+   {
+    "t": "bar",
+    "text": "8 out of 15",
+    "st": 2,
+    "col": "teal",
+    "size": 60
+   },
+   {
+    "t": "para",
+    "text": "Scores are the AI's own judgment.",
+    "st": 2,
+    "col": "coral",
+    "size": 40,
+    "font": "serif"
+   }
+  ],
+  "layout": "hero",
+  "viz": {
+   "kind": "thaw",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "four": 2.88,
+    "seen": 7.5,
+    "three": 10.48,
+    "missing": 12.38,
+    "reach": 18.68,
+    "one": 20.08,
+    "nothing": 23.38,
+    "leaves": 23.88,
+    "diamonds": 24.18,
+    "yet": 24.58,
+    "cold": 27.48,
+    "hard": 29.48,
+    "pressure": 30.08,
+    "end": 30.98
+   }
+  }
+ }
+]

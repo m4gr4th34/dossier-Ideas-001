@@ -2014,6 +2014,570 @@ class Viz:
         q = s.rnd; dr = (q[:, 1] + 0.045 * t * (0.6 + q[:, 2])) % 1; onp = q[:, 3] < 0.0045; ptx = bx + 60 + (q[:, 0] - 0.62) * 900 - 60 * np.sin(3 * dr + 6 * q[:, 4]); s._qbase(ptx, 470 + 350 * dr, s.QPK * 0.6 + s.QGD * 0.4, onp * 26 * np.sin(np.pi * dr) * (0.5 + 0.9 * wm2), 2.1)
         return s._qend(cfg)
     # <<< new_kinds_sqagers.py
+    # >>> new_kinds_epic1230.py
+    # ---- Epic result of 30 Dec 2026, "Superconductivity near 0 C": seven pictures made for it.
+    # A small ray tracer of their own (real refraction in diamond and ice, C code below) laid over a painted sheet of half-size pixels, with grains of light on top. Places are pixels; c [960, 540], R 540.
+    _VSRC = r'''
+#include <math.h>
+#include <string.h>
+typedef struct { float x, y, z; } V;
+static inline V v(float a, float b, float c) { V r = {a, b, c}; return r; }
+static inline V add(V a, V b) { return v(a.x + b.x, a.y + b.y, a.z + b.z); }
+static inline V sub(V a, V b) { return v(a.x - b.x, a.y - b.y, a.z - b.z); }
+static inline V mul(V a, float k) { return v(a.x * k, a.y * k, a.z * k); }
+static inline V had(V a, V b) { return v(a.x * b.x, a.y * b.y, a.z * b.z); }
+static inline float dot(V a, V b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+static inline V nrm(V a) { return mul(a, 1.0f / sqrtf(dot(a, a) + 1e-20f)); }
+static inline float clp(float x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+static inline float sst(float a, float b, float x) { x = clp((x - a) / (b - a)); return x * x * (3 - 2 * x); }
+typedef struct { int ns, nc, np, nl, ne; const float *sph, *cap, *pol, *pl, *lit, *env, *flo; const float *bs, *bc; } Sc;      /* one scene */
+static inline float hsh(int x, int y, int z) { unsigned h = (unsigned)x * 374761393u + (unsigned)y * 668265263u + (unsigned)z * 2147483647u; h = (h ^ (h >> 13)) * 1274126177u; return ((h ^ (h >> 16)) & 0xffff) / 65535.0f; }
+static float noi(V p) { int i = (int)floorf(p.x), j = (int)floorf(p.y), k = (int)floorf(p.z); float a = p.x - i, b = p.y - j, c = p.z - k, r = 0; a = a * a * (3 - 2 * a); b = b * b * (3 - 2 * b); c = c * c * (3 - 2 * c);
+  for (int q = 0; q < 8; q++) r += hsh(i + (q & 1), j + ((q >> 1) & 1), k + (q >> 2)) * ((q & 1) ? a : 1 - a) * (((q >> 1) & 1) ? b : 1 - b) * ((q >> 2) ? c : 1 - c); return r; }
+static V envc(const Sc* S, V d) { const float* e = S->env; float k = clp(0.5f + 0.5f * d.y); V c = v(e[3] + (e[0] - e[3]) * k, e[4] + (e[1] - e[4]) * k, e[5] + (e[2] - e[5]) * k);
+  for (int i = 0; i < S->ne; i++) { const float* b = e + 6 + 8 * i; float w = d.x * b[0] + d.y * b[1] + d.z * b[2]; if (w > b[3]) { w = sst(b[3], b[4], w); c.x += b[5] * w; c.y += b[6] * w; c.z += b[7] * w; } } return c; }
+/* solid things: balls (x y z r, R G B, glow, shine, metal) and rods (a, b, r, R G B, glow, shine, metal, skip) */
+#define CH 11
+static inline int miss(const float* b, V o, V d, float t) { V c = sub(v(b[0], b[1], b[2]), o); float q = dot(c, d), r2 = b[3] * b[3], cc = dot(c, c); if (cc <= r2) return 0; if (q < 0) return 1; if (cc - q * q > r2) return 1; return q - b[3] > t; }
+static int opaq(const Sc* S, V o, V d, float* t, V* n, const float** m) { int hit = 0;
+  for (int i = 0; i < S->ns; i++) { if (i % CH == 0 && miss(S->bs + 4 * (i / CH), o, d, *t)) { i += CH - 1; continue; } const float* s = S->sph + 10 * i; V c = sub(o, v(s[0], s[1], s[2])); float b = dot(c, d), q = b * b - dot(c, c) + s[3] * s[3]; if (q < 0) continue; q = sqrtf(q); float h = -b - q; if (h < 1e-4f || h >= *t) continue; *t = h; *n = mul(add(c, mul(d, h)), 1 / s[3]); *m = s + 4; hit = 1; }
+  for (int i = 0; i < S->nc; i++) { if (i % CH == 0 && miss(S->bc + 4 * (i / CH), o, d, *t)) { i += CH - 1; continue; } const float* s = S->cap + 14 * i; V a = v(s[0], s[1], s[2]), ba = sub(v(s[3], s[4], s[5]), a), oa = sub(o, a); float r = s[6], bb = dot(ba, ba), bd = dot(ba, d), bo = dot(ba, oa), dd = dot(d, oa), oo = dot(oa, oa), A = bb - bd * bd, B = bb * dd - bo * bd, C = bb * oo - bo * bo - r * r * bb, h = B * B - A * C; if (h < 0) continue;
+    float q = (-B - sqrtf(h)) / A, y = bo + q * bd; if (!(y > 0 && y < bb)) { V oc = y <= 0 ? oa : sub(oa, ba); float b2 = dot(d, oc), c2 = dot(oc, oc) - r * r; h = b2 * b2 - c2; if (h < 0) continue; q = -b2 - sqrtf(h); }
+    if (q < 1e-4f || q >= *t) continue; *t = q; V p = add(oa, mul(d, q)); float f = clp(dot(p, ba) / bb); *n = mul(sub(p, mul(ba, f)), 1 / r); *m = s + 7; hit = 1; }
+  return hit; }
+static V shade(const Sc* S, V p, V n, V d, const float* m) { V col = v(m[0], m[1], m[2]), L = nrm(v(-0.45f, 0.75f, -0.55f)); float k = dot(n, L); float sh = 1; if (k > 0) { float t = 50; V q; const float* w; if (opaq(S, add(p, mul(n, 2e-3f)), L, &t, &q, &w)) sh = 0.25f; } k = clp(k) * sh;
+  float rim = clp(1 + dot(n, d)); rim = rim * rim * rim; V h = nrm(sub(L, d)); float sp = powf(clp(dot(n, h)), 60) * sh * m[4]; V R = sub(d, mul(n, 2 * dot(d, n))); V e = envc(S, R);
+  V c = add(mul(col, 0.10f + 0.95f * k + 0.10f * clp(0.5f + 0.5f * n.y)), v(0.35f * rim * 0.7f, 0.35f * rim * 0.85f, 0.35f * rim)); c = add(mul(c, 1 - 0.7f * m[5]), mul(had(e, add(mul(col, m[5]), v(0.06f, 0.06f, 0.06f))), 0.8f)); c = add(c, v(sp, sp, sp));
+  for (int i = 0; i < S->nl; i++) { const float* l = S->lit + 7 * i; V q = sub(v(l[0], l[1], l[2]), p); float r2 = dot(q, q); float w = clp(dot(n, q) / sqrtf(r2 + 1e-9f)) / (1 + r2 * l[6]); c = add(c, mul(had(col, v(l[3], l[4], l[5])), w)); }
+  return add(c, mul(col, m[3] * (0.55f + 0.45f * clp(-dot(n, d))))); }
+static float enter(const Sc* S, const float* P, V o, V d, V* n, float* edge) { V c = sub(v(P[6], P[7], P[8]), o); float b = dot(c, d); if (dot(c, c) - b * b > P[9] * P[9]) return -1; if (b < 0 && dot(c, c) > P[9] * P[9]) return -1; const float* q = S->pl + 4 * (int)P[0]; int m = (int)P[1]; float t0 = -1e9f, t1 = 1e9f; int k = -1;
+  for (int i = 0; i < m; i++, q += 4) { float a = q[0] * d.x + q[1] * d.y + q[2] * d.z, h = q[3] - (q[0] * o.x + q[1] * o.y + q[2] * o.z); if (fabsf(a) < 1e-7f) { if (h < 0) return -1; continue; } h /= a; if (a < 0) { if (h > t0) { t0 = h; k = i; } } else if (h < t1) t1 = h; }
+  if (t0 > t1 || t0 < 1e-4f || k < 0) return -1; q = S->pl + 4 * (int)P[0]; *n = v(q[4 * k], q[4 * k + 1], q[4 * k + 2]); V p = add(o, mul(d, t0)); float e = 1e9f;
+  for (int i = 0; i < m; i++) if (i != k) { float cs = q[4 * i] * n->x + q[4 * i + 1] * n->y + q[4 * i + 2] * n->z, g = q[4 * i + 3] - (q[4 * i] * p.x + q[4 * i + 1] * p.y + q[4 * i + 2] * p.z); if (cs > 0.99999f) continue; g /= sqrtf(1 - cs * cs + 1e-6f); if (g < e) e = g; } *edge = e; return t0; }
+static float fres(float c, float n) { float r0 = (n - 1) / (n + 1); r0 *= r0; float k = 1 - c; float k2 = k * k; return r0 + (1 - r0) * k2 * k2 * k; }
+static int refr(V d, V n, float eta, V* o) { float c = -dot(n, d), k = 1 - eta * eta * (1 - c * c); if (k < 0) return 0; *o = nrm(add(mul(d, eta), mul(n, eta * c - sqrtf(k)))); return 1; }
+static V trace(const Sc* S, V o, V d, int dep, float* al, float px);
+static V glass(const Sc* S, const float* P, V p, V n, V d, float edge, int dep, float px) { float ior = P[2]; V col, thr = v(1, 1, 1); float F = fres(-dot(n, d), ior), a0; V R = sub(d, mul(n, 2 * dot(d, n))); V rc = envc(S, R); { float t = 60; V m; const float* w; if (opaq(S, add(p, mul(n, 1e-3f)), R, &t, &m, &w)) rc = shade(S, add(p, mul(R, t)), m, R, w); } col = mul(rc, F * 1.15f);
+  V i; if (!refr(d, n, 1 / ior, &i)) return col; thr = mul(thr, 1 - F); V o = sub(p, mul(n, 1e-4f)); const float* q0 = S->pl + 4 * (int)P[0]; int m = (int)P[1]; float fog = P[11];
+  for (int b = 0; b < (dep ? 3 : 7); b++) { float t1 = 1e9f; int k = -1; const float* q = q0; for (int j = 0; j < m; j++, q += 4) { float a = q[0] * i.x + q[1] * i.y + q[2] * i.z; if (a < 1e-6f) continue; float h = (q[3] - (q[0] * o.x + q[1] * o.y + q[2] * o.z)) / a; if (h < t1) { t1 = h; k = j; } } if (k < 0) break; if (t1 < 0) t1 = 0;
+    float t = t1; V nn; const float* w; int hit = opaq(S, o, i, &t, &nn, &w); float L = t; if (fog > 0) { V mid = add(o, mul(i, L * 0.5f)); float g = noi(mul(mid, 3.1f)) * 0.6f + noi(mul(mid, 8.3f)) * 0.4f; float f = 1 - expf(-fog * L * (0.25f + 2.2f * g * g)); V fc = add(v(0.20f, 0.34f, 0.44f), v(0, 0, 0)); for (int z = 0; z < S->nl; z++) { const float* l = S->lit + 7 * z; V qv = sub(v(l[0], l[1], l[2]), mid); float ww = 0.5f / (1 + dot(qv, qv) * l[6]); fc = add(fc, v(l[3] * ww, l[4] * ww, l[5] * ww)); } col = add(col, mul(had(thr, fc), f)); thr = mul(thr, 1 - f); }
+    thr = had(thr, v(expf(-P[3] * L), expf(-P[4] * L), expf(-P[5] * L))); if (hit) { col = add(col, had(thr, shade(S, add(o, mul(i, t)), nn, i, w))); break; }
+    q = q0 + 4 * k; V N = v(q[0], q[1], q[2]), pe = add(o, mul(i, t1)), out; float ci = dot(N, i); V IN = mul(N, -1);
+    if (refr(i, IN, ior, &out)) { float co = clp(dot(out, N)), G = fres(co, ior); V c; float tt = 60; V n2; const float* w2; V po = add(pe, mul(N, 1e-3f)); int solid = opaq(S, po, out, &tt, &n2, &w2), oth = 0; float ed; for (int z = 0; z < S->np; z++) { const float* P2 = S->pol + 12 * z; if (P2 == P) continue; V n3; float h = enter(S, P2, po, out, &n3, &ed); if (h > 0 && h < tt) oth = 1; }
+      if (oth && dep < 1) c = trace(S, po, out, dep + 1, &a0, px); else if (solid) c = shade(S, add(po, mul(out, tt)), n2, out, w2); else if (S->flo[0] > 0 && out.y < -0.02f && dep < 1) c = trace(S, po, out, dep + 1, &a0, px); else { V r, bl; c = envc(S, out); if (P[2] > 2 && refr(i, IN, ior * 0.986f, &r) && refr(i, IN, ior * 1.016f, &bl)) { c.x = envc(S, r).x; c.z = envc(S, bl).z; } }
+      col = add(col, mul(had(thr, c), 1 - G)); thr = mul(thr, G); if (thr.y < 0.03f) break; }
+    i = sub(i, mul(N, 2 * ci)); o = sub(pe, mul(N, 1e-4f)); }
+  float e = clp(1.3f - edge / (px * 1.0f)); return add(col, mul(v(0.62f, 0.85f, 1.0f), e * P[10])); }
+static V trace(const Sc* S, V o, V d, int dep, float* al, float px) { float t = 200; V n = v(0, 0, 0); const float* m = 0; int hit = opaq(S, o, d, &t, &n, &m); int kp = -1; float ke = 0; V kn = n;
+  for (int i = 0; i < S->np; i++) { V q; float e; float h = enter(S, S->pol + 12 * i, o, d, &q, &e); if (h > 0 && h < t) { t = h; kp = i; ke = e; kn = q; } }
+  const float* f = S->flo;                                       /* on, height, ripple, time, R G B, reach, frost */
+  if (f[0] > 0 && d.y < -1e-4f) { float h = (f[1] - o.y) / d.y; if (h > 0 && h < t) { V p = add(o, mul(d, h)); float a = expf(-h * h / (f[7] * f[7])); float g1 = noi(v(p.x * 2.3f + f[3] * 0.25f, p.z * 3.1f, f[3] * 0.5f)) - 0.5f, g2 = noi(v(p.x * 2.9f, p.z * 2.1f - f[3] * 0.2f, 7 + f[3] * 0.45f)) - 0.5f, fr = noi(v(p.x * 1.3f, p.z * 1.3f, 3)) * 0.5f + noi(v(p.x * 6, p.z * 6, 5)) * 0.3f + noi(v(p.x * 19, p.z * 19, 6)) * 0.2f; V N = nrm(v(g1 * f[2], 1, g2 * f[2])); V R = sub(d, mul(N, 2 * dot(d, N))); if (R.y < 0.01f) R.y = 0.01f; float F = 0.10f + 0.9f * fres(clp(-dot(N, d)), 1.33f); V c = v(0, 0, 0); float b; if (dep < 1) { V z = trace(S, add(p, mul(N, 1e-3f)), nrm(R), dep + 1, &b, px * 2); c = mul(z, F * (b > 0.01f ? 1 : 0.35f)); }
+      V base = v(f[4], f[5], f[6]); c = add(c, mul(base, 0.35f + 0.9f * f[8] * fr * fr * 2)); for (int i = 0; i < S->nl; i++) { const float* l = S->lit + 7 * i; V q = sub(v(l[0], l[1], l[2]), p); float w = 0.35f / (1 + dot(q, q) * l[6]); c = add(c, mul(v(l[3], l[4], l[5]), w * (0.12f + f[8] * fr * 0.5f))); }
+      *al = a; return mul(c, a); } }
+  if (kp >= 0) { *al = 1; return glass(S, S->pol + 12 * kp, add(o, mul(d, t)), kn, d, ke, dep, px * t); }
+  if (hit) { *al = 1; return shade(S, add(o, mul(d, t)), n, d, m); }
+  *al = 0; return dep ? envc(S, d) : v(0, 0, 0); }
+void vrt(float* out, int w, int h, float x0, float y0, float st, int spp, const float* cam, int ns, const float* sph, int nc, const float* cap, int np, const float* pol, const float* pl, int nl, const float* lit, int ne, const float* env, const float* flo) {
+  static float bs[4 * 400], bc[4 * 400];                         /* neighbours in the list share a bounding ball, so most rays skip them */
+  for (int g = 0; g * CH < ns && g < 400; g++) { float lo[3] = {1e9f, 1e9f, 1e9f}, hi[3] = {-1e9f, -1e9f, -1e9f}; for (int i = g * CH; i < ns && i < (g + 1) * CH; i++) for (int k = 0; k < 3; k++) { float c = sph[10 * i + k], r = sph[10 * i + 3]; if (c - r < lo[k]) lo[k] = c - r; if (c + r > hi[k]) hi[k] = c + r; } float q = 0; for (int k = 0; k < 3; k++) { bs[4 * g + k] = (lo[k] + hi[k]) / 2; q += (hi[k] - lo[k]) * (hi[k] - lo[k]) / 4; } bs[4 * g + 3] = sqrtf(q) + 1e-3f; }
+  for (int g = 0; g * CH < nc && g < 400; g++) { float lo[3] = {1e9f, 1e9f, 1e9f}, hi[3] = {-1e9f, -1e9f, -1e9f}; for (int i = g * CH; i < nc && i < (g + 1) * CH; i++) for (int e = 0; e < 2; e++) for (int k = 0; k < 3; k++) { float c = cap[14 * i + 3 * e + k], r = cap[14 * i + 6]; if (c - r < lo[k]) lo[k] = c - r; if (c + r > hi[k]) hi[k] = c + r; } float q = 0; for (int k = 0; k < 3; k++) { bc[4 * g + k] = (lo[k] + hi[k]) / 2; q += (hi[k] - lo[k]) * (hi[k] - lo[k]) / 4; } bc[4 * g + 3] = sqrtf(q) + 1e-3f; }
+  Sc S = {ns, nc, np, nl, ne, sph, cap, pol, pl, lit, env, flo, bs, bc}; V o = v(cam[0], cam[1], cam[2]), r = v(cam[3], cam[4], cam[5]), up = v(cam[6], cam[7], cam[8]), f = v(cam[9], cam[10], cam[11]); float fl = cam[12], cx = cam[13], cy = cam[14];
+#pragma omp parallel for schedule(dynamic, 6)
+  for (int j = 0; j < h; j++) for (int i = 0; i < w; i++) { V c = v(0, 0, 0); float A = 0; for (int k = 0; k < spp; k++) { float jx = spp == 1 ? 0.5f : (k + 0.5f) / spp, jy = spp == 1 ? 0.5f : spp == 2 ? 0.75f - 0.5f * k : ((k * 2 + 1) % spp + 0.5f) / spp; float X = (x0 + (i + jx) * st - cx) / fl, Y = (cy - (y0 + (j + jy) * st)) / fl; V d = nrm(add(f, add(mul(r, X), mul(up, Y)))); float a = 0; V q = trace(&S, o, d, 0, &a, st / fl); if (q.x > 6) q.x = 6; if (q.y > 6) q.y = 6; if (q.z > 6) q.z = 6; c = add(c, q); A += a; }
+    float* p = out + 4 * (j * w + i); p[0] = c.x / spp; p[1] = c.y / spp; p[2] = c.z / spp; p[3] = A / spp; } }
+'''
+    VIC = np.array([0.62, 0.84, 1.0], 'float32'); VAM = np.array([1.0, 0.70, 0.34], 'float32'); VTL = np.array([0.34, 0.95, 0.80], 'float32'); VWH = np.array([0.93, 0.97, 1.0], 'float32'); VCR = np.array([1.0, 0.52, 0.38], 'float32')
+    def _v0(s, cfg, tau):
+        if not hasattr(s, '_V'):
+            import hashlib; h = hashlib.md5(s._VSRC.encode()).hexdigest()[:10]; so = '/tmp/recap/out/vrt_%s.so' % h
+            if not os.path.exists(so): c_ = so[:-3] + '.c'; open(c_, 'w').write(s._VSRC); subprocess.check_call(['gcc', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-shared', '-fPIC', c_, '-o', so + '.tmp', '-lm']); os.replace(so + '.tmp', so)
+            yy, xx = np.mgrid[0:540, 0:960].astype('float32'); s._V = dict(X=xx * 2 + 1, Y=yy * 2 + 1, lib=ctypes.CDLL(so), T={})
+        s._vb = np.zeros((540, 960, 3), 'float32'); s._vr = []; s._vl = []; s._vgl = []; s._vm = None; s._vg = None; s.lab = []; s.lsz = 34; s._vth = bool(cfg.get('thumb')); s.lmap = {}; s._vT = cfg.get('T', {}); return s._V
+    def _vw(s, key, tau, dur=0.8, lag=0.0): return float(ease((tau - s._vT[key] - lag) / dur))
+    def _vn(s, w, h, cell, seed, octs=5, ax=1.0):
+        """Cloudy texture, 0 to 1."""
+        key = ('n', w, h, cell, seed, octs, ax)
+        if key not in s._V:
+            rs = np.random.RandomState(seed); a = np.zeros((h, w), 'float32'); tot = 0
+            for o in range(octs): c = max(1.5, cell / 2 ** o); g = rs.rand(int(h / c) + 3, int(w / (c * ax)) + 3).astype('float32'); a += cv2.resize(g, (w, h), interpolation=cv2.INTER_CUBIC) * 0.55 ** o; tot += 0.55 ** o
+            s._V[key] = np.clip((a / tot - 0.5) * 1.9 + 0.5, 0, 1)
+        return s._V[key]
+    # --- grains of light, in pixels
+    def _vp(s, X, Y, col, b=1.0, S=1.0):
+        X = np.atleast_1d(np.asarray(X, 'float32')); Y = np.broadcast_to(np.asarray(Y, 'float32'), X.shape); m = len(X); col = np.asarray(col, 'float32'); s._vl.append((X, Y, (col if col.ndim == 2 else col[None, :]) * np.broadcast_to(np.asarray(b, 'float32'), (m,))[:, None], np.broadcast_to(np.asarray(S, 'float32'), (m,))))
+    def _vbase(s, X, Y, col, b=1.0, S=1.0): s._vp(X, Y, col, b, S); s._vg = s._vl.pop()      # the grains that travel from scene to scene; same number and order all scene long
+    def _vglow(s, x, y, col, b, sig):
+        """A soft light. Wide ones are painted, because a wide grain is cut off square."""
+        if sig < 12: s._vp([x], [y], col, b * 6.2832 * sig * sig, sig)
+        elif b > 0.002: s._vgl.append((float(x), float(y), np.asarray(col, 'float32') * b, float(sig)))
+    def _vline(s, pts, col, b=1.0, S=0.95, step=0.7, upto=1.0, dash=0.0):
+        """An evenly lit line through pixel places. upto = how much of it is drawn; dash = length of a dash in pixels."""
+        p = np.asarray(pts, 'float32'); d = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; m = max(2, int(d[-1] / step)); f = (np.arange(m) + 0.5) / m * d[-1]; x, y = np.interp(f, d, p[:, 0]), np.interp(f, d, p[:, 1]); a = np.clip((upto * d[-1] - f) / 3, 0, 1) * b
+        if dash: a = a * np.clip((np.abs((f / dash) % 2 - 1) - 0.42) * 8, 0, 1)
+        s._vp(x, y, col, a, S)
+    def _vlab(s, x, y, txt, col, a=1.0, size=None):
+        s.lab.append(((x - 960) / 540, (540 - y) / 540, 0.0, txt, np.asarray(col, 'float32'), float(a)))
+        if size: s.lmap[txt] = size
+    # --- solid things for the ray tracer
+    def _vanvil(s, tip, ax, k, rot=0.0, cul=0.13, slope=50, table=1.0, edge=0.22, tint=(0.05, 0.02, 0.012)):
+        """A brilliant-cut diamond whose cut-off tip sits at 'tip' and whose body points along 'ax'; k = its half width."""
+        ax = np.asarray(ax, 'float64'); ax = ax / np.linalg.norm(ax); q = np.array([0, 0, 1.0]) if abs(ax[2]) < 0.9 else np.array([1.0, 0, 0]); e1 = np.cross(ax, q); e1 /= np.linalg.norm(e1); e2 = np.cross(ax, e1); M = np.stack([e1, ax, e2], 1); L = [(0, -1, 0, 0)]; sl = math.radians(slope); hp = (1 - cul) * math.tan(sl)
+        for j in range(16): a = 2 * math.pi * j / 16 + rot; f = sl + (0.045 if j % 2 else 0); L.append((math.sin(f) * math.cos(a), -math.cos(f), math.sin(f) * math.sin(a), math.sin(f) * cul * (1.0 if j % 2 == 0 else 1.06)))
+        for j in range(16): a = 2 * math.pi * (j + 0.5) / 16 + rot; L.append((math.cos(a), 0, math.sin(a), 1.0))
+        for j in range(16): a = 2 * math.pi * j / 16 + rot; c = math.radians(36 if j % 2 == 0 else 44); L.append((math.sin(c) * math.cos(a), math.cos(c), math.sin(c) * math.sin(a), math.sin(c) * 1.0 + math.cos(c) * (hp + 0.05)))
+        L.append((0, 1, 0, hp + 0.05 + 0.34 * table)); L = np.array(L); N = L[:, :3] @ M.T; tip = np.asarray(tip, 'float64'); d = L[:, 3] * k + N @ tip; top = hp + 0.05 + 0.34 * table; mid = tip + ax * k * top * 0.62; br = k * math.hypot(1.02, top * 0.62)
+        return dict(pl=np.c_[N, d], ior=2.42, ab=[v_ / k for v_ in tint], c=mid, r=br, edge=edge, fog=0.0)
+    def _vbox(s, c, h, R=None, bev=0.10, ior=1.31, fog=0.5, edge=0.35, ab=(0.10, 0.03, 0.015)):
+        """A block with cut corners (ice)."""
+        L = []; h = np.asarray(h, 'float64'); R = np.eye(3) if R is None else np.asarray(R, 'float64')
+        for x in (-1, 0, 1):
+            for y in (-1, 0, 1):
+                for z in (-1, 0, 1):
+                    k = abs(x) + abs(y) + abs(z)
+                    if k: n = np.array([x, y, z], 'float64') / math.sqrt(k); L.append(np.r_[R @ n, np.abs(n) @ h - (0, 0, bev * 0.72, bev * 1.28)[k] * h.min() + (R @ n) @ np.asarray(c)])
+        return dict(pl=np.array(L), ior=ior, ab=ab, c=np.asarray(c), r=float(np.linalg.norm(h)), edge=edge, fog=fog)
+    def _venv(s, t=0.0, k=1.0, warm=0.0, lamps=16):
+        """What the stones mirror: a dark room with a few lamps."""
+        E = [0.05, 0.10, 0.14, 0.012, 0.03, 0.045]; rs = np.random.RandomState(8); a0 = 0.05 * t
+        for x, y, z, w, c, b in [(-0.7, 0.75, -0.5, 0.90, s.VWH, 1.9), (0.9, 0.35, -0.3, 0.93, s.VIC, 1.3), (0.2, 0.9, 0.6, 0.90, s.VIC, 1.1), (-0.8, -0.2, 0.7, 0.93, s.VTL, 0.5), (0.5, -0.6, 0.6, 0.94, s.VAM, 0.35 + 0.5 * warm), (0.1, 0.1, 1.0, 0.95, s.VIC, 0.4), (-0.2, 0.2, -1.0, 0.95, s.VIC, 0.35)] + [(*rs.normal(0, 1, 3), 0.988, s.VWH, 3.2) for _ in range(lamps)]:
+            d = np.array([x, y, z], 'float64'); d /= np.linalg.norm(d); d = np.array([d[0] * math.cos(a0) + d[2] * math.sin(a0), d[1], -d[0] * math.sin(a0) + d[2] * math.cos(a0)]); E += [*d, w - (1 - w) * 0.6, 1 - (1 - w) * 0.55, *(np.asarray(c) * b * k)]
+        return np.array(E, 'float32')
+    def _vcam(s, pos, at, f, c=(960, 560)):
+        pos, at = np.asarray(pos, 'float64'), np.asarray(at, 'float64'); w = at - pos; w /= np.linalg.norm(w); r = np.cross([0, 1, 0], w); r /= np.linalg.norm(r); u = np.cross(w, r); s._vcm = np.r_[pos, r, u, w, f, c[0], c[1]].astype('float32'); return s._vcm
+    def _vat(s, p):
+        """Where a place in the scene lands on the screen."""
+        c = s._vcm.astype('float64'); q = np.atleast_2d(np.asarray(p, 'float64')) - c[:3]; z = np.maximum(q @ c[9:12], 1e-3); return c[13] + c[12] * (q @ c[3:6]) / z, c[14] - c[12] * (q @ c[6:9]) / z, c[12] / z
+    def _vray(s, box, balls=(), rods=(), stones=(), lights=(), env=None, floor=None, step=1, spp=2, a=1.0, tone=1.0, soft=0, foot=0):
+        """Trace the scene inside box (x0, y0, x1, y1) and lay it over the sheet. balls: x y z r, R G B, glow, shine, metal. rods: a, b, r, R G B, glow, shine, metal, 0. lights: x y z, R G B, fall-off."""
+        x0, y0, x1, y1 = [int(q) // 4 * 4 for q in box]; x0, y0 = max(0, x0), max(0, y0); x1, y1 = min(1920, x1), min(1080 if s._vth else 880, y1)
+        if x1 <= x0 or y1 <= y0 or a <= 0.003: return
+        w, h = (x1 - x0) // step, (y1 - y0) // step; out = np.zeros((h, w, 4), 'float32'); F = lambda q, k: np.ascontiguousarray(np.asarray(q, 'float32').reshape(-1, k)) if len(q) else np.zeros((1, k), 'float32'); B, D, G = F(balls, 10), F(rods, 14), F(lights, 7); E = s._venv() if env is None else env; fl = np.asarray(floor if floor is not None else [0] * 9, 'float32'); pl, po, k = [], [], 0
+        for q in stones: pl.append(q['pl']); po.append([k, len(q['pl']), q['ior'], *q['ab'], *q['c'], q['r'], q['edge'], q['fog']]); k += len(q['pl'])
+        pl = np.ascontiguousarray(np.concatenate(pl).astype('float32')) if pl else np.zeros((1, 4), 'float32'); po = F(po, 12); f = ctypes.c_float
+        s._V['lib'].vrt(fp(out), w, h, f(x0), f(y0), f(step), spp, fp(s._vcm), len(balls), fp(B), len(rods), fp(D), len(stones), fp(po), fp(pl), len(lights), fp(G), (len(E) - 6) // 8, fp(E), fp(fl))
+        out[..., :3] *= tone
+        if soft: out *= np.clip((np.arange(h, dtype='float32') + 0.5) * step / soft, 0, 1)[:, None, None]
+        if foot: out *= (np.clip((h - 0.5 - np.arange(h, dtype='float32')) * step / foot, 0, 1)[:, None] * np.clip((w / 2 - np.abs(np.arange(w, dtype='float32') + 0.5 - w / 2)) * step / 14, 0, 1)[None, :])[..., None]
+        s._vlay(out, x0, y0, step, a)
+    def _vlay(s, out, x0, y0, step=1, a=1.0):
+        """Lay a picture (colour already multiplied by its cover) over the sheet; a full-size one replaces the sheet there."""
+        h, w = out.shape[:2]; j0, i0 = y0 // 2, x0 // 2
+        if step == 2: q = s._vb[j0:j0 + h, i0:i0 + w]; q[:] = q * (1 - out[..., 3:] * a) + out[..., :3] * a; return
+        for q in s._vr:                                            # already a full-size picture here: lay the new one over that
+            if q[0] <= x0 and q[1] <= y0 and q[0] + q[2].shape[1] >= x0 + w and q[1] + q[2].shape[0] >= y0 + h: z = q[2][y0 - q[1]:y0 - q[1] + h, x0 - q[0]:x0 - q[0] + w]; z[:] = z * (1 - out[..., 3:] * a) + out[..., :3] * a; return
+        bg = cv2.resize(s._vb[j0:j0 + h // 2, i0:i0 + w // 2], (w, h), interpolation=cv2.INTER_LINEAR); s._vb[j0:j0 + h // 2, i0:i0 + w // 2] = 0; s._vm = np.ones((540, 960), 'float32') if s._vm is None else s._vm; s._vm[j0:j0 + h // 2, i0:i0 + w // 2] = 0; s._vr.append([x0, y0, bg * (1 - out[..., 3:] * a) + out[..., :3] * a])
+    def _vend(s, cfg, u, tau, low=866, soft=46, fade=0.5):
+        """Turn it all into grains. Everything is gone above the caption band, and at the very end of the scene."""
+        D = tau / max(u, 1e-6); k = float(np.clip((D - tau) / fade, 0, 1)) if cfg.get('clear') and u > 0.3 else 1.0; Q = s._V; band = lambda y: np.clip((low - y) / soft, 0, 1) * k; X, Y, C, S = [], [], [], []; s.lab = [q[:5] + (q[5] * k,) for q in s.lab]
+        def shed(im, x0, y0, st, mask=None):
+            h, w = im.shape[:2]
+            for gx, gy, c, sg in s._vgl:
+                q = 3.4 * sg; i0, i1, j0, j1 = [int(np.clip(v_, 0, m_)) for v_, m_ in (((gx - q - x0) / st, w), ((gx + q - x0) / st + 1, w), ((gy - q - y0) / st, h), ((gy + q - y0) / st + 1, h))]
+                if i1 <= i0 or j1 <= j0: continue
+                ex = np.exp(-((x0 + (np.arange(i0, i1) + 0.5) * st - gx) / sg) ** 2 / 2).astype('float32'); ey = np.exp(-((y0 + (np.arange(j0, j1) + 0.5) * st - gy) / sg) ** 2 / 2).astype('float32'); v = np.clip(ey[:, None] * ex[None] - 0.004, 0, 1); v = v if mask is None else v * mask[j0:j1, i0:i1]; im[j0:j1, i0:i1] += v[..., None] * c
+        shed(s._vb, 0, 0, 2, s._vm); [shed(q[2], q[0], q[1], 1) for q in s._vr]
+        im = s._vb * band(Q['Y'])[:, :, None]; on = im.sum(2) > 0.005; X.append(Q['X'][on]); Y.append(Q['Y'][on]); C.append(im[on] * 4.0); S.append(np.full(int(on.sum()), 1.06 / 1.32, 'float32'))
+        for x0, y0, im in s._vr:
+            h, w = im.shape[:2]; im = im * band(np.arange(y0, y0 + h, dtype='float32') + 0.5)[:, None, None]; j, i = np.nonzero(im.sum(2) > 0.006); X.append((i + x0 + 0.5).astype('float32')); Y.append((j + y0 + 0.5).astype('float32')); C.append(im[j, i]); S.append(np.full(len(i), 0.45, 'float32'))
+        for x, y, c, z in s._vl: X.append(x); Y.append(y); C.append(c * band(y)[:, None]); S.append(z / 1.32)
+        X, Y, C, S = [np.concatenate(q).astype('float32') for q in (X, Y, C, S)]; s.more = (np.stack([(X - 960) / 540, (540 - Y) / 540, 0 * X], 1), C, S); n = s.N; P = np.zeros((n, 3), 'float32'); Cb = np.zeros((n, 3), 'float32'); Sb = np.ones(n, 'float32')
+        if s._vg is not None: x, y, c, z = s._vg; m = min(n, len(x)); P[:m, 0] = (x[:m] - 960) / 540; P[:m, 1] = (540 - y[:m]) / 540; Cb[:m] = c[:m] * band(y[:m])[:, None]; Sb[:m] = z[:m] / 1.32
+        
+        if s._vth: k_ = 1.32 / 1.04; m3 = s.more; f_ = lambda p: np.stack([(p[:, 0] * 540 + 960 - 1480) / 330, (560 - 540 + p[:, 1] * 540) / 330, 0 * p[:, 0]], 1).astype('float32'); s.more = (f_(m3[0]), m3[1], m3[2] * k_); P = f_(P); Cb = Cb * 0; s.lab = []
+        return P, Cb, Sb, 0.0, 0.0
+    def _vring(s, c, rx, ry, rad, ph, yaw=0.0, col=None, glow=1.0, m=44, gap=0.0, still=1.0):
+        """A closed loop of wire with pulses of current running round it, as rods for the tracer. gap breaks it into dashes."""
+        col = s.VIC if col is None else np.asarray(col, 'float32'); a = np.arange(m + 1) / m * 2 * math.pi; x, y = np.sin(a) * rx, np.cos(a) * ry; P = np.stack([c[0] + x * math.cos(yaw), c[1] + y, c[2] + x * math.sin(yaw)], 1); f = (np.arange(m) + 0.5) / m; w = 0.05 + 2.4 * np.exp(-((((f * 3 - ph) % 1) - 0.5) / 0.11) ** 2); w = still * w + (1 - still) * 0.12
+        on = np.ones(m, bool) if gap <= 0 else ((np.arange(m) % 4) < 4 - 2.0 * gap); k = np.nonzero(on)[0]; return [[*P[j], *P[j + 1], rad, *(col * 0.7 + 0.3), 1.9 * glow * w[j], 0.7, 0.3, 0] for j in k], P
+    def k_iceloop(s, cfg, u, tau, t):
+        """A loop of current that never dims. Cold closes round it as cloudy ice; three labs, three blocks, now clear and wet; then two great diamonds take hold of one."""
+        if cfg.get('thumb'): return s._vthumb(cfg, t)
+        s._v0(cfg, tau); w = lambda k, d=0.8, l=0.0: s._vw(k, tau, d, l); X, Y = s._V['X'], s._V['Y']
+        ice = w('needs', 1.7, -0.5); clear = w('three', 1.8, -0.9); side = w('three', 1.5, -0.8); wet = w('starts', 2.4, 0.0); away = w('catch', 1.5, -0.5); shut = float(np.clip((tau - s._vT['catch'] + 0.3) / (s._vT['enormous'] - s._vT['catch'] + 0.4), 0, 1)); shut = shut ** 2.2; hit = tau - s._vT['enormous'] - 0.1; lift = float(ease((hit - 0.15) / 1.6)); doubt = w('true', 0.5, -0.35); run = 0.75 * t
+        cx, cy = 960, 612 + 26 * lift; s._vcam((0.0, 1.0, -9.2), (0, 0.0, 0), 1400 + 620 * (1 - w('three', 2.0, -1.4)) + 0 * lift, (cx, cy)); yaw = 0.55 * math.sin(0.33 * t) * (1 - 0.7 * away); fy = -1.02
+        # cold room behind
+        n1 = s._vn(960, 540, 190, 21, 5, 1.8); room = np.exp(-((Y - 640) / 230) ** 2 - ((X - 960) / 900) ** 2); s._vb += (room * (0.25 + 0.8 * n1))[..., None] * (np.array([0.05, 0.14, 0.22], 'float32') * (0.7 + 0.8 * ice * (1 - 0.6 * wet)) + np.array([0.04, 0.05, 0.05], 'float32') * wet); s._vb *= np.clip((Y - 300) / 90, 0, 1)[..., None]
+        shake = 0.02 * math.exp(-max(hit, 0) * 5) * math.sin(70 * hit) if hit > 0 else 0.0; y0 = 0.14 * lift; ys = y0 + shake; wh = s.VWH * 0.75 + s.VTL * 0.25 * wet
+        R, P0 = s._vring((0, ys, 0), 0.44, 0.62, 0.062, run, yaw, wh, 1.0 * (1 - 0.35 * doubt), gap=doubt); rods = list(R); lights = [[0, ys, 0, 0.35, 0.75, 1.0, 1.4]]; tiltR = lambda a: np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]]); st = []
+        def block(x, y, a, k, sz=0.98): return s._vbox((x, y, 0), (sz * 0.92, sz, sz * 0.80), tiltR(a), bev=0.13 + 0.10 * wet, ior=1.0 + 0.31 * k, fog=(2.6 * (1 - clear) + 0.10) * k, edge=0.55 * k, ab=(0.16 * k, 0.05 * k, 0.03 * k))
+        if ice > 0.004: st.append(block(0, ys, 0.32 * (1 - away) + 0.04 * math.sin(0.4 * t), ice))
+        if side > 0.004 and away < 0.995:
+            for sg, a, ph in ((-1, -0.28, 0.33), (1, 0.62, 0.7)): x = sg * (3.05 + 5.5 * (1 - side) + 5.5 * away ** 1.5); rr, _ = s._vring((x, 0, 0), 0.44, 0.62, 0.062, run + ph, yaw + 0.2 * sg, wh); rods += rr; st.append(block(x, 0, a, 1.0)); lights.append([x, 0, 0, 0.30, 0.65, 0.9, 1.4])
+        if shut > 0:
+            for sg in (-1, 1): st.append(s._vanvil((sg * (0.90 + 5.2 * (1 - shut)), ys, 0), (sg, 0, 0), 1.56, 0.12 + 0.1 * sg, cul=0.30, slope=47))
+        half = max(260, 170 * (0 if side < 0.004 else 3.05 + 5.5 * (1 - side) + 1.35), 0 if shut <= 0 else 640 + 880 * (1 - shut)); half = min(half, 960); env = s._venv(t, 0.75 + 0.15 * wet)
+        rip = 0.02 + 0.16 * wet + 0.5 * math.exp(-max(hit, 0) * 0.9) * (hit > 0); fl = [1, fy, rip, t, 0.03, 0.075, 0.105, 13, 1.0 * ice * (1 - 0.8 * wet) + 0.12]
+        s._vray((0, 560, 1920, 868), rods=[q for q in rods][::1], stones=(), lights=lights, env=env, floor=fl, step=2, spp=1, a=1.0); y1 = 330 if shut <= 0 else 300
+        s._vray((cx - half, y1, cx + half, 868), rods=rods, stones=st, lights=lights, env=env, floor=fl, spp=2)
+        
+        for j in range(3): a = 2 * math.pi * ((run + 0.5 + j) / 3 % 1); q = s._vat((math.sin(a) * 0.44 * math.cos(yaw), ys + math.cos(a) * 0.62, math.sin(a) * 0.44 * math.sin(yaw))); s._vglow(q[0][0], q[1][0], s.VWH, 0.55 * (1 - 0.75 * ice * (1 - clear)) * (1 - doubt) * min(1, tau / 1.5), 26)
+        gx, gy, _ = s._vat((0, ys, 0)); s._vglow(gx[0], gy[0], s.VIC, 0.10 + 0.10 * math.exp(-max(hit, 0) * 3) * (hit > 0), 170)
+        # sparks that ride the loop: the same number, never one fewer
+        n = s.N; r, g = s.rnd, s.gau; m = 1500; ps = ((r[:m, 0] + run / 3) % 1) * (len(P0) - 1); i0 = ps.astype(int); f = (ps - i0)[:, None]; Q = P0[i0] * (1 - f) + P0[np.minimum(i0 + 1, len(P0) - 1)] * f; q = g[:m] * 0.028; xs, ys_, _ = s._vat(Q + q); Xg = np.empty(n); Yg = np.empty(n); b = np.zeros(n); S = np.full(n, 1.0); Xg[:m], Yg[:m] = xs, ys_; b[:m] = 1.1 * (1 - 0.6 * ice * (1 - clear)) * (1 - 0.8 * doubt)
+        k = np.arange(m, n); fall = (r[m:, 1] * 620 + (14 + 30 * r[m:, 2]) * t) % 620; Xg[m:] = (r[m:, 0] * 2000 + 26 * np.sin(0.5 * t + 6.28 * r[m:, 3]) + 12 * t * (r[m:, 4] - 0.3)) % 2000 - 40; Yg[m:] = 320 + fall; S[m:] = 0.8 + 1.3 * r[m:, 4] ** 4; b[m:] = (r[m:, 2] < 0.10 + 0.22 * ice * (1 - wet)) * (0.5 + 2.0 * r[m:, 3] ** 3) * S[m:] ** 2 * (0.25 + 0.9 * ice * (1 - 0.9 * wet)) * np.clip((Yg[m:] - 320) / 60, 0, 1); s._vbase(Xg, Yg, s.VWH, b, S)
+        # drops running off the wet blocks
+        if wet > 0.1 and away < 0.98:
+            for j in range(9): ph = (0.55 * tau + 0.37 * j) % 1.0; bx = (0, -3.05, 3.05)[j % 3] * (1 + 1.8 * away ** 1.5 * (j % 3 > 0)); x, y, sc_ = s._vat((bx + (j * 0.61 % 1 - 0.5) * 1.5, -0.98 + 0.9 * (1 - ph) if j % 2 else -0.6 - 0.4 * ph * ph, -0.85)); s._vp(x, y, s.VWH, 26 * wet * (1 - away) * (1 - ph), 1.8)
+        if 0 < hit < 1.2:
+            for sg in (-1, 1): x, y, _ = s._vat((sg * 0.9, y0, 0)); s._vglow(x[0], y[0], s.VWH, 0.9 * math.exp(-hit * 5), 40 + 160 * hit)
+        s._vlab(960, 352, 'WATER FREEZES AT 0 °C', s.VWH, w('water', 0.6, -0.9) * (1 - w('kitchen', 0.4, -0.4)), 42); s._vlab(960, 352, 'A KITCHEN FREEZER: ABOUT −18 °C', s.VWH, w('kitchen', 0.5, 0.05) * (1 - w('catch', 0.4, -0.55)), 42)
+        return s._vend(cfg, u, tau)
+    def k_sevenyears(s, cfg, u, tau, t):
+        """Depth in ice is temperature: the surface is 0. Most superconductors shine only in the deep. In 2019 one is made between diamonds just under the surface; its light then runs on through seven years without rising. Two sparks jump to room temperature and are struck out."""
+        s._v0(cfg, tau); w = lambda k, d=0.8, l=0.0: s._vw(k, tau, d, l); T = s._vT; X, Y = s._V['X'], s._V['Y']; r = s.rnd
+        zm = w('crushed', T['record'] - T['crushed'] + 0.6, -0.5); p = 1.16 * (7.5 / 1.16) ** zm; y0 = 505.0; yT = lambda T_: y0 - p * T_; yr = lambda k: 762 + 148.0 * k; run = 0.75 * t
+        # the ice: cloudy sheets, light from above, cracks; it swells past as we come up
+        surf = y0 + 5 * np.sin(X * 0.004 + 1) + 7 * (s._vn(960, 540, 60, 31, 4, 3.0) - 0.5); dep = (Y - surf); inn = np.clip(dep / 3, 0, 1); dg = np.clip(dep, 0, None) / p
+        key = 'icebig'
+        if key not in s._V: a_ = s._vn(1400, 1400, 210, 33, 6, 2.4); c_ = 1 - np.abs(2 * s._vn(1400, 1400, 260, 34, 4, 1.5) - 1); s._V[key] = np.dstack([a_, np.clip((c_ - 0.955) / 0.045, 0, 1) ** 1.5]).astype('float32')
+        k_ = 7.5 / p; M = np.array([[k_ ** 0.5, 0, 90 * (k_ ** 0.5 - 1) * 0], [0, k_ ** 0.8, -239 * k_ ** 0.8 + 30]], 'float32'); tx = cv2.warpAffine(s._V[key], M, (960, 540), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REFLECT)
+        lum = (0.16 + 0.95 * np.exp(-dg / 26) + 0.35 * np.exp(-dg / 110)) * (0.30 + 0.85 * tx[..., 0]) + 0.12 * tx[..., 1] * np.exp(-dg / 60); s._vb += (inn * lum)[..., None] * np.array([0.10, 0.30, 0.44], 'float32') * 0.85; s._vb += (np.exp(-(dep / 5) ** 2) * (0.35 + 0.8 * tx[..., 0]))[..., None] * s.VIC * 0.55
+        air = np.clip(-dep / 3, 0, 1) * np.exp(-np.clip(-dep, 0, None) / 120) * np.clip((X - 860) / 260, 0, 1); s._vb += (air * (0.3 + 0.7 * s._vn(960, 540, 160, 35, 4, 3.0)))[..., None] * np.array([0.05, 0.13, 0.17], 'float32')
+        # loops in the deep
+        deep = 1 - w('crushed', 1.6, 0.0); L = [(1090, -172, 74), (420, -200, 46), (740, -216, 40), (1440, -208, 48), (1690, -168, 56), (1822, -218, 34), (170, -174, 52), (600, -158, 36)]; sink = w('below', T['resist'] - T['below'] - 0.7, 0.2); on = w('loses', 1.4, 0.1)
+        for j, (x, T_, rr) in enumerate(L):
+            a = np.linspace(0, 2 * math.pi, 60); lit = on if j == 0 else w('most', 0.7, 0.1 + 0.22 * j); T0 = T_ * sink + 26 * (1 - sink) if j == 0 else T_; y = yT(T0); y = y0 + (y - y0) if zm < 0.01 else y; c_, s_ = np.cos(a + run * 2.2), np.sin(a + run * 2.2); px, py = x + rr * 1.5 * np.sin(a), y + rr * 0.62 * np.cos(a)
+            if y > 1100: continue
+            dull = 2.6 * (j == 0) * (1 - on) * min(1, tau / 0.8); s._vline(np.c_[px, py], s.VCR, dull * (0.7 + 0.3 * math.sin(31 * t) * math.sin(17 * t)), 1.2)
+            if j == 0 and dull > 0.02: s._vglow(x, y, s.VCR, 0.16 * dull / 2.6 * (0.8 + 0.2 * math.sin(23 * t)), 70); k = np.arange(170); ag = (r[k, 0] + t * (0.7 + 0.5 * r[k, 1])) % 1; s._vp(x + rr * 1.5 * np.sin(6.283 * r[k, 2]) + 9 * np.sin(5 * ag + 6 * r[k, 3]), y + rr * 0.62 * np.cos(6.283 * r[k, 2]) - 95 * ag, s.VCR * 0.8 + 0.2, 2.6 * dull * (1 - ag) * r[k, 4], 1.7)      # it sheds heat until it is cold enough
+            if lit > 0.01: f = np.arange(260) / 260 * 2 * math.pi; q = 0.35 + 2.4 * np.exp(-((((f / 2 / math.pi * 3 - run) % 1) - 0.5) / 0.13) ** 2); s._vp(x + rr * 1.5 * np.sin(f), y + rr * 0.62 * np.cos(f), s.VTL * 0.5 + s.VWH * 0.5, 3.2 * q * lit * deep, 1.7); s._vglow(x, y, s.VTL, 0.13 * lit * deep, 48)
+        s._vlab(960, 806, 'THE LOOPS’ DEPTHS ARE AN ILLUSTRATION', s.VIC, w('most', 0.6, 0.1) * (1 - w('compound', 0.6, -0.4)), 32); s._vlab(1690, y0 - 54, '0 °C', s.VWH, w('zero', 0.5, -0.5), 40)
+        # 2019: made between two diamonds, just under the surface
+        made = w('compound', 0.9, 0.3); y23 = y0 + 7.5 * 23; sq = w('crushed', 1.0, 0.0); Rk = w('record', 0.7, -0.3)
+        if made > 0.004:
+            s._vcam((0, 0.35, -8), (0, 0, 0), 800, (yr(0), y23)); g_ = 0.10 + 1.2 * (1 - sq); st = [s._vanvil((0, g_, 0), (0, 1, 0), 1.0, 0.1 + 0.05 * tau, slope=52), s._vanvil((0, -g_, 0), (0, -1, 0), 1.0, 0.1 + 0.05 * tau, slope=52)]
+            pts = s._vcage(0.30 - 0.17 * sq, 0.4 * tau)[0]; balls = [[*q, 0.045 - 0.02 * sq, *s.VWH, 0.5 + 2 * Rk, 0.5, 0] for q in pts] + [[0, 0, 0, 0.13 - 0.03 * sq, *s.VAM, 0.4 + 2.2 * Rk, 0.6, 0]]
+            s._vray((yr(0) - 132, 520, yr(0) + 132, 866), balls=balls, stones=st, lights=[[0, 0, 0, 1.5 * Rk, 1.3 * Rk, 1.0 * Rk, 1.2]], env=s._venv(t, 0.62), a=made); s._vglow(yr(0), y23, s.VWH, 0.55 * Rk, 34)
+        s._vlab(yr(0) - 215, y23 - 28, '−23 °C', s.VWH, w('c23', 0.5, -0.45), 50); s._vlab(yr(0) - 215, y23 + 34, '2019', s.VIC, w('compound', 0.4, 0.3), 38)
+        # seven years on the level
+        go = float(np.clip((tau - T['then'] - 0.1) / (T['higher'] - T['then'] - 0.6), 0, 1)); xh = yr(0) + 26 + (yr(7) - yr(0) - 26) * go
+        if go > 0:
+            q = np.linspace(yr(0) + 26, xh, max(2, int((xh - yr(0)) / 0.8))); s._vp(q, y23 + 0 * q, s.VWH, 1.5, 1.1); s._vp(q, y23 + 0 * q, s.VTL, 6, 5.0) if len(q) > 3 else None; s._vglow(xh, y23, s.VWH, 1.5, 9); s._vglow(xh, y23, s.VTL, 0.35, 46)
+            for k in range(1, 8): a = float(np.clip((xh - yr(k) + 26) / 26, 0, 1)); s._vlab(yr(k), y23 + 34, str(2019 + k), s.VWH * 0.4 + s.VIC * 0.6, a, 36); s._vline([(yr(k), y23 - 9), (yr(k), y23 + 14)], s.VIC, 1.2 * a, 1.1)
+        # two claims
+        gone = w('withdrawn', 0.7, 0.10); out_ = w('withdrawn', 0.32, -0.12); strike = float(np.clip((tau - T['withdrawn'] + 0.42) / 0.24, 0, 1)); st2 = float(np.clip((tau - T['withdrawn'] + 0.16) / 0.24, 0, 1)); yR = y0 - 7.5 * 21; la = w('room', 0.6, -0.2)
+        for k, lag in ((1, 0.0), (4, 0.45)):
+            f = float(np.clip((tau - T['two'] - lag) / 0.95, 0, 1)); f = 1 - (1 - f) ** 3
+            if f <= 0: continue
+            x = yr(k); y = y23 + (yR - y23) * f + 210 * gone ** 2; al = (1 - out_); tl = np.linspace(0, 1, 260); s._vp(np.full(260, x), y + (y23 - y) * tl * 0.96, s.VAM, 2.2 * al * (1 - tl) ** 1.4 * (1 - 0.75 * w('published', 0.8)), 1.8); s._vglow(x, y, s.VAM, 1.4 * al, 13); s._vglow(x, y, s.VAM, 0.32 * al, 54)
+            z = 44; s._vline([(x - z, yR + z), (x + z, yR - z)], s.VCR, 15.0 * (strike > 0), 3.4, upto=strike); s._vline([(x - z, yR - z), (x + z, yR + z)], s.VCR, 15.0 * (st2 > 0), 3.4, upto=st2); s._vglow(x, y, np.array([0.45, 0.45, 0.48]), 0.5 * out_ * (1 - gone), 13)
+            if gone > 0: rr = r[:260]; ag = gone; s._vp(x + (rr[:, 0] - 0.5) * 90 * ag, yR + 260 * ag * rr[:, 1] * ag + 10 * (rr[:, 2] - 0.5), s.VAM, 3.0 * (1 - ag) * rr[:, 3], 1.5)
+        s._vline([(yr(1) + 60, yR), (yr(7) + 30, yR)], s.VAM, 0.9 * la, 1.0, upto=la, dash=16); s._vlab(yr(5) + 150, yR - 52, 'ROOM TEMPERATURE', s.VAM, la, 36)
+        # frost in the ice: the grains that travel
+        n = s.N; Xg = (r[:, 0] * 1960 - 20 + 3 * t * (r[:, 3] - 0.5)); q = 6 + 330 * r[:, 1] ** 1.6; Yg = y0 + q; b = (r[:, 2] < 0.5) * (0.25 + 1.6 * r[:, 4] ** 4) * np.exp(-q / 190) * (0.8 + 0.3 * np.sin(1.3 * t + 6.28 * r[:, 3])); s._vbase(Xg, Yg, s.VIC, b, 0.8 + 0.8 * r[:, 4] ** 5)
+        return s._vend(cfg, u, tau)
+    def _vcage(s, k, a, c=(0, 0, 0), tilt=0.35):
+        """The 24 corners of a cage of hydrogen, its 36 edges, and its turned axes."""
+        if 'cage' not in s._V:
+            P = sorted({p for q in [(0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), (2, 1, 0)] for sg in range(8) for p in [tuple(float(q[i]) * (1 if (sg >> i) & 1 else -1) + 0.0 for i in range(3))]}); P = np.array(P); D = np.linalg.norm(P[:, None] - P[None], axis=2); s._V['cage'] = (P / math.sqrt(5), [(i, j) for i in range(24) for j in range(i) if D[i, j] < 1.5])
+        P, E = s._V['cage']; M = np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]]); B = np.array([[1, 0, 0], [0, math.cos(tilt), -math.sin(tilt)], [0, math.sin(tilt), math.cos(tilt)]]); M = B @ M; return (P * k) @ M.T + np.asarray(c), E, M
+    def _vthumb(s, cfg, t):
+        """For the thumbnail only: two diamonds, tip to tip, on one block of ice with a zero of light in it."""
+        s._v0(cfg, 1.0); X, Y = s._V['X'], s._V['Y']; cx = 1560; s._vcam((0, 0.35, -9.0), (0, 0, 0), 1500, (cx, 540)); s._vb += (np.exp(-((X - cx) / 420) ** 2 - ((Y - 540) / 480) ** 2) * (0.35 + 0.7 * s._vn(960, 540, 190, 21, 5, 1.8)))[..., None] * np.array([0.05, 0.17, 0.27], 'float32')
+        R, _ = s._vring((0, 0, 0), 0.40, 0.58, 0.075, 0.6, 0.0, s.VWH); R = [q[:10] + [max(q[10], 1.3)] + q[11:] for q in R]; a = 0.30; M = np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]]); st = [s._vbox((0, 0, 0), (0.84, 0.90, 0.70), M, bev=0.2, fog=0.03, edge=0.8, ab=(0.16, 0.05, 0.03))] + [s._vanvil((0, 0.92 * q, 0), (0, q, 0), 1.86, 0.15 + 0.1 * q, slope=52, cul=0.30, edge=0.5) for q in (-1, 1)]
+        s._vray((1212, 0, 1908, 1080), rods=R, stones=st, lights=[[0, 0, 0, 0.12, 0.25, 0.34, 1.4]], env=s._venv(cfg.get('envt', 21.0), 0.62), spp=4); s._vglow(cx, 540, s.VIC, 0.10, 210); return s._vend(cfg, 0.5, 1.0, low=1040, soft=150)
+    def k_recipe(s, cfg, u, tau, t):
+        """A search among many cages of atoms; one is chosen and scandium drops in. Three teams, three pairs of diamonds; we go into one: a speck of metal and hydrogen, squeezed, lit by a laser. Then three threads of resistance run level towards the cold and begin to fall just past 0."""
+        s._v0(cfg, tau); w = lambda k, d=0.8, l=0.0: s._vw(k, tau, d, l); T = s._vT; X, Y = s._V['X'], s._V['Y']; r, g, n = s.rnd, s.gau, s.N; Xg = np.full(n, 480.0); Yg = np.full(n, 480.0); bg = np.zeros(n); Sg = np.full(n, 1.0); Cg = np.repeat(s.VIC[None], n, 0)
+        n1 = s._vn(960, 540, 200, 41, 5, 1.4); s._vb += (np.exp(-((X - 490) / 520) ** 2 - ((Y - 500) / 380) ** 2) * (0.2 + 0.8 * n1))[..., None] * np.array([0.03, 0.09, 0.13], 'float32')
+        pick = w('search', 1.4, 0.1); add = float(np.clip((tau - T['add'] + 0.1) / 0.85, 0, 1)); toDac = w('three', 0.9, -0.35)
+        # --- the search: a field of small cages, each its own recipe
+        if tau < T['three'] + 0.8:
+            nx, ny = 8, 6; m = 24; cel = np.arange(nx * ny); P24 = s._vcage(1.0, 0, tilt=0)[0]; ids = np.repeat(cel, m); q = np.tile(P24, (nx * ny, 1)); a = 0.5 * t + ids * 1.7; sx = 1 + 0.35 * np.sin(ids * 2.3); sy = 1 + 0.35 * np.cos(ids * 3.1); x = q[:, 0] * np.cos(a) + q[:, 2] * np.sin(a); z = -q[:, 0] * np.sin(a) + q[:, 2] * np.cos(a); y = q[:, 1] * math.cos(0.4) - z * math.sin(0.4)
+            gx, gy = 105 + (ids % nx) * 110.0, 178 + (ids // nx) * 112.0; head = (tau * 34) % (nx * ny); sweep = np.exp(-(((ids - head + 5) % (nx * ny) - 5) / 3.0) ** 2); fade = (1 - pick) * min(1, tau / 0.9); s._vp(gx + x * 34 * sx * (1 + 0.6 * pick), gy + y * 34 * sy * (1 + 0.6 * pick), s.VIC, (11 + 34 * sweep) * (0.7 - 0.4 * z) * fade, 1.7); s._vp(105 + (cel % nx) * 110.0, 178 + (cel // nx) * 112.0, s.VAM, (80 + 190 * np.exp(-(((cel - head + 5) % (nx * ny) - 5) / 3.0) ** 2)) * fade, 3.6)
+            s._vlab(490, 806, 'MANY RECIPES (AN ILLUSTRATION)', s.VIC, (1 - pick))
+        if pick > 0.01 and toDac < 0.99:
+            k = 0.86 * (0.35 + 0.65 * float(s._vsp(pick))) * (1 - 0.92 * toDac); s._vcam((0, 0, -9), (0, 0, 0), 1500, (490, 480)); tn = 0.35 * t; VA, EA, VB, EB, zA, zB = s._vtwocages(); M = np.array([[1, 0, 0], [0, math.cos(0.30), -math.sin(0.30)], [0, math.sin(0.30), math.cos(0.30)]]) @ np.array([[math.cos(0.42), -math.sin(0.42), 0], [math.sin(0.42), math.cos(0.42), 0], [0, 0, 1]]) @ np.array([[math.cos(tn), 0, math.sin(tn)], [0, 1, 0], [-math.sin(tn), 0, math.cos(tn)]]); balls, rods = [], []; ap = ease(add)
+            for V_, E_, app in ((VB, EB, 1.0), (VA, EA, 0.25 + 0.75 * ap)):
+                Q_ = (V_ * k) @ M.T
+                for q_ in Q_: balls.append([*q_, 0.080 * k * app ** 0.3, 0.86, 0.94, 1.0, 0.25 * app, 0.8, 0.1])
+                for i, j in E_: rods.append([*Q_[i], *Q_[j], 0.019 * k, 0.45, 0.68, 0.85, 0.10 * app, 0.4, 0.2, 0])
+            cc = lambda sg: M @ np.array([0, zB if sg < 0 else zA, 0]) * k; balls.append([*cc(-1), 0.46 * k, *(s.VAM * 0.95), 0.10, 0.9, 0.35]); ps = cc(1) + np.array([0, 3.6 * (1 - s._vsp(add)) * (add < 1), 0])
+            if add > 0.01: balls.append([*ps, 0.33 * k, *(s.VTL * 0.95), 0.16 + 0.9 * math.exp(-max(tau - T['scandium'], 0) * 1.6) * (add >= 1), 0.9, 0.35])
+            s._vray((40, 140, 940, 850), balls=balls, rods=rods, lights=[[*(ps + np.array([0, 0, 0])), *(s.VTL * 1.2 * ap), 1.5]], env=s._venv(t, 0.8, lamps=0), spp=1 if toDac > 0 else 2, a=min(1, pick * 2) * (1 - toDac))
+            la = 1 - toDac; x, y, _ = s._vat([cc(-1), cc(1)]); s._vlab(205, 744, 'LANTHANUM', s.VAM, w('recipe', 0.5, -0.2) * la); s._vline([(205, 736), (x[0], y[0])], s.VAM, 0.9 * w('recipe', 0.5, -0.2) * la, 1.0); s._vlab(806, 300, 'SCANDIUM', s.VTL, w('scandium', 0.4, 0.0) * la); s._vline([(716, 322), (x[1], y[1])], s.VTL, 0.9 * w('scandium', 0.4, 0.0) * la, 1.0); s._vlab(490, 806, 'THE PREDICTED CRYSTAL, SIMPLIFIED', s.VWH, w('recipe', 0.5, 0.0) * la)
+        # --- three pairs of diamonds, then into one, then back to three
+        zin = w('each', 1.6, -0.3); back = w('every', 1.3, -0.35); close = float(np.clip((tau - T['between']) / (T['million'] + 0.6 - T['between']), 0, 1)); close = 1 - (1 - close) ** 2; las = w('laser', 0.35, -0.1) * (1 - w('every', 0.5, -0.5)); hot = w('laser', 0.9, 0.1); env = s._venv(t, 0.72)
+        rowY = [286.0, 462.0, 638.0]
+        if toDac > 0.01:
+            def pair(c, f, k_, gap, box, a_, rot, i):
+                s._vcam((0, 0.45, -8), (0, 0, 0), f, c); st = [s._vanvil((0, gap, 0), (0, 1, 0), 1.0, rot, slope=53, cul=0.15), s._vanvil((0, -gap, 0), (0, -1, 0), 1.0, rot + 0.2, slope=53, cul=0.15)]; h_ = hot if i == 1 else hot * back; B = []; rs = np.random.RandomState(5 + i)
+                sq = np.clip(gap / 0.055, 0.35, 6); r_ = 0.10; B.append([0, 0, 0, 0.052, *(np.array([0.75, 0.78, 0.82]) * (1 - h_) + s.VAM * h_), 0.15 + 3.0 * h_, 1.0, 0.7]); mv = 26
+                for q in range(mv): a1 = q * 2.39996 + 0.2 * t; rr = 0.055 + 0.075 * ((q + 0.5) / mv) ** 0.5; B.append([rr * math.cos(a1), 0.05 * (0.4 + sq * 0.5) * math.sin(q * 1.7) * 0.8, rr * math.sin(a1), 0.013, *(s.VWH * (1 - 0.4 * h_) + s.VAM * 0.4 * h_), 0.35 + 1.2 * h_, 0.5, 0])
+                s._vray(box, balls=B, stones=st, lights=[[0, 0, 0, 2.4 * h_, 1.7 * h_, 0.8 * h_, 1.3]], env=env, a=a_, spp=2 if f < 1500 else 1, soft=int(70 * np.clip((f - 1000) / 800, 0, 1))); s._vglow(c[0], c[1], s.VAM, (0.9 * h_ + 0.25 * las) * a_, 0.035 * f)
+            if zin < 0.995 and back < 0.01:
+                for i, x0 in enumerate((205, 490, 775)):
+                    if i == 1: continue
+                    x = 490 + (x0 - 490) * (1 + 1.6 * zin); f = 960 * (1 + 0.8 * zin); a_ = toDac * float(np.clip(1 - 2.6 * zin, 0, 1)); bx = (max(40, x - 138), 240, min(490 - 146, x + 138) if i == 0 else x + 138, 744) if i == 0 else (max(490 + 146, x - 138), 240, min(950, x + 138), 744); pair((x, 490), f, 1, 0.42, bx, a_, 0.2 * i + 0.1 * t, i)
+            if back < 0.01: f = 960 * (1 + 1.75 * zin); hw = 144 + 306 * zin; pair((490, 490), f, 1, (0.42 - 0.17 * zin) * (1 - close) + 0.050 * close, (490 - hw, max(130, 490 - 250 * (1 + 1.75 * zin)), 490 + hw, min(866, 490 + 254 * (1 + 1.75 * zin))), toDac, 0.2 + 0.1 * t, 1)
+            else:
+                for i in range(3): e = float(ease(back)); f = 2640 * (1 - e) + 470 * e if i == 1 else 470; c = (490 * (1 - e) + 150 * e, 490 * (1 - e) + rowY[i] * e if i == 1 else rowY[i]); hw = 88 * e + (450 * (1 - e) if i == 1 else 0); hh = 92 * e + (350 * (1 - e) if i == 1 else 0); pair(c, f, 1, 0.05, (max(40, c[0] - hw), max(140, c[1] - hh), min(950, c[0] + hw), min(866, c[1] + hh)), 1.0 if i == 1 else e ** 3, 0.2 + 0.4 * i + 0.1 * t, i) if i == 1 or e > 0.6 else None
+        fl_ = float(np.clip(1 - 2.6 * zin, 0, 1)); s._vlab(205, 756, 'CHINA', s.VWH, w('china', 0.4, -0.05) * fl_, 36); s._vlab(490, 756, 'CHINA', s.VWH, w('china', 0.4, 0.15) * fl_, 36); s._vlab(775, 756, 'GERMANY', s.VWH, w('germany', 0.4, 0.0) * fl_, 36)
+        lo = 1 - w('between', 0.8, 0.6); s._vlab(220, 470, 'METAL SPECK', s.VWH, w('metal', 0.4) * lo); s._vline([(342, 491), (470, 490)], s.VWH, 1.4 * w('metal', 0.4) * lo, 1.0); s._vlab(764, 450, 'HYDROGEN', s.VWH, w('hydrogen', 0.4) * lo); s._vlab(764, 490, 'SOURCE', s.VWH, w('hydrogen', 0.4) * lo); s._vline([(668, 491), (538, 491)], s.VWH, 1.4 * w('hydrogen', 0.4) * lo, 1.0)
+        # pressure felt: bands of strain light in the tips, and grains driven inwards
+        prs = close * (1 - w('every', 0.5, -0.5)) * (zin > 0.9)
+        if prs > 0.01:
+            for sg in (-1, 1):
+                for j in range(7): ph = (j / 7 + 0.16 * t) % 1; rr = 40 + 270 * (1 - ph); a = np.linspace(-0.62, 0.62, 200); s._vp(490 + rr * np.sin(a), 490 + sg * (14 + rr * np.cos(a)), s.VIC * 0.7 + s.VTL * 0.3, 3.2 * prs * ph * (1 - ph) * 2 * np.cos(a * 2.3), 2.6)
+            cnt = float(np.clip((tau - T['million'] + 0.5) / 1.0, 0, 1)); ca = w('million', 0.4, -0.5) * (1 - w('laser', 0.4, -0.5)); s._vlab(212, 424, 'ABOUT', s.VIC, ca); s._vlab(212, 466, '%s ×' % format(int(round(2e6 * ease(cnt) / 1e4) * 1e4), ','), s.VWH, ca, 46); s._vlab(766, 446, 'THE AIR’S', s.VWH, ca, 38); s._vlab(766, 490, 'PRESSURE', s.VWH, ca, 38)
+        if las > 0.01:
+            for q, b_, sg in ((3.0, 5.0, 0), (9.0, 1.4, 0)): yy = np.arange(140, 486, 0.8 if q < 5 else 3.0); s._vp(490 + 0 * yy + 0.4 * np.sin(yy + 40 * t), yy, s.VTL * 0.35 + np.array([0.25, 0.9, 0.35], 'float32') * 0.65, b_ * las * (3.75 if q > 5 else 1) * 2.2, q)
+            s._vlab(830, 152, 'LASER', np.array([0.5, 1.0, 0.65], 'float32'), las, 40); s._vline([(770, 175), (512, 175)], np.array([0.5, 1.0, 0.65], 'float32'), 1.8 * las, 1.2)
+        # --- the three threads
+        if back > 0.3:
+            xT = lambda c: 505 - 20.5 * c; b0 = w('every', 0.8, 0.5); sr = np.clip((tau - T['every'] - 0.6) / (T['fall'] - T['every'] - 0.1), 0, 1); edge = [-2.6, -2.6, -6.0]; hue = [s.VTL, s.VIC, s.VAM]
+            q = np.arange(196, 742, 0.8); s._vp(xT(0) + 0 * q, q, s.VWH, 1.5 * w('zero', 0.6, -0.5), 1.2); s._vglow(xT(0), 480, s.VIC, 0.10 * w('zero', 0.6, -0.5), 70); s._vlab(xT(0), 146, '0 °C', s.VWH, w('zero', 0.5, -0.4), 42); s._vlab(800, 756, 'COLDER →', s.VIC, b0); s._vlab(330, 756, 'RESISTANCE', s.VIC, b0); s._vlab(490, 814, 'SHAPES DRAWN; ONLY THE TEMPERATURES ARE REPORTED', s.VIC * 0.85, b0, 30)
+            for i in range(3):
+                y = rowY[i]; xe = xT(edge[i]); x = np.arange(236, 236 + (xe + 235 - 236) * sr, 0.7); d = np.clip(x - xe, 0, None); yy = y - 34 + 0.0024 * d ** 2.0; al = np.exp(-(d / 118) ** 2.4)
+                s._vp(x, yy, s.VWH, 1.4 * al, 1.05); s._vp(x[::4], yy[::4], hue[i], 9 * al[::4], 4.2); fx = 236 + ((r[:300, 0] * 700 + 90 * t) % 700); d2 = np.clip(fx - xe, 0, None); s._vp(fx, y - 34 + 0.0024 * d2 ** 2 + g[:300, 0] * 3, hue[i] * 0.4 + 0.6, 3.0 * np.exp(-(d2 / 118) ** 2.4) * (fx < 236 + (xe - 1) * sr), 1.5)
+                key, lag = (('m3', -0.75), ('m3', -0.45), ('third', -1.9))[i]; k_ = w(key, 0.45, lag) if i < 2 else w('six', 0.45, -0.75); 
+                if k_ > 0.01: s._vglow(xe, y - 34, hue[i], 0.9 * k_, 12); s._vline([(xe, y - 34), (xe, y - 82)], hue[i], 1.6 * k_, 1.1, upto=k_); s._vlab(xe + 150 + 10 * (i == 2), y - 98, 'ABOVE −3 °C' if i < 2 else '−6 °C AT BEST', hue[i], k_, 40 - 2 * (i == 2))
+        # dust that travels: a cloud round the diamonds
+        q = 260 + 200 * r[:, 0]; an = 6.283 * r[:, 1] + 0.05 * t * (1 + r[:, 2]); Xg = 490 + q * 1.05 * np.cos(an); Yg = 490 + q * 0.85 * np.sin(an); bg = (r[:, 3] < 0.10) * (0.4 + 1.8 * r[:, 4] ** 3); s._vbase(Xg, Yg, Cg, bg, 0.9 + 0.9 * r[:, 4] ** 4)
+        return s._vend(cfg, u, tau)
+    def _vsp(s, x): x = np.clip(x, 0, 1); return 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2
+    def _vfall(s, col, pts, wid, t, front, b, seed, mute=0.0):
+        """A ribbon of falling light: pts is its middle line; front is how much of it has run; wid its breadth in depth."""
+        d = np.r_[0, np.cumsum(np.hypot(*np.diff(pts, axis=0).T))]; L = d[-1]; rs = np.random.RandomState(seed); m = int(L * 30); f, v, z = [rs.rand(m).astype('float32') for _ in range(3)]; x, y = np.interp(f * L, d, pts[:, 0]), np.interp(f * L, d, pts[:, 1]); sl = np.gradient(pts[:, 1]) / np.maximum(np.hypot(np.gradient(pts[:, 0]), np.gradient(pts[:, 1])), 1e-6); st = np.interp(f * L, d, sl); th = np.floor(v * 46); hv = np.sin(th * 12.9898) * 43758.5453; hv = hv - np.floor(hv)
+        flow = 0.5 + 0.5 * np.sin((f * L * (0.020 + 0.016 * hv) - t * (3.2 + 2.2 * hv)) + 40 * hv); on = np.clip((front - f) * L / 26, 0, 1); br = (0.18 + 0.95 * flow ** 2.2) * (0.35 + 0.9 * hv) * on; vv = (th / 45 - 0.5) * wid
+        X_, Y_ = x + vv * 0.55 + (z - 0.5) * 1.6, y - vv * 0.62 + (z - 0.5) * 1.6; c = col[None] * (0.55 + 0.45 * flow[:, None]) + 0.42 * (flow[:, None] ** 4); s._vp(X_, Y_, c * (1 - mute), b * br * 1.5, 1.15); return d, L
+    def k_threefalls(s, cfg, u, tau, t):
+        """Resistance as water: level, over the edge near 0, and down. The strict test is where it reaches the floor. One stream lands at -11; run it back warm and it leaves the floor at +14. The truth lies between, and 0 is inside."""
+        s._v0(cfg, tau); w = lambda k, d=0.8, l=0.0: s._vw(k, tau, d, l); T = s._vT; X, Y = s._V['X'], s._V['Y']; r, g, n = s.rnd, s.gau, s.N; xT = lambda c: 1262 - 15.2 * c; fl = 736.0; al_ = w('lined', 1.5, -0.2); top = [322.0, 264.0, 206.0]; flo = [736.0, 700.0, 664.0]; dxl = [0.0, 74.0 * (1 - al_), 150.0 * (1 - al_)]; hue = [s.VTL, s.VAM, s.VIC]; land = [-11, -30, -37]; edge = [-1.5, -6.5, -1.5]
+        # painted: the hall, the ice cliff, the dark floor
+        n1 = s._vn(960, 540, 170, 51, 5, 1.2); n2 = s._vn(960, 540, 46, 52, 5, 0.45); inx = np.clip((X - 1000) / 60, 0, 1) * np.clip((1918 - X) / 40 + 0.4, 0, 1); s._vb += (np.exp(-((X - 1450) / 420) ** 2 - ((Y - 470) / 330) ** 2) * (0.2 + 0.8 * n1))[..., None] * np.array([0.03, 0.09, 0.14], 'float32')
+        for i in (2, 1, 0):
+            xe = xT(edge[i]) - 5 + dxl[i]; tp = top[i] + 10; prof = xe + 10 * (n2 - 0.5) + 0.05 * np.clip(Y - tp, 0, None) * (n1 - 0.6); ins = np.clip((prof - X) / 2, 0, 1) * np.clip((Y - tp) / 2, 0, 1) * np.clip((flo[i] - Y) / 2, 0, 1) * inx; lit = (0.24 + 0.85 * np.exp(-(Y - tp).clip(0) / 90)) * (0.35 + 0.9 * n2) + 0.5 * np.exp(-((prof - X) / 16).clip(0)) * (0.3 + 0.7 * n2) + 0.8 * np.exp(-((Y - tp) / 5) ** 2); s._vb = s._vb * (1 - ins[..., None] * 0.92) + (ins * lit)[..., None] * (np.array([0.10, 0.27, 0.38], 'float32') * (0.95 - 0.22 * i) + hue[i] * 0.03)
+        strict = w('strict', 0.9, -0.2); gr = np.clip((Y - 634) / 34, 0, 1) * np.clip((X - 990) / 190, 0, 1) ** 1.3; s._vb = s._vb * (1 - gr[..., None] * 0.75 * (Y > 654)[..., None]) + (gr * (0.05 + 0.10 * strict + 0.22 * strict * np.exp(-((Y - 736) / 26) ** 2)) * (0.4 + 0.9 * s._vn(960, 540, 30, 53, 4, 7.0)))[..., None] * s.VIC
+        start = float(np.clip((tau - 0.35) / 1.6, 0, 1)); dark = w('shown', 0.9, -0.1); cues = [('m11', -0.55), ('m30', -0.55), ('m37', -0.65)]; warm = w('warming', 0.7, -0.4); wback = w('warming', T['plus'] - T['warming'] + 1.2, 0.2); mid = w('truth', 1.6, 0.0); lone = w('cooling', 0.9, -0.9) * (1 - 0.0)
+        for i in (2, 1, 0):
+            xe, xl = xT(edge[i]) + dxl[i], xT(land[i]) + dxl[i]; q = np.linspace(0, 1, 90); px = np.r_[np.linspace(1005, xe - 14, 40), xe - 14 + (xl - xe + 14) * (1.18 * q - 0.18 * q ** 2.4)]; yy = top[i] + (flo[i] - top[i]) * q ** (2.0 if i else 1.7); pts = np.c_[px, np.r_[np.full(40, top[i]), yy]]; L0 = (xe - 14 - 1005); LL = np.hypot(*np.diff(pts, axis=0).T).sum(); fe = L0 / LL
+            crp = float(np.clip((tau - 2.4 - 0.5 * i) / (T['reach'] - 2.0), 0, 1)); hold = fe * start + (1 - fe) * ((0.17 + 0.03 * i) * w('fall', 1.5, -0.7) + 0.26 * crp + 0.012 * math.sin(2.1 * t + 2 * i) * crp); c_, lg = cues[i]; hitT = T[c_] + lg; e = float(np.clip((tau - hitT + 1.0) / 1.0, 0, 1)); hold += (1 - hold) * e ** 1.7; dm = (dark * 0.62 + 0.45 * lone * (1 - dark)) if i else 0.0; b = 0.85 * min(1, tau / 1.0); s._vfall(hue[i], pts, 34, t, min(hold, 1.0), b * (1 - 0.35 * (i == 0) * warm), 60 + i, dm)
+            if tau < hitT - 0.4 and tau > 2.0:                       # the end of the stream breaks into drops that never land
+                dl = np.r_[0, np.cumsum(np.hypot(*np.diff(pts, axis=0).T))]; tx, ty_ = np.interp(hold * dl[-1], dl, pts[:, 0]), np.interp(hold * dl[-1], dl, pts[:, 1]); k = np.arange(90) + 90 * i; ag = (r[k, 0] + t * (0.5 + 0.3 * r[k, 1])) % 1; s._vp(tx + (r[k, 2] - 0.5) * 34 + 40 * ag * (0.4 + i * 0.5), ty_ + 150 * ag ** 1.7, hue[i] * 0.5 + 0.5, 4.5 * (1 - ag) ** 1.6 * w('notzero', 0.8, -0.6), 1.6)
+            a = float(np.clip((tau - hitT) / 0.25, 0, 1)); hot = math.exp(-max(tau - hitT, 0) * 1.6) * (tau > hitT); al = a * (1 - dm)
+            if a > 0:
+                for z in range(3): ph = (0.45 * t + z / 3) % 1; aa = np.linspace(0, 6.283, 220); s._vp(xl + 8 + (14 + 62 * ph) * np.cos(aa), flo[i] + (4 + 15 * ph) * np.sin(aa), hue[i], 1.6 * al * (1 - ph) * min(1, ph * 5), 1.2)
+                k = np.arange(320) + 320 * i; ph = (r[k, 0] + t * (0.8 + 0.5 * r[k, 1])) % 1; s._vp(xl + 8 + (r[k, 2] - 0.5) * 80 * ph, flo[i] - (34 + 26 * r[k, 3]) * 4 * ph * (1 - ph) * r[k, 4], hue[i] * 0.4 + 0.6, 2.2 * al * (1 - ph), 1.2); s._vglow(xl + 6, flo[i] - 4, hue[i], 0.30 * al + 1.1 * hot, 34); s._vline([(xl, flo[i] + 12), (xl, 762)], hue[i], 1.2 * al, 1.0); s._vlab(xl, 766, '−%d' % -land[i] + (' °C' if 0 else ''), hue[i] * (1 - 0.4 * dm), a, 44)
+        s._vlab(1690, 98, 'COOLING →', s.VWH, max(w('starting', 0.6) * (1 - w('warming', 0.35, -0.75)), 0.0), 40); s._vlab(1690, 98 + 0.001, '← WARMING', s.VCR * 0.5 + s.VAM * 0.5, w('warming', 0.35, -0.35) * (1 - mid), 40); s._vlab(1160, 142, 'RESISTANCE', s.VIC, w('starting', 0.6, 0.2) * (1 - w('m11', 0.4, -1.5))); s._vlab(1196, 672, 'ZERO RESISTANCE', s.VWH, strict * (1 - warm), 38); s._vlab(1455, 826, 'SHAPES DRAWN; ONLY THE TEMPERATURES ARE REPORTED', s.VIC * 0.85, w('starting', 0.8, 0.3), 28)
+        if 0 < strict < 1 or tau < T['m11']:                       # the strict test: a light runs along the floor, looking for water
+            q = (tau - T['strict'] + 0.1) / (T['m11'] - T['strict'] - 0.6); gx_ = 1040 + 840 * (0.5 - 0.5 * math.cos(2 * math.pi * q)) if q > 0 else 0; ga = float(np.clip(q * 8, 0, 1) * np.clip((1 - q) * 6, 0, 1)); s._vglow(gx_, 736, s.VWH, 1.1 * ga, 15); s._vglow(gx_, 736, s.VIC, 0.35 * ga, 70); xq = np.linspace(1030, 1890, 1100); s._vp(xq, 736 + 0 * xq, s.VIC, 1.5 * strict * (0.35 + np.exp(-((xq - gx_) / 170) ** 2)), 1.3)
+        # warming: the same lab, run backwards; it leaves the floor at +14
+        x11, x14 = xT(-11), xT(14); wc = s.VCR * 0.55 + s.VAM * 0.45
+        if wback > 0.01:
+            xs = x11 + (x14 - x11) * min(1, wback); s._vline([(x11, fl), (xs, fl)], wc, 3.0 * (1 - 0.5 * mid), 2.2); s._vglow(xs, fl, wc, 1.0 * (1 - mid), 16); up = w('p14', 1.0, -0.35); q = np.linspace(0, 1, 60); pts = np.c_[x14 - 16 * q ** 2, fl - 190 * q ** 1.3]
+            if up > 0.01: yy = np.arange(0, up, 0.0035); s._vp(np.interp(yy, q, pts[:, 0]), np.interp(yy, q, pts[:, 1]), wc, 5.0 * (1 - yy) ** 0.8 * (0.6 + 0.4 * np.sin(30 * yy - 7 * t)), 2.6); s._vglow(x14, fl, wc, 0.5 * up, 26)
+            s._vline([(x14, fl + 12), (x14, 762)], wc, 1.2 * up, 1.0); s._vlab(x14 + 6, 766, '+14', wc, w('p14', 0.4, -0.75), 44)
+        if mid > 0.01:
+            q = np.linspace(x14, x11, 900); pw = np.sin(np.pi * np.clip((q - x14) / (x11 - x14), 0, 1)) ** 0.35; pu = 0.8 + 0.2 * math.sin(2.4 * t); s._vp(q, fl + 0 * q, s.VWH, 3.0 * mid * pw, 1.6); s._vp(q[::6], fl + 0 * q[::6], s.VTL * 0.5 + s.VAM * 0.5, 62 * mid * pw[::6] * pu, 9.0); s._vglow((x11 + x14) / 2, fl, s.VAM * 0.6 + s.VTL * 0.4, 0.22 * mid * pu, 120); la_ = w('between', 0.6, -0.4) * (1 - w('freezing', 0.5, -0.6)); s._vlab((x11 + x14) / 2 - 16, 622, 'LIKELY', s.VWH, la_, 36); s._vlab((x11 + x14) / 2 - 16, 664, 'SOMEWHERE HERE', s.VWH, la_, 36)
+        z0 = w('freezing', 0.6, -0.2); x0 = xT(0)
+        if z0 > 0: s._vline([(x0, fl - 84 * z0), (x0, 762)], s.VWH, 3.0 * z0, 1.5); s._vglow(x0, fl, s.VWH, 1.4 * z0, 14); s._vlab(x0, 766, '0', s.VWH, z0, 48); s._vlab(x0, 598, 'POSSIBLE', s.VWH, w('possible', 0.5), 40)
+        s._vlab(1762, 300, 'NOT SHOWN', s.VCR, w('shown', 0.5), 40); [s._vline([(1762 + 12 * j_, 352), (xT(land[j_ + 1]) + (-8 if j_ == 0 else 6), flo[j_ + 1] - 26)], s.VCR, 1.6 * w('shown', 0.6, 0.1), 1.2, upto=w('shown', 0.6, 0.1), dash=12) for j_ in (0, 1)]
+        Xg = 1000 + 920 * r[:, 0]; Yg = 690 - (r[:, 1] * 520 + 9 * t * (0.4 + r[:, 2])) % 520; s._vbase(Xg, Yg, s.VIC, (r[:, 3] < 0.07) * (0.3 + 1.5 * r[:, 4] ** 3) * np.clip((Xg - 1000) / 80, 0, 1), 0.9 + 0.8 * r[:, 4] ** 4)
+        return s._vend(cfg, u, tau)
+    def _vtwocages(s):
+        """Two closed cages that share a six-sided face: 24 corners (for scandium, above) and 30 (for lanthanum, below, the larger). Shapes simplified; the two counts are right."""
+        if 'two' not in s._V:
+            def cage(n):
+                P = np.random.RandomState(3).normal(0, 1, (n, 3)); P /= np.linalg.norm(P, axis=1)[:, None]
+                for it in range(4000): D = P[:, None] - P[None]; d = np.linalg.norm(D, axis=2) + np.eye(n); P = P + 0.02 * (D / d[..., None] ** 3).sum(1); P /= np.linalg.norm(P, axis=1)[:, None]
+                T_ = []
+                for a in range(n):
+                    for b in range(a):
+                        for c in range(b):
+                            N = np.cross(P[b] - P[a], P[c] - P[a]); l = np.linalg.norm(N); N = N / max(l, 1e-9); h = N @ P[a]
+                            if h < 0: N, h = -N, -h
+                            if (P @ N <= h + 1e-7).all(): T_.append((a, b, c, N))
+                V_ = np.array([q[3] for q in T_]); E_ = [(i, j) for i in range(len(T_)) for j in range(i) if len(set(T_[i][:3]) & set(T_[j][:3])) == 2]; dg = [sum(k in q[:3] for q in T_) for k in range(n)]; k = dg.index(6); ax = P[k]; e1 = np.cross(ax, [0.3, 0.5, 0.8]); e1 /= np.linalg.norm(e1); R = np.stack([e1, ax, np.cross(e1, ax)]); return V_ @ R.T, E_, [i for i, q in enumerate(T_) if k in q[:3]]
+            A, EA, hA = cage(14); B, EB, hB = cage(17); B = B * 1.24; A = A * np.array([1, -1, 1]); gA, gB = A[hA, 1].mean(), B[hB, 1].mean(); A = A + np.array([0, gB - gA, 0]); aA = np.arctan2(A[hA, 2], A[hA, 0]); best = None
+            for th in np.linspace(0, math.pi / 3, 61):
+                c, s_ = math.cos(th), math.sin(th); Q = A @ np.array([[c, 0, -s_], [0, 1, 0], [s_, 0, c]]).T; D = np.linalg.norm(Q[hA][:, None] - B[hB][None], axis=2); m = D.argmin(1)
+                if best is None or D.min(1).sum() < best[0]: best = (D.min(1).sum(), Q, m)
+            A = best[1]
+            for i, m in zip(hA, best[2]): B[hB[m]] = A[i] = (A[i] + B[hB[m]]) / 2
+            z0 = (B[:, 1].min() + A[:, 1].max()) / 2; assert len(A) == 24 and len(B) == 30 and len(set(best[2])) == 6; sh = np.array([0, z0, 0]); s._V['two'] = (A - sh, EA, B - sh, EB, gB - gA - z0, -z0)
+        return s._V['two']
+    def _vgem(s, c, k, rot, ior=2.42, wire=0.0, tilt=0.0, tint=(0.04, 0.02, 0.01), edge=0.3):
+        """A whole cut stone, seen from the side, table up; c is its middle."""
+        a = s._vanvil((0, 0, 0), (0, 1, 0), 1.0, rot, cul=0.02, slope=43, table=0.9); M = np.array([[1, 0, 0], [0, math.cos(tilt), -math.sin(tilt)], [0, math.sin(tilt), math.cos(tilt)]]); h = 0.55; N = a['pl'][:, :3]; d = (a['pl'][:, 3] - N @ np.array([0, h, 0])) * k; N = N @ M.T; return dict(pl=np.c_[N, d + N @ np.asarray(c)], ior=ior, ab=[q / k for q in tint], c=np.asarray(c), r=1.12 * k, edge=edge, fog=0.0)
+    def k_cutgem(s, cfg, u, tau, t):
+        """One upright scale of temperature. The old record is a bar across it; three lights clear the bar. A drawing by computer fills into three real stones, and one still shines after nine months. Then the claim itself: a great rough stone at 25, cut down facet by facet until a small clean gem stands above -3, still alight."""
+        s._v0(cfg, tau); w = lambda k, d=0.8, l=0.0: s._vw(k, tau, d, l); T = s._vT; X, Y = s._V['X'], s._V['Y']; r, g, n = s.rnd, s.gau, s.N; yT = lambda c: 480 - 10.0 * c; hue = [s.VTL, s.VIC, s.VAM]; env = s._venv(t, 0.85)
+        n1 = s._vn(960, 540, 190, 61, 5, 0.8); s._vb += (np.exp(-((X - 500) / 480) ** 2 - ((Y - 490) / 380) ** 2) * (0.2 + 0.8 * n1))[..., None] * np.array([0.03, 0.09, 0.13], 'float32')
+        A = w('record', 0.8, -0.6); mid = w('predicted', 0.9, -0.7); c3 = w('claim', 1.0, -0.5); sc = A * (1 - 0.9 * mid * (1 - c3)); lv = 1 - mid
+        # the yardstick: a rod of ice with marks every five degrees
+        yy = np.arange(yT(27), yT(-27), 0.8); s._vp(128 + 0 * yy, yy, s.VIC, 1.3 * sc, 1.1); s._vp(140 + 0 * yy, yy, s.VIC, 0.6 * sc, 1.0); s._vp(np.full(len(yy) // 6, 134), yy[:len(yy) // 6 * 6:6], s.VIC, 5 * sc, 5.0)
+        for c in range(-25, 26, 5): s._vline([(140, yT(c)), (152 + 10 * (c == 0), yT(c))], s.VWH, 1.6 * sc, 1.1)
+        s._vlab(222, yT(0) - 22, '0 °C', s.VWH, sc ** 2, 38); rec = w('m23', 0.6, -0.8); yb = yT(-23); xb = np.arange(150, 150 + 770 * rec, 0.7); s._vp(xb, yb + 0 * xb, s.VCR, 2.6 * sc, 1.3); s._vp(xb[::6], yb + 0 * xb[::6], s.VCR, 26 * sc, 5.0); s._vlab(278, yb + 12, 'OLD RECORD', s.VCR, rec * sc ** 2, 36); s._vlab(278, yb + 54, '−23 °C', s.VCR, rec * sc ** 2, 44); sl_ = 1 - w('yard', 0.7, -0.2); sp_ = w('starting', 0.5, -0.35) * sl_; s._vlab(820, yb + 12, 'ALSO A STARTING', s.VCR, sp_); s._vlab(820, yb + 52, 'POINT (MY READING)', s.VCR, sp_)
+        old = min(1.0, tau / 0.9) * (1 - w('yard', 0.8, -0.3))
+        if old > 0.01:                                             # the old record itself, still between its diamonds, lit where the bar crosses
+            s._vcam((0, 0.3, -8), (0, 0, 0), 1500, (530, 440 + (yb - 440) * w('record', 1.6, -0.5))); q = float(s._vcm[14]); s._vray((530 - 200, q - 300, 530 + 200, min(866, q + 300)), stones=[s._vanvil((0, 0.05, 0), (0, 1, 0), 1.0, 0.3 + 0.12 * t, slope=52), s._vanvil((0, -0.05, 0), (0, -1, 0), 1.0, 0.1 + 0.12 * t, slope=52)], balls=[[0, 0, 0, 0.07, *s.VWH, 2.6, 0.5, 0]], lights=[[0, 0, 0, 1.3, 1.1, 0.9, 1.3]], env=env, a=old); s._vglow(530, q, s.VWH, 0.45 * old, 40)
+        # three lights clear the bar
+        if lv > 0.01:
+            for i, (x1, T_) in enumerate(((440, -3), (645, -3), (850, -6))):
+                tj = T['yard'] - 0.10 + 0.40 * i; f = float(np.clip((tau - tj) / 1.35, 0, 1)); a = float(np.clip((tau - T['yard'] + 0.5) / 0.5, 0, 1)) * lv
+                if a <= 0: continue
+                q = np.linspace(0, 1, 80); x0 = x1 - 110; px = x0 + 110 * q; y1 = yT(T_); py = (yb + 46) + (y1 - yb - 46) * q - 4 * 150 * q * (1 - q); s._vline(np.c_[px, py], hue[i], 1.6 * a * f * (1 - 0.85 * w('beat', 0.5, -0.35 + 0.12 * i)), 1.2, upto=ease(f)); e = float(ease(f)); bx, by = x0 + 110 * e, (yb + 46) + (y1 - yb - 46) * e - 600 * e * (1 - e); s._vglow(bx, by, s.VWH, 1.8 * a, 7); s._vglow(bx, by, hue[i], 0.55 * a, 34); d = w('beat', 0.5, -0.35 + 0.12 * i) * lv
+                if i < 2: s._vlab(x1, y1 - 80, 'ABOVE −3', hue[i], d, 35); s._vline([(x1 - 40, y1), (x1 + 40, y1)], hue[i], 1.8 * d, 1.2)
+                else: s._vp(np.full(140, x1), np.linspace(yT(-6), yT(-15), 140), hue[i], 3.2 * d, 1.8); s._vline([(x1 - 24, yT(-15)), (x1 + 24, yT(-15))], hue[i], 1.8 * d, 1.2); s._vlab(x1, y1 - 80, '−6 TO −15', hue[i], d, 34)
+        # predicted by computer: a drawing in light; made three times over
+        B = mid * (1 - c3)
+        if B > 0.01:
+            mk = w('made', 1.6, -0.2); xs = [205, 490, 775]; f = 1000; bl = 1 - w('one', 1.0, 0.0); nine = np.clip((tau - T['one'] - 0.9) / (T['later'] - T['one'] - 1.1), 0, 1) * 9; focus = w('one', 1.2, -0.1)
+            for i in range(3):
+                sp = 1.0 if i == 1 else mk; x = 490 + (xs[i] - 490) * sp; a_ = B * (1 if i == 1 else mk * (1 - 0.86 * focus)); k_ = 1.0 + 0.22 * focus * (i == 1); s._vcam((0, 1.35, -8), (0, 0, 0), f, (x, 470)); gem = s._vgem((0, 0, 0), k_, 0.35 * t + i, tilt=0.0); fill = float(np.clip(mk * 1.4 - 0.2 * i, 0, 1))
+                if fill > 0.02 and a_ > 0.02 and (i == 1 or sp > 0.98 or abs(x - 490) > 150): s._vray((x - 140 - 24 * (i == 1) * focus, 300, x + 140 + 24 * (i == 1) * focus, 650), stones=[gem], balls=[[0, -0.05, 0, 0.13, *(hue[i] * 0.6 + 0.4), 2.2 * fill, 0.3, 0]], lights=[[0, 0, 0, *(hue[i] * 1.2), 1.2]], env=env, a=fill * a_); s._vglow(x, 480, hue[i], (0.16 + 0.10 * math.sin(1.7 * t) * focus) * fill * a_, 90)
+                if fill < 0.99 or i == 1:        # its drawing: the edges of the same stone
+                    N, V_ = gem['pl'], []; ang = np.arange(9) / 8 * 2 * math.pi + 0.35 * t + i; hp = 0.98 * math.tan(math.radians(43)) - 0.55; ring = lambda R_, y_: np.stack(s._vat(np.c_[k_ * R_ * np.cos(ang), np.full(9, k_ * y_), k_ * R_ * np.sin(ang)])[:2], 1); g1, g2, tb = ring(1.0, hp), ring(1.0, hp + 0.05), ring(0.58, hp + 0.355); ti = np.stack(s._vat((0, -0.55 * k_, 0))[:2], 1)[0]; dr = w('predicted', 1.6, -0.6); b_ = 2.0 * (1 - 0.95 * fill) * a_ * dr
+                    if b_ > 0.01:
+                        for e_ in (g1, g2, tb): s._vline(e_, s.VTL, b_, 1.0, upto=dr)
+                        for j in range(8): s._vline([ti, g1[j]], s.VTL, b_ * 0.8, 1.0, upto=dr); s._vline([g2[j], tb[j]], s.VTL, b_ * 0.8, 1.0, upto=dr)
+            s._vlab(490, 700, 'PREDICTED BY COMPUTER, 2024', s.VTL, w('computer', 0.5, -0.1) * B * (1 - w('made', 0.4, -0.2)), 36); s._vlab(490, 700, 'MADE BY THREE TEAMS', s.VWH, w('made', 0.5, 0.35) * B * bl, 38)
+            for k in range(9):                                      # nine months: nine lights round the one that was kept
+                a = float(np.clip(nine - k, 0, 1)) * B; th = -math.pi / 2 + k / 9 * 2 * math.pi; x, y = 490 + 238 * math.cos(th), 482 + 218 * math.sin(th); o = np.linspace(0, 6.283, 90); s._vp(x + 13 * np.cos(o), y + 13 * np.sin(o), s.VAM, 0.9 * focus * B, 1.0)
+                if a > 0: s._vglow(x, y, s.VAM, 1.5 * a, 7); s._vglow(x, y, s.VAM, 0.30 * a, 28)
+            s._vlab(490, 776, 'STILL SUPERCONDUCTING AFTER 9 MONTHS', s.VAM, w('nine', 0.6, 0.2) * B, 36)
+        # the claim: a rough stone, cut
+        if c3 > 0.004:
+            cut = float(np.clip((tau - T['published'] + 0.1) / (T['m3'] - T['published'] - 0.5), 0, 1)); nib = w('smaller', 1.6, 0.0) * 0.10; q = min(1.0, nib + 0.9 * cut); kk = 1.0; rs = np.random.RandomState(23); G = s._vgem((0, 0, 0), 0.86, 0.3 * t, tilt=0.16); N = G['pl'][:, :3]; rot = 0.3 * t; nr = 26
+            order = rs.permutation(len(N)) / len(N); far = 1.9; p_ = np.clip((q * 1.35 - 0.35 * order) , 0, 1); d1 = G['pl'][:, 3] + (far - G['pl'][:, 3]) * (1 - ease(p_)) ** 1.0
+            Rn = rs.normal(0, 1, (nr, 3)); Rn /= np.linalg.norm(Rn, axis=1)[:, None]; Mr = np.array([[math.cos(rot), 0, math.sin(rot)], [0, 1, 0], [-math.sin(rot), 0, math.cos(rot)]]); Rd = 1.36 + 0.22 * rs.rand(nr); Rn = Rn @ Mr.T; stone = dict(pl=np.concatenate([np.c_[N, d1], np.c_[Rn, Rd]]), ior=2.42 - 0.75 * (1 - q), ab=[0.10 + 0.20 * (1 - q), 0.05 + 0.24 * (1 - q), 0.04 + 0.34 * (1 - q)], c=np.zeros(3), r=2.2, edge=0.55 - 0.2 * q, fog=0.42 * (1 - q) ** 1.5)
+            down = ease(float(np.clip((tau - T['published']) / (T['m3'] - T['published'] - 0.4), 0, 1))); up = w('draft', 1.0, -0.3); yc = 440 + (yT(25) + 112 - 440) * up; yc = yc + (yT(-3) - 62 - yc) * down; f = 1000; s._vcam((0, 1.1, -8), (0, 0, 0), f, (616, yc)); liv = w('survived', 0.7, -0.3); L = 0.45 + 1.0 * q + 1.0 * liv; hw = 215 - 80 * q
+            s._vray((616 - hw, max(112, yc - hw), 616 + hw, min(866, yc + hw)), stones=[stone], balls=[[0, 0, 0, 0.15, *(s.VTL * 0.5 + 0.5), 2.4 * (0.75 + 0.4 * liv), 0.3, 0]], lights=[[0, 0, 0, *(s.VTL * L), 1.0]], env=env, a=c3); s._vglow(616, yc, s.VTL, c3 * (0.10 + 0.34 * liv * (0.85 + 0.15 * math.sin(3 * t))), 110)
+            lead = w('draft', 0.6, 0.2) * (1 - w('published', 0.5, -0.1)); y25 = yT(25); s._vline([(152, y25), (400, y25)], s.VCR, 1.4 * lead, 1.1, dash=12); s._vlab(274, y25 + 14, 'FIRST DRAFT', s.VCR, w('draft', 0.4) * (1 - 0.35 * down), 36); s._vlab(250, y25 + 56, '25 °C', s.VCR, w('t25', 0.45, -1.2) * (1 - 0.35 * down), 50)
+            l3 = w('above', 0.6, -0.2); y3 = yT(-3); s._vline([(152, y3), (676, y3)], s.VTL, 2.0 * l3, 1.2, upto=l3); s._vlab(832, y3 - 76, 'IN PRINT', s.VTL, w('published', 0.5), 36); s._vlab(832, y3 - 34, 'ABOVE −3 °C', s.VTL, w('m3', 0.45, -1.1), 42)
+            # chips
+            m = 900; k = np.arange(m); born = T['published'] + (T['m3'] - T['published'] - 0.6) * r[k, 0]; age = tau - born; on = (age > 0) & (age < 1.5); a1 = 6.283 * r[k, 1]; x = 616 + np.cos(a1) * (110 + 90 * age); y = (440 + (yT(-3) - 62 - 440) * r[k, 0]) + np.sin(a1) * 100 + 330 * age ** 2; s._vp(x, y, s.VWH * 0.7 + s.VTL * 0.3, on * 4.0 * np.clip(1 - age / 1.5, 0, 1) * (0.3 + r[k, 2]), 1.0 + 1.2 * r[k, 3])
+        s._vbase(60 + 890 * r[:, 0], 850 - (r[:, 1] * 720 + 10 * t * (0.4 + r[:, 2])) % 720, s.VIC, (r[:, 3] < 0.06) * (0.3 + 1.6 * r[:, 4] ** 3), 0.9 + 0.8 * r[:, 4] ** 4); return s._vend(cfg, u, tau)
+    def _vearth(s, cx, cy, R, t, band):
+        """The Earth with a quarter lifted out, painted; the band is where the pressure is that of the samples."""
+        X, Y = s._V['X'], s._V['Y']; x, y = (X - cx) / R, (cy - Y) / R; rr = np.hypot(x, y); ins = np.clip((1 - rr) * R / 2 + 0.5, 0, 1); z = np.sqrt(np.clip(1 - rr * rr, 0, 1)); L = np.array([-0.5, 0.62, 0.6]); L /= np.linalg.norm(L); lit = np.clip(x * L[0] + y * L[1] + z * L[2], 0, 1)
+        nz = s._vn(1920, 540, 150, 71, 6, 1.0); lon = np.arctan2(x, np.maximum(z, 1e-3)) + 0.10 * t; lat = np.arcsin(np.clip(y, -1, 1)); mp = lambda a, sx, sy: cv2.remap(a, ((lon * sx) % 1900).astype('float32'), ((lat / math.pi + 0.5) * sy).astype('float32'), cv2.INTER_LINEAR); ld = np.clip((mp(nz, 330, 520) - 0.53) * 9, 0, 1); cl = np.clip((mp(s._vn(1920, 540, 90, 72, 6, 2.6), 330, 520) - 0.55) * 3.2, 0, 1); sea = np.array([0.03, 0.14, 0.26], 'float32'); gnd = np.array([0.13, 0.26, 0.17], 'float32'); srf = sea * (1 - ld[..., None]) + gnd * ld[..., None]; srf = srf * (1 - cl[..., None]) + 0.62 * cl[..., None]; rgb = srf * (0.06 + 1.35 * lit[..., None]) + (np.clip(1 - z, 0, 1) ** 3 * (0.3 + lit))[..., None] * s.VIC * 0.35
+        # the cut: two faces meeting at the centre, opening to the right and the front
+        c1 = (x > 0) & (np.abs(y) < 9) & (y > -0.0 - 0.42 * x) & (y < 1); up = y > 0.36 * x; q = np.where(up, np.hypot(x / 0.62 * 1.0, y - 0.0), 0); face1 = (x > 0) & (x < 0.62 * np.sqrt(np.clip(1 - y * y, 0, 1))) & (y > 0); d1 = np.hypot(x / 0.62, y); face2 = (x > 0) & (y <= 0) & (y > -0.40 * np.sqrt(np.clip(1 - x * x, 0, 1))); d2 = np.hypot(x, y / 0.40); face3 = (x > 0) & (y > 0) & ~face1 & (rr < 1); 
+        hole = (x > 0) & (rr < 1) & ((y > 0) | face2); nn = s._vn(960, 540, 24, 73, 4, 1.0)
+        def lay(d):
+            c = np.zeros(d.shape + (3,), 'float32'); st = [(0.0, (1.0, 0.86, 0.55)), (0.19, (1.0, 0.78, 0.42)), (0.195, (0.92, 0.50, 0.20)), (0.545, (0.66, 0.24, 0.10)), (0.55, (0.36, 0.12, 0.08)), (0.985, (0.16, 0.07, 0.07)), (1.0, (0.2, 0.2, 0.18))]
+            for j in range(3): c[..., j] = np.interp(d, [q_[0] for q_ in st], [q_[1][j] for q_ in st])
+            g_ = np.exp(-((d - 0.3965) / 0.0725) ** 8) * band; return c * (0.62 + 0.5 * nn)[..., None] * (1 - 0.55 * band * (1 - g_))[..., None] + g_[..., None] * np.array([0.9, 0.95, 0.9], 'float32') * 0.75
+        f1, f2 = lay(d1) * 0.82, lay(d2) * 1.05; wall = np.where(y[..., None] > 0, f1, f2); fold = face1 | face2; rgb = np.where((hole & fold)[..., None], wall, rgb); back = hole & ~fold; rgb = np.where(back[..., None], np.array([0.02, 0.035, 0.05], 'float32') * 0 + s._vb, rgb); al = ins * np.where(back, 0, 1); return rgb * al[..., None], al
+    def k_letgo(s, cfg, u, tau, t):
+        """The pressure, found inside the Earth; the same pressure between two diamonds; let go, and the crystal comes apart. A sample lying on a hair. A magnetic field that should be pushed aside, and has not been seen to be. Three crystals that do not agree."""
+        s._v0(cfg, tau); w = lambda k, d=0.8, l=0.0: s._vw(k, tau, d, l); T = s._vT; X, Y = s._V['X'], s._V['Y']; r, g, n = s.rnd, s.gau, s.N; cx, cy = 1450.0, 470.0; ex0, ey0 = 1356.0, 506.0; env = s._venv(t, 0.75); n1 = s._vn(960, 540, 190, 65, 5, 0.9); s._vb += (np.exp(-((X - 1450) / 430) ** 2 - ((Y - 480) / 370) ** 2) * (0.2 + 0.8 * n1))[..., None] * np.array([0.03, 0.09, 0.13], 'float32')
+        dive = w('earth', 0.75, -1.08); A = min(1.0, tau / 0.9) * (1 - w('earth', 0.24, -0.62)); br_ = math.exp(-((tau - T['earth'] + 0.42) / 0.20) ** 2); half = w('half', 0.8, -0.2)
+        if A > 0.01:
+            R = 262 * (1 + 2.6 * dive ** 2); ex, ey = ex0 + (cx - ex0) * dive - 90 * dive, ey0 + (cy - ey0) * dive; rgb, al = s._vearth(ex, ey, R, t, half); al = al * np.clip((X - 960) / 90, 0, 1); rgb = rgb * np.clip((X - 960) / 90, 0, 1)[..., None]; s._vb = s._vb * (1 - al[..., None] * A) + rgb * A; s._vglow(ex, ey, s.VAM, 0.25 * A, 60 * (1 + dive))
+            la = 1 - dive; s._vline([(ex + 0.62 * 0.3965 * R * 0.80, ey - 0.3965 * R * 0.6), (1650, 344)], s.VWH, 1.8 * half * la, 1.3, upto=half); s._vlab(1712, 122, 'THE SAMPLES:', s.VWH, half * la, 36); s._vlab(1712, 164, '51% TO 75%', s.VWH, half * la, 50); s._vlab(1712, 226, 'OF THE CENTRE’S', s.VWH, half * la, 36); s._vlab(1712, 268, 'PRESSURE', s.VWH, half * la, 36); s._vlab(1712, 792, 'BAND: APPROXIMATE', s.VIC, half * la, 32); s._vline([(ex, ey), (1150, 790)], s.VAM, 1.3 * w('earth', 0.4, -1.75) * la, 1.2); s._vlab(1160, 796, 'THE CENTRE', s.VAM, w('earth', 0.4, -1.75) * la, 36)
+        s._vglow(cx, cy, s.VAM * 0.7 + 0.3, 0.75 * br_, 90); s._vglow(cx, cy, s.VAM, 0.22 * br_, 260)
+        D_ = w('earth', 0.24, -0.46) * (1 - w('samples', 0.6, -0.8))
+        if D_ > 0.01:
+            op = float(np.clip((tau - T['letgo'] - 0.10) / 1.5, 0, 1)); op = 1 - (1 - op) ** 3; fall = np.clip(tau - T['falls'] + 0.95, 0, None); gap = 0.16 + 0.62 * op; s._vcam((0, 0.5, -8), (0, 0, 0), 1900, (cx, cy)); st = [s._vanvil((0, gap, 0), (0, 1, 0), 1.35, 0.2 + 0.08 * t, slope=52, cul=0.20), s._vanvil((0, -gap, 0), (0, -1, 0), 1.35, 0.35 + 0.08 * t, slope=52, cul=0.20)]; B, Rr = [], []; pos = []; rs = np.random.RandomState(4)
+            for i in range(-2, 3):
+                for j in range(-1, 2):
+                    for k in range(-1, 2):
+                        p = np.array([i, j * 0.8, k]) * 0.105 * (1 + 0.25 * op); big = (i + j + k) % 2 == 0; v_ = rs.normal(0, 1, 3) * (0.42, 0.30, 0.42) + p * 2.2; p = p + v_ * 0.75 * (1 - math.exp(-1.5 * fall)) * 1.0 - np.array([0, 0.10 * fall ** 2, 0]) + rs.normal(0, 1, 3) * 0.012 * op * math.sin(40 * t) * (fall < 0.3); pos.append(p); glow = 0.55 * (1 - op * 0.75) * math.exp(-1.1 * fall); c = (s.VAM if (i + k) % 2 else s.VTL) if big else s.VWH; B.append([*p, 0.050 if big else 0.030, *(c * 0.9), 0.08 + glow, 0.8, 0.2])
+            if fall < 0.02: Rr = [[*pos[a_], *pos[b_], 0.010, 0.5, 0.7, 0.85, 0.5, 0.4, 0.2, 0] for a_ in range(45) for b_ in range(a_) if np.linalg.norm(pos[a_] - pos[b_]) < 0.135 * (1 + 0.25 * op)]
+            s._vray((1040, 130, 1860, 866), balls=B, rods=Rr, stones=st, lights=[[0, 0, 0, *(s.VAM * 1.1 * (1 - op)), 1.2]], env=env, a=D_, soft=70); s._vglow(cx, cy, s.VAM, 0.22 * D_ * (1 - op), 90); s._vlab(1712, 446, 'LET GO', s.VCR, w('letgo', 0.3) * D_ * (1 - w('falls', 0.4, -0.75)), 46)
+        # a hair
+        Hh = w('samples', 0.8, -0.45) * (1 - w('nobody', 0.6, -0.5))
+        if Hh > 0.01:
+            an = -0.42; hy, hx = np.mgrid[88:868, 1000:1920].astype('float32'); dx, dy = hx + 0.5 - cx, hy + 0.5 - 480; a_ = dx * math.cos(an) + dy * math.sin(an) + 78 * (1 - Hh) + 5 * tau; b_ = -dx * math.sin(an) + dy * math.cos(an); W_ = 158.0; v = b_ / W_; in_ = np.clip((1 - np.abs(v)) * W_ + 0.5, 0, 1); z = np.sqrt(np.clip(1 - v * v, 0, 1)); ph = np.arcsin(np.clip(v, -1, 1))
+            tx = lambda im, sx, sy: cv2.remap(im, ((a_ + 700) * sx).astype('float32'), ((ph + 1.6) * sy).astype('float32'), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); big = tx(s._vn(960, 540, 60, 81, 4, 1.0), 0.6, 160); fine = tx(s._vn(1920, 540, 5, 82, 3, 9.0), 1.0, 165); sa = a_ + 30 * (big - 0.5) + 30 * np.cos(ph) + 7 * np.sin(ph * 5.3 + 0.02 * a_); cel = sa / 58.0; saw = cel % 1; lip = np.exp(-saw / 0.045); shd = np.exp(-(1 - saw) / 0.10); li = np.clip(-0.60 * v + 0.80 * z, 0, 1)
+            sh = 0.05 + 0.66 * li ** 1.7 * (0.55 + 0.45 * saw) * (0.90 + 0.18 * fine) * (1 - 0.35 * shd) + 0.42 * lip * (0.15 + li ** 1.5) + 0.60 * np.exp(-((v + 0.44 + 0.03 * (big - 0.5)) / 0.12) ** 2) * (0.70 + 0.35 * fine) * (0.55 + 0.45 * saw); rim = np.clip(np.abs(v) - 0.86, 0, 1) / 0.14 * (v > 0); fade = np.clip((hx - 1004) / 90, 0, 1) * np.clip((hy - 90) / 60, 0, 1); al = in_ * fade; out = np.dstack([(sh[..., None] * np.array([0.72, 0.38, 0.19], 'float32') + (0.5 * rim ** 2)[..., None] * s.VIC * 0.6) * al[..., None], al]).astype('float32'); s._vlay(out, 1000, 88, 1, Hh)
+            k_ = 2 * W_ * 0.02 / 0.07 / 2; s._vcam((0, 1.6, -8), (0, 0, 0), 1000, (cx - 8, 470)); rr = k_ / 125.0; pl = [(0, 1, 0, 0.05), (0, -1, 0, 0.05)] + [(math.cos(q), 0, math.sin(q), rr * (0.86 + 0.14 * math.sin(3.7 * i + 1))) for i, q in enumerate(np.arange(11) / 11 * 2 * math.pi)]; drop = w('samples', 0.7, 0.0); tl = 0.62; M = np.array([[1, 0, 0], [0, math.cos(tl), math.sin(tl)], [0, -math.sin(tl), math.cos(tl)]]); pl = np.array(pl); N = pl[:, :3] @ M.T; y_ = 1.4 * (1 - drop); s._vray((cx - 150, 330, cx + 150, 620), stones=[dict(pl=np.c_[N, pl[:, 3] + N[:, 1] * y_], ior=1.7, ab=(1.2, 0.1, 0.25), c=(0, y_, 0), r=rr * 1.1 + 0.1, edge=1.6, fog=0.0)], balls=[[0, y_ - 0.03, 0.02, 0.13, *(s.VTL * 0.9), 1.6, 0.6, 0]], env=s._venv(t, 2.4, 0.2), a=Hh * min(1, drop * 3)); s._vglow(cx - 8, 470, s.VTL, (0.40 + 0.12 * math.sin(4 * t)) * Hh * drop, 38); o_ = np.linspace(0, 6.283, 420); s._vp(cx - 8 + 74 * np.cos(o_), 470 + 66 * np.sin(o_), s.VTL, 2.4 * Hh * drop, 1.5)
+            s._vlab(1642, 786, 'A HAIR: ABOUT 0.07 MM', s.VAM, w('hair', 0.5, -0.8) * Hh, 36); s._vlab(1222, 146, 'A SAMPLE:', s.VTL, drop * Hh, 36); s._vlab(1222, 190, 'HUNDREDTHS OF A MM', s.VTL, drop * Hh, 34); s._vline([(1262, 238), (1408, 432)], s.VTL, 2.4 * drop * Hh, 1.4)
+        # the field: lines go straight through; the bending is only a drawing of what should be seen
+        F_ = w('nobody', 0.8, -0.1) * (1 - w('labs', 0.6, -0.5))
+        if F_ > 0.01:
+            a0 = 92.0; ps = w('pushing', 1.3, -0.1); s._vcam((0, 0.7, -8), (0, 0, 0), 1000, (cx, 480)); s._vray((cx - 110, 370, cx + 110, 590), balls=[[0, 0, 0, 0.72, 0.50, 0.55, 0.60, 0.05, 1.0, 0.45]], env=s._venv(t, 0.8, lamps=0), a=F_); q = np.linspace(-1, 1, 260)
+            for j in range(-6, 6):
+                x0 = (j + 0.5) * 56.0; yy = 490 + 310 * q; s._vline(np.c_[np.full(260, cx + x0), yy], s.VIC, 1.5 * F_ * (1 - 0.55 * ps), 1.1); fy = 160 + ((r[j * 9 + 60:j * 9 + 69, 0] * 620 + 80 * t) % 620); s._vp(np.full(9, cx + x0), 960 - fy, s.VIC * 0.6 + 0.4, 7 * F_ * (1 - 0.55 * ps), 1.9)
+                if ps > 0.01 and abs(j) <= 6:
+                    sg = 1 if j >= 0 else -1; b0 = abs(x0); dv = 310 * q; rho = np.sqrt(b0 ** 2 + (a0 + 12) ** 2 * np.exp(-((dv + 10) / 118) ** 2)); s._vline(np.c_[cx + sg * (b0 + (rho - b0) * ps), 490 + dv], s.VCR, 2.4 * F_ * ps, 1.3, dash=11)
+            s._vlab(cx, 108, 'NOT YET SHOWN', s.VCR, w('signature', 0.5, -1.0) * F_, 46); s._vlab(cx, 812, 'DASHED: WHAT SHOULD HAPPEN', s.VCR, w('pushing', 0.5, 0.2) * F_)
+        # three labs, three answers
+        G_ = w('labs', 0.8, -0.1)
+        if G_ > 0.01:
+            for i, (xc, nm) in enumerate(((1155, 'SIX-SIDED'), (1450, 'CUBIC'), (1745, 'BOTH'))):
+                a = G_ * float(np.clip((tau - T['labs'] - 0.25 - 0.55 * i) / 0.6, 0, 1))
+                if a < 0.01: continue
+                def cry(kind, k_, off, ph):
+                    P, big = [], []
+                    if kind: P = [np.array([x, y, z], float) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1)]; big = [1 if (sum(abs(p)) % 2 == 0) else 0 for p in P]; lim = 1.05; P = [p * 0.95 for p in P]
+                    else: P = [np.array([math.cos(q) * R_, y, math.sin(q) * R_]) for y in (-0.8, 0.8) for R_ in (1.15,) for q in np.arange(6) * math.pi / 3] + [np.array([0, y, 0]) for y in (-0.8, 0.8)] + [np.array([math.cos(q) * 0.66, 0, math.sin(q) * 0.66]) for q in np.arange(6) * math.pi / 3 + math.pi / 6]; big = [0] * 12 + [1, 1] + [0] * 6; lim = 1.17
+                    M = np.array([[math.cos(ph), 0, math.sin(ph)], [0, 1, 0], [-math.sin(ph), 0, math.cos(ph)]]); Q = [M @ p * k_ + off for p in P]; B = [[*q, (0.20 if b_ else 0.10) * k_, *((s.VTL if kind else s.VAM) if b_ else s.VWH * 0.9), 0.22, 0.8, 0.15] for q, b_ in zip(Q, big)]; R_ = [[*Q[a1], *Q[b1], 0.028 * k_, 0.45, 0.65, 0.8, 0.12, 0.4, 0.2, 0] for a1 in range(len(P)) for b1 in range(a1) if (np.linalg.norm(P[a1] - P[b1]) < lim if kind else (abs(P[a1][1] - P[b1][1]) < 0.01 and abs(np.hypot(P[a1][0], P[a1][2]) - 1.15) < 0.01 and np.linalg.norm(P[a1] - P[b1]) < lim) or (abs(P[a1][1] - P[b1][1]) > 1.5 and np.linalg.norm((P[a1] - P[b1])[[0, 2]]) < 0.01))]; return B, R_
+                ph = 0.45 * t + 0.4; s._vcam((0, 2.6, -8), (0, 0, 0), 800, (xc, 470))
+                if i < 2: B, R_ = cry(i, 1.06, np.zeros(3), ph)
+                else: B, R_ = cry(0, 0.76, np.array([0, 1.08, 0]), ph); B2, R2 = cry(1, 0.76, np.array([0, -1.14, 0]), ph); B += B2; R_ += R2
+                s._vray((xc - 146, 232, xc + 146, 712), balls=B, rods=R_, env=s._venv(t, 0.9, lamps=0), a=a); s._vlab(xc, 724, nm, s.VWH, a, 40); s._vlab(xc, 176, 'LAB %s' % 'ABC'[i], s.VIC, a, 42)
+            s._vlab(cx, 790, 'SIMPLIFIED DRAWINGS', s.VIC, G_)
+        s._vbase(1010 + 900 * r[:, 0], 850 - (r[:, 1] * 740 + 9 * t * (0.4 + r[:, 2])) % 740, s.VIC, (r[:, 3] < 0.06) * (0.3 + 1.6 * r[:, 4] ** 3) * np.clip(r[:, 0] * 8, 0, 1), 0.9 + 0.8 * r[:, 4] ** 4); return s._vend(cfg, u, tau)
+    def k_thaw(s, cfg, u, tau, t):
+        """A frozen valley by night, its power lines dark; two great diamonds stand tip to tip in the lake and the one light is between them. Two more pairs light up far off: three labs. The dashed lines of the missing proof come and go. Every mast shows an empty lamp. The light runs about inside the stones and is thrown back. Then the frost lets go of everything, and the stones close on the light."""
+        s._v0(cfg, tau); w = lambda k, d=0.8, l=0.0: s._vw(k, tau, d, l); T = s._vT; X, Y = s._V['X'], s._V['Y']; r, g, n = s.rnd, s.gau, s.N; ux = 1668.0; uy = 500.0; hz = 610.0; thaw = w('cold', 2.0, -0.1); press = w('pressure', 0.9, -0.1); hit = tau - T['end'] + 0.35; frost = 1 - thaw; A = min(1.0, tau / 1.2)
+        # the valley: sky, three lines of hills in snow, a line of dark masts
+        n1 = s._vn(960, 540, 210, 91, 5, 2.4); sk = np.clip((hz - Y) / 4, 0, 1) * np.exp(-np.clip(hz - Y, 0, None) / 105) * np.clip((Y - 440) / 90, 0, 1); s._vb += (sk * (0.35 + 0.8 * n1))[..., None] * (np.array([0.06, 0.15, 0.23], 'float32') * frost + np.array([0.17, 0.12, 0.10], 'float32') * thaw) * 1.3; xs = np.arange(960) * 2 + 1.0
+        for j, (h0, am, cell, sd, lum) in enumerate(((560, 62, 210, 92, 0.42), (584, 40, 120, 93, 0.62), (606, 22, 80, 94, 0.9))):
+            pr = s._vn(960, 8, cell, sd, 6)[3]; top = h0 - am * (pr - 0.35) * 1.7; ins = np.clip((Y - top[None, :]) / 2, 0, 1) * np.clip((hz + 6 - Y) / 4, 0, 1); dpt = np.clip(Y - top[None, :], 0, None); nn = s._vn(960, 540, 34, 95 + j, 5, 0.8); sl = np.gradient(cv2.GaussianBlur(top.astype('float32').reshape(1, -1), (0, 0), 3)[0]); lit = np.clip(0.55 - 0.55 * sl, 0.1, 1.3)[None, :]
+            sn = np.clip((nn - 0.30 - 0.9 * thaw + 0.25 * np.exp(-dpt / 14)) * 4, 0, 1); c = sn[..., None] * np.array([0.34, 0.46, 0.56], 'float32') * lit[..., None] + (1 - sn[..., None]) * np.array([0.03, 0.075, 0.075], 'float32') * (0.6 + 0.8 * nn[..., None]); s._vb = s._vb * (1 - ins[..., None]) + ins[..., None] * c * lum * 0.62
+        mast = [(150, 74), (372, 66), (580, 59), (775, 53)]; mc = np.array([0.42, 0.52, 0.60], 'float32')
+        for i, (x, h) in enumerate(mast):
+            b = hz + 2; k_ = h / 74; s._vline([(x - 9 * k_, b), (x, b - h)], mc, 1.0, 1.0); s._vline([(x + 9 * k_, b), (x, b - h)], mc, 1.0, 1.0); s._vline([(x - 17 * k_, b - h * 0.80), (x + 17 * k_, b - h * 0.80)], mc, 1.0, 1.0); s._vline([(x - 12 * k_, b - h * 0.95), (x + 12 * k_, b - h * 0.95)], mc, 0.9, 1.0)
+            if i + 1 < len(mast):
+                x2, h2 = mast[i + 1]; q = np.linspace(0, 1, 30); k2 = h2 / 74
+                for sg in (-1, 1): s._vline(np.c_[x + 17 * k_ * sg + (x2 + 17 * k2 * sg - x - 17 * k_ * sg) * q, b - h * 0.8 + (h * 0.8 - h2 * 0.8) * q + 22 * k_ * 4 * q * (1 - q)], mc, 0.42, 0.9)
+        # empty lamps on the masts: nothing has reached them
+        em = w('reach', 0.5, -0.1); o = np.linspace(0, 6.283, 110)
+        if em > 0.01:
+            for i, (x, h) in enumerate(mast): e_ = float(np.clip((tau - T['reach'] - 0.16 * i) / 0.3, 0, 1)); q = 9 + 10 * h / 74; bl = 1 + 2.2 * math.exp(-max(tau - T['reach'] - 0.16 * i, 0) * 2.2); s._vp(x + q * np.cos(o), hz - h - q - 1 + q * np.sin(o), s.VWH, 1.7 * e_ * bl * (1 - 0.35 * thaw), 1.2)
+        # the lake, frozen, then open
+        zm = 1.0 + 0.30 * (1 - ease(np.clip(tau / 8.5, 0, 1))); f = 1500.0 * zm; D = 9.0; cam_y = 0.62; hz2 = uy + (hz - 2 - uy) * zm; s._vcam((0, cam_y, -D), (0, cam_y, 0), f, (ux, hz2)); ty = cam_y + (hz - 2 - uy) / 1500.0 * D; fy = -0.48; beat = 0.5 + 0.5 * math.sin(2.1 * t); swell = math.exp(-max(tau - T['four'], 0) * 0.55) * (tau > T['four'])
+        hot = (0.60 + 0.14 * beat + 0.75 * swell) * (1 - 0.15 * press); rip = 0.015 + 0.10 * thaw + 0.40 * math.exp(-max(hit, 0) * 0.8) * (hit > 0); sq = 0.034 * (1 - press) - 0.010 * press; sh = 0.012 * math.sin(75 * hit) * math.exp(-hit * 5) if hit > 0 else 0.0
+        fl = [1, fy, rip, t, 0.05 + 0.02 * thaw, 0.105 - 0.03 * thaw, 0.145 - 0.05 * thaw, 26, 1.25 * frost + 0.06]; lights = [[0, ty, 0, *(s.VAM * 1.25 * hot * (1 - 0.6 * press)), 0.75]]; env = s._venv(t * 0.6, 0.86 - 0.08 * press, 0.8 * thaw); rt = 0.115 * t
+        def pair(x, z, a_, k=1.17): 
+            o_ = [s._vanvil((x + sh * (z == 0), ty + 0.022 + sq, z), (0, 1, 0), k, a_ + rt, slope=59, cul=0.13), s._vanvil((x + sh * (z == 0), ty - 0.022 - sq * 0.4, z), (0, -1, 0), k, a_ + 0.15 + rt, slope=59, cul=0.13)]
+            for q in o_: q['fog'] = 0.13 * frost; q['edge'] = 0.26 + 0.75 * frost
+            return o_
+        main = pair(0, 0, 0.2); sp = [[sh, ty, 0, 0.040 - 0.012 * press, *(s.VAM * 0.7 + 0.3), 2.2 + 2.0 * hot, 0.3, 0]]; seam = 1452 if zm < 1.12 else 1400
+        far = []                                                    # the other two labs, far out on the lake
+        for i, (xp, c_, zz) in enumerate(((1196, s.VTL, 14.5), (930, s.VIC, 14.5))):
+            on = w('three', 0.7, -0.25 + 0.5 * i); sc_ = 1500.0 / (D + zz); far.append((xp, c_, zz, on, sc_))
+        s._vray((0, 612, seam, 868), balls=sp, stones=[main[1]], lights=lights, env=env, floor=fl, step=2, spp=1, a=A)
+        for xp, c_, zz, on, sc_ in far:
+            if on < 0.004: continue
+            s._vcam((0, cam_y, -D), (0, cam_y, 0), 1500.0, (ux, hz - 2)); xw = (xp - ux) / sc_; st = pair(xw, zz, xp * 0.01); s._vray((xp - 104, 400, xp + 104, 792), balls=[[xw, ty, zz, 0.075, *(c_ * 0.6 + 0.4), 3.0, 0.3, 0]], stones=st, lights=[[xw, ty, zz, *(c_ * 1.4), 0.75]], env=env, floor=fl, a=A * on * (1 - 0.62 * press), foot=110); yy = hz - 2 - (ty - cam_y) * sc_; s._vglow(xp, yy, c_, 0.60 * on * (1 - 0.8 * press) * (0.85 + 0.15 * math.sin(2 * t + xp)), 24); s._vglow(xp, yy, s.VWH, 1.2 * on * (1 - 0.8 * press), 5)
+        s._vcam((0, cam_y, -D), (0, cam_y, 0), f, (ux, hz2)); s._vray((seam, 60, 1920, 868), balls=sp, stones=main, lights=lights, env=env, floor=fl, spp=2, a=A, soft=60)
+        s._vglow(ux, uy, s.VAM, (0.50 * hot + 0.55 * press) * A, 46 - 10 * press); s._vglow(ux, uy, s.VWH, (1.1 * hot + 0.8 * press) * A, 9); s._vglow(ux, uy, s.VAM, 0.07 * hot * A * (1 - press), 210)
+        # frost on the stones: fine glitter that clings, then slides off
+        wall = lambda h: (25.0 + 0.598 * np.minimum(np.abs(h), 305.0)) * zm; k = np.arange(2600) + 2000; hh = (8 + 300 * r[k, 0] ** 0.7) * np.where(r[k, 1] < 0.5, 1, -1); vx = (2 * r[k, 2] - 1); age = np.clip(tau - T['cold'] - 0.9 * r[k, 3] + 0.1, 0, None); tw = 0.35 + 1.5 * np.clip(np.sin(1.7 * t + 40 * r[k, 4] + rt * 30 * vx), 0, 1) ** 8
+        gy = uy - hh * zm + 260 * age ** 2; s._vp(ux + vx * wall(hh) * 0.96 + 14 * age * vx, gy, s.VWH, 2.6 * A * tw * np.clip(1 - age / 1.1, 0, 1) * (gy < 846), 1.1 + 0.8 * r[k, 4] ** 3)
+        # the missing proof: dashed lines of a field that ought to bend round the main pair
+        ms = w('missing', 0.7, -0.25) * (1 - w('reach', 0.7, -0.6))
+        if ms > 0.01:
+            q = np.linspace(-1, 1, 160)
+            for j in (0, 1): 
+                for sg in (-1, 1): s._vline(np.c_[ux + sg * np.sqrt((34 + 34 * j) ** 2 + 74 ** 2 * np.exp(-(q * 1.5) ** 2)), uy + 150 * q + 14 * math.sin(0.0)], s.VCR, 5.5 * ms, 2.0, dash=12)
+        # nothing leaves: the light runs from wall to wall inside the stones and back to where it began
+        esc = w('nothing', 0.5, -0.35) * (1 - w('cold', 0.9, 0.0))
+        if esc > 0.01:
+            go = tau - T['nothing'] + 0.35
+            for j in range(10):
+                up = 1 if j % 2 else -1; sd = 1 if (j // 2) % 2 else -1; b0 = 62 + 17 * (j // 2); hs = [3, b0, b0 + 78, b0 + 150, b0 + 78, b0, 3]; xs_ = [0, sd, -sd, sd, -sd, sd, 0]; q = np.array([[ux + x * 0.95 * float(wall(h)), uy - up * h * zm] for x, h in zip(xs_, np.minimum(hs, 300))]); d = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; hd = (go * 430 + 97 * j) % d[-1]; tl = hd - np.linspace(0, 150, 150); on = tl > 0; tl = np.clip(tl, 0, None); s._vp(np.interp(tl, d, q[:, 0]), np.interp(tl, d, q[:, 1]), s.VAM * 0.75 + 0.25, 15.0 * esc * on * np.linspace(1, 0, 150) ** 1.3, 1.8)
+                s._vglow(np.interp(hd, d, q[:, 0]), np.interp(hd, d, q[:, 1]), s.VWH, 1.5 * esc, 5)
+                for m_ in range(1, 6):
+                    fl_ = math.exp(-max(hd - d[m_], 0) / 45) * (hd >= d[m_])
+                    if fl_ > 0.03: s._vglow(q[m_, 0], q[m_, 1], s.VWH, 1.5 * fl_ * esc, 9); s._vglow(q[m_, 0], q[m_, 1], s.VAM, 0.35 * fl_ * esc, 30)
+        # the weight: rings close in on the light from outside
+        if press > 0.01:
+            a = np.linspace(0, 6.283, 900)
+            for j in range(3): ph = float(np.clip((tau - T['pressure'] - 0.22 * j + 0.1) / 0.75, 0, 1)); s._vp(ux + (250 * (1 - ph) ** 1.4 + 12) * np.cos(a), uy + (250 * (1 - ph) ** 1.4 + 12) * np.sin(a), s.VWH, 5.5 * ph * (1 - ph) * 2.2, 2.2)
+            for sg in (-1, 1):                                      # and it stays on: strain light standing in both tips
+                for j in range(6): rr = 36 + 34 * j; aa = np.linspace(-0.50, 0.50, 170); s._vp(ux + rr * np.sin(aa), uy + sg * rr * np.cos(aa), s.VIC * 0.6 + s.VWH * 0.4, 3.4 * press * (0.55 + 0.45 * math.sin(3 * t - j)) * (1 - j / 7) * np.cos(aa * 2.8), 2.2)
+        s._vlab(1060, 762, 'THE COLD', s.VIC, w('cold', 0.4, -0.1) * (1 - w('hard', 0.7, -0.5)), 58); s._vlab(1060, 762.01, 'THE PRESSURE', s.VAM, w('pressure', 0.4, 0.0), 58)
+        # snow, then meltwater light: the grains that travel
+        vy = (16 + 34 * r[:, 2]); Xg = (r[:, 0] * 2000 + 30 * np.sin(0.4 * t + 6.28 * r[:, 3]) + 9 * t) % 2000 - 40; Yg = 440 + (r[:, 1] * 420 + vy * t) % 420; b = (r[:, 4] < 0.16) * (0.4 + 2.2 * r[:, 3] ** 3) * (1 - 0.95 * thaw) * np.clip((Yg - 440) / 70, 0, 1); s._vbase(Xg, Yg, s.VWH, b * A, 0.9 + 1.0 * r[:, 3] ** 4)
+        return s._vend(cfg, u, tau)
+    # <<< new_kinds_epic1230.py
     def k_twin(s, cfg, u, tau, t):
         """Two columns growing side by side from the same floor over the same years ('grow'): the median paper in pages and the mean abstract in words, each drawn against its own 2019 height, so the two rises can be compared."""
         n, r, g, P, C, S = s.base(); grow = s.kv(cfg, 'grow', u, [0, 1], [0.1, 0.65]); cols = ((-0.5, 11, 18, 'THE PAPER', '%d PAGES', s.CORAL * 2.0), (0.5, 144, 180, 'ITS ABSTRACT', '%d WORDS', np.array([0.4, 1.0, 0.85], 'float32') * 1.5)); m = (n - 2000) // 2; base = -0.62

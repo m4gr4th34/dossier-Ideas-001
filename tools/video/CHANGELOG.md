@@ -366,3 +366,17 @@ markers" to "no difference found", and marked nine invented lives as invented. N
 television; the files were 1920x1080 but ran at 0.6 to 1.3 Mbps where YouTube's guidance for 1080p is 8. The author's choice
 was to raise the ending only, since few viewers of short linked videos watch on a television. Measured on the first video:
 the ending went from 5.5 to 25 Mbps and the file from 39 to 63 MB. To do: find the lowest rate that still holds on a television.
+128. 30 Dec 2026, Epic result "Superconductivity near 0 °C, in three labs. I checked which zero" (episode
+`episodes/epic-2026-12-30-superconductor-near-zero.json`, timings `.times.py`, check `.check.py` and `.check.out.txt`). The
+research: three papers in Nature (online 16 Dec 2026) in which three labs report superconductivity starting near 0 °C in a
+lanthanum-scandium hydride at 187 to 272 GPa. The publisher's pages could not be fetched, so the reading rests on the abstracts
+as search results show them, the arXiv draft, one institute's press release and one news report; the description says so. The
+check ran nothing: it sets the three labs' reported numbers against two yardsticks ("starts to fall" and "reaches zero
+resistance") and finds that "near 0 °C" is true of the first in two labs and of the second only on warming in one. Seven new
+picture kinds by the Opus helper, two takes: a loop of current closed in ice; depth in ice as temperature, with a light that
+waits seven years; a search among cages of atoms and three pairs of diamonds; resistance as water going over an edge; a rough
+stone cut down to a small gem (the claim that shrank from 25 °C in the draft to "above −3 °C" in print); the pressure, let
+go; a frozen valley with dark power lines. The diamonds are drawn by a small ray tracer written for this video. Between takes
+the source check labelled the crystal drawing as simplified, crossed out two withdrawn earlier claims, and marked a
+temperature band as approximate. Known flaws left in: in the gem scene the rough stone is cut flat along its top for about
+seven seconds and one label sits over it for about a second. Not to be reused in other videos.
