@@ -1,0 +1,6 @@
+changed pairs read blind: 133
+NARROWER (latest claims less) 39 (29%) | BROADER (latest claims more) 30 (23%) | different framing 30 (23%) | same claim in other words 34 (26%)
+S1 NARROWER outnumbers BROADER: MET
+S2 same-claim is the largest class: NOT MET
+S3 NARROWER at least 25 in 100: MET
+of every 100 revised papers (133 changed of 565): about 6.9 end with a narrower title and 5.3 with a broader one

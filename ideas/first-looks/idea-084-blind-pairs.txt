@@ -1,0 +1,399 @@
+1
+  A: Optimizing mechanical entanglement using squeezing and parametric amplification
+  B: Enhancing entanglement in nano-mechanical oscillators via hybrid optomechanical systems
+2
+  A: Certifying the quantumness of a nuclear spin qudit through its uniform precession
+  B: Certifying the quantumness of a single nuclear spin qudit through its uniform precession
+3
+  A: The aspect of bipartite coherence in quantum discord to semi-device-independent nonlocality and its implication for quantum information processing
+  B: Global Coherence in Quantum Discord as a Resource
+4
+  A: Symmetry aspects in an ideal Bose gas at thermal equilibrium
+  B: Physical aspects of symmetry breaking in Bose gases at thermal equilibrium
+5
+  A: On the Power of Clifford Strategies in Interactive Protocols
+  B: Clifford Strategies in Interactive Protocols are Classically Simulatable
+6
+  A: Encoded quantum gates by geometric rotation on tessellations
+  B: Tessellation codes: encoded quantum gates by geometric rotation
+7
+  A: Deterministic entanglement concentration assisted by generalized XZ basis
+  B: Scalable and deterministic Greenberger-Horne-Zeilinger state generation via graph states-assisted measurements
+8
+  A: What resources do agents need to acquire knowledge in Quantum Thermodynamics?
+  B: Reconstructing thermal states using dimensionally limited probes : A Model for Limited Control & Memory in Quantum Thermodynamics
+9
+  A: Single-shot readout of the nuclear spin of an on-surface atom
+  B: The spin lifetime of an individual atomic nucleus investigated via local-probe single-shot readout
+10
+  A: An Accessible Planar Charged Particle Trap for Experiential Learning in Quantum Technologies
+  B: An Accessible Planar Ion Trap for Experiential Learning in Quantum Technologies
+11
+  A: Sharp finite statistics for minimum data block sizes in quantum key distribution
+  B: Sharp finite statistics for quantum key distribution
+12
+  A: Adding Photonic Entanglement to Superradiance by Using Multilevel Atoms
+  B: Photon Entangled States and Atomic Correlations in Superradiance from Multilevel Atoms
+13
+  A: Emergent Fracton Hydrodynamics in the Fractional Quantum Hall Regime of Ultracold Atoms
+  B: Emergent Fracton Hydrodynamics of Ultracold Atoms in Partially Filled Landau Levels
+14
+  A: Discrete Time Crystal Sensing
+  B: Sensing with discrete time crystals
+15
+  A: Qudit Shadow Estimation Based on the Clifford Group and the Power of a Single Magic Gate
+  B: The Magic in Qudit Shadow Estimation based on the Clifford Group
+16
+  A: QCircuitNet: A Large-Scale Hierarchical Dataset for Quantum Algorithm Design
+  B: QCircuitBench: A Large-Scale Dataset for Benchmarking Quantum Algorithm Design
+17
+  A: Engineering long-lived entanglement through dissipation in quantum hybrid solid-state platforms
+  B: Reservoir-engineered spin squeezing in quantum hybrid solid-state platforms
+18
+  A: Spectral Bounds on Entropy and Ergotropy via Statistical Effective Temperature in Classical Polarization and Quantum Thermal States
+  B: Statistical Virtual Temperature of Classical and Quantum Systems
+19
+  A: Kinetic magnetism and stripe order in the doped AFM bosonic ${t-J}$ model
+  B: Kinetic magnetism and stripe order in the antiferromagnetic bosonic ${t-J}$ model
+20
+  A: Robust spontaneous parametric down-conversion via detuning modulated composite segments designs
+  B: Efficient Robust Spontaneous Parametric Down-Conversion via Detuning Modulated Composite Segments Designs
+21
+  A: Bell nonlocality from compatibility of entanglement-breaking channels
+  B: Super-activating quantum memory by entanglement-breaking channels
+22
+  A: Quantum Cryptography and Meta-Complexity
+  B: Quantum Cryptography from Meta-Complexity
+23
+  A: The role of non-classicality in mediated spatial quantum correlations
+  B: Role of non-classicality in mediated spatial quantum correlations
+24
+  A: Phenomenological quantum mechanics: I. Phenomenology of quantum observables
+  B: Phenomenological quantum mechanics: deducing the formalism from experimental observations
+25
+  A: Protected Fluxonium Control with Sub-harmonic Parametric Driving
+  B: Sub-Harmonic Control of a Fluxonium Qubit via a Purcell-Protected Flux Line
+26
+  A: Statistics of topological defects across a phase transition in a digital superconducting quantum processor
+  B: Statistics of topological defects across a phase transition in a superconducting quantum processor
+27
+  A: Formation, Prevalence and Stability of Bouncing-Ball Scars
+  B: Formation, prevalence, and stability of bouncing-ball quantum scars
+28
+  A: Saturable global quantum sensing
+  B: Saturable global quantum sensing with Gaussian probes
+29
+  A: Gate-based quantum annealing without digitization errors
+  B: Reducing errors and gate operations in digitized quantum annealing with local counterdiabatic driving
+30
+  A: Integrating Window-Based Correlated Decoding with Constant-Time Logical Gates for Large-Scale Quantum Computation
+  B: Scalable Constant-Time Logical Gates for Large-Scale Quantum Computation Using Window-Based Correlated Decoding
+31
+  A: Anomalous dispersion of shear waves in dipolar supersolids
+  B: Supersonic shear waves in dipolar supersolids
+32
+  A: Observation of disorder-free localization using a (2+1)D lattice gauge theory on a quantum processor
+  B: Observation of disorder-free localization and efficient disorder averaging on a quantum processor
+33
+  A: Multi-product Zeno effect with higher order convergence rates
+  B: Multi-product Zeno effect achieving higher order convergence rates
+34
+  A: Learning junta distributions and quantum junta states, and QAC$^0$ circuits
+  B: Learning junta distributions, quantum junta states, and QAC$^0$ circuits
+35
+  A: Absorbing state phase transitions beyond directed percolation in dissipative quantum state preparation
+  B: Absorbing State Phase Transitions and Stability of Long-Range Coherence in Dissipative Quantum State Preparation
+36
+  A: Securing HHL Quantum Algorithm against Quantum Computer Attacks
+  B: Study of Attacks on the HHL Quantum Algorithm
+37
+  A: Controlling coherence between waveguide-coupled quantum dots
+  B: Controlling cooperative emission and superradiance in waveguide-coupled quantum dots
+38
+  A: Quantum Calculus of Fibonacci Divisors and Fermion-Boson Entanglement for Infinite Hierarchy of N = 2 Supersymmetric Golden Oscillators
+  B: Binet-Fibonacci Calculus and N = 2 Supersymmetric Golden Quantum Oscillator
+39
+  A: Supercurrent Time Division Multiplexing with Solid-State Integrated Hybrid Superconducting Electronics
+  B: Supercurrent Multiplexing with Solid-State Integrated Hybrid Superconducting Electronics
+40
+  A: Probing the Meissner effect in pressurized bilayer nickelate superconductors using diamond quantum sensors
+  B: Imaging the Meissner effect in pressurized bilayer nickelate with integrated multi-parameter quantum sensor
+41
+  A: Spectral Riemann Sheet Topology of Gapped Non-Hermitian Systems
+  B: Topological Order in the Spectral Riemann Surfaces of Non-Hermitian Systems
+42
+  A: Finite Temperature Casimir Effect of Scalar Field
+  B: Finite Temperature Casimir Effect of Scalar Field: Revisit and New Results
+43
+  A: Exploring Quantum Aspects of Dark Matter Axions and Dark Photons Transitions within a Resonant Cavity
+  B: Exploring Quantum Aspects of Dark Matter Axions and Dark Photons Transitioning to Photons in a Resonant Cavity
+44
+  A: Conditional Entanglement Amplification via Non-Hermitian Superradiant Dynamics
+  B: Conditional atomic cat state generation via superradiance
+45
+  A: QKAN: quantum Kolmogorov-Arnold networks with applications in machine learning and multivariate state preparation
+  B: QKAN: Quantum Kolmogorov-Arnold Networks
+46
+  A: Practical implementation of a single-qubit rotation algorithm
+  B: Practical implementation of Toffoli-based qubit rotation
+47
+  A: Superluminal signalling witness for quantum state reduction
+  B: Superluminal signalling witness for quantum state reduction with correlated noise
+48
+  A: A Lieb-Robinson bound for open quantum systems with memory
+  B: Light-cones in many-body open quantum systems with memory
+49
+  A: Axiomatization of Rényi Entropy on Quantum Phase Space
+  B: Signed Rényi Entropy and Quantum Second Laws
+50
+  A: Bichromatic microwave manipulation of the NV center nuclear spin using transition not detectable via optically detected magnetic resonance
+  B: Manipulation of the NV center nuclear spin using invisible transition
+51
+  A: Solving eigenvalue problems obtained by the finite element method on a quantum annealer using only a few qubits
+  B: Solving Helmholtz problems with finite elements on a quantum annealer
+52
+  A: Non-Hermitian Hamiltonian Approach for Two-Dimensional Coherent Spectra of Driven Systems
+  B: Non-Hermitian Hamiltonian Approach for Two-Dimensional Spectroscopy
+53
+  A: Quantum Bayes' rule and Petz transpose map from the minimum change principle
+  B: Quantum Bayes' rule and Petz transpose map from the minimal change principle
+54
+  A: Squeezing atomic $p$-orbital condensates for detecting gravitational waves
+  B: Orbital atomic sensor for gravitational waves
+55
+  A: A universal speed limit for spreading of coherence
+  B: A universal speed limit for spreading of quantum coherence
+56
+  A: Measurement time of weak measurements on large entangled systems
+  B: Weak local measurements reproduce the measurement time of strong measurements on entangled systems
+57
+  A: Qudit Gate Decomposition for Lattice Gauge Theories on Superconducting Radio-Frequency Cavities
+  B: Qudit Gate Decomposition Dependence for Lattice Gauge Theories
+58
+  A: Kubo-Martin-Schwinger states of Path-structured Flow in Directed Brain Synaptic Networks
+  B: KMS states of Information Flow in Directed Brain Synaptic Networks
+59
+  A: Topological edge states at Floquet quantum criticality
+  B: Floquet-Enriched Nontrivial Topology at Quantum Criticality
+60
+  A: A Quantum ISA for High-Level Programming, Enabling Sequential Execution and Conditional Branching
+  B: ONDA: A High-Level Quantum Programming Language with Sequential Execution and Conditional Branching
+61
+  A: Gate Efficient Composition of Hamiltonian Simulation and Block-Encoding with its Application on HUBO, Fermion Second-Quantization Operators and Finite Difference Method
+  B: Gate Efficient Composition of Hamiltonian Simulation and Block-Encoding with its Application on HUBO, Chemistry and Finite Difference Method
+62
+  A: A QUBO Formulation for the Generalized LinkedIn Queens Game
+  B: A QUBO Formulation for the Generalized LinkedIn Queens and Takuzu/Tango Game
+63
+  A: Microwave Cavity Resonator with Extreme Dispersion to Enable a Test of the Electric-Scalar Aharonov-Bohm Effect
+  B: Sharp electromagnetically induced absorption via balanced interferometric excitation in a microwave resonator
+64
+  A: Entanglement between dependent degrees of freedom: Quasi-particle correlations
+  B: Entanglement between dependent degrees of freedom: Quasiparticle correlations
+65
+  A: Disentangling unitary dynamics with classically simulable quantum circuits
+  B: Disentangling magic states with classically simulable quantum circuits
+66
+  A: Information-theoretic perspective on energy conservation in high harmonic generation
+  B: Energy conservation in quantum optical high harmonic generation
+67
+  A: Thermalization and Mpemba-like patterns in effective temperature dynamics of strongly coupled dissipative quantum chaotic systems
+  B: Mpemba Meets Quantum Chaos: Anomalous Relaxation and Mpemba Crossings in Dissipative Sachdev-Ye-Kitaev Models
+68
+  A: Quantum Algorithm for the Advection-Diffusion Equation with Optimal Success Probability
+  B: Quantum Algorithm for the Advection-Diffusion Equation by Direct Block Encoding of the Time-Marching Operator
+69
+  A: Thermomajorization Mpemba Effect
+  B: Thermomajorization Mpemba Effect: Unification and Universality
+70
+  A: Operational meaning of the fidelity and the Fisher-Bures path length
+  B: Operational meaning of the classical fidelity and the path length in Fisher-Kubo-Mori-Bogoliubov geometry
+71
+  A: Recent developments in the generation of non-classical and entangled light states using intense laser-matter interactions
+  B: Generation of non-classical and entangled light states using intense laser-matter interactions
+72
+  A: On the Equivalence between Classical Position Verification and Certified Randomness
+  B: Certified Randomness implies Secure Classical Position-Verification
+73
+  A: Recipe for observing immediate entanglement death-birth transition through Bell states with environmental Heisenberg exchange
+  B: General recipe for immediate entanglement death-birth transitions via Bell states: environmental Heisenberg exchange as an example
+74
+  A: Hodge Theory for Entanglement Cohomology
+  B: A Hodge Theory for Entanglement Cohomology
+75
+  A: Intrinsic mixed state topological order in a stabilizer system under stochastic decoherence
+  B: Intrinsic mixed state topological order in a stabilizer system under stochastic decoherence: Strong-to-weak spontaneous symmetry breaking from percolation point of view
+76
+  A: A nonconvex entanglement monotone determining the characteristic length of entanglement distribution in continuous-variable quantum networks
+  B: A negativity-based non-convex entanglement monotone characterizing continuous-variable entanglement swapping
+77
+  A: Hardness-dependent quantum adiabatic schedules for the maximum-independent-set problem
+  B: Hardness-Dependent Optimized Quantum Adiabatic Schedules for Maximum Independent Sets
+78
+  A: Entangling power of symmetric multiqubit systems: a geometrical approach
+  B: Entangling power of spin-j systems: a geometrical approach
+79
+  A: Nonlinearity-assisted advantage for open Dicke-quantum batteries
+  B: Nonlinearity-assisted advantage for charger-supported open quantum batteries
+80
+  A: Pure and Mixed State Entanglement Dynamics in Tavis-Cummings Model with Squeezed Coherent Thermal States
+  B: Entanglement dynamics for SCTS in the Jaynes-Cummings model with atoms in Werner state
+81
+  A: Engineering Fault-tolerant Bosonic Codes with Quantum Lattice Gates
+  B: Engineering Bosonic Codes with Quantum Lattice Gates
+82
+  A: Preempting Fermion Sign Problem: Unveiling Quantum Criticality through Nonequilibrium Dynamics
+  B: Preempting Fermion Sign Problem: Unveiling Quantum Criticality through Nonequilibrium Dynamics in Imaginary Time
+83
+  A: Testing local realistic hidden-variable theories without inequalities
+  B: Inequality-free proof of Bell's theorem
+84
+  A: Thermal quantum information capacity in a topological insulator
+  B: Quantum information capacity in a 1D topological system
+85
+  A: Sample-Efficient Quantum State Tomography for Structured Quantum States in One Dimension
+  B: Sample-Optimal Quantum State Tomography for Structured Quantum States in One Dimension
+86
+  A: Models for photonic quantum networking with multi-layer cavities
+  B: Effective models for quantum optics with multilayer open cavities
+87
+  A: Universal bounds for quantum metrology in the presence of correlated noise
+  B: Universal bounds in quantum metrology in presence of correlated noise
+88
+  A: Multi-channel, tunable quantum photonic devices on a fiber-integrated platform
+  B: Multi-channel, tunable quantum photonic devices on fiber-integrated platforms
+89
+  A: Antineutrinos produced from $β$ decays of neutrons cannot be in coherent superpositions of different mass eigenstates
+  B: Neutrinos produced from $β$ decays of neutrons cannot be in coherent superpositions of different mass eigenstates
+90
+  A: 1-Shot Oblivious Transfer and 2-Party Computation from Noisy Quantum Storage
+  B: Non-Interactive Oblivious Transfer and One-Time Programs from Noisy Quantum Storage
+91
+  A: Quantum Approximate Optimization Algorithms for Maxmimum Cut on Low-Girth Graphs
+  B: Quantum Approximate Optimization Algorithms for Maximum Cut on Low-Girth Graphs
+92
+  A: High-Q cavity coupled to a high permittivity dielectric resonator for sensing applications
+  B: Coupled resonators based on high permittivity dielectrics for microwave sensors
+93
+  A: Multi-qubit entanglement generation with squeezed modes
+  B: Multi-qubit entanglement swapping with squeezed modes
+94
+  A: Application-Aware Benchmarking of NISQ Hardware
+  B: Application-Aware Benchmarking on NISQ Hardware using Expectation Value Fidelities
+95
+  A: Efficient Simulation of Open Quantum Systems on NISQ Devices
+  B: Efficient Simulation of Open Quantum Systems on NISQ Trapped-Ion Hardware
+96
+  A: Extreme events and power-law distributions from nonlinear quantum dissipation
+  B: Power-law distributions in nonequilibrium open quantum systems
+97
+  A: Generation of wave turbulence in dipolar gases driven across their phase transitions
+  B: Wave turbulence in driven dipolar gases
+98
+  A: Achievable Entanglement-Assisted Communication Rate using Phase-Modulated Two-Mode Squeezed Vacuum
+  B: Quantum Ring States
+99
+  A: A novel quantum machine learning classifier to search for new physics
+  B: A quantum machine learning classifier to search for new physics
+100
+  A: Monogamy of Entanglement Bounds and Improved Approximation Algorithms for Qudit Hamiltonians
+  B: Algorithms and Sum-of-Squares Certificates for Qudit Hamiltonians Over Maximally Entangles States
+101
+  A: Parallel quench and dynamic geometrical order parameter
+  B: Geometry effect of the dynamical quantum phase transitions at finite temperatures
+102
+  A: Event-based contextuality theory
+  B: Event-based quantum contextuality theory
+103
+  A: Extending Simulability of Cliffords and Matchgates
+  B: Gaussianity and Simulability of Cliffords and Matchgates
+104
+  A: Bootstrapping Quantum Hamiltonians with Symmetry
+  B: Invariant Hamiltonian Bootstrap for Quantum Many-body Ground States
+105
+  A: Transferable Belief Model on Quantum Circuits
+  B: Quantum Information Fusion and Correction under the Transferable Belief Model
+106
+  A: Holographic Non-Hermitian Lattices and Junctions and their RG Flows
+  B: Holographic Non-Hermitian Lattices and Junctions with PT-Restoring RG Flows
+107
+  A: Variational Graphical Quantum Error Correction Codes
+  B: Variational Graphical Quantum Error Correction Codes: adjustable codes from topological insights
+108
+  A: Emergent Matryoshka doll-like point gap in a non-Hermitian quasiperiodic lattice
+  B: Emergent multi-loop nested point gap in a non-Hermitian quasiperiodic lattice
+109
+  A: Iteratively decoded magic state distillation
+  B: Constant-time magic state distillation
+110
+  A: Enhanced Fault-tolerance in Photonic Quantum Computing: Comparing the Honeycomb Floquet Code and the Surface Code in Tailored Architecture
+  B: Enhanced Fault-tolerance in Photonic Quantum Computing: Floquet Code Outperforms Surface Code in Tailored Architecture
+111
+  A: Surpassing the fundamental limits of distillation with catalysts
+  B: One-shot distillation with constant overhead using catalysts
+112
+  A: Observation of Braid-Protected Unpaired Exceptional Points
+  B: Photonic Non-Abelian Braid Monopole
+113
+  A: Next-Generation Heralded Single Photon Sources
+  B: Oversights in Characterising Heralded Single Photon Sources
+114
+  A: Adaptive, symmetry-informed Bayesian metrology for precise quantum technology measurements
+  B: Five-fold precision enhancement in a cold atom experiment via adaptive symmetry-informed Bayesian strategies
+115
+  A: Gate-Based Initialization and Fidelity in Correlated Open Quantum Systems
+  B: Gate Fidelity and Gate Driven Dephasing via Time-Dependent Bloch-Redfield Master Equation
+116
+  A: The multimode conditional quantum Entropy Power Inequality and the squashed entanglement of the extreme multimode bosonic Gaussian channels
+  B: The multimode conditional quantum Entropy Power Inequality and the squashed entanglement of the multimode extreme bosonic Gaussian channels
+117
+  A: Quantum set theory: quantum conditionals and order of observable
+  B: Quantum set theory: Equality and order of internal reals defined through different quantum conditionals
+118
+  A: How to realize compact and non-compact localized states in disorder-free hypercube networks
+  B: How to realize compact and Anderson-like localized states in disorder-free hypercube bosonic networks
+119
+  A: Local-photon model of the momentum of light
+  B: A local photon perspective on the momentum of light
+120
+  A: Quantum Speedup for the Quadratic Assignment Problem
+  B: Grover Adaptive Search for the Higher-Order Formulation of Quadratic Assignment Problems
+121
+  A: Quantum Optics Applications of Hexagonal Boron Nitride Defects
+  B: Quantum applications of hexagonal boron nitride
+122
+  A: Spin-polarized transport and quantum phase transitions in one-dimensional superconductor-ferromagnetic insulator heterostructures
+  B: Transport properties and quantum phase transitions in one-dimensional superconductor-ferromagnetic insulator heterostructures
+123
+  A: Simulating and investigating various dynamic aspects of the $\rm{H}_2\rm{O}$-related hydrogen bond model
+  B: Simulating and investigating various dynamic aspects of $\rm{H}_2\rm{O}$-related hydrogen bond model
+124
+  A: Low-noise Optomechanical Single Phonon-photon Conversion for Quantum Networks
+  B: Bandwidth-tunable Telecom Single Photons Enabled by Low-noise Optomechanical Transduction
+125
+  A: Integer Factorization via Tensor Network Schnorr's Sieving
+  B: Quantum inspired factorization up to 100-bit RSA number in polynomial time
+126
+  A: Resourcefulness of non-classical continuous-variable quantum gates
+  B: Simulability of non-classical continuous-variable quantum circuits
+127
+  A: Quantum cellular automata and categorical duality of spin chains
+  B: Quantum cellular automata and categorical dualities of spin chains
+128
+  A: Probabilistic Coherence Transformation Under Strictly Incoherent Operation
+  B: Probabilistic Coherence Transformation
+129
+  A: Bumpified Haar Wavelets and Tsirelson's Bound: Some Mathematical Properties and Insights from Block Toeplitz Matrices
+  B: Further Evidence for Near-Tsirelson Bell-CHSH Violations in Quantum Field Theory via Haar Wavelets
+130
+  A: Bringing multilevel quantum master equations into Lindblad form for complete positivity tests: Two approaches
+  B: Testing quantum master equations for complete positivity: A direct approach
+131
+  A: Path integral control of open quantum systems
+  B: Stochastic optimal control of open quantum systems
+132
+  A: Non-Hermitian ultra-strong bosonic condensation through interaction-induced caging
+  B: Non-Hermitian ultra-strong bosonic clustering through interaction-induced caging
+133
+  A: Noise-enhanced Ballistic Expansion of Polariton Wave-packets in a Multimode Cavity
+  B: Characterization of Polariton Dynamics in a Multimode Cavity: Noise-enhanced Ballistic Expansion

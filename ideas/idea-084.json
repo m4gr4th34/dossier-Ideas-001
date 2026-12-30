@@ -10,31 +10,34 @@
   "solo": 5
  },
  "thesis": "The bet, tested once: a first draft claims more than the version that survives review, so when a title changes between version 1 and the latest version, strong words should leave more often than they arrive.",
- "summary": "In a first look run once by the AI drafter on the first 1,000 quant-ph papers submitted from 1 October 2024 [[arxivtitles2026]], 565 had been revised and 133 of those (23.5 percent) carry a different title in their latest version. By a fixed list of strong and hedging words, 8 titles got weaker, 8 got stronger and 117 did not move. Two of four predictions were met. The word lists are crude and nothing was checked by a person.",
+ "summary": "In a first look run once by the AI drafter on the first 1,000 quant-ph papers submitted from 1 October 2024 [[arxivtitles2026]], 565 had been revised and 133 of those (23.5 percent) carry a different title in their latest version. By a fixed list of strong and hedging words, 8 titles got weaker, 8 got stronger and 117 did not move. Two of four predictions were met. Because the lists could not read most changes, the drafter then sorted all 133 pairs blind, not knowing which title came first: in 39 the later title claims less, in 30 it claims more, in 30 the framing differs and in 34 the claim is the same in other words. Thirty-nine against thirty is a lean that chance could produce. One reader, the AI that drafted the idea; nothing was checked by a person.",
  "pitch": [
   "A paper is reported to have appeared in print on 16 December 2026 under a title claiming evidence for superconductivity above 270 kelvin; its first draft, a year earlier, had room temperature and 298 kelvin in the title [[lascdraft2025]]. The claim shrank, and it survived.",
   "How common is that? arXiv keeps every version of a paper, so the title of version 1 can be set beside the title of the latest version [[arxivtitles2026]].",
   "The count: the first 1,000 quantum-physics papers submitted from 1 October 2024, old enough to have been revised and published. 565 had two or more versions.",
   "Of those 565, 133 changed their title: 23.5 percent, about one revised paper in four.",
   "Then the direction. A list of 34 strong words (first, novel, optimal, exact, universal and so on) and 23 hedging words (towards, evidence, possible, bounds and so on) was fixed before the run. A title's score is strong words minus hedges.",
-  "8 titles scored lower after revision, 8 scored higher, 117 scored the same. By this measure the claim is as likely to grow as to shrink."
+  "8 titles scored lower after revision, 8 scored higher, 117 scored the same. By this measure the claim is as likely to grow as to shrink.",
+  "So the pairs were read instead. Each changed pair was shown as title A and title B with the order hidden, and sorted by a rule written first. In 39 of 133 the later title claims less. In 30 it claims more. In 30 the framing is different, and in 34 it is the same claim in other words."
  ],
- "pitch_punch": "About one revised quantum paper in four changes its title, and by a crude word count the claim is as likely to grow as to shrink.",
+ "pitch_punch": "About one revised quantum paper in four changes its title; read blind, 39 of those titles shrank and 30 grew, a lean and not a law.",
  "why_now": [
   "The titles are free; the count took seven requests and half a minute [[arxivtitles2026]].",
   "First run, by the AI drafter, four predictions written first, each with a probability. Met (given 70 percent): at least 10 in 100 revised papers changed title; it was 23.5 (95 percent range 20.0 to 27.0). Not met (60 percent): weaker titles were expected to outnumber stronger ones; it was 8 against 8. Not met (55 percent): papers with a journal reference were expected to change title more often; they changed in 22.6 percent of cases against 24.6 percent without one. Met (50 percent): changed titles are longer afterwards, 9.96 words against 9.49.",
   "The sink test was written first: under 3 in 100 would have ended the question. It does not sink.",
   "What the lists saw is thin: among the 133 changed titles no listed word appears more than three times, so 117 of them changed in ways the lists cannot read.",
-  "The six largest falls, printed by the script, are mostly a specific method replacing a broad claim, for example an optimal success probability becoming a named technique."
+  "The six largest falls, printed by the script, are mostly a specific method replacing a broad claim, for example an optimal success probability becoming a named technique.",
+  "Second look, three predictions written before any pair was read, each with a probability. Met (given 55 percent): narrower outnumbers broader, 39 against 30. Not met (60 percent): the same claim in other words was expected to be the largest class; it was 34, behind narrower at 39. Met (50 percent): narrower is at least 25 in 100 changed titles; it is 29.",
+  "Thirty-nine against thirty is 1.1 standard deviations from an even split of 69, so the lean toward shrinking is not established. Of every 100 revised papers, about 7 end with a narrower title and about 5 with a broader one."
  ],
  "why_punch": "If titles change this often, the first title of a paper is a draft claim, and anything that reads papers by title, a person or a machine, is reading drafts.",
  "experiment": [
   "Day 0, done once by the AI drafter and unchecked: the count above.",
-  "Days 1 to 2: read a sample of 60 changed pairs by hand rule, written first: narrower, broader, renamed, or reworded, with a second reader for agreement.",
+  "Days 1 to 2: a second reader, a person or another model, sorts the same 133 pairs blind by the same rule, to measure agreement with the drafter's labels.",
   "Days 3 to 7: the same count in a field with stronger claims in titles (superconductivity, machine learning), and against the published title where a DOI is given.",
   "Days 8 to 14: test whether a language model, shown only version 1, is expected to predict which titles will change."
  ],
- "exp_punch": "Next: sort 60 changed pairs by a rule written first, because the word lists could not read 117 of 133.",
+ "exp_punch": "Next: a second blind reader for the same 133 pairs, because one reader's 39 against 30 settles nothing.",
  "breakthrough": [
   "A dated, re-runnable rate of title change between first and latest version.",
   "A test bed for whether a reader, human or machine, can tell a draft claim from a settled one.",
@@ -42,14 +45,15 @@
  ],
  "risks": [
   "The word lists are crude and were not tuned: they scored 117 of 133 changed titles as unmoved, so the 8 against 8 says little about direction.",
+  "The blind sort had one reader, the AI that drafted the idea; the later title can sometimes be guessed from its style, so the blinding is partial; and 39 against 30 is within what chance gives.",
   "A changed title can be an editor's or a journal's style, not a change of claim.",
   "The latest arXiv version is not always the published one, and a journal reference is typed by the authors and often missing.",
   "One field and one window: the first 1,000 papers reach about 24 October 2024.",
   "No search was made for earlier studies of title changes between versions; this has very probably been measured before.",
   "No title was read by a person."
  ],
- "open": "that revision does not, on average, weaken the claim in a quantum-physics title is a conjecture resting on a word count that could not read most of the changes; the rate of change, 23.5 percent of revised papers, is the firmer number.",
- "risk_punch": "The cheapest way this dies: a hand sort of the changed pairs shows most are narrowings the word lists missed.",
+ "open": "that revision weakens the claim in a quantum-physics title more often than it strengthens it is a conjecture: one blind reader found 39 against 30, which chance could produce; the rate of change, 23.5 percent of revised papers, is the firmer number.",
+ "risk_punch": "The cheapest way this dies: a second blind reader disagrees with the drafter's labels on a third of the pairs.",
  "rejected": [
   "Two candidates were sketched for this slot and both were tested. Neither reaches the sprint’s bar, and both are published as tested first looks, by the author’s direction of 26 December 2026 to keep a daily engine running after the sprint.",
   "Counting how often superconductivity titles use the word evidence since two retractions. Dropped before any count: one word in one small field, and the day's own example would have chosen the word."
@@ -98,21 +102,57 @@
    "expr": "(996 - 949) / 100",
    "lo": 0.47,
    "hi": 0.47
+  },
+  {
+   "label": "Idea 84: 39 and 30 and 30 and 34 make 133",
+   "expr": "39 + 30 + 30 + 34",
+   "lo": 133,
+   "hi": 133
+  },
+  {
+   "label": "Idea 84: 39 of 133 is 29 percent",
+   "expr": "39 / 133 * 100",
+   "lo": 29.3,
+   "hi": 29.4
+  },
+  {
+   "label": "Idea 84: 30 of 133 is 23 percent",
+   "expr": "30 / 133 * 100",
+   "lo": 22.5,
+   "hi": 22.6
+  },
+  {
+   "label": "Idea 84: 39 of 565 revised papers is about 7 in 100",
+   "expr": "39 / 565 * 100",
+   "lo": 6.9,
+   "hi": 7.0
+  },
+  {
+   "label": "Idea 84: 30 of 565 revised papers is about 5 in 100",
+   "expr": "30 / 565 * 100",
+   "lo": 5.3,
+   "hi": 5.4
+  },
+  {
+   "label": "Idea 84: 39 of 69 is 1.1 standard deviations above an even split",
+   "expr": "(39 - 69 / 2) / sqrt(69 / 4)",
+   "lo": 1.08,
+   "hi": 1.09
   }
  ],
  "card_cites": [
   "arxivtitles2026"
  ],
- "tried": "One count with four predictions written down first was run once by the AI drafter on 30 December 2026 on the first 1,000 papers listed in quant-ph from 1 October 2024. Of 565 revised papers, 133 (23.5 percent) changed title; by fixed word lists 8 got weaker, 8 stronger and 117 did not move; two of four predictions were met. The word lists could not read most changes; no title was read by a person, and nothing was checked by a person.",
+ "tried": "Two looks were run by the AI drafter on 30 December 2026 on the first 1,000 papers listed in quant-ph from 1 October 2024, each with predictions written down first. Of 565 revised papers, 133 (23.5 percent) changed title. By fixed word lists 8 got weaker, 8 stronger and 117 did not move (two of four predictions met). The drafter then sorted the 133 pairs blind: 39 later titles claim less, 30 claim more, 30 differ in framing and 34 say the same in other words (two of three predictions met). One reader, the AI itself; 39 against 30 is within chance; nothing was checked by a person.",
  "card": {
   "order": 30,
   "topic": "Claims in titles",
-  "ask": "When a quantum-physics paper is revised, does its title lose strong words more often than it gains them?",
-  "answer": "No",
-  "big": "23.5%",
-  "says": "of revised papers changed their title (133 of 565; first 1,000 quant-ph papers from 1 October 2024). By fixed word lists 8 titles got weaker, 8 stronger and 117 did not move, so the lists could not read most changes. Two of four predictions met.",
-  "met": 2,
-  "of": 4
+  "ask": "When a quantum-physics paper is revised and its title changes, does the later title claim less more often than it claims more?",
+  "answer": "Yes",
+  "big": "39 to 30",
+  "says": "is how a blind sort of 133 changed titles came out: 39 later titles claim less, 30 claim more (first 1,000 quant-ph papers from 1 October 2024; 133 of 565 revised papers, 23.5 percent, changed title). One reader, the AI that drafted the idea, and the lean is within chance. A word-list count had found 8 against 8. Four of seven predictions met.",
+  "met": 4,
+  "of": 7
  },
  "cites": {
   "arxivtitles2026": {
@@ -135,9 +175,9 @@
  "ledger": [
   [
    "I84-C",
-   "Idea 84 conjecture: revision is expected to change about one quantum-physics title in four, and we conjecture that it does not, on average, weaken the claim",
+   "Idea 84 conjecture: revision is expected to change about one quantum-physics title in four, and we conjecture that a changed title claims less a little more often than it claims more",
    "EST",
-   "no hand reading; one count run once by the AI drafter (I84-D1); proposal drafted by AI",
+   "one blind sort by one reader, the AI drafter (I84-D2), within chance; one count run once (I84-D1); proposal drafted by AI",
    "OPEN-UNVERIFIED"
   ],
   [
@@ -162,6 +202,13 @@
    "OPEN-UNVERIFIED"
   ],
   [
+   "I84-D2",
+   "Second look, three predictions written before any pair was read, each with a probability: the 133 changed pairs shown as title A and title B with the side of version 1 set by a seeded coin, sorted once by the AI drafter without the key: later title narrower 39 (29 percent), broader 30 (23 percent), different framing 30, same claim in other words 34; narrower outnumbers broader met (given 55 percent); same-claim the largest class not met (60 percent); narrower at least 25 in 100 met (50 percent); 39 against 30 is 1.1 standard deviations from an even split",
+   "EST",
+   "ideas/first-looks/idea-084-blind-sort-second-look.py, its pairs, key, labels and .out.txt; one reader, the AI drafter; blinding partial; unchecked",
+   "OPEN-UNVERIFIED"
+  ],
+  [
    "I84-X1",
    "Assumptions: the first 1,000 papers of the window stand for the field; the word lists measure the strength of a claim; the latest arXiv version stands for the revised paper",
    "EST",
@@ -170,7 +217,7 @@
   ],
   [
    "I84-N1",
-   "Sums only: 133 / 565 is 23.5 percent; 565 / 1,000 is 56.5 percent; 68 / 301 is 22.6 percent; 65 / 264 is 24.6 percent; 8 + 8 + 117 is 133; 301 + 264 is 565; 9.96 - 9.49 is 0.47",
+   "Sums only: 133 / 565 is 23.5 percent; 565 / 1,000 is 56.5 percent; 68 / 301 is 22.6 percent; 65 / 264 is 24.6 percent; 8 + 8 + 117 is 133; 301 + 264 is 565; 9.96 - 9.49 is 0.47; 39 + 30 + 30 + 34 is 133; 39 / 133 is 29 percent; 30 / 133 is 23 percent; 39 / 565 is about 7 in 100; 30 / 565 is about 5 in 100; (39 - 34.5) / the square root of 17.25 is 1.1",
    "NUM",
    "verify_numbers.py (declared in avenues.json)",
    "VERIFIED"

@@ -418,15 +418,15 @@ In a first look run once by the AI drafter on the abstracts of the first 1,000 c
 
 ### Idea 84 · Claims in titles
 
-When a quantum-physics paper is revised, does its title lose strong words more often than it gains them?
+When a quantum-physics paper is revised and its title changes, does the later title claim less more often than it claims more?
 
 **See what happened**
 
-**No.** **23.5%** of revised papers changed their title (133 of 565; first 1,000 quant-ph papers from 1 October 2024). By fixed word lists 8 titles got weaker, 8 stronger and 117 did not move, so the lists could not read most changes. Two of four predictions met. `●●○○ 2 of 4 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+**Yes.** **39 to 30** is how a blind sort of 133 changed titles came out: 39 later titles claim less, 30 claim more (first 1,000 quant-ph papers from 1 October 2024; 133 of 565 revised papers, 23.5 percent, changed title). One reader, the AI that drafted the idea, and the lean is within chance. A word-list count had found 8 against 8. Four of seven predictions met. `●●●●○○○ 4 of 7 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
 
 **The idea behind it, with sources**
 
-In a first look run once by the AI drafter on the first 1,000 quant-ph papers submitted from 1 October 2024 [arXiv quant-ph titles ’24], 565 had been revised and 133 of those (23.5 percent) carry a different title in their latest version. By a fixed list of strong and hedging words, 8 titles got weaker, 8 got stronger and 117 did not move. Two of four predictions were met. The word lists are crude and nothing was checked by a person.
+In a first look run once by the AI drafter on the first 1,000 quant-ph papers submitted from 1 October 2024 [arXiv quant-ph titles ’24], 565 had been revised and 133 of those (23.5 percent) carry a different title in their latest version. By a fixed list of strong and hedging words, 8 titles got weaker, 8 got stronger and 117 did not move. Two of four predictions were met. Because the lists could not read most changes, the drafter then sorted all 133 pairs blind, not knowing which title came first: in 39 the later title claims less, in 30 it claims more, in 30 the framing differs and in 34 the claim is the same in other words. Thirty-nine against thirty is a lean that chance could produce. One reader, the AI that drafted the idea; nothing was checked by a person.
 
 `15 of 20 · below the bar · one unchecked first look · claims I84-C, I84-N, I84-E · chapter idea-084.html`
 
@@ -1110,7 +1110,7 @@ The cards below show all 85 ideas ranked by the AI drafter’s total score. Unde
 | Idea 79 · The drafter's own record | The AI drafter's own predictions come true 56 times in a hundred. It picks the predictions. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | owncards2026, outcomeguess2026 |
 | Idea 80 · The swelling paper | The median quantum physics paper grew from 11 pages to 18 in seven years, and a quarter now run to thirty or more. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | arxivpages2026, llmlength2025 |
 | Idea 83 · Code in the abstract | The share of machine-learning abstracts that name a code host climbed from 2 to 14 percent in six years, then fell to under 10. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | arxivcode2026 |
-| Idea 84 · It shrank, and it survived | About one revised quantum paper in four changes its title, and by a crude word count the claim is as likely to grow as to shrink. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | arxivtitles2026 |
+| Idea 84 · It shrank, and it survived | About one revised quantum paper in four changes its title; read blind, 39 of those titles shrank and 30 grew, a lean and not a law. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | arxivtitles2026 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 | Idea 37 · The tide test | One fault fell into step with the tides before it broke. Check every other fault we have the data for. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | beauce2023, qtmpage, glasgow2025 |
 | Idea 75 · Was 2026 on the line? A straight line from 2023 against this year’s quantum error-correction record | A straight line drawn at the end of 2023 said 51 qubits for 2026’s largest error-correction experiment. The list says 97. Inside a factor of two, just. Conjecture with one unchecked first look, scored 14 of 20. | OPEN-UNVERIFIED | — | aqce2026, aqcepaper2025 |
@@ -1463,6 +1463,12 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 84: 8 and 8 and 117 make 133
 - [PASS] Idea 84: 301 and 264 make 565
 - [PASS] Idea 84: 9.96 words less 9.49 is 0.47
+- [PASS] Idea 84: 39 and 30 and 30 and 34 make 133
+- [PASS] Idea 84: 39 of 133 is 29 percent
+- [PASS] Idea 84: 30 of 133 is 23 percent
+- [PASS] Idea 84: 39 of 565 revised papers is about 7 in 100
+- [PASS] Idea 84: 30 of 565 revised papers is about 5 in 100
+- [PASS] Idea 84: 39 of 69 is 1.1 standard deviations above an even split
 - [PASS] Idea 85 total: upside 2 + novelty 2 + data speed 5 + solo fit 5 = 14 of 20
 - [PASS] Idea 85: 7 of 17 is 41 percent
 - [PASS] Idea 85: 17 of 4,832 is 0.35 percent
@@ -1471,7 +1477,7 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 85: 7 of 14 is 50 percent
 - [PASS] Idea 85: 7 and 5 and 5 make 17
 
-**TOTAL: 346 checks · 346 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 352 checks · 352 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 ## References
 

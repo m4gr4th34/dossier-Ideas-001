@@ -888,7 +888,7 @@
   },
   {
    "name": "Idea 84 · It shrank, and it survived",
-   "thesis": "About one revised quantum paper in four changes its title, and by a crude word count the claim is as likely to grow as to shrink. Conjecture with one unchecked first look, scored 15 of 20.",
+   "thesis": "About one revised quantum paper in four changes its title; read blind, 39 of those titles shrank and 30 grew, a lean and not a law. Conjecture with one unchecked first look, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -3008,6 +3008,42 @@
     "expr": "(996 - 949) / 100",
     "lo": 0.47,
     "hi": 0.47
+   },
+   {
+    "label": "Idea 84: 39 and 30 and 30 and 34 make 133",
+    "expr": "39 + 30 + 30 + 34",
+    "lo": 133,
+    "hi": 133
+   },
+   {
+    "label": "Idea 84: 39 of 133 is 29 percent",
+    "expr": "39 / 133 * 100",
+    "lo": 29.3,
+    "hi": 29.4
+   },
+   {
+    "label": "Idea 84: 30 of 133 is 23 percent",
+    "expr": "30 / 133 * 100",
+    "lo": 22.5,
+    "hi": 22.6
+   },
+   {
+    "label": "Idea 84: 39 of 565 revised papers is about 7 in 100",
+    "expr": "39 / 565 * 100",
+    "lo": 6.9,
+    "hi": 7.0
+   },
+   {
+    "label": "Idea 84: 30 of 565 revised papers is about 5 in 100",
+    "expr": "30 / 565 * 100",
+    "lo": 5.3,
+    "hi": 5.4
+   },
+   {
+    "label": "Idea 84: 39 of 69 is 1.1 standard deviations above an even split",
+    "expr": "(39 - 69 / 2) / sqrt(69 / 4)",
+    "lo": 1.08,
+    "hi": 1.09
    },
    {
     "label": "Idea 85 total: upside 2 + novelty 2 + data speed 5 + solo fit 5 = 14 of 20",
