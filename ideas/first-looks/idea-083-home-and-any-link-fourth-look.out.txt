@@ -1,0 +1,5 @@
+October 2024: 4832 read | home cs.LG 2659 (55.0% of all): code host 13.0% | home elsewhere 2173: code host 13.2% | any web address, all papers 13.7%
+October 2026: 7010 read | home cs.LG 4028 (57.5% of all): code host 8.3% | home elsewhere 2982: code host 8.8% | any web address, all papers 9.2%
+fall among home cs.LG papers: 4.7 points | fall in any web address: 4.5 points
+W1 home cs.LG share fell by at least 3 points: MET
+W2 any-web-address share fell by at least 2 points: MET
