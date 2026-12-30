@@ -335,3 +335,17 @@ six stills of an older episode were rendered before and after and matched pixel 
 title sits on one line and does not leave one word alone on a second.
 
 123. 29 Dec 2026, `PICTURES-GUIDE.md`: the guide handed to every helper that makes the pictures, written by the helper that made the first set. It teaches the tools only (the kind skeleton, coordinates, safe areas, timing from words, stills, build, thumbnail, checks, traps, the two-take hand-backs) and opens with the rule that every scene of every video gets a new picture made for what it says. With it, four small tools: `stills.py` (test frames, or frames from a finished film), `check_labels.py` (sweeps every label through every scene for clipping and overlap), `check_old_kinds.py` (compares an older episode's stills pixel by pixel before and after a change), `install_kinds.py` (adds new kinds to the current `viz3.py`; tested on a copy only so far).
+
+124. 30 Dec 2026, the ending "Moonlit" in its "Gathered" form (the author's choice: "Gathered. Definitely. It meshes much better
+now."). Made by the Opus 5.6 helper that built Moonlit, after the author said the ending did not completely mesh with the body
+of the videos. Its diagnosis: the main fault was the join (the words vanished in one frame and a see-through moon faded in over
+the last diagram), then painted solids against points of light, then colour. Now the last picture and its words break into
+their own points of light, which sweep round and become the moon, the stars and the gold ink of the name; the name then takes
+on the painted Moonlit world as before, with its colours pulled a little toward the film. `END` is 9.9 s (was 9.0). A second
+trial, "Starlit" (nothing turns solid), was made and not chosen. The fix for a sliver of snow that floated at the top right
+before its bough arrived is included. First full build: the diamond video, 207.7 s, about one minute more build time than
+before; the handover was looked at on frames, and a frame from the body matched the earlier build exactly. The backups of the
+first Moonlit are `finale.py.bak-1230-moonlit-as-first-made` and `render2.py.bak-1230-before-gathered` in the working folder;
+`END_FLAT=1` still gives the flat "Seasoned" ending.
+125. 30 Dec 2026, `PICTURES-GUIDE.md` gains a paragraph, "The look may grow": after seeing the Gathered ending the author said
+the visual style of the rest of the video "can improve and vary over time".

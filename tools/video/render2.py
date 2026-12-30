@@ -11,7 +11,7 @@ name = sys.argv[1] if len(sys.argv) > 1 else 'recap'
 CHANNEL = 'Skytree'; DIRECTOR = 'Irfan Ali-Khan'; AI_NOTE = 'MADE WITH AI, WHICH CAN MAKE MISTAKES  ·  SOURCES IN THE DESCRIPTION'; _LS = os.environ.get('LOGO_STYLE', 'seasoned'); _LS = {'four-seasons': 'v8', 'four seasons': 'v8', 'fourseasons': 'v8', 'spell-book': 'v9', 'spellbook': 'v9', 'aged-across': 'v9a', 'aged-time': 'v9t', 'seasoned': 'v9t'}.get(_LS.lower(), _LS); _AGE = {'v9a': 'across', 'v9t': 'time'}.get(_LS, 1.0); _SPELL = _LS in ('v9', 'v9a', 'v9t'); _LS = 'v8' if _SPELL else _LS     # 'spell-book' (v9) is Four Seasons with the letters redrawn as an old hand in ink: a trial
 if _LS == 'v8' and not os.path.exists('/tmp/fonts/AlexBrush.ttf') and os.path.exists('/home/claude/fonts/AlexBrush.ttf'): os.makedirs('/tmp/fonts', exist_ok=True); open('/tmp/fonts/AlexBrush.ttf', 'wb').write(open('/home/claude/fonts/AlexBrush.ttf', 'rb').read())
 if _LS == 'v8' and not os.path.exists('/tmp/fonts/AlexBrush.ttf'): _LS = 'v2'; _AGE = 1.0; _SPELL = False; print('NOTE: the Alex Brush typeface is missing, so the ending falls back to version 2')
-END = 9.0 if _AGE == 'time' else {'v1': 4.8, 'v3': 5.6, 'v4': 5.6, 'v5': 6.2, 'v6': 6.2, 'v7': 6.8, 'v8': 7.4}.get(_LS, 5.2)                                   # the channel name signs every frame and the end card; END seconds of end card follow the last scene
+END = 9.9 if _AGE == 'time' else {'v1': 4.8, 'v3': 5.6, 'v4': 5.6, 'v5': 6.2, 'v6': 6.2, 'v7': 6.8, 'v8': 7.4}.get(_LS, 5.2)                                   # the channel name signs every frame and the end card; END seconds of end card follow the last scene
 scenes = json.load(open('/tmp/recap/src/script.json')); T = json.load(open(O + 'timings.json'))
 for sc_ in scenes:                                               # "skip": [words dropped at the start, words dropped at the end] of a scene's take, to reuse a voice take without a line
     if sc_.get('skip'):
@@ -1026,13 +1026,15 @@ def endcard(u, t):
     except ImportError as e_: FIN[0] = FIN[0] or print('NOTE: the lit ending could not be loaded (%s), so the plain one is used' % e_) or 'none'; return endcard_flat(u, t)
     if FIN[0] == 'none': return endcard_flat(u, t)
     if FIN[0] is None: FIN[0] = finale.Finale(LOGO, (F('Spectral-Regular.ttf', 116), F('IBMPlexMono-Medium.ttf', 48)), 'Directed by ' + DIRECTOR, AI_NOTE)
-    first = None
-    if u < 0.75 and not os.environ.get('END_ALONE'):              # the last picture clears away into the night
-        first = BASE.copy(); first.paste(B1, (int(1380 + 150 * math.sin(t * 0.21) - 560), int(300 + 90 * math.cos(t * 0.17) - 560)), B1); first.paste(B2, (int(360 + 160 * math.sin(t * 0.13 + 2) - 460), int(840 + 70 * math.cos(t * 0.19) - 460)), B2)
-        if VIZ:
-            try: VIZ.acc, VIZ.mono = np.array(ACC, 'float32') / 255, mono; first = VIZ.layer(first, len(plan) - 1, plan[-1]['D'] + u, t)
-            except Exception: pass
-    return FIN[0].frame(u, first)
+    ground = lambda t_: (lambda g_: (g_.paste(B1, (int(1380 + 150 * math.sin(t_ * 0.21) - 560), int(300 + 90 * math.cos(t_ * 0.17) - 560)), B1), g_.paste(B2, (int(360 + 160 * math.sin(t_ * 0.13 + 2) - 460), int(840 + 70 * math.cos(t_ * 0.19) - 460)), B2), g_)[2])(BASE.copy())
+    gr_ = np.asarray(ground(t), 'float32'); pic = None
+    if u < 1.7 and not os.environ.get('END_ALONE'):               # the last picture, still moving, with its words: the ending takes it apart into its own points of light
+        try:
+            def pict(u_, t_): VIZ.acc, VIZ.mono = np.array(ACC, 'float32') / 255, mono; return np.asarray(VIZ.layer(ground(t_), len(plan) - 1, plan[-1]['D'] + u_, t_), 'float32') if VIZ else np.asarray(ground(t_), 'float32')
+            if len(FIN) < 2: e_ = 1 / FPS; keep = globals()['SIG']; globals()['SIG'] = Image.new('RGBA', keep.size, (0, 0, 0, 0)); whole = np.asarray(frame(TOTAL - e_), 'float32'); globals()['SIG'] = keep; FIN.append(np.clip(whole - pict(-e_, TOTAL - e_), 0, 255))      # what stands on the last frame besides the picture: the words, the line along the top
+            pic = np.clip(pict(u, t) + FIN[1], 0, 255)
+        except Exception as e_: print('NOTE: the last picture could not be taken apart (%s)' % e_); pic = None
+    return FIN[0].frame(u, gr_, pic)
 def endcard_flat(u, t):                                               # the channel's ident, the same at the end of every video: the name grows out of the ground letter by letter, bounces, and puts out leaves
     fr = BASE.copy(); warm = LOGO_STYLE in ('v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8'); v3 = LOGO_STYLE == 'v3'; v4 = LOGO_STYLE in ('v4', 'v5', 'v6', 'v7', 'v8'); v5 = LOGO_STYLE in ('v5', 'v6', 'v7', 'v8')
     fr.paste(B1, (int(1380 + 150 * math.sin(t * 0.21) - 560), int(300 + 90 * math.cos(t * 0.17) - 560)), B1)

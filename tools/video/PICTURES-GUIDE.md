@@ -4,6 +4,8 @@
 
 **The bar.** On a television it should feel beautifully made, and each picture should make the idea "more delicious" to take in (the author's word). Show the thing itself, doing what the sentence says, at the moment it is said.
 
+**The look may grow.** The body of the videos is drawn in glowing points and thin lines of light on a deep blue-green ground, and the ending ("Moonlit", in its "Gathered" form) grows out of those points into a painted, moonlit world. After seeing that, the author said the visual style of the rest of the video "can improve and vary over time". So the look is a living thing, not a cage: you may bring in richer light, depth, texture and substance where it serves the idea, video by video, as long as the film still feels like one film from its first frame to the ending, and reads on a phone.
+
 ## 1. Before any code
 1. Read the narration, then the source's numbers. For each sentence write one line: what is seen, and what changes on which word.
 2. List what the picture must not claim (section 8). Ask about facts you cannot settle; do not guess.
