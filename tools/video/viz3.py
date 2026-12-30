@@ -3044,6 +3044,556 @@ void vrt(float* out, int w, int h, float x0, float y0, float st, int spp, const 
             K.glow(500, 470, s.WARM, 0.06 * so, 320, 200); K.lab(500, 760, 'WHICH CLAIMS MORE?', K.INK, w('you', 0.4, -0.5), 38)
         return K.end(last=True)
     # <<< new_kinds_idea84.py
+    # >>> new_kinds_epic1227r.py
+    # ---- Epic result of 27 Dec 2026, remade 30 Dec: "a new law for quantum entropy". Eight pictures made for it on a sheet of light of their own.
+    # The one idea they share: A LAW IS A ROD OF LIGHT. Ice = the old law of 1973, gold = the physicists', violet = the AI's, teal = the classical laws, coral = conditions and penalties.
+    # Places are pixels (1920 x 1080); every entry has c [960, 540], R 540.
+    class _E27:
+        T = {}; N8 = None
+        ICE = np.array([0.66, 0.86, 1.0], 'float32'); GOLD = np.array([1.0, 0.70, 0.28], 'float32'); VIO = np.array([0.62, 0.42, 1.0], 'float32'); COR = np.array([1.0, 0.42, 0.30], 'float32'); TEA = np.array([0.22, 0.92, 0.74], 'float32'); WHT = np.array([0.95, 0.97, 1.0], 'float32')
+        LICE = np.array([0.80, 0.92, 1.0]); LGOLD = np.array([1.0, 0.80, 0.46]); LVIO = np.array([0.80, 0.70, 1.0]); LCOR = np.array([1.0, 0.62, 0.50]); LTEA = np.array([0.45, 0.95, 0.82]); LGRY = np.array([0.62, 0.70, 0.76])
+        def __init__(k, s, cfg, u, tau, t, box=(0, 40, 1920, 880)):
+            k.s, k.cfg, k.tau, k.t, k.cue = s, cfg, tau, t, cfg['T']; k.box = box; k.D = tau / max(u, 1e-6); k.th = bool(cfg.get('thumb')); k.ef = 70
+            k.C = np.zeros((1080, 1920, 3), 'float32'); k.G = np.zeros((135, 240, 3), 'float32'); s.lab = []; s.lsz = 28; s.lmap = {}; k.b0 = None; k.sx = None
+            if k.N8 is None: yy, xx = np.mgrid[0:135, 0:240].astype('float32'); type(k).N8 = (xx * 8 + 4, yy * 8 + 4)
+        # -- time
+        def w(k, key, dur=0.8, lag=0.0): return float(ease((k.tau - (k.cue[key] if isinstance(key, str) else key) - lag) / dur))      # starts on the word
+        def to(k, key, dur=0.8, lag=0.0): return float(ease((k.tau - (k.cue[key] if isinstance(key, str) else key) - lag + dur) / dur))      # is there on the word
+        def ping(k, key, up=0.15, down=0.9): q = k.tau - (k.cue[key] if isinstance(key, str) else key); return float(np.clip((q + up) / up, 0, 1) * np.exp(-max(0.0, q) / down))
+        @staticmethod
+        def sp(x): x = np.clip(x, 0, 1); return 1 + 2.4 * (x - 1) ** 3 + 1.4 * (x - 1) ** 2
+        @staticmethod
+        def mix(a, b, f): return a + (b - a) * f
+        # -- camera: place, height of the horizon on the screen, focal length
+        def cam(k, x, y, z, cx, hz, f): k.cm = (x, y, z, cx, hz, f)
+        def px(k, P):
+            P = np.atleast_2d(np.asarray(P, 'float32')); x, y, z, cx, hz, f = k.cm; d = np.maximum(P[:, 2] - z, 0.05); return np.stack([cx + f * (P[:, 0] - x) / d, hz - f * (P[:, 1] - y) / d], 1), f / d
+        # -- soft light, kept on a coarse sheet
+        def glow(k, x, y, col, b, sx, sy=None):
+            if b < 0.002: return
+            sy = sy or sx; X, Y = k.N8; i0, i1 = [int(np.clip((x + q * 3.2 * sx) / 8, 0, 240)) for q in (-1, 1)]; j0, j1 = [int(np.clip((y + q * 3.2 * sy) / 8, 0, 135)) for q in (-1, 1)]; i1 += 1; j1 += 1; g = np.exp(-((X[j0:j1, i0:i1] - x) / sx) ** 2 / 2 - ((Y[j0:j1, i0:i1] - y) / sy) ** 2 / 2); k.G[j0:j1, i0:i1] += np.clip(g - 0.006, 0, 1)[..., None] * (np.asarray(col, 'float32') * b)
+        def seg8(k, a, b, col, br, sig):                       # soft light all along a line
+            if br < 0.002: return
+            X, Y = k.N8; a = np.asarray(a, 'float32'); d = np.asarray(b, 'float32') - a; L2 = max(1e-3, float(d @ d)); f = np.clip(((X - a[0]) * d[0] + (Y - a[1]) * d[1]) / L2, 0, 1); r2 = (X - a[0] - f * d[0]) ** 2 + (Y - a[1] - f * d[1]) ** 2; k.G += np.clip(np.exp(-r2 / (2 * sig * sig)) - 0.006, 0, 1)[..., None] * (np.asarray(col, 'float32') * br)
+        # -- fine grains, added straight to the sheet
+        def dots(k, x, y, col, b=1.0, S=1.0):
+            x = np.ascontiguousarray(np.atleast_1d(np.asarray(x, 'float32'))); m = len(x); y = np.ascontiguousarray(np.broadcast_to(np.asarray(y, 'float32'), (m,))); S = np.ascontiguousarray(np.broadcast_to(np.asarray(S, 'float32'), (m,))); col = np.asarray(col, 'float32'); c = np.ascontiguousarray(((col if col.ndim == 2 else col[None]) * np.broadcast_to(np.asarray(b, 'float32'), (m,))[:, None]).astype('float32')); LIB.splat(fp(k.C), W, H, m, fp(x), fp(y), fp(S), fp(c))
+        def line(k, pts, col, b=1.0, S=1.0, upto=1.0, frm=0.0, dash=0.0, taper=0.0, run=None):
+            """An even line through pixel places. b = its brightness at the middle; run = (place 0 to 1, width, extra) of a pulse travelling along it."""
+            p = np.asarray(pts, 'float32'); d = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; L = d[-1]
+            if L < 1 or upto <= frm: return
+            st = 0.6 * max(S, 0.8); m = max(2, int(L / st)); f = (np.arange(m) + 0.5) / m; x = np.interp(f * L, d, p[:, 0]); y = np.interp(f * L, d, p[:, 1]); a = np.clip((upto - f) * L / 4, 0, 1) * np.clip((f - frm) * L / 4 + (frm <= 0), 0, 1)
+            if dash: a = a * np.clip((np.abs((f * L / dash) % 2 - 1) - 0.42) * 6, 0, 1)
+            if taper: a = a * np.clip(np.minimum(f, 1 - f) / taper, 0, 1)
+            if run is not None: a = a * (1 + run[2] * np.exp(-((f - run[0]) / run[1]) ** 2))
+            on = a > 0.004; k.dots(x[on], y[on], col, a[on] * b * st * 2.5066 * S, S)
+        # -- the rod: a glass tube with a line of light in it
+        def rod(k, a, b, r, col, lit=1.0, glass=0.35, f0=0.0, f1=1.0, halo=1.0, shine=None, al=1.0, caps=True):
+            """a, b = its ends; r = its half width; f0 to f1 = the stretch that is lit; shine = (place, width, extra)."""
+            if al < 0.004: return
+            a = np.asarray(a, 'float32'); b = np.asarray(b, 'float32'); d = b - a; L = max(1.0, float(np.hypot(*d))); n = d / L; q = r * 4.5 + 3; x0, x1 = int(max(0, min(a[0], b[0]) - q)), int(min(1920, max(a[0], b[0]) + q + 1)); y0, y1 = int(max(0, min(a[1], b[1]) - q)), int(min(900, max(a[1], b[1]) + q + 1))
+            if x1 <= x0 or y1 <= y0: return
+            Y, X = np.mgrid[y0:y1, x0:x1].astype('float32'); X += 0.5; Y += 0.5; s_ = (X - a[0]) * n[0] + (Y - a[1]) * n[1]; v = -(X - a[0]) * n[1] + (Y - a[1]) * n[0]; o = np.maximum(np.maximum(-s_, s_ - L), 0); D_ = np.sqrt(v * v + o * o) / r; f = s_ / L; col = np.asarray(col, 'float32')
+            on = np.clip((f1 * L - s_) / (1.2 * r) + 0.5, 0, 1) * np.clip((s_ - f0 * L) / (1.2 * r) + 0.5, 0, 1) if f1 > f0 else 0 * f
+            if shine is not None: on = on * (1 + shine[2] * np.exp(-((f - shine[0]) / shine[1]) ** 2))
+            aa = max(0.8 / r, 0.05); ins = np.clip((1 - D_) / aa + 0.5, 0, 1); rim = ins * np.clip((D_ - 0.62) / 0.38, 0, 1) ** 2; hi = np.exp(-((v / r + 0.45) / 0.16) ** 2) * ins * (o < 1)
+            core = np.exp(-(D_ / 0.36) ** 2); body = np.exp(-(D_ / 0.95) ** 2) * 0.55 + np.exp(-D_ / 1.15) * 0.16 * np.clip((4.4 - D_) / 1.5, 0, 1)
+            out = (col[None, None] * ((body * 1.15 + rim * 0.25) * on * lit + (rim * 0.9 + 0.07 * ins) * glass)[..., None] + (col * 0.35 + 0.65)[None, None] * ((core * 1.5) * on * lit + hi * (0.55 * glass))[..., None])
+            if caps: cp_ = ins * (np.exp(-((s_ - 1.4 * r) / (0.35 * r)) ** 2) + np.exp(-((L - s_ - 1.4 * r) / (0.35 * r)) ** 2)); out = out + (col * 0.5 + 0.3)[None, None] * (cp_ * 0.30 * glass / 0.35)[..., None]
+            k.C[y0:y1, x0:x1] += out * al
+            if halo > 0 and lit > 0 and f1 > f0: A_, B_ = a + d * f0, a + d * f1; k.seg8(A_, B_, col, 0.16 * lit * halo * al, 26 + 2.2 * r); k.seg8(A_, B_, col, 0.055 * lit * halo * al, 80 + 4 * r)
+        # -- the orb: one quantum system, a ball of glass with slow light in it
+        def orb(k, x, y, r, col, lit=1.0, al=1.0, ph=0.0, blur=0.0, cover=0.72, still=0.0, rimc=None):
+            """lit = the light inside; blur = 0 to 1, how uncertain it looks; still = 0 to 1, the light inside stops moving."""
+            if al < 0.004 or r < 1.2: return
+            if r < 7: k.dots([x], [y], col, 1.5 * lit * al * 6.28 * (0.5 * r) ** 2, 0.5 * r); return
+            q = r * (1.12 + 0.5 * blur) + 2; x0, x1, y0, y1 = int(max(0, x - q)), int(min(1920, x + q + 1)), int(max(0, y - q)), int(min(900, y + q + 1))
+            if x1 <= x0 or y1 <= y0: return
+            Y, X = np.mgrid[y0:y1, x0:x1].astype('float32'); X = (X + 0.5 - x) / r; Y = (Y + 0.5 - y) / r; d2 = X * X + Y * Y; d = np.sqrt(d2)
+            if blur > 0: d = d * (1 + 0.10 * blur * np.sin(3 * np.arctan2(Y, X) + 2.1 * k.t + ph)); d2 = d * d
+            aa = 1.0 / r + 0.45 * blur; ins = np.clip((1 - d) / aa + 0.5, 0, 1); z = np.sqrt(np.clip(1 - d2, 0, 1)); nz = k.noise(512, 512, 90, 11); tt = k.t * (1 - still) + 3.0 * still
+            u1 = ((X * (0.55 + 0.3 * z) * 150 + 256 + 26 * tt + 170 * ph) % 512).astype(int); v1 = ((Y * (0.55 + 0.3 * z) * 150 + 256 + 40 * np.sin(0.3 * tt + ph)) % 512).astype(int); u2 = ((X * 210 - 19 * tt + 90 * ph + 100) % 512).astype(int); v2 = ((Y * 210 + 13 * tt + 300) % 512).astype(int)
+            sw = np.clip(1.9 * nz[v1, u1] * nz[v2, u2] * 1.7 - 0.25, 0, 1.6) * (1 - 0.45 * blur) + 0.3 * blur; col = np.asarray(col, 'float32'); rc = col * 0.55 + 0.35 if rimc is None else rimc
+            fr_ = np.clip(d, 0, 1) ** 5 * ins; lo = np.clip(Y * 0.75 + X * 0.35 + 0.1, 0, 1) * z ** 0.6; hl = np.exp(-(((X + 0.38) * 0.9 + (Y + 0.46) * 0.5) / 0.20) ** 2 - ((-(X + 0.38) * 0.5 + (Y + 0.46) * 0.9) / 0.11) ** 2)
+            out = col[None, None] * ((0.04 + 0.95 * lit * sw * z ** 0.8 * (0.35 + 0.65 * np.clip(d / 0.75, 0, 1) ** 2) + 0.12 * lit * np.exp(-(d / 0.5) ** 2) + 0.42 * lo * (0.35 + 0.65 * lit)) * ins)[..., None] + rc[None, None] * (0.62 * fr_ * (0.45 + 0.55 * lit) * (1 - 0.7 * blur))[..., None] + 0.95 * ((1 - 0.8 * blur) * hl * ins)[..., None]
+            c = k.C[y0:y1, x0:x1]; c *= 1 - (cover * al * ins)[..., None]; c += out * al
+            k.glow(x, y, col, 0.20 * lit * al, r * 1.5)
+        def noise(k, w, h, cell, seed):                         # cloudy texture that repeats without a seam, 0 to 1
+            key = ('n', w, h, cell, seed)
+            if key not in k.T:
+                rs = np.random.RandomState(seed); a = np.zeros((h, w), 'float32'); tot = 0
+                for o in range(4):
+                    c = max(2, int(round(w / (cell / 2 ** o)))); r_ = max(2, int(round(h / (cell / 2 ** o)))); g = rs.rand(r_, c).astype('float32'); g = np.pad(g, 3, mode='wrap'); G_ = cv2.resize(g, ((c + 6) * w // c, (r_ + 6) * h // r_), interpolation=cv2.INTER_CUBIC); ox, oy = 3 * w // c, 3 * h // r_; a += G_[oy:oy + h, ox:ox + w] * 0.55 ** o; tot += 0.55 ** o
+                k.T[key] = np.clip((a / tot - 0.5) * 2.1 + 0.5, 0, 1)
+            return k.T[key]
+        # -- flat things: a texture (light already times cover, cover) laid on four corners
+        def mask(k, w, h, draw): im = Image.new('L', (w * 2, h * 2), 0); draw(ImageDraw.Draw(im), 2); return np.asarray(im.resize((w, h), Image.LANCZOS), 'float32') / 255
+        def put(k, tex, q, gain=1.0, al=1.0, cover=1.0):
+            if al < 0.004: return
+            q = np.asarray(q, 'float32'); x0, y0 = np.maximum(np.floor(q.min(0)).astype(int) - 1, 0); x1, y1 = np.minimum(np.ceil(q.max(0)).astype(int) + 2, (1920, 900))
+            if x1 <= x0 or y1 <= y0: return
+            h, w = tex.shape[:2]; M = cv2.getPerspectiveTransform(np.array([[0, 0], [w, 0], [w, h], [0, h]], 'float32'), (q - np.array([x0, y0], 'float32')).astype('float32')); o = cv2.warpPerspective(tex, M, (int(x1 - x0), int(y1 - y0)), flags=cv2.INTER_LINEAR); c = k.C[y0:y1, x0:x1]; c *= 1 - o[..., 3:4] * (al * cover); c += o[..., :3] * (np.asarray(gain, 'float32') * al)
+        def sheet(k, key, w, h, rows, seed=1, tint=(0.10, 0.17, 0.21), inkc=(0.62, 0.86, 0.95), cover=0.80, title=True):
+            """A page of proof on glass: short lines of marks, a lit rim."""
+            key = ('s', key, w, h, rows, seed)
+            if key not in k.T:
+                rs = np.random.RandomState(seed); m = k.mask(w, h, lambda d, z: d.rounded_rectangle([z, z, (w - 1) * z, (h - 1) * z], radius=5 * z, fill=255)); e = m - k.mask(w, h, lambda d, z: d.rounded_rectangle([3.4 * z, 3.4 * z, (w - 3.4) * z, (h - 3.4) * z], radius=4 * z, fill=255)); L = []; mg = w * 0.13; lh = (h * 0.86) / rows
+                for r_ in range(rows):
+                    q = mg + (rs.randint(0, 3) * w * 0.05 if r_ else 0); y = h * 0.07 + r_ * lh; end = w - mg - rs.rand() * w * 0.28
+                    while q < end: l = rs.uniform(0.05, 0.20) * w; L.append((q, y, min(end, q + l), y + max(1.6, lh * 0.30))); q += l + 0.035 * w
+                ink = k.mask(w, h, lambda d, z: [d.rounded_rectangle([a * z, b * z, max(a + 1, c_) * z, d_ * z], radius=z, fill=255) for a, b, c_, d_ in L]); yy = np.linspace(0, 1, h, dtype='float32')[:, None]
+                rgb = np.asarray(tint, 'float32')[None, None] * ((1.25 - 0.6 * yy) * (0.85 + 0.3 * k.noise(512, 512, 60, 4)[:h, :w] if h <= 512 and w <= 512 else 1.0))[..., None] + np.clip(e, 0, 1)[..., None] * np.array([0.34, 0.48, 0.54], 'float32') + ink[..., None] * np.asarray(inkc, 'float32') * 0.75; k.T[key] = np.dstack([rgb * m[..., None], m * cover]).astype('float32')
+            return k.T[key]
+        def text(k, txt, sz):                                  # words as a mask, to be laid into the picture itself
+            key = ('t', txt, sz)
+            if key not in k.T: f = k.s.serif(sz * 2); w = int(ImageDraw.Draw(Image.new('L', (4, 4))).textlength(txt, font=f) / 2) + 10; h = int(sz * 1.5); k.T[key] = k.mask(w, h, lambda d, z: d.text((5 * z, 0), txt, font=f, fill=255))
+            return k.T[key]
+        def ink(k, txt, x, y, sz, col, b=1.0):
+            if b < 0.004: return
+            m = k.text(txt, sz); h, w = m.shape; k.put(np.dstack([m[..., None] * np.asarray(col, 'float32'), m * 0]).astype('float32'), [(x - w / 2, y - h / 2), (x + w / 2, y - h / 2), (x + w / 2, y + h / 2), (x - w / 2, y + h / 2)], b)
+        def dim(k, a): k.C *= a; k.G *= a; k.s.lab = [q[:5] + (q[5] * a,) for q in k.s.lab]
+        def lab(k, x, y, txt, col, a=1.0, size=None):          # x = its middle, y = its top
+            k.s.lab.append(((x - 960) / 540, (540 - y) / 540, 0.0, txt, np.clip(np.asarray(col, 'float32'), 0, 1), float(np.clip(a, 0, 1))))
+            if size: k.s.lmap[txt] = size
+        def base(k, x, y, col, b, S=1.0):                       # the grains that travel on into the next picture
+            m = min(len(x), k.s.N); k.b0 = (x[:m], y[:m], (np.broadcast_to(np.asarray(col, 'float32'), (len(x), 3)) * np.broadcast_to(np.asarray(b, 'float32'), (len(x),))[:, None])[:m], np.broadcast_to(np.asarray(S, 'float32'), (len(x),))[:m])
+        def end(k, fade=0.45):
+            """Hands the sheet over as grains. It fades out above the caption band, at the sides of its box, and in the last moments of the scene."""
+            s = k.s; f = 1.0 if (k.th or not fade) else float(np.clip((k.D - k.tau) / fade, 0, 1)); x0, y0, x1, y1 = k.box; s.lab = [] if k.th else [q[:5] + (q[5] * f,) for q in s.lab]
+            Y = np.arange(1080, dtype='float32') + 0.5; X = np.arange(1920, dtype='float32') + 0.5; ey = np.clip((872 - Y) / 44, 0, 1) * np.clip((Y - y0) / 50, 0, 1); ey = np.ones(1080, 'float32') if k.th else ey; ex = (np.clip((X - x0) / k.ef, 0, 1) ** 1.5 if x0 > 0 else 1.0) * (np.clip((x1 - X) / 70, 0, 1) if x1 < 1920 else 1.0) * np.ones(1920, 'float32'); C = k.C[:880] * (ey[:880, None] * ex[None] * f)[..., None]; j, i = np.nonzero(C.sum(2) > 0.010); Cp = C[j, i]; xp, yp = X[i], Y[j]
+            Xg, Yg = k.N8; Gg = k.G * (np.interp(Yg, Y, ey) * np.interp(Xg, X, ex) * f)[..., None]; on = Gg.sum(2) > 0.0015; xg, yg, cg = Xg[on], Yg[on], Gg[on] * 64.0
+            x = np.r_[xp, xg]; y = np.r_[yp, yg]; c = np.concatenate([Cp, cg]).astype('float32'); S_ = np.r_[np.full(len(xp), 0.5, 'float32'), np.full(len(xg), 5.6 / 1.32, 'float32')]
+            n, r, g_, P, Cb, Sb = s.base(); q = k.b0
+            if k.th:                                            # the little picture beside the words on the thumbnail: 'fit' = the middle of what it shows, and its size
+                a_, b_, z_ = k.cfg.get('fit', [960, 600, 0.8]); x = 1480 + (x - a_) * z_; y = 560 + (y - b_) * z_; c = c * z_ ** 2; S_ = np.r_[np.full(len(xp), 0.62, 'float32'), np.full(len(xg), 5.6 * z_ / 1.04, 'float32')]; s.more = (np.stack([(x - 1480) / 330, (560 - y) / 330, 0 * x], 1).astype('float32'), c, S_); return P, Cb, Sb, 0.0, 0.0
+            s.more = (np.stack([(x - 960) / 540, (540 - y) / 540, 0 * x], 1).astype('float32'), c, S_)
+            if q is not None: m = len(q[0]); P[:m, 0] = (q[0] - 960) / 540; P[:m, 1] = (540 - q[1]) / 540; Cb[:m] = q[2] * (np.interp(q[1], Y, ey) * np.interp(q[0], X, ex) * f)[:, None]; Sb[:m] = q[3] / 1.32
+            return P, Cb, Sb, 0.0, 0.0
+        def motes(k, x0, y0, x1, y1, col, b=0.5, m=1600):      # quiet dust in the air of a picture
+            r = k.s.rnd[:m]; t = k.t; x = x0 + ((r[:, 0] + t * 0.004 * (0.4 + r[:, 2])) % 1) * (x1 - x0); y = y0 + ((r[:, 1] - t * 0.006 * (0.3 + r[:, 3])) % 1) * (y1 - y0); e = np.clip(np.minimum(x - x0, x1 - x) / 90, 0, 1) * np.clip(np.minimum(y - y0, y1 - y) / 80, 0, 1); k.base(x, y, col, b * 1.5 * e * (0.25 + 1.6 * r[:, 4] ** 3) * (0.7 + 0.3 * np.sin(1.3 * t + 40 * r[:, 2])), 0.7 + 0.8 * r[:, 4] ** 4)
+
+    def _e27pages(s, k, n, hit, g=1.0, al=1.0, rail=1.9):
+        """Pages of proof leaning on the old law: no two quite alike in width, height, tilt and shade. hit = when each one comes to rest."""
+        rs = np.random.RandomState(27); tau = k.tau
+        for j in range(n):
+            v = rs.uniform(-1, 1, 7); X = (j - (n - 1) / 2) * 0.56 + 0.05 * v[0]; hw = 0.205 + 0.032 * v[1]; FZ = -1.0 + 0.17 * v[2]; full = math.atan2(-FZ, rail); L = rail / math.cos(full) + 0.20 + 0.15 * v[3]; slip = 0.035 * v[4]; q = tau - hit[j]; a0 = -0.10 - 0.025 * (1 + v[5])
+            e = np.clip((q + 0.75) / 0.75, 0, 1) ** 2.2; bn = 0.035 * math.exp(-max(0, q) * 5) * abs(math.sin(max(0, q) * 13)) if q > 0 else 0; an = a0 + (full - a0) * e - bn; up = float(ease((tau + 0.6 - 0.09 * abs(j - (n - 1) / 2)) / 0.9)) if hit[j] > 0 else 1.0; y1, z1 = L * math.cos(an), FZ + L * math.sin(an); rise = (1 - up) * -0.8
+            Q, _ = k.px([(X + slip - hw, y1 + rise, z1), (X + slip + hw, y1 + rise, z1), (X + hw, rise, FZ), (X - hw, rise, FZ)]); near = math.exp(-((an - full) / 0.12) ** 2); fl = math.exp(-max(0, q) / 0.35) * (q > 0); tint = [(0.10, 0.17, 0.21), (0.08, 0.15, 0.22), (0.12, 0.18, 0.19), (0.11, 0.14, 0.23)][j % 4]
+            k.put(k.sheet('pf%d' % (j % 4), 120, 420, (24, 19, 27, 22, 17)[j % 5], seed=20 + j, tint=tint), Q, ((0.62 + 0.55 * near) + 0.8 * fl) * g * (1 + 0.16 * v[6]), up * al, 0.85); ct, _ = k.px([(X, rail + 0.02, 0.0)]); k.glow(ct[0, 0], ct[0, 1], k.ICE, (0.13 * near + 0.45 * fl) * al, 26 + 20 * fl); fx, _ = k.px([(X, 0, FZ)]); k.glow(fx[0, 0], fx[0, 1], k.ICE, 0.07 * near * al, 40, 9)
+
+    def k_onerail(s, cfg, u, tau, t):
+        """Every proof leans on one law: pages of proof tip over one after another and come to rest on a single rod of light (1973). A second rod is let go by its strings and hangs free; then a third."""
+        k = s._E27(s, cfg, u, tau, t, (0, 326, 1920, 880)); T = k.cue; mix = k.mix; back = k.to('company', 2.0, 0.4); k.cam(0.25 * math.sin(0.12 * t) + mix(-0.5, 0.0, back), 2.6, mix(-6.7, -8.5, back), 960, mix(430, 482, back), 1000)
+        n, RY = (9 if k.th else 19), 1.9; hl_ = 2.95 if k.th else 5.75
+        if k.th: k.cam(0, 2.9, -6.5, 960, 300, 1040)
+        hit = 1.0 + (np.random.RandomState(5).permutation(n) + 0.5) / n * (T['law'] - 1.0) - (99 if k.th else 0)
+        # the floor, wet with the light of the law
+        k.glow(960, 800, k.ICE, 0 if k.th else 0.06 + 0.05 * k.to('law', 1.5), 640, 40)
+        A, B = k.px([(-hl_, RY, 0.03), (hl_, RY, 0.03)])[0]; held = float(np.mean(np.clip((tau - hit) / 0.3, 0, 1))); one = k.ping('law', 0.3, 1.2) + 0.7 * k.ping('y73', 0.3, 1.0)
+        k.rod(A, B, 9.5 * 7.6 / -k.cm[2] * (1.2 if k.th else 1), k.ICE, 0.45 + 0.75 * held + 0.55 * one, shine=((0.13 * t) % 1.3 - 0.15, 0.05, 0.5))
+        s._e27pages(k, n, hit, 1 - 0.42 * back * (not k.th))
+        k.line([A, B], k.ICE * 0.4 + 0.6, 0.55 * (0.4 + 0.6 * held), 1.6)                                   # the law still shows through the glass
+        k.lab(960, k.px([(0, RY, 0)])[0][0, 1] - 92, 'ONE LAW, 1973', k.LICE, k.to('y73', 0.4) * (1 - k.w('company', 0.6, -0.5)), 34); k.lab(1772, B[1] - 16, '1973', k.LICE, k.w('company', 0.8), 34)
+        # the new law on its strings, and the letting go
+        go = [T['strings'] - 0.15 + 0.32 * j for j in range(4)]; come = k.sp((tau - T['company'] + 0.5) / 1.5) if tau > T['company'] - 0.5 else 0.0; free = np.mean([np.clip((tau - g) / 0.25, 0, 1) for g in go]); ga = float(np.clip((tau - T['company'] + 0.5) / 0.7, 0, 1)); NY = 2.72 + 0.32 * float(ease((tau - go[3]) / 0.7)) + 0.03 * math.sin(1.1 * t) - 0.9 * (1 - come)
+        a1, b1 = k.px([(-5.3, NY, 0.6), (-0.45, NY, 0.6)] if not k.th else [(-2.95, 3.02, 0), (-0.16, 3.02, 0)])[0]
+        if ga > 0:
+            for j, g in enumerate(go):
+                px_ = a1 + (b1 - a1) * (0.10 + 0.267 * j); q = tau - g; gy = k.px([(0, 0, 0.6)])[0][0, 1]; m = np.linspace(0, 1, 60)
+                if q < 0: xs = px_[0] + 2.0 * np.sin(m * 9 + 3 * t + j) * np.sin(np.pi * m); ys = px_[1] + 8 + (gy - px_[1] - 8) * m; k.line(np.c_[xs, ys], k.COR * 0.8 + 0.2, 1.5 * ga, 1.7)
+                elif q < 1.1: drop = 520 * q * q; curl = min(1.0, q * 3); xs = px_[0] + (30 * curl * np.sin(m * 11 + 9 * q)) * (1 - m) ** 0.7; ys = px_[1] + 8 + (gy - px_[1] - 8) * (m + (1 - m) * min(1, drop / 330)); k.line(np.c_[xs, ys], k.COR * 0.8 + 0.2, 1.7 * (1 - q / 1.1), 1.7); k.glow(px_[0], px_[1], k.WHT, 0.5 * math.exp(-q / 0.12), 20)
+            k.rod(a1, b1, 9, k.GOLD, 0.75 + 0.5 * free + 0.6 * k.ping('att', 0.2, 0.7), al=ga, shine=((0.17 * t + 0.4) % 1.3 - 0.15, 0.08, 0.5))
+        tw = k.to('twice', 0.25); fill = float(ease((tau - T['twice'] + 0.1) / (T['apart'] - T['twice'] - 0.1))); vy = 3.04 + 0.03 * math.sin(1.1 * t + 2); a2, b2 = k.px([(0.45, vy, 0.6), (5.3, vy, 0.6)] if not k.th else [(0.16, 3.02, 0), (2.95, 3.02, 0)])[0]
+        if tw > 0: k.rod(a2, b2, 9, k.VIO, 1.3, f1=fill, al=tw, shine=((0.17 * t) % 1.3 - 0.15, 0.08, 0.5)); hx = a2 + (b2 - a2) * fill; k.glow(hx[0], hx[1], k.WHT, 0.5 * tw * (1 - k.w('apart', 0.5)), 26)
+        # who found them: three lights for the three physicists, one for the AI
+        for j in range(0 if k.th else 3):
+            q = np.clip((tau - T['three'] + 0.75 - 0.18 * j) / 0.75, 0, 1); p = a1 + (b1 - a1) * (0.36 + 0.14 * j)
+            if q > 0: k.orb(p[0], p[1] - 34 - 5 * (1 - q) - 60 * (1 - k.sp(q)), 25, k.GOLD, 1.5, q, ph=j)
+        q = np.clip((tau - T['ai'] + 0.6) / 0.7, 0, 1); p = a2 + (b2 - a2) * 0.5
+        if q > 0: k.orb(p[0], p[1] - 34 - 60 * (1 - k.sp(q)), 25, k.VIO, 1.7, q, ph=5)
+        k.lab((a1[0] + b1[0]) / 2, a1[1] + 24, 'THREE PHYSICISTS', k.LGOLD, k.to('three', 0.4)); k.lab((a2[0] + b2[0]) / 2, a2[1] + 24, 'AN AI', k.LVIO, k.to('ai', 0.4))
+        k.motes(0, 340, 1920, 850, k.ICE * 0.6, 0.5); return k.end()
+
+    def k_morecompany(s, cfg, u, tau, t):
+        """What A shares, seen as strands of light. With B and C together it is never less than with B alone: C comes back three times, and the strands never get fewer. Then a tangle is pulled straight into one rod, the old law, and every other general rule grows out of it."""
+        k = s._E27(s, cfg, u, tau, t, (0, 60, 1000, 880)); T = k.cue; mix = k.mix; away = k.w('quantum', 1.2, -0.3); PA, PB, PC0 = np.array([205., 390.]), np.array([640., 262.]), np.array([720., 560.])
+        # three visits of C after "more company": how many strands it adds (2, 0, 4 on the drawing; never fewer than none)
+        vis = [(-9, 3), (T['more'] - 0.1, 2), (T['cannot'] - 0.1, 0), (T['fewer'] - 0.2, 4)]; cur = max(j for j, v in enumerate(vis) if tau >= v[0]); add = vis[cur][1]; q = tau - vis[cur][0]
+        cin = (float(np.clip((tau - T['c'] + 0.3) / 0.5, 0, 1)) if cur == 0 else k.sp(q / 0.7)); only = k.to('alone', 0.5) * (1 - k.w('more', 0.3, -0.2)); cin_ = cin * (1 - only) if cur == 0 else cin * (1.0 if cur == 3 else 1 - float(ease((tau - vis[cur + 1][0] + 0.35) / 0.35)))
+        PC = PC0 + np.array([190., 60.]) * (1 - cin_) + np.array([5 * math.sin(0.9 * t), 6 * math.cos(0.7 * t)]); PB = PB + np.array([5 * math.cos(0.8 * t), 5 * math.sin(0.6 * t)]); PA = PA + np.array([4 * math.sin(0.5 * t), 5 * math.cos(0.9 * t)])
+        g = 1 - away
+        op = float(ease((tau - 0.1) / 0.9)) * (1 - k.w('take', 0.9, 0.3))                                   # the old law itself, as the last picture left it
+        if op > 0.004: k.rod((90, 440), (920, 440), 11, k.ICE, 1.1 + 0.9 * k.ping('strong', 0.3, 0.9), al=op, shine=((0.22 * tau + 0.1) % 1.3 - 0.15, 0.08, 0.9)); k.glow(505, 470, k.ICE, 0.06 * op, 420, 60); k.lab(505, 366, '1973', k.LICE, op, 44)
+        if g > 0.004:
+            la, lb, lc = k.to('a', 0.35), k.to('b', 0.35), k.to('c', 0.35); sb = k.to('what', 0.3) * 0.25 + 0.75 * k.to('both', 0.7, 0.3); both = k.to('both', 0.6, 0.4) * (1 - only) if cur == 0 else cin_
+            def strands(P, Q, m, on, seed, col):
+                for j in range(m):
+                    a = float(np.clip(on * m - j, 0, 1))
+                    if a <= 0: continue
+                    d = Q - P; nrm = np.array([-d[1], d[0]]) / np.hypot(*d); b_ = (j - (m - 1) / 2) * 21 + 5 * math.sin(1.1 * t + j * 1.7 + seed); f = np.linspace(0, 1, 50)[:, None]; pts = P + d * f + nrm * (4 * f * (1 - f)) * b_ * 1.35; r0 = 0.15; k.line(pts, col, 0.85 * a * g, 1.5, upto=1.0, taper=0.06, run=((0.33 * t + 0.29 * j + seed) % 1.25 - 0.1, 0.045, 2.6))
+            strands(PA, PB, 6, sb, 0.0, k.ICE); cc = vis[cur][1]; strands(PA, PC, cc, cin_ * (k.to('both', 0.9, 0.9) if cur == 0 else float(np.clip((q - 0.35) / 0.4, 0, 1))), 0.4, k.VIO * 0.5 + 0.5)
+            # B and C taken together: one soft skin round both
+            if both > 0.02:
+                m_ = (PB + PC) / 2; d = PC - PB; an = math.atan2(d[1], d[0]); th = np.linspace(0, 2 * np.pi, 160); LL, rr = np.hypot(*d) / 2, 104; xs = np.where(np.cos(th) > 0, LL, -LL) + rr * np.cos(th); ys = rr * np.sin(th); pts = np.c_[m_[0] + xs * math.cos(an) - ys * math.sin(an), m_[1] + xs * math.sin(an) + ys * math.cos(an)]; k.line(np.r_[pts, pts[:1]], k.WHT, 0.42 * both * g, 1.3, dash=9); k.seg8(PB, PC, k.VIO, 0.13 * both * g, 70)
+            k.orb(PA[0], PA[1], 84, k.TEA * 0.3 + k.ICE * 0.7, 0.55 + 0.5 * k.ping('a'), la * g, ph=0.0); k.orb(PB[0], PB[1], 66, k.ICE, 0.55 + 0.5 * k.ping('b'), lb * g, ph=1.7); k.orb(PC[0], PC[1], 66, k.VIO * 0.6 + k.ICE * 0.4, 0.55 + 0.5 * k.ping('c'), lc * g * float(np.clip(cin_ * 1.6, 0, 1)), ph=3.1)
+            k.ink('A', PA[0], PA[1] + 4, 62, k.WHT, 1.7 * la * g); k.ink('B', PB[0], PB[1] + 4, 52, k.WHT, 1.7 * lb * g); k.ink('C', PC[0], PC[1] + 4, 52, k.WHT, 1.7 * lc * g * float(np.clip(cin_ * 1.6, 0, 1)))
+            # the two amounts, one above the other: the upper is never the shorter
+            U = 78.0; x0 = 120; top = 6 * sb + (cc * (k.to('bothe', 0.6) if cur == 0 else float(ease((q - 0.35) / 0.5)))); ga = k.to('both', 0.4) * g; gb = k.to('than', 0.4) * g; y1, y2 = 712, 806
+            k.rod((x0, y1), (x0 + U * 10, y1), 8, k.VIO * 0.5 + k.ICE * 0.5, 1.1, glass=0.28, f1=top / 10.0, al=ga); k.rod((x0, y2), (x0 + U * 10, y2), 8, k.ICE, 1.1, glass=0.28, f1=0.6 * k.to('alone', 0.7, 0.3), al=gb)
+            nv = k.to('never', 0.4) * g; stop = 0.5 + 0.8 * k.ping('never', 0.2, 1.0) + 1.0 * k.ping('fewer', 0.2, 0.9) + 0.7 * k.ping('cannot', 0.2, 0.7); k.line([(x0 + U * 6, y1 - 30), (x0 + U * 6, y2 + 22)], k.COR * 0.5 + 0.5, stop * max(nv * k.to('than', 0.3), gb), 1.6, dash=8)
+            k.lab(x0 + 176, y1 - 48, 'A WITH B AND C TOGETHER', k.LVIO, ga, 25); k.lab(x0 + 105, y2 - 48, 'A WITH B ALONE', k.LICE, gb, 25); k.lab(x0 + U * 6 + 175, y2 - 18, 'NEVER LESS THAN THIS', k.LCOR, k.to('alonee', 0.4, 0.3) * g, 25)
+            k.lab(785, 118, 'STRANDS: A DRAWING, NOT A COUNT', k.LGRY, k.to('both', 0.6, 1.0) * g, 20)
+        # hard to prove: a tangle, pulled straight into one line
+        if away > 0:
+            pull = float(ease((tau - T['hard'] - 0.45) / (T['prove'] - T['hard'] + 0.25))); f = np.linspace(0, 1, 900); rs = np.random.RandomState(12); x = 90 + 830 * f; y = np.full_like(f, 440.0); tx = np.zeros_like(f); ty = np.zeros_like(f); z = np.zeros_like(f)
+            for h in range(3, 17): a, b, c = rs.normal(0, 1, 3) / h ** 0.55; w_ = 2 * np.pi * h * f; ph = rs.rand(3) * 6.28; v = 0.25 * t * (1 if h % 2 else -1); tx += a * np.sin(w_ + ph[0] + v); ty += b * np.sin(w_ + ph[1] - v); z += c * np.sin(w_ + ph[2])
+            env = np.clip(np.minimum(f, 1 - f) / 0.12, 0, 1); q1 = (1 - pull); X = mix(x, 505 + tx * 118, q1 * env); Y_ = y + ty * 118 * env * q1; br = (0.75 + 0.35 * np.clip(z, -1.5, 1.5) * q1); ap = away * (1 - k.w('prove', 0.4))
+            if ap > 0.01:
+                p = np.c_[X, Y_].astype('float32'); d = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; m = int(d[-1] / 0.9); e = (np.arange(m) + 0.5) / m * d[-1]; k.dots(np.interp(e, d, p[:, 0]), np.interp(e, d, p[:, 1]), k.ICE, np.interp(e, d, br) * ap * 3.6, 1.7); k.glow(505, 440, k.ICE, 0.16 * ap * q1 + 0.03, 210, 150)
+            done = k.to('prove', 0.35, 0.1)
+            if done > 0: k.rod((90, 440), (920, 440), 11, k.ICE, 1.25 + 1.0 * k.ping('prove', 0.2, 0.8), al=done, shine=((0.17 * t) % 1.3 - 0.15, 0.07, 0.6)); k.lab(505 + 145 * k.to('every', 0.8), 372 - 246 * k.to('every', 0.8), 'I(A;BC) ≥ I(A;B)', k.LICE, k.to('prove', 0.5, 0.4), 40)
+            # the other general rules, all growing out of it
+            for j in range(26):
+                up = 1 if j % 2 else -1; f0 = (j + 0.5) / 26; st = T['every'] + 0.2 + (T['it2'] - T['every'] - 0.6) * ((j * 7) % 26) / 26; gq = float(ease((tau - st) / 1.0))
+                if gq <= 0: continue
+                xa = 120 + 770 * f0; ln = (140 + 120 * ((j * 5) % 7) / 6) * (1.0 if up > 0 else 0.80); xb = xa + (f0 - 0.5) * 210 + 16 * math.sin(j * 2.1); m = np.linspace(0, 1, 40); xs = xa + (xb - xa) * m ** 1.6 + 5 * np.sin(0.8 * t + j + 3 * m) * m; ys = 440 + up * (12 + ln * (m - 0.12 * np.sin(np.pi * m))); k.line(np.c_[xs, ys], k.ICE * 0.8 + k.TEA * 0.2, 0.62, 1.25, upto=gq); e_ = int(gq * 39); k.dots([xs[e_]], [ys[e_]], k.ICE, 210, 3.6); k.glow(xs[e_], ys[e_], k.ICE, 0.10, 16)
+            k.lab(505, 806, 'EVERY OTHER GENERAL RULE ANYONE KNEW', k.LICE, k.to('followed', 0.5), 25)
+        k.motes(20, 130, 980, 850, k.ICE * 0.7, 0.5); return k.end()
+
+    def k_tethered(s, cfg, u, tau, t):
+        """The hunt for more laws. For ordinary information rods rise and float free, one (1998) and then without end. For quantum information a rod rises and is caught by its strings: three, one for each condition. Behind it a whole field of them, every one tied down, and one empty outline out of reach."""
+        k = s._E27(s, cfg, u, tau, t, (880, 50, 1920, 880)); k.ef = 230; T = k.cue; mix = k.mix; CX = 1440; far = k.to('inf2', 1.6, 1.0); gone = 1 - k.w('inf2', 0.9, -0.5); k.cam(0.12 * math.sin(0.15 * t), mix(2.2, 5.6, far), mix(0.0, -3.6, far), CX, mix(440, 262, far), 900)
+        qn = k.to('quantum', 1.2, 0.5); gr = np.array([0.35, 0.55, 0.8]); hz = k.cm[4]; k.glow(CX, hz + 6, gr, 0.05, 420, 22); k.glow(CX, 800, gr, 0.07, 520, 70)
+        for zz in (4, 5, 6.5, 9, 13, 20, 34): a, b = k.px([(-9, 0, zz), (9, 0, zz)])[0]; k.line([a, b], gr, 0.10 * min(1, 9 / zz), 1.0, taper=0.2)
+        # the hunt: three lamps searching the dark plain, until one of them finds something
+        hu = k.to('ordinary', 0.6, 0.3) * (1 - k.w('one', 0.8, 0.0))
+        for j in range(3):
+            if hu <= 0: break
+            zz = 6.0 + 2.2 * j + 0.9 * math.sin(0.9 * tau + 2 * j); xx = (2.3 - 0.25 * j) * math.sin(0.75 * tau + 2.1 * j) * (1 - (0.85 * k.to('one', 1.4) if j == 0 else 0)) - 0.6 * k.to('one', 1.4) * (j == 0); p_, q_ = k.px([(xx, 0, zz), (xx, 0.42, zz)]); k.glow(p_[0, 0], p_[0, 1], k.WHT * 0.5 + k.ICE * 0.5, 0.17 * hu, 0.75 * q_[0], 0.20 * q_[0]); k.orb(p_[1, 0], p_[1, 1], 0.10 * q_[0], k.WHT * 0.6 + k.s.WARM * 0.4, 1.4, hu, ph=j)
+        # ordinary information: free rods, then no end of them
+        if gone > 0.01:
+            sc = mix(1.0, 0.40, qn); ox, oy = mix(1420, 1590, qn), mix(560, 262, qn); al = gone * mix(1.0, 0.62, qn); many = float(np.clip((tau - T['inf'] + 0.1) / (T['many'] - T['inf'] + 0.5), 0, 1)) * 34
+            for j in range(33, -1, -1):
+                on = k.sp((tau - T['one'] - 0.2) / 1.7) if j == 0 else float(np.clip(many - j + 1, 0, 1)); f = 0.90 ** j; dx = 270 * (1 - f) * sc
+                if on <= 0: continue
+                y = oy + ((-430 * (1 - f) ** 0.85) + (1 - on) * (250 if j == 0 else 14) + 5 * math.sin(0.9 * t + j)) * sc; hw = 285 * f * sc; k.rod((ox - hw + dx, y), (ox + hw + dx, y), max(1.6, 11 * f * sc), k.TEA, (1.15 if j == 0 else 0.95) * (0.4 + 0.6 * f), al=al * min(1, on * 2), halo=1.0 if j < 6 else 0.4 if j < 14 else 0)
+            k.lab(ox, oy + 30, '1998', k.LTEA, k.to('y98', 0.5) * (1 - k.w('quantum', 0.5, -0.2)), 40); k.lab(1640, 290, 'ORDINARY INFORMATION', k.LTEA, k.to('quantum', 0.8, 1.6) * gone, 25); k.lab(CX, 800, 'ORDINARY INFORMATION', k.LTEA, k.to('ordinary', 0.6, 0.4) * (1 - k.w('quantum', 0.5, -0.2)), 25)
+        # quantum: the rod of 2004 rises, and its three strings stop it
+        def tied(x, z, hw, y, al, strings, lit, pull=0.0, main=False, seed=0.0):
+            bob = 0.035 * math.sin(0.9 * t + seed) + pull; a, b = k.px([(x - hw, y + bob, z), (x + hw, y + bob, z)])[0]; sc = k.px([(x, 0, z)])[1][0] / 150.0
+            for j, fx in enumerate(strings):
+                w_ = lit[j] if isinstance(lit, list) else lit; pt = a + (b - a) * (fx + 1) / 2; pg = k.px([(x + fx * hw * 1.12, 0, z - 0.25)])[0][0]; m = np.linspace(0, 1, 40); sag = (0.0 if pull >= 0 else 1) + 0.6; xs = pt[0] + (pg[0] - pt[0]) * m + sag * 3 * sc * np.sin(np.pi * m) * math.sin(1.3 * t + j + seed); ys = pt[1] + 7 * sc + (pg[1] - pt[1] - 7 * sc) * m
+                k.line(np.c_[xs, ys], k.COR * 0.75 + 0.25, (0.65 + 1.1 * w_) * al, max(0.9, 1.7 * sc)); r_ = 9 * sc
+                if r_ > 1.2: k.line([(pg[0], pg[1] - 2.2 * r_), (pg[0], pg[1] + 0.6 * r_)], k.WHT, (0.7 + 1.2 * w_) * al, max(1.0, 0.42 * r_)); k.glow(pg[0], pg[1], k.COR, (0.10 + 0.5 * w_) * al, 26 * sc + 8, 9 * sc + 5)
+            k.rod(a, b, max(1.5, 11 * sc), k.COR, (1.1 if main else 0.85) * mix(1, 0.75, float(np.clip(z / 30, 0, 1))), al=al, halo=1.0 if main and z < 12 else 0.25 if z < 24 else 0); return a, b
+        strain = 0.10 * k.to('law', 0.7, 0.4) * (0.7 + 0.3 * math.sin(5 * t)) + 0.05 * k.w('stayed', 0.6)
+        if far > 0:
+            rs = np.random.RandomState(9); R = [(z, rs) for z in (10.6, 15.6, 23.5, 37.0, 62.0)]
+            for q, (z, _) in list(enumerate(R))[::-1]:
+                nx = (2, 3, 4, 6, 8)[q]; wd = (1.15, 1.2, 1.3, 1.45, 1.9)[q]
+                for i in range(nx): x = (i - (nx - 1) / 2) * (4.1, 3.9, 4.0, 4.4, 5.6)[q] + 0.25 * math.sin(3 * q + i); on = float(ease((tau - T['inf2'] - 0.25 - 0.34 * q - 0.07 * i) / 0.9)); on > 0 and tied(x, z, wd, 1.9 * k.sp(on), min(1, 1.6 * on) * (0.22 + 0.75 * math.exp(-z / 24)), ((-0.8, 0.8), (0.0,), (-0.85, 0.1, 0.8), (-0.55,), (-0.3, 0.75))[(2 * q + 3 * i) % 5], 0.9 * k.ping('every', 0.2, 1.3) + 0.55 * k.to('condl', 0.5), strain, seed=q * 1.3 + i * 2.1)
+        rise = k.sp((tau - T['found'] - 0.1) / (T['strings'] - T['found'] + 0.15)); al = k.to('found', 0.4, 0.4); jerk = 0.12 * math.exp(-max(0, tau - T['strings'] - 0.1) * 3) * math.sin(max(0, tau - T['strings'] - 0.1) * 17) if tau > T['strings'] + 0.1 else 0
+        if al > 0: lit = [k.to(T['three'] + 0.15 + 0.5 * j, 0.3) for j in range(3)]; a, b = tied(0, 6.0, 1.75, 2.05 * rise, al, (-0.85, 0.0, 0.85), lit, jerk + strain, True); m_ = (a + b) / 2; k.lab(mix(m_[0], a[0] - 62, far), m_[1] - mix(66, 22, far), '2004', k.LCOR, k.to('y04', 0.5), 40); k.lab(CX, 802, 'THREE CONDITIONS', k.LCOR, k.to('cond', 0.5) * (1 - k.w('inf2', 0.4, -0.4)), 28); k.lab(CX, 820, 'EVERY ONE TIED DOWN BY CONDITIONS', k.LCOR, k.to('condl', 0.5), 25)
+        k.lab(1090, 392, '2011', k.LCOR, k.to('y11', 0.5), 34)
+        # the law nobody could reach: an empty outline
+        gh = k.to('law', 0.7, 0.4)
+        if gh > 0:
+            y = 176 - 14 * k.w('stayed', 1.2) + 4 * math.sin(0.8 * t); x0, x1, r = 1170, 1710, 13; th = np.linspace(-np.pi / 2, np.pi / 2, 14); P = np.r_[[(x0, y - r)], [(x1, y - r)], np.c_[x1 + r * np.cos(th), y + r * np.sin(th)], [(x1, y + r)], [(x0, y + r)], np.c_[x0 - r * np.cos(th), y - r * np.sin(th)]]; k.line(P, k.WHT, 0.95 * gh, 1.5, dash=11); k.seg8((x0, y), (x1, y), k.WHT, 0.06 * gh, 40); k.lab(CX, y + 28, 'A LAW FOR EVERY STATE', k.WHT, gh, 28)
+        k.motes(980, 60, 1910, 850, k.ICE * 0.6, 0.5); return k.end()
+
+    def k_fivetwentyeight(s, cfg, u, tau, t):
+        """Two finds, a week apart. Left: three lights bring one page; five systems light up (and more behind them: 'from five up'); a gold law is written through the five. Right: 222 notes arrive, number 220 steps out, and its violet law is threaded through 28 systems. The proof written for a computer stays with an unlit cursor."""
+        k = s._E27(s, cfg, u, tau, t, (0, 60, 1920, 880)); T = k.cue; mix = k.mix; wk = k.to('week', 1.4, 0.3)
+        # ---- the physicists: large at first, then small at the left
+        def L(x, y): return np.array([mix(x, 96 + (x - 150) * 0.475, wk), mix(y, 660 + (y - 640) * 0.60, wk)])
+        z = mix(1.0, 0.52, wk); a5 = 1.0
+        nm = [('berta', 'BERTA', 1290), ('fan', 'FANIZZA', 1470), ('fra', 'FRASER', 1650)]; pg = k.sp((tau - T['post'] + 0.2) / 1.0); down_ = k.to('five', 0.9, 0.1); off = 1 - k.w('laws', 0.8, 0.6)
+        if off > 0.01:
+            for j, (c, n_, x) in enumerate(nm):
+                q = float(np.clip((tau - T['three'] + 0.3 - 0.16 * j) / 0.6, 0, 1)); k.orb(x, 380 - 70 * (1 - k.sp(q)), 37, k.GOLD, 0.9 + 0.7 * k.ping(c), q * off, ph=j); k.lab(x, 436, n_, k.LGOLD, k.to(c, 0.3, 0.1) * off * (1 - k.w('five', 0.5, -0.2)), 25)
+        # the outline nobody could reach, from the last picture: this December it fills, a third with each name
+        em = float(ease((tau - 0.25) / 0.8)) * (1 - k.w('five', 0.7, -0.5))
+        if em > 0:
+            y = 792 + 3 * math.sin(0.8 * t); x0, x1, rr = 1235, 1705, 13; th = np.linspace(-np.pi / 2, np.pi / 2, 14); PP = np.r_[[(x0, y - rr)], [(x1, y - rr)], np.c_[x1 + rr * np.cos(th), y + rr * np.sin(th)], [(x1, y + rr)], [(x0, y + rr)], np.c_[x0 - rr * np.cos(th), y - rr * np.sin(th)]]; fl = (0.04 + 0.96 * (k.to('berta', 0.5, 0.35) + k.to('fan', 0.5, 0.35) + k.to('fra', 0.5, 0.35)) / 3) * k.to('dec', 0.6, 0.3); k.line(PP, k.WHT, 0.95 * em, 1.5, dash=11); fl > 0.01 and k.rod((x0, y), (x1, y), 9, k.GOLD, 0.9 + 0.8 * k.ping('post', 0.2, 0.7), f1=fl, al=em, glass=0.1); k.glow(1470, y, k.WHT, 0.05 * em, 300, 40)
+        if pg > 0:                                              # one page comes from the three, and goes down to the five
+            q = float(np.clip((tau - T['post'] + 0.2) / 0.5, 0, 1)); x, y = 1470, mix(606, 646, down_); w_, h_ = 184 * pg, 240 * pg; k.put(k.sheet('ph', 240, 312, 14, seed=3, tint=(0.24, 0.17, 0.07), inkc=(1.0, 0.82, 0.5)), [(x - w_ / 2, y - h_ / 2), (x + w_ / 2, y - h_ / 2), (x + w_ / 2, y + h_ / 2), (x - w_ / 2, y + h_ / 2)], 1.0 + 0.8 * k.ping('post', 0.1, 0.5), q * (1 - down_)); k.glow(x, y, k.GOLD, 0.12 * q * (1 - down_), 110, 120)
+        X5 = [230 + 195 * i for i in range(5)]; lawp = float(ease((tau - T['write'] + 0.1) / (T['down'] - T['write'] + 0.75))); ys = [640, 612, 648, 618, 642]
+        for i in range(9):                                     # five, and then "up": six, seven ... smaller and fainter
+            st = T['five'] - 0.35 + (0.13 * i if i < 5 else 0.80 + 0.14 * (i - 5)); q = k.sp((tau - st) / 0.6); e = float(np.clip((tau - st) / 0.35, 0, 1))
+            if e <= 0: continue
+            if i < 5: x, y = L(X5[i], ys[i] + 5 * math.sin(0.8 * t + i)); k.orb(x, y, 62 * z * q, k.GOLD, 0.62, e, ph=i * 1.3)
+            else: f = 0.80 ** (i - 4); x = 1010 + 195 * (1 - 0.8 ** (i - 4)) / 0.2 * 0.82; k.orb(x, 640 - 6 * (i - 4), 62 * f * q, k.ICE, 0.5, e * 0.62 * f * (1 - wk) * (1 - 0.6 * k.w('write', 0.6)), ph=i * 1.3)
+        k.lab(*(L(620, 712) + [0, 0]), 'FIVE SYSTEMS', k.LGOLD, k.to('up', 0.4) * wk, 25); k.lab(620, 516, 'FROM FIVE SYSTEMS UP', k.LGOLD, k.to('up', 0.4) * (1 - k.w('write', 0.5, -0.3)), 25)
+        # the old law beneath, and laws it does not contain above it
+        o = k.to('laws', 0.7, 0.4); old_a, old_b = L(150, 800), L(1770 if wk == 0 else mix(1770, 1090, wk), 800); k.rod(old_a, old_b, 9 * mix(1, 0.7, wk), k.ICE, 1.0 + 0.7 * k.ping('old', 0.2, 0.8), al=o); k.lab(1660, 744, 'THE OLD LAW', k.LICE, k.to('old', 0.5) * (1 - wk), 25)
+        ms = k.to('laws', 0.8, 0.8) * (1 - k.w('write', 0.7, -0.2))
+        for j in range(5):                                      # "laws the old one misses": several, faint
+            y = 774 - 14 * j; ms > 0 and k.line([(230 + 40 * j, y), (1420 - 40 * j, y)], k.GOLD, 1.0 * ms * float(np.clip((tau - T['laws'] - 0.15 * j) / 0.4, 0, 1)), 1.5, taper=0.1)
+        if lawp > 0:                                            # one of them is written down, right through the five
+            P5 = np.array([L(150, 660)] + [L(X5[i], ys[i] + 5 * math.sin(0.8 * t + i)) for i in range(5)] + [L(1090, 625)]); m = np.linspace(0, 6, 220); from_ = np.arange(7); xs = np.interp(m, from_, P5[:, 0]); ys_ = np.interp(m, from_, P5[:, 1]) - 30 * z * np.sin(np.pi * m); pts = np.c_[xs, ys_]; k.line(pts, k.GOLD, 2.2, 3.4 * mix(1, 0.75, wk), upto=lawp); k.line(pts, k.WHT, 1.4, 1.3, upto=lawp, run=((0.16 * t) % 1.2 - 0.1, 0.04, 1.5)); e_ = pts[int(lawp * 219)]; pen = 1 - k.w('down', 0.5, 0.8); k.glow(e_[0], e_[1], k.GOLD, 0.7 * pen, 24); k.dots([e_[0]], [e_[1]], k.WHT, 900 * pen, 5.0); k.seg8(P5[0], P5[-1], k.GOLD, 0.06 * lawp, 60)
+        # about a week goes by: seven small lights, one after another
+        we = 1 - k.w('batch', 0.8, 0.2)
+        for j in range(7):
+            q = float(np.clip((tau - T['week'] + 0.35 - 0.17 * j) / 0.3, 0, 1)); q * we > 0 and (k.dots([1000 + 120 * j], [560], k.WHT, 330 * q * we, 5.5), k.glow(1000 + 120 * j, 560, k.WHT, 0.22 * q * we, 24))
+        k.lab(1360, 596, 'ABOUT A WEEK', k.WHT, k.to('week', 0.4, 0.4) * we, 25)
+        # ---- the AI: 222 notes, all of them drawn, six rows of 37
+        n = 222; i = np.arange(n); cx, cy = i % 37, i // 37; gx, gy = 900 + 25.6 * cx, 330 + 80.0 * cy; t0, t1 = T['batch'] - 0.2, T['twe']; st = t0 + (t1 - t0 - 0.55) * i / n; q = np.clip((tau - st) / 0.55, 0, 1); hold = 1 - k.w('t28', 0.8, -1.2); pick = k.to('num', 0.7, 0.2); ME = 219
+        if tau > t0 and hold > 0.004:
+            tex = k.sheet('nt', 24, 64, 8, seed=8, tint=(0.13, 0.11, 0.24), inkc=(0.66, 0.62, 1.0)); mdim = mix(1.0, 0.30, pick) * hold
+            for j in np.nonzero(q > 0)[0]:
+                if j == ME and pick > 0: continue
+                e = k.sp(q[j]); x = gx[j] + 260 * (1 - e) + 0; y = gy[j] - 190 * (1 - e) + 1.5 * math.sin(1.1 * t + 0.5 * cx[j] + cy[j]); fl = math.exp(-max(0, tau - st[j] - 0.45) / 0.3) * (q[j] > 0.8); k.put(tex, [(x - 10, y - 32), (x + 10, y - 32), (x + 10, y + 32), (x - 10, y + 32)], (1.25 + 1.2 * fl) * mdim, min(1, 2 * q[j]) * hold)
+            k.glow(1370, 530, k.VIO, 0.05 * float(q.mean()) * hold, 380, 200); k.lab(1370, 822, '222 NOTES', k.LVIO, k.to('twe', 0.4) * (1 - pick), 30)
+        # number 220 steps out of its place, grows, and opens
+        opn = k.w('holds', 0.6, 0.55); cardA = pick * (1 - opn)
+        if pick > 0 and cardA > 0.004:
+            e = pick * pick * (3 - 2 * pick); x, y = mix(gx[ME], 1370, e), mix(gy[ME], 545, e) - 60 * math.sin(np.pi * e); h_ = mix(64, 400, e); w_ = mix(20, 280, e); k.put(k.sheet('n220', 280, 400, 13, seed=31, tint=(0.17, 0.13, 0.34), inkc=(0.55, 0.50, 0.95), cover=0.92), [(x - w_ / 2, y - h_ / 2), (x + w_ / 2, y - h_ / 2), (x + w_ / 2, y + h_ / 2), (x - w_ / 2, y + h_ / 2)], 0.8 + 0.5 * opn, cardA); k.glow(x, y, k.VIO, 0.20 * e * cardA, 200, 230); tn = k.to('num', 0.6, 0.75) * cardA; k.C[max(0, int(y - 80)):int(y + 80), int(x - 136):int(x + 136)] *= 1 - 0.75 * tn; k.ink('220', x, y, 130, k.WHT, 2.4 * tn)
+        # what it holds: another law, which the thread then takes up
+        rl = k.w('holds', 0.6, 0.7) * (1 - k.w('t28', 0.7, 0.0))
+        if rl > 0: hw = 60 + 340 * k.sp((tau - T['holds'] - 0.7) / 0.9); k.rod((1370 - hw, 545), (1370 + hw, 545), 13, k.VIO, 1.5, al=rl, shine=((0.5 * tau) % 1.3 - 0.15, 0.08, 0.8)); k.lab(1370, 584, 'ANOTHER SUCH LAW', k.LVIO, k.w('holds', 0.4, 1.1) * rl, 28)
+        # 28 systems on one violet thread, 4 rows of 7; later they move up to make room for the proof
+        up = k.to('proof', 1.0, 0.4); m28 = float(ease((tau - T['t28'] + 0.2) / (T['sys'] - T['t28'] + 0.2))) * 28; th = k.to('t28', 0.6, -0.1); idx = np.arange(28); r_, c_ = idx // 7, idx % 7; c_ = np.where(r_ % 2, 6 - c_, c_); px_ = 948 + 141 * c_; py_ = mix(345, 322, up) + mix(138, 76, up) * r_; rad = mix(43, 27, up)
+        if th > 0:
+            px_ = px_ + 3 * np.sin(0.8 * t + idx); py_ = py_ + 3 * np.cos(0.7 * t + 1.3 * idx); P = np.c_[px_, py_]; prog = float(np.clip(m28 / 28, 0, 1))
+            k.line(P, k.VIO, 2.0 * th, 3.2, upto=prog); k.line(P, k.WHT, 1.1 * th, 1.2, upto=prog, run=((0.10 * t) % 1.15 - 0.07, 0.02, 2.0)); k.glow(1370, float(py_.mean()), k.VIO, 0.07 * th, 420, 170)
+            for j in range(28):
+                e = float(np.clip(m28 - j, 0, 1)); e > 0 and k.orb(px_[j], py_[j], rad * k.sp(e), k.VIO * 0.7 + k.ICE * 0.3, 0.8 + 0.8 * math.exp(-max(0, m28 - j - 1) / 2.5), e, ph=0.9 * j)
+            k.lab(1370, 812, '28 SYSTEMS', k.LVIO, k.to('sys', 0.4) * (1 - k.w('proof', 0.4, -0.3)), 28)
+        # the proof written for a computer: ruled lines, each with an empty place for a tick; a cursor that is never set going
+        if up > 0:
+            no = k.w('not_', 0.7); x0, y0, x1, y1 = 948, 646, 1794, 822; k.put(k.sheet('code', 480, 100, 1, seed=1, tint=(0.05, 0.07, 0.10), inkc=(0, 0, 0), cover=0.75), [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 1.0, up); rs = np.random.RandomState(4)
+            for r in range(5):
+                y = y0 + 26 + 31 * r; x = x0 + 74 + 26 * (0, 1, 2, 2, 1)[r]; wr = float(np.clip((tau - T['proof'] - 0.1 - 0.22 * r) / 0.5, 0, 1)); th_ = np.linspace(0, 2 * np.pi, 24); k.line(np.c_[x0 + 34 + 8 * np.cos(th_), y + 8 * np.sin(th_)], k.ICE, 0.75 * wr * up, 1.2); end = x + wr * 640
+                while x < x0 + 590 - 70 * (r % 3):
+                    l = rs.uniform(24, 92); xe = min(x + l, end); xe > x + 3 and k.rod((x, y), (xe, y), 3.0, k.VIO * 0.6 + k.ICE * 0.4, 0.30 * mix(1, 0.55, no), halo=0, al=up, caps=False); x += l + 14
+            cur = k.to('comp', 0.4) * up; bl = 0.55 + 0.45 * math.cos(2 * np.pi * 1.1 * t) if no < 0.5 else 0.18; k.line([(x0 + 14, y0 + 16), (x0 + 14, y0 + 37)], k.WHT, 1.8 * cur * bl, 2.0)
+            k.lab(1370, 608, 'WRITTEN FOR A COMPUTER TO CHECK', k.LICE, k.to('check', 0.5), 25); k.lab(1668, 720, 'NOT RUN HERE', k.LCOR, k.to('not_', 0.4, 0.5), 25)
+        k.motes(0, 300, 1920, 850, k.ICE * 0.6, 0.5); return k.end()
+
+    def k_nocopy(s, cfg, u, tau, t):
+        """A plain tile copies itself; a quantum state sent at the same trick breaks up on a wall. The gold path goes round one side of the wall and closes the state inside a larger one, where nothing is left uncertain. The violet path sets the state beside its mirror image and joins a spare half of each, 24 times; what they lack as copies runs down into a penalty."""
+        k = s._E27(s, cfg, u, tau, t, (0, 60, 1000, 880)); T = k.cue; mix = k.mix; rs = np.random.RandomState(6); 
+        p1 = 1 - k.w('quantum', 0.6, -0.4); p2 = k.to('quantum', 0.7, 0.1); p3 = k.to('ai', 0.9, 0.2); _ = 0
+        # the plain copy
+        if p1 > 0.004:
+            def tile(x, y, a, g):
+                h = 104; k.put(k.sheet('tl', 208, 208, 1, seed=2, tint=(0.05, 0.22, 0.19), inkc=(0, 0, 0), cover=0.85), [(x - h, y - h), (x + h, y - h), (x + h, y + h), (x - h, y + h)], g, a); bits = np.random.RandomState(3).rand(5, 5) < 0.5
+                for j in range(25): xx, yy = x - 72 + 36 * (j % 5), y - 72 + 36 * (j // 5); k.dots([xx], [yy], k.TEA, (900 if bits[j // 5, j % 5] else 60) * a * g, 7.0)
+                k.glow(x, y, k.TEA, 0.14 * a * g, 130)
+            e = k.sp((tau - T['make']) / 0.75); a = k.to('classical', 0.6, 0.2) * p1; e > 0 and tile(mix(270, 730, e), 440, a, 1.0 + 0.8 * k.ping('copy', 0.2, 0.5)); tile(270, 440, a, 1.0 + 0.5 * k.ping('make'))
+            k.lab(270, 578, 'ORIGINAL', k.LTEA, k.to('one', 0.5) * p1, 25); k.lab(730, 578, 'COPY', k.LTEA, k.to('copy', 0.3) * p1, 25)
+        # the wall: a slab of cold glass on a dark floor, seen from above; it stands from the first word to the last
+        sml = k.to('ai', 1.4, 1.0); wsc = mix(1.0, 0.80, sml); k.cam(0, 6.0, -3.0, 510, 40, 800); sh = lambda P: (np.asarray(P, 'float32') - [500, 470]) * wsc + [500, mix(470, 445, sml)]; fl3 = lambda P: sh(k.px(np.array([(x, 0, z) for x, z in P], 'float32'))[0])
+        def wall(a, hit=0.0):
+            if a < 0.004: return
+            E0, E1, H_ = np.array([-0.95, 4.2]), np.array([0.95, 9.0]), 2.15; nr = np.array([0.36, -0.14]); q3 = lambda e, h, o=0.0: (e[0] + nr[0] * o, h, e[1] + nr[1] * o); pj = lambda L: sh(k.px(L)[0]); F = pj([q3(E0, H_, 1), q3(E1, H_, 1), q3(E1, 0, 1), q3(E0, 0, 1)]); Tp = pj([q3(E0, H_), q3(E1, H_), q3(E1, H_, 1), q3(E0, H_, 1)]); En = pj([q3(E0, H_), q3(E0, H_, 1), q3(E0, 0, 1), q3(E0, 0)]); g = k.sheet('wl', 480, 300, 1, seed=2, tint=(0.16, 0.24, 0.33), inkc=(0, 0, 0), cover=0.62); k.put(g, F, 0.75 + hit, a); k.put(g, En, 1.0 + 1.6 * hit, a); k.put(g, Tp, 1.7, a)
+            for q in (F, Tp, En): k.line(np.r_[q, q[:1]], k.ICE, 0.45 * a, 1.2)
+            ft = fl3([E0, E1]); k.seg8(ft[0], ft[1], k.ICE, 0.10 * a, 26); k.seg8((F[0] + F[3]) / 2, (F[1] + F[2]) / 2, k.ICE, (0.04 + 0.30 * hit) * a, 70)
+        def smooth(P, m=240):
+            f = np.linspace(0, len(P) - 1, m); q = np.stack([np.interp(f, np.arange(len(P)), P[:, c]) for c in (0, 1)], 1); o = np.stack([cv2.GaussianBlur(np.pad(q[:, c], 60, mode='reflect', reflect_type='odd')[None].astype('float32'), (0, 0), 15)[0, 60:-60] for c in (0, 1)], 1); o[0], o[-1] = P[0], P[-1]; return o
+        gone1 = k.w('classical', 0.7, -0.3) * (1 - p2); wa = k.to('why', 0.5) * (1 - 0.82 * gone1) if tau < T['quantum'] + 0.8 else 1.0
+        fine = smooth(fl3([(-3.3, 6.5), (-2.75, 4.5), (-1.7, 3.55), (-0.5, 3.45), (1.1, 3.95), (2.5, 5.0), (2.75, 6.2)])); vine = smooth(np.array([(262., 505.), (285, 420), (350, 335), (450, 292), (570, 288), (660, 325), (712, 410), (732, 505)])); bump = k.ping('cannot', 0.1, 0.55); go = float(ease((tau - T['go'] + 0.1) / (T['purd'] - T['go'] + 0.1))); home = np.array([228., 420.]); RS = 78
+        sph = 1 - p3; al = p2 * (1 - p3)
+        # the copy that did not work: it slides out, meets the wall, and goes to dust
+        k.line(fine, k.GOLD, mix(1.4, 0.55, max(p3, k.w('larger', 0.8))) * (go > 0), 2.4, upto=go, run=((0.4 * t) % 1.2 - 0.1, 0.04, 1.5))
+        vg = float(ease((tau - T['beside'] + 0.2) / (T['image'] - T['beside'] + 0.1))) if p3 > 0 else 0.0; vg > 0 and k.line(vine, k.VIO, 1.6, 2.4, upto=vg, run=((0.4 * t + 0.5) % 1.2 - 0.1, 0.04, 1.5))
+        wall(wa, hit=0.55 * bump)
+        if p2 > 0 and sph > 0.004:
+            tr = float(np.clip((tau - T['quantum'] - 0.3) / (T['cannot'] - T['quantum'] - 0.25), 0, 1)); sx_ = 415 - RS
+            if tr > 0 and tau < T['cannot'] + 0.05: k.orb(mix(home[0], sx_, tr ** 1.5), home[1], RS, k.VIO * 0.3 + k.ICE * 0.7, 0.6, 0.55 * al * min(1, tr * 2), ph=2.0, blur=0.5)
+            q = tau - T['cannot'] - 0.05
+            if 0 <= q < 2.2: r = s.rnd[:5200]; an = r[:, 0] * 6.283; rd = RS * np.sqrt(r[:, 1]); vx = -30 - 190 * r[:, 2]; vy = (r[:, 3] - 0.5) * 420; f = 1 - math.exp(-q * 1.8); xx = np.minimum(sx_ + rd * np.cos(an) + vx * f * (0.4 + r[:, 4]), 418); yy = home[1] + rd * np.sin(an) + vy * f + 130 * q * q * r[:, 4]; k.dots(xx, yy, k.ICE * 0.8 + k.VIO * 0.2, 3.2 * al * max(0, 1 - q / 2.2) ** 1.5, 0.95)
+            # round the near end of the wall, and into the larger system
+            fp_ = fine[int(np.clip(go, 0, 1) * 239)]; big = k.sp((tau - T['larger'] + 0.2) / 1.0); calm = float(ease((tau - T['nothing'] + 0.1) / (T['unc'] - T['nothing']))); blur = 0.75 * (1 - calm); lift = mix(home[1] - fine[0][1], -118, go); pos = np.array([mix(home[0], fp_[0], min(1, go * 6)), fp_[1] + lift]); cxy = np.array([758., 398.])
+            k.glow(fp_[0], fp_[1], k.ICE, 0.12 * al, 70, 12)
+            if big > 0: R_ = 186 * big; a_ = sph * min(1, big * 1.4); k.glow(cxy[0], cxy[1], k.GOLD, 0.16 * a_, 190); w_ = 0.5 * T['nothing'] + 0.5 * min(tau - T['nothing'], 0) + 2.4 + 0.25 * calm; part = 68 * np.array([math.cos(w_), math.sin(w_)]); pos = mix(pos, cxy - part, min(1, big)); k.orb(cxy[0] + part[0], cxy[1] + part[1], 60 * big, k.GOLD, 0.7, a_, ph=4.0, blur=blur, still=calm); k.orb(pos[0], pos[1], mix(RS, 60, min(1, big)), k.VIO * 0.3 + k.ICE * 0.7, 0.75, sph, ph=0.0, blur=blur, still=calm); k.orb(cxy[0], cxy[1], R_, k.GOLD, 0.10 + 0.10 * calm, a_ * 0.9, ph=1, cover=0.0, still=calm); th = np.linspace(0, 6.2832, 200); k.line(np.c_[cxy[0] + R_ * np.cos(th), cxy[1] + R_ * np.sin(th)], k.GOLD, (0.7 + 1.0 * calm) * a_, 1.8)
+            else: k.orb(pos[0], pos[1], RS, k.VIO * 0.3 + k.ICE * 0.7, 0.75, al, ph=0.0, blur=0.75)
+            k.lab(home[0] - 10, 520, 'A QUANTUM STATE', k.LICE, k.to('quantum', 0.5, 0.7) * al * (1 - k.w('go', 0.4, -0.2)), 25); k.lab(758, 604, 'A LARGER SYSTEM', k.LGOLD, k.to('larger', 0.5, 0.6) * sph, 25); k.lab(758, 638, 'NOTHING UNCERTAIN', k.LGOLD, k.to('unc', 0.4) * sph, 25)
+        # the other way: the state, its mirror image, and between them 24 joined halves going round the far end
+        if p3 > 0:
+            law = k.to('its', 1.0, 0.7); SL, SR = np.array([170., 440.]), np.array([820., 440.]); mir = k.sp((tau - T['beside'] + 0.1) / 1.4); C4 = np.array([(-62, -78), (44, -40), (-30, 30), (56, 92)], 'float32') * 0.92; R4 = [37, 29, 43, 25]; cs, cm = k.VIO * 0.35 + k.ICE * 0.65, k.VIO * 0.85 + k.WHT * 0.15; drift = np.array([3 * math.sin(0.7 * t), 4 * math.cos(0.8 * t)])
+            # near-copies: the dashed rings are what a true copy would be; what fills them falls a little short
+            nc = k.to('near', 0.5, 0.15) * (1 - k.w('beside', 0.5, -0.35))
+            if nc > 0:
+                gp = k.sp((tau - T['near'] + 0.35) / 1.2); S0 = mix(SL, SR, gp); th = np.linspace(0, 6.2832, 70)
+                for i in range(4): p_ = S0 + C4[i]; k.line(np.c_[p_[0] + (R4[i] + 3) * np.cos(th), p_[1] + (R4[i] + 3) * np.sin(th)], k.COR, 1.1 * nc, 1.4, dash=6); k.orb(p_[0] + 5 * math.sin(2.1 * i + 1.6 * t), p_[1] + 5 * math.cos(1.7 * i + 1.3 * t), R4[i] * 0.80, cs, 0.6, 0.75 * nc, ph=i * 1.1, blur=0.35)
+                k.lab(815, 566, 'NEAR-COPY', k.LCOR, k.to('neard', 0.5, -0.0 + 0.9) * nc, 25)
+            for sd, S0, a, cl in ((1, SL, p3, cs), (-1, vine[int(np.clip(mir, 0, 1) * 239)] * [1, 1] if 0 < mir < 0.97 else SR, min(1.0, mir * 1.6), cm)):
+                if a <= 0: continue
+                if sd < 0: S0 = mix(SL, SR, float(np.clip(mir, 0, 1))) + np.array([0, -190 * math.sin(np.pi * float(np.clip(mir, 0, 1)))])
+                sxx = 1 if sd > 0 else mix(1, -1, float(np.clip(mir, 0, 1))); Q = S0 + C4 * np.array([sxx, 1]) + drift * [sd, 1]
+                for i, j in ((0, 1), (0, 2), (2, 3), (1, 3), (1, 2)): k.line([Q[i], Q[j]], cl, 0.55 * a, 1.4, run=((0.4 * t + 0.2 * i) % 1.3 - 0.15, 0.08, 2))
+                for i in range(4): k.orb(Q[i, 0], Q[i, 1], R4[i], cl, 0.75, a, ph=i * 1.1)
+            k.lab(178, 566, 'THE STATE', k.LICE, k.to('sets', 0.5, 0.4), 25); k.lab(834, 566, 'ITS MIRROR IMAGE', k.LVIO, k.to('image', 0.4), 25)
+            jn = np.array([float(np.clip((tau - T['joins'] + 0.35 - 0.055 * j) / 0.75, 0, 1)) for j in range(24)]); lack = k.to('fall', 0.8, 0.5); r0 = 19; even = lambda A_, B_: (lambda th_, d_: np.interp((np.arange(12) + 0.0) / 11 * d_[-1], d_, th_))(*(lambda th_: (th_, np.r_[0, np.cumsum(np.hypot(np.diff(A_ * np.cos(th_)), np.diff(B_ * np.sin(th_))))]))(np.linspace(np.pi * 0.90, np.pi * 0.10, 400))); a1_, a2_ = even(262, 128), even(318, 184); bx = np.r_[495 + 262 * np.cos(a1_), 495 + 318 * np.cos(a2_)]; by = np.r_[372 - 128 * np.sin(a1_), 372 - 184 * np.sin(a2_)]
+            if jn[0] > 0:
+                yy, xx = np.mgrid[-30:31, -30:31].astype('float32'); dd = np.hypot(xx, yy); disc = np.clip(r0 - dd + 0.5, 0, 1); z_ = np.sqrt(np.clip(1 - (dd / r0) ** 2, 0, 1)); hl = np.exp(-((xx + 6) / 4.2) ** 2 - ((yy + 8) / 3.0) ** 2); shp = disc * (0.20 + 0.66 * (1 - z_) ** 1.3 + 0.38 * np.clip(yy / r0, 0, 1))
+                for j in range(24):
+                    e = jn[j]
+                    if e <= 0: continue
+                    gxx, gyy = bx[j], by[j]; ee = 1 - (1 - e) ** 3; m_ = math.exp(-max(0, tau - (T['joins'] + 0.4 + 0.055 * j)) / 0.35) if e >= 1 else 0
+                    for sd, S0, cl in ((-1, SL, cs), (1, SR, cm)):
+                        half = np.clip(0.5 + sd * xx, 0, 1); xi, yi = int(mix(S0[0], gxx, ee) + sd * 9 * (1 - e)), int(mix(S0[1], gyy, ee)); k.C[yi - 30:yi + 31, xi - 30:xi + 31] *= 1 - (0.7 * disc * half * min(1, 2 * e))[..., None]; k.C[yi - 30:yi + 31, xi - 30:xi + 31] += (shp * half * (1.1 + 1.6 * m_) * min(1, 2 * e))[..., None] * cl * 1.35 + (hl * half * disc * 0.8 * min(1, 2 * e))[..., None]
+                    e >= 1 and k.line([(int(gxx) + 0.5, gyy - r0), (int(gxx) + 0.5, gyy + r0)], k.WHT, 0.8 * m_ + 0.15, 1.0)
+                    if lack > 0: th = np.linspace(0, 6.2832, 60); k.line(np.c_[gxx + 25 * np.cos(th), gyy + 25 * np.sin(th)], k.COR, (0.75 + 0.6 * k.ping('fall', 0.2, 1.0)) * lack, 1.2, dash=5)
+            jl = k.to('spare', 0.5); k.lab(495, 126, 'HOW THEY JOIN: A DRAWING, NOT THE PROOF', k.LGRY, jl * (1 - k.w('t24', 0.4, -0.5)), 20); k.lab(495, 126, '24 SPARES', k.LVIO, k.to('sys', 0.4, -0.4), 25)
+            # the law it makes: the classical rod of 1998, and, on the word, the penalty joined on
+            if law > 0:
+                xa, xm, xb, yl = 110, 560, 880, 744; cl_ = k.to('cl', 0.8, 0.3); pn = k.to('pen', 0.4); k.rod((xa, yl), (xm, yl), 11, k.TEA, 1.2 + 0.7 * k.ping('y98', 0.3, 0.8), al=cl_, f1=max(0.02, cl_)); k.rod((xm + 26, yl), (xb, yl), 11, k.COR, 1.2 + 0.6 * k.ping('copies', 0.3, 1.0), al=pn, f1=0.14 * k.to('pen', 0.3, 0.3) + 0.86 * float(ease((tau - T['far']) / (T['copies'] - T['far'] - 0.2))))
+                k.lab((xa + xm) / 2, yl + 26, 'THE CLASSICAL LAW, 1998', k.LTEA, k.to('y98', 1.6), 25); k.lab((xm + 26 + xb) / 2, yl + 26, '+ PENALTY', k.LCOR, k.to('pen', 0.4, 0.2), 25)
+                if tau > T['far']:                               # what each of the 24 lacks runs down into the penalty
+                    m = 1800; r = s.rnd[8000:8000 + m]; j = (r[:, 0] * 24).astype(int); st = T['far'] + r[:, 1] * (T['copies'] - T['far'] - 0.6); f = np.clip((tau - st) / 1.0, 0, 1); xs = bx[j] + 25 * np.cos(r[:, 2] * 6.28); ys = by[j] + 25 * np.sin(r[:, 2] * 6.28); xe = xm + 50 + 250 * r[:, 3]; k.dots(mix(xs, xe, f ** 1.3), mix(ys, yl, f ** 2.0), k.COR, 8.0 * (f > 0) * (f < 1) * np.clip(np.sin(np.pi * f), 0, 1) ** 0.5, 1.2)
+        k.motes(20, 130, 980, 850, k.ICE * 0.7, 0.5); return k.end()
+
+    def k_roombelow(s, cfg, u, tau, t):
+        """A floor at zero, the classical law, and the empty room beneath it that the old law alone allows, down to -0.2. The scale is true. Then twenty thousand real values, one grain for one random quantum state, from the check's own run: all of them come to rest on the floor or above it."""
+        k = s._E27(s, cfg, u, tau, t, (900, 50, 1920, 880)); T = k.cue; mix = k.mix
+        if 'st' not in k.T:
+            V = np.load('/tmp/recap/eps/epic1227r.states.npy'); v = np.where((V[:, 0] < 1e-9) | (V[:, 1] < 1e-9), 0.0, V[:, 0] / np.maximum(V[:, 1], 1e-9)); k.T['st'] = v.astype('float32'); k.T['hist'] = np.histogram(v[v > 0], np.arange(0, 2.05, 0.1))[0]      # the 20,000 values on the scale where the four single entropies add up to 1; states whose true value is 0 (rounding of 1e-15, or no entropy at all) lie on the floor
+        out = k.w('doq', 2.2, 0.2); inn = k.w('notone', 1.3, 0.1); U = math.exp(mix(mix(math.log(1250), math.log(285), out), math.log(1250), inn)); Y0 = mix(mix(470, 752, out), 470, inn); xl, xr = 1046, 1836; Yv = lambda v: Y0 - U * v
+        intro = k.to('room', 1.0, 0.2); opn = k.to('two', 3.0); lo = -0.2 * opn; yb = Yv(lo); shown = k.w('shows', 0.6, -0.4); dp = mix(58, 24, out * (1 - inn))
+        # the room: a box seen from the front, its back wall a little smaller; only its front edge is on the scale
+        if shown > 0 and yb - Y0 > 3:
+            A = [(xl, Y0), (xr, Y0), (xr, yb), (xl, yb)]; ins_ = min(dp, 0.32 * (yb - Y0)); Bk = [(xl + dp * 1.5, Y0 + ins_ * 0.7), (xr - dp * 1.5, Y0 + ins_ * 0.7), (xr - dp * 1.5, yb - ins_), (xl + dp * 1.5, yb - ins_)]; wallg = k.sheet('rm', 480, 200, 1, seed=2, tint=(0.05, 0.085, 0.15), inkc=(0, 0, 0), cover=0.0); room = k.to('so2', 0.8, 0.5); qg = 0.10 * k.w('whether', 0.8) * (0.6 + 0.4 * math.sin(2.2 * t))
+            for q, g in ((Bk, 0.7), ([A[3], A[2], Bk[2], Bk[3]], 1.3), ([A[0], Bk[0], Bk[3], A[3]], 0.9), ([Bk[1], A[1], A[2], Bk[2]], 0.9)): k.put(wallg, q, g * (0.8 + 0.9 * room * 0.5 + 3 * qg), shown)
+            for i in range(4): k.line([A[i], Bk[i]], k.ICE, 0.30 * shown, 1.1); k.line([Bk[i], Bk[(i + 1) % 4]], k.ICE, 0.30 * shown, 1.1)
+            for x in (xl, xr): k.line([(x, Y0), (x, yb)], k.ICE, 0.45 * shown, 1.2)
+            k.glow((xl + xr) / 2, (Y0 + yb) / 2, k.ICE, (0.03 + 0.05 * room + qg * 0.5) * shown, 330, max(20, (yb - Y0) * 0.35)); k.rod((xl, yb), (xr, yb), 8, k.ICE, 1.0 + 0.7 * k.ping('two', 0.2, 0.8), al=shown); k.lab(988, yb - 18, '−0.2' if opn > 0.995 else '−%.2f' % abs(lo), k.LICE, shown * float(np.clip((yb - Y0 - 40) / 12, 0, 1)), 32)
+            big = 1 - out + inn; k.lab(1441, yb + 18, 'THE OLD LAW STOPS IT ONLY HERE', k.LICE, k.to('fall', 0.5, 0.5) * (1 - k.w('scale', 0.35, -0.1)), 25); k.lab(1441, (Y0 + yb) / 2 - 16, 'ALLOWED BY THE OLD LAW ALONE', k.LICE, k.to('so2', 0.6, 0.4) * float(np.clip(big, 0, 1)) * (1 - k.w('whether', 0.5, -0.2)), 28); k.lab(1441, (Y0 + yb) / 2 - 16, 'CAN ANY STATE GET IN? STILL OPEN', k.WHT, k.to('can', 0.6), 28)
+        # the floor
+        clas = k.to('yard', 0.8, 0.2); held = 0.55 + 0.45 * k.to('never', 0.6) - 0.35 * k.w('shows', 1.0) + 0.45 * k.to('doq', 1.0, 0.6); k.rod((xl, Y0), (xr, Y0), 10, k.TEA, held + 1.1 * k.ping('zero', 0.2, 0.7) + 1.0 * k.ping('zero2', 0.2, 1.0), f1=max(0.0, intro), glass=0.35, al=intro); k.lab(1000, Y0 - 20, '0', k.LTEA, intro, 34)
+        k.lab(1441, Y0 + 20, 'THE CLASSICAL LAW, 1998', k.LTEA, clas * (1 - k.w('comp', 0.5, -0.6)), 25)
+        # the two results themselves: out of reach of this check
+        nr = k.to('i', 0.8, 0.4) * (1 - k.w('so', 0.9, 0.0))
+        for j, c_ in enumerate((k.GOLD, k.VIO)): nr > 0 and k.rod((1090 + 370 * j, 330), (1420 + 370 * j, 330), 10, c_, 1.2 * (1 - 0.4 * k.w('either', 0.6)), al=nr, shine=((0.2 * t + 0.3 * j) % 1.3 - 0.15, 0.08, 0.6))
+        # the four systems it is about
+        f4 = 1 - k.w('clas', 0.8, 1.2)
+        for j in range(4):
+            q = float(np.clip((tau - T['four'] + 0.25 - 0.17 * j) / 0.5, 0, 1)); x = 1201 + 160 * j; q > 0 and f4 > 0 and (k.orb(x, 296 + 5 * math.sin(0.9 * t + j), 58 * k.sp(q), k.TEA * 0.4 + k.ICE * 0.6, 0.6, q * f4, ph=1.4 * j), k.ink('ABCD'[j], x, 300 + 5 * math.sin(0.9 * t + j), 46, k.WHT, 1.7 * q * f4))
+        # what is said about the four: their entropies, alone and in pairs, are gathered into one quantity
+        if f4 > 0:
+            gat = k.w('clas', 1.6, 0.4)
+            for n_, (i, j) in enumerate(((0, 1), (1, 2), (2, 3), (0, 2), (1, 3), (0, 3))):
+                on = k.to('foure', 0.5, 0.4 + 0.45 * n_) * f4 * (0.45 + 0.55 * (0.5 + 0.5 * math.sin(1.5 * tau - 1.05 * n_)) ** 3 * 1.6); xa, xb = 1201 + 160 * i, 1201 + 160 * j; hgt = 46 + 34 * (j - i); m = np.linspace(0, 1, 50); on > 0.01 and k.line(np.c_[xa + (xb - xa) * m, 246 - hgt * np.sin(np.pi * m)], k.ICE, 1.0 * on, 1.4, taper=0.05, run=((0.5 * t + 0.17 * n_) % 1.2 - 0.1, 0.07, 2))
+            if gat > 0: rr_ = s.rnd[12000:14600]; ff = np.clip(gat * 1.7 - 0.7 * rr_[:, 1], 0, 1); jj = (rr_[:, 0] * 4).astype(int); xx = 1201 + 160 * jj + 50 * (rr_[:, 2] - 0.5) * 2 * np.sqrt(rr_[:, 3]); yy = 296 + 50 * (rr_[:, 4] - 0.5) * 2; k.dots(mix(xx, 1441, ff ** 1.5), mix(yy, 190, ff), k.ICE, 5.0 * (ff > 0) * (1 - ff ** 6) * f4 ** 0.3, 1.2)
+        # does the old law already contain it? its cold light goes along under the floor, asking
+        ask = k.to('does', 0.7, 0.2) * (1 - k.w('clas', 0.8, 0.2))
+        if ask > 0: gx = xl + (xr - xl) * (0.5 - 0.5 * math.cos(1.5 * (tau - T['does']))); k.glow(gx, Y0 + 66, k.ICE, 0.34 * ask, 110, 24); k.line([(xl + 20, Y0 + 62), (xr - 20, Y0 + 62)], k.ICE, 0.5 * ask, 1.4, dash=8, run=((gx - xl) / (xr - xl), 0.09, 3)); k.lab(1441, Y0 + 84, 'DOES THE OLD LAW ALREADY SAY THIS?', k.LICE, ask, 25)
+        # the quantity: a pearl that sinks to the floor; on paper, the old law lets it through to the bottom
+        pa = k.to('quant', 0.6, 0.2) * (1 - k.w('doq', 0.6, -0.4)); fall = float(ease((tau - T['never'] + 0.2) / (T['zero'] - T['never'] - 0.1)))
+        if pa > 0: y = mix(190, Y0 - 32, fall ** 1.4) - 10 * abs(math.sin(max(0, tau - T['zero'] + 0.1) * 7)) * math.exp(-max(0, tau - T['zero'] + 0.1) * 3) * (fall >= 1); y = y if shown <= 0 else mix(y, yb - 30, float(np.clip(opn * 1.6, 0, 1)) if opn > 0 else 0); k.orb(1441, y, 23, k.WHT * 0.7 + k.ICE * 0.3, 1.1, pa, ph=2, cover=0.9); k.lab(1441 + 180, y - 15, 'A CERTAIN QUANTITY', k.WHT, pa * (1 - k.w('comp', 0.5, 0.0)), 25); k.line([(1441, 120), (1441, y - 28)], k.ICE, 0.30 * pa * (1 - k.w('comp', 0.5, -0.4)), 1.0, dash=7)
+        # the search for the worst case: feelers push down under the floor, three lamps go along with them
+        se = k.to('comp', 0.5, 0.3) * (1 - k.w('two', 0.8, 0.0))
+        if se > 0:
+            deep = max(0.2 * opn * U - 4, 118 * float(ease((tau - T['comp']) / 2.6)) * (1 - k.w('shows', 1.8)))
+            for j in range(64):
+                x0 = xl + 26 + (xr - xl - 52) * ((j * 0.618) % 1); ph = (0.46 * tau + j * 0.377) % 1; L_ = max(18.0 if opn <= 0 else 2.0, deep * (0.35 + 0.65 * ((j * 7) % 13) / 12)); m = np.linspace(0, 1, 26); xs = x0 + 17 * np.sin(5 * m + j + 0.9 * tau) * m; ys = Y0 + 10 + (L_ - 14) * m; e_ = min(1, ph * 1.7); fa_ = 1 - max(0, ph - 0.6) / 0.4; k.line(np.c_[xs, ys], k.WHT * 0.55 + k.COR * 0.45, 0.60 * se * fa_, 1.15, upto=e_); k.dots([np.interp(e_, m, xs)], [np.interp(e_, m, ys)], k.WHT, 150 * se * fa_, 2.8)
+            for j in range(3): xs = (xl + xr) / 2 + 330 * math.sin(1.1 * tau + 2.1 * j); ys = Y0 + max(26, deep * (0.62 + 0.24 * math.sin(1.7 * tau + 1.3 * j))); lp_ = se * (1 - k.w('fall', 0.7, 0.2)); k.glow(xs, ys, k.WHT, 0.26 * lp_, 52, 34); k.orb(xs, ys, 11, k.WHT * 0.6 + s.WARM * 0.4, 1.4, lp_, ph=j)
+            k.lab(1441, Y0 - 122, 'SEARCH FOR THE WORST CASE', k.LCOR, k.to('worst', 0.5) * se * (1 - k.to('fall', 0.6, 0.6)), 25)
+        # the scale: at the worst case found, A 0.2, B 0.2, C 0.3, D 0.3 add up to 1
+        sc = k.to('scale', 0.5, 0.3) * (1 - k.w('doq', 0.6, -0.3))
+        if sc > 0:
+            x = 1146.0; W_ = 590
+            for j, (n_, v) in enumerate((('A', 0.2), ('B', 0.2), ('C', 0.3), ('D', 0.3))): q = k.sp((tau - T['fourent'] + 0.2 - 0.32 * j) / 0.6) if tau > T['fourent'] - 0.2 + 0.32 * j else 0; q > 0 and k.rod((x + 6, 790), (x + 6 + (W_ * v - 12) * q, 790), 9, k.mix(k.ICE, k.VIO, 0.25 * j), 1.0, al=sc); k.lab(x + W_ * v / 2, 742, n_, k.WHT, min(1, q) * sc, 26); x += W_ * v
+            k.lab(1800, 774, '= 1', k.WHT, k.to('one', 0.3) * sc, 32); k.lab(1441, 812, 'THE FOUR ENTROPIES ADD UP TO 1', k.LICE, k.to('add', 0.5) * sc, 25)
+        # twenty thousand states, one grain each
+        v = k.T['st']; n = len(v); r = s.rnd[:n]; g_ = s.gau[:n]; st = T['tried'] - 0.1 + (T['ones'] - T['tried'] + 0.3) * r[:, 1]; q = np.clip((tau - st) / 0.9, 0, 1); x = xl + 14 + (xr - xl - 28) * r[:, 0]; onf = v < 0.012; y = Yv(v) - np.where(onf, 13 + 9 * r[:, 2] ** 2 * (0.5 + 0.5 * inn), 11) - 2.0 * np.sin(1.1 * t + 20 * r[:, 3]) * ~onf; yy = y - (1 - q) ** 1.6 * (140 + 520 * r[:, 4]); yy = np.maximum(yy, 70 - 30 * (y < 70)); fr_ = np.clip((yy - 62) / 40, 0, 1); star = r[:, 4] > 0.965; tw = 0.75 + 0.35 * np.sin(1.6 * t + 40 * r[:, 3]); b = (q > 0) * np.minimum(1, q * 3) * fr_ * mix(5.4, 6.2, inn) * (0.45 + 0.9 * r[:, 4] ** 2) * tw * np.where(star, 5.0, 1.0); zz = np.clip(v / 1.2, 0, 1)[:, None]; col = k.TEA * 0.35 + k.WHT * 0.65; cc = (col[None] * (1 - zz) + (k.VIO * 0.75 + k.ICE * 0.25)[None] * zz); cc = np.where(star[:, None], cc * 0.4 + 0.6, cc); ping = np.where(onf, 1 + 1.6 * k.ping('zero2', 0.3, 1.0), 1.0); k.base(np.r_[x, np.zeros(s.N - n)], np.r_[yy, np.zeros(s.N - n)], np.r_[cc, np.zeros((s.N - n, 3))], np.r_[b * ping, np.zeros(s.N - n)], np.r_[mix(0.95, 1.3, inn) * np.where(star, 1.9, 1.0), np.ones(s.N - n)])
+        if tau > T['tried'] - 0.2:                               # light where many of them gather (counted in steps of 0.1), and a short tail behind each one that is falling
+            full_ = k.to('ones', 1.6, 0.6)
+            for b_, h_ in enumerate(k.T['hist']):
+                yc = Yv(0.1 * b_ + 0.05); yc > 60 and k.glow(1441, yc, k.mix(k.TEA * 0.4 + k.ICE * 0.6, k.VIO, min(1, b_ / 9)), 0.17 * h_ / 1700 * full_, 270, max(20, 0.062 * U))
+            fa = (q > 0) & (q < 1) & (yy > 80)
+            if fa.any():
+                for d_ in np.arange(0.5, 4.6, 0.5): k.dots(x[fa], np.maximum(yy[fa] - d_ * 6.0 * (1 - q[fa]) ** 0.6, 62), cc[fa].astype('float32'), b[fa] * (0.36 - 0.07 * d_), 0.95)
+        cnt = int(round(20000 * float((q >= 0.999).mean()))) if tau > T['tried'] else 0; k.lab(1441, 78, 'ONE GRAIN = ONE RANDOM STATE', k.WHT, k.to('thou', 0.5) * (1 - k.w('whether', 0.5)), 25); k.lab(1441, Y0 + U * 0.2 + 24, 'BELOW ZERO: 0 OF 20,000', k.LTEA, k.to('zero2', 0.4) , 30)
+        return k.end()
+
+    def k_threecatches(s, cfg, u, tau, t):
+        """Three stops. A doorway neither law has gone through. All 222 notes under a reader's lamp, ten of them marked, number 220 not named. The violet law on a bench, struck with a test example, and holding. Then the first picture again: every proof still leaning on the old law."""
+        k = s._E27(s, cfg, u, tau, t, (0, 60, 1010, 880)); T = k.cue; mix = k.mix; a1 = 1 - k.w('firm', 0.6, -0.3); a2 = k.to('firm', 0.7, 0.4) * (1 - k.w('sep', 0.6, -0.2)); a3 = k.to('sep', 0.7, 0.5) * (1 - k.w('nothing', 0.4, -0.65)); a4 = k.to('nothing', 0.5, 0.25)
+        if a1 > 0.004:                                         # the doorway: tall, empty, and both laws still on this side of it
+            q = k.to('neither', 0.8, 0.2) * a1; fr = k.w('been', 0.6); X0, X1, Yt, Yb = 600, 850, 190, 760; pr = [(X0, Yb), (X0, Yt + 125)] + [((X0 + X1) / 2 - 125 * math.cos(th), Yt + 125 - 125 * math.sin(th)) for th in np.linspace(0, np.pi, 40)] + [(X1, Yb)]; k.line(pr, k.WHT, (0.9 + 0.5 * fr) * a1, 2.6, upto=k.to('neither', 1.0, 0.2)); k.line([((x - 725) * 0.86 + 725, (y - 760) * 0.94 + 760) for x, y in pr], k.ICE, 0.5 * a1, 1.3, upto=k.to('neither', 1.0, 0.4)); k.glow(725, 470, k.ICE, 0.09 * q, 90, 210); k.glow(725, 775, k.ICE, 0.16 * q, 190, 18)
+            for j, (c_, y) in enumerate(((k.GOLD, 420), (k.VIO, 560))): e = k.sp((tau - T['neither'] + 0.5 - 0.15 * j) / 1.3); xx = mix(-420, 0, e) + 12 * math.sin(0.8 * t + 2 * j) + 26 * k.ping('been', 0.3, 0.5); k.rod((130 + xx, y), (530 + xx, y), 11, c_, 1.25, al=a1, shine=((0.2 * t + 0.4 * j) % 1.3 - 0.15, 0.08, 0.6))
+            k.lab(725, 792, 'PEER REVIEW', k.WHT, k.to('review', 0.5) * a1, 28); k.lab(330, 612, 'NEITHER HAS BEEN THROUGH IT', k.LGRY, k.to('been', 0.5, 0.6) * a1, 25)
+        if a2 > 0.004:                                         # 222 notes, six rows of 37, all drawn; ten get a mark
+            n = 222; i = np.arange(n); cx, cy = i % 37, i // 37; gx, gy = 72 + 23.6 * cx, 232 + 86 * cy; ME = 219; rs = np.random.RandomState(14); pool = np.array([j for j in range(200)]); ten = np.sort(rs.choice(pool, 10, replace=False)); tex = k.sheet('nt', 24, 64, 8, seed=8, tint=(0.13, 0.11, 0.24), inkc=(0.66, 0.62, 1.0)); ctex = k.sheet('nc', 24, 64, 8, seed=8, tint=(0.36, 0.10, 0.07), inkc=(1.0, 0.62, 0.5)); sweep = (tau - T['reviewed'] + 0.2) / (T['notes'] - T['reviewed'] + 0.3); lx = mix(20, 980, float(np.clip(sweep, 0, 1))); lamp = float(np.clip(sweep * 6, 0, 1) * np.clip((1.12 - sweep) * 5, 0, 1)); math2 = (tau - T['says']) / (T['checks'] - T['says']); lx2 = mix(20, 980, float(np.clip(math2, 0, 1))); lamp2 = float(np.clip(math2 * 6, 0, 1) * np.clip((1.12 - math2) * 5, 0, 1)); me = k.to('name', 0.6, 0.5)
+            nmark = np.clip((tau - T['listed'] + 0.1 - np.arange(10) * 0.075) / 0.25, 0, 1)
+            for j in range(n):
+                hit = np.nonzero(ten == j)[0]; m = float(nmark[hit[0]]) if len(hit) else 0.0; x, y = gx[j], gy[j] - 9 * k.sp(m) * (m > 0); g = 0.75 + 1.3 * lamp * math.exp(-((x - lx) / 60) ** 2) + 0.55 * (x < lx) * (1 - k.to('listed', 0.6)); g *= 1 - 0.45 * k.to('listed', 0.6) * (m == 0) * (1 - 0.6 * lamp2 * math.exp(-((x - lx2) / 90) ** 2)); Q = [(x - 9.5, y - 34), (x + 9.5, y - 34), (x + 9.5, y + 34), (x - 9.5, y + 34)]
+                if j == ME and me > 0: continue
+                k.put(ctex if m > 0.5 else tex, Q, (g if m == 0 else 1.0 + 1.6 * math.exp(-max(0, tau - T['listed'] - hit[0] * 0.075) / 0.4)) if m <= 0.5 else 1.5, a2); m > 0.5 and k.glow(x, y, k.COR, 0.16 * a2, 26, 40)
+            k.glow(lx, 450, k.WHT, 0.20 * lamp * a2, 50, 230); k.glow(lx2, 450, k.TEA, 0.20 * lamp2 * a2, 90, 230)
+            if me > 0: e = me; x, y = gx[ME], mix(gy[ME], gy[ME] - 6, e); h_, w_ = mix(34, 46, e), mix(9.5, 34, e); k.put(k.sheet('n220s', 140, 190, 9, seed=31, tint=(0.17, 0.13, 0.34), inkc=(0.55, 0.50, 0.95), cover=0.95), [(x - w_, y - h_), (x + w_, y - h_), (x + w_, y + h_), (x - w_, y + h_)], 1.0, a2); k.C[int(y - 18):int(y + 18), int(x - 31):int(x + 31)] *= 1 - 0.7 * e * a2; k.ink('220', x, y, 30, k.WHT, 2.4 * e * a2); k.glow(x, y, k.VIO, 0.22 * e * a2, 60); k.lab(760, y + 62, 'NOT NAMED IN THE REPORT READ', k.LVIO, k.to('this', 0.4) * a2, 25)
+            k.lab(470, 142, 'ALL 222 NOTES', k.LVIO, k.to('notes', 0.6) * a2 * (1 - k.w('listed', 0.4)), 28); k.lab(470, 142, 'TEN MARKED  (WHICH TEN: PLACES MADE UP)', k.LCOR, k.to('prove', 0.8) * a2, 25)
+        if a3 > 0.004:                                         # the violet law on two rests; a test example falls on it, it gives, and it holds
+            y0 = 540; hitT = T['tested'] + 0.35; q = tau - hitT; amp = 46 * math.exp(-max(0, q) * 2.6) * math.cos(max(0, q) * 9) if q > 0 else 0; q2 = tau - T['breaks'] + 0.15; amp2 = 44 * math.exp(-max(0, q2) * 3.6) * math.cos(max(0, q2) * 9) if q2 > 0 else 0; m = np.linspace(0, 1, 120); sag = (amp + amp2) * np.sin(np.pi * m); xs = 120 + 780 * m; ys = y0 + sag; firm_ = k.w('breaksit', 0.5, -0.1); k.line(np.c_[xs, ys], k.VIO, (2.3 + 1.0 * firm_) * a3, 6.5); k.line(np.c_[xs, ys], k.WHT, 1.6 * a3, 2.2); k.seg8((120, y0), (900, y0), k.VIO, 0.16 * a3, 48)
+            for x in (150, 870): k.rod((x, y0 + 22), (x, 742), 9, k.ICE, 0.35, halo=0, al=a3); k.glow(x, 752, k.ICE, 0.12 * a3, 70, 12)
+            # the example: a small cluster of systems, let fall
+            ex = k.to('example', 0.5) if False else k.to('tested', 0.5, 0.1); hB = 330
+            for (qq, st) in ((q, hitT), (q2, T['breaks'] - 0.15)):
+                if qq is q2 and tau < T['found']: continue
+                if qq is q and tau >= T['found']: continue
+                if qq < 0: f = np.clip(1 + qq / 0.5, 0, 1); yy_ = mix(y0 - 48 - hB, y0 - 48, f * f)
+                else: b_ = 1.05; yy_ = y0 - 48 + (amp if qq is q else amp2) - (abs(math.sin(min(qq, 1.4) * np.pi / 0.7)) * 120 * math.exp(-qq * 2.1) if qq < 1.4 else 0)
+                for i, (dx, dy, r_) in enumerate(((-34, 4, 25), (8, -36, 21), (38, 10, 24))): k.orb(510 + dx, yy_ + dy, r_, k.WHT * 0.5 + k.TEA * 0.5, 0.8, ex * a3, ph=i)
+                0 <= qq < 0.7 and k.glow(510, y0, k.WHT, 0.8 * math.exp(-qq / 0.15) * a3, 60, 34)
+            aid = k.to('helped', 0.5, 0.2); k.orb(250, 250, 30, k.WHT * 0.55 + k.ICE * 0.45, 0.8, k.to('audit', 0.5) * a3, ph=3); k.orb(330, 250, 30, k.TEA, 0.9, aid * a3, ph=5); k.lab(290, 296, 'OUTSIDE AUDIT + AI', k.LICE, aid * a3, 25)
+            for x_, on in ((250, k.to('audit', 0.6, 0.3)), (330, aid)): k.line([(x_, 282), (x_ + (150 if x_ == 250 else 110), y0 - 130)], k.ICE, 0.0 * on * a3, 1.0)
+            k.lab(510, 612, 'NOTHING FOUND THAT BREAKS IT', k.LVIO, k.to('breaks', 0.4) * a3, 28); k.lab(510, 770, 'ONE EXAMPLE TESTED. NOT A CHECK OF THE WHOLE PROOF', k.LGRY, k.to('note', 0.5) * a3, 22)
+        if a4 > 0:                                              # what the first picture showed, untouched: every proof still leans on the old law; the new ones shine above it and nothing leans on them yet
+            k.cam(0.12 * math.sin(0.15 * t), 2.6, -8.5, 500, 512, 660); A, B = k.px([(-5.75, 1.9, 0.03), (5.75, 1.9, 0.03)])[0]
+            for j, c_ in enumerate((k.GOLD, k.VIO)): x0 = 120 + 400 * j; y = 366 + 3 * math.sin(0.8 * t + 2 * j); k.rod((x0, y), (x0 + 360, y), 8, c_, 0.85, al=a4)
+            k.glow(500, 748, k.ICE, 0.07 * a4, 380, 20); k.rod(A, B, 9, k.ICE, 1.25, al=a4, shine=((0.2 * t) % 1.3 - 0.15, 0.06, 0.5)); s._e27pages(k, 19, np.full(19, -99.0), 1.0, a4); k.line([A, B], k.ICE * 0.4 + 0.6, 0.55 * a4, 1.6); k.lab(500, 786, 'NOTHING PRACTICAL CHANGES YET', k.LICE, k.to('yet', 0.8) * a4, 25)
+        k.motes(20, 130, 980, 850, k.ICE * 0.7, 0.5); return k.end()
+
+    def k_borderland(s, cfg, u, tau, t):
+        """A map in the dark with one lit border, the law of 1973. While the score is read: one rod becomes three; two routes go round the ends of one wall, an onlooker's light on one of them, an empty seat; the light shrinks to a small patch. Then 53 marks, one for each year, run round the border, and two new stretches of border are drawn inside it, with a pen still going."""
+        k = s._E27(s, cfg, u, tau, t, (0, 250, 1920, 880)); T = k.cue; mix = k.mix; rise = k.to('years', 3.0, 1.2); k.cam(0.5 * math.sin(0.10 * t), mix(5.0, 6.4, rise), mix(-6.0, -5.2, rise), mix(960, 1010, rise), mix(352, 250, rise), 900)
+        if 'map' not in k.T:                                   # hills, valleys and height lines, lit from the left; made once
+            h = 0.62 * k.noise(2048, 1024, 620, 31) + 0.27 * k.noise(2048, 1024, 210, 32) + 0.11 * k.noise(2048, 1024, 70, 33); gy, gx = np.gradient(cv2.GaussianBlur(h, (0, 0), 1.6)); sh = np.clip(0.55 - 95 * gx + 55 * gy, 0.05, 1.7); q = np.abs((h * 17) % 1 - 0.5); mag = np.hypot(gx, gy) * 17; ln = np.clip(1 - (0.5 - q) / np.maximum(mag * 1.1, 1e-3), 0, 1) * np.clip(mag * 30, 0, 1); c = np.array([0.055, 0.12, 0.15], 'float32') * (1 - h[..., None]) + np.array([0.15, 0.17, 0.27], 'float32') * h[..., None]; rgb = c * sh[..., None] + ln[..., None] * np.array([0.10, 0.17, 0.20], 'float32'); k.T['map'] = np.dstack([rgb, np.ones_like(h)]).astype('float32')
+        Pv = np.array([(-10.4, 11.0), (-8.0, 7.2), (-2.6, 5.7), (4.4, 5.9), (9.2, 7.8), (10.8, 11.6), (7.4, 15.8), (0.6, 17.4), (-6.8, 15.6)], 'float32'); g3 = lambda P, y=0.0: np.c_[P[:, 0], np.full(len(P), y), P[:, 1]]; scr, sc = k.px(g3(Pv))
+        Z0, Z1, XW = 1.6, 30.0, 27.0; quad = k.px([(-XW, 0, Z1), (XW, 0, Z1), (XW, 0, Z0), (-XW, 0, Z0)])[0]; k.put(k.T['map'], quad, 1.0, 1.0, 0.0)
+        # what is lit: inside the border; at "reach", only a small patch; then all of it again
+        big = np.zeros((880, 1920), 'float32'); cv2.fillPoly(big, [np.round(scr).astype(np.int32)], 1.0); big = cv2.resize(cv2.GaussianBlur(cv2.resize(big, (480, 220), interpolation=cv2.INTER_AREA), (0, 0), 7), (1920, 880)); reach = k.to('reach', 0.8, 0.5) * (1 - k.w('years', 1.5, -0.3)); YY, XX = np.mgrid[0:880, 0:1920].astype('float32'); c0, z0 = k.px([(0, 0, 8.6)]); patch = np.clip(1.25 - np.hypot((XX - c0[0, 0]) / (1.55 * z0[0]), (YY - c0[0, 1]) / 40), 0, 1) ** 0.6; inside = big * mix(1.0, 0.03, reach) + 2.6 * patch * reach; hz = np.clip((np.arange(880, dtype='float32') - quad[0, 1]) / 90, 0, 1)[:, None]; k.C[:880] *= ((0.42 * (1 - 0.70 * reach) + (1.75 - 0.75 * k.to('now', 1.0, 0.4)) * inside) * hz)[..., None]
+        # the border of 1973
+        n9 = len(Pv); yrs = float(ease((tau - T['years'] + 0.1) / (T['map'] - T['years'] - 0.1))) if tau < T['map'] else 1.0; one = k.ping('border', 0.5, 1.4) + 0.7 * k.ping('had', 0.3, 0.8); bl = 0.66 * (1 - 0.62 * reach) + 0.22 * k.to('had', 0.8, 0.3) - 0.05 * k.to('now', 0.8, 0.3) + 0.5 * one
+        for i in range(n9): a, b = scr[i], scr[(i + 1) % n9]; k.rod(a, b, 0.095 * (sc[i] + sc[(i + 1) % n9]) / 2, k.ICE, bl, halo=0.7, caps=False)
+        for i in range(n9): k.dots([scr[i, 0]], [scr[i, 1]], k.ICE, 60 * bl, 3.4)
+        # 53 marks, one for each year from 1973 to 2026, once round
+        if tau > T['years'] - 0.4:
+            seg = np.r_[0, np.cumsum(np.hypot(*np.diff(np.r_[Pv, Pv[:1]], axis=0).T))]; f = (np.arange(53) + 0.5) / 53 * seg[-1]; loop = np.r_[Pv, Pv[:1]]; f = (f + seg[2]) % seg[-1]; mx, mz = np.interp(f, seg, loop[:, 0]), np.interp(f, seg, loop[:, 1]); cc = Pv.mean(0); ox, oz = mx - cc[0], mz - cc[1]; L_ = np.hypot(ox, oz); base_ = np.c_[mx + ox / L_ * 0.35, mz + oz / L_ * 0.35]; A, sA = k.px(g3(base_)); B, _ = k.px(g3(base_, 0.55)); on = np.clip(yrs * 54 - np.arange(53), 0, 1)
+            for j in range(53): on[j] > 0 and k.line([A[j], mix(A[j], B[j], k.sp(on[j]))], k.ICE * 0.6 + k.s.WARM * 0.4, (1.0 + 1.6 * math.exp(-max(0, yrs * 54 - j - 1) / 3) * (yrs < 1)) * (1 - 0.55 * k.to('now', 0.8)), max(1.2, 0.030 * sA[j]))
+            nyr = 1973 + int(round(53 * yrs)); k.lab(1640, 470, '53 YEARS, ONE MARK EACH', k.LICE, k.to('years', 0.5, 0.6) * (1 - k.w('now', 0.5, -0.4)), 25); k.lab(1640, 420, '1973' if yrs <= 0 else str(nyr), k.LICE, k.to('years', 0.4) * (1 - k.w('now', 0.5, -0.4)), 44)
+        # one law becomes a family: three rods standing in the air over the map
+        fam = 1 - k.w('proof', 0.6, -0.2)
+        if fam > 0:
+            q1 = k.to('one', 0.6) * fam; k.rod((1482, 456), (1812, 456), 10, k.ICE, 1.25 + 0.5 * k.ping('one'), al=q1, halo=0.8)
+            for j, c_ in enumerate((k.GOLD, k.VIO)): e = k.sp((tau - T['one'] - 0.75 - 0.35 * j) / 0.8); e > 0 and k.rod((1482, 456 - 62 * (j + 1) * e), (1812, 456 - 62 * (j + 1) * e), 8, c_, 0.85, halo=0.6, al=fam * min(1, 2 * e))
+            k.lab(1647, 484, 'ONE LAW, THEN A FAMILY', k.WHT, k.to('family', 0.6) * fam, 25)
+        # two routes past one wall
+        wl = k.to('routes', 0.8, 0.2) * (1 - k.w('reach', 0.7, -0.4))
+        if wl > 0:
+            h_ = 1.55 * k.sp(wl) if wl < 1 else 1.55; wx, wz = 2.7, 11.2; F = k.px([(-wx, h_, wz), (wx, h_, wz), (wx, 0, wz), (-wx, 0, wz)])[0]; Tp = k.px([(-wx, h_, wz + 0.5), (wx, h_, wz + 0.5), (wx, h_, wz), (-wx, h_, wz)])[0]
+            go = float(ease((tau - T['routes'] - 0.1) / (T['wall'] - T['routes'] + 0.2))); th = np.linspace(0, 1, 90); paths = []
+            for sg, c_ in ((-1, k.GOLD), (1, k.VIO)): xw = sg * (0.5 + 3.4 * np.sin(np.pi * np.clip(th, 0, 1)) ** 0.8); zw = 7.6 + 6.6 * th; paths.append((k.px(np.c_[xw, 0 * th, zw])[0], c_))
+            far_ = 45                                          # the far half of each route goes behind the wall, so it is drawn first
+            for p, c_ in paths: k.line(p, c_, 2.0 * wl, 3.4, upto=go, frm=0.5)
+            g_ = k.sheet('wl2', 480, 160, 1, seed=2, tint=(0.17, 0.25, 0.34), inkc=(0, 0, 0), cover=0.80); k.put(g_, F, 0.95, wl); k.put(g_, Tp, 1.7, wl); k.line(np.r_[F, F[:1]], k.ICE, 0.5 * wl, 1.3)
+            for p, c_ in paths: k.line(p, c_, 2.2 * wl, 3.8, upto=min(go, 0.5)); e_ = p[int(go * 89)]; k.glow(e_[0], e_[1], c_, 0.5 * wl, 22); k.dots([e_[0]], [e_[1]], k.WHT, 260 * wl, 4.0)
+            ey = k.to('eyes', 0.6, 0.2) * wl; p_ = paths[1][0][46]; ey > 0 and (k.orb(p_[0] + 120, p_[1] - 84 - 30 * (1 - k.sp(ey)), 25, k.WHT * 0.7 + k.ICE * 0.3, 1.0, ey, ph=2), k.glow(p_[0] + 16, p_[1], k.WHT, 0.30 * ey, 80, 24), k.lab(p_[0] + 250, p_[1] - 98, 'OUTSIDE EYES', k.WHT, ey, 25))
+            nr = k.to('noref', 0.5) * wl; th2 = np.linspace(0, 6.2832, 80); cx_, cy_ = 960, F[0, 1] - 46; nr > 0 and (k.line(np.c_[cx_ + 27 * np.cos(th2), cy_ + 27 * np.sin(th2)], k.COR, 1.0 * nr, 1.6, dash=7), k.lab(cx_ - 150, cy_ - 14, 'NO REFEREE YET', k.LCOR, nr, 25))
+        reach > 0.01 and (k.glow(c0[0, 0], c0[0, 1], k.s.WARM, 0.16 * reach, 120, 30), k.orb(c0[0, 0], c0[0, 1] - 74, 17, k.s.WARM, 1.5, reach, ph=1), k.lab(c0[0, 0] + 330, c0[0, 1] - 16, 'REACH: A SMALL PATCH', k.LGOLD, reach, 25))
+        # more border: two new stretches inside the old one, and a pen that has not finished
+        nw = k.to('now', 0.8, 0.4)
+        if nw > 0:
+            def on_edge(i, f): return Pv[i] * (1 - f) + Pv[(i + 1) % n9] * f
+            for (i0, f0, i1, f1, c_, key, lag, r_) in ((8, 0.45, 1, 0.55, k.GOLD, 'now', 0.0, 1.0), (3, 0.42, 5, 0.45, k.VIO, 'now', 0.75, 1.0)):
+                a, b = k.px(g3(np.array([on_edge(i0, f0), on_edge(i1, f1)])))[0]; e = float(ease((tau - T[key] - lag + 0.1) / 1.3)); e > 0 and (k.rod(a, b, 0.105 * 78, c_, 0.90 + 0.5 * math.exp(-max(0, tau - T[key] - lag - 1.2) / 0.6) * (e >= 1), f1=e, glass=0.2, halo=1.5, caps=False), k.glow(*(a + (b - a) * e), k.WHT, 0.55 * (e < 1), 26))
+            e = 0.62 * float(ease((tau - T['more'] + 0.2) / (T['draw'] - T['more'] + 0.5))); a, b = k.px(g3(np.array([on_edge(6, 0.25), on_edge(8, 0.30)])))[0]; e > 0 and (k.line([a, b], k.WHT, 1.7, 2.2, upto=e, dash=11), k.glow(*(a + (b - a) * e), k.WHT, 0.55, 24), k.dots(*[[v] for v in (a + (b - a) * e)], k.WHT, 300, 4.0))
+            k.lab(212, 628, 'THE PHYSICISTS', k.LGOLD, k.to('more', 0.6, 0.2), 25); k.lab(1760, 628, 'THE AI', k.LVIO, k.to('more', 0.6, 0.6), 25); k.lab(1690, 440, 'BORDERS: AN ILLUSTRATION', k.LGRY, k.to('more', 0.6), 20)
+        k.lab(scr[2, 0] + 330, scr[2, 1] + 18, 'THE LAW OF 1973', k.LICE, k.to('size', 0.6) * (1 - k.w('proof', 0.5, -0.3)) + k.to('had', 0.5) , 25)
+        k.motes(0, 430, 1920, 850, k.ICE * 0.6, 0.5); return k.end(0)
+    # <<< new_kinds_epic1227r.py
     def k_twin(s, cfg, u, tau, t):
         """Two columns growing side by side from the same floor over the same years ('grow'): the median paper in pages and the mean abstract in words, each drawn against its own 2019 height, so the two rises can be compared."""
         n, r, g, P, C, S = s.base(); grow = s.kv(cfg, 'grow', u, [0, 1], [0.1, 0.65]); cols = ((-0.5, 11, 18, 'THE PAPER', '%d PAGES', s.CORAL * 2.0), (0.5, 144, 180, 'ITS ABSTRACT', '%d WORDS', np.array([0.4, 1.0, 0.85], 'float32') * 1.5)); m = (n - 2000) // 2; base = -0.62

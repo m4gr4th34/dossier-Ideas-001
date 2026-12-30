@@ -392,3 +392,19 @@ length, marked the second reader as still to come, and redrew the hundred prints
 one. The first voice take said "thirty-four" where the script says "thirty"; the line was reworded and the take remade.
 Lesson kept: two different numbers close together in one sentence can be merged by the voice, so the transcript's digits
 are read against the script before any build. Not to be reused in other videos.
+130. 30 Dec 2026, the Epic result of 27 Dec remade: "A new law for quantum entropy, with no strings. Found twice in
+December" (episode `episodes/epic-2026-12-27-entropy-new-law.json`, timings `.times.py`, check `.check.py` and
+`.check.out.txt`, and `.states.npy`, the 20,000 values one scene draws; that scene reads the file from
+`/tmp/recap/eps/epic1227r.states.npy`). The research corrected the first version, which said the hunt for a second law of
+quantum entropy had found nothing: laws that hold only under extra conditions were found in 2004 and 2011, and what
+December 2026 brought is the first reported without conditions, by two separate routes. The AI's note itself could not be
+opened by the automated reader and was read through two outside indexes; the description says so. The check, four
+predictions written before one run, all met: on four systems the Zhang-Yeung quantity can fall to −0.2 inside
+everything strong subadditivity and weak monotonicity allow, and it never fell below zero on 20,000 random classical
+distributions or 20,000 random quantum states (lowest value −2e-15 bits, rounding). Eight new picture kinds by the
+Opus helper, two takes, built on one idea, a law as a rod of light: proofs leaning on one rod; three systems tied by
+strands; rods held down by strings; five systems and 28; a wall that stops copying and two ways round it; a floor at zero
+with an empty room beneath and one grain per random state; a doorway, a marked grid and a rod that bends and springs
+back; a border on a map with 53 marks. Between takes the source check reworded three labels so they claim no more than
+was read, replaced a street scene with the opening's proofs, and marked the joining of the 24 spare systems as a drawing.
+Not to be reused in other videos.

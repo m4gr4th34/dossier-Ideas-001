@@ -1,0 +1,15 @@
+classical basic laws (Shannon): 28 inequalities; least value of ZY when the four single entropies sum to 1: -0.125000
+   the point: A=0.250, B=0.250, C=0.250, D=0.250, AB=0.500, AC=0.375, AD=0.375, BC=0.375, BD=0.375, CD=0.375, ABC=0.500, ABD=0.500, ACD=0.500, BCD=0.500, ABCD=0.500
+quantum basic laws (SSA and WMO, with a purifier): 150 inequalities; least value of ZY when the four single entropies sum to 1: -0.200000
+   the point: A=0.200, B=0.200, C=0.300, D=0.300, AB=0.400, AC=0.300, AD=0.300, BC=0.300, BD=0.300, CD=0.400, ABC=0.300, ABD=0.300, ACD=0.400, BCD=0.400, ABCD=0.200
+least ZY over 20,000 random classical distributions: -0.000000 bits
+least ZY over 20,000 random quantum states: -0.000000 bits  (by kind: dense 0.2141, few amplitudes -0.0000, equal weights -0.0000)
+P1 classical basic laws do not imply ZY: MET
+P2 quantum basic laws do not imply ZY: MET
+P3 ZY holds on every random classical distribution: MET
+P4 ZY holds on every random quantum state: MET
+NOTE added 30 Dec 2026, 14:20 PT (a diagnostic on the same 20,000 quantum states, same seed; not a second run of the check):
+  323 of the 20,000 values are below zero before any scaling, the lowest by 2.2e-15 bits. That is the rounding of the
+  arithmetic (sixteen-digit numbers), far inside the pass mark of 1e-9 fixed before the run. They are states with few or
+  equal-weight amplitudes, where the true value is exactly 0. Dividing by the sum of the four entropies is meaningless for
+  product states, whose entropies are all 0; any picture drawn on that scale puts those states on the floor at 0.

@@ -1,0 +1,689 @@
+[
+ {
+  "id": "s1",
+  "label": "EPIC RESULT",
+  "look": "particles",
+  "theme": "violet",
+  "series": "EPIC RESULT  ·  27 DEC 2026",
+  "layout": "hero",
+  "thumb_at": 0.8,
+  "screen": [
+   {
+    "t": "tag",
+    "text": "TWO PROOFS  ·  DECEMBER 2026",
+    "st": 0,
+    "col": "coral"
+   },
+   {
+    "t": "title",
+    "text": "A new law for quantum entropy. No strings.",
+    "st": 0,
+    "px": 80,
+    "reveal": "words"
+   }
+  ],
+  "parts": [
+   [
+    "Nearly every proof about sending quantum information leans on one law, from nineteen seventy-three.",
+    0
+   ],
+   [
+    "This month it got company: a new law with no strings attached. And it was found twice, a week apart.",
+    1
+   ],
+   [
+    "Once by three physicists. Once by an AI.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "onerail",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "every": 1.1,
+    "leans": 4.4,
+    "law": 5.1,
+    "y73": 6.95,
+    "y73e": 7.6,
+    "company": 9.9,
+    "new": 11.0,
+    "strings": 13.4,
+    "att": 14.6,
+    "twice": 16.4,
+    "apart": 17.75,
+    "three": 19.3,
+    "ai": 21.9
+   }
+  }
+ },
+ {
+  "id": "s2",
+  "label": "THE OLD LAW",
+  "layout": "right",
+  "screen": [
+   {
+    "t": "title",
+    "text": "The old law: strong subadditivity",
+    "st": 0,
+    "size": 64
+   },
+   {
+    "t": "bar",
+    "text": "Proved in 1973.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Every other known rule followed from it.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "LIEB AND RUSKAI  ·  1973",
+    "st": 0
+   }
+  ],
+  "parts": [
+   [
+    "The old law is called strong subadditivity. Take three systems, A, B and C.",
+    0
+   ],
+   [
+    "What A shares with B and C together is never less than what A shares with B alone. More company cannot mean fewer ties.",
+    1
+   ],
+   [
+    "It sounds obvious. For quantum systems it was hard to prove, and every other general rule anyone knew followed from it.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "morecompany",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "old": 0.48,
+    "strong": 1.78,
+    "take": 4.38,
+    "a": 5.78,
+    "b": 6.08,
+    "c": 6.58,
+    "what": 6.88,
+    "both": 8.38,
+    "bothe": 9.68,
+    "never": 10.48,
+    "than": 11.78,
+    "alone": 12.78,
+    "alonee": 13.38,
+    "more": 14.28,
+    "cannot": 15.38,
+    "fewer": 16.58,
+    "ties": 17.38,
+    "obvious": 18.88,
+    "quantum": 20.18,
+    "hard": 21.98,
+    "prove": 22.88,
+    "every": 23.78,
+    "followed": 26.58,
+    "it2": 27.32
+   }
+  }
+ },
+ {
+  "id": "s3",
+  "label": "THE HUNT",
+  "screen": [
+   {
+    "t": "title",
+    "text": "New laws, but with strings",
+    "st": 1,
+    "size": 68
+   },
+   {
+    "t": "bar",
+    "text": "Ordinary information: new laws from 1998.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Quantum, 2004: one law, three conditions.",
+    "st": 1,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Quantum, 2011: many more, all conditional.",
+    "st": 2,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "ZHANG, YEUNG 1998  ·  LINDEN, WINTER 2004  ·  CADNEY, LINDEN, WINTER 2011",
+    "st": 1
+   }
+  ],
+  "parts": [
+   [
+    "For ordinary information, the hunt for more laws paid off: one in nineteen ninety-eight, then infinitely many.",
+    0
+   ],
+   [
+    "For quantum information it found only laws with strings attached. One came in two thousand and four, good only for states that meet three extra conditions.",
+    1
+   ],
+   [
+    "Infinitely many more came in twenty eleven, every one conditional. A law for every state stayed out of reach.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "tethered",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "ordinary": 0.84,
+    "hunt": 2.34,
+    "paid": 3.54,
+    "one": 4.64,
+    "y98": 6.94,
+    "inf": 7.34,
+    "many": 8.32,
+    "quantum": 9.3,
+    "found": 11.04,
+    "strings": 12.94,
+    "att": 13.84,
+    "one2": 14.54,
+    "y04": 16.54,
+    "meet": 17.94,
+    "three": 18.14,
+    "extra": 18.64,
+    "cond": 19.64,
+    "inf2": 20.34,
+    "more2": 21.34,
+    "y11": 23.14,
+    "every": 23.14,
+    "condl": 24.94,
+    "law": 25.04,
+    "state": 26.34,
+    "stayed": 26.94,
+    "reach": 28.08
+   }
+  }
+ },
+ {
+  "id": "s4",
+  "label": "DECEMBER",
+  "layout": "hero",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Found twice, a week apart",
+    "st": 0,
+    "size": 68
+   },
+   {
+    "t": "bar",
+    "text": "Three physicists: five systems.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Claude, note 220: 28 systems.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "BERTA, FANIZZA, FRASER  ·  ANTHROPIC CRYPTO-NOTES 000220",
+    "st": 0
+   }
+  ],
+  "parts": [
+   [
+    "Then, this December. Three physicists, Berta, Fanizza and Fraser, post a proof: from five systems up, there are laws the old one misses. They write one down.",
+    0
+   ],
+   [
+    "About a week later Anthropic releases a batch of research notes written by its AI, Claude: two hundred and twenty-two of them. One, note number two twenty, holds another such law, for twenty-eight systems.",
+    1
+   ],
+   [
+    "It comes with a proof written for a computer to check. I did not run that check.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "fivetwentyeight",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "dec": 1.53,
+    "three": 2.83,
+    "berta": 4.03,
+    "fan": 4.53,
+    "fra": 5.33,
+    "post": 6.33,
+    "five": 8.23,
+    "up": 9.53,
+    "laws": 9.73,
+    "old": 10.83,
+    "misses": 12.03,
+    "write": 12.63,
+    "down": 13.36,
+    "week": 14.93,
+    "anth": 15.73,
+    "batch": 16.93,
+    "two": 20.33,
+    "twe": 22.23,
+    "one": 22.73,
+    "num": 23.63,
+    "tt": 25.53,
+    "holds": 25.53,
+    "t28": 27.73,
+    "sys": 28.83,
+    "proof": 30.13,
+    "comp": 31.13,
+    "check": 32.33,
+    "not_": 32.93,
+    "chk": 34.63
+   }
+  }
+ },
+ {
+  "id": "s5",
+  "label": "THE TRICK",
+  "layout": "right",
+  "screen": [
+   {
+    "t": "title",
+    "text": "The wall: no copying",
+    "st": 0,
+    "size": 72
+   },
+   {
+    "t": "bar",
+    "text": "The classical proofs make a copy.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "The physicists: purify instead.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "The AI: a mirror image, and a penalty.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "Why did it take so long? The classical proofs lean on one move: make a copy. Quantum information cannot be copied.",
+    0
+   ],
+   [
+    "The physicists go round the wall with a purification: a larger system that holds the state with nothing left uncertain.",
+    1
+   ],
+   [
+    "The AI builds near-copies: it sets the state beside its mirror image and joins spare parts of each. Its law is the classical one from nineteen ninety-eight, plus a penalty for how far twenty-four spare systems fall short of true copies.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "nocopy",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "why": 0.44,
+    "classical": 2.52,
+    "one": 4.02,
+    "make": 5.02,
+    "copy": 5.82,
+    "quantum": 6.62,
+    "cannot": 8.02,
+    "copied": 9.18,
+    "phys": 9.52,
+    "go": 10.42,
+    "wall": 11.32,
+    "pur": 12.32,
+    "purd": 13.32,
+    "larger": 13.92,
+    "holds": 15.22,
+    "nothing": 16.42,
+    "unc": 17.8,
+    "ai": 18.82,
+    "near": 20.02,
+    "neard": 21.62,
+    "sets": 21.62,
+    "beside": 22.62,
+    "mirror": 23.42,
+    "image": 24.22,
+    "joins": 24.72,
+    "spare": 25.22,
+    "each": 26.42,
+    "its": 26.52,
+    "cl": 27.32,
+    "y98": 30.32,
+    "plus": 30.32,
+    "pen": 30.92,
+    "far": 31.82,
+    "t24": 32.62,
+    "sys": 34.32,
+    "fall": 34.62,
+    "true": 35.52,
+    "copies": 36.41
+   }
+  }
+ },
+ {
+  "id": "s6",
+  "label": "MY CHECK",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Is there room for a new law?",
+    "st": 0,
+    "size": 68
+   },
+   {
+    "t": "bar",
+    "text": "The old law alone: down to −0.2.",
+    "st": 1,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "20,000 random states: none below 0.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "para",
+    "text": "My check, on four systems. Not a proof of either result.",
+    "st": 0,
+    "size": 36,
+    "font": "serif"
+   }
+  ],
+  "parts": [
+   [
+    "I cannot re-prove either result. So I checked the room they claim to fill, on four systems, using that classical law as the yardstick.",
+    0
+   ],
+   [
+    "Does the old law already contain it? The classical law says a certain quantity never drops below zero. A computer search for the worst case shows the old law lets it fall to minus zero point two, on a scale where the four entropies add up to one. So there is room.",
+    1
+   ],
+   [
+    "Do quantum states use that room? I tried twenty thousand random ones. Not one went below zero. Whether any state can is still open.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "roombelow",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "i": 0.46,
+    "either": 2.06,
+    "so": 3.26,
+    "room": 4.16,
+    "four": 6.16,
+    "foure": 7.06,
+    "yard": 9.66,
+    "yarde": 10.25,
+    "does": 11.26,
+    "clas": 13.86,
+    "quant": 16.06,
+    "never": 17.16,
+    "zero": 18.76,
+    "comp": 19.76,
+    "worst": 21.26,
+    "shows": 22.86,
+    "fall": 24.66,
+    "minus": 25.46,
+    "two": 27.76,
+    "scale": 27.96,
+    "fourent": 28.56,
+    "add": 29.76,
+    "one": 30.56,
+    "so2": 31.46,
+    "roome": 32.83,
+    "doq": 34.06,
+    "use": 35.46,
+    "tried": 37.46,
+    "thou": 37.86,
+    "ones": 39.66,
+    "notone": 40.16,
+    "went": 41.26,
+    "zero2": 42.16,
+    "whether": 42.26,
+    "can": 43.56,
+    "open": 45.03
+   }
+  }
+ },
+ {
+  "id": "s7",
+  "label": "THE CATCHES",
+  "layout": "right",
+  "screen": [
+   {
+    "t": "title",
+    "text": "The catches",
+    "st": 0,
+    "size": 76
+   },
+   {
+    "t": "step",
+    "text": "No peer review yet, for either result.",
+    "st": 0,
+    "pt": 13
+   },
+   {
+    "t": "step",
+    "text": "A review of all the notes: ten claim too much.",
+    "st": 1,
+    "pt": 12
+   },
+   {
+    "t": "step",
+    "text": "An outside audit of this note: nothing breaks it.",
+    "st": 2,
+    "pt": 11
+   }
+  ],
+  "parts": [
+   [
+    "The catches. Neither result has been through peer review.",
+    0
+   ],
+   [
+    "A security firm in Paris reviewed all the notes and listed ten that claim more than they prove. The report I read does not name this one, and says some of the pure mathematics checks out.",
+    1
+   ],
+   [
+    "A separate outside audit, itself helped by AI, tested an example from this note and found nothing that breaks it. And nothing practical changes yet.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "threecatches",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "catches": 0.59,
+    "neither": 1.99,
+    "been": 2.99,
+    "review": 4.08,
+    "firm": 4.79,
+    "paris": 6.29,
+    "reviewed": 6.29,
+    "notes": 7.59,
+    "listed": 8.09,
+    "ten": 8.49,
+    "more": 9.49,
+    "prove": 10.99,
+    "report": 11.89,
+    "name": 13.39,
+    "this": 14.49,
+    "says": 14.99,
+    "checks": 17.35,
+    "sep": 17.49,
+    "audit": 19.49,
+    "helped": 20.29,
+    "tested": 21.79,
+    "example": 22.29,
+    "note": 23.69,
+    "found": 23.99,
+    "breaks": 25.09,
+    "breaksit": 25.59,
+    "nothing": 26.89,
+    "yet": 28.96
+   }
+  }
+ },
+ {
+  "id": "s8",
+  "label": "THE SCORE",
+  "layout": "hero",
+  "screen": [
+   {
+    "t": "title",
+    "text": "The score",
+    "st": 0,
+    "size": 76
+   },
+   {
+    "t": "dots",
+    "met": 4,
+    "of": 5,
+    "text": "SIZE",
+    "st": 0
+   },
+   {
+    "t": "dots",
+    "met": 3,
+    "of": 5,
+    "text": "PROOF",
+    "st": 1
+   },
+   {
+    "t": "dots",
+    "met": 1,
+    "of": 5,
+    "text": "REACH",
+    "st": 2
+   },
+   {
+    "t": "bar",
+    "text": "8 out of 15",
+    "st": 3,
+    "col": "teal",
+    "size": 60
+   },
+   {
+    "t": "para",
+    "text": "Scores are the AI's own judgment.",
+    "st": 3,
+    "col": "coral",
+    "size": 40,
+    "font": "serif"
+   }
+  ],
+  "parts": [
+   [
+    "The score. Size, if it holds: four out of five. One law becomes a family.",
+    0
+   ],
+   [
+    "Proof: three. Two routes past the same wall, and outside eyes on one of them, but no referee yet.",
+    1
+   ],
+   [
+    "Reach: one.",
+    2
+   ],
+   [
+    "Eight out of fifteen. For fifty-three years the map of quantum information had one border. Now there is more border to draw.",
+    3
+   ]
+  ],
+  "viz": {
+   "kind": "borderland",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "size": 1.77,
+    "four": 3.47,
+    "five": 4.27,
+    "one": 5.17,
+    "family": 7.05,
+    "proof": 8.07,
+    "three": 9.37,
+    "routes": 10.37,
+    "past": 11.07,
+    "wall": 12.27,
+    "eyes": 12.97,
+    "them": 14.77,
+    "noref": 15.37,
+    "yet": 16.18,
+    "reach": 17.47,
+    "eight": 18.87,
+    "fif": 21.77,
+    "years": 21.97,
+    "map": 24.07,
+    "had": 26.27,
+    "border": 27.57,
+    "now": 28.37,
+    "more": 29.77,
+    "draw": 31.32
+   }
+  }
+ }
+]
