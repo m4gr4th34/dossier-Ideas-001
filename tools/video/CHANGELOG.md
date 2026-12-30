@@ -303,3 +303,18 @@ episode is about 15 MB; the connector that uploads to YouTube takes 100 MB at mo
 frames and measured levels by the maker.
 
 118. 29 Dec 2026, idea 82, third build: the answer picture (kind `fall`) takes an optional `pts` list and draws the measured bins as warm dots on the curve, so the fall is shown as data and not only as a fitted line. The six points come from `ideas/first-looks/idea-082-binned-described.py`.
+
+119. 29 Dec 2026, the ending is rebuilt as one lit shot (the author's choice the same evening: "It is so very very nice. I do
+want it."). Made by an Opus 5.6 helper given free rein over the whole ending, after the author said the old one looked low-budget
+on a television beside the rest of the video. New file `finale.py` (must sit beside `render2.py`); `endcard` in `render2.py` now
+calls it when the style is the ageing one (`seasoned`, the default), and `END` is 9.0 s (was 8.2). What changed: the last picture
+of the video melts into a night sky in the film's own blue-green, with a large textured moon, clouds lit from behind, stars and
+firs in mist; the moon lights the letters, the raven and the clouds; the camera starts on the moon, follows the raven in and
+draws back; the name keeps its hand and shapes but is written in molten gold that cools into grained wood and fills about 80
+percent of the width; the four seasons are redrawn; the raven (still our own drawing) is feathered all over, comes in from near
+the camera, tucks, dives, brakes, reaches with its feet, sinks into its legs and catches itself with two beats. The credit
+words are unchanged; the corner mark is unchanged. `END_FLAT=1` gives the earlier flat ending; `END_ALONE=1` renders the ending
+without the melt from a last scene. Cost: about 1.5 minutes more build time per video. First full build with it: idea 82
+(198.8 s); the join from the last scene was looked at on frames. Known rough edges, the helper's own: a rich picture and not a
+restrained one; the bark is close to fantasy-film lettering; the raven is partly out of frame in its first second; the small
+credit line is no bigger than before.
