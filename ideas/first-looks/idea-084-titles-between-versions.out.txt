@@ -1,0 +1,25 @@
+quant-ph, from 1 October 2024: 3771 papers listed in the window, first 1000 read (last one submitted in paper id 2410.19286)
+with two or more versions: 565 of 1000 (56.5%); version 1 title obtained for 565
+title CHANGED: 133 of 565 (23.5%, 95% 20.0 to 27.0)
+among changed: SHRANK 8, GREW 8, LEVEL 117
+with a journal reference: 68 of 301 changed (22.6%); without: 65 of 264 (24.6%)
+mean title length among changed, in words: version 1 9.49, latest 9.96
+T1 changed in at least 10 in 100 revised papers: MET
+T2 SHRANK outnumbers GREW: NOT MET
+T3 journal-reference papers changed more often: NOT MET
+T4 latest title longer on average: MET
+SINK (under 3 in 100 changed): does not sink
+which words went, among changed titles (count in version 1 -> count in latest), for words seen at least 3 times:
+  new: 2 -> 1
+  universal: 2 -> 2
+  observation: 1 -> 2
+  efficient: 3 -> 3
+  bounds: 1 -> 3
+  conditional: 3 -> 3
+six changed pairs with the largest fall in score (version 1 => latest):
+  [-1] Statistical Virtual Temperature of Classical and Quantum Systems  =>  Spectral Bounds on Entropy and Ergotropy via Statistical Effective Temperature in Classical Polarization and Q
+  [-1] Observation of disorder-free localization and efficient disorder averaging on a quantum processor  =>  Observation of disorder-free localization using a (2+1)D lattice gauge theory on a quantum processor
+  [-1] Quantum Algorithm for the Advection-Diffusion Equation with Optimal Success Probability  =>  Quantum Algorithm for the Advection-Diffusion Equation by Direct Block Encoding of the Time-Marching Operator
+  [-1] Algorithms and Sum-of-Squares Certificates for Qudit Hamiltonians Over Maximally Entangles States  =>  Monogamy of Entanglement Bounds and Improved Approximation Algorithms for Qudit Hamiltonians
+  [-1] What resources do agents need to acquire knowledge in Quantum Thermodynamics?  =>  Reconstructing thermal states using dimensionally limited probes : A Model for Limited Control &amp; Memory in
+  [-1] Stochastic optimal control of open quantum systems  =>  Path integral control of open quantum systems

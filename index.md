@@ -8,7 +8,7 @@ An Open Dossier · **Ideas-001**
 
 ## 01 Guess first, then look
 
-29 of the 83 ideas had a first test on public data. Each card asks what its test asked: make your call, then look. Every result was computed once by an AI system, and nobody has checked it.
+31 of the 85 ideas had a first test on public data. Each card asks what its test asked: make your call, then look. Every result was computed once by an AI system, and nobody has checked it.
 
 ### Idea 55 · AI for research
 
@@ -416,17 +416,45 @@ In a first look run once by the AI drafter on the abstracts of the first 1,000 c
 
 `15 of 20 · below the bar · one unchecked first look · claims I83-C, I83-N, I83-E · chapter idea-083.html`
 
+### Idea 84 · Claims in titles
+
+When a quantum-physics paper is revised, does its title lose strong words more often than it gains them?
+
+**See what happened**
+
+**No.** **23.5%** of revised papers changed their title (133 of 565; first 1,000 quant-ph papers from 1 October 2024). By fixed word lists 8 titles got weaker, 8 stronger and 117 did not move, so the lists could not read most changes. Two of four predictions met. `●●○○ 2 of 4 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+In a first look run once by the AI drafter on the first 1,000 quant-ph papers submitted from 1 October 2024 [arXiv quant-ph titles ’24], 565 had been revised and 133 of those (23.5 percent) carry a different title in their latest version. By a fixed list of strong and hedging words, 8 titles got weaker, 8 got stronger and 117 did not move. Two of four predictions were met. The word lists are crude and nothing was checked by a person.
+
+`15 of 20 · below the bar · one unchecked first look · claims I84-C, I84-N, I84-E · chapter idea-084.html`
+
+### Idea 85 · Kept promises
+
+When a machine-learning abstract promises that code will be released, do fewer than half show a link two years later?
+
+**See what happened**
+
+**Yes.** **7 of 17** abstracts that promised code in October 2024 name a code host in their latest abstract or comment: fewer than half, but on only 17 papers. 5 still promise and 5 say nothing (all 4,832 cs.LG papers of that month). The 95 percent range on 7 of 17 is 18 to 65 percent, and the link may sit inside the paper. Two of four predictions met. `●●○○ 2 of 4 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+In a first look run once by the AI drafter on all 4,832 papers listed in cs.LG in October 2024 [arXiv cs.LG versions ’24], 17 first versions promised code and gave no link. Two years on, 7 of the 17 show a link to a code host in their latest abstract or comment, 5 still carry the promise and 5 say nothing. Two of four predictions were met. Seventeen papers is a small count, and nothing was checked by a person.
+
+`14 of 20 · below the bar · one unchecked first look · claims I85-C, I85-N, I85-E · chapter idea-085.html`
+
 > **OPEN-UNVERIFIED** — **Honest label:** every result in these cards was computed once by the AI system that proposed the idea, usually within the hour and usually with predictions written down before the numbers came in, and nobody has checked it. A card reports a first look, not a finding. Its headline is one number from that look; the idea’s own page gives the rest, including what failed. The scripts and their printed outputs are in the repository, in `ideas/first-looks`. That these looks were run once and are unchecked is claim `G3` in the public ledger.
 
 *Each card is one run by one machine. Rerun one, and the next version names you.*
 
-**One idea an hour, for 72 hours. Almost all of them untested.** For 72 hours from 17 December 2026 an AI system proposed one research idea an hour, from any discipline; that sprint ended at idea 73. By the author’s direction of 26 December 2026 a daily engine continues from idea 74, a few tested ideas a day. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82 and 83 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
+**One idea an hour, for 72 hours. Almost all of them untested.** For 72 hours from 17 December 2026 an AI system proposed one research idea an hour, from any discipline; that sprint ended at idea 73. By the author’s direction of 26 December 2026 a daily engine continues from idea 74, a few tested ideas a day. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84 and 85 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
 
 ## 02 The other 54: proposed, not tested
 
 These 54 ideas were written up and nothing in them has been tried. They are in the order they were proposed. Each has its own chapter page with the full argument and its sources.
 
-> **OPEN-UNVERIFIED** — **Honest label:** every idea on this page is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82 and 83 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
+> **OPEN-UNVERIFIED** — **Honest label:** every idea on this page is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84 and 85 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -976,7 +1004,7 @@ The earlier dossiers in this series were desk research: surveys, error budgets a
 
 So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.
 
-The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82 and 83 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
+The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84 and 85 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
 
 *An idea without a first measurement does not make the list.*
 
@@ -1000,7 +1028,7 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 
 ## 06 Every idea, ranked, and the checks
 
-The cards below show all 83 ideas ranked by the AI drafter’s total score. Under them, the console recomputes each total from its four parts.
+The cards below show all 85 ideas ranked by the AI drafter’s total score. Under them, the console recomputes each total from its four parts.
 
 ## Avenues
 
@@ -1082,10 +1110,12 @@ The cards below show all 83 ideas ranked by the AI drafter’s total score. Unde
 | Idea 79 · The drafter's own record | The AI drafter's own predictions come true 56 times in a hundred. It picks the predictions. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | owncards2026, outcomeguess2026 |
 | Idea 80 · The swelling paper | The median quantum physics paper grew from 11 pages to 18 in seven years, and a quarter now run to thirty or more. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | arxivpages2026, llmlength2025 |
 | Idea 83 · Code in the abstract | The share of machine-learning abstracts that name a code host climbed from 2 to 14 percent in six years, then fell to under 10. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | arxivcode2026 |
+| Idea 84 · It shrank, and it survived | About one revised quantum paper in four changes its title, and by a crude word count the claim is as likely to grow as to shrink. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | arxivtitles2026 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 | Idea 37 · The tide test | One fault fell into step with the tides before it broke. Check every other fault we have the data for. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | beauce2023, qtmpage, glasgow2025 |
 | Idea 75 · Was 2026 on the line? A straight line from 2023 against this year’s quantum error-correction record | A straight line drawn at the end of 2023 said 51 qubits for 2026’s largest error-correction experiment. The list says 97. Inside a factor of two, just. Conjecture with one unchecked first look, scored 14 of 20. | OPEN-UNVERIFIED | — | aqce2026, aqcepaper2025 |
 | Idea 78 · One name on the paper | One quantum paper in six now has a single author. Two years ago it was one in nine. Conjecture with one unchecked first look, scored 14 of 20. | OPEN-UNVERIFIED | — | arxivauthors2026, solofields2026 |
+| Idea 85 · Did the code arrive? Abstracts that promised a release, two years on | Of 17 abstracts that promised code in October 2024, 7 show a link two years later and 5 are still promising. Conjecture with one unchecked first look, scored 14 of 20. | OPEN-UNVERIFIED | — | arxivpromise2026 |
 | Idea 34 · The eye as a detector | Can you see a single photon? Decades on, the answer is still disputed. Be the detector. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | tinsley2016, holmes2018, vdreep2023 |
 | Idea 65 · Can your brain feel north? A home replication of the human magnetic-sense brainwave result | A 2019 lab reported that human brainwaves drop when the Earth-strength field around the head is swung counter-clockwise, and not when it is swung clockwise. The mirror-image swing is a free control. Two coil pairs and a hobby brainwave recorder can look for it. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | wangmagneto2019full |
 | Idea 77 · The silent abstract | One quantum abstract in a hundred mentions a language model. A year ago it was one in four hundred. The papers themselves are up by a third. Conjecture with one unchecked first look, scored 13 of 20. | OPEN-UNVERIFIED | — | arxivcounts2026, epochx2026 |
@@ -1425,8 +1455,23 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 83: one of four, two of three and one of three is four of ten predictions met, 40 percent
 - [PASS] Idea 83: with two of two in the fourth look, six of twelve predictions met, 50 percent
 - [PASS] Idea 83: with one of two in the fifth look, seven of fourteen predictions met, 50 percent
+- [PASS] Idea 84 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
+- [PASS] Idea 84: 133 of 565 revised papers is 23.5 percent
+- [PASS] Idea 84: 565 of 1,000 papers is 56.5 percent
+- [PASS] Idea 84: 68 of 301 is 22.6 percent
+- [PASS] Idea 84: 65 of 264 is 24.6 percent
+- [PASS] Idea 84: 8 and 8 and 117 make 133
+- [PASS] Idea 84: 301 and 264 make 565
+- [PASS] Idea 84: 9.96 words less 9.49 is 0.47
+- [PASS] Idea 85 total: upside 2 + novelty 2 + data speed 5 + solo fit 5 = 14 of 20
+- [PASS] Idea 85: 7 of 17 is 41 percent
+- [PASS] Idea 85: 17 of 4,832 is 0.35 percent
+- [PASS] Idea 85: 587 of 4,832 is 12.1 percent
+- [PASS] Idea 85: 3 of 17 is 18 percent
+- [PASS] Idea 85: 7 of 14 is 50 percent
+- [PASS] Idea 85: 7 and 5 and 5 make 17
 
-**TOTAL: 331 checks · 331 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 346 checks · 346 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 ## References
 
@@ -1545,6 +1590,10 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - **MetFns rate tables** — The author of an R package for visual meteor data (2014). Yearly rate tables from the Visual Meteor Database for 27 years between 1984 and 2011: each row has an observer code, a site, a date and time, an effective time, a cloud factor, a limiting magnitude and the number of sporadic meteors counted. Loaded and analysed once by the AI drafter’s script; no person read them. *MetFns, ‘Analysis of Visual Meteor Data’, version 1.0, GitHub mirror cran/MetFns; script and printed output in ideas/first-looks (idea 82)*
 
 - **arXiv cs.LG abstracts ’26** — arXiv’s public query interface, queried 29 December 2026. For October of 2018, 2020, 2022, 2024 and 2026, the first 1,000 papers listed in cs.LG in order of submission, and their abstracts. The interface reported 1,241, 2,897, 3,267, 4,832 and 7,010 papers for those months. Read by a script; no person read any paper. *export.arxiv.org/api/query; script and printed output in ideas/first-looks (idea 83)*
+
+- **arXiv quant-ph titles ’24** — arXiv’s public query interface, queried 30 December 2026. The first 1,000 papers listed in quant-ph submitted from 1 October 2024, in order of submission: for each, the latest version's title, its version number and whether a journal reference is given; and for the 565 with two or more versions, the title of version 1. The interface reported 3,771 papers for October to December 2024. Read by a script; no person read any title. *export.arxiv.org/api/query; script and printed output in ideas/first-looks (idea 84)*
+
+- **arXiv cs.LG versions ’24** — arXiv’s public query interface, queried 30 December 2026. Every paper listed in cs.LG submitted in October 2024 (4,832): the abstract and comment field of the latest version, and, for the 2,496 with two or more versions, of version 1. Read by a script; no person read any paper and no link was opened. *export.arxiv.org/api/query; script and printed output in ideas/first-looks (idea 85)*
 
 - **Arlt ’25** — Arlt, Gu and Krenn (2025). Describes AI-Mandel, an LLM agent that forms quantum-physics ideas from the literature and turns them into experiment designs with a domain-specific design tool. Its abstract reports ideas and follow-up papers but no laboratory run, which is the gap this idea aims at. *‘Towards autonomous quantum physics research using LLM agents with access to intelligent tools’, arXiv:2511.11752, submitted 13 Nov 2025 (preprint)*
 

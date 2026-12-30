@@ -1,0 +1,193 @@
+{
+ "n": 84,
+ "name": "It shrank, and it survived: when a paper is revised, does its title change, and does the claim get weaker?",
+ "field": "Science of science; quantum physics",
+ "slot": "Wednesday 30 December 2026, 10:10 PT (daily engine)",
+ "scores": {
+  "upside": 3,
+  "novelty": 2,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet, tested once: a first draft claims more than the version that survives review, so when a title changes between version 1 and the latest version, strong words should leave more often than they arrive.",
+ "summary": "In a first look run once by the AI drafter on the first 1,000 quant-ph papers submitted from 1 October 2024 [[arxivtitles2026]], 565 had been revised and 133 of those (23.5 percent) carry a different title in their latest version. By a fixed list of strong and hedging words, 8 titles got weaker, 8 got stronger and 117 did not move. Two of four predictions were met. The word lists are crude and nothing was checked by a person.",
+ "pitch": [
+  "A paper is reported to have appeared in print on 16 December 2026 under a title claiming evidence for superconductivity above 270 kelvin; its first draft, a year earlier, had room temperature and 298 kelvin in the title [[lascdraft2025]]. The claim shrank, and it survived.",
+  "How common is that? arXiv keeps every version of a paper, so the title of version 1 can be set beside the title of the latest version [[arxivtitles2026]].",
+  "The count: the first 1,000 quantum-physics papers submitted from 1 October 2024, old enough to have been revised and published. 565 had two or more versions.",
+  "Of those 565, 133 changed their title: 23.5 percent, about one revised paper in four.",
+  "Then the direction. A list of 34 strong words (first, novel, optimal, exact, universal and so on) and 23 hedging words (towards, evidence, possible, bounds and so on) was fixed before the run. A title's score is strong words minus hedges.",
+  "8 titles scored lower after revision, 8 scored higher, 117 scored the same. By this measure the claim is as likely to grow as to shrink."
+ ],
+ "pitch_punch": "About one revised quantum paper in four changes its title, and by a crude word count the claim is as likely to grow as to shrink.",
+ "why_now": [
+  "The titles are free; the count took seven requests and half a minute [[arxivtitles2026]].",
+  "First run, by the AI drafter, four predictions written first, each with a probability. Met (given 70 percent): at least 10 in 100 revised papers changed title; it was 23.5 (95 percent range 20.0 to 27.0). Not met (60 percent): weaker titles were expected to outnumber stronger ones; it was 8 against 8. Not met (55 percent): papers with a journal reference were expected to change title more often; they changed in 22.6 percent of cases against 24.6 percent without one. Met (50 percent): changed titles are longer afterwards, 9.96 words against 9.49.",
+  "The sink test was written first: under 3 in 100 would have ended the question. It does not sink.",
+  "What the lists saw is thin: among the 133 changed titles no listed word appears more than three times, so 117 of them changed in ways the lists cannot read.",
+  "The six largest falls, printed by the script, are mostly a specific method replacing a broad claim, for example an optimal success probability becoming a named technique."
+ ],
+ "why_punch": "If titles change this often, the first title of a paper is a draft claim, and anything that reads papers by title, a person or a machine, is reading drafts.",
+ "experiment": [
+  "Day 0, done once by the AI drafter and unchecked: the count above.",
+  "Days 1 to 2: read a sample of 60 changed pairs by hand rule, written first: narrower, broader, renamed, or reworded, with a second reader for agreement.",
+  "Days 3 to 7: the same count in a field with stronger claims in titles (superconductivity, machine learning), and against the published title where a DOI is given.",
+  "Days 8 to 14: test whether a language model, shown only version 1, is expected to predict which titles will change."
+ ],
+ "exp_punch": "Next: sort 60 changed pairs by a rule written first, because the word lists could not read 117 of 133.",
+ "breakthrough": [
+  "A dated, re-runnable rate of title change between first and latest version.",
+  "A test bed for whether a reader, human or machine, can tell a draft claim from a settled one.",
+  "A way to weigh the titles in any literature count that reads version 1."
+ ],
+ "risks": [
+  "The word lists are crude and were not tuned: they scored 117 of 133 changed titles as unmoved, so the 8 against 8 says little about direction.",
+  "A changed title can be an editor's or a journal's style, not a change of claim.",
+  "The latest arXiv version is not always the published one, and a journal reference is typed by the authors and often missing.",
+  "One field and one window: the first 1,000 papers reach about 24 October 2024.",
+  "No search was made for earlier studies of title changes between versions; this has very probably been measured before.",
+  "No title was read by a person."
+ ],
+ "open": "that revision does not, on average, weaken the claim in a quantum-physics title is a conjecture resting on a word count that could not read most of the changes; the rate of change, 23.5 percent of revised papers, is the firmer number.",
+ "risk_punch": "The cheapest way this dies: a hand sort of the changed pairs shows most are narrowings the word lists missed.",
+ "rejected": [
+  "Two candidates were sketched for this slot and both were tested. Neither reaches the sprint’s bar, and both are published as tested first looks, by the author’s direction of 26 December 2026 to keep a daily engine running after the sprint.",
+  "Counting how often superconductivity titles use the word evidence since two retractions. Dropped before any count: one word in one small field, and the day's own example would have chosen the word."
+ ],
+ "score_note": "Upside 3: a simple rate that changes how titles should be read. Novelty 2: version histories have been studied by others and no search was made. Data speed 5: tested in half a minute. Solo fit 5: one script. Total 15, below the sprint's bar.",
+ "cost": "Nothing but time. The titles are free. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 84: 133 of 565 revised papers is 23.5 percent",
+   "expr": "133 / 565 * 100",
+   "lo": 23.5,
+   "hi": 23.6
+  },
+  {
+   "label": "Idea 84: 565 of 1,000 papers is 56.5 percent",
+   "expr": "565 / 10",
+   "lo": 56.5,
+   "hi": 56.5
+  },
+  {
+   "label": "Idea 84: 68 of 301 is 22.6 percent",
+   "expr": "68 / 301 * 100",
+   "lo": 22.5,
+   "hi": 22.6
+  },
+  {
+   "label": "Idea 84: 65 of 264 is 24.6 percent",
+   "expr": "65 / 264 * 100",
+   "lo": 24.6,
+   "hi": 24.7
+  },
+  {
+   "label": "Idea 84: 8 and 8 and 117 make 133",
+   "expr": "8 + 8 + 117",
+   "lo": 133,
+   "hi": 133
+  },
+  {
+   "label": "Idea 84: 301 and 264 make 565",
+   "expr": "301 + 264",
+   "lo": 565,
+   "hi": 565
+  },
+  {
+   "label": "Idea 84: 9.96 words less 9.49 is 0.47",
+   "expr": "(996 - 949) / 100",
+   "lo": 0.47,
+   "hi": 0.47
+  }
+ ],
+ "card_cites": [
+  "arxivtitles2026"
+ ],
+ "tried": "One count with four predictions written down first was run once by the AI drafter on 30 December 2026 on the first 1,000 papers listed in quant-ph from 1 October 2024. Of 565 revised papers, 133 (23.5 percent) changed title; by fixed word lists 8 got weaker, 8 stronger and 117 did not move; two of four predictions were met. The word lists could not read most changes; no title was read by a person, and nothing was checked by a person.",
+ "card": {
+  "order": 30,
+  "topic": "Claims in titles",
+  "ask": "When a quantum-physics paper is revised, does its title lose strong words more often than it gains them?",
+  "answer": "No",
+  "big": "23.5%",
+  "says": "of revised papers changed their title (133 of 565; first 1,000 quant-ph papers from 1 October 2024). By fixed word lists 8 titles got weaker, 8 stronger and 117 did not move, so the lists could not read most changes. Two of four predictions met.",
+  "met": 2,
+  "of": 4
+ },
+ "cites": {
+  "arxivtitles2026": {
+   "chip": "arXiv quant-ph titles ’24",
+   "who": "arXiv’s public query interface, queried 30 December 2026",
+   "what": "The first 1,000 papers listed in quant-ph submitted from 1 October 2024, in order of submission: for each, the latest version's title, its version number and whether a journal reference is given; and for the 565 with two or more versions, the title of version 1. The interface reported 3,771 papers for October to December 2024. Read by a script; no person read any title.",
+   "src": "export.arxiv.org/api/query; script and printed output in ideas/first-looks (idea 84)",
+   "kind": "repo",
+   "read": "page"
+  },
+  "lascdraft2025": {
+   "chip": "La-Sc-H draft ’25",
+   "who": "Authors of a 2025 preprint on a lanthanum-scandium hydride, and the journal page for its published version",
+   "what": "The preprint’s title claims room-temperature superconductivity at 298 K in the ternary La-Sc-H system at high pressure; read through an automated reader. The published title, Evidence for superconductivity above 270 K in pressurized ternary La-Sc-H (Nature, 16 December 2026), was seen only as a search excerpt of the journal page; the page would not open.",
+   "src": "arXiv:2510.01273; Nature, doi 10.1038/s41586-026-11438-y",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I84-C",
+   "Idea 84 conjecture: revision is expected to change about one quantum-physics title in four, and we conjecture that it does not, on average, weaken the claim",
+   "EST",
+   "no hand reading; one count run once by the AI drafter (I84-D1); proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I84-N",
+   "A rate of title change between version 1 and the latest version for quant-ph papers of October 2024 is, to our knowledge, not published",
+   "NOVEL",
+   "no search made; version histories have been studied by others; doubtful",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I84-E",
+   "Idea 84 scores: upside 3, novelty 2, data speed 5, solo fit 5; total 15, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I84-D1",
+   "One run on the first 1,000 quant-ph papers from 1 October 2024 (interface total for October to December 3,771; last paper read 2410.19286): two or more versions 565; title changed 133 (23.5 percent, 95 percent range 20.0 to 27.0); by word lists fixed first, weaker 8, stronger 8, level 117; with a journal reference 68 of 301 changed, without 65 of 264; mean length of changed titles 9.49 words in version 1 and 9.96 in the latest; predictions met 2 of 4 (at least 10 in 100, given 70 percent: met; weaker outnumber stronger, 60 percent: not met; journal reference changes more, 55 percent: not met; longer afterwards, 50 percent: met); sink test not triggered",
+   "EST",
+   "ideas/first-looks/idea-084-titles-between-versions.py and its .out.txt; run once by the AI drafter, unchecked",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I84-X1",
+   "Assumptions: the first 1,000 papers of the window stand for the field; the word lists measure the strength of a claim; the latest arXiv version stands for the revised paper",
+   "EST",
+   "none; drafter's assumptions",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I84-N1",
+   "Sums only: 133 / 565 is 23.5 percent; 565 / 1,000 is 56.5 percent; 68 / 301 is 22.6 percent; 65 / 264 is 24.6 percent; 8 + 8 + 117 is 133; 301 + 264 is 565; 9.96 - 9.49 is 0.47",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I84-S1",
+   "arXiv's public query interface returns titles, version numbers and journal references by category, date and versioned id (export.arxiv.org)",
+   "REPORTED",
+   "queried once by the drafter's script; no person read the papers",
+   "REPORTED"
+  ],
+  [
+   "I84-S2",
+   "A 2025 preprint titled with room-temperature superconductivity at 298 K (arXiv:2510.01273) was published in Nature on 16 December 2026 under a title claiming evidence for superconductivity above 270 K",
+   "CITE",
+   "preprint read by an automated reader; the published title seen as a search-engine excerpt only, journal page not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

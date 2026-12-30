@@ -1,0 +1,10 @@
+cs.LG, October 2024: 4832 papers listed, 4832 read; 2496 revised at least once; version 1 text missing for 0
+version 1 already names a code host: 587 of 4832 (12.1%)
+version 1 PROMISES code and gives no link: 17 of 4832 (0.35%)
+of those 17: ARRIVED 7 (41%, 95% 18 to 65) | STILL PROMISING 5 | SILENT 5
+never revised: 3 of 17 (18%); among the 14 revised, ARRIVED 7 (50%)
+K1 fewer than half show a link: MET
+K2 at least 30 in 100 never revised: NOT MET
+K3 among revised, at least half show a link: MET
+K4 at least 20 promising papers: NOT MET
+SINK (fewer than 10 promising papers): does not sink

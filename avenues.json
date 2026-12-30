@@ -887,6 +887,16 @@
    ]
   },
   {
+   "name": "Idea 84 · It shrank, and it survived",
+   "thesis": "About one revised quantum paper in four changes its title, and by a crude word count the claim is as likely to grow as to shrink. Conjecture with one unchecked first look, scored 15 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "arxivtitles2026"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -930,6 +940,16 @@
    "cites": [
     "arxivauthors2026",
     "solofields2026"
+   ]
+  },
+  {
+   "name": "Idea 85 · Did the code arrive? Abstracts that promised a release, two years on",
+   "thesis": "Of 17 abstracts that promised code in October 2024, 7 show a link two years later and 5 are still promising. Conjecture with one unchecked first look, scored 14 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "arxivpromise2026"
    ]
   },
   {
@@ -2940,6 +2960,96 @@
     "expr": "(1 + 2 + 1 + 2 + 1) * 100 / (4 + 3 + 3 + 2 + 2)",
     "lo": 50.0,
     "hi": 50.0
+   },
+   {
+    "label": "Idea 84 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
+    "expr": "3 + 2 + 5 + 5",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 84: 133 of 565 revised papers is 23.5 percent",
+    "expr": "133 / 565 * 100",
+    "lo": 23.5,
+    "hi": 23.6
+   },
+   {
+    "label": "Idea 84: 565 of 1,000 papers is 56.5 percent",
+    "expr": "565 / 10",
+    "lo": 56.5,
+    "hi": 56.5
+   },
+   {
+    "label": "Idea 84: 68 of 301 is 22.6 percent",
+    "expr": "68 / 301 * 100",
+    "lo": 22.5,
+    "hi": 22.6
+   },
+   {
+    "label": "Idea 84: 65 of 264 is 24.6 percent",
+    "expr": "65 / 264 * 100",
+    "lo": 24.6,
+    "hi": 24.7
+   },
+   {
+    "label": "Idea 84: 8 and 8 and 117 make 133",
+    "expr": "8 + 8 + 117",
+    "lo": 133,
+    "hi": 133
+   },
+   {
+    "label": "Idea 84: 301 and 264 make 565",
+    "expr": "301 + 264",
+    "lo": 565,
+    "hi": 565
+   },
+   {
+    "label": "Idea 84: 9.96 words less 9.49 is 0.47",
+    "expr": "(996 - 949) / 100",
+    "lo": 0.47,
+    "hi": 0.47
+   },
+   {
+    "label": "Idea 85 total: upside 2 + novelty 2 + data speed 5 + solo fit 5 = 14 of 20",
+    "expr": "2 + 2 + 5 + 5",
+    "lo": 14,
+    "hi": 14
+   },
+   {
+    "label": "Idea 85: 7 of 17 is 41 percent",
+    "expr": "7 / 17 * 100",
+    "lo": 41.1,
+    "hi": 41.2
+   },
+   {
+    "label": "Idea 85: 17 of 4,832 is 0.35 percent",
+    "expr": "17 / 4832 * 100",
+    "lo": 0.35,
+    "hi": 0.36
+   },
+   {
+    "label": "Idea 85: 587 of 4,832 is 12.1 percent",
+    "expr": "587 / 4832 * 100",
+    "lo": 12.1,
+    "hi": 12.2
+   },
+   {
+    "label": "Idea 85: 3 of 17 is 18 percent",
+    "expr": "3 / 17 * 100",
+    "lo": 17.6,
+    "hi": 17.7
+   },
+   {
+    "label": "Idea 85: 7 of 14 is 50 percent",
+    "expr": "7 / 14 * 100",
+    "lo": 50,
+    "hi": 50
+   },
+   {
+    "label": "Idea 85: 7 and 5 and 5 make 17",
+    "expr": "7 + 5 + 5",
+    "lo": 17,
+    "hi": 17
    }
   ]
  }

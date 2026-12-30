@@ -1,0 +1,169 @@
+{
+ "n": 85,
+ "name": "Did the code arrive? Abstracts that promised a release, two years on",
+ "field": "Machine learning; science of science",
+ "slot": "Wednesday 30 December 2026, 10:10 PT (daily engine)",
+ "scores": {
+  "upside": 2,
+  "novelty": 2,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet, tested once: when a machine-learning abstract says the code will be released, fewer than half of those papers are expected to show a link in their abstract or comment two years later.",
+ "summary": "In a first look run once by the AI drafter on all 4,832 papers listed in cs.LG in October 2024 [[arxivpromise2026]], 17 first versions promised code and gave no link. Two years on, 7 of the 17 show a link to a code host in their latest abstract or comment, 5 still carry the promise and 5 say nothing. Two of four predictions were met. Seventeen papers is a small count, and nothing was checked by a person.",
+ "pitch": [
+  "Some abstracts say the code will be released: upon acceptance, upon publication, soon.",
+  "arXiv keeps every version, so the first version's promise can be set beside what the latest version says [[arxivpromise2026]].",
+  "The count: every paper listed in machine learning in October 2024, 4,832 of them. In 587 the first version already names a code host. In 17 it promises code and gives no link.",
+  "Two years and two months later: 7 of the 17 name a code host in the abstract or the comment. 5 still carry the promise. 5 say nothing.",
+  "Only 3 of the 17 were never revised. Among the 14 that were, half show a link."
+ ],
+ "pitch_punch": "Of 17 abstracts that promised code in October 2024, 7 show a link two years later and 5 are still promising.",
+ "why_now": [
+  "The abstracts are free; the count took about two minutes [[arxivpromise2026]].",
+  "First run, by the AI drafter, four predictions written first, each with a probability. Met (given 60 percent): fewer than half show a link, 7 of 17. Not met (55 percent): at least 30 in 100 were expected never to be revised; it was 3 of 17. Met (50 percent): among the revised, at least half show a link, 7 of 14. Not met (60 percent): at least 20 promising papers were expected; there were 17.",
+  "The sink test was written first: fewer than 10 promising papers would have said nothing. It does not sink, but 17 is close, and the 95 percent range on 7 of 17 runs from 18 to 65 percent.",
+  "Promises are rare: 17 in 4,832 first versions, against 587 that already name a code host."
+ ],
+ "why_punch": "A promise in an abstract is a claim about the future that anyone can check later for nothing; a count like this, kept up, is expected to show whether the promise means anything.",
+ "experiment": [
+  "Day 0, done once by the AI drafter and unchecked: the count above.",
+  "Days 1 to 2: the same count over twelve months of 2024, to reach about 200 promises, with the rule written first.",
+  "Days 3 to 7: for the papers with no link, open the paper and search its text for a code address.",
+  "Days 8 to 14: for the links that arrived, open them and record whether code is there."
+ ],
+ "exp_punch": "Next: twelve months instead of one, to turn 17 promises into about 200.",
+ "breakthrough": [
+  "A dated, re-runnable rate at which promised code appears.",
+  "A baseline for venues or tools that remind authors of a promise."
+ ],
+ "risks": [
+  "Seventeen papers: the share that arrived, 41 percent, has a 95 percent range of 18 to 65.",
+  "The link may be in the paper itself and not in the abstract or comment; no paper was opened.",
+  "A link is not working code; no link was opened.",
+  "The wording pattern misses other ways of promising, so the 17 are not all the promises.",
+  "One field, one month.",
+  "No search was made for earlier counts of kept promises; this has probably been measured before."
+ ],
+ "open": "that fewer than half of promised code releases show up as a link within two years is a conjecture resting on 17 papers and on abstracts and comments alone.",
+ "risk_punch": "The cheapest way this dies: opening the ten papers with no link shows most of them carry the address inside the paper.",
+ "rejected": [
+  "Two candidates were sketched for this slot and both were tested. Neither reaches the sprint’s bar, and both are published as tested first looks, by the author’s direction of 26 December 2026 to keep a daily engine running after the sprint.",
+  "Counting promises in the latest versions only. Dropped before any count: a promise that was kept would have been replaced by its link and never counted."
+ ],
+ "score_note": "Upside 2: a small, checkable rate. Novelty 2: code availability has been tracked by others and no search was made. Data speed 5: tested in two minutes. Solo fit 5: one script. Total 14, below the sprint's bar.",
+ "cost": "Nothing but time. The abstracts are free. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 85: 7 of 17 is 41 percent",
+   "expr": "7 / 17 * 100",
+   "lo": 41.1,
+   "hi": 41.2
+  },
+  {
+   "label": "Idea 85: 17 of 4,832 is 0.35 percent",
+   "expr": "17 / 4832 * 100",
+   "lo": 0.35,
+   "hi": 0.36
+  },
+  {
+   "label": "Idea 85: 587 of 4,832 is 12.1 percent",
+   "expr": "587 / 4832 * 100",
+   "lo": 12.1,
+   "hi": 12.2
+  },
+  {
+   "label": "Idea 85: 3 of 17 is 18 percent",
+   "expr": "3 / 17 * 100",
+   "lo": 17.6,
+   "hi": 17.7
+  },
+  {
+   "label": "Idea 85: 7 of 14 is 50 percent",
+   "expr": "7 / 14 * 100",
+   "lo": 50,
+   "hi": 50
+  },
+  {
+   "label": "Idea 85: 7 and 5 and 5 make 17",
+   "expr": "7 + 5 + 5",
+   "lo": 17,
+   "hi": 17
+  }
+ ],
+ "card_cites": [
+  "arxivpromise2026"
+ ],
+ "tried": "One count with four predictions written down first was run once by the AI drafter on 30 December 2026 on all 4,832 papers listed in cs.LG in October 2024. Seventeen first versions promised code and gave no link; in their latest versions 7 name a code host in the abstract or comment, 5 still promise and 5 say nothing; two of four predictions were met. Seventeen is a small count; no paper and no link was opened, and nothing was checked by a person.",
+ "card": {
+  "order": 31,
+  "topic": "Kept promises",
+  "ask": "When a machine-learning abstract promises that code will be released, do fewer than half show a link two years later?",
+  "answer": "Yes",
+  "big": "7 of 17",
+  "says": "abstracts that promised code in October 2024 name a code host in their latest abstract or comment: fewer than half, but on only 17 papers. 5 still promise and 5 say nothing (all 4,832 cs.LG papers of that month). The 95 percent range on 7 of 17 is 18 to 65 percent, and the link may sit inside the paper. Two of four predictions met.",
+  "met": 2,
+  "of": 4
+ },
+ "cites": {
+  "arxivpromise2026": {
+   "chip": "arXiv cs.LG versions ’24",
+   "who": "arXiv’s public query interface, queried 30 December 2026",
+   "what": "Every paper listed in cs.LG submitted in October 2024 (4,832): the abstract and comment field of the latest version, and, for the 2,496 with two or more versions, of version 1. Read by a script; no person read any paper and no link was opened.",
+   "src": "export.arxiv.org/api/query; script and printed output in ideas/first-looks (idea 85)",
+   "kind": "repo",
+   "read": "page"
+  }
+ },
+ "ledger": [
+  [
+   "I85-C",
+   "Idea 85 conjecture: fewer than half of the machine-learning abstracts that promise a code release are expected to show a link to a code host within two years",
+   "EST",
+   "no paper or link opened; one count run once by the AI drafter (I85-D1); proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I85-N",
+   "A count of kept code promises between version 1 and the latest version for cs.LG papers of October 2024 is, to our knowledge, not published",
+   "NOVEL",
+   "no search made; code availability has been tracked by others; doubtful",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I85-E",
+   "Idea 85 scores: upside 2, novelty 2, data speed 5, solo fit 5; total 14, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I85-D1",
+   "One run on all 4,832 papers listed in cs.LG in October 2024 (2,496 with two or more versions; version 1 text obtained for all): version 1 already names a code host in 587 (12.1 percent); version 1 promises code and gives no link in 17 (0.35 percent); of those 17 the latest abstract or comment names a code host in 7 (41 percent, 95 percent range 18 to 65), still promises in 5, says neither in 5; never revised 3; among the 14 revised, 7 show a link; predictions met 2 of 4 (fewer than half show a link, given 60 percent: met; at least 30 in 100 never revised, 55 percent: not met; among revised at least half show a link, 50 percent: met; at least 20 promising papers, 60 percent: not met); sink test not triggered",
+   "EST",
+   "ideas/first-looks/idea-085-did-the-code-arrive.py and its .out.txt; run once by the AI drafter, unchecked",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I85-X1",
+   "Assumptions: a code host named in the abstract or comment means the promise was kept; the wording pattern catches the usual promises; one month stands for the field",
+   "EST",
+   "none; drafter's assumptions",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I85-N1",
+   "Sums only: 7 / 17 is 41 percent; 17 / 4,832 is 0.35 percent; 587 / 4,832 is 12.1 percent; 3 / 17 is 18 percent; 7 / 14 is 50 percent; 7 + 5 + 5 is 17",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I85-S1",
+   "arXiv's public query interface returns abstracts and comments by category, date and versioned id (export.arxiv.org)",
+   "REPORTED",
+   "queried once by the drafter's script; no person read the papers",
+   "REPORTED"
+  ]
+ ]
+}
