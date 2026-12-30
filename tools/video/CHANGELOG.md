@@ -301,3 +301,5 @@ Known rough edges: the worlds are stylised (boards, crowds, sheets and the latti
 so). The ledger episode's two columns stand partly off the frame. The three chess-engine episodes share one board. A 90-second
 episode is about 15 MB; the connector that uploads to YouTube takes 100 MB at most. Motion and sound are judged only on sampled
 frames and measured levels by the maker.
+
+118. 29 Dec 2026, idea 82, third build: the answer picture (kind `fall`) takes an optional `pts` list and draws the measured bins as warm dots on the curve, so the fall is shown as data and not only as a fitted line. The six points come from `ideas/first-looks/idea-082-binned-described.py`.

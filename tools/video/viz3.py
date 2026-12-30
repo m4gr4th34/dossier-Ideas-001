@@ -1049,6 +1049,11 @@ class Viz:
         intro = min(1.0, u * 12) * (1 - min(1.0, max(bars, curve) * 5)); cu = min(1.0, u / 0.2)
         if intro > 0: s._met(P, C, S, r, t, 23000, 10, 0.0, 582, box=(-0.8, 0.8, -0.55, 0.6)); C[23000:26000] *= intro; s.lab += [(0.0, 0.1, 0.0, format(int(921472 * cu), ',') + ' SPORADIC METEORS', s.WARM, intro), (0.0, -0.06, 0.0, format(int(5111 * cu), ',') + ' WATCHERS', teal * 1.1, intro), (0.0, -0.22, 0.0, '27 YEARS, 1984 TO 2011', s.BLUE * 1.5, intro)]
         e = float(np.clip(curve * 6 - 5, 0, 1)); mk = slice(21000, 23000); P[mk, 0] = X(1.0) + g[mk, 0] * 0.003; P[mk, 1] = -0.6 + r[mk, 1] * (Y(fb ** -1) + 0.6); C[mk] = s.BLUE[None, :] * (0.9 * e * (np.sin(r[mk, 1] * 50) > 0))[:, None]; S[mk] = 0.85
+        pts = cfg.get('pts', [])
+        if intro <= 0:
+            for i, (px, py) in enumerate(pts):
+                b = slice(23000 + 400 * i, 23000 + 400 * (i + 1)); rad = np.sqrt(r[b, 0]) * 0.03; ph = r[b, 1] * 2 * math.pi; a_ = float(np.clip((curve * 1.5 - px) / 0.1, 0, 1)); P[b, 0] = X(px) + rad * np.cos(ph); P[b, 1] = Y(py) + rad * np.sin(ph); C[b] = s.WARM * (1.9 * a_); S[b] = 0.9
+            if pts: s.lab.append((0.6, -0.06, 0.0, cfg.get('pts_text', 'DOTS: THE COUNTS, IN SIX BINS'), s.WARM, e))
         s.lab += [(0.5, 0.06, 0.0, cfg.get('found_text', 'SOLID: MEASURED, 2.35 TIMES FEWER'), teal * 1.1, e), (-0.36, -0.48, 0.0, cfg.get('usual_text', 'DASHED: THE USUAL FACTOR, 3'), s.WARM, e), (X(0.0), -0.7, 0.0, '0', s.BLUE * 1.4, min(1.0, curve * 8)), (X(1.0), -0.7, 0.0, '1 MAGNITUDE TAKEN', s.BLUE * 1.4, min(1.0, curve * 8)), (0.3, 0.26, 0.0, 'SHARE OF METEORS STILL COUNTED', s.BLUE * 1.4, min(1.0, curve * 8))]
         return P, C, S, 0.0, 0.0
     def k_noisyruler(s, cfg, u, tau, t):
