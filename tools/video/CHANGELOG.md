@@ -333,3 +333,5 @@ qubits). The helper also let a picture use more grains than the shared cloud and
 six stills of an older episode were rendered before and after and matched pixel for pixel. Not to be reused in other videos.
 122. 29 Dec 2026, `render2.py`: a title element may carry `px`, which sets its size outright; used so that a 40-letter hero
 title sits on one line and does not leave one word alone on a second.
+
+123. 29 Dec 2026, `PICTURES-GUIDE.md`: the guide handed to every helper that makes the pictures, written by the helper that made the first set. It teaches the tools only (the kind skeleton, coordinates, safe areas, timing from words, stills, build, thumbnail, checks, traps, the two-take hand-backs) and opens with the rule that every scene of every video gets a new picture made for what it says. With it, four small tools: `stills.py` (test frames, or frames from a finished film), `check_labels.py` (sweeps every label through every scene for clipping and overlap), `check_old_kinds.py` (compares an older episode's stills pixel by pixel before and after a change), `install_kinds.py` (adds new kinds to the current `viz3.py`; tested on a copy only so far).
