@@ -1,0 +1,193 @@
+{
+ "n": 82,
+ "name": "The Moon and the meteor law: does a watcher’s count fall by the textbook factor for each magnitude of sky lost?",
+ "field": "Astronomy; meteor science; measurement",
+ "slot": "Tuesday 29 December 2026, 16:10 PT (daily engine)",
+ "scores": {
+  "upside": 3,
+  "novelty": 3,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet, tested once: meteor watchers correct a count for a poor sky by a fixed factor for every magnitude of limit lost, about 3 for sporadic meteors. The Moon takes a known amount of limit away, so it can measure that factor directly. In a first look run once by the AI drafter on 921,472 sporadic meteors counted by 5,111 observers from 1984 to 2011, the count fell by a factor of 2.35 for each magnitude that the Moon took (2.21 to 2.43), not 3. Read off the limits the watchers wrote down, whatever changed them, the factor was only 1.79. Three of five written predictions were met. We conjecture that the standard correction is expected to overstate moonlit sporadic rates by about a quarter for each magnitude lost; one archive and one run cannot show that.",
+ "summary": "Meteor watchers scale a count to a standard sky by multiplying it by a population index raised to the magnitudes of limit lost [[zhrformula2002]], and for sporadic meteors the index is usually taken as about 3 [[imcslides2013]]. In a first look run once by the AI drafter on 27 years of visual counts [[metfnsrates]], the sporadic count fell by a factor of 2.35 per magnitude of limit taken by the Moon (2.21 to 2.43), and by 1.79 per magnitude of limit as written down (1.70 to 1.87). The written limit moved 0.97 magnitudes for each magnitude the Moon model predicted. Three of five predictions written first were met; both misses were guesses that the plain factor would be near 3.",
+ "pitch": [
+  "Count meteors under a hazy or moonlit sky and you see fewer. To compare nights, watchers multiply the count up: by about 3 for every magnitude of faintest star lost, for the meteors that belong to no shower [[imcslides2013]].",
+  "That factor comes from how meteor brightnesses are distributed. Nobody gets to turn the sky’s brightness up and down to check it.",
+  "The Moon does. It takes a known amount of limit away, hour by hour. So the drafter asked how fast the same watcher’s count falls as the Moon takes more.",
+  "The answer from 921,472 sporadic meteors: a factor of 2.35 per magnitude, not 3. And when the fall is read from the limits the watchers wrote down, the factor is only 1.79, because a written limit is a noisy reading.",
+  "One run, by the AI drafter, with five predictions written first; three were met."
+ ],
+ "pitch_punch": "The Moon dims the sky by a known amount. Counts fall by 2.35 for each magnitude it takes, where the standard correction assumes about 3.",
+ "why_now": [
+  "The data were already in hand from idea 52: yearly tables of visual meteor counts for 27 years between 1984 and 2011, each row with an observer, a site, a time, a limiting magnitude and the number of sporadic meteors seen [[metfnsrates]]. After filters, 137,263 count periods, 117,803 hours and 921,472 sporadic meteors.",
+  "First run, by the AI drafter, five predictions written first with a probability on each; the first attempt stopped at a naming slip before any number was printed. Inside observer-site pairs, with the hour of the night and the month held fixed: not met (given 85 percent), the factor per written magnitude of limit was expected between 2.0 and 4.0 and came out at 1.79 (1.70 to 1.87); not met (55 percent), between 2.5 and 3.5.",
+  "Met (60 percent): the written limit moves 0.97 magnitudes (0.93 to 1.02) for each magnitude of loss predicted from the Moon model and the vision curve of idea 52. Met (70 percent): the factor read from the Moon alone is larger than the plain one, 2.35 (2.21 to 2.43), a ratio of 1.31 (1.23 to 1.40). Met (50 percent): it lies between 2.0 and 4.0.",
+  "Raw rates, before any model: 8.36 sporadic meteors an hour with the Moon down, at a median limit of 6.00, and 4.34 where the predicted loss is over half a magnitude, at a median limit of 5.20.",
+  "What the standard says, seen as search excerpts only: the hourly rate is scaled by the population index raised to 6.5 less the limiting magnitude [[zhrformula2002]], with about 3.0 as the typical index for sporadic meteors [[imcslides2013]]. A 2024 paper, read in part, sets out why a watcher has no hard limit: the chance of seeing a meteor depends on how much brighter it is than the limit and how far it is from the line of sight [[moorhead2024]]. Under a pure power law of brightness that leaves the factor per magnitude equal to the index, so 2.35 against 3 is a real difference if both the count and the law are right."
+ ],
+ "why_punch": "Every published visual meteor rate from a moonlit night leans on this factor, and the Moon is the one lamp that can test it.",
+ "experiment": [
+  "Day 0, done once by the AI drafter and unchecked: the count above.",
+  "Days 1 to 2: checks that could sink it. A placebo with the Moon below the horizon, the same estimate in independent halves of the data, and dim against bright Moons.",
+  "Days 3 to 7: the same measurement for the large showers, with the radiant’s height handled, to compare with the index each shower is given from its magnitude counts.",
+  "Days 8 to 14: the complete observer files through 2025, and the magnitude distributions of the same sporadic meteors, to see whether the index from brightness counts and the index from moonlight agree in the same data."
+ ],
+ "exp_punch": "Next: a placebo with the Moon down, the same estimate in independent halves, then the big showers.",
+ "breakthrough": [
+  "A direct measurement of the sky-condition factor in visual meteor work, from records that already exist.",
+  "A way to separate real changes in the sky from noise in a watcher’s own estimate of it.",
+  "If the factor is nearer 2.35 than 3, a correction to every sporadic rate reported from a bright sky."
+ ],
+ "risks": [
+  "The factor of about 3 is seen here only as search excerpts, and the index differs between sources; one paper in the same excerpts uses 3.4.",
+  "Under moonlight watchers face away from the Moon and may change how they look; the count can fall for reasons other than the limit.",
+  "Which meteors are called sporadic is the watcher’s call and may shift when showers are active under a bright Moon.",
+  "The Moon model is one 1991 model with one haze level and one assumed dark sky for every site.",
+  "A star’s visibility and a moving meteor’s may not respond alike to a brighter sky.",
+  "One archive ending in 2011, one run, by the AI drafter, checked by nobody."
+ ],
+ "open": "that the standard factor of about 3 overstates how fast sporadic counts fall under a brighter sky is a conjecture resting on one run by the AI drafter. It is claim <span class=\"mono\">I82-C</span> in the public ledger; the run is <span class=\"mono\">I82-D1</span>. That nobody has measured the factor from moonlight in this way is claim <span class=\"mono\">I82-N</span>, true only to our knowledge after one search made for the formula. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: counts fall with the Moon’s phase even when the Moon is below the horizon.",
+ "rejected": [
+  "Two candidates were sketched for this slot and both were tested. Neither reaches the sprint’s bar, and both are published as tested first looks, by the author’s direction of 26 December 2026 to keep a daily engine running after the sprint.",
+  "Using twilight as a second lamp of known brightness. Dropped before any count: 99.6 percent of the count periods lie in full night."
+ ],
+ "score_note": "Upside 3: a measured correction for a factor that every visual rate uses. Novelty 3: no such use of moonlight was found, in one search made for another purpose. Data speed 5: tested within the hour. Solo fit 5: public tables and a laptop. Total 16, below the bar.",
+ "cost": "Nothing but time. The tables are free. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 82: a factor of 3 against a factor of 2.35 is 1.28 times too much for each magnitude lost",
+   "expr": "3 / 2.35",
+   "lo": 1.27,
+   "hi": 1.28
+  },
+  {
+   "label": "Idea 82: 921,472 sporadic meteors in 117,803 hours is 7.8 an hour",
+   "expr": "921472 / 117803",
+   "lo": 7.8,
+   "hi": 7.9
+  },
+  {
+   "label": "Idea 82: three of five predictions met is 60 percent",
+   "expr": "3 * 100 / 5",
+   "lo": 60.0,
+   "hi": 60.0
+  }
+ ],
+ "card_cites": [
+  "zhrformula2002",
+  "imcslides2013",
+  "metfnsrates"
+ ],
+ "tried": "One count with five predictions written down first was run once by the AI drafter on 29 December 2026 on 27 years of visual meteor tables: 921,472 sporadic meteors, 5,111 observers. The sporadic count fell by a factor of 2.35 for each magnitude of limit that the Moon took (2.21 to 2.43) and by 1.79 for each magnitude of limit as written down; three of five predictions were met. The first attempt stopped at a naming slip before any number was printed. Nothing was checked by a person.",
+ "card": {
+  "order": 28,
+  "topic": "Meteor counts",
+  "ask": "When the Moon takes a magnitude off the faintest star a watcher can see, does the watcher’s meteor count fall by a factor between 2 and 4?",
+  "answer": "Yes",
+  "big": "2.35×",
+  "says": "fewer sporadic meteors for each magnitude of limit the Moon takes (921,472 meteors, 5,111 observers), where the standard correction assumes about 3. Read from the limits watchers wrote down, the factor was 1.79. Three of five predictions met.",
+  "met": 3,
+  "of": 5
+ },
+ "cites": {
+  "zhrformula2002": {
+   "chip": "ZHR formula ’02",
+   "who": "Authors of a 2002 study of weak meteor showers",
+   "what": "In the excerpt seen, the zenithal hourly rate is the count times a cloud factor times the population index raised to 6.5 less the limiting magnitude, divided by the effective time and the sine of the radiant’s height. Seen only as a search excerpt; the page was not opened.",
+   "src": "‘An artificial meteors database as a test for the presence of weak showers’, arXiv:astro-ph/0201023",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "imcslides2013": {
+   "chip": "IMC slides ’13",
+   "who": "A talk at a meteor conference (2013)",
+   "what": "In the excerpt seen, typical values of the population index: 2.0 in the centre of streams, 2.5 in their outer regions, 3.0 for sporadic meteors. Seen only as a search excerpt; the file was not opened.",
+   "src": "International Meteor Conference 2013, Poznan, slides s533.pdf on imo.net",
+   "kind": "press",
+   "read": "excerpt"
+  },
+  "metfnsrates": {
+   "chip": "MetFns rate tables",
+   "who": "The author of an R package for visual meteor data (2014)",
+   "what": "Yearly rate tables from the Visual Meteor Database for 27 years between 1984 and 2011: each row has an observer code, a site, a date and time, an effective time, a cloud factor, a limiting magnitude and the number of sporadic meteors counted. Loaded and analysed once by the AI drafter’s script; no person read them.",
+   "src": "MetFns, ‘Analysis of Visual Meteor Data’, version 1.0, GitHub mirror cran/MetFns; script and printed output in ideas/first-looks (idea 82)",
+   "kind": "repo",
+   "read": "page"
+  },
+  "moorhead2024": {
+   "chip": "reference magnitude ’24",
+   "who": "Moorhead and co-authors (2024 preprint)",
+   "what": "Section 3, read: a human watcher has no hard limit; the chance of seeing a meteor depends on how much brighter it is than the limit and on its angle from the line of sight, about 0.07 at the limit even at the centre of view, and the usual flux conversions do not carry over to visual counts without it.",
+   "src": "‘A reference meteor magnitude for intercomparable fluxes’, arXiv:2405.07874",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  }
+ },
+ "ledger": [
+  [
+   "I82-C",
+   "Idea 82 conjecture: the standard factor of about 3 per magnitude overstates how fast sporadic meteor counts fall under a brighter sky; the factor is expected to be nearer 2.35",
+   "EST",
+   "no independent test; one count run once by the AI drafter (I82-D1); proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I82-N",
+   "A measurement of the sky-condition factor in visual meteor counts from computed moonlight is, to our knowledge, not published",
+   "NOVEL",
+   "one web search by an AI reader on 29 December 2026, made for the formula; not a systematic review",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I82-E",
+   "Idea 82 scores: upside 3, novelty 3, data speed 5, solo fit 5; total 16, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I82-D1",
+   "First look, five predictions written first with probabilities: 137,263 count periods, 5,111 observers, 10,529 observer-site pairs, 921,472 sporadic meteors, 117,803 hours. Factor per written magnitude of limit 1.79 (95 percent interval 1.70 to 1.87), expected in 2.0 to 4.0 not met (85 percent), in 2.5 to 3.5 not met (55 percent). Written limit per predicted magnitude of moonlight loss 0.97 (0.93 to 1.02), in 0.8 to 1.2 met (60 percent). Factor from the Moon alone 2.35 (2.21 to 2.43), larger than the plain factor met (70 percent), ratio 1.31 (1.23 to 1.40); in 2.0 to 4.0 met (50 percent). Raw rates 8.36 an hour with the Moon down and 4.34 where the predicted loss exceeds half a magnitude",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-082-moon-and-the-meteor-law.py, printed output beside it), with the predictions and probabilities written in the script before it was run; a first attempt stopped at a naming slip before any number was printed; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I82-X1",
+   "Assumptions: one dark-sky brightness (21.3 mag/arcsec2) for every site; haze 0.25 mag per airmass; the viewing direction is the recorded field centre when given, else the zenith; the watcher's label 'sporadic' is right; hour-of-night and month terms are the same at every site",
+   "EST",
+   "none; drafter's assumptions",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I82-N1",
+   "Sums only: 3 / 2.35 is 1.28; 921,472 / 117,803 is 7.8; 3 of 5 is 60 percent",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I82-S1",
+   "Yearly visual meteor rate tables with sporadic counts, effective times and limiting magnitudes (GitHub mirror cran/MetFns, version 1.0)",
+   "REPORTED",
+   "loaded once by the drafter's script; no person read them",
+   "REPORTED"
+  ],
+  [
+   "I82-S2",
+   "The rate formula with the population index raised to 6.5 less the limiting magnitude (arXiv:astro-ph/0201023); about 3.0 as the typical index for sporadic meteors (conference slides on imo.net)",
+   "CITE",
+   "search-engine excerpts only; pages not opened",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I82-S3",
+   "A watcher has no hard limit: the chance of seeing a meteor depends on its brightness against the limit and its angle from the line of sight, about 0.07 at the limit (arXiv:2405.07874, Section 3)",
+   "CITE",
+   "arXiv PDF fetched once by an automated reader on 2026-12-29; Section 3 read; no person opened it",
+   "VERIFIED"
+  ]
+ ]
+}

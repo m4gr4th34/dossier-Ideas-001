@@ -1,0 +1,14 @@
+count periods with place and time 185406
+Sun below -12 deg at mid-period: 99.6% of periods; below 0 deg: 100.0%
+periods used 137263 | observers 5111 | pairs 10529 | sporadic meteors 921472 | hours 117803
+sporadic meteors per hour, raw: Moon down 8.36 (median limit 6.00) | predicted loss over half a magnitude 4.34 (median limit 5.20)
+PLAIN r = 1.79 (95% 1.70 to 1.87)
+written limit per predicted magnitude of moonlight loss = 0.97 (95% 0.93 to 1.02)
+count against predicted loss alone: factor 2.29 per predicted magnitude
+MOON r = 2.35 (95% 2.21 to 2.43)
+MOON r / PLAIN r = 1.31 (95% 1.23 to 1.40)
+P1 PLAIN r in 2.0-4.0: NOT MET
+P2 PLAIN r in 2.5-3.5: NOT MET
+P3 written limit moves 0.8-1.2 per predicted magnitude: MET
+P4 MOON r larger than PLAIN r: MET
+P5 MOON r in 2.0-4.0: MET

@@ -1,0 +1,151 @@
+{
+ "n": 83,
+ "name": "Code in the abstract: how often does a machine-learning paper point to its code, and is that still rising?",
+ "field": "Machine learning; science of science",
+ "slot": "Tuesday 29 December 2026, 16:10 PT (daily engine)",
+ "scores": {
+  "upside": 3,
+  "novelty": 2,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet, tested once: more and more machine-learning abstracts name a place where the code lives, so the share should rise at every step from 2018 to 2026. In a first look run once by the AI drafter on the first 1,000 papers listed in cs.LG from 1 October of five years, the share naming a code host rose from 2.0 percent in 2018 to 14.0 percent in 2024, and then fell to 9.6 percent in 2026. One of four written predictions was met. We conjecture that part of the fall is expected to come from where the sample sits against conference deadlines, when code links are hidden for review; this count cannot show that.",
+ "summary": "In a first look run once by the AI drafter on the abstracts of the first 1,000 cs.LG papers submitted from 1 October in 2018, 2020, 2022, 2024 and 2026 [[arxivcode2026]], the share that names a code host was 2.0, 5.5, 10.0, 14.0 and 9.6 percent. Counting any statement that code is available, the shares were 2.8, 7.3, 12.4, 16.1 and 12.3 percent. Promises of a later release were rare, 5 of 123 statements in 2026. One of four predictions written first was met: the share is higher in 2026 than in 2018. It did not rise at every step and it did not reach 20 percent.",
+ "pitch": [
+  "A result you cannot re-run is a claim. In machine learning the habit of pointing to code grew fast, and the drafter expected it to be still growing.",
+  "The count: for five Octobers, the first 1,000 papers listed in machine learning on arXiv, abstracts only [[arxivcode2026]]. Does the abstract name a code host?",
+  "2018: 2 in 100. 2020: between 5 and 6. 2022: 10. 2024: 14.",
+  "2026: between 9 and 10. The climb stopped and went back to where it stood four years ago.",
+  "One run, by the AI drafter, four predictions written first, one met. The catch is in the calendar: a thousand papers are the first few days of October, and in some years those days may sit just after a deadline at which code links are hidden. That was not looked up."
+ ],
+ "pitch_punch": "The share of machine-learning abstracts that name a code host climbed from 2 to 14 percent in six years, then fell to under 10.",
+ "why_now": [
+  "The abstracts are free; the whole count took five requests [[arxivcode2026]].",
+  "First run, by the AI drafter, four predictions written first, each with a probability. Met (given 90 percent): the share naming a code host is higher in October 2026 than in October 2018, 9.6 against 2.0 percent. Not met (50 percent): it was expected to reach 20 percent in 2026. Not met (45 percent): it was expected to rise at every step; it runs 2.0, 5.5, 10.0, 14.0, 9.6. Not met (40 percent): promises of a later release were expected to be at least a tenth of all statements about code in 2026, and they were 5 of 123.",
+  "The fall from 2024 to 2026 is outside the sampling ranges: 14.0 percent (11.8 to 16.2) against 9.6 percent (7.8 to 11.4).",
+  "What the count cannot separate. The interface reports 4,832 papers listed in October 2024 and 7,010 in October 2026, so the first 1,000 cover about six days in 2024 and about four in 2026. The drafter recalls, without having looked it up, that a large machine-learning conference takes submissions around the start of October with links hidden during review; if so, the sample sits differently against that date each year. The mix of papers listed in the category has also widened."
+ ],
+ "why_punch": "If the habit of sharing code has stalled in the field that leans on it most, that is worth knowing early; if it is a calendar effect, the count needs a better window.",
+ "experiment": [
+  "Day 0, done once by the AI drafter and unchecked: the count above.",
+  "Days 1 to 2: the same count on a whole month, and on a month far from the large deadlines, with the rule written first.",
+  "Days 3 to 7: split by home category and count links that are hidden for review.",
+  "Days 8 to 14: for a sample, open the linked page and record whether code is there."
+ ],
+ "exp_punch": "Next: a whole month, a month far from the deadlines, and a count of links hidden for review.",
+ "breakthrough": [
+  "A dated, re-runnable gauge of how often machine-learning papers point to code.",
+  "A test of whether review rules move code links out of the first public version.",
+  "A baseline for checking whether the linked code exists."
+ ],
+ "risks": [
+  "The first 1,000 papers are a few days of one month, and those days may sit differently against conference deadlines each year; the dates were not looked up.",
+  "An abstract can omit a link that the paper gives, and habits of where the link goes may have changed.",
+  "A link is not working code; no link was opened.",
+  "The category includes papers cross-listed from other fields, and that mix has changed.",
+  "One run, by the AI drafter, checked by nobody."
+ ],
+ "open": "that the habit of pointing to code from the abstract has stalled or reversed in machine learning is a conjecture; this count shows one window of five Octobers and cannot tell a change of habit from a change of calendar. It is claim <span class=\"mono\">I83-C</span> in the public ledger. That nobody has published this count is claim <span class=\"mono\">I83-N</span>, doubtful, with no search made. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
+ "risk_punch": "The cheapest way this dies: a whole month, or a month far from the deadlines, shows no fall.",
+ "rejected": [
+  "Two candidates were sketched for this slot and both were tested. Neither reaches the sprint’s bar, and both are published as tested first looks, by the author’s direction of 26 December 2026 to keep a daily engine running after the sprint.",
+  "Counting abstracts that report error bars or seeds. Dropped before any count: an abstract rarely says how the uncertainty was measured, so the count would mostly measure wording."
+ ],
+ "score_note": "Upside 3: a gauge of a habit the field depends on. Novelty 2: code availability has been tracked by others and no search was made. Data speed 5: tested within the hour. Solo fit 5: one free query interface. Total 15, below the bar.",
+ "cost": "Nothing but time. The abstracts are free. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 83: 14.0 percent less 9.6 percent is 4.4 points",
+   "expr": "(140 - 96) / 10",
+   "lo": 4.4,
+   "hi": 4.4
+  },
+  {
+   "label": "Idea 83: 5 promises among 123 statements is 4.1 percent",
+   "expr": "5 / 123 * 100",
+   "lo": 4.0,
+   "hi": 4.1
+  },
+  {
+   "label": "Idea 83: 1,000 of 7,010 papers a month is about 4.4 days of 31",
+   "expr": "1000 / 7010 * 31",
+   "lo": 4.4,
+   "hi": 4.5
+  }
+ ],
+ "card_cites": [
+  "arxivcode2026"
+ ],
+ "tried": "One count with four predictions written down first was run once by the AI drafter on 29 December 2026 on the abstracts of the first 1,000 papers listed in cs.LG from 1 October of 2018, 2020, 2022, 2024 and 2026. The share naming a code host was 2.0, 5.5, 10.0, 14.0 and 9.6 percent; one of four predictions was met. A thousand papers are the first four to six days of the month in the later years; no paper and no link was opened, and nothing was checked by a person.",
+ "card": {
+  "order": 29,
+  "topic": "Code sharing",
+  "ask": "Does the share of machine-learning abstracts that name a code host rise at every step from October 2018 to October 2026?",
+  "answer": "No",
+  "big": "9.6%",
+  "says": "name a code host in October 2026, down from 14.0 percent in 2024 after rising from 2.0 percent in 2018 (first 1,000 cs.LG papers of each October). The sample is the first few days of each October, which may sit differently against conference deadlines. One of four predictions met.",
+  "met": 1,
+  "of": 4
+ },
+ "cites": {
+  "arxivcode2026": {
+   "chip": "arXiv cs.LG abstracts ’26",
+   "who": "arXiv’s public query interface, queried 29 December 2026",
+   "what": "For October of 2018, 2020, 2022, 2024 and 2026, the first 1,000 papers listed in cs.LG in order of submission, and their abstracts. The interface reported 1,241, 2,897, 3,267, 4,832 and 7,010 papers for those months. Read by a script; no person read any paper.",
+   "src": "export.arxiv.org/api/query; script and printed output in ideas/first-looks (idea 83)",
+   "kind": "repo",
+   "read": "page"
+  }
+ },
+ "ledger": [
+  [
+   "I83-C",
+   "Idea 83 conjecture: the habit of naming a code host in machine-learning abstracts has stalled or reversed since 2024, with part of the fall expected to be a calendar effect",
+   "EST",
+   "no test of cause; one count run once by the AI drafter (I83-D1); proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I83-N",
+   "A count of code-host links in cs.LG abstracts by October, 2018 to 2026, is, to our knowledge, not published",
+   "NOVEL",
+   "no search made; doubtful",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I83-E",
+   "Idea 83 scores: upside 3, novelty 2, data speed 5, solo fit 5; total 15, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I83-D1",
+   "One run on the first 1,000 cs.LG papers from 1 October of 2018, 2020, 2022, 2024, 2026 (interface totals for the months 1,241, 2,897, 3,267, 4,832, 7,010): abstracts naming a code host 20, 55, 100, 140, 96 (2.0, 5.5, 10.0, 14.0, 9.6 percent; 95 percent ranges for 2024 11.8 to 16.2 and for 2026 7.8 to 11.4); any statement that code is available 28, 73, 124, 161, 123; promises of a later release 0, 4, 8, 4, 5; one of four predictions met (probabilities 90, 50, 45, 40 percent)",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-083-code-in-the-abstract.py, printed output beside it), with the predictions and probabilities written in the script before it was run; not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I83-X1",
+   "Assumptions: the first 1,000 papers of October stand for the year; a code host named in the abstract means code is shared; the patterns used catch the usual wordings",
+   "EST",
+   "none; drafter's assumptions",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I83-N1",
+   "Sums only: 14.0 - 9.6 is 4.4; 5 / 123 is 4.1 percent; 1,000 / 7,010 of 31 days is 4.4 days",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I83-S1",
+   "arXiv's public query interface returns abstracts by category and date (export.arxiv.org)",
+   "REPORTED",
+   "queried once by the drafter's script; no person read the papers",
+   "REPORTED"
+  ]
+ ]
+}
