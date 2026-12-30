@@ -412,7 +412,7 @@ Does the share of machine-learning abstracts that name a code host rise at every
 
 **The idea behind it, with sources**
 
-In a first look run once by the AI drafter on the abstracts of the first 1,000 cs.LG papers submitted from 1 October in 2018, 2020, 2022, 2024 and 2026 [arXiv cs.LG abstracts ’26], the share that names a code host was 2.0, 5.5, 10.0, 14.0 and 9.6 percent. Counting any statement that code is available, the shares were 2.8, 7.3, 12.4, 16.1 and 12.3 percent. Promises of a later release were rare, 5 of 123 statements in 2026. One of four predictions written first was met: the share is higher in 2026 than in 2018. It did not rise at every step and it did not reach 20 percent. A third look read every cs.LG abstract of October 2024 and October 2026: 13.1 percent against 8.5 percent name a code host, so the fall holds over the whole month and is not an effect of the first days. A fourth look found the same fall among papers whose home category is cs.LG (13.0 to 8.3 percent) and in abstracts with any web address at all (13.7 to 9.2 percent).
+In a first look run once by the AI drafter on the abstracts of the first 1,000 cs.LG papers submitted from 1 October in 2018, 2020, 2022, 2024 and 2026 [arXiv cs.LG abstracts ’26], the share that names a code host was 2.0, 5.5, 10.0, 14.0 and 9.6 percent. Counting any statement that code is available, the shares were 2.8, 7.3, 12.4, 16.1 and 12.3 percent. Promises of a later release were rare, 5 of 123 statements in 2026. One of four predictions written first was met: the share is higher in 2026 than in 2018. It did not rise at every step and it did not reach 20 percent. A third look read every cs.LG abstract of October 2024 and October 2026: 13.1 percent against 8.5 percent name a code host, so the fall holds over the whole month and is not an effect of the first days. A fourth look found the same fall among papers whose home category is cs.LG (13.0 to 8.3 percent) and in abstracts with any web address at all (13.7 to 9.2 percent). A fifth look dated it: October 2024 was a high point at 14.0 percent, and since January 2025 the share has run between 8 and 12 percent, lower in 2026 than in 2025.
 
 `15 of 20 · below the bar · one unchecked first look · claims I83-C, I83-N, I83-E · chapter idea-083.html`
 
@@ -1424,8 +1424,9 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 83: 599 of 7,010 abstracts in October 2026 is 8.5 percent
 - [PASS] Idea 83: one of four, two of three and one of three is four of ten predictions met, 40 percent
 - [PASS] Idea 83: with two of two in the fourth look, six of twelve predictions met, 50 percent
+- [PASS] Idea 83: with one of two in the fifth look, seven of fourteen predictions met, 50 percent
 
-**TOTAL: 330 checks · 330 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 331 checks · 331 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 ## References
 

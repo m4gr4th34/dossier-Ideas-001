@@ -2934,6 +2934,12 @@
     "expr": "(1 + 2 + 1 + 2) * 100 / (4 + 3 + 3 + 2)",
     "lo": 50.0,
     "hi": 50.0
+   },
+   {
+    "label": "Idea 83: with one of two in the fifth look, seven of fourteen predictions met, 50 percent",
+    "expr": "(1 + 2 + 1 + 2 + 1) * 100 / (4 + 3 + 3 + 2 + 2)",
+    "lo": 50.0,
+    "hi": 50.0
    }
   ]
  }

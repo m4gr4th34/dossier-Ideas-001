@@ -10,7 +10,7 @@
   "solo": 5
  },
  "thesis": "The bet, tested once: more and more machine-learning abstracts name a place where the code lives, so the share should rise at every step from 2018 to 2026. In a first look run once by the AI drafter on the first 1,000 papers listed in cs.LG from 1 October of five years, the share naming a code host rose from 2.0 percent in 2018 to 14.0 percent in 2024, and then fell to 9.6 percent in 2026. One of four written predictions was met. We conjecture that part of the fall is expected to come from where the sample sits against conference deadlines, when code links are hidden for review; this count cannot show that.",
- "summary": "In a first look run once by the AI drafter on the abstracts of the first 1,000 cs.LG papers submitted from 1 October in 2018, 2020, 2022, 2024 and 2026 [[arxivcode2026]], the share that names a code host was 2.0, 5.5, 10.0, 14.0 and 9.6 percent. Counting any statement that code is available, the shares were 2.8, 7.3, 12.4, 16.1 and 12.3 percent. Promises of a later release were rare, 5 of 123 statements in 2026. One of four predictions written first was met: the share is higher in 2026 than in 2018. It did not rise at every step and it did not reach 20 percent. A third look read every cs.LG abstract of October 2024 and October 2026: 13.1 percent against 8.5 percent name a code host, so the fall holds over the whole month and is not an effect of the first days. A fourth look found the same fall among papers whose home category is cs.LG (13.0 to 8.3 percent) and in abstracts with any web address at all (13.7 to 9.2 percent).",
+ "summary": "In a first look run once by the AI drafter on the abstracts of the first 1,000 cs.LG papers submitted from 1 October in 2018, 2020, 2022, 2024 and 2026 [[arxivcode2026]], the share that names a code host was 2.0, 5.5, 10.0, 14.0 and 9.6 percent. Counting any statement that code is available, the shares were 2.8, 7.3, 12.4, 16.1 and 12.3 percent. Promises of a later release were rare, 5 of 123 statements in 2026. One of four predictions written first was met: the share is higher in 2026 than in 2018. It did not rise at every step and it did not reach 20 percent. A third look read every cs.LG abstract of October 2024 and October 2026: 13.1 percent against 8.5 percent name a code host, so the fall holds over the whole month and is not an effect of the first days. A fourth look found the same fall among papers whose home category is cs.LG (13.0 to 8.3 percent) and in abstracts with any web address at all (13.7 to 9.2 percent). A fifth look dated it: October 2024 was a high point at 14.0 percent, and since January 2025 the share has run between 8 and 12 percent, lower in 2026 than in 2025.",
  "pitch": [
   "A result you cannot re-run is a claim. In machine learning the habit of pointing to code grew fast, and the drafter expected it to be still growing.",
   "The count: for five Octobers, the first 1,000 papers listed in machine learning on arXiv, abstracts only [[arxivcode2026]]. Does the abstract name a code host?",
@@ -26,7 +26,8 @@
   "What the count cannot separate. The interface reports 4,832 papers listed in October 2024 and 7,010 in October 2026, so the first 1,000 cover about six days in 2024 and about four in 2026. The drafter recalls, without having looked it up, that a large machine-learning conference takes submissions around the start of October with links hidden during review; if so, the sample sits differently against that date each year. The mix of papers listed in the category has also widened.",
   "Second look, the same day, one run, three predictions written first. It asked the interface for counts over whole months, using its own search for the word github in abstracts. It failed its own check and settles nothing: that search found the word in 0.5 percent of October 2024 where the first look’s pattern found a code host in 14.0 percent of the first 1,000 (agreement within 3 points was given 50 percent; not met). The two predictions it did meet, lower shares in 2026 than in 2024 in October and in April (given 60 and 50 percent), rest on a search that does not see the links and count for nothing.",
   "Third look, the same day, one run, three predictions written first: every abstract listed in cs.LG in October 2024 and October 2026, 4,832 and 7,010, read with the first look’s pattern unchanged. Over the whole month the share naming a code host is 13.1 percent in 2024 (12.1 to 14.0) and 8.5 percent in 2026 (7.9 to 9.2), a fall of 4.5 points (lower in 2026 was given 60 percent; met). The first days are not the cause: in 2026 the first 1,000 papers stand at 9.6 percent and the other 6,010 at 8.4 (a window effect of 2 points or more was given 50 percent; not met), and the whole-month fall is no smaller than the first look’s 4.4 points (given 55 percent; not met). Idea 83 stands at 4 of 10. What is still untested: whether October as a whole sits differently against deadlines in the two years, whether the mix of papers listed in the category changed, and whether links moved to other hosts or out of the abstract.",
-  "Fourth look, the same day, one run, two predictions written first, both met: two ordinary explanations tested on the whole of October. The mix: among papers whose home category is cs.LG the share naming a code host fell from 13.0 to 8.3 percent, and among papers cross-listed from elsewhere from 13.2 to 8.8, so it is not a change in which papers are listed (a fall of at least 3 points at home was given 55 percent). The links did not move to other hosts in the abstract either: the share with any web address at all fell from 13.7 to 9.2 percent (a fall of at least 2 points was given 50 percent). Idea 83 stands at 6 of 12. What is left untested: deadlines falling differently in the two Octobers, a change in what the archive or its submitters allow in an abstract, and links that stay in the paper and leave the abstract."
+  "Fourth look, the same day, one run, two predictions written first, both met: two ordinary explanations tested on the whole of October. The mix: among papers whose home category is cs.LG the share naming a code host fell from 13.0 to 8.3 percent, and among papers cross-listed from elsewhere from 13.2 to 8.8, so it is not a change in which papers are listed (a fall of at least 3 points at home was given 55 percent). The links did not move to other hosts in the abstract either: the share with any web address at all fell from 13.7 to 9.2 percent (a fall of at least 2 points was given 50 percent). Idea 83 stands at 6 of 12. What is left untested: deadlines falling differently in the two Octobers, a change in what the archive or its submitters allow in an abstract, and links that stay in the paper and leave the abstract.",
+  "Fifth look, the same day, one run, two predictions written first: when did it fall? The first 1,000 cs.LG papers of every third month from October 2024 to October 2026 give 14.0, 9.8, 11.6, 11.6, 10.4, 8.2, 9.8, 9.0 and 9.6 percent naming a code host. October 2024 stands alone at the top; the largest drop, 4.2 points, comes straight after it (a step of 3 points or more was given 45 percent; met), and October 2025 is already at 10.4 (still 12 or more was given 50 percent; not met). So the fall has two parts: one high month in October 2024, and a slower slide from about 11 to 12 percent in mid-2025 to about 8 to 10 percent in 2026. Idea 83 stands at 7 of 14. One web search for a rule about links in abstracts found none; the results were not opened."
  ],
  "why_punch": "If the habit of sharing code has stalled in the field that leans on it most, that is worth knowing early; if it is a calendar effect, the count needs a better window.",
  "experiment": [
@@ -46,7 +47,8 @@
   "An abstract can omit a link that the paper gives, and habits of where the link goes may have changed.",
   "A link is not working code; no link was opened.",
   "The category includes papers cross-listed from other fields, and that mix has changed.",
-  "One run, by the AI drafter, checked by nobody."
+  "One run, by the AI drafter, checked by nobody.",
+  "Fifth look: October 2024, the top of the first look’s series, stands above every month sampled after it; part of the fall is that one high month, and the steady part is a slide of about 2 points over 2025 and 2026."
  ],
  "open": "that the habit of pointing to code from the abstract has stalled or reversed in machine learning is a conjecture; this count shows one window of five Octobers and cannot tell a change of habit from a change of calendar. It is claim <span class=\"mono\">I83-C</span> in the public ledger. That nobody has published this count is claim <span class=\"mono\">I83-N</span>, doubtful, with no search made. <b>The first person to confirm or refute either gets named credit in the next version.</b>",
  "risk_punch": "The cheapest way this dies: a whole month, or a month far from the deadlines, shows no fall.",
@@ -98,6 +100,12 @@
    "expr": "(1 + 2 + 1 + 2) * 100 / (4 + 3 + 3 + 2)",
    "lo": 50.0,
    "hi": 50.0
+  },
+  {
+   "label": "Idea 83: with one of two in the fifth look, seven of fourteen predictions met, 50 percent",
+   "expr": "(1 + 2 + 1 + 2 + 1) * 100 / (4 + 3 + 3 + 2 + 2)",
+   "lo": 50.0,
+   "hi": 50.0
   }
  ],
  "card_cites": [
@@ -136,7 +144,7 @@
    "I83-N",
    "A count of code-host links in cs.LG abstracts by October, 2018 to 2026, is, to our knowledge, not published",
    "NOVEL",
-   "no search made; doubtful",
+   "one web search by an AI reader on 29 December 2026, made for a rule about links in abstracts; results not opened; doubtful",
    "TO-OUR-KNOWLEDGE"
   ],
   [
@@ -175,6 +183,13 @@
    "OPEN-UNVERIFIED"
   ],
   [
+   "I83-D5",
+   "Fifth look, two predictions written first with probabilities; first 1,000 cs.LG papers of October 2024, January, April, July, October 2025, January, April, July, October 2026: naming a code host 14.0, 9.8, 11.6, 11.6, 10.4, 8.2, 9.8, 9.0, 9.6 percent; with any web address 15.1, 9.9, 12.1, 12.5, 10.9, 8.7, 10.3, 9.5, 10.2 percent; still 12 percent or more in October 2025 not met (50 percent); a drop of 3 points or more between neighbouring sampled months met, 4.2 points from October 2024 to January 2025 (45 percent)",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-083-dating-the-fall-fifth-look.py, printed output beside it), with the predictions and probabilities written in the script before it was run; not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
    "I83-X1",
    "Assumptions: the first 1,000 papers of October stand for the year; a code host named in the abstract means code is shared; the patterns used catch the usual wordings",
    "EST",
@@ -183,7 +198,7 @@
   ],
   [
    "I83-N1",
-   "Sums only: 14.0 - 9.6 is 4.4; 5 / 123 is 4.1 percent; 1,000 / 7,010 of 31 days is 4.4 days; 632 / 4,832 is 13.1 percent; 599 / 7,010 is 8.5 percent; 4 of 10 is 40 percent; 6 of 12 is 50 percent",
+   "Sums only: 14.0 - 9.6 is 4.4; 5 / 123 is 4.1 percent; 1,000 / 7,010 of 31 days is 4.4 days; 632 / 4,832 is 13.1 percent; 599 / 7,010 is 8.5 percent; 4 of 10 is 40 percent; 6 of 12 is 50 percent; 7 of 14 is 50 percent",
    "NUM",
    "verify_numbers.py (declared in avenues.json)",
    "VERIFIED"

@@ -1,0 +1,12 @@
+2024-10: 4832 listed, first 1000 read | code host 14.0% | any web address 15.1%
+2025-01: 3001 listed, first 1000 read | code host 9.8% | any web address 9.9%
+2025-04: 3018 listed, first 1000 read | code host 11.6% | any web address 12.1%
+2025-07: 3415 listed, first 1000 read | code host 11.6% | any web address 12.5%
+2025-10: 4879 listed, first 1000 read | code host 10.4% | any web address 10.9%
+2026-01: 3737 listed, first 1000 read | code host 8.2% | any web address 8.7%
+2026-04: 3982 listed, first 1000 read | code host 9.8% | any web address 10.3%
+2026-07: 4140 listed, first 1000 read | code host 9.0% | any web address 9.5%
+2026-10: 7010 listed, first 1000 read | code host 9.6% | any web address 10.2%
+largest drop between neighbouring sampled months: 4.2 points
+X1 still 12 percent or more in October 2025: NOT MET
+X2 a drop of 3 points or more between neighbours: MET
