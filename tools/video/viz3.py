@@ -55,7 +55,7 @@ class Viz:
         s.bxn = np.clip(xn, -2, 2).astype('float32'); s.bxt = (rng.choice([-1, 1], N) * np.minimum(2.02 + rng.exponential(0.6, N), 4.4)).astype('float32')
         s.perm = {k: rng.permutation(k) for k in (9, 12, 20, 25, 54, 81)}; d_ = rng.normal(0, 1, (12, 3)); s.sdir = (d_ / np.linalg.norm(d_, axis=1)[:, None]).astype('float32')
         s.nw = rng.uniform(0.5, 1.5, 25); s.nph = rng.uniform(0, 6.28, 25); s.hgt = rng.uniform(0.12, 0.5, 54); s.linelen = rng.uniform(0.22, 0.42, 81)
-        s.ends = {}; s.buf = np.zeros((H, W, 3), 'float32'); s.out = np.zeros((H, W, 3), 'uint8')
+        s.ends = {}; s.mends = {}; s.buf = np.zeros((H, W, 3), 'float32'); s.out = np.zeros((H, W, 3), 'uint8')
     def kf(s, cfg, key, u, default):
         a, b = cfg.get(key, default); u0, u1 = cfg.get('at', [0.15, 0.85]); return a + (b - a) * float(ease((u - u0) / max(1e-6, u1 - u0)))
     def stars(s, t, sl, limit, hole, dim=1.0):
@@ -1097,6 +1097,363 @@ class Viz:
         for k in range(8): s.lab.append((X(2.0 + 0.2 * k), -0.72, 0.0, '%.1f' % (2.0 + 0.2 * k), s.BLUE * 1.4, 1.0))
         s.lab += [(X(mv) + 0.42, -0.5, 0.0, cfg.get('moon_text', 'THE MOON: 2.35'), teal * 1.1, e), (0.42, -0.4, 0.0, cfg.get('chk_text', 'THEIR BRIGHTNESS TALLIES: NO CONTRADICTION'), s.CORAL, s.kv(cfg, 'chk', u, [0, 0], [0.8, 0.9]))]
         return P, C, S, 0.0, 0.0
+    # ---- Epic result of 28 Dec 2026, "two flaws in a diamond": seven pictures made for it. They are built with a small stage of their own:
+    # any number of evenly laid grains (so lines are clean on a television), one moving camera, and light that falls on what is near it.
+    TL = np.array([0.36, 1.0, 0.84], 'float32'); ICE = np.array([0.66, 0.84, 1.0], 'float32')
+    def _w(s, cfg, key, tau, dur=0.8, lag=0.0): return float(ease((tau - cfg['T'][key] - lag) / dur))
+    def _sp(s, x):                                              # arrives, goes a little past, settles
+        x = np.clip(x, 0, 1); return 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2
+    def _open(s, pos=(0, 0, 0), zoom=1.0, yaw=0.0, pitch=0.0, fog=0.0): s._lv = 1.0; s._L = []; s._cm = (np.array(pos, 'float32'), float(zoom), (rot_x(-pitch) @ rot_y(yaw)).astype('float32'), fog); s.lab = []; s.lsz = 25; s.lmap = {}
+    def _put(s, P, col, b=1.0, S=1.0):
+        P = np.atleast_2d(np.asarray(P, 'float32')); m = len(P); b = np.broadcast_to(np.asarray(b, 'float32'), (m,)); col = np.asarray(col, 'float32')
+        s._L.append((P, (col if col.ndim == 2 else col[None, :]) * b[:, None], np.broadcast_to(np.asarray(S, 'float32'), (m,))))
+    def _see(s, P): p, z, M, f = s._cm; return ((np.atleast_2d(np.asarray(P, 'float32')) - p) * z) @ M.T
+    def _say(s, p, txt, col, a=1.0, dx=0.0, dy=0.0, size=None):
+        q = s._see(p)[0]; s.lab.append((float(q[0]) + dx * (1 + 0.35 * float(q[2])), float(q[1]) + dy * (1 + 0.35 * float(q[2])), float(q[2]), txt, np.asarray(col, 'float32'), float(a)))
+        if size: s.lmap[txt] = size
+    def _close(s, cfg=None, top=None):
+        """Projects everything. Light fades out before the caption band at the bottom, and before 'top' (a height in pixels) where words stand; labels fade before the frame's edge."""
+        z, fog = s._cm[1], s._cm[3]; P = s._see(np.concatenate([q[0] for q in s._L])); C = np.concatenate([q[1] for q in s._L]).astype('float32'); S = np.concatenate([q[2] for q in s._L]).astype('float32'); near = np.clip((1 + 0.35 * P[:, 2] - 0.42) / 0.2, 0, 1)
+        if cfg is not None:
+            (cx, cy), R_ = cfg['c'], cfg['R']; per = 1 / np.clip(1 + 0.35 * P[:, 2], 0.4, 3.0); sy = cy - R_ * P[:, 1] * per; near = near * np.clip((868 - sy) / 34, 0, 1)
+            if top: near = near * np.clip((sy - top) / 40, 0, 1)
+            lab = []
+            for x, y, zz, tx, col, al in s.lab:
+                p_ = 1 / float(np.clip(1 + 0.35 * zz, 0.4, 3.0)); hw = 7.6 * len(tx); X_, Y_ = cx + R_ * x * p_, cy - R_ * y * p_; al = al * float(np.clip(min(X_ - hw - 30, 1890 - X_ - hw) / 40 + 1, 0, 1)); lab.append((x, y, zz, tx, col, al))
+                if os.environ.get('LABCHK') and al > 0.1: print('LAB %s u %s x %d-%d y %d-%d a %.2f' % (cfg['kind'], tx, X_ - hw, X_ + hw, Y_, Y_ + 27, al))
+            s.lab = lab
+        C = C * (1.4 * s._lv * near * np.exp(-fog * np.maximum(P[:, 2], 0)))[:, None]; m = len(P); n = s.N
+        if m < n: k = n - m; P = np.concatenate([P, P[np.arange(k) % m]]); C = np.concatenate([C, np.zeros((k, 3), 'float32')]); S = np.concatenate([S, np.ones(k, 'float32')]); m = n
+        if not hasattr(s, '_pm'): s._pm = {}
+        if m not in s._pm: s._pm[m] = np.random.default_rng(m).permutation(m)
+        q = s._pm[m]; a, b = q[:n], q[n:]; s.more = (P[b], C[b], S[b]); return P[a], C[a], S[a], 0.0, 0.0
+    def _ln(s, A, B, m): f = ((np.arange(m) + 0.5) / m)[:, None].astype('float32'); return np.asarray(A, 'float32') * (1 - f) + np.asarray(B, 'float32') * f
+    def _path(s, pts, m):                                       # m grains evenly along a bent line, and how far along each one is
+        pts = np.asarray(pts, 'float32'); d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]); f = (np.arange(m) + 0.5) / m
+        return np.stack([np.interp(f * d[-1], d, pts[:, k]) for k in range(3)], 1).astype('float32'), f.astype('float32')
+    def _sph(s, m):
+        if not hasattr(s, '_sc'): s._sc = {}
+        if m not in s._sc:
+            k = np.arange(m) + 0.5; y = 1 - 2 * k / m; a = k * 2.3999632; q = np.sqrt(1 - y * y); N = np.stack([q * np.cos(a), y, q * np.sin(a)], 1).astype('float32'); Lg = np.array([-0.45, 0.7, -0.55], 'float32')
+            s._sc[m] = (N, (0.10 + 1.25 * np.clip(N @ Lg, 0, 1) ** 1.1 + 0.16 * np.clip(1 - np.abs(N[:, 2]) * 1.8, 0, 1) ** 2) * np.where(N[:, 2] > 0.1, 0.10, 1.0))
+        return s._sc[m]
+    def _ball(s, p, rad, col, b=1.0, m=900, S=1.0):
+        N, sh = s._sph(m); s._put(np.asarray(p, 'float32') + N * rad, col, sh * b, S)
+        if m >= 100: p = np.asarray(p, 'float32'); q = max(0.8, rad * s._cm[1] * 320); s._put([p], col, b * 0.15 * 6.2832 * (0.55 * q) ** 2, 0.55 * q); s._put([p + np.array([-0.33, 0.40, -0.8], 'float32') * rad], np.asarray(col) * 0.4 + s.WARM * 0.6, b * 0.42 * 6.2832 * (0.20 * q) ** 2, max(0.7, 0.20 * q))      # a soft body and one bright highlight: a bead, not a disc
+    def _halo(s, p, col, b=1.0, sig=40.0):                      # soft light around a source
+        for q_, k_ in ((1.0, 0.10), (0.45, 0.22)): s._put([p], col, 0.8 * b * k_ * 6.2832 * (sig * q_) ** 2, sig * q_)
+    def _bar(s, x0, x1, y, z, hw, hh, col, b, m, t, light=None, face=0.14):
+        """A bar of clear diamond: twelve bright edges and faint faces. 'light' is brightness along it, given as a function of x."""
+        me = m // 2; out = []
+        for sy in (-1, 1):
+            for sz in (-1, 1): out.append(s._ln((x0, y + sy * hh, z + sz * hw), (x1, y + sy * hh, z + sz * hw), me // 4))
+        P = np.concatenate(out); up = np.repeat([0.55, 0.5, 1.15, 0.85], me // 4); q = (P[:, 0] - x0) / max(1e-6, x1 - x0); sh = 0.75 + 0.6 * np.exp(-((((q * 1.0 - t * 0.09) % 1) - 0.5) / 0.05) ** 2)
+        s._put(P, col, b * up * sh, 0.85)
+        for xe in (x0, x1):
+            c = [(xe, y - hh, z - hw), (xe, y + hh, z - hw), (xe, y + hh, z + hw), (xe, y - hh, z + hw), (xe, y - hh, z - hw)]; s._put(s._path(c, 160)[0], col, b * 1.1, 0.85)
+        mf = m - me; r = s.rnd[np.arange(mf) % s.N]; f = (np.arange(mf) + 0.5) / mf; X = x0 + (x1 - x0) * f; sd = r[:, 0] < 0.5
+        Q = np.stack([X, np.where(sd, y + hh, y - hh + 2 * hh * r[:, 1]), np.where(sd, z - hw + 2 * hw * r[:, 1], z - hw)], 1); s._put(Q, col, b * face * (0.6 + 0.8 * r[:, 2]), 0.95)
+        if light is not None: k = np.arange(mf); Q2 = np.stack([X, y + s.gau[k % s.N, 0] * hh * 0.3, z + s.gau[k % s.N, 1] * hw * 0.3], 1); return Q2, X
+    def _tin(s, p, t, b=1.0, rad=0.07, col=None, m=2000, ph=0.0):
+        col = s.CORAL if col is None else col; br = 1 + 0.08 * math.sin(2.1 * t + ph); s._ball(p, rad * br, col * 0.75 + s.WARM * 0.25, 1.15 * b * 1100 / m * 1.5, m, 1.7); s._halo(p, col, 0.9 * b, 46 * (rad / 0.07) ** 0.7)
+
+    def k_tinflaws(s, cfg, u, tau, t):
+        """Inside a diamond: carbon atoms in their real tetrahedral order, and two places where a tin atom sits between two missing carbons. Light goes from one to the other and lights the crystal as it passes. Below, five minutes of seconds: one mark for this chip, all of them for the rival."""
+        w = lambda k, d=0.8, l=0.0: s._w(cfg, k, tau, d, l); th = cfg.get('thumb', 0)
+        if not hasattr(s, '_xtal'):
+            a0 = 0.46; B4 = np.array([[0, 0, 0], [0, .5, .5], [.5, 0, .5], [.5, .5, 0]]); I = np.stack(np.meshgrid(*[np.arange(-8, 9)] * 3, indexing='ij'), -1).reshape(-1, 3); A = (I[:, None, :] + B4[None]).reshape(-1, 3) * a0; nb = np.array([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]]) * a0 / 4
+            R = np.array([[1, -1, 0], [0, 0, 1], [-1, -1, 0]], 'float64'); R /= np.linalg.norm(R, axis=1)[:, None]; A = A @ R.T; nb = nb @ R.T; A[:, 1] += 0.06; Bc = (A[:, None, :] + nb[None]).reshape(-1, 3); Ac = np.repeat(A, 4, 0)
+            inb = lambda p, m=0.0: (np.abs(p[:, 0]) < 2.25 + m) & (np.abs(p[:, 1] - 0.06) < 0.31 + m) & (p[:, 2] > -0.24 - m) & (p[:, 2] < 1.9 + m)
+            k = inb(Ac) & inb(Bc); Ac, Bc = Ac[k], Bc[k]; mid = (Ac + Bc) / 2; pick = []
+            for tx in (-1.22, 1.22): pick.append(int(np.argmin(np.linalg.norm(mid - np.array([tx, 0.04, -0.05]), axis=1))))
+            tin = mid[pick]; gone = np.concatenate([Ac[pick], Bc[pick]]); at = np.unique(np.round(np.concatenate([Ac, Bc]), 4), axis=0); lost = lambda p: (np.linalg.norm(p[:, None] - gone[None], axis=2) < 0.02).any(1)
+            at = at[~lost(at)]; kb = ~(lost(Ac) | lost(Bc)); Ac, Bc = Ac[kb], Bc[kb]
+            def push(p): 
+                for c in tin: d = p - c; L = np.linalg.norm(d, axis=1)[:, None]; p = p + d / np.maximum(L, 0.05) * 0.05 * np.exp(-(L / 0.3) ** 2)
+                return p
+            at, Ac, Bc = push(at), push(Ac), push(Bc); f = ((np.arange(30) + 0.5) / 30)[None, :, None]; bd = (Ac[:, None] * (1 - f) + Bc[:, None] * f).reshape(-1, 3); ca = np.concatenate([at, at + np.array([-0.007, 0.009, -0.01])])
+            Q = np.concatenate([ca, bd]).astype('float32'); clear = 1 - 0.88 * np.maximum(*[np.exp(-(np.hypot(Q[:, 0] - c[0], Q[:, 1] - c[1]) / 0.105) ** 4) for c in tin]); s._xtal = (Q, (clear * np.concatenate([np.full(len(at), 88.0), np.full(len(at), 21.0), np.full(len(bd), 0.62)])).astype('float32'), tin.astype('float32'), [np.linalg.norm(Q - c, axis=1).astype('float32') for c in tin], np.concatenate([np.full(len(at), 4.6), np.full(len(at), 1.7), np.full(len(bd), 1.0)]).astype('float32'))
+        Q, bb, tin, ds, sz = s._xtal; ig = max(w('two', 1.0), th); lk = max(w('link', 1.2), th); ask = w('ask', 2.6); strips = w('best', 0.7) * (1 - 0.6 * ask)
+        s._open((0, 0.12 * th, 0), 0.82 if th else 0.92 + 0.10 * w('zero', 6.0) + 0.05 * ask, 0.13 * math.sin(0.24 * t + 0.4) * (1 - 0.5 * ask), 0.10 + 0.04 * math.sin(0.3 * t), 0.42)
+        sec = s._w(cfg, 'best', tau, 3.0, 0.2); done = float(np.clip((tau - cfg['T']['five']) / 1.4, 0, 1)); fl = math.exp(-max(0, tau - cfg['T']['five']) * 1.1) * (tau >= cfg['T']['five'])      # the one link in five minutes
+        since = tau - cfg['T']['link']; gap = float(np.linalg.norm(tin[1] - tin[0])); hold = lk * (0.55 + 0.45 * math.exp(-max(0, since - 1.2) * 0.8) + 0.9 * fl + 0.55 * ask) * (1 if th else 1 - 0.45 * strips * (1 - fl) * (1 - ask))
+        lit = np.zeros(len(Q), 'float32')
+        for j in (0, 1):
+            lit += ig * (1.0 + 0.7 * hold) * np.exp(-(ds[j] / 0.24) ** 2) * 1.1
+            for t0 in (cfg['T']['two'] + 0.25 * j, cfg['T']['single'], cfg['T']['link'] + 0.2, cfg['T']['five'], cfg['T']['ask'] + 0.6): 
+                q = tau - t0; 
+                if 0 < q < 2.6: lit += 1.1 * np.exp(-((ds[j] - q * 0.85) / 0.075) ** 2) * (1 - q / 2.6) ** 1.5
+        col = s.ICE[None, :] * (0.56 + 0.10 * np.sin(Q[:, 0] * 3 - 0.7 * t + Q[:, 2] * 2))[:, None] + (s.CORAL * 0.7 + s.WARM * 0.3)[None, :] * (1.4 * lit)[:, None]; s._put(Q, col, bb * (np.clip((Q[:, 0] + 1.75) / 0.4, 0, 1) if th else 1.0), sz)
+        for j in (0, 1): s._tin(tin[j], t, ig * (1.35 + 0.5 * hold), 0.088 * (0.4 + 0.6 * float(s._sp(ig))), ph=j * 2.0)
+        m = 7800; f = (np.arange(m) + 0.5) / m; on = (np.minimum(f, 1 - f) < lk * 0.5 + 0.002); k = np.arange(m) % 3                 # light climbs out of the crystal at each atom, crosses the open space above it and meets in the middle
+        up = 1 - (1 - np.minimum(1, np.sin(np.pi * f) * 1.0)) ** 1.65; base = tin[0] + (tin[1] - tin[0]) * (f - 0.10 * np.sin(2 * np.pi * f) * 0.9)[:, None]; base = base + np.stack([0 * f, up * 0.56, 0 * f], 1)
+        env = np.sin(np.pi * f) ** 0.8; wv = np.where(k < 2, np.sin(f * 2 * np.pi * 9 + (k % 2) * np.pi - 3.0 * t) * env * 0.022, 0.0); base = base + np.stack([0 * f, wv, np.cos(f * 2 * np.pi * 9 - 3.0 * t) * env * 0.02], 1)
+        pul = np.exp(-((((f - 0.40 * t) % 1) - 0.5) / 0.03) ** 2) + np.exp(-((((-f - 0.40 * t) % 1) - 0.5) / 0.03) ** 2); s._put(base, s.WARM * 0.7 + s.CORAL * 0.3, on * hold * (0.62 + 1.5 * pul), 0.95 + 0.4 * pul)
+        cen = (tin[0] + tin[1]) / 2 + np.array([0, 0.56, 0], 'float32'); mt = math.exp(-max(0, since - 1.0) * 1.6) * (since > 1.0) + fl; s._halo(cen, s.WARM, 0.45 * mt, 60)
+        # five minutes, one mark a second
+        x0, x1 = -0.62, 1.70; xs = x0 + (x1 - x0) * (np.arange(300) + 0.5) / 300
+        riv = float(np.clip((tau - cfg['T']['rival'] - 0.5) / (cfg['T']['second'] + 0.35 - cfg['T']['rival'] - 0.5), 0, 1)); inv = s._cm[2]; z_ = s._cm[1]
+        def flat(P): return (np.asarray(P, 'float32') @ inv) / z_ + s._cm[0]                                                                  # the strips stay square to the viewer while the crystal turns
+        if not th:
+            for y, lit_, c in ((-0.40, None, s.TL), (-0.525, riv, s.CORAL)):
+                M = 12; yy = np.tile((np.arange(M) + 0.5) / M - 0.5, 300) * 0.055; X = np.repeat(xs, M); i = np.repeat(np.arange(300), M)
+                if lit_ is None: br = 0.20 + 0.35 * (i <= sec * 300) * (sec < 0.999) + 1.6 * np.exp(-np.maximum(0, sec * 300 - i) / 10) * (i <= sec * 300) * (sec < 0.999) + 5.0 * (i >= 298) * done * (0.8 + 0.2 * math.sin(3 * t)); a_ = strips * (1 + 0.6 * ask * (i >= 298))
+                else: br = np.where(i < lit_ * 300, 1.15 + 1.4 * np.exp(-np.maximum(0, lit_ * 300 - i) / 10) * (lit_ < 1) + 0.35 * np.sin(i * 0.12 - 5 * t), 0.20); a_ = strips * w('rival', 0.5) * (1 - 0.35 * ask)
+                s._put(flat(np.stack([X, y + yy * (1.0 if lit_ is not None else np.where(i >= 298, 1 + 0.6 * done, 1.0)), 0 * X - 0.3], 1)), c, br * a_, 0.9)
+            s._halo(flat([[x1 - 0.01, -0.40, -0.3]])[0], s.TL, 0.9 * done * strips, 44)
+            for y, tx, c, a_ in ((-0.40, 'THIS CHIP: AT BEST 1 LINK', s.TL, strips), (-0.525, 'THE RIVAL: UP TO 1 A SECOND', s.CORAL * 1.1, strips * w('rival', 0.5))): s.lab.append((-1.22, y + 0.035, -0.3, tx, c, a_))
+            s.lab.append((0.54, -0.29, -0.3, 'FIVE MINUTES, ONE MARK A SECOND', s.ICE, strips * (1 - ask)))
+        return s._close(cfg)
+
+    def _cav(s, c, sc, half, atom, wave, amp, col, colm, t, m, close=1.0, tilt=0.0, bm=1.0, out=0.0, drop=0.0, miss=0.0):
+        """One tiny box of mirrors: two curved dishes facing each other, an atom between them, and light bouncing as a standing wave. 'wave' half-waves fit when it is a whole number."""
+        c = np.asarray(c, 'float32'); half2 = half + (1 - close) * 0.75; mm = m // 4
+        for sg in (-1, 1):
+            k = np.arange(mm); q = np.sqrt((k + 0.5) / mm); an = k * 2.3999632 if mm > 700 else (k % 2) * np.pi + np.pi / 2; ring = np.round(q * 7) / 7 if mm > 700 else q; rr = 0.30 * ring; P = np.stack([sg * (half2 - 0.30 * rr ** 2 / 0.3 * 0.9 + 0.0), rr * np.sin(an), rr * np.cos(an) * 0.8], 1)
+            if tilt or drop: ca, sa = math.cos(tilt * sg + drop * 1.7 * sg), math.sin(tilt * sg + drop * 1.7 * sg); x = P[:, 0] - sg * half2; P = np.stack([sg * half2 + x * ca - P[:, 1] * sa, x * sa + P[:, 1] * ca, P[:, 2]], 1)
+            P[:, 0] += sg * drop * 0.5; P[:, 1] -= drop ** 2 * 1.3; s._put(c + P * sc, colm, bm * close ** 2 * (0.42 + 0.9 * (ring > 0.93)) * (1 - 0.5 * drop), 0.9)
+        mw = m // 2; f = (np.arange(mw) + 0.5) / mw; lay = np.arange(mw) % 5; x = (2 * f - 1) * half * 0.97; env = np.sin(np.pi * wave * f); fit = abs(wave - round(wave)) < 0.02; cs_ = math.cos(5.0 * t) if fit else 0.55 + 0.45 * math.cos(5.0 * t); y = env * cs_ * 0.17 * amp * (1 - 0.23 * lay) if fit else env * cs_ * 0.26 * amp * (1 - 0.16 * lay)
+        s._put(c + np.stack([x, y, 0 * x], 1) * sc, col, (1 - drop) * close * min(1.0, amp * 1.5) * (0.35 + 0.9 * np.abs(env)) * (1.0 - 0.12 * lay), 0.95)
+        if miss > 0: ye = math.sin(math.pi * wave) * (0.55 + 0.45 * math.cos(5.0 * t)) * 0.26 * amp; q_ = c + np.array([half * 0.97, ye, -0.02]) * sc; s._ball(q_, 0.026 * sc, s.CORAL, 1.7 * miss, 240, 1.0); s._halo(q_, s.CORAL, 1.1 * miss, 22)      # where the wave runs into the mirror instead of closing on it
+        if atom: s._ball(c, 0.066 * sc, atom[0] * 0.75 + s.WARM * 0.25, atom[1], 4200 if m > 3000 else 260, 1.9 if m > 3000 else 1.1); s._halo(c, atom[0], 0.75 * atom[1], 20 + 24 * sc)
+        if out > 0: q = np.arange(mw // 2); f2 = (q + 0.5) / (mw // 2); s._put(c + np.stack([half + 0.02 + f2 * (0.42 if m < 3000 else 0.13), s.gau[q, 1] * 0.012 * (1 + 2 * f2), s.gau[q, 2] * 0.01], 1) * sc, col, out * (1 - f2) ** 1.2 * (0.8 + 0.9 * np.sin(f2 * 30 - 9 * t) ** 2), 0.95)
+    def k_tunedbox(s, cfg, u, tau, t):
+        """A web of small memories passing single particles of light; the view goes into one of them as two mirrors close around its atom and the light between them builds up; then back out to twelve such boxes, of which few fit their atom."""
+        w = lambda k, d=0.8, l=0.0: s._w(cfg, k, tau, d, l); dive = w('until', 2.6) * (1 - w('every', 1.8)); grid = w('until', 2.0) if dive > 0.3 else w('every', 1.4) if tau > cfg['T']['every'] else 0.0; late = tau > cfg['T']['strong'] + 0.6
+        gx = np.array([[-0.80, 0.0, 0.80][k % 3] for k in range(9)]); gy = np.array([0.62 - 0.60 * (k // 3) for k in range(9)]); G = np.stack([gx, gy, 0 * gx], 1); rs = np.random.RandomState(28); Nw = G + np.stack([rs.uniform(-0.17, 0.17, 9), rs.uniform(-0.17, 0.17, 9), rs.uniform(-0.35, 0.35, 9)], 1); k0 = 4
+        mix = float(late) if dive < 0.02 or late else 0.0; pos = (Nw * (1 - mix) + G * mix).astype('float32'); foc = pos[k0] * dive; z = 1.0 + 1.72 * dive
+        s._open(foc, z, 0.30 * math.sin(0.27 * t) * (1 - 0.7 * dive) * (1 - 0.7 * mix), 0.10 + 0.08 * dive, 0.25)
+        net = (1 - w('until', 1.4)) * float(not late); br = 0.55 + 0.45 * net
+        ed = [(0, 1), (1, 2), (0, 3), (1, 4), (2, 5), (3, 4), (4, 5), (3, 6), (4, 7), (5, 8), (6, 7), (7, 8), (0, 4), (4, 8), (2, 4)]
+        if net > 0.01:
+            for j, (a, b) in enumerate(ed):
+                bow = np.array([0, 0.10 * math.sin(j * 2.1), 0.12 * math.cos(j)], 'float32'); m = 420; f = (np.arange(m) + 0.5) / m; L = pos[a] + (pos[b] - pos[a]) * f[:, None] + bow * np.sin(np.pi * f)[:, None]; q = (t * 0.42 + j * 0.381) % 1.0; q = q if j % 2 else 1 - q; dr = float(np.clip((tau - 0.5 - 0.09 * j) / 0.9, 0, 1))
+                s._put(L, s.BLUE, net * (0.30 * (f < dr)), 0.85); hd = pos[a] + (pos[b] - pos[a]) * q + bow * math.sin(math.pi * q); tail = np.exp(-(((f - q) * (1 if j % 2 else -1)) / 0.13) ** 2) * (((f - q) * (1 if j % 2 else -1)) < 0); s._put(L, s.WARM, net * dr * 1.5 * tail, 1.0); s._ball(hd, 0.013, s.WARM, 2.0 * net * dr, 60, 1.1); s._halo(hd, s.WARM, 0.8 * net * dr, 15)
+        fits = [4, 6]; wv = [4.42, 3.42, 4.6, 3.6, 4.0, 3.36, 4.0, 3.5, 4.45]; hue = [s.CORAL, np.array([1.0, 0.72, 0.4], 'float32'), np.array([1.0, 0.45, 0.5], 'float32')]; few = w('few', 1.2)
+        for k in range(9):
+            me = k == k0; c1 = w('box', 1.6) if me else 0.0; cl = max(c1, (float(np.clip((tau - cfg['T']['every'] - 0.6 - 0.09 * k) / 0.8, 0, 1)) if not me else 0)); cl = float(s._sp(cl)) if cl < 1 else 1.0; ok = k in fits; col = hue[k % 3]
+            vis = 1.0 if me else (1.0 - min(1.0, 4.0 * dive)) ** 2; tune = (1 - few) * 0.16 * math.sin(2.3 * t + k * 1.9) if not me else 0.0                                    # the others keep adjusting and never settle
+            strong = w('strong', 1.6) if me else (0.6 if ok else 0.4); wave = 4.0 if me else (4.0 + 0.45 * (1 - few) * math.cos(1.3 * t) if ok else wv[k] + 0.05 * math.sin(1.7 * t + k)); amp = (0.28 + 0.95 * strong if me else (0.65 + 0.5 * few if ok else 0.62)) * min(1.0, max(cl, 0))
+            sc = 1.0 if me and mix < 0.5 else 0.8; sc = 1.0 - 0.2 * w('every', 1.8) if me else 0.8; bm = (1.1 if ok else 1.0 - 0.5 * few) * vis; cm = s.ICE if (ok or few < 0.05) else s.ICE * (1 - few) + s.CORAL * 0.8 * few
+            if not me: col = col * vis
+            if me: dn_ = 1 - 0.55 * w('every', 1.8); col = col * dn_; cm = cm * dn_ * (1 - 0.3 * w('every', 1.8))
+            s._cav(pos[k], sc, 0.36, (col, vis * ((0.9 + 0.5 * strong) if ok else 0.9 * (1 - 0.45 * few))), wave, amp, (s.WARM * 0.75 + s.CORAL * 0.25) * (dn_ if me else 1) if ok else col, cm, t, 9000 if me else 1500, cl, tune + (0 if ok else 0.22 * few * (1 if k % 2 else -1)), bm, (strong if me else few) * (0.9 if ok else 0) * (1 - 0.35 * few), 0.0, 0.0 if ok else few * vis)
+        a = w('until', 1.2) * dive; s._say(pos[4], 'ONE ATOM', s.CORAL * 1.1, dive ** 2 * w('tuned', 0.5) * (1 - w('strong', 0.4)), dy=-0.42); s._say(pos[4], 'MIRROR', s.ICE, dive ** 8 * w('box', 0.6, 0.8), dx=-0.88, dy=1.01); s._say(pos[4], 'MIRROR', s.ICE, dive ** 8 * w('box', 0.6, 0.8), dx=0.88, dy=1.01)
+        s.lab += [(0.0, 1.0, 0.0, 'QUBITS, TALKING BY LIGHT', s.WARM, net * w('light', 0.5)), (0.0, -0.93, 0.0, 'THE LIGHT BUILDS UP', s.WARM, dive ** 8 * w('strong', 0.6)), (0.0, -0.93, 0.0, 'WRONG SIZE, NO FIT (AN ILLUSTRATION)', s.ICE, w('few', 0.6))]
+        s._lv = float(np.clip((tau / u - tau) / 0.5, 0, 1)) if u > 0 else 1.0; return s._close(cfg)      # it goes before the next words come up in its place
+
+    def k_twobars(s, cfg, u, tau, t):
+        """The mirrors fall away from the atom and a plain bar of diamond takes their place. A second bar, the chip, the cold. Each atom sends a particle of light; the two meet at a half-silvered mirror; an early click, a late click, and the atoms are joined without touching. Then the fidelity against the line at fifty."""
+        T_ = cfg['T']; w = lambda k, d=0.8, l=0.0: s._w(cfg, k, tau, d, l); wide = w('two', 2.4); met = w('fid', 1.4); leave = float(np.clip((s.durs[2] - tau) / 0.55, 0, 1)); y0 = -0.30; zb = 0.40; go = w('each', 1.6, -0.6); A = [np.array([-0.95, y0, -zb], 'float32'), np.array([-0.95, y0, zb], 'float32')]
+        s._open(np.array([-0.95, y0, -zb]) * (1 - wide) + np.array([-0.60 + 0.50 * go, 0.02 + 0.25 * met, 0]) * wide, 2.5 - (1.44 + 0.13 * go + 0.05 * met) * wide, 0.05 + (0.26 + 0.05 * math.sin(0.25 * t)) * wide, 0.12 + 0.50 * wide, 0.10)
+        ent = w('ent', 1.0); bx = w('sits', 2.8); drop = float(np.clip((tau - T_['drop']) / 1.3, 0, 1))
+        if drop < 1: s._cav(A[0], 0.8, 0.36, None, 4.0, 0.9 * (1 - drop), s.WARM, s.ICE, t, 7000, 1.0, 0.0, 1.1 * (1 - drop ** 1.6), 0.0, drop)
+        BS = np.array([0.72, y0, 0.0], 'float32'); DT = [np.array([1.16, y0, zb * 0.9], 'float32'), np.array([1.16, y0, -zb * 0.9], 'float32')]; xe = 0.02; fib = w('each', 1.2) if tau > T_['each'] else 0.0
+        # single particles: (start time, travel time, bar)
+        runs = [(T_['send'] + 0.0, T_['meet'] - T_['send'] + 0.9), (T_['early'] - 1.25, 1.35), (T_['late'] - 1.25, 1.35)]; tint = [np.array([1.0, 0.62, 0.30], 'float32'), np.array([0.55, 0.62, 1.0], 'float32')]; arr = T_['meet'] + 1.2; runs = [(T_['send'], arr - T_['send'])]      # one particle of light from each atom, and only one
+        for j in (0, 1):
+            grow = bx if j == 0 else w('two', 1.4, 0.7); zz = A[j][2]
+            if grow > 0.004:
+                L0, L1 = -0.95 - 0.33 * grow, -0.95 + (xe + 0.95) * grow * ((0.40 + 0.60 * wide) if j == 0 else 1); r = s._bar(L0, L1, y0, zz, 0.055, 0.05, s.ICE, (0.95 + 0.4 * (1 - wide)) * min(1.0, 3.0 * grow) ** 1.5, 9000, t + j, True); Q2, X = r
+                gl = w('guide', 1.0) * (1 - 0.65 * fib); d = X + 0.95; wavep = np.sin(d * 26 - 6 * t * np.sign(d)); s._put(Q2, s.WARM * 0.6 + s.CORAL * 0.4, 1.7 * gl * (0.5 + 0.5 * wavep) * np.exp(-np.abs(d) * 0.5), 2.0)
+            c = np.array([[xe, y0, zz], [0.25, y0, zz], [0.48, y0, zz * 0.62], [0.62, y0, zz * 0.24], [0.72, y0, 0.0]]); tt = np.linspace(0, 1, 40); cs = np.stack([(1 - tt) ** 3 * xe + 3 * (1 - tt) ** 2 * tt * 0.42 + 3 * (1 - tt) * tt ** 2 * 0.40 + tt ** 3 * 0.72, 0 * tt + y0, (1 - tt) ** 3 * zz + 3 * (1 - tt) ** 2 * tt * zz + 3 * (1 - tt) * tt ** 2 * zz * 0.35], 1)
+            G, f = s._path(cs, 1500); s._put(G, s.BLUE, fib * 0.75 * (f < fib * 1.02), 0.9); G2, f2 = s._path(np.stack([BS, DT[j]]), 700); s._put(G2, s.BLUE, w('each', 1.0, 0.8) * 0.75, 0.9)
+            whole = np.concatenate([np.array([A[j]]), cs]); W1, fw = s._path(whole, 2600)
+            for q, (ts, dur) in enumerate(runs):
+                h = (tau - ts) / dur
+                if 0 < h < 1.25:
+                    h2 = min(1.0, h); hd = np.array([np.interp(h2, fw, W1[:, i]) for i in range(3)], 'float32'); off = 1 - max(0, h - 1) / 0.25; tail = np.exp(-np.maximum(0, h2 - fw) / 0.09) * (fw <= h2); s._put(W1, tint[j], 2.6 * tail * off, 1.15); s._ball(hd, 0.036, tint[j], 2.0 * off, 400, 1.1); s._halo(hd, tint[j], 1.4 * off, 38)
+                    s._halo(A[j], tint[j], 1.6 * math.exp(-max(0, tau - ts) * 4), 60)
+            hit = 0.0
+            tc = T_['early'] if j == 0 else T_['late']; q = tau - tc - 0.1; hit = (math.exp(-q * 1.5) if q > 0 else 0.0)
+            hz = float(np.clip((tau - arr) / 0.8, 0, 1)) * (1 - 0.5 * float(np.clip((tau - T_['early'] - 0.1) / 0.2, 0, 1)) - 0.5 * float(np.clip((tau - T_['late'] - 0.1) / 0.2, 0, 1)))      # after the mirror the light is on both ways out at once, until a click
+            if hz > 0.01: G4, f4 = s._path(np.stack([BS, DT[j]]), 2400); kk = np.arange(2400); G4 = G4 + s.gau[kk] * np.array([0.0, 0.022, 0.022]) * np.sin(np.pi * np.clip(f4 * 0.9 + 0.1, 0, 1))[:, None]; two = np.sin(f4 * 16 - 4 * t) > 0; s._put(G4, np.where(two[:, None], tint[0][None], tint[1][None]) * 0.55 + s.WARM * 0.45, hz * (0.55 + 0.35 * np.sin(f4 * 16 - 4 * t) ** 2), 1.7); s._halo(DT[j], s.TL, 0.25 * hz * (0.6 + 0.4 * math.sin(5 * t + 3 * j)), 50)
+            if q > -0.35: G3, f3 = s._path(np.stack([BS, DT[j]]), 700); h = np.clip((q + 0.35) / 0.35, 0, 1); s._put(G3, s.WARM, 2.6 * np.exp(-np.maximum(0, h - f3) / 0.25) * (f3 <= h) * math.exp(-max(0, q) * 3), 1.1)
+            da = w('each', 0.8, 0.9 + 0.2 * j); k = np.arange(1500); an = k * 2.3999632; q_ = np.sqrt((k + 0.5) / 1500); rg = np.where(k % 3 == 0, 1.0, q_); an = np.where(k % 3 == 0, k / 1500 * 2 * np.pi, an); dc = s.TL
+            s._put(DT[j] + np.stack([0.06 * (1 - rg ** 2) , 0.115 * rg * np.sin(an), 0.115 * rg * np.cos(an)], 1), dc, da * (0.55 + 0.7 * (rg > 0.999) + 2.6 * hit), 1.3); s._halo(DT[j], s.TL, 1.7 * hit + 0.12 * da, 70)
+            s._tin(A[j], t, (1.0 if j == 0 else w('two', 0.8, 1.3)) * (1 + 0.9 * ent * math.exp(-((1.24 * (tau - T_['ent'])) % 1.0) * 3.0)), 0.052, m=3600 if wide < 0.6 else 1100, ph=0.0 if ent > 0.5 else j * 2.2)
+            s._say(DT[j], 'EARLY CLICK' if j == 0 else 'LATE CLICK', s.TL, w('early' if j == 0 else 'late', 0.3) * (1 - w('fid', 0.6)), dx=-0.10 if j == 0 else -0.12, dy=0.38 if j == 0 else -0.19)
+        ms = w('each', 0.8, 0.6); blend = float(np.clip((tau - arr + 0.1) / 0.5, 0, 1)) * (1 - float(np.clip((tau - T_['late']) / 0.4, 0, 1))); hm = max(0.0, 1 - abs(tau - arr) / 0.6)                            # the half-silvered mirror, a pane standing where the paths cross
+        k = np.arange(2200); a_ = s.rnd[k, 0] * 2 - 1; b_ = s.rnd[k, 1] * 2 - 1; eg = k % 4 < 2; sd = (k // 4) % 4; e = np.linspace(-1, 1, 2200); a_ = np.where(eg, np.select([sd == 0, sd == 1, sd == 2], [e, 1 + 0 * e, e], -1), a_); b_ = np.where(eg, np.select([sd == 0, sd == 1, sd == 2], [1 + 0 * e, e, -1 + 0 * e], e), b_)
+        s._put(BS + np.stack([a_ * 0.15, b_ * 0.15 + 0.03, 0.0 * a_], 1), s.ICE, ms * np.where(eg, 1.2, 0.35 * (k % 2) + 0.15) * (1 + 1.2 * hm), 0.95); s._halo(BS, s.WARM, 1.0 * hm, 60)
+        if blend > 0.01:                                       # two colours turn round each other and cannot be told apart any more
+            mm = 1500; an = np.arange(mm) * 2.3999632; q_ = np.sqrt((np.arange(mm) + .5) / mm) * 0.085; mx = min(1.0, max(0, tau - arr) / 1.8); aa = an + 3.0 * t; side = (np.sin(aa + q_ * 40) > 0)[:, None]; cc = np.where(side, tint[0][None], tint[1][None]) * (1 - mx) + s.WARM[None] * mx; s._put(BS + np.stack([q_ * np.cos(aa), q_ * np.sin(aa) + 0.0, 0 * q_ - 0.02], 1), cc, 1.1 * blend * (1 - (q_ / 0.09) ** 2), 1.6); s._halo(BS, s.WARM, 0.45 * blend * (1 + 0.3 * math.sin(4 * t)), 46)
+        s._say(BS, 'WHOSE LIGHT? NO ONE CAN TELL', s.WARM, w('when', 0.5) * (1 - w('early', 0.4, -0.3)), dx=-0.16, dy=-0.47); s._say(BS, 'HALF-SILVERED MIRROR', s.ICE, w('mirror', 0.5) * (1 - w('early', 0.4, -0.5)), dx=0.0, dy=0.66)
+        ch = w('chip', 1.0) * (1 - 0.3 * met); gx = np.linspace(-1.36, 0.10, 25); m = 130; g1 = np.concatenate([s._ln((x, y0 - 0.075, -0.62), (x, y0 - 0.075, 0.62), m) for x in gx]); fz = np.tile(np.linspace(0, 1, m), len(gx)); s._put(g1, s.acc, ch * 0.20 * (fz < ch * 1.02), 0.85)
+        rim = s._path([(-1.36, y0 - 0.075, -0.62), (0.10, y0 - 0.075, -0.62), (0.10, y0 - 0.075, 0.62), (-1.36, y0 - 0.075, 0.62), (-1.36, y0 - 0.075, -0.62)], 2400); s._put(rim[0], s.ICE, 0.8 * ch * (rim[1] < ch * 1.01), 0.9)
+        fr = w('fridge', 1.4); k = np.arange(5200); lay = k % 4; an = k * 2 * np.pi / 5200 * 4; yy = [y0 - 0.12, y0 + 0.16, y0 + 0.44, y0 + 0.72]; ya = np.array(yy)[lay]; on = np.clip(fr * 4.4 - lay, 0, 1); s._put(np.stack([-0.63 + 0.90 * np.cos(an), ya + (1 - on) * 0.25, 0.86 * np.sin(an)], 1), s.BLUE, 0.7 * on * (0.55 + 0.45 * np.sin(an * 2 + 0.8 * t + lay)) * (1 - 0.55 * fib), 0.9)      # the cold can, ring by ring
+        k = np.arange(1500); ph = (s.rnd[k, 3] - t * 0.035 * (0.5 + s.rnd[k, 4])) % 1; rr = np.sqrt(s.rnd[k, 0]) * 0.9; an = s.rnd[k, 1] * 6.2832 + 0.1 * t; s._put(np.stack([-0.63 + rr * np.cos(an), y0 - 0.1 + 0.85 * ph, rr * 0.86 * np.sin(an)], 1), s.ICE, 0.75 * fr * np.sin(np.pi * ph) * (0.4 + 0.6 * np.sin(3 * t + k) ** 2), 1.0)      # frost settling
+        s._say((-0.63, y0 + 0.72, 0), 'JUST UNDER 1 DEGREE', s.BLUE * 1.5, w('under', 0.5) * (1 - w('each', 0.5)), dy=0.62); s._say((-0.63, y0 + 0.72, 0), 'ABOVE ABSOLUTE ZERO', s.BLUE * 1.5, w('zero', 0.5) * (1 - w('each', 0.5)), dy=0.52)
+        if ent > 0.01:                                         # no thread between them: the two atoms beat in step, and the gap stays empty
+            beat = (0.62 * (tau - T_['ent'])) % 1.0; e = np.linspace(0, 2 * np.pi, 1100, endpoint=False).astype('float32')
+            for j in (0, 1):
+                for lag in (0.0, 0.5):
+                    q = (beat + lag) % 1.0; rr = 0.075 + 0.150 * q; s._put(A[j] + np.stack([rr * np.cos(e) * 1.0, 0 * e + 0.0, rr * np.sin(e)], 1), s.TL, ent * 1.5 * (1 - q) ** 1.4 * min(1.0, q * 6), 1.15); s._put(A[j] + np.stack([rr * np.cos(e), rr * np.sin(e), 0 * e], 1), s.TL, ent * 0.0, 1.0)
+                s._halo(A[j], s.TL, ent * (0.30 + 0.75 * math.exp(-((beat * 2) % 1.0) * 3.0)), 58)
+        s._say((-0.95, y0, 0), 'NEVER TOUCHED', s.CORAL * 1.15, w('never', 0.5) * (1 - w('fid', 0.5)), dx=0.33, dy=0.035)
+        if met > 0.01:                                          # the scale: 0 to 100, the line at 50, the fill to 73
+            inv, z_ = s._cm[2], s._cm[1]; flat = lambda P: (np.asarray(P, 'float32') @ inv) / z_ + s._cm[0]; X0, X1, Y = -1.18, 1.18, 0.70; XX = lambda v: X0 + (X1 - X0) * v / 100; v = 73 * w('pct', 1.3)
+            P, f = s._path([(X0, Y - .08, -.2), (X1, Y - .08, -.2), (X1, Y + .08, -.2), (X0, Y + .08, -.2), (X0, Y - .08, -.2)], 2600); s._put(flat(P), s.ICE, 0.7 * met * leave, 0.9); m = 14000; k = np.arange(m); X = X0 + (XX(v) - X0) * (k + 0.5) / m; s._put(flat(np.stack([X, Y + ((k * 0.6180339) % 1 - .5) * 0.145, 0 * X - .2], 1)), s.TL, leave * met * (v / 73) * (0.75 + 0.12 * np.sin(X * 9 - 3 * t) + 1.4 * np.exp(-(XX(v) - X) / 0.03)), 1.7)
+            ln = w('fifty', 0.6); s._put(flat(s._ln((XX(50), Y - .17 * ln - 0.02, -.25), (XX(50), Y + .17 * ln + 0.02, -.25), 700)), s.CORAL, 2.2 * ln * leave, 1.1); s._halo(flat([[XX(50), Y, -.25]])[0], s.CORAL, 0.9 * ln * leave * (0.6 + 0.4 * math.sin(3 * t)), 40)
+            s.lab += [(XX(50), Y + 0.31, -.2, 'THE LINE: 50', s.CORAL * 1.1, ln), (XX(max(v, 12)), Y - 0.12, -.2, '%d%%' % round(v), s.TL, w('pct', 0.4))]; s.lmap['%d%%' % round(v)] = 44
+        return s._close(cfg)
+
+    def k_elevensteps(s, cfg, u, tau, t):
+        """822 linked pairs fly in and stand in rows; they pour into the mark at 73. The printed error bar and my own, nearly twice as wide; then my bar is laid down, end to end, eleven times, from 73 to the line at 50."""
+        T_ = cfg['T']; w = lambda k, d=0.8, l=0.0: s._w(cfg, k, tau, d, l); ay = -0.42; zm = w('work', 2.4, 0.9) * (1 - w('sits', 1.6, -1.2)); s._open((1.30 * zm, -0.199 * zm, 0), 1 + 0.9 * zm, 0.03 * math.sin(0.3 * t), 0.05); X = lambda v: -2.0 + (np.asarray(v, 'float32') - 48) / 28 * 4.0; sg, sp = 2.1, 1.1
+        ax = w('work', 1.3, -0.2); s._put(s._ln((-2.15, ay, 0), (2.15, ay, 0), 3000), s.ICE, 0.75 * ax * (np.linspace(0, 1, 3000) < ax), 0.9)
+        for v in range(48, 77, 1): s._put(s._ln((X(v), ay, 0), (X(v), ay - (0.045 if v % 5 == 0 else 0.022), 0), 30 if v % 5 == 0 else 16), s.ICE, 0.8 * ax, 0.85)
+        for v in (55, 60, 65, 70, 75): s._say((X(v), ay - 0.03, 0), str(v), s.ICE * 0.8, ax, dy=-0.045)
+        s._put(s._ln((X(50), ay - 0.06, 0), (X(50), ay + 0.62 * ax, 0), 900), s.CORAL, 1.6 * ax * (1 + 0.8 * w('line', 0.5) * (0.6 + 0.4 * math.sin(4 * t))), 1.1); s._halo((X(50), ay + 0.3, 0), s.CORAL, 0.5 * ax, 60); s._say((X(50), ay - 0.03, 0), '50', s.CORAL * 1.1, ax, dy=-0.045); s._say((X(50), ay + 0.72, 0), 'THE LINE', s.CORAL * 1.1, w('work', 0.5, 0.9))
+        # the pairs: 137 across, 6 deep = 822
+        K = 822; i = np.arange(K); cx = (i % 100 - 49.5) * 0.0385; cy = 0.56 - (i // 100) * 0.118; rs = s.rnd[:K]; a = np.clip((tau - T_['rests'] - 1.1 * (i / K) + 0.7) / 0.9, 0, 1); a = 1 - (1 - a) ** 3; fx = cx * 0.8 + (rs[:, 0] - 0.5) * 1.6; fy = cy + 0.5 + rs[:, 1] * 0.8; px = fx + (cx - fx) * a; py = fy + (cy - fy) * a + 0.10 * np.sin(np.pi * a)
+        b = ease((tau - T_['work'] - 0.9 * rs[:, 2]) / 1.5); tx = X(73) + s.gau[:K, 0] * 0.012; ty = ay + 0.12 + 0.02 * s.gau[:K, 1]; px = px + (tx - px) * b; py = py + (ty - py) * b + 0.28 * np.sin(np.pi * b) * (rs[:, 3] - 0.3); wob = 0.006 * np.sin(2.2 * t + i * 0.7)
+        N, sh = s._sph(26); q = np.repeat(np.stack([px, py + wob, 0 * px], 1), 26, 0); al = np.repeat(np.minimum(a * 3, 1) * (1 - 0.93 * b ** 3), 26); flash = np.repeat(np.exp(-((i % 100) / 100 - ((0.35 * t) % 1.3)) ** 2 / 0.005), 26); gap = 0.024 * np.repeat(1 - 0.6 * b, 26)
+        for sgn, c in ((1, s.CORAL), (-1, s.TL)): Q = q + np.tile(N, (K, 1)) * 0.0135; Q[:, 1] += sgn * gap; s._put(Q, c, al * (1.25 + 1.5 * flash) * np.tile(0.5 + sh, K), 0.9)
+        f = np.tile((np.arange(6) + .5) / 6 * 2 - 1, K); Q = np.repeat(np.stack([px, py + wob, 0 * px], 1), 6, 0); Q[:, 1] += f * 0.017; s._put(Q, s.WARM, np.repeat(np.minimum(a * 3, 1) * (1 - b), 6) * 0.9, 0.85)
+        got = w('work', 1.0, 0.9); s._ball((X(73), ay + 0.12, 0), 0.035 * (0.3 + 0.7 * got), s.WARM, 1.5 * got, 900, 1.0); s._halo((X(73), ay + 0.12, 0), s.WARM, 1.0 * got, 46); s._put(s._ln((X(73), ay, 0), (X(73), ay + 0.085, 0), 80), s.WARM, got, 0.9); s._say((X(73), ay - 0.03, 0), '73', s.WARM, got, dy=-0.045)
+        s.lab.append((-0.60, -0.355, 0, '822 LINKED PAIRS', s.WARM, w('rests', 0.6, 1.0) * (1 - w('work', 0.6))))
+        def ebar(y, half, c, a_, th=0.045):
+            if a_ < 0.005: return
+            y = float(y); m = 2400; x = (np.arange(m) + .5) / m * 2 - 1; dx = 4.0 / 28 * half * float(s._sp(a_)); s._put(np.stack([X(73) + x * dx, y + 0 * x, 0 * x], 1), c, 1.0 * min(1, a_ * 3), 1.0)
+            for e in (-1, 1): s._put(s._ln((X(73) + e * dx, y - th, 0), (X(73) + e * dx, y + th, 0), 160), c, 1.5 * min(1, a_ * 3), 1.05)
+            k = np.arange(1800); s._put(np.stack([X(73) + (s.rnd[k, 0] * 2 - 1) * dx, y + (s.rnd[k, 1] * 2 - 1) * th * 0.8, 0 * k], 1), c, 0.22 * min(1, a_ * 3), 1.0)
+        pr = w('error', 0.9) ; mine = w('nearly', 1.7, 0.1); go = w('sits', 0.6, -0.7); keep = 1 - go
+        ebar(ay + 0.25, sp, s.ICE, pr * keep + 0.0, 0.04); ebar(ay + 0.38, sp + (sg - sp) * mine, s.CORAL, w('error', 0.9, 0.3) * keep, 0.045)
+        for e_ in (-1, 1): g_ = s._ln((X(73) + e_ * 4.0 / 28 * sp, ay + 0.30, 0), (X(73) + e_ * 4.0 / 28 * sp, ay + 0.43, 0), 200); s._put(g_, s.ICE, 0.9 * mine * keep * (np.sin(np.arange(200) * 0.35) > 0), 0.95)      # how wide the printed one was, carried up to mine
+        s._say((X(73) - 0.68, ay + 0.25, 0), 'THE PRINTED ONE', s.ICE, pr * keep * (1 - w('matter', 0.4, -0.5)), dy=0.03); s._say((X(73) - 0.68, ay + 0.38, 0), 'MY ERROR BAR', s.CORAL * 1.1, w('error', 0.6, 0.3) * keep * (1 - w('matter', 0.4, -0.5)), dy=0.03)
+        t0 = T_['eleven'] - 0.15; st = (T_['line'] - t0) / 11; hold = w('holds', 1.0, -1.0); wd = 23.0 / 11
+        for j in range(11):
+            a_ = float(np.clip((tau - t0 - j * st) / 0.42, 0, 1))
+            if a_ <= 0: continue
+            v1 = 73 - j * wd; v0 = v1 - wd; xa, xb = X(v0) + 0.012, X(v1) - 0.012; an = (1 - float(s._sp(a_))) * 2.4; m = 2700; k = np.arange(m); x = (k + .5) / m; edge = k % 3 == 0; xx = (xb - xa) * x; hh = np.where(edge, np.where(k % 2 == 0, 1, -1), ((k // 3) % 9 - 4) / 5.0) * 0.055                      # each bar swings over the end of the last one and drops into place
+            Pp = np.stack([xb - xx * math.cos(an), ay + 0.12 + hh + xx * math.sin(an), 0 * x], 1); new = math.exp(-max(0, tau - t0 - j * st - 0.42) * 2.2) * (a_ >= 1); run = math.exp(-((((t * 0.55) % 1.35) - (10 - j) / 10) / 0.09) ** 2) * hold
+            c = s.CORAL * (1 - 0.75 * hold) + s.TL * 0.75 * hold; s._put(Pp, c, np.where(edge, 1.25, 0.34 * (1 - 0.09 * ((k // 3) % 9))) * (1 + 1.4 * new + 1.6 * run), 0.95); s._halo(((xa + xb) / 2, ay + 0.12, 0), c, 0.55 * (new + run), 40); s.lab.append(((xa + xb) / 2, ay + 0.29, 0, str(j + 1), s.WARM, a_))
+        s.lab.append((X(61.5), ay + 0.46, 0, 'ELEVEN OF MY ERROR BARS, END TO END', s.WARM, w('above', 0.6, 0.3)))
+        return s._close(cfg, 285 + 95 * w('work', 0.3, -0.4) * (1 - w('error', 0.5, -0.5)))
+
+    def k_wafer(s, cfg, u, tau, t):
+        """The chip itself: exactly 8,336 bars, one mark each. The view starts down among them, rises until all are in sight, a line of light passes over and about one in a hundred stays dark; then down to a single bar carrying many colours past atoms of different colours; then up again as the bars light in waves."""
+        T_ = cfg['T']; w = lambda k, d=0.8, l=0.0: s._w(cfg, k, tau, d, l); nc, nr = 64, 131; th = cfg.get('thumb', 0)
+        if not hasattr(s, '_waf'):
+            c, r_ = np.meshgrid(np.arange(nc), np.arange(nr), indexing='ij'); c, r_ = c.ravel(), r_.ravel(); cor = (np.minimum(c, nc - 1 - c) < 3) & (np.minimum(r_, nr - 1 - r_) < 4); c, r_ = c[~cor], r_[~cor]      # 64 x 131 less twelve places at each corner = 8,336
+            assert len(c) == 8336; x = (c - (nc - 1) / 2) * 0.066 + np.sign(c - 31.5) * 0.0 + (c // 8 - 3.5) * 0.02; z = (r_ - (nr - 1) / 2) * 0.0165 + (r_ // 22 - 2.5) * 0.02; dead = np.zeros(8336, bool); dead[np.random.RandomState(99).permutation(8336)[:86]] = True
+            f0 = int(np.argmin(np.hypot(x - 0.02, z + 0.25))); dead[np.hypot(x - x[f0], z - z[f0]) < 0.12] = False; short = 86 - int(dead.sum()); free = np.nonzero(~dead & (np.hypot(x - x[f0], z - z[f0]) > 0.2))[0]; dead[np.random.RandomState(5).permutation(free)[:short]] = True; s._waf = (x.astype('float32'), z.astype('float32'), dead, f0)
+        x, z, dead, f0 = s._waf; F0 = np.array([x[f0], 0, z[f0]], 'float32'); out = w('carries', 3.2); dn = w('plain', 2.2); up = w('copy', 2.6); close = max(1 - out, dn * (1 - up)); close = 0.0 if th else close
+        lz = math.exp(math.log(13.0) * close) if dn < 0.01 else math.exp(math.log(24.0) * close); drift = 0.05 * math.sin(0.25 * t); pos = F0 * close + np.array([0.0, 0, 0.0]) * (1 - close); pos = pos + np.array([0.022 * (tau - 3) * (1 - out), 0, 0.012 * (tau - 3) * (1 - out)]) * close
+        yaw = (0.10 + drift) * (1 - 0.7 * up) * (1 - close) + (0.62 - 0.05 * tau) * close * (dn < 0.01) + (0.30 + drift) * close * (dn >= 0.01); pitch = 0.74 * (1 - close) + (0.42 if dn < 0.01 else 0.36) * close
+        s._open(pos + np.array([0, 0.0, -0.30 * (1 - close)]), (0.70 - 0.05 * up) * lz, yaw, pitch, 0.10 + 0.25 * close); near = np.hypot(x - F0[0], z - F0[2]); m = 13; tp = 330 + 45 * w('plain', 0.3, -0.35) if tau > T_['carries'] else None; f = (np.arange(m) + .5) / m
+        xx = (x[:, None] + (f[None] - .5) * 0.052).ravel(); zz = np.repeat(z, m); sw = -2.6 + 5.4 * float(np.clip((tau - T_['nine'] + 0.2) / 2.6, 0, 1)); tested = np.repeat(np.clip((sw - x) / 0.05, 0, 1) if tau > T_['nine'] - 0.2 else 0 * x, m); D = np.repeat(dead, m); tested = np.maximum(tested, th)
+        wave = np.exp(-((((np.hypot(x - F0[0], (z - F0[2]) * 1.4) - 0.9 * (tau - T_['copy'] - 0.6)) % 1.1) - 0.25) / 0.09) ** 2) * up if tau > T_['copy'] else 0 * x; dk = np.clip((sw - x) / 0.6, 0, 1) if tau > T_['nine'] - 0.2 else 0 * x; sh = (0.5 + 0.28 * np.sin(x * 2.2 + 0.6 * t) + 0.18 * np.sin(z * 5 - 0.4 * t)) * (1 - dk) + dk * (0.62 + 0.10 * np.sin(x * 2.2 + 0.6 * t)); scan = np.exp(-((x - sw) / 0.05) ** 2) * (abs(sw) < 2.4)
+        pop = np.clip((out * 2.6 - np.hypot(x, z)) / 0.3, 0, 1) if out < 1 else 1.0; b = np.repeat(sh * (0.75 + 0.25 * pop) + 1.5 * scan + 1.5 * wave * ~dead, m) * (1.35 - 1.1 * min(1, close * 1.6)); col = np.where(D[:, None], s.CORAL[None] * (np.repeat(np.exp(-np.clip(sw - x, 0, 9) / 0.35), m) * tested)[:, None] * 1.5 + s.ICE[None] * (0.55 * (1 - tested))[:, None], s.ICE[None] * 0.55 + (s.TL * 0.55)[None] * tested[:, None]); s._put(np.stack([xx, 0 * xx, zz], 1), col, b * np.where(D, 1 + 1.4 * tested - 1.0 * tested * (1 - np.repeat(np.exp(-np.clip(sw - x, 0, 9) / 0.35), m)), 1.0) * np.where(D, 1 - np.clip(tested, 0, 1) * (1 - np.repeat(np.exp(-np.clip(sw - x, 0, 9) / 0.35), m)), 1.0), np.where(D, 0.72 + 0.55 * tested, 0.72))
+        if close > 0.02:                                       # near the eye the marks become real bars
+            idx = np.argsort(near)[:70]
+            for j in idx:
+                me = j == f0; far = math.exp(-(near[j] / 0.11) ** 2); amp = close ** 2 * (1.0 if me else (0.75 * far + 0.12) * (1 - 0.55 * dn)); r = s._bar(x[j] - 0.026, x[j] + 0.026, 0.0, z[j], 0.0033, 0.003, s.ICE, amp, 5200 if me else 1700, t + j * 0.37, True); Q2, X = r
+                g_ = 0.5 + 0.5 * np.sin((X - x[j]) * 330 - 5 * t + j); s._put(Q2, s.WARM * 0.5 + s.CORAL * 0.5, amp * (0.16 + 0.5 * g_ ** 3) * (1 - dn if me else 1 - 0.8 * dn), 0.9)
+        wall = s._path([(-2.32, 0, -1.2), (2.32, 0, -1.2), (2.32, 0, 1.2), (-2.32, 0, 1.2), (-2.32, 0, -1.2)], 5000); s._put(wall[0], s.ICE, 0.75 * (1 - close) * (0.7 + 0.5 * np.sin(wall[1] * 12.566 - 1.2 * t)), 0.95)
+        colr = dn * (1 - up)
+        if colr > 0.01:                                        # many colours in one plain bar, and atoms of different colours that all send light down it
+            cs = [np.array(c, 'float32') for c in ((1.0, 0.30, 0.28), (1.0, 0.62, 0.2), (0.95, 0.95, 0.35), (0.35, 1.0, 0.5), (0.3, 0.75, 1.0), (0.72, 0.45, 1.0))]; m = 2600; f = (np.arange(m) + .5) / m; on = w('colours', 1.6, -1.2)
+            for q, c in enumerate(cs):
+                xq = x[f0] - 0.055 + 0.110 * f; yq = 0.0012 * np.sin(f * 2 * np.pi * (4 + 1.3 * q) - (3 + 0.5 * q) * t) + (q - 2.5) * 0.00055; zq = z[f0] + (q - 2.5) * 0.0008; env = np.clip(np.minimum(f, 1 - f) / 0.2, 0, 1); s._put(np.stack([xq, yq, zq + 0 * f], 1), c, colr * on * env * (0.55 + 1.6 * np.exp(-((((f * 1.3 - 0.4 * t + q * 0.17) % 1) - .5) / 0.09) ** 2)), 1.0)
+            who = (tau - T_['match'] + 1.6) / 0.9; i0 = int(max(0, math.floor(who))) % 6
+            for q in range(3): qq = float(np.clip((tau - T_['match'] + 0.9 - 0.45 * q) / 0.6, 0, 1)); c = cs[(0, 3, 5)[q]]; xp = x[f0] + (-0.015, 0.0, 0.015)[q]; s._ball((xp, 0.02 * (1 - float(s._sp(qq))), z[f0]), 0.0021, c * 0.7 + 0.3, 1.5 * colr * min(1, qq * 2), 700, 1.0); s._halo((xp, 0.02 * (1 - float(s._sp(qq))), z[f0]), c, 0.8 * colr * qq, 46)
+        s.lab += [(1.60, 0.86, 0, 'DARK: ABOUT 1 IN 100', s.CORAL * 1.1, w('intact', 0.6, -0.9) * (1 - w('plain', 0.6))), (1.60, 0.96, 0, 'EVERY MARK IS ONE BAR: 8,336', s.ICE, w('carries', 0.7, 2.6) * (1 - w('plain', 0.6))), (0, -0.56, 0, 'ONE BAR, MANY COLOURS, ANY OF THESE ATOMS', s.WARM, colr * w('match', 0.6) * (1 - w('copy', 0.4)))]
+        s._lv = float(np.clip((tau / u - tau) / 0.5, 0, 1)) if u > 0 else 1.0; return s._close(cfg, tp)
+
+    def k_patience(s, cfg, u, tau, t):
+        """The catch, in four pictures. A floor of ten thousand grains, each a hundred attempts: sparks jump and fall back, three stay up; then attempts rain down inside a ring of three hundred seconds. Two cavity boxes far apart trade a link a second, 300 to 1. Ninety atoms on two sides are examined, and four pairs join across the gap. Last, a floor of a hundred dashed circles, one of them rising: expected, not shown."""
+        T_ = cfg['T']; w = lambda k, d=0.8, l=0.0: s._w(cfg, k, tau, d, l); A = 1 - w('box', 1.0, -0.4); B = w('box', 1.0) * (1 - w('bars', 1.0, -0.2)); C_ = w('bars', 1.0, 0.1) * (1 - w('fix', 1.0, -0.3)); D = w('fix', 1.0, 0.1); s._open((0, 0, 0), 1.0, 0.05 * math.sin(0.33 * t), 0.02); TA = 0.41; ca_, sa_ = math.cos(TA), math.sin(TA)
+        def lay(x, h, z): x, h, z = np.asarray(x, 'float32'), np.asarray(h, 'float32'), np.asarray(z, 'float32'); return np.stack(np.broadcast_arrays(x, h * ca_ + z * sa_ + 0.01, z * ca_ - h * sa_), -1)      # a floor seen from above and in front
+        if A > 0.003:
+            n0 = 10000; k = np.arange(n0) + 0.5; rs = s.rnd[:n0]; r0 = 0.86 * np.sqrt(k / n0); an = k * 2.3999632 + 0.03 * t; fly = 1 - A; X = r0 * np.cos(an) * (1 + 0.5 * fly); Z = r0 * np.sin(an) * (1 + 0.5 * fly); ph = np.clip((tau - 0.2 - 0.9 * r0 - 0.4 * rs[:, 2]) / 0.8, 0, 1); ph = 1 - (1 - ph) ** 3
+            rain = w('thousand', 0.7, -0.4) * (1 - w('every5', 0.6, 0.3)); per_ = 0.26 + 0.30 * rain; q = ((per_ * t + rs[:, 3] * 7.0) % 1.0) / 0.13; act = (q < 1) & (rs[:, 0] < 0.55 + 0.45 * rain); up = np.where(act, 4 * q * (1 - q), 0) * (0.05 + 0.15 * rs[:, 4]); wav = 0.72 + 0.28 * np.sin(r0 * 11 - 1.5 * t)
+            col = s.BLUE[None] * 0.7 + s.ICE[None] * 0.3; col = np.where(act[:, None], (s.WARM * 0.8 + s.CORAL * 0.2)[None], col); s._put(lay(X, up + (1 - ph) * 0.5, Z), col, ph * A * np.where(act, 2.6 * (1 - 0.6 * np.clip(q, 0, 1)), 1.75 * wav), np.where(act, 1.7, 1.5))
+            hit = (1423, 4310, 7718)
+            for q_, hh in enumerate(hit):
+                a_ = w('three', 0.9, 0.38 * q_); top = 0.34 * float(s._sp(a_)) + 0.012 * math.sin(2 * t + q_ * 2); m = 260; st_ = lay(np.full(m, X[hh]), np.linspace(0, top, m), np.full(m, Z[hh])); s._put(st_, s.CORAL * 0.6 + s.WARM * 0.4, 1.4 * a_ * A * np.linspace(0.15, 1, m), 1.2); p = st_[-1]; s._ball(p, 0.036 * min(1.0, a_ * 2) + 1e-4, s.WARM, 1.8 * a_ * A, 700, 1.1); s._halo(p, s.CORAL, 1.3 * a_ * A * (0.85 + 0.15 * math.sin(3 * t + q_)), 44); s._halo(st_[0], s.CORAL, 0.9 * a_ * A, 28)
+            if rain > 0.01:                                      # a thousand attempts a second: they come down like rain
+                nd = 1500; m = 7; i = np.arange(nd); sp_ = 1.5 + 0.8 * s.rnd[i, 0]; fq = (t * sp_ + s.rnd[i, 1] * 9) % 1.0; cyc = np.floor(t * sp_ + s.rnd[i, 1] * 9); rr = 0.86 * np.sqrt((s.rnd[i, 2] + cyc * 0.618) % 1.0); aa = 6.2832 * ((s.rnd[i, 3] + cyc * 0.381) % 1.0); hh = np.repeat(0.46 * (1 - fq), m) + np.tile(np.linspace(0, 0.085, m), nd)
+                s._put(lay(np.repeat(rr * np.cos(aa), m), hh, np.repeat(rr * np.sin(aa), m)), s.ICE, rain * A * np.tile(np.linspace(1.0, 0.1, m), nd) * np.repeat(np.minimum(1, (1 - np.abs(2 * fq - 1)) * 5), m) * 0.95, 0.95); sel = fq > 0.90; s._put(lay(rr * np.cos(aa), 0.004, rr * np.sin(aa)), s.WARM, rain * A * sel * 3.2, 1.8)
+            sw = float(np.clip((tau - T_['thousand']) / (T_['every5'] + 0.75 - T_['thousand']), 0, 1)); ra = w('thousand', 0.9, -0.7) * A; m = 18; k = np.repeat(np.arange(300), m); rr = (0.94 + np.tile((np.arange(m) + .5) / m, 300) * np.where(k % 60 == 0, 0.13, 0.08)) * (1.25 - 0.25 * ra); an = np.pi / 2 - k / 300 * 2 * np.pi; s._put(lay(rr * np.cos(an), 0 * rr, rr * np.sin(an)), s.TL, ra * np.where(k < sw * 300, 0.85 + 2.2 * np.exp(-(sw * 300 - k) / 8), 0.20), 1.0)      # three hundred seconds
+            e = math.pi / 2 - sw * 2 * math.pi; s._halo(lay(0.98 * math.cos(e), 0, 0.98 * math.sin(e)), s.TL, ra * (1.0 if sw < 1 else 0), 40); dn = w('every5', 0.6, 0.6) * A; hp = 0.10 * float(s._sp(dn))
+            for sg in (-1, 1): s._ball(lay(sg * 0.075, hp, 0.98), 0.044 * min(1.0, 2 * dn) + 1e-4, s.CORAL, 1.9 * dn, 900, 1.1)
+            s._put(s._ln(lay(-0.075, hp, 0.98), lay(0.075, hp, 0.98), 260), s.WARM, 2.0 * dn, 1.3); s._halo(lay(0, hp, 0.98), s.WARM, 1.1 * dn * (1 + 0.15 * math.sin(4 * t)), 60)
+            s.lab += [(0, -0.565, 0, 'ONE GRAIN = 100 ATTEMPTS', s.ICE, A * min(1.0, max(0.0, (tau - 1.6) / 0.5)) * (1 - w('thousand', 0.4, -0.9))), (0.0, 0.61, 0, 'ONE PAIR IN 5 MINUTES', s.TL, dn)]
+            s.lab.append((0.0, 0.56, 0, '3 IN A MILLION', s.WARM, A * w('three', 0.5, 0.9) * (1 - w('thousand', 0.4, -0.5))))
+        if B > 0.003:                                           # two boxes of mirrors, far apart, one long fibre, a link a second
+            pl = math.exp(-((t % 1.0)) * 3.0)
+            for sg in (-1, 1):
+                c = np.array([sg * 0.84, 0.30, 0.0]); e = np.linspace(0, 2 * np.pi, 1400, endpoint=False)
+                for q_ in range(4): s._put(c + np.stack([(0.16 + 0.055 * q_) * np.cos(e), 0 * e - 0.235, (0.16 + 0.055 * q_) * 0.9 * np.sin(e) * 1.0], 1) + np.stack([0 * e, 0.10 * np.sin(e) * (0.5 + 0.2 * q_), 0 * e], 1), s.BLUE, B * (0.55 - 0.11 * q_), 1.0)      # its own room: a pool of light on its own floor
+                s._cav(c, 0.66, 0.36, (s.CORAL, B * (0.9 + 1.0 * pl)), 4.0, 0.75 + 0.45 * pl, s.WARM, s.ICE, t, 5200, 1.0, 0.0, 1.25 * B)
+            m = 3000; f = (np.arange(m) + .5) / m; fb = np.stack([-0.58 + 1.16 * f, 0.30 - 0.05 * np.sin(np.pi * f) + 0.0 * f, 1.3 * np.sin(np.pi * f) ** 0.8], 1); q = (t % 1.0); s._put(fb, s.BLUE, 0.7 * B, 1.0); s._put(fb, s.WARM, 2.6 * B * (np.exp(-np.abs(f - q * 0.62) / 0.035) + np.exp(-np.abs(1 - f - q * 0.62) / 0.035)) * (q < 0.82), 1.3); s._halo((0, 0.25, 1.3), s.WARM, 1.6 * B * math.exp(-((q - 0.82) % 1.0) * 5), 50)
+            s.lab += [(0, 0.60, 0, 'TWO LABORATORIES, UP TO 1 A SECOND', s.WARM, B * w('two', 0.5, -2.0))]
+            na = max(0.0, math.floor(tau - T_['box'] - 0.8) + min(1.0, ((tau - T_['box'] - 0.8) % 1) * 3)); n3 = na + (300 - na) * float(ease((tau - T_['three100'] + 1.1) / 2.2)); k = np.arange(300); Nn, sh = s._sph(40); cx = (k % 50 - 24.5) * 0.0415; cy = -0.085 - (k // 50) * 0.0435; on = np.clip(n3 - k, 0, 1); py = cy + np.where(on > 0, (1 - on) ** 2 * 0.35, 0); q = np.stack([cx, py, 0 * cx], 1); lv = 0.07 + on * (1.0 + 0.6 * np.exp(-np.maximum(0, n3 - k) / 9) + 0.18 * np.sin(cx * 7 - 4 * t))
+            s._put(q, s.CORAL, B * lv * 42, 4.6); s._put(q + np.array([-0.005, 0.006, -0.01]), s.CORAL * 0.4 + s.WARM * 0.6, B * lv * 10, 1.7)
+            one = B * w('three100', 0.6, 0.6); s._ball((-0.56, -0.50, 0), 0.026, s.TL, 1.9 * one, 400, 1.0); s._halo((-0.56, -0.50, 0), s.TL, 1.2 * one, 32); s.lab += [(0.0, -0.355, 0, 'CAVITY ROUTE, 5 MINUTES: UP TO 300 LINKS', s.CORAL * 1.1, B * w('three100', 0.5)), (0.17, -0.47, 0, 'THIS CHIP, 5 MINUTES: AT BEST 1 LINK', s.TL, one)]
+        if C_ > 0.003:                                          # ninety atoms on the two sides of the chip; a pair is one from each side
+            if not hasattr(s, '_nin'):
+                rg = np.random.RandomState(41); pts = []; side = []
+                for sd, cnt in ((-1, 45), (1, 45)):
+                    got = []
+                    while len(got) < cnt:
+                        c = np.array([rg.uniform(-1, 1), rg.uniform(-1, 1)])
+                        if np.hypot(*c) < 1 and all(np.hypot((c[0] - g_[0]) * 0.40, (c[1] - g_[1]) * 0.47) > 0.082 for g_ in got): got.append(c)
+                    pts += [(sd * 0.62 + c[0] * 0.40, 0.03 + c[1] * 0.47) for c in got]; side += [sd] * cnt
+                s._nin = (np.array(pts), np.array(side))
+            P2, sd = s._nin; k = np.arange(90); ap = s._sp(np.clip((tau - T_['bars'] - 0.1 - 0.008 * k) / 0.7, 0, 1)); L_ = np.nonzero(sd < 0)[0]; R2 = np.nonzero(sd > 0)[0]; prs = []; used = set()
+            for yy, xl, xr in ((0.36, -0.42, 0.55), (0.12, -0.62, 0.36), (-0.12, -0.36, 0.72), (-0.33, -0.58, 0.46)):
+                a_ = min((q for q in L_ if q not in used), key=lambda q: np.hypot(P2[q, 0] - xl, P2[q, 1] - yy)); b_ = min((q for q in R2 if q not in used), key=lambda q: np.hypot(P2[q, 0] - xr, P2[q, 1] - yy)); used |= {a_, b_}; prs.append((a_, b_))
+            keep = np.zeros(90, bool); keep[list(used)] = True; swp = -1.15 + 2.35 * float(np.clip((tau - T_['ninety'] + 0.2) / (T_['four'] - T_['ninety'] + 0.1), 0, 1)); ex = np.clip((swp - P2[:, 0]) / 0.04, 0, 1); fl = np.exp(-((swp - P2[:, 0]) / 0.05) ** 2) * (abs(swp) < 1.14); drift = np.stack([0.008 * np.sin(1.1 * t + k), 0.008 * np.cos(0.9 * t + 2 * k), 0.10 * np.sin(k * 1.7)], 1); P = np.concatenate([P2, np.zeros((90, 1))], 1) + drift
+            jit = 0.006 * np.sin(t * (7 + k % 5) + k * 2)[:, None] * np.array([1, 0.6, 0]) * (~keep)[:, None]; P = P + jit; Nn, sh = s._sph(260); br = np.where(keep, 1.25 + 0.5 * ex, 1.15 - 0.62 * ex) + 1.6 * fl; colr = np.where((keep & (ex > .5))[:, None], s.TL[None], s.CORAL[None]); s._put(np.repeat(P, 260, 0) + np.tile(Nn, (90, 1)) * np.repeat(0.033 * ap * (1 + 0.25 * keep * ex), 260)[:, None], np.repeat(colr, 260, 0), C_ * np.repeat(br, 260) * np.tile(sh, 90), 1.0); s._put(P + np.array([-0.010, 0.013, -0.03]), s.WARM, C_ * br * np.clip(ap, 0, 1) ** 3 * 9, 1.9)
+            if abs(swp) < 1.14: s._put(s._ln((swp, -0.50, -0.05), (swp, 0.56, -0.05), 1500), s.ICE, 1.3 * C_, 1.2); s._put(s._ln((swp - 0.03, -0.50, -0.05), (swp - 0.03, 0.56, -0.05), 700), s.ICE, 1.2 * C_, 6.0)
+            for q, (a, b) in enumerate(prs):
+                l = w('usable', 0.8, -0.9 + 0.30 * q) * C_
+                if l > 0.01: m = 1500; f = (np.arange(m) + .5) / m; Lk = P[a] + (P[b] - P[a]) * f[:, None]; Lk[:, 1] += 0.07 * np.sin(np.pi * f) * (1 if q < 2 else -1); Lk[:, 2] -= 0.12 * np.sin(np.pi * f); s._put(Lk, s.WARM * 0.6 + s.TL * 0.4, l * (np.minimum(f, 1 - f) < 0.5 * l + .01) * (0.85 + 1.9 * np.exp(-((((f - 0.5 * t + 0.27 * q) % 1) - .5) / 0.06) ** 2)), 1.25); s._halo(P[a], s.TL, 0.9 * l, 38); s._halo(P[b], s.TL, 0.9 * l, 38)
+            s.lab += [(0, -0.555, 0, '90 ATOMS EXAMINED, ON THE TWO SIDES', s.CORAL * 1.1, C_ * w('ninety', 0.5) * (1 - w('usable', 0.4, -0.7))), (0, -0.555, 0, '4 USABLE PAIRS, ONE ATOM FROM EACH SIDE', s.TL, C_ * w('usable', 0.5))]
+        if D > 0.003:                                           # the same floor, but only outlines: a hope, not a result
+            k = np.arange(100); gx = (k % 10 - 4.5) * 0.178; gz = (k // 10 - 4.5) * 0.178; one = w('one', 0.9); m = 84; a2 = np.tile(np.arange(m) / m * 2 * np.pi, 100); wh = s._sp(np.clip((tau - T_['fix'] - 0.2 - 0.06 * (k % 10 + k // 10)) / 0.6, 0, 1)); me = k == 45; lift = np.where(me, 0.40 * float(s._sp(one)) + 0.012 * math.sin(2 * t) * one, 0.0); dash = np.sin(a2 * 7 + 1.5 * t) > -0.15; wave = 0.55 + 0.45 * np.sin(gx * 4 + gz * 3 - 2.2 * t); rad = 0.062 * wh * (1 + 0.55 * me * one)
+            s._put(lay(np.repeat(gx, m) + np.repeat(rad, m) * np.cos(a2), np.repeat(lift, m), np.repeat(gz, m) + np.repeat(rad, m) * np.sin(a2)), np.where(np.repeat(me, m)[:, None], (s.WARM * one + s.ICE * (1 - one))[None], s.ICE[None]), D * dash * np.repeat(0.50 + 0.65 * wave + 1.6 * me * one, m), 1.05)
+            g5 = lay(np.full(400, gx[45]), np.linspace(0, lift[45], 400), np.full(400, gz[45])); s._put(g5, s.WARM, D * one * 1.3 * (np.sin(np.arange(400) * 0.20 - 2 * t) > 0), 1.1); s._halo(g5[-1], s.WARM, D * one * 0.75 * (0.7 + 0.3 * math.sin(2.6 * t)) * (1 - 0.45 * w('none', 0.6)), 60)
+            s.lab += [(0, 0.60, 0, 'THE AUTHORS EXPECT: 1 IN 100', s.WARM, D * one), (0, -0.555, 0, 'NOT SHOWN YET', s.CORAL * 1.15, D * w('none', 0.5))]
+        return s._close(cfg)
+
+    def k_tworoads(s, cfg, u, tau, t):
+        """Fifteen stones, nine of them lit as the scores are spoken. Then the stones rise and lay themselves out as two roads running to the same far lights: tuned boxes stand up along one, each set to its own atom; plain bars are laid end to end along the other. A light sets out on each. Both stop close to a thousand qubits, neither there yet."""
+        T_ = cfg['T']; w = lambda k, d=0.8, l=0.0: s._w(cfg, k, tau, d, l); s._open((0, 0, 0), 1.0, 0.035 * math.sin(0.3 * t), 0.30, 0.0); lit = [(3, 'three'), (4, 'four'), (2, 'reach2')]; y0 = -0.36; XA, XB = -1.95, 0.94; zz = (0.62, -0.24); B = w('other', 2.4)
+        lane = lambda side, f: np.stack([(XA + (XB - XA) * np.asarray(f, 'float32')) * (1.27 if side == 0 else 1.0), y0 + 0 * np.asarray(f, 'float32'), zz[side] + 0 * np.asarray(f, 'float32')], -1); cnt = [0, 0]
+        for g_ in range(3):
+            n_, key = lit[g_]; zc = -0.06 + 0.52 * g_
+            for j in range(5):
+                i = g_ * 5 + j; a = float(s._sp(np.clip((tau - 0.35 - 0.08 * i) / 0.6, 0, 1))); on = float(np.clip((tau - T_[key] - 0.16 * j) / 0.35, 0, 1)) if j < n_ else 0.0; bp = math.sin(math.pi * min(1.0, on)) * 0.09; side = 0 if g_ == 2 or (g_ == 1 and j < 3) else 1; idx = cnt[side]; cnt[side] += 1; f_ = (idx + 0.5) / (8 if side == 0 else 7)
+                q = float(ease((tau - T_['road'] + 0.55 - 0.05 * i) / 1.6)); br_ = 1 + 0.012 * math.sin(1.3 * t + i); c0 = np.array([0.30 + (j - 2) * 0.56, y0 + bp - (1 - a) * 0.3 + 0.010 * math.sin(1.2 * t + 0.8 * i), zc]); c1 = lane(side, f_); c = c0 * (1 - q) + c1 * q + np.array([0, 0.40 * math.sin(math.pi * q), 0]); k = np.arange(2400); rg = k % 3 == 0; an = np.where(rg, (k // 6) * 2 * np.pi / 400, k * 2.3999632); qq = np.where(rg, 1.0, np.sqrt((k + .5) / 2400)); R0 = 0.215 * (1 - 0.35 * q) * br_; P = np.stack([R0 * qq * np.cos(an), np.where(rg & (k % 2 == 0), -0.045 * (1 - 0.6 * q), 0.0), R0 * 0.85 * qq * np.sin(an)], 1)
+                road_c = s.CORAL * 0.45 + s.ICE * 0.55 if side == 0 else s.TL * 0.6 + s.ICE * 0.4; col = (s.TL * on + s.ICE * (1 - on)) * (1 - q) + road_c * q; br = a * (1 - 0.85 * B * side) * (np.where(rg, 0.75, 0.14) + on * (1 - q) * np.where(rg, 0.9, 0.62) * (1 + 0.25 * math.sin(2.2 * t + i))); s._put(c + P, col, br * np.where(rg, 1.0, 1.25), np.where(rg, 1.1, 2.6)); s._halo(c, s.TL, on * (1 - q) * (0.45 + 0.9 * math.exp(-max(0, tau - T_[key] - 0.16 * j) * 2)), 64)
+            s._say((-1.32, y0, zc), ['SIZE', 'PROOF', 'REACH'][g_], s.WARM, min(1.0, max(0.0, (tau - 0.8 - 0.4 * g_) / 0.5)) * (1 - w('road', 0.6, -0.7)), dy=0.03)
+        A = w('road', 3.0, 0.5); B = w('other', 2.4); line = w('road', 1.8, 0.3)
+        for side in (0, 1):
+            m = 5200; f = (np.arange(m) + .5) / m; P = lane(side, f); sh = 0.75 + 0.5 * np.exp(-((((f - 0.18 * t) % 1) - .5) / 0.05) ** 2)
+            for e in (-1, 1): Q = P.copy(); Q[:, 2] += e * 0.21; s._put(Q, s.ICE, 0.50 * line * (f < line * 1.02) * sh * (0.45 + 0.55 * (e < 0)), 1.0)
+        nb = 8; h = (tau - T_['which'] + 0.4) / 3.3; go = 0.955 * (1 - (1 - min(1.0, max(0.0, h))) ** 2.0)
+        for j in range(nb):
+            f = (j + 0.5) / nb; a = float(np.clip(A * (nb + 1.5) - j * 1.05, 0, 1)); pas = math.exp(-((go - f) / 0.05) ** 2) * (h > 0)
+            if a > 0.01: c = lane(0, f) + np.array([0, 0.225, 0]); tw = 0.55 * (1 - a) + 0.06 * math.sin(2.6 * t + j * 1.4) * (1 - min(1, max(0, h * 2))); s._cav(c, 0.62, 0.32 + 0.02 * math.sin(j * 2.4), (s.CORAL, (0.95 + 1.2 * pas) * a), 4.0 if j % 3 else 2.0, (0.75 + 0.35 * pas) * a, s.WARM, s.ICE, t + j * 0.3, 3200, a, tw, (1.0 + 0.7 * pas) * a)      # each box is set to its own atom, one after another
+        nk = 15
+        for j in range(nk):
+            a = float(np.clip(B * (nk + 4) - j, 0, 1))
+            if a <= 0.01: continue
+            p0, p1 = lane(1, (j + 0.04) / nk), lane(1, (j + 0.96) / nk); up = (1 - float(s._sp(a))) * 0.5; pas = math.exp(-((go - (j + .5) / nk) / 0.04) ** 2) * (h > 0); cc = s.TL * 0.6 + s.ICE * 0.4
+            for dz, dy, b_ in ((-0.085, 0.10, 1.0), (0.085, 0.10, 0.75), (-0.085, 0.0, 0.7), (0.085, 0.0, 0.4)): s._put(s._ln(p0 + [0, dy + up, dz], p1 + [0, dy + up, dz], 150), cc, a * b_ * (1.2 + 0.8 * pas), 1.05)
+            for pe in (p0, p1): s._put(s._path([pe + [0, up, -0.085], pe + [0, up, 0.085], pe + [0, 0.10 + up, 0.085], pe + [0, 0.10 + up, -0.085], pe + [0, up, -0.085]], 130)[0], cc, a * 0.9, 1.0)
+            if j % 2 == 0: pm = (p0 + p1) / 2 + np.array([0, 0.05 + up, 0]); s._ball(pm, 0.040, s.CORAL, (1.5 + 1.0 * pas) * a, 420, 1.0); s._halo(pm, s.CORAL, (0.35 + 0.8 * pas) * a, 28)
+        fr = w('road', 2.4, 0.4); k = np.arange(1000); rr = np.sqrt((k + .5) / 1000); an = k * 2.3999632 + 0.05 * t; q = np.stack([1.66 + 0.38 * rr * np.cos(an) + 0.02 * s.gau[k, 0], -0.02 + 0.40 * rr * np.sin(an) + 0.02 * s.gau[k, 1], 0.25 + 0.25 * s.gau[k, 2] * (1 - rr)], 1); q[:, 0] += 0.006 * np.sin(1.3 * t + k); q[:, 1] += 0.006 * np.cos(1.1 * t + 2 * k); arr = np.clip((tau - T_['qub'] + 0.7 - 1.3 * rr) / 0.6, 0, 1); lv = fr * (0.35 + 0.25 * np.sin(1.6 * t + k * 2.3)) + 1.35 * arr * (0.75 + 0.25 * np.sin(2.4 * t + k)); s._put(q, s.WARM * 0.6 + s.CORAL * 0.4, lv * 9, 5.0); s._put(q, s.WARM, lv * 10, 2.2)      # a thousand of them, exactly
+        s._halo((1.66, -0.02, 0.25), s.WARM, 0.18 * fr + 0.35 * w('qub', 1.0), 150)
+        if h > 0:                                              # neither is ahead: two lights, and they stop short together
+            for side in (0, 1):
+                q = go + 0.012 * math.sin(1.9 * t + (0 if side == 0 else math.pi)) * min(1.0, h); dy = 0.225 if side == 0 else 0.05; c = lane(side, q) + np.array([0, dy, -0.03]); m = 1400; f = np.linspace(max(0, q - 0.20), q, m); s._put(lane(side, f) + np.array([0, dy, -0.03]), s.WARM, 2.6 * np.linspace(0, 1, m) ** 2, 1.6); s._ball(c, 0.045, s.WARM, 2.3, 700, 1.1); s._halo(c, s.WARM, 2.0 * (1 + 0.12 * math.sin(3 * t)), 60)
+        s.lab += [(-0.40, 0.30, 0, 'A TUNED BOX FOR EVERY ATOM', s.CORAL * 1.1, w('road', 0.6, 1.4)), (-0.40, -0.185, 0, 'ONLY BARS, AND PATIENCE', s.TL, w('other', 0.6, 0.8)), (1.60, 0.54, 0, 'A THOUSAND QUBITS', s.WARM, w('qub', 0.6))]
+        return s._close(cfg)
     def k_twin(s, cfg, u, tau, t):
         """Two columns growing side by side from the same floor over the same years ('grow'): the median paper in pages and the mean abstract in words, each drawn against its own 2019 height, so the two rises can be compared."""
         n, r, g, P, C, S = s.base(); grow = s.kv(cfg, 'grow', u, [0, 1], [0.1, 0.65]); cols = ((-0.5, 11, 18, 'THE PAPER', '%d PAGES', s.CORAL * 2.0), (0.5, 144, 180, 'ITS ABSTRACT', '%d WORDS', np.array([0.4, 1.0, 0.85], 'float32') * 1.5)); m = (n - 2000) // 2; base = -0.62
@@ -1194,7 +1551,7 @@ class Viz:
         return P, C, S, 0.12 * math.sin(0.3 * t), 0.05
     def state(s, i, tau, t):
         cfg = s.cfgs[i]; u = tau / s.durs[i]; NB, NS, NT, NG = s.NB, s.NS, s.NT, s.NG; cx, cy = cfg['c']; R = cfg['R'] * s.kf(cfg, 'zoom', u, [1, 1]); n = NB + NS + NT + NG
-        X = np.zeros(n, 'float32'); Y = np.zeros(n, 'float32'); S = np.ones(n, 'float32'); C = np.zeros((n, 3), 'float32'); extra = []; s.lab = []; s.labxy = []
+        X = np.zeros(n, 'float32'); Y = np.zeros(n, 'float32'); S = np.ones(n, 'float32'); C = np.zeros((n, 3), 'float32'); extra = []; s.lab = []; s.labxy = []; s.more = None; s.mout = None; s.lsz = 22; s.lmap = {}
         if cfg['kind'] == 'moon':
             al = math.radians(s.kf(cfg, 'phase', u, [120, 120])); ill = (1 + math.cos(al)) / 2; N = s.P @ rot_y(0.07 * math.sin(0.25 * t)).T
             Ld = np.array([math.sin(al), 0.12, -math.cos(al)], 'float32'); Ld /= np.linalg.norm(Ld); lit = np.clip(N @ Ld, 0, 1) ** 0.85; vis = np.clip(-N[:, 2] * 4, 0, 1)
@@ -1216,6 +1573,9 @@ class Viz:
             if cfg.get('scan'): Cc = Cc * (1 + 4 * np.exp(-((P3[:, 0] - 0.95 * math.sin(0.8 * t)) / 0.07) ** 2))[:, None]      # a sheet of light sweeping across: checking
             Q = P3 @ (rot_x(-pitch) @ rot_y(yaw)).T; per = 1 / np.clip(1 + 0.35 * Q[:, 2], 0.4, 3.0)
             X[:] = cx + R * Q[:, 0] * per; Y[:] = cy - R * Q[:, 1] * per; S[:] = Sz * per * (0.6 + 0.4 * R / 300); C[:] = Cc * (np.clip(1 - 0.4 * Q[:, 2], 0.3, 1.5) * dim)[:, None]
+            if s.more is not None:
+                Pm, Cm, Sm = s.more; Qm = Pm @ (rot_x(-pitch) @ rot_y(yaw)).T; pm = 1 / np.clip(1 + 0.35 * Qm[:, 2], 0.4, 3.0)
+                s.mout = (cx + R * Qm[:, 0] * pm, cy - R * Qm[:, 1] * pm, Sm * pm * (0.6 + 0.4 * R / 300), Cm * (np.clip(1 - 0.4 * Qm[:, 2], 0.3, 1.5) * dim)[:, None])
             for lx_, ly_, lz_, txt_, col_, al_ in s.lab:               # small words standing in the picture itself, placed in its own space so they turn with it
                 q_ = np.array([lx_, ly_, lz_], 'float32') @ (rot_x(-pitch) @ rot_y(yaw)).T; p_ = 1 / float(np.clip(1 + 0.35 * q_[2], 0.4, 3.0)); s.labxy.append((cx + R * q_[0] * p_, cy - R * q_[1] * p_, txt_, col_, al_))
             extra.append((cx, cy, R * 0.9, s.acc * 1.2e4 * dim * (R / 300) ** 2)); s.hud = None
@@ -1235,11 +1595,14 @@ class Viz:
             extra.append((cx - R * 0.2, cy - R * 0.2, R * 0.9, np.array([0.2, 0.75, 0.8]) * 3e4 * (R / 300) ** 2)); s.hud = None
         return X, Y, S, C, extra
     def layer(s, fr, i, tau, t):
-        X, Y, S, C, extra = s.state(i, tau, t); Tm = 1.5; labs = list(getattr(s, 'labxy', []))
+        X, Y, S, C, extra = s.state(i, tau, t); Tm = 1.5; labs = list(getattr(s, 'labxy', [])); mo = [s.mout] if s.mout is not None else []; lsz, lmap = s.lsz, dict(s.lmap)
         if tau < Tm:                                             # the cloud reshapes itself from the last scene's picture
             if i not in s.ends:
                 if i == 0: s.ends[i] = (s.start[0], s.start[1], np.full(len(X), 6.0, 'float32'), np.zeros_like(C))
-                else: s.ends[i] = s.state(i - 1, s.durs[i - 1], t - tau)[:4]
+                else:
+                    s.ends[i] = s.state(i - 1, s.durs[i - 1], t - tau)[:4]
+                    if s.mout is not None: s.mends[i] = s.mout
+            mo = [(x_, y_, z_, c_ * float(ease((tau - 0.25) / 1.1))) for x_, y_, z_, c_ in mo] + ([s.mends[i][:3] + (s.mends[i][3] * float(1 - ease(tau / 0.7)),)] if i in s.mends and tau < 0.7 else [])
             pX, pY, pS, pC = s.ends[i]; e = ease((tau / Tm - s.delay) / 0.55).astype('float32'); arc = np.sin(np.pi * e)[:, None] * s.sw
             ent = s.cfgs[i].get('enter'); ecx, ecy = s.cfgs[i]['c']
             if ent == 'burst':                                   # the new picture flies in from all sides and settles
@@ -1253,6 +1616,7 @@ class Viz:
                 if i > 0 and abs(s.cfgs[i]['c'][0] - s.cfgs[i - 1]['c'][0]) > 250: C = C * (0.1 + 0.9 * abs(2 * tau / Tm - 1))      # the picture changes sides: dim it while it crosses the words
             extra = [(x, y, r, c * min(1.0, tau / Tm)) for x, y, r, c in extra]
         if i + 1 < len(s.cfgs) and s.cfgs[i + 1].get('enter'): C = C * min(1.0, max(0.0, (s.durs[i] - tau) / 0.45))                    # the next picture makes its own entrance: let this one go first
+        for x_, y_, z_, c_ in mo: X = np.concatenate([X, x_]); Y = np.concatenate([Y, y_]); S = np.concatenate([S, z_]); C = np.concatenate([C, c_])
         d = s.dust; dx = (d['x'] - d['v'] * t - 900) % (W - 840) + 900; dy = d['y'] + 20 * np.sin(0.2 * t + d['p'])
         ex = np.array([[x, y, r] for x, y, r, c in extra], 'float32').reshape(-1, 3); ec = np.array([c for x, y, r, c in extra], 'float32').reshape(-1, 3)
         X = np.concatenate([X, dx, ex[:, 0]]).astype('float32'); Y = np.concatenate([Y, dy, ex[:, 1]]).astype('float32'); S = np.concatenate([S, d['r'], ex[:, 2]]).astype('float32')
@@ -1263,10 +1627,10 @@ class Viz:
         LIB.tone(fp(s.buf), fp(np.ascontiguousarray(glow)), base.ctypes.data_as(UP), s.out.ctypes.data_as(UP), W * H * 3, ctypes.c_float(0.9))
         fr = Image.fromarray(s.out.copy(), 'RGB')
         if labs:
-            dr = ImageDraw.Draw(fr); f = s.mono(22); fa = min(1.0, max(0.0, (tau - 1.0) / 0.6)) * min(1.0, max(0.0, (s.durs[i] - tau) / 0.4))
+            dr = ImageDraw.Draw(fr); f0_ = s.mono(lsz); fa = min(1.0, max(0.0, (tau - 1.0) / 0.6)) * min(1.0, max(0.0, (s.durs[i] - tau) / 0.4))
             for x_, y_, txt_, col_, al_ in labs:
-                a_ = fa * al_
-                if a_ > 0.03: w_ = dr.textlength(txt_, font=f); dr.text((x_ - w_ / 2, y_), txt_, font=f, fill=tuple(int(255 * min(1.0, float(c_) * a_)) for c_ in col_))
+                a_ = fa * al_; f = s.mono(lmap[txt_]) if txt_ in lmap else f0_
+                if a_ > 0.03: w_ = dr.textlength(txt_, font=f); bg_ = fr.getpixel((int(min(W - 1, max(0, x_ - w_ / 2 - 6))), int(min(H - 1, max(0, y_ + 12))))) if lsz != 22 else (0, 0, 0); dr.text((x_ - w_ / 2, y_), txt_, font=f, fill=tuple(int(b_ * (1 - min(1.0, a_)) + 255 * min(1.0, float(c_) * a_)) for c_, b_ in zip(col_, bg_)))
         if s.hud and tau > 0.8:                                  # a small readout beside the Moon, in the test's own numbers
             ill, cfg = s.hud; pct = ill * 100; x, y = cfg.get('hud_xy', [cfg['c'][0], cfg['c'][1] + cfg['R'] + 60]); dr = ImageDraw.Draw(fr); f = s.mono(24); acc = tuple(int(v * 255) for v in s.acc)
             l1 = 'MOON %d%% LIT' % round(pct); l2 = 'FAINTEST STAR: ?' if not cfg.get('fade', True) else 'FAINT STARS LOST: %.2f MAG' % next(v for a, b, v in STEPS if pct <= b or b == 100)

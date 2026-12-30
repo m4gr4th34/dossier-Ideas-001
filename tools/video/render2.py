@@ -59,7 +59,7 @@ def fin(im): return im.resize((max(1, im.width // Z), max(1, im.height // Z)), I
 def sprite(el, maxw, p=1.0, big_title=False):
     t = el['t']; c = COL[el.get('col', 'white')]
     if t in ('title', 'para', 'bar'):
-        if t == 'title': sz = (92 if big_title else 68) if len(el['text']) < 46 else (78 if big_title else 60); f = serif(sz * Z); col = c; lh = sz * 1.13; ind = 0
+        if t == 'title': sz = el.get('px') or ((92 if big_title else 68) if len(el['text']) < 46 else (78 if big_title else 60)); f = serif(sz * Z); col = c; lh = sz * 1.13; ind = 0
         elif t == 'bar': sz = min(el.get('size', 56), 60 if big_title else 50); f = serif(sz * Z); col = COL[el.get('col', 'teal')]; lh = sz * 1.2; ind = 30
         else: sz = min(el.get('size', 44), 54 if big_title else 46); f = serif(sz * Z); col = COL[el.get('col', 'soft')]; lh = sz * 1.22; ind = 0
         lines = wrap(el['text'], f, (maxw - ind) * Z); im, d = canvas(maxw, lh * len(lines) + 12)

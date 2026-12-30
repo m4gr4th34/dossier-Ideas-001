@@ -1,0 +1,9 @@
+success per attempt: 3.45 in a million
+at 1000 attempts a second: one pair every 4.8 minutes at best, 12.4 pairs an hour
+the 822 measured pairs need at least 66 hours of attempts
+mean correlator implied by F = 0.730: -0.64
+my standard error on F from the counts: 0.020 (paper: 0.011); ratio 1.83
+F above 0.5 by 11.4 of my standard errors (by 20.9 of theirs)
+SINK TEST: does not sink
+cavity route, best reported rate 1 a second: 290 times faster than this link
+waveguides that passed the structural check: 99 percent of 8,336; emitters characterised: 90 in 52 waveguides; candidate pairs found: 4

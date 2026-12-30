@@ -304,7 +304,7 @@ frames and measured levels by the maker.
 
 118. 29 Dec 2026, idea 82, third build: the answer picture (kind `fall`) takes an optional `pts` list and draws the measured bins as warm dots on the curve, so the fall is shown as data and not only as a fitted line. The six points come from `ideas/first-looks/idea-082-binned-described.py`.
 
-119. 29 Dec 2026, the ending is rebuilt as one lit shot (the author's choice the same evening: "It is so very very nice. I do
+119. 29 Dec 2026, the ending is rebuilt as one lit shot, named "Moonlit" by the author the same evening (the author's choice the same evening: "It is so very very nice. I do
 want it."). Made by an Opus 5.6 helper given free rein over the whole ending, after the author said the old one looked low-budget
 on a television beside the rest of the video. New file `finale.py` (must sit beside `render2.py`); `endcard` in `render2.py` now
 calls it when the style is the ageing one (`seasoned`, the default), and `END` is 9.0 s (was 8.2). What changed: the last picture
@@ -318,3 +318,18 @@ without the melt from a last scene. Cost: about 1.5 minutes more build time per 
 (198.8 s); the join from the last scene was looked at on frames. Known rough edges, the helper's own: a rich picture and not a
 restrained one; the bark is close to fantasy-film lettering; the raven is partly out of frame in its first second; the small
 credit line is no bigger than before.
+
+120. 29 Dec 2026, from now on the pictures in every video are made by an Opus 5.6 helper (the author's decision after the first
+video made that way: "That was epic. We use opus. For sure."), always in two takes: the helper builds take 1 and writes its own
+critique at television size; the session that runs the hour checks every picture against the narration and the numbers and adds
+notes; take 2 is built from both lists; take 1 is kept. The research, script, voice, checks and uploads stay with the session.
+121. 29 Dec 2026, Epic result of 28 Dec remade (two tin atoms in a diamond chip, linked through plain waveguides). Seven new
+picture kinds by the helper, one per scene: `tinflaws` (inside the diamond; the light leaves the crystal and returns),
+`tunedbox` (a cavity; a wave that fits and waves that strike the mirror), `twobars` (the bar grows round the atom; chip, fridge,
+half-silvered mirror, early and late click, 73 against 50), `elevensteps` (822 pairs; the two error bars; eleven steps back to
+50), `wafer` (all 8,336 bars, 86 dark), `patience` (attempts raining in a five-minute ring; 300 to 1; 90 atoms in two groups and
+four pairs across the gap; the authors' 1 in 100, not shown yet), `tworoads` (score stones become two lanes racing to a thousand
+qubits). The helper also let a picture use more grains than the shared cloud and gave new pictures slightly larger labels;
+six stills of an older episode were rendered before and after and matched pixel for pixel. Not to be reused in other videos.
+122. 29 Dec 2026, `render2.py`: a title element may carry `px`, which sets its size outright; used so that a 40-letter hero
+title sits on one line and does not leave one word alone on a second.

@@ -1,1 +1,471 @@
-[{"id": "s1", "label": "EPIC RESULT OF THE DAY", "look": "particles", "theme": "blue", "series": "EPIC RESULT OF THE DAY  ·  28 DEC 2026", "layout": "hero", "viz": {"kind": "diamond", "enter": "burst", "zoom": [0.92, 1.12], "at": [0.0, 1.0]}, "parts": [["Epic result of the day.", 0], ["Two tiny flaws in a diamond chip just became the two ends of a quantum network link.", 1], ["And the way it was done could scale.", 2]], "screen": [{"t": "tag", "text": "28 DECEMBER 2026", "st": 0, "col": "coral"}, {"t": "title", "text": "Two flaws in a diamond, one quantum link", "st": 1, "size": 70, "reveal": "words"}]}, {"id": "s2", "label": "THE PROBLEM", "viz": {"kind": "link", "photons": [0.3, 1], "at": [0.1, 0.5]}, "parts": [["A quantum internet needs chips packed with qubits that talk to each other with single particles of light.", 0], ["Until now, that only worked when each qubit sat inside a tiny optical cavity, tuned to perfection.", 1], ["And cavities are hard to make the same way twice.", 2]], "screen": [{"t": "title", "text": "Qubits that talk with light", "st": 0, "size": 72}, {"t": "bar", "text": "So far: only inside tuned cavities.", "st": 1, "col": "teal", "size": 46}, {"t": "rule", "st": 2}, {"t": "para", "text": "Hard to make twice the same.", "st": 2, "col": "coral", "size": 46, "font": "serif"}]}, {"id": "s3", "label": "WHAT THEY DID", "layout": "right", "viz": {"kind": "link", "ent": [0, 1], "at": [0.5, 0.8]}, "parts": [["A team in Delft dropped the cavities.", 0], ["Each qubit, a tin atom lodged in diamond, sits on a plain track for light. The track is called a waveguide.", 1], ["Light from the two meets at one detector. When it clicks the right way, the two qubits are entangled. Fidelity in the preprint: seventy-three percent.", 2]], "screen": [{"t": "title", "text": "No cavities. Just tracks for light.", "st": 0, "size": 70}, {"t": "bar", "text": "A tin atom in diamond, on a waveguide.", "st": 1, "col": "teal", "size": 44}, {"t": "bar", "text": "Entangled. Fidelity 73%.", "st": 2, "col": "coral", "size": 48}, {"t": "src", "text": "SCIENCE, 24 DEC 2026, DOI 10.1126/SCIENCE.AEJ9605 | NUMBERS FROM THE JULY PREPRINT, ARXIV 2607.12002", "st": 2}]}, {"id": "s4", "label": "WHY IT IS EPIC", "layout": "hero", "viz": {"kind": "waveguides", "enter": "rain", "on": [0, 1], "at": [0.25, 0.75], "zoom": [1.0, 1.1]}, "parts": [["So why is this epic?", 0], ["Because plain tracks are forgiving. Ninety-nine in a hundred came out usable.", 1], ["The authors see a path to thousands of linked qubits on one chip. That is what a quantum repeater needs, and repeaters are what carry quantum keys across a continent without trusting the boxes in between.", 2]], "screen": [{"t": "title", "text": "99 in 100 tracks came out usable", "st": 1, "size": 70, "reveal": "words"}]}, {"id": "s5", "label": "THE CATCH", "viz": {"kind": "diamond", "glow": [1, 0.35], "enter": "swirl"}, "parts": [["The catch: it is slow. Roughly three attempts in a million succeed today.", 0], ["The authors list fixes. None is shown here.", 1], ["It beat two contenders: a mirror you can see, squeezed almost to the quantum limit. And time crystals falling into step on a chip.", 2]], "screen": [{"t": "title", "text": "The catch: it is slow", "st": 0, "size": 74}, {"t": "step", "pt": 13, "text": "About 3 attempts in a million succeed.", "st": 0}, {"t": "step", "pt": 12, "text": "Fixes are listed, not shown.", "st": 1}, {"t": "step", "pt": 11, "text": "Contenders: a near-quantum mirror; time crystals in step.", "st": 2}]}, {"id": "s6", "label": "THE SCORE", "layout": "right", "viz": {"kind": "link", "ent": [1, 1]}, "parts": [["The score. Size, if it scales: three out of five.", 0], ["Proof: four. It is in the journal Science with open data, though I read the preprint.", 1], ["Reach: two. Nine out of fifteen.", 2], ["Quantum networks just got easier to build. That is the kind of week this is.", 2]], "screen": [{"t": "title", "text": "The score", "st": 0, "size": 76}, {"t": "dots", "met": 3, "of": 5, "text": "SIZE, IF IT SCALES", "st": 0}, {"t": "dots", "met": 4, "of": 5, "text": "PROOF", "st": 1}, {"t": "dots", "met": 2, "of": 5, "text": "REACH", "st": 2}, {"t": "bar", "text": "9 out of 15", "st": 2, "col": "teal", "size": 60}, {"t": "para", "text": "Scores are the AI's own judgment.", "st": 2, "col": "coral", "size": 40, "font": "serif"}]}]
+[
+ {
+  "id": "s1",
+  "label": "EPIC RESULT",
+  "parts": [
+   [
+    "Epic result. Two flaws in a diamond, each a single tin atom out of place, were linked by light.",
+    0
+   ],
+   [
+    "At best, the link forms about once every five minutes. A rival method manages once a second.",
+    1
+   ],
+   [
+    "So why did the slow one make the journal Science?",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "tag",
+    "text": "FIRST SHOWN 28 DECEMBER 2026",
+    "st": 0,
+    "col": "coral"
+   },
+   {
+    "t": "title",
+    "text": "Two flaws in a diamond, one quantum link",
+    "st": 0,
+    "size": 70,
+    "reveal": "words",
+    "px": 80
+   }
+  ],
+  "look": "particles",
+  "theme": "blue",
+  "series": "EPIC RESULT  ·  28 DEC 2026",
+  "layout": "hero",
+  "thumb_at": 0.8,
+  "viz": {
+   "kind": "tinflaws",
+   "c": [
+    960,
+    610
+   ],
+   "R": 400,
+   "T": {
+    "zero": 0.0,
+    "two": 2.5,
+    "single": 5.6,
+    "link": 7.6,
+    "best": 9.43,
+    "five": 11.5,
+    "rival": 12.7,
+    "once": 14.3,
+    "second": 14.7,
+    "ask": 15.81
+   }
+  }
+ },
+ {
+  "id": "s2",
+  "label": "THE PROBLEM",
+  "parts": [
+   [
+    "A quantum network needs many small memories, called qubits, that talk to each other with single particles of light.",
+    0
+   ],
+   [
+    "Until now, each one had to sit inside a tiny box of mirrors, a cavity, tuned to that one atom.",
+    1
+   ],
+   [
+    "The box makes the light strong. But every box has to match its atom, and few come out right.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Every qubit needed its own tuned box",
+    "st": 0,
+    "size": 64
+   },
+   {
+    "t": "bar",
+    "text": "A cavity makes the light strong.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Few come out right.",
+    "st": 2,
+    "col": "coral",
+    "size": 46
+   }
+  ],
+  "viz": {
+   "kind": "tunedbox",
+   "c": [
+    1420,
+    505
+   ],
+   "R": 335,
+   "T": {
+    "light": 7.16,
+    "until": 9.18,
+    "box": 12.36,
+    "tuned": 14.96,
+    "strong": 17.36,
+    "every": 19.16,
+    "few": 22.56
+   }
+  }
+ },
+ {
+  "id": "s3",
+  "label": "WHAT THEY DID",
+  "parts": [
+   [
+    "A team in Delft dropped the box. Each tin atom sits in a plain bar of diamond that guides light, a waveguide. Two bars, one chip, one fridge, just under one degree above absolute zero.",
+    0
+   ],
+   [
+    "Each atom sends out a particle of light. The two meet at a half-silvered mirror. When the detectors behind it click early and then late, the two atoms are entangled. They never touched.",
+    1
+   ],
+   [
+    "The authors report a fidelity of seventy-three percent. Fifty is the line between linked and not.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "No box. Just a bar of diamond.",
+    "st": 0,
+    "size": 66
+   },
+   {
+    "t": "bar",
+    "text": "Two atoms, two bars, one chip.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Fidelity 73%. The line is 50%.",
+    "st": 2,
+    "col": "white",
+    "size": 46
+   },
+   {
+    "t": "src",
+    "text": "WAAS, DOLNÉ, BEUKERS, STRAMMA AND OTHERS  ·  SCIENCE, 24 DEC 2026  ·  NUMBERS FROM THE JULY PREPRINT, ARXIV 2607.12002",
+    "st": 0
+   }
+  ],
+  "viz": {
+   "kind": "twobars",
+   "c": [
+    500,
+    520
+   ],
+   "R": 335,
+   "T": {
+    "drop": 1.81,
+    "sits": 2.71,
+    "bar": 5.51,
+    "guide": 7.31,
+    "two": 9.71,
+    "chip": 10.91,
+    "fridge": 11.91,
+    "under": 13.31,
+    "zero": 15.61,
+    "each": 17.57,
+    "send": 18.21,
+    "meet": 21.01,
+    "mirror": 22.11,
+    "when": 24.11,
+    "early": 25.91,
+    "late": 27.01,
+    "ent": 29.21,
+    "never": 30.61,
+    "fid": 32.11,
+    "pct": 34.31,
+    "fifty": 36.24
+   }
+  },
+  "layout": "right"
+ },
+ {
+  "id": "s4",
+  "label": "MY CHECK",
+  "parts": [
+   [
+    "I checked that number. It rests on eight hundred and twenty-two linked pairs.",
+    0
+   ],
+   [
+    "Working from those counts alone, my error bar comes out nearly twice as wide as the one printed.",
+    1
+   ],
+   [
+    "It does not matter. Seventy-three still sits eleven of my error bars above the line. On these counts, the link holds.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "822 pairs. Is 73% safe?",
+    "st": 0,
+    "size": 68
+   },
+   {
+    "t": "bar",
+    "text": "My error bar: nearly twice theirs.",
+    "st": 1,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Still 11 error bars above the line.",
+    "st": 2,
+    "col": "teal",
+    "size": 46
+   }
+  ],
+  "viz": {
+   "kind": "elevensteps",
+   "c": [
+    960,
+    606
+   ],
+   "R": 400,
+   "T": {
+    "zero": 0.0,
+    "rests": 1.52,
+    "work": 5.33,
+    "error": 8.02,
+    "nearly": 9.42,
+    "matter": 13.32,
+    "sits": 15.22,
+    "eleven": 16.12,
+    "above": 18.02,
+    "line": 18.42,
+    "holds": 21.22
+   }
+  },
+  "layout": "hero"
+ },
+ {
+  "id": "s5",
+  "label": "WHY IT IS EPIC",
+  "parts": [
+   [
+    "So why is this epic? Because of how the chip is made.",
+    0
+   ],
+   [
+    "It carries eight thousand three hundred and thirty-six of these bars, and ninety-nine in a hundred came out intact.",
+    1
+   ],
+   [
+    "A plain bar carries light of many colours, so it does not have to match its atom. That is the part you could copy a thousand times.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "8,336 bars. 99 in 100 intact.",
+    "st": 1,
+    "size": 66,
+    "reveal": "words"
+   },
+   {
+    "t": "bar",
+    "text": "A bar does not need tuning to its atom.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   }
+  ],
+  "viz": {
+   "kind": "wafer",
+   "c": [
+    960,
+    600
+   ],
+   "R": 400,
+   "T": {
+    "carries": 5.61,
+    "nine": 10.11,
+    "intact": 12.31,
+    "plain": 13.91,
+    "colours": 15.81,
+    "match": 17.81,
+    "copy": 19.41
+   }
+  },
+  "layout": "hero"
+ },
+ {
+  "id": "s6",
+  "label": "THE CATCH",
+  "parts": [
+   [
+    "Now the catch. It is slow. About three attempts in a million succeed. At a thousand attempts a second, that is one pair every five minutes.",
+    0
+   ],
+   [
+    "The mirror-box route, at Harvard in twenty twenty-four, reported up to one a second, between two laboratories. About three hundred times faster.",
+    1
+   ],
+   [
+    "And the bars are easy, but the atoms are not. Of ninety atoms examined, the team found four usable pairs.",
+    2
+   ],
+   [
+    "The authors list fixes, and expect about one success in a hundred. None of that is shown yet.",
+    3
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "The catch: slow, and the atoms are picky",
+    "st": 0,
+    "size": 60
+   },
+   {
+    "t": "step",
+    "pt": 13,
+    "text": "3 attempts in a million succeed.",
+    "st": 0
+   },
+   {
+    "t": "step",
+    "pt": 12,
+    "text": "The cavity route: about 300 times faster.",
+    "st": 1
+   },
+   {
+    "t": "step",
+    "pt": 13,
+    "text": "90 atoms examined. 4 usable pairs.",
+    "st": 2
+   },
+   {
+    "t": "src",
+    "text": "CAVITY ROUTE: KNAUT AND OTHERS  ·  NATURE 629, 573 (2024)",
+    "st": 1
+   }
+  ],
+  "viz": {
+   "kind": "patience",
+   "c": [
+    1370,
+    585
+   ],
+   "R": 430,
+   "T": {
+    "three": 4.86,
+    "thousand": 8.36,
+    "every5": 11.66,
+    "box": 14.08,
+    "two": 20.16,
+    "three100": 22.26,
+    "bars": 24.26,
+    "ninety": 28.26,
+    "four": 30.46,
+    "usable": 31.66,
+    "fix": 33.36,
+    "one": 36.26,
+    "none": 38.26
+   }
+  },
+  "layout": "hero"
+ },
+ {
+  "id": "s7",
+  "label": "THE SCORE",
+  "parts": [
+   [
+    "The score. Size, if it scales: three out of five.",
+    0
+   ],
+   [
+    "Proof: four. It is in Science, and the counts hold up.",
+    1
+   ],
+   [
+    "Reach: two. Nine out of fifteen.",
+    2
+   ],
+   [
+    "One road needs a tuned box for every atom. The other needs only bars, and patience. Which reaches a thousand qubits first is now a real race.",
+    3
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "The score",
+    "st": 0,
+    "size": 76
+   },
+   {
+    "t": "dots",
+    "met": 3,
+    "of": 5,
+    "text": "SIZE, IF IT SCALES",
+    "st": 0
+   },
+   {
+    "t": "dots",
+    "met": 4,
+    "of": 5,
+    "text": "PROOF",
+    "st": 1
+   },
+   {
+    "t": "dots",
+    "met": 2,
+    "of": 5,
+    "text": "REACH",
+    "st": 2
+   },
+   {
+    "t": "bar",
+    "text": "9 out of 15",
+    "st": 2,
+    "col": "teal",
+    "size": 60
+   },
+   {
+    "t": "para",
+    "text": "Scores are the AI's own judgment.",
+    "st": 2,
+    "col": "coral",
+    "size": 40,
+    "font": "serif"
+   }
+  ],
+  "viz": {
+   "kind": "tworoads",
+   "c": [
+    960,
+    640
+   ],
+   "R": 400,
+   "T": {
+    "three": 3.49,
+    "four": 6.09,
+    "reach2": 11.19,
+    "road": 13.49,
+    "other": 17.49,
+    "patience": 20.29,
+    "which": 21.59,
+    "qub": 22.39
+   }
+  },
+  "layout": "hero"
+ }
+]
