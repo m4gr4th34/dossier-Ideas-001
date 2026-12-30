@@ -398,7 +398,7 @@ When the Moon takes a magnitude off the faintest star a watcher can see, does th
 
 **The idea behind it, with sources**
 
-Meteor watchers scale a count to a standard sky by multiplying it by a population index raised to the magnitudes of limit lost [ZHR formula ’02], and for sporadic meteors the index is usually taken as about 3 [IMC slides ’13]. In a first look run once by the AI drafter on 27 years of visual counts [MetFns rate tables], the sporadic count fell by a factor of 2.35 per magnitude of limit taken by the Moon (2.21 to 2.43), and by 1.79 per magnitude of limit as written down (1.70 to 1.87). The written limit moved 0.97 magnitudes for each magnitude the Moon model predicted. Three of five predictions written first were met; both misses were guesses that the plain factor would be near 3.
+Meteor watchers scale a count to a standard sky by multiplying it by a population index raised to the magnitudes of limit lost [ZHR formula ’02], and for sporadic meteors the index is usually taken as about 3 [IMC slides ’13]. In a first look run once by the AI drafter on 27 years of visual counts [MetFns rate tables], the sporadic count fell by a factor of 2.35 per magnitude of limit taken by the Moon (2.21 to 2.43), and by 1.79 per magnitude of limit as written down (1.70 to 1.87). The written limit moved 0.97 magnitudes for each magnitude the Moon model predicted. Three of five predictions written first were met; both misses were guesses that the plain factor would be near 3. A second look the same day survived three checks written first: a placebo with the Moon below the horizon (0.95), eight independent parts of the data (2.26 to 2.46), and small against large losses (2.37 and 2.34). Published values of the index for sporadic meteors, read in one 2024 paper, run from 2.2 to 2.95, so 2.35 sides with the lower ones.
 
 `16 of 20 · below the bar on upside · one unchecked first look · claims I82-C, I82-N, I82-E · chapter idea-082.html`
 
@@ -1412,12 +1412,13 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 82: a factor of 3 against a factor of 2.35 is 1.28 times too much for each magnitude lost
 - [PASS] Idea 82: 921,472 sporadic meteors in 117,803 hours is 7.8 an hour
 - [PASS] Idea 82: three of five predictions met is 60 percent
+- [PASS] Idea 82: three of five and then three of three is six of eight predictions met, 75 percent
 - [PASS] Idea 83 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
 - [PASS] Idea 83: 14.0 percent less 9.6 percent is 4.4 points
 - [PASS] Idea 83: 5 promises among 123 statements is 4.1 percent
 - [PASS] Idea 83: 1,000 of 7,010 papers a month is about 4.4 days of 31
 
-**TOTAL: 322 checks · 322 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 323 checks · 323 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 ## References
 

@@ -1,0 +1,24 @@
+count periods with place and time 185406
+Sun below -12 deg at mid-period: 99.6% of periods; below 0 deg: 100.0%
+periods used 137263 | observers 5111 | pairs 10529 | sporadic meteors 921472 | hours 117803
+sporadic meteors per hour, raw: Moon down 8.36 (median limit 6.00) | predicted loss over half a magnitude 4.34 (median limit 5.20)
+== S1: the placebo, Moon-down periods only
+Moon-down periods 103477 | pretend loss: median 0.07, largest 0.86 magnitudes
+count factor per pretend magnitude of loss, Moon down: 0.95 (95% 0.91 to 0.98)
+S1 (between 0.9 and 1.1): MET
+== S2: the Moon-only factor in eight parts
+1984-1997: 2.32 (95% 2.17 to 2.46) | written limit per predicted magnitude 0.92 | periods 55547
+1998-2011: 2.39 (95% 2.19 to 2.59) | written limit per predicted magnitude 0.99 | periods 81716
+field recorded: 2.40 (95% 2.24 to 2.59) | written limit per predicted magnitude 0.94 | periods 88858
+no field recorded: 2.26 (95% 1.98 to 2.55) | written limit per predicted magnitude 1.01 | periods 48405
+observers with 200 or more periods: 2.30 (95% 2.09 to 2.53) | written limit per predicted magnitude 1.00 | periods 62638
+other observers: 2.40 (95% 2.24 to 2.59) | written limit per predicted magnitude 0.93 | periods 74625
+north of 30 degrees: 2.33 (95% 2.25 to 2.44) | written limit per predicted magnitude 0.98 | periods 122351
+elsewhere: 2.46 (95% 2.14 to 2.97) | written limit per predicted magnitude 0.90 | periods 14912
+S2 (all eight between 2.0 and 2.8): MET | smallest 2.26, largest 2.46
+== S3: a small loss against a large one
+predicted loss up to 0.6 magnitudes: 2.37 (95% 2.24 to 2.52), Moon-up periods 24553
+predicted loss over 0.6 magnitudes: 2.34 (95% 2.19 to 2.52), Moon-up periods 9233
+S3 (within 20 percent of each other): MET | ratio small over large 1.01
+== described: the plain factor from Moon-down periods alone
+count factor per written magnitude of limit, Moon down only: 1.63 (95% 1.54 to 1.73)

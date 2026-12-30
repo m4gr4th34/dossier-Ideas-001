@@ -2864,6 +2864,12 @@
     "hi": 60.0
    },
    {
+    "label": "Idea 82: three of five and then three of three is six of eight predictions met, 75 percent",
+    "expr": "(3 + 3) * 100 / (5 + 3)",
+    "lo": 75.0,
+    "hi": 75.0
+   },
+   {
     "label": "Idea 83 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
     "expr": "3 + 2 + 5 + 5",
     "lo": 15,

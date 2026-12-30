@@ -10,7 +10,7 @@
   "solo": 5
  },
  "thesis": "The bet, tested once: meteor watchers correct a count for a poor sky by a fixed factor for every magnitude of limit lost, about 3 for sporadic meteors. The Moon takes a known amount of limit away, so it can measure that factor directly. In a first look run once by the AI drafter on 921,472 sporadic meteors counted by 5,111 observers from 1984 to 2011, the count fell by a factor of 2.35 for each magnitude that the Moon took (2.21 to 2.43), not 3. Read off the limits the watchers wrote down, whatever changed them, the factor was only 1.79. Three of five written predictions were met. We conjecture that the standard correction is expected to overstate moonlit sporadic rates by about a quarter for each magnitude lost; one archive and one run cannot show that.",
- "summary": "Meteor watchers scale a count to a standard sky by multiplying it by a population index raised to the magnitudes of limit lost [[zhrformula2002]], and for sporadic meteors the index is usually taken as about 3 [[imcslides2013]]. In a first look run once by the AI drafter on 27 years of visual counts [[metfnsrates]], the sporadic count fell by a factor of 2.35 per magnitude of limit taken by the Moon (2.21 to 2.43), and by 1.79 per magnitude of limit as written down (1.70 to 1.87). The written limit moved 0.97 magnitudes for each magnitude the Moon model predicted. Three of five predictions written first were met; both misses were guesses that the plain factor would be near 3.",
+ "summary": "Meteor watchers scale a count to a standard sky by multiplying it by a population index raised to the magnitudes of limit lost [[zhrformula2002]], and for sporadic meteors the index is usually taken as about 3 [[imcslides2013]]. In a first look run once by the AI drafter on 27 years of visual counts [[metfnsrates]], the sporadic count fell by a factor of 2.35 per magnitude of limit taken by the Moon (2.21 to 2.43), and by 1.79 per magnitude of limit as written down (1.70 to 1.87). The written limit moved 0.97 magnitudes for each magnitude the Moon model predicted. Three of five predictions written first were met; both misses were guesses that the plain factor would be near 3. A second look the same day survived three checks written first: a placebo with the Moon below the horizon (0.95), eight independent parts of the data (2.26 to 2.46), and small against large losses (2.37 and 2.34). Published values of the index for sporadic meteors, read in one 2024 paper, run from 2.2 to 2.95, so 2.35 sides with the lower ones.",
  "pitch": [
   "Count meteors under a hazy or moonlit sky and you see fewer. To compare nights, watchers multiply the count up: by about 3 for every magnitude of faintest star lost, for the meteors that belong to no shower [[imcslides2013]].",
   "That factor comes from how meteor brightnesses are distributed. Nobody gets to turn the sky’s brightness up and down to check it.",
@@ -24,7 +24,9 @@
   "First run, by the AI drafter, five predictions written first with a probability on each; the first attempt stopped at a naming slip before any number was printed. Inside observer-site pairs, with the hour of the night and the month held fixed: not met (given 85 percent), the factor per written magnitude of limit was expected between 2.0 and 4.0 and came out at 1.79 (1.70 to 1.87); not met (55 percent), between 2.5 and 3.5.",
   "Met (60 percent): the written limit moves 0.97 magnitudes (0.93 to 1.02) for each magnitude of loss predicted from the Moon model and the vision curve of idea 52. Met (70 percent): the factor read from the Moon alone is larger than the plain one, 2.35 (2.21 to 2.43), a ratio of 1.31 (1.23 to 1.40). Met (50 percent): it lies between 2.0 and 4.0.",
   "Raw rates, before any model: 8.36 sporadic meteors an hour with the Moon down, at a median limit of 6.00, and 4.34 where the predicted loss is over half a magnitude, at a median limit of 5.20.",
-  "What the standard says, seen as search excerpts only: the hourly rate is scaled by the population index raised to 6.5 less the limiting magnitude [[zhrformula2002]], with about 3.0 as the typical index for sporadic meteors [[imcslides2013]]. A 2024 paper, read in part, sets out why a watcher has no hard limit: the chance of seeing a meteor depends on how much brighter it is than the limit and how far it is from the line of sight [[moorhead2024]]. Under a pure power law of brightness that leaves the factor per magnitude equal to the index, so 2.35 against 3 is a real difference if both the count and the law are right."
+  "What the standard says, seen as search excerpts only: the hourly rate is scaled by the population index raised to 6.5 less the limiting magnitude [[zhrformula2002]], with about 3.0 as the typical index for sporadic meteors [[imcslides2013]]. A 2024 paper, read in part, sets out why a watcher has no hard limit: the chance of seeing a meteor depends on how much brighter it is than the limit and how far it is from the line of sight [[moorhead2024]]. Under a pure power law of brightness that leaves the factor per magnitude equal to the index, so 2.35 against 3 is a real difference if both the count and the law are right.",
+  "Second look, the same day, one run, three checks that could sink it, each with a probability written first; all three were met. The placebo (given 75 percent): with the Moon below the horizon, a pretend loss worked out from its true phase moves the count by a factor of 0.95 per pretend magnitude (0.91 to 0.98), inside the 0.9 to 1.1 allowed, so the calendar of when people watch accounts for about a twentieth and the light for the rest. Independent parts (50 percent): the Moon-only factor in two eras, with and without a recorded field, for seasoned and other observers, and north of 30 degrees and elsewhere runs from 2.26 to 2.46, all inside 2.0 to 2.8. Dose (55 percent): 2.37 for predicted losses up to 0.6 magnitudes and 2.34 for larger ones. Described, with no prediction: with the Moon down, where only haze, twilight and the watcher move the limit, the plain factor is 1.63 (1.54 to 1.73). Idea 82 stands at 6 of 8.",
+  "What the field itself reports, read in a 2024 paper’s text this time [[hucameras2024]]: the index for sporadic meteors is not one agreed number. Visual observers’ yearly average is given as 2.95 with an uncertainty of 0.15; that paper’s own cameras give 2.85 with a spread of 0.48; three other analyses it cites give about 2.5, 2.2 to 2.5, and 2.55 with an uncertainty of 0.06; and it says the determination suffers from known issues. So 2.35 from moonlight is no outlier. It sits with the lower, mostly camera-based values and against the 2.95 that visual work has used, and it comes from the visual watchers’ own counts by a route that needs no meteor magnitudes at all."
  ],
  "why_punch": "Every published visual meteor rate from a moonlit night leans on this factor, and the Moon is the one lamp that can test it.",
  "experiment": [
@@ -40,7 +42,7 @@
   "If the factor is nearer 2.35 than 3, a correction to every sporadic rate reported from a bright sky."
  ],
  "risks": [
-  "The factor of about 3 is seen here only as search excerpts, and the index differs between sources; one paper in the same excerpts uses 3.4.",
+  "Published values of the index for sporadic meteors run from 2.2 to 2.95 in one 2024 paper’s account, and 3.4 appears in a search excerpt of another; the working value of about 3 is one end of an open disagreement, not a settled number.",
   "Under moonlight watchers face away from the Moon and may change how they look; the count can fall for reasons other than the limit.",
   "Which meteors are called sporadic is the watcher’s call and may shift when showers are active under a bright Moon.",
   "The Moon model is one 1991 model with one haze level and one assumed dark sky for every site.",
@@ -73,6 +75,12 @@
    "expr": "3 * 100 / 5",
    "lo": 60.0,
    "hi": 60.0
+  },
+  {
+   "label": "Idea 82: three of five and then three of three is six of eight predictions met, 75 percent",
+   "expr": "(3 + 3) * 100 / (5 + 3)",
+   "lo": 75.0,
+   "hi": 75.0
   }
  ],
  "card_cites": [
@@ -123,6 +131,14 @@
    "src": "‘A reference meteor magnitude for intercomparable fluxes’, arXiv:2405.07874",
    "kind": "paper",
    "read": "abstract and part of the body"
+  },
+  "hucameras2024": {
+   "chip": "camera comparison ’24",
+   "who": "Authors of a 2024 study of three meteor camera systems in Hungary",
+   "what": "Read in the text: the population index of sporadic meteors is given as 2.95 with an uncertainty of 0.15 from visual observers’ yearly average, 2.85 with a spread of 0.48 from the paper’s own cameras, and about 2.5, 2.2 to 2.5 and 2.55 from three other analyses it cites; the paper says the determination suffers from known issues. It matters here because 2.35 lies inside that range, at its lower end.",
+   "src": "‘Comparison of three different camera systems monitoring the meteor activity over Hungary in 2020-2023’, arXiv:2402.09578",
+   "kind": "paper",
+   "read": "abstract and part of the body"
   }
  },
  "ledger": [
@@ -155,6 +171,13 @@
    "OPEN-UNVERIFIED"
   ],
   [
+   "I82-D2",
+   "Second look, three predictions written first with probabilities, all met. Placebo, 103,477 Moon-down periods, pretend loss from the Moon's true phase: count factor 0.95 per pretend magnitude (95 percent interval 0.91 to 0.98), within 0.9 to 1.1 met (75 percent). Moon-only factor in eight parts: 2.32 and 2.39 (1984-1997, 1998-2011), 2.40 and 2.26 (field recorded, not), 2.30 and 2.40 (observers with 200 or more periods, others), 2.33 and 2.46 (north of 30 degrees, elsewhere), all within 2.0 to 2.8 met (50 percent). Predicted loss up to 0.6 magnitudes 2.37 (2.24 to 2.52), over 0.6 magnitudes 2.34 (2.19 to 2.52), within 20 percent met (55 percent). Described: plain factor from Moon-down periods alone 1.63 (1.54 to 1.73)",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-082-placebo-and-halves-second-look.py, printed output beside it), with the predictions and probabilities written in the script before it was run; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
    "I82-X1",
    "Assumptions: one dark-sky brightness (21.3 mag/arcsec2) for every site; haze 0.25 mag per airmass; the viewing direction is the recorded field centre when given, else the zenith; the watcher's label 'sporadic' is right; hour-of-night and month terms are the same at every site",
    "EST",
@@ -163,7 +186,7 @@
   ],
   [
    "I82-N1",
-   "Sums only: 3 / 2.35 is 1.28; 921,472 / 117,803 is 7.8; 3 of 5 is 60 percent",
+   "Sums only: 3 / 2.35 is 1.28; 921,472 / 117,803 is 7.8; 3 of 5 is 60 percent; 6 of 8 is 75 percent",
    "NUM",
    "verify_numbers.py (declared in avenues.json)",
    "VERIFIED"
@@ -187,6 +210,13 @@
    "A watcher has no hard limit: the chance of seeing a meteor depends on its brightness against the limit and its angle from the line of sight, about 0.07 at the limit (arXiv:2405.07874, Section 3)",
    "CITE",
    "arXiv PDF fetched once by an automated reader on 2026-12-29; Section 3 read; no person opened it",
+   "VERIFIED"
+  ],
+  [
+   "I82-S4",
+   "Published values of the population index of sporadic meteors: 2.95 with an uncertainty of 0.15 (visual, yearly average), 2.85 with a spread of 0.48 (cameras), about 2.5, 2.2 to 2.5, and 2.55 with an uncertainty of 0.06 (arXiv:2402.09578, text)",
+   "CITE",
+   "arXiv PDF fetched once by an automated reader on 2026-12-29; the passages on the population index and the conclusions read; no person opened it",
    "VERIFIED"
   ]
  ]
