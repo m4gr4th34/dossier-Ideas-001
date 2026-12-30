@@ -1,0 +1,14 @@
+reliability | thinking test: any gain, gain over 1 point | walk: any gain, gain over 5 cm/s   (noise alone, nobody truly improving)
+0.5 | 33.2%, 25.2% | 32.0%, 25.2%
+0.6 | 31.2%, 22.7% | 30.1%, 22.8%
+0.7 | 28.4%, 19.2% | 27.3%, 19.4%
+0.8 | 24.4%, 14.4% | 23.1%, 14.6%
+0.9 | 16.3%, 6.6% | 14.8%, 6.7%
+reported by the paper: thinking 31.88%, stricter 22.50%; walk 28.00%, stricter 26.71%
+SINK TEST (thinking, reliability 0.7): noise alone gives 28.5% -> SINKS the reading "a third truly got sharper"
+second guess (walk, stricter, reliability 0.7): noise alone 19.6% against 26.71% reported, short by 7.1 points -> not met
+
+NOTE added 30 Dec, after the run (not a second run): the paper's baseline SDs are 4.14 points (TICS) and 23.86 cm/s (walk),
+a little below the 4.3 and 25 assumed above. By hand, normal approximation, reliability 0.7: thinking, share scoring at least
+1 point higher = P(Z > (0.5+1.39)/(4.14*sqrt(0.6))) = P(Z > 0.589) = about 28%; walking, more than 5 cm/s faster =
+P(Z > (5+11.69)/(23.86*sqrt(0.6))) = P(Z > 0.903) = about 18%. Reading unchanged; walking stands out from noise slightly more.

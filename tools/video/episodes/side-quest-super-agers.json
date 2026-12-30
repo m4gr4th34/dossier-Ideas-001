@@ -1,0 +1,484 @@
+[
+ {
+  "id": "s1",
+  "label": "SIDE QUEST",
+  "parts": [
+   [
+    "Side quest. Do some people really get better after fifty?",
+    0
+   ],
+   [
+    "A Yale study this year said nearly half of older adults improve. I checked that number, and most of it could be luck.",
+    1
+   ],
+   [
+    "But some abilities do peak late. And a rare few people barely age at all. Three answers.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "tag",
+    "text": "30 DECEMBER 2026",
+    "st": 0,
+    "col": "coral"
+   },
+   {
+    "t": "title",
+    "text": "Who gets better with age?",
+    "st": 0,
+    "px": 92,
+    "reveal": "words"
+   }
+  ],
+  "look": "particles",
+  "theme": "blue",
+  "series": "SIDE QUEST  ·  30 DEC 2026",
+  "layout": "hero",
+  "thumb_at": 0.8,
+  "viz": {
+   "kind": "latebloom",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "people": 2.0,
+    "after": 4.2,
+    "yale": 6.1,
+    "half": 7.7,
+    "check": 10.6,
+    "luck": 12.5,
+    "late": 15.1,
+    "rare": 16.5,
+    "three": 19.5
+   }
+  }
+ },
+ {
+  "id": "s2",
+  "label": "ANSWER ONE",
+  "parts": [
+   [
+    "First answer: some abilities peak late, in almost everyone.",
+    0
+   ],
+   [
+    "A study of tens of thousands of people mapped when each one peaks. Speed of thought, in the late teens. Memory for a string of digits, in the early twenties. Reading emotions in a face, from forty to sixty.",
+    1
+   ],
+   [
+    "And vocabulary, at about sixty-five. One caution: these were different people at each age, not the same people followed through life.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Some abilities peak late",
+    "st": 0,
+    "size": 66
+   },
+   {
+    "t": "bar",
+    "text": "Speed: late teens. Words: about 65.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Different people at each age.",
+    "st": 2,
+    "col": "coral",
+    "size": 42
+   },
+   {
+    "t": "src",
+    "text": "HARTSHORNE AND GERMINE  ·  PSYCHOLOGICAL SCIENCE, 2015",
+    "st": 1
+   }
+  ],
+  "viz": {
+   "kind": "lifepeaks",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "mapped": 7.72,
+    "speed": 10.62,
+    "digits": 13.52,
+    "string": 14.22,
+    "faces": 17.42,
+    "forty": 19.52,
+    "sixty": 20.52,
+    "words": 22.12,
+    "caution": 25.62,
+    "people": 27.32,
+    "same": 29.22,
+    "through": 31.12
+   }
+  },
+  "layout": "hero"
+ },
+ {
+  "id": "s3",
+  "label": "ANSWER TWO",
+  "parts": [
+   [
+    "Second answer: people, one by one. The Yale study followed more than eleven thousand Americans for up to twelve years.",
+    0
+   ],
+   [
+    "Thirty-two percent scored higher on a test of thinking at the end than at the start. Twenty-eight percent walked faster. Forty-five percent did one or the other.",
+    1
+   ],
+   [
+    "And those who expected ageing to go well were a little more likely to be among them.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "45% improved, the study says",
+    "st": 1,
+    "size": 64
+   },
+   {
+    "t": "bar",
+    "text": "32% thought better. 28% walked faster.",
+    "st": 1,
+    "col": "teal",
+    "size": 42
+   },
+   {
+    "t": "bar",
+    "text": "Hopeful about ageing: a little likelier.",
+    "st": 2,
+    "col": "white",
+    "size": 42
+   },
+   {
+    "t": "src",
+    "text": "LEVY AND SLADE  ·  GERIATRICS, 2026  ·  HEALTH AND RETIREMENT STUDY",
+    "st": 0
+   }
+  ],
+  "viz": {
+   "kind": "onebyone",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "clear": 1,
+   "T": {
+    "people": 1.76,
+    "one": 2.86,
+    "study": 4.86,
+    "more": 6.26,
+    "up": 8.56,
+    "twelve": 9.26,
+    "n32": 11.02,
+    "n28": 16.06,
+    "n45": 18.66,
+    "higher": 12.06,
+    "faster": 17.86,
+    "did": 20.76,
+    "ageing": 23.36,
+    "little": 25.56
+   }
+  }
+ },
+ {
+  "id": "s4",
+  "label": "MY CHECK",
+  "parts": [
+   [
+    "But improved meant any gain at all between two sittings. And these tests are noisy: take one twice and your score moves.",
+    0
+   ],
+   [
+    "So I asked: suppose nobody truly improved, and everyone slipped by the average. How many would still score higher, by luck alone? With test noise at a typical level, which I had to assume: about twenty-eight percent. The study found thirty-two.",
+    1
+   ],
+   [
+    "Walking holds up better. With a stricter bar, twenty-seven percent walked faster, against about twenty from luck. So some people do improve. Nearly half is too generous.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "How much of that is luck?",
+    "st": 0,
+    "size": 66
+   },
+   {
+    "t": "bar",
+    "text": "Thinking: 32% found, 28% from luck alone.",
+    "st": 1,
+    "col": "coral",
+    "size": 42
+   },
+   {
+    "t": "bar",
+    "text": "Walking, stricter bar: 27% against 20%.",
+    "st": 2,
+    "col": "teal",
+    "size": 42
+   },
+   {
+    "t": "para",
+    "text": "My own sum, with an assumed level of test noise.",
+    "st": 1,
+    "col": "white",
+    "size": 34,
+    "font": "serif"
+   }
+  ],
+  "viz": {
+   "kind": "tideluck",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "clear": 1,
+   "T": {
+    "improved": 1.2,
+    "gain": 3.1,
+    "two": 4.6,
+    "noisy": 6.4,
+    "once": 7.5,
+    "twice": 7.7,
+    "moves": 9.1,
+    "suppose": 12.1,
+    "nobody": 12.7,
+    "slipped": 15.6,
+    "howmany": 17.3,
+    "alone": 19.9,
+    "noise": 20.9,
+    "about": 25.3,
+    "found": 27.7,
+    "walking": 29.9,
+    "stricter": 32.3,
+    "tseven": 33.1,
+    "faster": 34.5,
+    "against": 35.8,
+    "some": 38.7,
+    "nearly": 40.8
+   }
+  },
+  "layout": "right"
+ },
+ {
+  "id": "s5",
+  "label": "ANSWER THREE",
+  "parts": [
+   [
+    "Third answer: the super agers. People over eighty with the memory of someone twenty or thirty years younger. They do not improve. They hold.",
+    0
+   ],
+   [
+    "One team has followed two hundred and ninety of them since the year two thousand, and examined seventy-nine of their brains. The outer layer has barely thinned. Some never built up the damage of Alzheimer's. Others built it up and were untouched.",
+    1
+   ],
+   [
+    "What else do they share? Close relationships. In a Madrid study, quicker movement, and less anxiety and low mood. And a small edge in their genes.",
+    2
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Super agers: memory decades younger",
+    "st": 0,
+    "size": 62
+   },
+   {
+    "t": "bar",
+    "text": "A brain that resists, or shrugs it off.",
+    "st": 1,
+    "col": "teal",
+    "size": 42
+   },
+   {
+    "t": "bar",
+    "text": "People. Mood. Movement.",
+    "st": 2,
+    "col": "white",
+    "size": 46
+   },
+   {
+    "t": "src",
+    "text": "NORTHWESTERN, 2025  ·  GARO-PASCUAL AND OTHERS, LANCET HEALTHY LONGEVITY, 2023  ·  VANDERBILT-LED STUDY, 2026",
+    "st": 1
+   }
+  ],
+  "viz": {
+   "kind": "stillwater",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "clear": 1,
+   "T": {
+    "eighty": 3.54,
+    "memory": 4.94,
+    "twenty": 6.24,
+    "improve": 8.94,
+    "hold": 10.94,
+    "team": 12.64,
+    "followed": 13.44,
+    "two": 13.74,
+    "examined": 17.34,
+    "seventy": 17.94,
+    "brains": 19.34,
+    "outer": 20.84,
+    "never": 23.64,
+    "others": 26.44,
+    "untouched": 28.44,
+    "share": 30.26,
+    "close": 32.24,
+    "quicker": 36.04,
+    "less": 37.64,
+    "edge": 40.94
+   }
+  }
+ },
+ {
+  "id": "s6",
+  "label": "WHAT THEY DO NOT SHARE",
+  "parts": [
+   [
+    "Now what they do not share. Not one way of living: the team that has followed them longest describes very different lifestyles. Not how often they exercise: in Madrid, both groups reported the same.",
+    0
+   ],
+   [
+    "Not the blood markers of Alzheimer's either. And a computer, given eighty-nine facts about each person, could tell a super ager from a neighbour only two times in three.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "No shared routine. No shared workout.",
+    "st": 0,
+    "size": 60
+   },
+   {
+    "t": "bar",
+    "text": "Exercise: no difference reported. Blood markers: no difference.",
+    "st": 0,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "89 facts: right 2 times in 3.",
+    "st": 1,
+    "col": "white",
+    "size": 44
+   }
+  ],
+  "viz": {
+   "kind": "ninewindows",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "clear": 1,
+   "T": {
+    "shown": 0.46,
+    "way": 3.96,
+    "often": 10.16,
+    "madrid": 12.46,
+    "same": 14.46,
+    "blood": 15.86,
+    "computer": 18.76,
+    "given": 19.56,
+    "facts": 20.56,
+    "about": 20.96,
+    "tell": 22.66,
+    "only": 24.76
+   }
+  },
+  "layout": "right"
+ },
+ {
+  "id": "s7",
+  "label": "WHAT NOBODY KNOWS",
+  "parts": [
+   [
+    "And nobody knows which way the arrow points. A healthy brain may be what keeps a person sociable, cheerful and quick on their feet, and not the other way round. No trial has ever made a super ager.",
+    0
+   ],
+   [
+    "So, do people get better after fifty? Your words do. Some of us do walk faster. And a rare few hold on to nearly everything. What they share is not a routine. It is people, mood and movement.",
+    1
+   ]
+  ],
+  "screen": [
+   {
+    "t": "title",
+    "text": "Which way does the arrow point?",
+    "st": 0,
+    "size": 62
+   },
+   {
+    "t": "bar",
+    "text": "No trial has made a super ager.",
+    "st": 0,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "People. Mood. Movement.",
+    "st": 1,
+    "col": "teal",
+    "size": 50
+   },
+   {
+    "t": "para",
+    "text": "A reading of published studies, not medical advice.",
+    "st": 1,
+    "col": "white",
+    "size": 36,
+    "font": "serif"
+   }
+  ],
+  "viz": {
+   "kind": "whicharrow",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "nobody": 0.72,
+    "healthy": 3.12,
+    "sociable": 6.52,
+    "cheerful": 7.82,
+    "quick": 9.02,
+    "notother": 10.92,
+    "trial": 13.22,
+    "so": 17.12,
+    "words": 20.72,
+    "faster": 23.62,
+    "rare": 25.62,
+    "everything": 27.82,
+    "what": 30.02,
+    "itis": 32.72
+   }
+  },
+  "layout": "hero"
+ }
+]

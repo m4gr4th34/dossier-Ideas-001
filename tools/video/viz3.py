@@ -1454,6 +1454,566 @@ class Viz:
                 q = go + 0.012 * math.sin(1.9 * t + (0 if side == 0 else math.pi)) * min(1.0, h); dy = 0.225 if side == 0 else 0.05; c = lane(side, q) + np.array([0, dy, -0.03]); m = 1400; f = np.linspace(max(0, q - 0.20), q, m); s._put(lane(side, f) + np.array([0, dy, -0.03]), s.WARM, 2.6 * np.linspace(0, 1, m) ** 2, 1.6); s._ball(c, 0.045, s.WARM, 2.3, 700, 1.1); s._halo(c, s.WARM, 2.0 * (1 + 0.12 * math.sin(3 * t)), 60)
         s.lab += [(-0.40, 0.30, 0, 'A TUNED BOX FOR EVERY ATOM', s.CORAL * 1.1, w('road', 0.6, 1.4)), (-0.40, -0.185, 0, 'ONLY BARS, AND PATIENCE', s.TL, w('other', 0.6, 0.8)), (1.60, 0.54, 0, 'A THOUSAND QUBITS', s.WARM, w('qub', 0.6))]
         return s._close(cfg)
+    # >>> new_kinds_sqagers.py
+    # ---- Side quest of 30 Dec 2026, "Who gets better with age?": seven pictures made for it.
+    # They are drawn on a sheet the size of the screen (place = pixels, c [960, 540], R 540): a soft painted layer of half-size pixels, in which near things hide far ones, with sharp grains of light on top.
+    QPK = np.array([1.0, 0.56, 0.62], 'float32'); QGD = np.array([1.0, 0.72, 0.32], 'float32'); QGN = np.array([0.30, 0.92, 0.66], 'float32'); QIC = np.array([0.62, 0.82, 1.0], 'float32'); QWM = np.array([1.0, 0.84, 0.62], 'float32')
+    def _q0(s, cfg, u=0.0, tau=0.0):
+        """Start a sheet."""
+        if not hasattr(s, '_Q'):
+            s._Q = {}; yy, xx = np.mgrid[0:540, 0:960].astype('float32'); s._Q['X'], s._Q['Y'] = xx * 2 + 1, yy * 2 + 1
+        s._im = np.zeros((540, 960, 3), 'float32'); s._ql = []; s._qb = None; s.lab = []; s.lsz = 25; s.lmap = {}; s._qT = cfg.get('T', {}); s._qk = float(np.clip((tau / max(u, 1e-6) - tau) / 0.45, 0, 1)) if cfg.get('clear') and u > 0.5 else 1.0; return s._Q
+    def _qw(s, key, tau, dur=0.8, lag=0.0): return float(ease((tau - s._qT[key] - lag) / dur))
+    def _qp(s, X, Y, col, b=1.0, S=1.0):
+        """Grains at pixel places. b is the light of one grain."""
+        X = np.atleast_1d(np.asarray(X, 'float32')); Y = np.broadcast_to(np.asarray(Y, 'float32'), X.shape); m = len(X); col = np.asarray(col, 'float32')
+        c = (col if col.ndim == 2 else col[None, :]) * np.broadcast_to(np.asarray(b, 'float32'), (m,))[:, None]; s._ql.append((X, Y, c, np.broadcast_to(np.asarray(S, 'float32'), (m,))))
+    def _qbase(s, X, Y, col, b=1.0, S=1.0): s._qp(X, Y, col, b, S); s._qb = s._ql.pop()          # the grains that travel from scene to scene: the same number, in the same order, all scene long
+    def _qglow(s, x, y, col, b, sig): s._qp([x], [y], col, b * 6.2832 * sig * sig, sig)          # a soft light; b is its brightness at the middle
+    def _qline(s, pts, m, col, b=1.0, S=0.9):
+        p, f = s._path(np.c_[np.asarray(pts, 'float32'), np.zeros(len(pts))], m); s._qp(p[:, 0], p[:, 1], col, b, S); return p, f
+    def _qlab(s, x, y, txt, col, a=1.0, size=None):
+        s.lab.append(((x - 960) / 540, (540 - y) / 540, 0.0, txt, np.asarray(col, 'float32'), float(a)))
+        if size: s.lmap[txt] = size
+    def _qend(s, cfg, thumb=False):
+        """Turn the sheet into grains. Everything fades out above the caption band."""
+        Q = s._Q; n = s.N; k = 0.373 if thumb else s._qk; s.lab = [q[:5] + (q[5] * s._qk,) for q in s.lab]; sf = 1.32 if not thumb else 1.04; im = s._im; im = im * np.clip((866 - Q['Y']) / 46 if not thumb else (1040 - Q['Y']) / 90, 0, 1)[:, :, None] * k; on = im.sum(2) > 0.006
+        X, Y, C, S = [Q['X'][on]], [Q['Y'][on]], [im[on] * 4.0], [np.full(int(on.sum()), (1.12 if not thumb else 0.9) / sf, 'float32')]
+        for x, y, c, z in s._ql: X.append(x); Y.append(y); C.append(c * (np.clip((866 - y) / 46 if not thumb else (1040 - y) / 90, 0, 1) * k)[:, None]); S.append(z / sf)
+        X = np.concatenate(X); Y = np.concatenate(Y); C = np.concatenate(C).astype('float32'); S = np.concatenate(S).astype('float32'); s.more = (np.stack([(X - 960) / 540, (540 - Y) / 540, 0 * X], 1).astype('float32'), C, S)
+        P = np.zeros((n, 3), 'float32'); Cb = np.zeros((n, 3), 'float32'); Sb = np.ones(n, 'float32')
+        if s._qb is not None: x, y, c, z = s._qb; m = min(n, len(x)); P[:m, 0] = (x[:m] - 960) / 540; P[:m, 1] = (540 - y[:m]) / 540; Cb[:m] = c[:m] * (np.clip((866 - y[:m]) / 46, 0, 1) * k)[:, None]; Sb[:m] = z[:m] / sf
+        return P, Cb, Sb, 0.0, 0.0
+    def _qsoft(s, X, Y, col, w, blur=1.1, solid=1.0):
+        """Grains laid on as paint, not as light: where they are thick they hide what is behind, and their colours mix instead of burning out."""
+        ix = np.floor(X / 2).astype(int); iy = np.floor(Y / 2).astype(int); k = (ix >= 0) & (ix < 960) & (iy >= 0) & (iy < 540) & (w > 0.002)
+        if not k.any(): return
+        q = iy[k] * 960 + ix[k]; w = np.broadcast_to(w, X.shape)[k]; A = np.bincount(q, w, 518400).reshape(540, 960).astype('float32'); B = np.stack([np.bincount(q, w * col[k, c], 518400) for c in range(3)], -1).reshape(540, 960, 3).astype('float32')
+        A, B = cv2.GaussianBlur(A, (0, 0), blur), cv2.GaussianBlur(B, (0, 0), blur); a = (1 - np.exp(-A * solid))[:, :, None]; s._im = s._im * (1 - a) + B / np.maximum(A, 1e-4)[:, :, None] * a
+    def _qnoise(s, w, h, cell, seed, octs=4, ax=1.0):
+        """Cloudy texture, 0 to 1. ax stretches it sideways."""
+        key = ('n', w, h, cell, seed, octs, ax)
+        if key not in s._Q:
+            rs = np.random.RandomState(seed); a = np.zeros((h, w), 'float32'); tot = 0
+            for o in range(octs):
+                c = max(1.5, cell / 2 ** o); g = rs.rand(int(h / c) + 3, int(w / (c * ax)) + 3).astype('float32'); a += cv2.resize(g, (w, h), interpolation=cv2.INTER_CUBIC) * 0.55 ** o; tot += 0.55 ** o
+            a /= tot; s._Q[key] = np.clip((a - 0.5) * 1.9 + 0.5, 0, 1)
+        return s._Q[key]
+    def _qtree(s, seed, H, x0, y0, wide, spread=1.0, dep=7):
+        """One bare tree, H pixels tall, its foot at x0, y0. Gives the grains of the wood and the places where leaves sit."""
+        rs = np.random.RandomState(seed); W_, tips = [], []; st = [(0.0, 0.0, 90 + rs.uniform(-4, 4), 0.27, 0.026, 0, 0.0, -1)]
+        while st:
+            x, y, an, L, r, d, dist, bough = st.pop(); ns = 5 if d < 3 else 3; bend = rs.uniform(-7, 7)
+            for j in range(ns):
+                an += bend / ns * 2 + rs.uniform(-6, 6) + (90 - an) * (0.09 if d > 1 else 0.04); a = math.radians(an); x1, y1 = x + math.cos(a) * L / ns, y + math.sin(a) * L / ns; r1 = r * (1 - 0.30 / ns)
+                W_.append((x, y, x1, y1, r * (1.5 if d == 0 and j == 0 else 1), r1, d, dist, bough)); x, y, r = x1, y1, r1; dist += L / ns
+                if d >= dep - 2: tips.append((x, y, dist, bough))
+            if d < dep:
+                nc = 2 if rs.rand() < 0.62 or d == 0 else 3; off = rs.uniform(22, 38) * spread
+                for c in range(nc): q = (c / (nc - 1) - 0.5) * 2; st.append((x, y, an + q * off + rs.uniform(-7, 7), L * rs.uniform(0.70, 0.90), r * rs.uniform(0.62, 0.76), d + 1, dist, bough if d != 1 else (0 if bough < 0 else bough) + c + int(1000 * (x + 3)) * 10))
+        W_ = np.array(W_, 'float32'); tips = np.array(tips, 'float32'); mid = float(np.percentile(tips[:, 0], [4, 96]).mean()) * 0.6; hw = float(np.diff(np.percentile(tips[:, 0], [4, 96]))[0]) / 2
+        gx = lambda x, y: (x - mid * np.clip(y / 0.5, 0, 1)) * (1 - (1 - min(1.0, wide / 2 / H * W_[:, 3].max() / hw)) * np.clip((y - 0.18) / 0.25, 0, 1)); W_[:, 0], W_[:, 2], tips[:, 0] = gx(W_[:, 0], W_[:, 1]), gx(W_[:, 2], W_[:, 3]), gx(tips[:, 0], tips[:, 1]); top = max(W_[:, 3].max(), 1e-3); k = H / top; ln = np.hypot(W_[:, 2] - W_[:, 0], W_[:, 3] - W_[:, 1]) * k; rad = (W_[:, 4] + W_[:, 5]) / 2 * k; m = np.maximum(2, (ln * np.maximum(1.2, 2 * rad) * 0.8)).astype(int); i = np.repeat(np.arange(len(W_)), m)
+        f = rs.rand(len(i)).astype('float32'); v = rs.uniform(-1, 1, len(i)).astype('float32'); dx, dy = (W_[i, 2] - W_[i, 0]), (W_[i, 3] - W_[i, 1]); q = np.hypot(dx, dy) + 1e-9; nx, ny = -dy / q, dx / q; R_ = np.maximum(0.45, (W_[i, 4] + (W_[i, 5] - W_[i, 4]) * f) * k)
+        X = (W_[i, 0] + dx * f) * k + nx * v * R_; Y = (W_[i, 1] + dy * f) * k + ny * v * R_; sh = 0.30 + 0.95 * np.clip(v * (nx * -0.75 + ny * 0.55), 0, 1) + 0.18 * np.abs(v) ** 3 + 0.12 * rs.rand(len(i)); sh *= np.where(R_ < 0.8, 0.62, 1.0)
+        return dict(X=(x0 + X * 1.0).astype('float32'), Y=(y0 - Y).astype('float32'), sh=sh.astype('float32'), h=(Y / H).astype('float32'), d=W_[i, 6], S=np.where(R_ < 0.8, 0.8, 1.0).astype('float32'), tx=(x0 + tips[:, 0] * k).astype('float32'), ty=(y0 - tips[:, 1] * k).astype('float32'), tb=tips[:, 3])
+    def _qthumb(s, cfg, t):
+        """For the thumbnail only: one great tree, its crown a brain in leaf, blossom and gold, and one person looking up at it."""
+        Q = s._q0(cfg); X, Y = Q['X'], Q['Y']; bx, by, Wb = 985.0, 402.0, 470; rgb, al, band, sp, G = s._qbrain(Wb); L = rgb.sum(2); h, w_ = al.shape; rs = np.random.RandomState(3); gy = np.mgrid[0:h, 0:w_][0]; ys, xs = np.nonzero((al > 0.5) & (gy < h * 0.80)); kp = rs.rand(len(xs)) < np.clip(0.2 + 0.95 * G[ys, xs], 0, 1); xs, ys = xs[kp], ys[kp]; i = rs.randint(0, len(xs), 70000)
+        px = (xs[i] + rs.rand(70000) - w_ / 2) * 2 + rs.normal(0, 2.4, 70000); py = (ys[i] + rs.rand(70000) - h * 0.435) * 2 + rs.normal(0, 2.4, 70000); r1, r2 = rs.rand(70000), rs.rand(70000); f = np.clip((px / 470 + 1) / 2 + 0.16 * (r1 - 0.5) + 0.05 * np.sin(py * 0.02), 0, 1); pal = np.stack([np.interp(f, [0, 0.30, 0.46, 0.68, 0.82, 1], [a, a, b, b, c, c]) for a, b, c in zip(s.QGN, s.QPK, s.QGD)], 1); b = (0.10 + 1.2 * L[ys[i], xs[i]] / 1.7) * (0.55 + 0.8 * r2) * 1.25
+        n1 = s._qnoise(960, 540, 170, 91, 5, 2.4); hill = 925 - 40 * np.exp(-((X - bx) / 620) ** 2); s._im += (np.exp(-((X - bx) / 760) ** 2 - ((Y - 420) / 520) ** 2) * (0.35 + 0.8 * n1) * (Y < hill))[..., None] * np.array([0.05, 0.13, 0.22], 'float32') + (np.exp(-np.clip(Y - hill, 0, None) / 70) * (Y >= hill) * np.exp(-((X - bx) / 620) ** 2) * (0.4 + 0.8 * s._qnoise(960, 540, 26, 92, 4, 5.0)))[..., None] * (np.array([0.06, 0.20, 0.18], 'float32') + s.QGD * 0.10)
+        s._im *= (np.clip(X / 420, 0, 1) ** 1.5 * np.clip(Y / 260, 0, 1) ** 1.5)[..., None]
+        tr = s._qtree(41, 660, bx + 85, 915, 700, 1.0, 7); s._qsoft(tr['X'], tr['Y'], (np.array([0.50, 0.62, 0.72], 'float32')[None] + s.QWM[None] * 0.2) * tr['sh'][:, None], np.where(tr['S'] < 0.9, 0.3, 0.8), 0.62, 1.6); s._qsoft(bx + px, by + py, pal * b[:, None], 0.75 * np.clip(0.3 + G[ys[i], xs[i]], 0, 1), 1.1, 1.3); on = r2 > 0.66; s._qp(bx + px[on], by + py[on], pal[on] * 0.65 + 0.35, b[on] * 2.2, 1.3); s._qglow(bx, by, s.QPK * 0.5 + s.QGD * 0.5, 0.05, 340)
+        body = s._qbody(s._qjoints('stand', 0.4, wear=1, hair=1), 132); s._qstand(body, 618, 936, s.QWM, lx=0.7, ly=0.5, amb=0.22, dif=0.95, rim=0.9, rcol=s.QGD); s._qp(bx + rs.normal(-60, 330, 60), rs.uniform(600, 900, 60), s.QPK * 0.7 + s.QGD * 0.3, 60, 3.0); s._qbase([bx], [by], s.QWM, 0.0, 1.0); s.lab = []; return s._qend(cfg, True)
+    def k_latebloom(s, cfg, u, tau, t):
+        """Twenty trees, one for each person in twenty. The year turns and their leaves go, all but one. Nine blossom; a gust of luck takes the blossom from most; then every tree opens one late bough of gold, and the light finds the one that never lost its leaves."""
+        if cfg.get('thumb'): return s._qthumb(cfg, t)
+        Q = s._q0(cfg, u, tau); th = cfg.get('thumb', 0); w = lambda k_, d_=0.8, l_=0.0: s._qw(k_, tau, d_, l_); T = s._qT
+        if 'lb' not in Q:
+            rs = np.random.RandomState(30); L = []
+            back = [(90 + 174 * k, 672 - 20 * math.sin(math.pi * k / 10), [226, 250, 236, 258, 240, 262, 238, 256, 232, 250, 228][k]) for k in range(11)]
+            front = [(112 + 212 * k, 806 + 8 * (k % 2), [272, 292, 278, 300, 288, 300, 276, 292, 270][k]) for k in range(9)]
+            for j, (x, y, h) in enumerate(back + front): L.append(s._qtree(100 + 7 * j, h, x, y, 158 if j < 11 else 196, 0.95, 6 if j < 11 else 7))
+            Q['lbf'] = [(x, y, h) for x, y, h in back + front]; bl = [1, 3, 6, 8, 11, 12, 14, 16, 18]; keep = [14, 16]; ev = 15; F = []; W_ = []
+            for j, d in enumerate(L):
+                x0_ = Q['lbf'][j][0]; near = j >= 11; m = 1300 if not near else 3300; i = rs.randint(0, len(d['tx']), m); sg = 5.2 if near else 3.4; q = rs.rand(m); bs = np.unique(d['tb']); lb = (d['tx'] > x0_ - 12) if j == 13 else d['tb'] == bs[np.argmax([d['tx'][d['tb'] == b].max() if j % 2 else -d['tx'][d['tb'] == b].min() for b in bs])]
+                F.append(np.stack([d['tx'][i] + rs.normal(0, sg, m), d['ty'][i] + rs.normal(0, sg, m), np.full(m, j), q, lb[i], rs.rand(m), rs.rand(m), np.full(m, near)], 1)); W_.append(np.stack([d['X'], d['Y'], d['sh'], np.full(len(d['X']), j), d['h'], d['S'], np.full(len(d['X']), near)], 1))
+            F = np.concatenate(F).astype('float32'); W_ = np.concatenate(W_).astype('float32'); F = F[rs.permutation(len(F))]; Q['lb'] = (F, W_[rs.permutation(len(W_))], bl, keep, ev)
+        F, W_, bl, keep, ev = Q['lb']; X, Y = Q['X'], Q['Y']; feet = Q['lbf']
+        fall = float(np.clip((tau - T['after'] + 0.3) / 2.2, 0, 1)); half = T['half']; luck = T['luck']; late = w('late', 1.6, -0.5); rare = w('rare', 1.6, -0.2); three = w('three', 0.8, -0.1)
+        sway = lambda x, h, k: (np.sin(0.9 * t + x * 0.011) * 1.6 + np.sin(2.1 * t + x * 0.03) * 0.7) * h * k; g_ = float(np.exp(-((tau - luck - 0.4) / 0.9) ** 2)); gust = 9 * g_
+        # sky, hill and mist
+        n1 = s._qnoise(960, 540, 150, 3, 5, 2.2); hill = 676 - 22 * np.exp(-((X - 960) / 620) ** 2) + 6 * np.sin(X * 0.006 + 1); sky = np.exp(-((hill - Y) / 170).clip(0) ** 1.1) * np.clip((hill - Y) / 4 + 1, 0, 1); dusk = 1 - 0.35 * fall
+        s._im += (sky * (0.35 + 0.9 * n1))[:, :, None] * (np.array([0.05, 0.15, 0.24], 'float32') * dusk + np.array([0.20, 0.10, 0.09], 'float32') * (0.25 + 0.5 * three))
+        gr = s._qnoise(960, 540, 26, 5, 4, 5.0); fl = np.clip((Y - hill) / 6, 0, 1) * np.exp(-((Y - hill) / 120).clip(0)); s._im += (fl * (0.25 + 0.9 * gr))[:, :, None] * np.array([0.05, 0.17, 0.17], 'float32')
+        if not th: s._im *= np.clip((Y - 262) / 70, 0, 1)[:, :, None]
+        # what each tree carries now
+        j = F[:, 2].astype(int); near = F[:, 7]; r1, r2 = F[:, 5], F[:, 6]; x, y, _, _ = F[:, 0].copy(), F[:, 1].copy(), 0, 0; H0 = np.array([f[2] for f in feet], 'float32')[j]; hh = np.clip((np.array([f[1] for f in feet], 'float32')[j] - y) / H0, 0, 1); x += sway(x, hh, 1.0) + gust * hh * (0.6 + near * 0.6)
+        isb = np.isin(j, bl); kp = np.isin(j, keep); e = j == ev; col = np.zeros((len(F), 3), 'float32'); br = np.zeros(len(F), 'float32'); lit = 0.45 + 0.75 * r2; crown = 0.55 + 0.75 * hh
+        td = T['after'] - 0.3 + 1.5 * x / 1920 + 1.4 * F[:, 3]; dt = np.clip(tau - td, 0, None) * ~e; turn = np.clip(dt / 0.7, 0, 1) if not th else 1.0 * ~e; sum_ = np.where(e, 1.0, np.clip(1 - (dt - 0.5) / 1.5, 0, 1)); fx = np.where(dt > 0.5, (dt - 0.5), 0)       # the leaves turn, let go and drift down
+        if th: sum_ = e * 1.0
+        c1 = s.QGN[None] * (1 - turn)[:, None] + np.array([0.95, 0.52, 0.26], 'float32')[None] * np.asarray(turn)[:, None]; b1 = sum_ * lit * crown * np.where(e, 1.0 + 1.0 * rare, 0.95)
+        xl, yl = x + fx * (34 + 40 * r1) + 9 * np.sin(3 * fx + 6 * r2) * (fx > 0), y + 60 * fx + 26 * fx ** 2 * 0.6
+        order = {b: i for i, b in enumerate([12, 3, 16, 8, 1, 14, 6, 18, 11])}; tb = np.array([half - 0.45 + 0.19 * order.get(q, 0) for q in range(20)], 'float32')[j]; op = np.where(isb, np.clip((tau - tb - 0.7 * r1) / 0.6, 0, 1), 0.0) if not th else isb * 1.0
+        blow = np.where(isb & (~kp | (F[:, 3] < 0.12)) & (F[:, 3] < 0.93), 1.0, 0.0); tg = luck - 0.85 + 0.6 * x / 1920 + 0.8 * r2; dg = np.clip(tau - tg, 0, None) * blow * (not th); xb = x + 190 * dg + 90 * dg ** 2 + 16 * np.sin(5 * dg + 7 * r1) * (dg > 0); yb = y - 26 * dg * np.sin(2.2 * dg + 6 * r1) + 42 * dg ** 2 * r2; b2 = op * np.clip(1 - dg / 1.9, 0, 1) * lit * crown * 1.55 * (1 + 0.5 * three * kp)
+        gb = (F[:, 4] > 0.5) & ~e; og = late * np.clip((late * 1.6 - r1 * 0.6), 0, 1) * gb * (F[:, 3] < 0.92); b3 = og * lit * 1.9 * (0.9 + 0.1 * np.sin(2 * t + 7 * r1)) * (1 - 0.15 * rare * (1 - three)); b2 = b2 * (1 - np.clip(og * 1.5, 0, 1))
+        sz = np.where(near > 0.5, 1.9, 1.35); amp = sz ** 2 * 1.35; dimk = np.where(near > 0.5, 1.0, 0.72); pick = np.argmax(np.stack([b1, b2, b3]), 0)
+        if th: b3 = b3 * 0 + gb * (F[:, 3] < 0.6) * lit * 1.2
+        # shaded as round crowns: light from the upper left, dusk below
+        cx = np.array([f[0] for f in feet], 'float32')[j]; cw = np.where(near > 0.5, 98, 79); vol = np.clip(0.62 - 0.34 * (F[:, 0] - cx) / cw + 0.75 * (hh - 0.62) / 0.38, 0.16, 1.35) * (0.55 + 0.9 * r2)
+        pk = s.QPK[None] * (0.75 + 0.25 * r1[:, None]) + 0.22 * (r1[:, None] > 0.6); parts = [(xl, yl, c1, b1 / lit / crown), (x, y, np.repeat(s.QGD[None], len(F), 0), b3 / lit), (xb, yb, pk, b2 / lit / crown)]
+        for nr in (0, 1):
+            m = near == nr; mw = W_[:, 6] == nr; jw = W_[:, 3].astype(int); hot = np.zeros(20, 'float32'); hot[ev] = 0.9 * rare; hot[keep] = 0.4 * three; xw = W_[:, 0] + sway(W_[:, 0], W_[:, 4], 1.0) + gust * W_[:, 4] * (0.6 + W_[:, 6] * 0.6)
+            cw_ = (np.array([0.42, 0.62, 0.78], 'float32')[None] * (1 + hot[jw])[:, None] + s.QWM[None] * (0.10 + 0.5 * hot[jw])[:, None]) * (W_[:, 2] * (0.85 if nr else 0.42))[:, None]
+            s._qsoft(xw[mw], W_[mw, 1], cw_[mw], np.where(W_[mw, 5] < 0.9, 0.34, 0.8), 0.62, 1.6)
+            for X_, Y_, C_, B_ in parts:
+                on = m & (B_ > 0.02)
+                if on.any(): s._qsoft(X_[on], Y_[on], C_[on] * (np.minimum(vol[on], 1.15) * (0.62 if nr else 0.36) * np.clip(B_[on], 0.5, 1.7))[:, None], np.clip(B_[on], 0, 1) * (1.5 if nr else 1.15), 1.25 if nr else 1.0, 1.5)
+        for X_, Y_, C_, B_ in parts: on = (F[:, 6] > 0.72) & (B_ > 0.02); s._qp(X_[on], Y_[on], C_[on] * 0.7 + 0.3, B_[on] * np.minimum(vol[on], 1.1) * np.where(near[on] > 0.5, 1.25, 0.55), np.where(near[on] > 0.5, 1.1, 0.9))
+        nb = min(s.N, len(W_)); s._qbase(xw[:nb], W_[:nb, 1], cw_[:nb], np.where(W_[:nb, 4] < 0.45, 0.5, 0.16), W_[:nb, 5])
+        # light that falls on the grass
+        for k, (fx_, fy_, fh) in enumerate(feet):
+            nr = k >= 11; c_, b_ = None, 0
+            if k in bl: o = float(np.clip((tau - half - 0.19 * order[k]) / 0.9, 0, 1)) * (1 if k in keep else 1 - 0.85 * float(np.clip((tau - luck) / 1.4, 0, 1))); c_, b_ = s.QPK, 0.16 * (o if not th else 1)
+            if k == ev: c_, b_ = s.QGN, 0.10 + 0.16 * rare
+            if b_ > 0.004: q = np.exp(-((X - fx_) / (fh * 0.42)) ** 2 - ((Y - fy_ - 6) / (26 if nr else 13)) ** 2); s._im += (q * b_ * (0.5 + gr))[:, :, None] * c_; s._qglow(fx_, fy_ - fh * 0.62, c_, b_ * 0.5, fh * 0.30)
+        if not th:
+            s._qlab(960, 818, 'ONE TREE = ONE PERSON IN TWENTY', s.QIC, w('yale', 0.8) * (1 - w('late', 0.8, -0.8)))
+            for i_, (k, nm, c_) in enumerate(((13, '1', s.QGD), (14, '2', s.QPK * 0.7 + 0.3), (ev, '3', s.QGN))): a_ = w('three', 0.32, -0.30 + 0.24 * i_); s._qlab(feet[k][0], feet[k][1] - feet[k][2] - 92 + 14 * (1 - a_), nm, c_, a_, 54); s._qglow(feet[k][0], feet[k][1] - feet[k][2] * 0.66, c_, 0.10 * a_, 84)
+        return s._qend(cfg, th)
+    # ---- people: rounded bodies lit like small sculptures, never outlines
+    def _qjoints(s, pose, ph=0.0, k=1.0, wear=0, hair=0):
+        """Joints of a body one unit tall (x forward or right, y up, feet at 0) as a list of rounded limbs: x0, y0, r0, x1, y1, r1."""
+        sn, cs = math.sin, math.cos; L = []
+        def limb(hx, hy, a, b, l1, l2, r0, r1, r2, z=1.0):                    # a = angle of the upper part from straight down, b = bend of the lower part
+            kx, ky = hx + l1 * sn(a), hy - l1 * cs(a); ex, ey = kx + l2 * sn(a + b), ky - l2 * cs(a + b); L.append((hx, hy, r0, kx, ky, r1, z)); L.append((kx, ky, r1, ex, ey, r2, z)); return ex, ey
+        if pose == 'walk':
+            A = 0.46 * k; bob = 0.012 * cs(2 * ph); hy = 0.515 + bob; ln = 0.05 * k
+            for q, z in ((ph + math.pi, 0.72), (ph, 1.0)):
+                a = A * sn(q); bend = -(0.10 + 0.85 * k * max(0.0, cs(q)) ** 1.5 * 0.75); ex, ey = limb(0, hy, a + 0.05, bend, 0.245, 0.235, 0.058, 0.040, 0.026, z); L.append((ex, ey + 0.004, 0.022, ex + 0.052, ey - 0.006 + 0.03 * max(0, a), 0.016, z))
+            sx, sy = ln, 0.79 + bob; L.append((sx * 0.7, sy - 0.10, 0.080, 0.0 - 0.012 * wear, (0.36 if wear == 0 else 0.20) + bob, 0.094 + 0.034 * wear, 0.95, (0.39 if wear == 0 else 0.25) + bob)) if wear < 2 else None; limb(sx, sy, -A * 0.85 * sn(ph + math.pi), 0.42, 0.155, 0.145, 0.034, 0.027, 0.020, 0.7); L.append((0, hy + 0.01, 0.074, sx * 0.8, sy - 0.05, 0.082, 1.0)); L.append((sx * 0.8, sy - 0.04, 0.076, sx, sy, 0.052, 1.0)); L.append((sx, sy + 0.02, 0.030, sx + 0.012, sy + 0.08, 0.028, 1.0)); L.append((sx + 0.018, 0.925 + bob, 0.050, sx + 0.024, 0.948 + bob, 0.052, 1.0)); L.append([(sx, 0.955 + bob, 0.050, sx + 0.004, 0.96 + bob, 0.050, 1.0), (sx - 0.030, 0.965 + bob, 0.034, sx - 0.046, 0.972 + bob, 0.030, 1.0), (sx - 0.006, 0.95 + bob, 0.054, sx - 0.014, 0.885 + bob, 0.034, 1.0)][hair]); limb(sx, sy, -A * 0.85 * sn(ph), 0.42, 0.155, 0.145, 0.036, 0.028, 0.021, 1.15)
+        else:
+            sw = 0.006 * sn(ph); hw, sh = 0.040, 0.090; P = dict(stand=((0.17, -0.10), (-0.17, 0.10)), hold=((0.62, 0.10), (-0.62, -0.10)), up=((2.65, 0.25), (-2.65, -0.25)), wave=((0.12, 0.08), (-2.35, -0.55)), left=((0.12, 0.08), (-1.05, -0.10)), right=((1.05, 0.10), (-0.12, -0.08)), reach=((1.75 + 0.9 * sn(ph), 0.15), (-1.75 - 0.9 * sn(ph), -0.15)))[pose]
+            for sg in (-1, 1): L.append((sg * hw, 0.50, 0.052, sg * (hw + 0.002), 0.27, 0.037, 1.0)); L.append((sg * (hw + 0.004), 0.27, 0.038, sg * (hw + 0.006), 0.04, 0.025, 1.0)); L.append((sg * (hw + 0.006), 0.026, 0.024, sg * (hw + 0.022), 0.016, 0.018, 1.0))
+            L.append((sw * 0.5, 0.60, 0.078, sw, 0.71, 0.086, 1.0)); L.append((sw * 0.5, 0.62, 0.080, 0, (0.30, 0.02, 0.52)[wear], (0.102, 0.150, 0.080)[wear], 1.0, (0.36, 0.16, 0)[wear])); L.append((sw, 0.805, 0.040, sw - sh * 0.86, 0.752, 0.037, 1.0)); L.append((sw, 0.805, 0.040, sw + sh * 0.86, 0.752, 0.037, 1.0)); L.append((sw, 0.80, 0.030, sw, 0.87, 0.026, 1.0)); L.append((sw, 0.920, 0.047, sw, 0.945, 0.053, 1.0)); L.append([(sw, 0.955, 0.050, sw + 0.004, 0.96, 0.050, 1.0), (sw + 0.012, 1.018, 0.026, sw + 0.018, 1.022, 0.026, 1.0), (sw - 0.022, 0.945, 0.048, sw - 0.030, 0.88, 0.030, 0.9)][hair]); L.append((sw + 0.022, 0.945, 0.048, sw + 0.030, 0.88, 0.030, 0.9)) if hair == 2 else None
+            for (a, b), sg in zip(P, (1, -1)): limb(sw + sg * sh * 0.96, 0.752, a, b, 0.16, 0.15, 0.033, 0.027, 0.020, 1.1)
+        return [q for q in L if q]
+    def _qbody(s, limbs, H, key=None, wide=0.75, up=1.12):
+        """A body H half-size pixels tall as (how solid, how it faces) on a small sheet; its feet stand at the middle of the bottom edge, 0.08 H up."""
+        if key is not None and ('b', key, H) in s._Q: return s._Q[('b', key, H)]
+        h, w = int(H * (up + 0.08)) + 4, int(H * wide * 2) + 4; yy, xx = np.mgrid[0:h, 0:w].astype('float32'); xx = (xx - w / 2 + 0.5) / H; yy = (h - H * 0.08 - yy - 0.5) / H; Z = np.zeros((h, w), 'float32'); Dm = np.zeros((h, w), 'float32')
+        for x0, y0, r0, x1, y1, r1, z, *cut in limbs:
+            dx, dy = x1 - x0, y1 - y0; q = np.clip(((xx - x0) * dx + (yy - y0) * dy) / (dx * dx + dy * dy + 1e-9), 0, 1); r = r0 + (r1 - r0) * q; d = np.hypot(xx - x0 - dx * q, yy - y0 - dy * q); d = np.where(yy < cut[0], 9.0, d) if cut else d; Dm += np.exp(np.clip((r - d) / 0.0075, -30, 14)); Z += np.where(d < r, np.maximum(np.sqrt(np.maximum(r * r - d * d, 0)) + (z - 1) * 0.10 + 0.02, 0) ** 5, 0)      # limbs melt into one another, so it reads as one clothed body
+        Dm = -0.0075 * np.log(Dm + 1e-12); Z = Z ** 0.2; al = np.clip(0.5 - Dm * H, 0, 1); cloth = np.clip((0.66 - yy) / 0.25, 0, 1) * np.clip((yy - 0.10) / 0.05, 0, 1) * np.clip(Z / 0.05, 0, 1); Z = Z + (0.0034 * np.sin(xx * 92 + 7 * yy + 2.2 * np.sin(9 * yy)) * cloth if H > 70 else 0); Zs = cv2.GaussianBlur(np.maximum(Z, -0.02), (0, 0), max(0.7, H * 0.013)); gy, gx = np.gradient(Zs * H); q = np.sqrt(gx * gx + gy * gy + 0.35); N = np.stack([-gx / q, gy / q, 0.592 / q], -1).astype('float32'); out = (al.astype('float32'), N)
+        if key is not None: s._Q[('b', key, H)] = out
+        return out
+    def _qstand(s, body, X, Y, col, lx=-0.6, ly=0.5, lz=0.6, amb=0.16, dif=0.9, rim=0.5, rcol=None, a=1.0, flip=False, sil=None):
+        """Put a body on the sheet with its feet at X, Y (pixels), hiding what is behind it."""
+        al, N = body; h, w = al.shape; H = h / 1.2; x0, y0 = int(round(X / 2 - w / 2)), int(round(Y / 2 - h + (h - 4) / 1.2 * 0.08))
+        if flip: al = al[:, ::-1]; N = N[:, ::-1] * np.array([-1, 1, 1], 'float32')
+        a0, a1, b0, b1 = max(0, y0), min(540, y0 + h), max(0, x0), min(960, x0 + w)
+        if a1 <= a0 or b1 <= b0: return
+        sl = (slice(a0 - y0, a1 - y0), slice(b0 - x0, b1 - x0)); al = al[sl] * a; N = N[sl]; q = math.sqrt(lx * lx + ly * ly + lz * lz); d = np.clip((N[..., 0] * lx + N[..., 1] * ly + N[..., 2] * lz) / q, 0, 1); r_ = np.clip(1 - N[..., 2], 0, 1) ** 2 * np.clip(0.4 + N[..., 1] * 0.8 + N[..., 0] * lx * 0.6, 0, 1.4)
+        rgb = np.asarray(col, 'float32') * (amb + dif * d)[..., None] + np.asarray(col if rcol is None else rcol, 'float32') * (rim * r_)[..., None]; s._im[a0:a1, b0:b1] = s._im[a0:a1, b0:b1] * (1 - al[..., None]) + rgb * al[..., None]
+    def _qtext(s, txt, size, step=1.0):
+        """Words made of fine grains, sharp at full size; places counted from the middle of the word."""
+        key = ('t', txt, size, step)
+        if key not in s._Q:
+            f = s.serif(size); w = int(f.getlength(txt)) + 12; im = Image.new('L', (w, int(size * 1.6)), 0); ImageDraw.Draw(im).text((6, 4), txt, font=f, fill=255); a = np.asarray(im, 'float32') / 255; ys, xs = np.nonzero(a > 0.12); s._Q[key] = (xs - w / 2.0, ys - size * 0.75, a[ys, xs])
+        return s._Q[key]
+    def _qhead(s, cx, cy, R_, ex_, lx, a, turn=0.0):
+        """A sculpted head, R_ pixels from middle to crown. ex_ = smile, mouth open, brow slant, brow lift."""
+        sm, op, bs, bl = ex_; m = int(R_ * 1.5); yy, xx = np.mgrid[-m:m + 1, -m:m + 1].astype('float32'); X0 = xx / R_; y = -yy / R_; G = lambda x0, y0, sx, sy: np.exp(-((x - x0) / sx) ** 2 - ((y - y0) / sy) ** 2)
+        wd = 0.72 * np.where(y > 0, 1.0, 1 - 0.34 * np.clip(-y, 0, 1.05) ** 1.7); r2 = (X0 / wd) ** 2 + (y / 1.0) ** 2; ins = np.clip((1 - np.sqrt(r2)) * R_ * 0.72 + 0.5, 0, 1); z = 0.78 * np.sqrt(np.clip(1 - r2, 0, 1)); x = X0 - (turn + 0.10) * z * 0.9; ax_ = np.abs(x)
+        z = z - 0.150 * (G(0.27, 0.13, 0.155, 0.105) + G(-0.27, 0.13, 0.155, 0.105)) + 0.085 * (G(0.27, 0.105, 0.105, 0.062) + G(-0.27, 0.105, 0.105, 0.062)) + 0.075 * np.exp(-((y - (0.29 + 0.07 * bl + bs * 0.16 * (ax_ - 0.27))) / 0.050) ** 2) * np.exp(-((ax_ - 0.27) / 0.20) ** 4)
+        nl = np.clip((0.26 - y) / 0.44, 0, 1); z = z + (0.045 + 0.155 * nl ** 1.3) * np.exp(-(x / (0.050 + 0.045 * nl)) ** 2) * np.clip((y + 0.24) / 0.07, 0, 1) * np.clip((0.40 - y) / 0.2, 0, 1) + 0.05 * (G(0.085, -0.16, 0.05, 0.05) + G(-0.085, -0.16, 0.05, 0.05))
+        my = -0.47 + sm * (0.62 * x ** 2 - 0.035); hw = 0.235 + 0.05 * max(0, sm) - 0.075 * op; mk = np.exp(-(x / hw) ** 4); gp = 0.115 * op; z = z + 0.060 * mk * (np.exp(-((y - my - 0.050 - gp) / 0.040) ** 2) + 1.15 * np.exp(-((y - my + 0.055 + gp) / 0.045) ** 2)) - (0.040 + 0.16 * op) * mk * np.exp(-((y - my) / (0.020 + gp * 0.9)) ** 2) + 0.075 * max(0, sm) * (G(0.37, -0.20, 0.13, 0.12) + G(-0.37, -0.20, 0.13, 0.12)) + 0.05 * G(0, -0.80, 0.16, 0.12)
+        gy, gx = np.gradient(cv2.GaussianBlur(z * R_, (0, 0), max(0.7, R_ * 0.012))); q = np.sqrt(gx * gx + gy * gy + 1); N = np.stack([-gx / q, gy / q, 1 / q], -1); L = np.array([np.clip(lx, -0.85, 0.85), 0.45, 0.62], 'float32'); L /= np.linalg.norm(L); d = np.clip(N @ L, 0, 1); L2 = np.array([-0.62 if lx > 0 else 0.62, 0.55, 0.25], 'float32'); d2 = np.clip(N @ (L2 / np.linalg.norm(L2)), 0, 1) ** 2; rim = np.clip(1 - N[..., 2], 0, 1) ** 2
+        lid = np.exp(-((y - (0.095 - 0.35 * (ax_ - 0.27) ** 2 - 0.02 * op)) / (0.013 + 0.026 * op)) ** 2) * np.exp(-((ax_ - 0.27) / 0.115) ** 4); hole = mk * np.exp(-((y - my) / (0.014 + gp * 0.8)) ** 4) * (0.6 + 0.4 * op)
+        rgb = s.QWM * (0.05 + 0.80 * d ** 1.25)[..., None] + s.QIC * (0.34 * d2 + 0.30 * rim)[..., None]; rgb = rgb * (1 - 0.78 * np.clip(lid + hole, 0, 1))[..., None]; al = ins * a * np.clip((y + 1.02) / 0.10, 0, 1)
+        nk = np.clip((0.33 + 0.5 * np.clip(-y - 1.02, 0, 1) ** 1.5 - np.abs(X0)) * R_ * 0.5, 0, 1) * (y < -0.70) * np.clip((y + 1.28) / 0.22, 0, 1) * a; nc = np.clip(0.30 + 0.5 * X0 * np.sign(lx) / 0.33 * 0.5, 0.06, 1); rgb = rgb * al[..., None] + (s.QWM * 0.42 * nc[..., None]) * (nk * (1 - al))[..., None]; al = al + nk * (1 - al)
+        hs = cv2.resize(al.astype('float32'), None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA); s._qput(np.zeros(hs.shape + (3,), 'float32'), hs, cx, cy); on = al > 0.02; s._qp(cx + xx[on], cy + yy[on], rgb[on], 1.0, 0.72)
+    def k_lifepeaks(s, cfg, u, tau, t):
+        """A mountain range whose sideways place is age, from ten to eighty. A low sun travels along behind it and lights each summit in its turn: speed, digits, the long plateau of faces, and words, last. Then the people who were tested: a different one at every age."""
+        Q = s._q0(cfg, u, tau); w = lambda k_, d_=0.8, l_=0.0: s._qw(k_, tau, d_, l_); T = s._qT; ax = lambda a: 95 + (a - 10) * 24.0; X, Y = Q['X'], Q['Y']
+        if 'hm' not in Q:
+            nx, nz = 3000, 900; wx = np.linspace(-1500, 3400, nx, dtype='float32')[None, :]; zz = np.linspace(0.62, 3.2, nz, dtype='float32')[:, None]; dz = (zz - 1) * 1150; n1 = s._qnoise(nx, nz, 325, 11, 5, 0.6); n3 = s._qnoise(nx, nz, 225, 13, 5, 0.7); rg2 = 1 - np.abs(2 * n3 - 1); rg = np.zeros((nz, nx), 'float32'); w_ = 1.0
+            for o, cell in enumerate((74, 40, 21, 11, 6)): a_ = 1 - np.abs(2 * s._qnoise(nx, nz, cell, 40 + o, 1, 0.75) - 1); a_ = a_ ** 2 * w_; rg += a_ * 0.54 ** o; w_ = np.clip(a_ * 1.6, 0.25, 1)
+            rg = np.clip(rg / 1.55, 0, 1.15); n2 = s._qnoise(nx, nz, 60, 12, 5, 0.7)
+            wob = 34 * (n1 - 0.5); h = 9 * n1 + 10 * n2; env = np.zeros((nz, nx), 'float32')
+            for a, r, A, sharp in ((18.6, 200, 1.0, 1.12), (22.6, 165, 0.90, 1.1), (65, 270, 1.0, 1.1)): d = np.hypot((wx - ax(a) + wob * np.clip(np.abs(wx - ax(a)) / 60, 0, 1)) * (1.0 if a < 30 else 0.95), dz * 0.9 + wob * 0.3); e = np.clip(1 - d / r, 0, 1) ** sharp * A; env = np.maximum(env, e)
+            d = np.hypot(np.maximum(0, np.abs(wx - ax(50)) - 10 * 24.0 + 26), np.maximum(0, np.abs(dz) - 30)); env = np.maximum(env, 0.93 * np.clip(1.10 - d / 165, 0, 1) ** 1.25)
+            top = np.clip((env - 0.86) / 0.08, 0, 1); far = np.clip((zz - 1.45) / 0.5, 0, 1); h = h + env * 246 * (1 - 0.40 * (1 - rg) * (1 - np.clip(env, 0, 1) ** 2.2) * (1 - 0.95 * np.clip((env - 0.80) / 0.1, 0, 1)) * np.clip(env * 4, 0, 1)) + 26 * (rg - 0.45) * np.clip(env * 2.5, 0, 1) * (1 - top) + far * (92 * rg2 ** 1.6 * (0.5 + n1) * (0.72 + 0.4 * rg) + 24); gx = np.gradient(h, axis=1) / (4900.0 / nx); gz = np.gradient(h, axis=0) / (2.58 * 1150 / nz); q = np.sqrt(gx ** 2 + gz ** 2 + 1); Q['hm'] = (np.dstack([h, -gx / q, 1 / q]).astype('float32'), np.dstack([-gz / q, env, n2]).astype('float32'))
+            iz = 1 / np.linspace(1 / 0.70, 1 / 3.1, 320); Q['iz'] = np.sort(np.concatenate([iz, np.linspace(0.83, 1.06, 260)])).astype('float32')
+        sun = ax(float(np.interp(tau, [0, 4, T['speed'] + 0.8, T['digits'] + 0.6, T['faces'] + 1.0, T['forty'], T['sixty'] + 0.4, T['words'] + 1.2, 40], [8, 11, 18.6, 22.6, 38, 41, 59, 65, 67]))); cam = 26 * math.sin(0.10 * t) + 0.03 * (sun - 960)
+        z = Q['iz'][:, None]; mx = 960 + cam + (np.arange(960, dtype='float32')[None, :] * 2 + 1 - 960) * z - cam * (1 if True else 0) * z ** 0; mx = np.broadcast_to(960 + (np.arange(960, dtype='float32')[None, :] * 2 + 1 - 960) * z + cam * (z - 1), (len(z), 960)).astype('float32'); mu = (mx + 1500) / 4900 * 2999; mv = np.broadcast_to((z - 0.62) / 2.58 * 899, mu.shape).astype('float32')
+        A, B = cv2.remap(Q['hm'][0], mu, mv, cv2.INTER_LINEAR), cv2.remap(Q['hm'][1], mu, mv, cv2.INTER_LINEAR); h, Nx, Ny, Nz, env, tex = A[..., 0], A[..., 1], A[..., 2], B[..., 0], B[..., 1], B[..., 2]
+        rise = 0.35 + 0.65 * ease(tau / 2.5) if tau < 2.5 else 1.0; ys = 640 + (170 - h * rise) / z; yc = np.minimum.accumulate(ys, 0)
+        lx, ly, lz = sun - mx, 210.0, -170.0 + 0 * mx; q = np.sqrt(lx * lx + ly * ly + lz * lz); dif = np.clip((Nx * lx + Ny * ly + Nz * lz) / q, 0, 1); fall = np.exp(-np.abs(sun - mx) / 430); fog = np.exp(-np.clip(z - 1.15, 0, None) * 1.25); snow = np.clip((env - 0.40 + 0.7 * (tex - 0.5)) * 3.4, 0, 1) * np.clip((Ny - 0.34) * 5, 0.15, 1)
+        warm = np.zeros_like(mx)
+        for a0, a1, key, wd in ((18.6, 18.6, 'speed', 95), (22.6, 22.6, 'digits', 85), (40, 60, 'faces', 95), (65, 65, 'words', 150)): dd = np.maximum(0, np.abs(mx - ax((a0 + a1) / 2)) - (ax(a1) - ax(a0)) / 2); warm = np.maximum(warm, w(key, 1.2, 0.2) * np.exp(-(dd / wd) ** 2) * np.clip((env - 0.18) / 0.5, 0, 1) * (np.abs(z - 1) < 0.3))
+        warm = warm * (1 - 0.35 * w('caution', 1.2)); base = np.array([0.055, 0.15, 0.20], 'float32')[None, None] * (0.45 + 0.75 * tex)[..., None] * (1 - snow[..., None] * 0.2) + np.array([0.17, 0.27, 0.36], 'float32')[None, None] * (snow * (0.35 + 0.65 * np.clip(Nx * -0.45 + Ny * 0.75, 0, 1)))[..., None]
+        col = base * (0.30 + 1.25 * dif * (0.25 + 0.75 * fall))[..., None] + s.QGD[None, None] * (dif * fall * (0.12 + 0.24 * snow))[..., None] + (s.QGD * 0.75 + s.CORAL * 0.25)[None, None] * (warm * (0.10 + 0.62 * dif) * (0.35 + 0.55 * snow + 0.4 * tex))[..., None]; col = col * fog[..., None] + np.array([0.04, 0.10, 0.16], 'float32') * (1 - fog)[..., None] * 0.8
+        # sky, with the low sun's light coming up behind the range
+        n1 = s._qnoise(960, 540, 170, 31, 5, 2.6); gl = np.exp(-((X - sun) / 330) ** 2 - ((Y - 640) / 120) ** 2); s._im += (np.exp(-np.clip(690 - Y, 0, None) / 120) * (0.4 + 0.8 * n1))[..., None] * np.array([0.05, 0.12, 0.19], 'float32') + (gl * (0.30 + 0.35 * n1))[..., None] * (s.QGD * 0.7 + s.CORAL * 0.3)
+        nr = len(z); r_ = np.clip(np.floor((yc) / 2), 0, 540).astype(int); hist = np.bincount((r_ * 960 + np.arange(960)[None, :]).ravel(), minlength=541 * 960).reshape(541, 960)[:540]; idx = nr - np.cumsum(hist, 0); idx = np.clip(idx, 0, nr); hit = idx < nr; idx = np.minimum(idx, nr - 1); land = col[idx, np.arange(960)[None, :]]; m = cv2.GaussianBlur(hit.astype('float32'), (0, 0), 0.6)[..., None]; s._im = s._im * (1 - m) + land * m * (1 - 0.5 * w('caution', 1.4))
+        # the skyline as a fine bright edge, and stars that the base grains keep
+        sky = np.array([0], 'float32'); edge = yc[-1]; k = np.arange(s.N); q = s.rnd; ex = q[:, 0] * 1920; ey = np.interp(ex, np.arange(960) * 2 + 1, edge); up = q[:, 1] ** 3 * 5; near = np.exp(-np.abs(ex - sun) / 300); s._qbase(ex, ey + up, (s.QIC[None] * (1 - near[:, None]) + s.QWM[None] * near[:, None]), (0.10 + 0.55 * near) * (1 - up / 6), 0.85)
+        se = lambda a: float(np.interp(ax(a), np.arange(960) * 2 + 1, edge)); gone = 1 - w('caution', 1.0, -0.3)
+        # age along the foot
+        s._qlab(960, 836, 'ONLY THE AGES ARE TO SCALE', s.QIC * 0.85, 0.8 * w('mapped', 0.8, 0.3), 20)
+        yA = 797
+        for a in range(10, 81, 10): s._qlab(ax(a), yA + 6, str(a), s.QIC * 0.9, 0.85 * w('mapped', 0.8, -0.4 + 0.06 * (a - 10) / 10)); s._qline([(ax(a), yA - 12), (ax(a), yA + 2)], 24, s.QIC, 0.5 * w('mapped', 0.8, -0.4), 0.9)
+        s._qlab(ax(80) + 82, yA + 6, 'AGE', s.QIC, 0.85 * w('mapped', 0.8))
+        # speed: a streak that is gone almost before it is seen; it passes again and again
+        for t0 in (T['speed'], T['speed'] + 1.0, T['speed'] + 1.9):
+            p = (tau - t0) / 0.55
+            if 0 < p < 1.5: f = np.linspace(0, 1, 500); hx = -60 + 900 * p; xx = hx - 300 * (1 - f); yy = se(18.6) - 26 - 0.10 * (xx - ax(18.6)) - 0.00012 * (xx - ax(18.6)) ** 2; s._qp(xx, yy, s.QWM, f ** 3 * 5 * min(1, 3 * (1.5 - p)), 1.3); s._qglow(hx, yy[-1], s.QWM, 0.8 * min(1, 3 * (1.5 - p)), 16)
+        def flag(a, key, txt, dx=0, dy=0, lag=0.3):
+            a_ = w(key, 0.6, lag); y0 = se(a); s._qglow(ax(a), y0 - 4, s.QWM, 0.9 * a_, 7); s._qglow(ax(a), y0 - 4, s.QGD, 0.20 * a_, 40); s._qlab(ax(a) + dx, y0 - 58 + dy, txt, s.QGD * 0.6 + 0.4, a_)
+        flag(18.6, 'speed', 'SPEED', -76, 26); flag(22.6, 'digits', 'DIGITS', 52, 8)
+        # a string of digits, one after another, held for a moment above their summit
+        ds = '7 3 9 1 4 8 2'.split()
+        for i_, d_ in enumerate(ds): a_ = float(ease((tau - T['string'] - 0.17 * i_) / 0.3)) * (1 - float(ease((tau - T['faces'] + 0.2 - 0.12 * i_) / 0.5))); px, py, pa = s._qtext(d_, 44); s._qp(px + ax(22.6) + 140 + 40 * i_, py + se(22.6) - 62 - 6 * math.sin(1.4 * t + i_ * 0.8), s.QWM, 0.62 * pa * a_, 0.8)
+        # three heads on the plateau, carved out of light, their feelings changing
+        for i_ in range(3):
+            a_ = float(ease((tau - T['faces'] - 0.05 - 0.22 * i_) / 0.6)) * (1 - 0.35 * w('words', 1.0, 1.0)) * gone; fx = ax(43.2 + 6.8 * i_)
+            if a_ < 0.01: continue
+            q = ((tau - T['faces']) * 0.40 + i_ * 1.0) % 4; md = [(1.0, 0.10, 0.25, 0.15), (-0.85, 0.0, -0.55, -0.25), (0.0, 1.0, 0.0, 1.0), (-0.35, 0.0, 0.9, -0.1)]; k0 = int(q); f = float(ease((q - k0 - 0.55) / 0.45)); ex_ = [md[k0][c] * (1 - f) + md[(k0 + 1) % 4][c] * f for c in range(4)]
+            s._qhead(fx, se(43.2 + 6.8 * i_) - 74, 66, ex_, (sun - fx) / 300, a_, 0.10 * math.sin(0.6 * t + i_))
+        s._qlab(ax(50), se(50) - 190, 'FACES', s.QGD * 0.6 + 0.4, w('faces', 0.6, 0.4) * gone)
+        # words, rising from the last summit like birds
+        flag(65, 'words', 'WORDS', 0, 0, 0.5)
+        for i_, (wd, x_, y_, sz) in enumerate((('wry', 1770, 336, 48), ('luminous', 1298, 185, 46), ('gossamer', 1770, 455, 42), ('kindred', 1534, 198, 42), ('ebb', 1332, 312, 40), ('solace', 1737, 214, 46), ('steadfast', 1555, 308, 40), ('serendipity', 1527, 430, 44))):
+            p = float(np.clip((tau - T['words'] - 0.25 - 0.27 * i_) / 1.7, 0, 1)); e_ = 1 - (1 - p) ** 3; a_ = min(1, 2.2 * p) * (1 - w('caution', 1.2, -0.2 + 0.05 * i_)); px, py, pa = s._qtext(wd, sz); x0, y0 = ax(65), se(65) - 10; sc = 0.25 + 0.75 * e_; xn_, yn_ = x0 + (x_ - x0) * e_, y0 + (y_ - y0) * e_; a_ = a_ * float(max(np.clip((478 - yn_ - 0.36 * sz * sc) / 26, 0, 1), np.clip((abs(xn_ - x0) + px.min() * sc - 52) / 26, 0, 1))); s._qp(px * sc + x0 + (x_ - x0) * e_, py * sc + y0 + (y_ - y0) * e_ - 8 * math.sin(0.9 * t + i_) , s.QWM if i_ % 3 else s.QGD, 0.85 * pa * a_ * sc ** 2, 0.8)
+        # the people who were tested: somebody else at every age
+        ppl = w('people', 1.4, -0.5); hue = [s.QGN, s.QPK, s.QIC, s.QGD, s.CORAL, s.BLUE, s.QGN * 0.6 + s.QIC * 0.4, s.QPK * 0.6 + s.QGD * 0.4]; ages = list(range(10, 81, 5))
+        if ppl > 0.01:
+            for i_, a in enumerate(ages):
+                a_ = float(ease((tau - T['people'] + 0.4 - 0.07 * i_) / 0.5)); Hh = int(1.45 * [58, 78, 84, 80, 86, 79, 83, 77, 85, 80, 82, 76, 81, 78, 77][i_]); body = s._qbody(s._qjoints(['stand', 'stand', 'wave', 'stand'][i_ % 4] if a != 10 else 'wave', i_, wear=(i_ * 2) % 3, hair=(i_ + 1) % 3), Hh // 2, ('lp', i_)); s._qstand(body, ax(a), yA - 14 + 10 * (1 - a_), hue[(i_ * 3) % 8] * 0.95, a=a_, amb=0.30, rim=0.6)
+            th_ = w('same', 1.5); br_ = w('through', 0.7, -0.1); f = np.linspace(0, 1, 1500); xx = ax(10) + f * (ax(80) - ax(10)); dash = (np.sin(xx * 0.32) > -0.2) & (f < th_); d_ = 1 - br_; s._qp(xx, yA - 72 + 40 * br_ ** 2 * np.abs(np.sin(f * 40)) + 0 * xx, s.CORAL, dash * 1.6 * d_, 1.1); s._qlab(950, 512, 'NOT ONE LIFE, FOLLOWED', s.CORAL * 1.1, w('same', 0.7, 0.2))
+        return s._qend(cfg)
+    def k_onebyone(s, cfg, u, tau, t):
+        """Three people step into the light, one by one; then eleven thousand lights on a plain, for up to twelve years; then a hundred of them, close: heads that light for thinking better, feet that hurry for walking faster, and both kinds counted once. Last, the hundred part into the hopeful and the less hopeful."""
+        Q = s._q0(cfg, u, tau); w = lambda k_, d_=0.8, l_=0.0: s._qw(k_, tau, d_, l_); T = s._qT; X, Y = Q['X'], Q['Y']
+        if 'ob' not in Q:
+            rs = np.random.RandomState(12); hop = np.array([(c < 10) for r in range(5) for c in range(20)]); lo, hi = np.flatnonzero(hop), np.flatnonzero(~hop); imp = np.concatenate([rs.permutation(lo)[:23], rs.permutation(hi)[:22]]); imp = rs.permutation(imp); thk = np.zeros(100, bool); wlk = np.zeros(100, bool); thk[imp[:32]] = True; wlk[imp[17:45]] = True      # 32 + 28 - 15 = 45
+            K = 11300; c_ = 0.0305; rows = []; z_ = 1.0; got = 0
+            while got < K:                                                          # loose rows of people, closer together the further off they are; the edges are ragged, and every one of them is inside the picture
+                x0_ = 742 + 105 / z_ ** 1.5 + rs.uniform(0, 80) * (0.3 + 0.7 / z_); x1_ = 1898 - 34 * (0.5 + 0.5 * math.sin(1.9 * z_ + 1.0)) - rs.uniform(0, 95) * (0.3 + 0.7 / z_); dx = 44.0 / z_; m = min(K - got, int((x1_ - x0_) / dx)); xs_ = x0_ + (np.arange(m) + 0.5) * (x1_ - x0_) / m + rs.uniform(-0.38, 0.38, m) * dx; rows.append(np.stack([xs_, z_ + c_ * rs.uniform(-0.40, 0.40, m)], 1)); got += m; z_ += c_
+            Q['zfar'] = z_; RR = np.concatenate(rows)[rs.permutation(K)]; zz = np.ones(s.N); fx = np.full(s.N, 1400.0); zz[:K] = RR[:, 1]; fx[:K] = RR[:, 0]; Q['ob'] = (hop, thk, wlk, rs.permutation(100), zz.astype('float32'), fx.astype('float32'), rs.permutation(np.flatnonzero(thk)), rs.permutation(np.flatnonzero(wlk)))
+        hop, thk, wlk, perm, zz, fx, oth, ow = Q['ob']; plain = w('study', 1.6, -0.2) * (1 - w('n32', 1.0, -0.9)); crowd = w('n32', 0.9, -0.75); part = w('ageing', 1.6, -0.7); n1 = s._qnoise(960, 540, 160, 51, 5, 2.4)
+        # ground light
+        sun = part; s._im += (np.exp(-((X - 1450) / 520) ** 2 - ((Y - 640) / 240) ** 2) * (0.30 + 0.7 * n1))[..., None] * np.array([0.035, 0.085, 0.12], 'float32') * (0.4 + 0.6 * max(plain, crowd))
+        if part > 0: s._im += (np.exp(-((X - 1215) / 260) ** 2 - ((Y - 560) / 330) ** 2) * (0.35 + 0.6 * n1) * part)[..., None] * (s.QGD * 0.20)
+        # three people, one by one
+        big = 1 - w('study', 0.9, -0.1)
+        if big > 0.01:
+            for i_, (key, x_, pose, hue, H, lag) in enumerate((('people', 1180, 0, s.QIC, 262, -0.3), ('one', 1450, 1, s.QWM, 246, -0.2), ('one', 1720, 2, s.QGN, 270, 0.55))):
+                a_ = w(key, 0.8, lag) * big; 
+                if a_ < 0.01: continue
+                s._im += (np.exp(-((X - x_) / 150) ** 2 - ((Y - 832) / 17) ** 2) * 0.30 * a_)[..., None] * hue; s._im += (np.exp(-((X - x_) / 120) ** 2 - ((Y - 520) / 260) ** 2) * 0.07 * a_)[..., None] * hue
+                s._qstand(s._qbody(s._qjoints('stand', 0.9 * t + 2 * i_, wear=pose, hair=pose), H), x_, 834, hue, a=a_, amb=0.10, dif=0.85, rim=0.7, rcol=hue * 0.5 + 0.5)
+        # eleven thousand lights on a plain
+        k = np.arange(s.N); on = k < 11300; hor = 318.0; px = fx; bh = 60 / zz; pf = hor + 508 / zz + (9 * np.sin(px * 0.0052 + 0.7) + 5 * np.sin(px * 0.013 + 3 * np.log(zz))) / zz ** 0.2 - 15 * np.exp(-((px - 1520) / 230) ** 2) * np.clip((zz - 2.5) / 2.5, 0, 1); py = pf - 0.62 * bh; yr = float(np.clip((tau - T['up'] + 0.75) / (T['twelve'] + 0.12 - T['up'] + 0.75), 0, 1)); sweep = np.exp(-((px - (640 + 1400 * yr)) / 170) ** 2) * (0 < yr < 1)
+        if plain > 0.01:
+            s._im += (np.exp(-np.abs(Y - hor - 62) / 44) * (0.35 + 0.9 * n1) * np.clip((X - 640) / 420, 0, 1) * plain)[..., None] * (s.QWM * 0.09 + s.QIC * 0.05); s._im += (np.clip((Y - hor - 60) / 60, 0, 1) * np.clip((X - 640) / 360, 0, 1) * (0.25 + 0.6 * s._qnoise(960, 540, 34, 53, 4, 6.0)) * plain)[..., None] * np.array([0.035, 0.075, 0.095], 'float32')
+        inn = np.clip((plain * 1.7 - 0.7 * (1 - 1 / zz) - 0.15 * s.rnd[:, 1]) / 0.85, 0, 1); lb = on * inn * (1.7 + 50 / zz ** 1.6) * (0.78 + 0.22 * np.sin(1.5 * t + 6 * s.rnd[:, 2])) * (1 + 0.8 * sweep); hue = np.where((s.rnd[:, 1] < 0.62)[:, None], s.QWM[None], np.where((s.rnd[:, 1] < 0.84)[:, None], s.QIC[None], s.QGD[None]))
+        if plain > 0.01:                                                            # under every light somebody stands
+            if 'bd' not in Q:
+                rb = np.random.RandomState(9); lv = rb.rand(26); wd = np.interp(lv, [0, 0.55, 0.80, 0.86, 1.0], [0.09, 0.13, 0.13, 0.05, 0.055]); nr = np.flatnonzero(on & (zz < 1.95)); Q['bd'] = (lv, rb.uniform(-1, 1, 26) * wd, nr[np.argsort(-zz[nr])])
+            lv, wd, nr = Q['bd']
+            for za, zb_ in ((4.4, 3.9), (3.9, 3.5), (3.5, 3.15), (3.15, 2.85), (2.85, 2.6), (2.6, 2.35), (2.35, 2.14), (2.14, 1.95)):      # further off: small dark shapes, each row hiding the one behind it
+                j = np.flatnonzero(on & (zz <= za) & (zz > zb_)); xb = (px[j][:, None] + bh[j][:, None] * wd[None]).ravel(); yb = (pf[j][:, None] - bh[j][:, None] * lv[None]).ravel(); sh = (0.30 + 0.9 * np.exp(-((lv - 0.62) / 0.2) ** 2))[None] * (0.8 + 0.4 * s.rnd[j, 3])[:, None]; s._qsoft(xb, yb, (hue[j] * 0.5 + s.QIC * 0.35)[:, None, :].repeat(26, 1).reshape(-1, 3) * (0.20 * sh * (1 + 1.1 * sweep[j])[:, None]).ravel()[:, None], np.repeat(inn[j] * np.clip((4.4 - zz[j]) / 0.9, 0, 1), 26) * 0.42, 0.7, 1.7)
+            for j in nr:                                                           # near by: whole people, holding their light
+                if inn[j] > 0.02: v = int(j) % 3; body = s._qbody(s._qjoints('stand', j, wear=v, hair=(v + 1) % 3), int(round(bh[j] / 2 * (0.94 + 0.12 * s.rnd[j, 4]))), ('pl', v)); s._qstand(body, px[j], pf[j], hue[j] * 0.5 + s.QIC * 0.3, lx=0.0, ly=-0.1, lz=0.9, a=float(inn[j]), amb=0.10, dif=0.26 + 0.35 * float(sweep[j]), rim=0.32)
+            j = np.flatnonzero(on & (zz < 4)); s._qp(px[j], py[j], hue[j], 0.085 * inn[j] * 6.28 * (8 / zz[j]) ** 2 * (1 + sweep[j]), 8 / zz[j])
+        # the hundred: five rows of twenty
+        G = []
+        for i in range(100):
+            r, c = divmod(i, 20); sc = 0.80 + 0.055 * r; gap = 52 * part * (1 if c >= 10 else -1); x_ = 1450 + ((c - 9.5) * 43.5 + (11 if r % 2 else -11)) * (0.88 + 0.03 * r) * (1 - 0.055 * part) + gap * 0.62; y_ = 318 + 126 * r + 2 * r * r - 34; G.append((x_, y_, 112 * sc))
+        G = np.array(G, 'float32'); ig = k % 100; tx = G[ig, 0] + (s.rnd[:, 3] - 0.5) * 26; ty = G[ig, 1] - s.rnd[:, 4] * G[ig, 2]; mv = np.clip(crowd * 1.4 - s.rnd[:, 0] * 0.4, 0, 1); mv = mv * mv * (3 - 2 * mv); hs = s.WARM[None] * 0.6 + s.QIC[None] * 0.4
+        s._qbase(px + (tx - px) * mv, py + (ty - py) * mv, hue, lb * (1 - mv) + 5 * on * mv * (1 - mv), 0.80 + 1.35 / zz * (1 - mv))
+        s._qlab(1400, 306, 'MORE THAN 11,000 PEOPLE, ONE LIGHT EACH', s.QWM, w('more', 0.7, 0.2) * (1 - w('n32', 0.4, -0.9))); ny = 1 + int(11.999 * yr); s._qlab(1400, 244, 'YEAR %d' % ny, s.QGD, w('up', 0.4, -0.8) * (1 - w('n32', 0.4, -0.9)), 40)
+        if crowd > 0.01:
+            tT, tW = T['n32'] + 0.05, T['n28'] + 0.05; oT = np.full(100, 99.0); oT[oth] = tT + 1.25 * np.arange(32) / 32; oW = np.full(100, 99.0); oW[ow] = tW + 1.6 * np.arange(28) / 28; hd = ease((tau - oT) / 0.5); wk = ease((tau - oW) / 0.6); fin = w('n45', 0.9, 0.0)
+            for i in range(100):
+                x_, y_, H = G[i]; a_ = float(np.clip(crowd * 1.7 - 0.7 * perm[i] / 100, 0, 1)); L_ = max(hd[i], wk[i]); 
+                if wk[i] > 0.3: body = s._qbody(s._qjoints('walk', 2 * math.pi * ((int(((t * 1.05 + i * 0.37) % 1) * 20)) / 20), 1.0, i % 3, (i + 1) % 3), int(H / 2), ('ow', i % 3, int(((t * 1.05 + i * 0.37) % 1) * 20)))
+                else: body = s._qbody(s._qjoints('stand', i, wear=i % 3, hair=(i + 1) % 3), int(H / 2), ('os', i % 3))
+                dim = 1 - 0.45 * fin * (1 - L_); cold = np.array([0.26, 0.40, 0.50], 'float32') * dim; warm = s.QWM * 0.85; col = cold * (1 - 0.62 * L_ * (0.6 + 0.4 * fin)) + warm * 0.62 * L_ * (0.6 + 0.4 * fin)
+                if wk[i] > 0.01: s._qp(x_ - np.linspace(4, 36, 26), y_ - 5 - 3 * np.sin(np.linspace(0, 5, 26) + 9 * t), s.QGN, wk[i] * a_ * np.linspace(1, 0, 26) ** 1.4 * 7, 2.1); s._qglow(x_ + 2, y_ - 3, s.QGN, 0.62 * wk[i] * a_, 11)
+                s._qstand(body, x_, y_, col, a=a_, amb=0.25, dif=0.9, rim=0.35)
+                if hd[i] > 0.01: s._qglow(x_ + (3 if wk[i] > 0.3 else 0), y_ - H * 0.94, s.QGD, 0.95 * hd[i] * a_, 9.5); s._qglow(x_, y_ - H * 0.94, s.QGD, 0.13 * hd[i] * a_, 26)
+            late = 1 - part; yb = 846 - 26
+            s._qlab(1160, 128, '32 THOUGHT BETTER', s.QGD, w('n32', 0.45, 0.15) * late); s._qlab(1480, 128, '28 WALKED FASTER', s.QGN, w('n28', 0.45, 0.15) * late); s._qlab(1756, 128, '45 EITHER', s.QWM, w('n45', 0.45, 0.15) * late); s._qlab(1450, yb, 'ONE FIGURE = 1 PERSON IN 100', s.QIC, w('higher', 0.6) * (1 - w('n45', 0.6)))
+            s._qlab(1215, 128, 'MORE HOPEFUL', s.QGD, w('ageing', 0.5, 0.3)); s._qlab(1690, 128, 'LESS HOPEFUL', s.QIC, w('ageing', 0.5, 0.6)); s._qlab(1450, yb, 'A SMALL TILT. AN ILLUSTRATION, NOT THE STUDY\'S COUNTS', s.QIC, w('little', 0.5, -0.1))
+        return s._qend(cfg)
+    def k_tideluck(s, cfg, u, tau, t):
+        """A night sea seen from the side. A boat is a person, its height is the score, the waves are the noise of the test, and the bright line is where each one started. The tide goes out for everybody; the waves still lift twenty-eight boats in a hundred over the line."""
+        Q = s._q0(cfg, u, tau); w = lambda k_, d_=0.8, l_=0.0: s._qw(k_, tau, d_, l_); T = s._qT; X, Y = Q['X'], Q['Y']
+        if 'tl' not in Q:
+            rs = np.random.RandomState(4); q = np.array([__import__('statistics').NormalDist().inv_cdf((i + 0.5) / 100) for i in range(100)], 'float32'); p1 = rs.permutation(100); p2 = rs.permutation(100); h1 = -18.1 + 31 * q; h1 = h1 + 6 * np.sign(h1); h2 = -10.1 + 31 * q; h2 = h2 + 6 * np.where(h2 > 16, 1, -1); A, B, R1, R2 = [np.zeros(100, 'float32') for _ in range(4)]; A[p1], B[p2], R1[p1], R2[p2] = h1, h2, np.arange(100)[::-1], np.arange(100)[::-1]
+            Q['tl'] = (A, B, R1, R2, rs.uniform(0, 6.28, 100), rs.permutation(100))
+        A, B, R1, R2, ph, pm = Q['tl']; UN = 13.0
+        out = w('suppose', 2.0, -1.9); wide = w('howmany', 1.7, -0.7); z = float(np.exp(np.interp(out, [0, 1], [math.log(7.4), math.log(2.35)]) * (1 - wide))); me = 49; walk = w('walking', 2.2, -0.2); bar = 16 * w('stricter', 1.0, -0.1); slip = w('slipped', 1.5, -0.4) * (1 - walk); waves = w('howmany', 2.6, 0.2); real1 = w('found', 0.9, -0.4) * (1 - w('walking', 0.8, -0.4)); real2 = w('faster', 1.6, -1.6); some = w('some', 1.2, -0.3); calm = w('some', 3.0, 0.2)
+        # every boat's height over its own starting line
+        bob = 2.6 * np.sin(1.5 * t + ph); up1 = np.where((R1 >= 28) & (R1 < 32), 1.0, 0.0); H1 = A + up1 * real1 * (9 + 3 * (R1 - 28) - A); up2 = (R2 >= 20) & (R2 < 27); H2 = B + up2 * real2 * (16 + 10 + 5 * (R2 - 20) % 24 - B)
+        flat = -18.1 * slip; h = flat * (1 - waves) + H1 * waves; h = h * (1 - walk) + H2 * walk; h = h + bob * (0.35 + 0.65 * waves)
+        if calm > 0: lift = 34 + 3 * np.sin(ph); h = h * (1 - calm * 0.9 * ~up2) + (np.where(up2, lift, h) - h) * calm * up2 - 10 * calm * ~up2
+        near = 1 - out                                                                      # close to one boat: the first sitting on the line, the second a hair above it, then up and down
+        s1, s2, nz = T['two'] - 0.5, T['two'] + 0.4, T['noisy']; hh = 0.0
+        g1 = float(ease((tau - T['gain'] + 0.6) / 1.0)); rough = w('noisy', 1.4, -0.4) * near; on_ = T['once'] - 0.1; own = 2.6 * g1 + float(np.interp(ease(np.interp(tau, [nz - 0.3, on_, on_ + 0.35, T['twice'] + 0.35, T['twice'] + 0.8, T['moves'] + 0.3, T['moves'] + 1.0], [0, 1, 1.0001, 2, 2.0001, 3, 3]) % 1 if tau < T['moves'] + 0.3 and tau > nz - 0.3 else 0) + (int(np.interp(tau, [nz - 0.3, on_, on_ + 0.35, T['twice'] + 0.35, T['twice'] + 0.8, T['moves'] + 0.3], [0, 1, 1.0001, 2, 2.0001, 3])) if tau > nz - 0.3 else 0), [0, 1, 2, 3], [0, 12.0, -13.5, 6.0])) * near
+        h = h * (1 - near) + near * (np.where(np.arange(100) == me, own, 3.0 * np.sin(1.3 * t + ph) * (0.5 + 2.2 * rough))); fade = np.clip((985 - X) / 210, 0, 1) ** 1.5
+        fx, fy = 500.0, 480.0; col_ = lambda i: (i % 20 - 9.5); base = lambda r: 236 + 127 * r + 1.5 * r * r; sc = lambda r: 0.90 + 0.028 * r; bx = np.array([497 + col_(i) * 44.6 * sc(i // 20) + (8 if (i // 20) % 2 else -8) for i in range(100)]); by = np.array([base(i // 20) for i in range(100)]); fx, fy = bx[me], by[me] - 6; bx = fx + (bx - fx) * (1 + 1.5 * near)
+        far_ = 1 - wide; cx = 410 * near + (497 * (1 - near)) * far_ + fx * (1 - near) * (1 - far_); cy = 516 * near + (1 - near) * (566 * far_ + fy * (1 - far_)); SX = lambda x: cx + (x - fx) * z; SY = lambda y: cy + (y - fy) * z
+        # sky over the water
+        n1 = s._qnoise(960, 540, 170, 61, 5, 2.4); s._im += (np.exp(-np.abs(Y - 250) / 210) * (0.3 + 0.8 * n1) * fade * (0.6 + 0.4 * out))[..., None] * np.array([0.035, 0.085, 0.14], 'float32')
+        xs = Q['X'][0, :500]; lampc = np.zeros((100, 3), 'float32'); lamp = np.zeros(100, 'float32')
+        order = np.argsort(np.argsort(np.where(R1 < 28, bx, 9e9))); t28 = T['about'] - 0.1 + 1.15 * order / 28; lk1 = np.where(R1 < 28, ease((tau - (T['alone'] - 0.7 + 0.02 * order)) / 0.6) * 0.45 + 0.55 * ease((tau - t28) / 0.35), 0) * (1 - walk); lamp += lk1; lampc += s.CORAL[None] * lk1[:, None]
+        l4 = up1 * real1; lamp += l4; lampc += s.QGN[None] * l4[:, None]; o2 = np.argsort(np.argsort(np.where(R2 < 27, bx, 9e9))); lk2 = np.where(R2 < 27, ease((tau - (T['tseven'] - 0.1 + 0.9 * o2 / 27)) / 0.4), 0); luck2 = w('against', 1.0, -0.1); c2 = np.where((R2 < 20)[:, None], s.QWM[None] * (1 - luck2) + s.CORAL[None] * luck2, s.QWM[None] * (1 - luck2) + s.QGN[None] * luck2); k2 = lk2 * np.where(R2 < 20, 1 - 0.75 * some, 1 + 0.6 * some); lamp += k2; lampc += c2 * k2[:, None]
+        for r in range(5):
+            i = np.arange(20) + 20 * r; yb = SY(base(r)); 
+            rv = float(np.clip((yb - 150) / 50, 0, 1))
+            if rv <= 0 or yb - 100 * z > 900: continue
+            xb = SX(bx[i]); hb = h[i] * z; k = np.clip(np.searchsorted(xb, xs) - 1, 0, 18); f = np.clip((xs - xb[k]) / (xb[k + 1] - xb[k]), -0.9, 1.9); f_ = np.clip(f, 0, 1); f_ = f_ * f_ * (3 - 2 * f_); surf = hb[k] * (1 - f_) + hb[k + 1] * f_ + (0.9 * np.sin(xs * 0.09 / z ** 0.6 + 1.7 * t + r) + 0.6 * np.sin(xs * 0.17 / z ** 0.6 - 2.3 * t)) * z ** 0.5; ys = yb - surf
+            wl = float(slip * (1 - waves) + 0.0); 
+            for m_ in range(5):                                                   # posts in the water: what stays wet shows how far everybody slipped
+                xm = SX(fx + (bx[i[2 + 4 * m_]] + 0.5 * (bx[i[3 + 4 * m_]] - bx[i[2 + 4 * m_]]) - fx)); hw = 1.7 * z; pa = rv * float(np.clip((880 - xm) / 90, 0, 1)) * out * (1 - 0.65 * waves)
+                if not (-20 < xm < 985) or pa < 0.02: continue
+                yt_, yl_, yw_ = yb - 24 * z, yb, yb + 30 * z; x0_, x1_ = int(max(0, (xm - hw) / 2)), int(min(960, (xm + hw) / 2 + 1)); y0_, y1_ = int(max(0, yt_ / 2)), int(np.clip(yw_ / 2, 0, 540))
+                if x1_ > x0_ and y1_ > y0_: gy_ = np.arange(y0_, y1_) * 2 + 1; wet = np.clip((gy_ - yl_) / 2 + 0.5, 0, 1)[:, None, None]; sh_ = np.linspace(1.2, 0.45, x1_ - x0_)[None, :, None]; c_ = (np.array([0.24, 0.30, 0.34], 'float32') * (1 - wet) + (s.QGN * 0.36 + s.QIC * 0.20) * wet) * sh_; s._im[y0_:y1_, x0_:x1_] = s._im[y0_:y1_, x0_:x1_] * (1 - pa) + c_ * pa
+                s._qline([(xm - hw, yl_), (xm + hw, yl_)], int(10 * z), s.QGD, 1.6 * pa * slip, 1.0)
+                if 0 < slip < 1 or (slip >= 1 and tau < T['slipped'] + 3): k_ = np.arange(22); q = (k_ * 0.381 + 1.3 * t) % 1; s._qp(xm + hw * np.sin(k_ * 9.1), yl_ + q * 17 * z, s.QIC, pa * 5 * (1 - q) * min(1, 4 * slip), 1.2)
+            # boats first: the water in front of them covers the hull's foot
+            for j_ in range(20):
+                q = i[j_]; X_, Y_ = xb[j_], yb - hb[j_]; sz = 1.0 * sc(r) * z ** 0.94
+                if not (-60 < X_ < 990) or Y_ > 900: continue
+                a_ = rv * float(np.clip((985 - X_) / 70, 0, 1)); L_ = float(min(1.5, lamp[q])); H = 40 * sz; tilt = (surf[min(499, max(0, int(X_ / 2 + 6)))] - surf[min(499, max(0, int(X_ / 2 - 6)))]) / 24 * 0.7
+                bod = s._qbody(s._qjoints('stand', 0.7 * t + q if z > 3 else q, wear=q % 3, hair=(q + 1) % 3), max(8, int(H / 2)), ('tb', q % 3, 1) if (z <= 1.001 or z > 5.199 and False) else None) if (z < 1.001 or near > 0.02 or True) else None
+                cc = np.array([0.26, 0.42, 0.55], 'float32') if near < 0.5 or q != me else s.QWM * 0.8; mixl = min(1.0, L_); cc = cc * (1 - mixl) + (lampc[q] / max(lamp[q], 1e-3) * 0.55 + s.QWM * 0.35) * mixl * min(1.3, max(1, L_)) if L_ > 0.01 else cc
+                v = np.linspace(-1, 1, 15); ct, st = math.cos(-tilt), math.sin(-tilt); Rm = np.array([[ct, st], [-st, ct]]); rim_ = -3.4 - 4.2 * np.abs(v) ** 2.4; pl = lambda P_: np.asarray(P_, 'float32') * sz @ Rm + [X_, Y_]; back = pl(np.r_[np.c_[v * 19, rim_], np.c_[v[::-1] * 19, rim_[::-1] - 3.6 * (1 - v ** 2) ** 0.6]]); front = pl(np.r_[np.c_[v * 19, rim_], np.c_[v[::-1] * 12.5, 5.2 - 3.4 * np.abs(v) ** 2.2]])
+                def slab(P_, c0, lo, hi):
+                    x0_, x1_, y0_, y1_ = int(max(0, P_[:, 0].min() / 2 - 2)), int(min(960, P_[:, 0].max() / 2 + 3)), int(max(0, P_[:, 1].min() / 2 - 2)), int(min(540, P_[:, 1].max() / 2 + 3))
+                    if x1_ > x0_ + 1 and y1_ > y0_ + 1:
+                        M = np.zeros((y1_ - y0_, x1_ - x0_), 'uint8'); cv2.fillPoly(M, [np.round((P_ / 2 - [x0_, y0_]) * 16).astype('int32')], 255, cv2.LINE_AA, 4); M = (M / 255.0 * a_)[..., None]; g_ = np.linspace(hi, lo, y1_ - y0_)[:, None, None]
+                        if z > 3: g_ = g_ * (0.86 + 0.14 * np.cos((np.arange(y0_, y1_)[:, None] * 2 + 1 - Y_) / sz * 2.3))[..., None] * np.linspace(1.25, 0.65, x1_ - x0_)[None, :, None]
+                        s._im[y0_:y1_, x0_:x1_] = s._im[y0_:y1_, x0_:x1_] * (1 - M) + c0 * g_ * M
+                slab(back, cc, 0.10, 0.22); s._qline(back[15:], int(40 * z ** 0.8), cc * 0.5 + 0.2, 0.6 * a_, 0.8)
+                s._qstand(bod, X_, Y_ + 1.5 * sz, cc, a=a_, amb=0.26, dif=0.88, rim=0.45)
+                slab(front, cc, 0.14, 0.62); s._qline(front[:15], int(46 * z ** 0.85), cc * 0.6 + 0.35, 1.2 * a_, 0.85)
+                if z > 1.5: s._ql_after = getattr(s, '_ql_after', []) + [([X_], [Y_ + 19 * sz], cc, 0.10 * a_ * min(1, z - 1.5) * 6.28 * (9 * sz) ** 2, 9 * sz)]
+                if L_ > 0.01: c_ = lampc[q] / max(lamp[q], 1e-3); s._qglow(X_, Y_ - H * 0.55, c_, 0.30 * L_ * a_, 15 * sz); s._qglow(X_, Y_ - H * 0.95, c_, 0.55 * L_ * a_, 5.5 * sz)
+            y0_, y1_ = int(max(0, (yb - 95 * z) / 2)), int(min(540, (yb + 175 * z) / 2)); d = Y[y0_:y1_, :500] - ys[None, :]; body_ = np.clip(d / 2 + 0.5, 0, 1); dep = np.exp(-np.maximum(d, 0) / (34 * z ** 0.8)); tx = s._qnoise(960, 540, 40, 62, 4, 4.0)[y0_:y1_, :500]; slope = np.gradient(ys) / 2; lit = np.clip(0.55 + 0.9 * slope, 0.1, 1.5)
+            wat = (np.array([0.012, 0.055, 0.085], 'float32')[None, None] + (dep * (0.35 + 0.9 * tx) * lit[None])[..., None] * np.array([0.05, 0.19, 0.26], 'float32') + (np.exp(-np.maximum(d, 0) / 3.2) * lit[None] * 0.8)[..., None] * np.array([0.20, 0.42, 0.50], 'float32')) ; al = (body_ * fade[y0_:y1_, :500] * np.clip(1.15 - np.maximum(d, 0) / (150 * z), 0, 1) * 0.96 * rv)[..., None]; s._im[y0_:y1_, :500] = s._im[y0_:y1_, :500] * (1 - al) + wat * al
+            for q_ in getattr(s, '_ql_after', []): s._qp(*q_)
+            s._ql_after = []
+            s._qp(np.repeat(xs, 2)[:1000] + np.tile([0, 1], 500), np.interp(np.arange(1000), np.arange(500) * 2 + 0.5, ys), s.QIC, 0.55 * rv * np.clip((985 - np.arange(1000)) / 80, 0, 1) * np.repeat(lit, 2), 0.8)
+            # the starting line (and the stricter bar)
+            la = 1.5 * rv * (1 if r == me // 20 else min(1.0, out * 1.4)) * float(np.clip((tau - 1.0) / 0.8, 0, 1)); xl = np.arange(40, 960, 1.0); yl = SY(base(r) - bar); s._qp(xl, yl, s.QGD, la * ((xl % 14) < 9) * np.clip((960 - xl) / 60, 0, 1) * np.clip((xl - 40) / 30, 0, 1) * (1 + 0.9 * w('stricter', 0.4) * (1 - w('stricter', 1.4, 0.6))), 0.9)
+        # first and second sitting, close up
+        if near > 0.02:
+            yl = SY(base(me // 20)); a1 = near * w('improved', 0.6) ; s._qlab(170, yl - 40, 'FIRST SITTING', s.QGD, a1 * float(near > 0.6) * (1 - w('noisy', 0.5, -0.4)))
+            a2 = near * w('gain', 0.6, 0.1) * (1 - w('noisy', 0.5, -0.6)); s._qlab(410, yl + 96, 'SECOND SITTING: ANY GAIN AT ALL COUNTS', s.QGN, a2)
+            for tm, lb, o_ in ((on_ + 0.05, 'FIRST TRY', 14.6), (T['twice'] + 0.35, 'SECOND TRY', -10.9)):
+                f_ = float(ease((tau - tm) / 0.3)) * float(near > 0.5) * near
+                if f_ > 0: ym = yl - o_ * z; s._qline([(cx + 175, ym), (cx + 285, ym)], 130, s.QWM, 2.2 * f_, 1.2); s._qlab(cx + 372, ym - 16, lb, s.QWM, f_)
+        s._qbase(s.rnd[:, 0] * 960, 200 + s.rnd[:, 1] * 640, s.QIC, 0.8 * (s.rnd[:, 2] > 0.90) * np.clip((900 - s.rnd[:, 0] * 960) / 80, 0, 1) * (0.5 + 0.5 * np.sin(2.2 * t + 40 * s.rnd[:, 3])) * out, 0.9)
+        yt = 129; one = 1 - w('walking', 0.6, -0.5)
+        s._qlab(497, yt, 'ONE BOAT = ONE PERSON IN 100', s.QIC, w('howmany', 0.5, 0.7) * (1 - w('noise', 0.4, -0.6))); s._qlab(497, yt, 'THE TIDE GOES OUT FOR EVERYONE', s.QIC, w('slipped', 0.5, -0.1) * (1 - w('howmany', 0.4, -0.4))); s._qlab(640, 91, 'WAVES = TEST NOISE, A LEVEL I ASSUMED', s.QIC, w('noise', 0.5, -0.1), 23)
+        s._qlab(300, yt, '28 ABOVE THE LINE BY LUCK', s.CORAL * 1.1, w('about', 0.45, 0.3) * one); s._qlab(740, yt, 'THE STUDY FOUND 32', s.QGN, w('found', 0.45, 0.1) * one)
+        s._qlab(497, yt, 'WALKING: THE BAR IS RAISED', s.QGD, w('stricter', 0.6, -0.2) * (1 - w('tseven', 0.3, -0.35))); s._qlab(240, yt, '27 WALKED FASTER', s.QWM, w('tseven', 0.45, 0.1) * (1 - 0.4 * some)); s._qlab(530, yt, '20 BY LUCK', s.CORAL * 1.1, w('against', 0.5, 0.5) * (1 - 0.4 * some)); s._qlab(790, yt, '7 BEYOND LUCK', s.QGN, w('against', 0.5, 1.2))
+        return s._qend(cfg)
+    def _qbrain(s, Wb):
+        """A brain seen from the side, looking left, as a calm carved thing: folds grown by the computer inside a plain outline. Wb is its width in half-size pixels."""
+        key = ('br', Wb)
+        if key in s._Q: return s._Q[key]
+        k = Wb / 2.16; w, h = int(Wb * 1.08), int(k * 1.98); yy, xx = np.mgrid[0:h, 0:w].astype('float32'); x = (xx - w / 2) / k; y = (h * 0.435 - yy) / k
+        def ell(cx, cy, a, b, r=0.0): c, q = math.cos(r), math.sin(r); u, v = (x - cx) * c + (y - cy) * q, -(x - cx) * q + (y - cy) * c; return 1 - np.sqrt((u / a) ** 2 + (v / b) ** 2)
+        cer = np.maximum.reduce([ell(0.02, 0.10, 0.96, 0.64), ell(-0.42, 0.03, 0.62, 0.54, 0.12), ell(0.55, 0.0, 0.50, 0.52, -0.15)]); cer = np.where(y < -0.34 + 0.10 * x, np.minimum(cer, (y + 0.42 - 0.10 * x) * 3), cer); tem = ell(-0.16, -0.36, 0.62, 0.235, 0.20); cbl = ell(0.60, -0.56, 0.345, 0.225, 0.12); d = np.clip(((x - 0.24) * 0.10 + (y + 0.42) * -0.55) / 0.3125, 0, 1); stem = 1 - np.hypot(x - 0.24 - 0.10 * d, y + 0.42 + 0.55 * d) / (0.115 - 0.02 * d)
+        rs = np.random.RandomState(8); wl = 0.150 * k
+        def folds(wl, sx=1.0, n=26):
+            a = rs.rand(h, w).astype('float32') - 0.5; a = cv2.GaussianBlur(a, (0, 0), wl * 0.3)
+            for _ in range(n): a = cv2.GaussianBlur(a, (0, 0), sigmaX=wl * 0.17 * sx, sigmaY=wl * 0.17) - cv2.GaussianBlur(a, (0, 0), sigmaX=wl * 0.34 * sx, sigmaY=wl * 0.34); a = np.tanh(a / (a.std() + 1e-6) * 1.4)
+            return a
+        f1 = folds(wl); f2 = np.sin(2 * np.pi * ((y + 0.56) - 0.55 * (x - 0.52) ** 2 + 0.03 * (x - 0.6)) / 0.062) * 0.75 + 0.2; syl = np.abs(y - (-0.165 + 0.30 * (x + 0.2) + 0.05 * np.sin(5 * x))); syl = np.where((x > -0.72) & (x < 0.42), syl, 9); hem = np.zeros((h, w), 'float32'); G = np.zeros((h, w), 'float32'); al = np.zeros((h, w), 'float32')
+        for m_, f_, amp, dome in ((stem, None, 0, 0.16), (cbl, f2, 0.030, 0.26), (cer, f1, 0.066, 0.60), (tem, f1[::-1], 0.060, 0.30)):
+            a_ = np.clip(m_ * k * 0.5, 0, 1); g_ = np.clip((f_ + 0.80) / 1.25, 0, 1) ** 0.45 if f_ is not None else np.ones((h, w), 'float32'); z_ = dome * np.sqrt(np.clip(1 - (1 - np.clip(m_, 0, 1)) ** 2, 0, 1)) + amp * g_; hem = hem * (1 - a_) + z_ * a_; G = G * (1 - a_) + g_ * np.clip(m_ * k * 0.35, 0, 1) * a_; al = np.maximum(al, a_)
+        gr = np.exp(-(syl / 0.022) ** 2) * (cer > 0.03); hem = hem - 0.05 * gr; G = G * (1 - 0.85 * gr); hs = cv2.GaussianBlur(hem * k, (0, 0), 0.9); gy, gx = np.gradient(hs); q = np.sqrt(gx ** 2 + gy ** 2 + 1); N = np.stack([-gx / q, gy / q, 1 / q], -1)
+        lit = np.clip(N @ np.array([-0.52, 0.66, 0.54], 'float32'), 0, 1); rim = np.clip(1 - N[..., 2], 0, 1) ** 1.6 * np.clip(0.3 + N[..., 1] + 0.5 * N[..., 0], 0, 1.3); pearl = np.array([0.60, 0.72, 0.86], 'float32'); rgb = (pearl * (0.05 + 0.62 * lit ** 1.4)[..., None] + s.QPK * (0.12 * lit * G)[..., None] + s.QIC * (0.55 * rim)[..., None]) * (0.34 + 0.66 * G)[..., None]
+        cm = np.maximum(cer, tem); inside = (cm > 0.012); sul = ((G < 0.42) & inside) | ~inside; dist = cv2.distanceTransform((~sul).astype('uint8'), cv2.DIST_L2, 5); band = np.exp(-((dist - 0.030 * k) / (0.024 * k)) ** 2) * inside * np.clip(cm * k * 0.4, 0, 1); ys, xs = np.nonzero((G < 0.5) & (np.maximum(cm, cbl) > 0.02)); out = (rgb.astype('float32'), al, band.astype('float32'), np.stack([xs - w / 2, ys - h * 0.435], 1).astype('float32'), G); s._Q[key] = out; return out
+    def _qput(s, rgb, al, X, Y, oy=0.5):
+        """Lay a painted piece on the sheet with its middle at X, Y."""
+        h, w = al.shape; x0, y0 = int(round(X / 2 - w / 2)), int(round(Y / 2 - h * oy)); a0, a1, b0, b1 = max(0, y0), min(540, y0 + h), max(0, x0), min(960, x0 + w)
+        if a1 > a0 and b1 > b0: q = al[a0 - y0:a1 - y0, b0 - x0:b1 - x0, None]; s._im[a0:a1, b0:b1] = s._im[a0:a1, b0:b1] * (1 - q) + rgb[a0 - y0:a1 - y0, b0 - x0:b1 - x0] * q
+    def k_stillwater(s, cfg, u, tau, t):
+        """Someone over eighty stands at the edge of still water, and the reflection is their memory, decades younger; when the voice says they hold, the water goes still. Then 290 lights, 79 of them bright; a brain whose outer layer glows whole; two brains, one clear, one with motes of amber that dim nothing; and last a small party walking close together into a clearing sky, on a path that is a strand of their genes."""
+        Q = s._q0(cfg, u, tau); w = lambda k_, d_=0.8, l_=0.0: s._qw(k_, tau, d_, l_); T = s._qT; X, Y = Q['X'], Q['Y']; cx = 1450.0; n1 = s._qnoise(960, 540, 170, 71, 5, 2.4); side = np.clip((X - 960) / 160, 0, 1) if False else np.clip((X - 930) / 220, 0, 1)
+        a1 = 1 - w('team', 0.9, -0.3); a2 = w('team', 1.0, -0.1) * (1 - w('outer', 1.0, -0.6)); a3 = w('brains', 1.4, 0.2) * (1 - w('share', 0.9, -0.5)); a4 = w('share', 1.2, -0.1)
+        if a1 > 0.01:                                                             # the shore
+            yw = 508.0; hold = w('hold', 1.0, -0.3); glow = np.exp(-((X - cx) / 420) ** 2 - ((Y - yw) / 210) ** 2); s._im += (glow * (0.35 + 0.8 * n1) * side * a1)[..., None] * np.array([0.05, 0.12, 0.18], 'float32')
+            old, young = np.array([0.72, 0.82, 0.92], 'float32'), s.QGD * 0.8 + s.QWM * 0.2; keep = s._im; s._im = np.zeros_like(keep); body = s._qbody(s._qjoints('stand', 0.8 * t, wear=0, hair=0), 156); my = w('memory', 1.4, -0.6); s._qstand(body, cx, yw, young, amb=0.22, dif=0.95, rim=0.8, rcol=s.QWM); fig = s._im; s._im = keep
+            rw = int(yw / 2); rows = np.arange(rw, min(540, 2 * rw)); src = fig[2 * rw - rows - 1]; d = (rows - rw).astype('float32'); A = (1 - 0.96 * hold) * (0.8 + d * 0.026); shx = A * np.sin(d * 0.30 - 2.2 * t) + 0.6 * A * np.sin(d * 0.13 + 1.5 * t); mx = (np.arange(960, dtype='float32')[None, :] + shx[:, None]).astype('float32'); src = cv2.remap(src.astype('float32'), mx, np.broadcast_to(np.arange(len(rows), dtype='float32')[:, None], mx.shape).astype('float32'), cv2.INTER_LINEAR)
+            wat = np.exp(-d / 95)[:, None] * (0.45 + 0.75 * s._qnoise(960, 540, 30, 72, 4, 7.0)[rw:rw + len(rows)] * (1 - 0.45 * hold)) * np.exp(-((X[rw:rw + len(rows)] - cx) / 330) ** 2) * side[rw:rw + len(rows)]; s._im[rw:rw + len(rows)] += (wat * a1)[..., None] * np.array([0.05, 0.13, 0.17], 'float32') + src * (a1 * my * (0.62 + 0.5 * hold) * np.exp(-d / 260))[:, None, None]
+            s._qstand(body, cx, yw, old, a=a1, amb=0.12, dif=0.85, rim=0.75, rcol=s.QIC); s._qglow(cx + 2, yw - 292, s.QIC, 0.16 * a1, 34); s._qglow(cx, yw + 292, s.QGD, (0.14 + 0.20 * hold) * a1 * my, 44)
+            f = np.linspace(-1, 1, 900); s._qp(cx + f * 420, yw + 0.6 * np.sin(f * 60 + 2 * t) * (1 - hold), s.QIC, a1 * 1.1 * (1 - f ** 2) ** 1.5, 0.9)
+            for i_ in range(4): q = ((t * 0.32 + i_ / 4) % 1); an = np.linspace(0, 6.2832, 420); s._qp(cx + np.cos(an) * (40 + 330 * q), yw + 4 + np.sin(an) * (4 + 34 * q) * (np.sin(an) > 0) , s.QIC, 0.65 * a1 * (1 - q) ** 1.5 * (1 - hold) * (np.sin(an) > 0), 0.9)
+            s._qlab(cx - 208, 330, 'OVER 80', s.QIC, w('eighty', 0.6, -0.3) * a1); s._qlab(cx + 262, 664, 'A MEMORY 20 TO', s.QGD, w('twenty', 0.6) * a1); s._qlab(cx + 262, 696, '30 YEARS YOUNGER', s.QGD, w('twenty', 0.6) * a1)
+        # 290 lights, 79 of them bright; they gather into the brain
+        i = np.arange(290); an = i * 2.3999632 + 0.05 * t; rr = 322 * np.sqrt((i + 0.5) / 290); lx, ly = cx + rr * np.cos(an), 470 + rr * np.sin(an) * 0.96
+        if 'pk' not in Q: Q['pk'] = np.random.RandomState(79).permutation(290)
+        if a2 > 0.01 or (tau > T['team'] and tau < T['outer'] + 1):
+            on = np.clip((tau - T['followed'] - 0.05 + 0.4 - 1.7 * i / 290) / 0.35, 0, 1); br = np.where(Q['pk'] < 79, ease((tau - T['examined'] - 0.3 - 1.4 * Q['pk'] / 79) / 0.4), 0); go = w('outer', 1.0, -0.9); X_, Y_ = lx + (cx - lx) * 0.35 * go, ly + (440 - ly) * 0.35 * go; dimm = (1 - 0.55 * w('examined', 1.2) * (br < 0.5)) * on * a2 * (0.9 + 0.1 * np.sin(2 * t + i))
+            s._qp(X_, Y_, s.QIC[None] * (1 - br)[:, None] + s.QGD[None] * br[:, None], (52 + 150 * br) * dimm, 3.0 + 1.6 * br); s._qp(X_, Y_, s.QIC[None] * (1 - br)[:, None] + s.QGD[None] * br[:, None], (90 + 420 * br) * dimm * 0.35, 9.0)
+            s._qlab(cx - 170, 106, '290 FOLLOWED', s.QIC, w('two', 0.6) * a2); s._qlab(cx + 170, 106, '79 BRAINS EXAMINED', s.QGD, w('seventy', 0.45, 0.1) * a2)
+        nb = s.N
+        if a3 > 0.01:
+            two = w('never', 1.4, -0.7); lay = w('outer', 1.2, -0.1); cor = lay * (1 - 0.35 * two); oth = w('others', 1.0, -0.3); un = w('untouched', 0.9, -0.3)
+            for sd in ((0,) if two < 0.01 else (-1, 1)):
+                Wb = 320; k = 1 - 0.36 * two; rgb, al, band, sp, G = s._qbrain(Wb); X_ = cx + sd * 232 * two; Y_ = 455 + 6 * math.sin(0.7 * t + sd); v = a3 if sd <= 0 else a3 * (two if two < 1 else 1) * (0.35 + 0.65 * oth)
+                img = rgb * (1 - 0.35 * lay + 0.45 * two) + (s.QGD * (1 - 0.75 * two) + s.QIC * 0.55 * two) * (band * (0.95 * cor))[..., None]; 
+                if sd > 0 and oth > 0:                                                  # motes that settle in the folds and change nothing else
+                    if 'mt' not in Q: rs = np.random.RandomState(5); m_ = sp[rs.randint(0, len(sp), 1500)]; m_ = m_[(m_[:, 1] < 34)]; ke = [m_[0]]; [ke.append(q) for q in m_ if min(np.hypot(*(np.array(ke) - q).T)) > 23]; Q['mt'] = np.array(ke[:44])
+                    M = Q['mt']; o_ = ease((tau - T['others'] + 0.1 - 1.0 * np.arange(len(M)) / len(M)) / 0.45); h0, w0 = al.shape; img = img.copy()
+                    for (mx_, my_), oo in zip(M, o_):
+                        if oo < 0.01: continue
+                        rr_ = 6.6 * (0.6 + 0.4 * oo) + 1.6 * math.sin(mx_ * 3.1); cx0, cy0 = mx_ + w0 / 2, my_ + h0 * 0.435 - 14 * (1 - oo); a0_, a1_, b0_, b1_ = int(max(0, cy0 - 10)), int(min(h0, cy0 + 11)), int(max(0, cx0 - 10)), int(min(w0, cx0 + 11)); yy, xx = np.mgrid[a0_:a1_, b0_:b1_].astype('float32'); dd = np.hypot(xx - cx0, yy - cy0); mk = (np.clip(rr_ - dd + 0.5, 0, 1) * oo)[..., None]; sh = np.clip(0.50 + 0.62 * (cx0 - xx + cy0 - yy) / (1.42 * rr_), 0.16, 1.1); hl = np.exp(-((xx - cx0 + 0.35 * rr_) ** 2 + (yy - cy0 + 0.4 * rr_) ** 2) / (0.09 * rr_ ** 2 + 0.6)); halo = np.exp(-(np.maximum(dd - rr_, 0) / 1.8) ** 2)[..., None] * oo; img[a0_:a1_, b0_:b1_] = img[a0_:a1_, b0_:b1_] * (1 - 0.55 * halo) * (1 - mk) + (np.array([1.0, 0.44, 0.10], 'float32') * sh[..., None] * 1.15 + s.QWM * 0.7 * hl[..., None]) * mk
+                s._qglow(X_, Y_, s.QIC, 0.055 * v, 230 * k)
+                if k < 0.999: h_, w_ = al.shape; img = cv2.resize(img, (int(w_ * k), int(h_ * k)), interpolation=cv2.INTER_AREA); al = cv2.resize(al, (int(w_ * k), int(h_ * k)), interpolation=cv2.INTER_AREA)
+                s._qput(img, al * v, X_, Y_, 0.435); j = (s.rnd[:5200, 4] * (len(sp) - 1)).astype(int); jx_, jy_ = (s.rnd[:5200, 0] - 0.5) * 2.4, (s.rnd[:5200, 1] - 0.5) * 2.4; wv = np.exp(-(((sp[j, 0] / 170 * 0.5 + 0.6 * sp[j, 1] / 170 - 0.33 * t) % 1 - 0.5) / 0.09) ** 2); s._qp(X_ + sp[j, 0] * 2 * k + jx_, Y_ + sp[j, 1] * 2 * k + jy_, s.QWM, v * wv * (0.55 + 0.5 * un) * 0.9, 1.5)
+            s._qlab(cx, 128, 'THE OUTER LAYER', s.QGD, w('outer', 0.6, 0.2) * (1 - two) * a3); s._qlab(cx - 232, 690, 'NEVER BUILT IT UP', s.QIC, w('never', 0.5, -0.1) * a3); s._qlab(cx + 232, 690, 'BUILT IT UP, UNTOUCHED', s.QIC, w('others', 0.5, 0.2) * a3)
+        if a4 > 0.01:                                                              # the walk
+            yg = 716.0; clo = w('close', 1.8, -0.5); q_ = w('quicker', 1.2, -0.3); mood = w('less', 2.0, -0.3); gene = w('edge', 1.4, -0.7); hzn = np.exp(-np.clip(yg - Y, 0, None) / 250) * (Y < yg + 2) * side
+            cl = np.clip(s._qnoise(960, 540, 120, 74, 5, 2.8) - 0.30 - 0.62 * mood * np.exp(-((X - cx - 60) / 420) ** 2), 0, 1); s._im += (hzn * (0.55 + 0.6 * n1) * a4)[..., None] * np.array([0.035, 0.09, 0.14], 'float32') + (np.exp(-((X - cx - 90) / 360) ** 2 - ((Y - yg) / 230) ** 2) * mood * (0.5 + 0.5 * n1) * a4 * (Y < yg + 2) * side)[..., None] * (s.QGD * 0.42 + s.CORAL * 0.10); s._im += (cl * np.exp(-((Y - 330) / 120) ** 2) * side * a4 * (1 - 0.9 * mood))[..., None] * np.array([0.20, 0.26, 0.33], 'float32')
+            sp_ = tau - T['share']; sp2 = max(0, tau - T['quicker']); go = 0.92 * sp_ + 0.40 * sp2 * min(1, sp2 / 1.5) * 0.9; adv = go * 88
+            who = [(-2, 0.94, 1, 1, s.QPK * 0.55 + s.QWM * 0.35), (-1, 1.02, 0, 0, s.QIC * 0.85), (0, 1.0, 0, 1, s.QWM * 0.95), (1, 0.97, 1, 2, s.QGN * 0.7 + 0.12), (2, 0.90, 2, 0, s.QGD * 0.55 + s.QIC * 0.3)]
+            for j_ in (0, 4, 1, 3, 2):
+                q, hh, we, ha, c_ = who[j_]; far = 330 * (1 if q > 0 else -1) * (1 - clo) if q else 0; X_ = cx + 20 + q * 92 + far; a_ = a4 * (1 if q == 0 else clo); H = int(150 * hh); body = s._qbody(s._qjoints('walk', 2 * math.pi * (go * 0.92 + 0.17 * j_), 0.82 + 0.30 * q_, we, ha), H)
+                tr = np.linspace(0, 1, 260); 
+                s._qp(X_ - 14 - tr * 150, yg - 5 - 9 * tr * np.abs(np.sin(tr * 7 + 5 * t + j_)), s.QGN * 0.7 + s.QWM * 0.3, a_ * q_ * (1 - tr) ** 1.6 * 4.5, 1.8)
+                s._im += (np.exp(-((X - X_ + 14) / 74) ** 2 - ((Y - yg - 7) / 9) ** 2) * 0.20 * a_)[..., None] * c_; s._qstand(body, X_, yg + 2, c_, lx=0.2 + 0.4 * mood, ly=0.62, a=a_, amb=0.16 + 0.06 * mood, dif=0.9, rim=0.75, rcol=s.QWM * mood + s.QIC * (1 - mood))
+            for q in (-1.5, -0.5, 0.5, 1.5): s._qglow(cx + 20 + q * 92, yg - 170, s.QWM, 0.10 * clo ** 3 * a4, 44)
+            ph_ = np.linspace(0, 1, 2600); gx = 1010 + 880 * ph_; an = (gx + adv) * 0.030; amp = 26; ed = np.clip((gx - 1010) / 120, 0, 1) * np.clip((1890 - gx) / 80, 0, 1)
+            for sg, c_ in ((1, s.QIC), (-1, s.QGN)): y_ = 762 + sg * amp * np.sin(an); dp = 0.55 + 0.45 * sg * np.cos(an); s._qp(gx, y_, c_, a4 * ed * dp * (0.25 + 0.85 * gene), 1.1)
+            n0 = int((1010 + adv) * 0.030 / (math.pi / 6)); 
+            for m_ in range(n0 - 2, n0 + 56):
+                rx = m_ * math.pi / 6 / 0.030 - adv
+                if 1015 < rx < 1885: s_ = math.sin(m_ * math.pi / 6); special = (m_ % 19) == 7; s._qline([(rx, 762 - amp * s_), (rx, 762 + amp * s_)], 40, s.QGD if special else s.QIC * 0.8, a4 * float(np.interp(rx, [1010, 1130, 1810, 1890], [0, 1, 1, 0])) * (0.10 + 0.30 * gene + (2.2 * gene if special else 0)), 1.0 + 0.5 * special)
+            s._qlab(cx, 822 - 4, 'A SMALL EDGE IN THEIR GENES', s.QGD, w('edge', 0.6) * a4)
+        s._qbase(cx + s.gau[:, 0] * 300, 420 + s.gau[:, 1] * 230, s.QIC, 0.9 * (s.rnd[:, 2] > 0.965) * (0.6 + 0.4 * np.sin(1.4 * t + 30 * s.rnd[:, 3])) * np.clip((cx + s.gau[:, 0] * 300 - 1010) / 60, 0, 1), 0.95)
+        return s._qend(cfg)
+    def _qroom(s, kind, t, W_=236, H_=166):
+        """One lit room as a shadow play: a mask of what stands in front of the lamp. Drawn four times too large and shrunk."""
+        z = 2; M = np.zeros((H_ * z, W_ * z), 'uint8'); P = lambda q: tuple(int(round(v * z * 16)) for v in q); sn, cs = math.sin, math.cos
+        def ln(*q, th=8):
+            for a, b in zip(q[:-1], q[1:]): cv2.line(M, P(a), P(b), 255, max(1, int(th * z)), cv2.LINE_AA, 4)
+        dot = lambda x, y, r: cv2.circle(M, P((x, y)), int(r * z * 16), 255, -1, cv2.LINE_AA, 4); poly = lambda *q: cv2.fillPoly(M, [np.array([P(v) for v in q], 'int32')], 255, cv2.LINE_AA, 4); F = H_ - 6
+        def stand(x, h=112, lean=0.0, face=1, hair=0, skirt=False):                 # a standing body; gives back the shoulder
+            sx, sy = x + lean * h, F - 0.80 * h; ln((x - 5, F - 3), (x - 3 + lean * 0.4 * h, F - 0.48 * h), th=10); ln((x + 6, F - 3), (x + 3 + lean * 0.4 * h, F - 0.48 * h), th=10); ln((x + lean * 0.4 * h, F - 0.46 * h), (sx, sy + 6), th=21); poly((x - 14, F - 0.22 * h), (x + 15, F - 0.22 * h), (sx + 9, sy + 14), (sx - 9, sy + 14)) if skirt else None; ln((sx, sy), (sx + 2 * face, sy - 12), th=7); dot(sx + 3 * face, sy - 0.135 * h - 4, 9.5); dot(sx - 6 * face, sy - 0.18 * h - 3, 6) if hair else None; return sx, sy + 4
+        def sit(x, y, face=1, hair=0, back=0.0):                                    # a seated one, hips at x, y
+            sx, sy = x - face * back * 40, y - 46; ln((x, y), (sx, sy), th=21); ln((x, y + 3), (x + face * 34, y + 1), th=12); ln((x + face * 34, y + 1), (x + face * 36, F - 3), th=10); ln((x + face * 36, F - 3), (x + face * 46, F - 3), th=6); ln((sx, sy), (sx + 2 * face, sy - 12), th=7); dot(sx + 3 * face, sy - 21, 9.5); dot(sx - 6 * face, sy - 25, 6) if hair else None; return sx, sy + 4
+        if kind == 'read':
+            ln((74, F - 36), (74, F - 88), th=22); ln((74, F - 26), (122, F - 26), th=24); ln((66, F - 4), (66, F - 20), th=5); ln((126, F - 4), (126, F - 20), th=5); x, y = sit(92, F - 42, 1, 1, 0.12); ln((x, y), (x + 14, y + 26), (x + 34, y + 14), th=7); q = 2 * sn(0.5 * t); poly((x + 28, y + 16), (x + 46, y - 4 + q), (x + 49, y - 1 + q), (x + 33, y + 20)); poly((x + 30, y + 18), (x + 56, y + 6), (x + 57, y + 10), (x + 33, y + 22)); ln((182, F), (182, 50), th=3); poly((164, 58), (200, 58), (192, 32), (172, 32)); ln((172, F - 2), (192, F - 2), th=4)
+        elif kind == 'piano':
+            poly((136, F), (136, F - 74), (196, F - 74), (196, F)); poly((112, F - 46), (140, F - 46), (140, F - 38), (112, F - 38)); ln((116, F), (116, F - 40), th=4); ln((44, F - 34), (84, F - 34), th=6); ln((50, F), (50, F - 32), th=4); ln((78, F), (78, F - 32), th=4); x, y = sit(64, F - 40, 1, 0, -0.10 + 0.05 * sn(1.4 * t)); a = 3 * sn(7 * t); ln((x, y), (x + 20, y + 24), (118, F - 52 + a), th=7); ln((x, y), (x + 22, y + 20), (126, F - 52 - a), th=7); poly((152, F - 74), (180, F - 74), (176, F - 92), (156, F - 92))
+        elif kind == 'dance':
+            c = 9 * sn(1.3 * t); x1, y1 = stand(100 + c, 116, 0.05 * cs(1.3 * t), 1); x2, y2 = stand(136 + c, 106, -0.06 + 0.05 * cs(1.3 * t), -1, 1, True); ln((x1, y1), (x1 - 2 + 16, y1 + 22), (x2 - 2, y2 + 22), th=7); u_ = 6 * sn(1.3 * t); ln((x1, y1), (x1 + 22, y1 - 6), (x1 + 46, y1 - 22 + u_), th=6); ln((x2, y2), (x1 + 46, y1 - 22 + u_), th=6)
+        elif kind == 'paint':
+            ln((158, F), (172, 44), th=4); ln((196, F), (178, 44), th=4); poly((140, 52), (200, 46), (203, 104), (143, 110)); x, y = stand(86, 114, 0.02, 1, 1, True); a = 1.8 * t; ln((x, y), (x + 26, y + 16), (134 + 5 * sn(a), y + 4 + 11 * cs(a * 0.8)), th=7); ln((x, y), (x + 12, y + 28), (x + 28, y + 34), th=7); dot(x + 32, y + 34, 7)
+        elif kind == 'plants':
+            x, y = stand(78, 114, 0.04, 1); ln((x, y), (x + 20, y + 22), (x + 44, y + 16), th=7); poly((x + 40, y + 10), (x + 60, y + 10), (x + 58, y + 30), (x + 42, y + 30)); ln((x + 58, y + 24), (x + 76, y + 6), th=4)
+            for px, h in ((160, 40), (190, 58), (214, 34)):
+                poly((px - 11, F - 22), (px + 11, F - 22), (px + 8, F), (px - 8, F)); ln((px, F - 20), (px + 2 * sn(t + px), F - 22 - h), th=3)
+                for j in range(5): b = (F - 28 - h * (j + 1) / 5.5); g = 1 if j % 2 else -1; e = 13 - j; cv2.ellipse(M, (int((px + g * e * 0.7) * z), int(b * z)), (int(e * 0.75 * z), int(4 * z)), -28 * g + 4 * sn(t + j), 0, 360, 255, -1, cv2.LINE_AA)
+        elif kind == 'cook':
+            poly((132, F), (132, F - 46), (206, F - 46), (206, F)); poly((146, F - 48), (184, F - 48), (184, F - 68), (146, F - 68)); ln((184, F - 62), (198, F - 64), th=4); x, y = stand(98, 112, 0.05, 1, 1); a = 3.2 * t; ln((x, y), (x + 18, y + 22), (164 + 7 * cs(a), F - 82 + 2 * sn(a)), th=7); ln((164 + 7 * cs(a), F - 84), (166 + 9 * cs(a), F - 62), th=3)
+            for px in (38, 52, 66): ln((px, 30), (px, 46), th=2); cv2.ellipse(M, (int(px * z), int(52 * z)), (int(6 * z), int(7 * z)), 0, 0, 360, 255, -1, cv2.LINE_AA)
+            ln((28, 30), (78, 30), th=3)
+        elif kind == 'talk':
+            ln((86, F - 46), (154, F - 46), th=6); ln((120, F - 44), (120, F), th=6); ln((104, F - 2), (136, F - 2), th=5); x, y = sit(58, F - 38, 1, 0); x2, y2 = sit(182, F - 38, -1, 1); a = 7 * sn(2.1 * t); ln((x, y), (x + 20, y + 20), (x + 34, y + 6 - max(0, a)), th=7); ln((x2, y2), (x2 - 20, y2 + 20), (x2 - 36, y2 + 8 - max(0, -a)), th=7)
+            for px in (46, 194): ln((px, F - 30), (px, F - 84), th=5); ln((px, F - 30), (px + (24 if px < 100 else -24), F - 30), th=5)
+            poly((104, F - 50), (114, F - 50), (113, F - 60), (105, F - 60)); poly((128, F - 50), (138, F - 50), (137, F - 60), (129, F - 60))
+        elif kind == 'stars':
+            x, y = stand(88, 112, 0.05, 1); ln((118, F - 78), (182, F - 118), th=11); ln((108, F - 72), (120, F - 79), th=7); ln((146, F - 94), (134, F), th=4); ln((146, F - 94), (148, F), th=4); ln((146, F - 94), (166, F), th=4); ln((x, y), (x + 14, y + 20), (120, F - 74), th=7)
+        elif kind == 'rest':
+            ln((70, F - 34), (176, F - 34), th=22); ln((68, F - 40), (62, F - 76), th=18); ln((178, F - 40), (180, F - 58), th=16); ln((76, F), (76, F - 20), th=5); ln((170, F), (170, F - 20), th=5); ln((96, F - 54), (158, F - 48), th=17); dot(82, F - 68, 10); ln((88, F - 60), (98, F - 54), th=9); q = 1.5 * sn(1.1 * t); cv2.ellipse(M, (int(128 * z), int((F - 62 - q) * z)), (int(17 * z), int(9 * z)), 0, 0, 360, 255, -1, cv2.LINE_AA); dot(144, F - 71 - q, 7); poly((139, F - 75 - q), (141, F - 84 - q), (145, F - 77 - q)); poly((144, F - 77 - q), (149, F - 84 - q), (150, F - 74 - q)); ln((112, F - 60), (104, F - 72 + 3 * sn(1.7 * t)), th=3)
+        elif kind == 'stretch':                                                    # the same step, in both windows, at the same moment
+            a = 0.5 - 0.5 * cs(2.0 * t); lean = 0.10 * sn(1.0 * t); x, y = stand(118, 116, lean, 1); 
+            for g in (-1, 1): b = 0.3 + 2.5 * a; ln((x + g * 6, y), (x + g * (6 + 24 * sn(b)), y + 24 * cs(b)), (x + g * (6 + 24 * sn(b) + 22 * sn(b + 0.15)), y + 24 * cs(b) + 22 * cs(b + 0.15)), th=7)
+        return cv2.resize(M, (W_ // 2, H_ // 2), interpolation=cv2.INTER_AREA).astype('float32') / 255
+    def k_ninewindows(s, cfg, u, tau, t):
+        """A block of flats at night: nine windows, nine different lives. Two windows then do the same exercise, step for step, and carry the same drop of blood; and a board of exactly 89 lamps on the roof reads the windows, and calls two of three right."""
+        Q = s._q0(cfg, u, tau); w = lambda k_, d_=0.8, l_=0.0: s._qw(k_, tau, d_, l_); T = s._qT; X, Y = Q['X'], Q['Y']; rs = np.random.RandomState(6); ox = 86
+        wx = [ox + 24 + 272 * (k % 3) for k in range(9)]; wy = [252 + 204 * (k // 3) for k in range(9)]; W_, H_ = 236, 166; n1 = s._qnoise(960, 540, 170, 81, 5, 2.4)
+        if 'wall' not in Q:
+            a = np.zeros((540, 960), 'float32'); br = s._qnoise(960, 540, 3.2, 82, 2, 3.0); m = ((X > ox - 8) & (X < ox + 836) & (Y > 236)).astype('float32'); course = 0.75 + 0.25 * ((Y / 9) % 1 > 0.22); Q['wall'] = m * (0.35 + 0.55 * br + 0.3 * s._qnoise(960, 540, 60, 83, 3)) * course * np.clip((X - ox + 200) / 900, 0.3, 1)
+        s._im += (np.exp(-((X - 500) / 560) ** 2 - ((Y - 330) / 260) ** 2) * (0.3 + 0.8 * n1))[..., None] * np.array([0.035, 0.08, 0.13], 'float32'); s._im = s._im * (1 - (Q['wall'] > 0)[..., None] * 0.9) + Q['wall'][..., None] * np.array([0.030, 0.070, 0.095], 'float32')
+        kinds = ['read', 'dance', 'piano', 'plants', 'talk', 'paint', 'cook', 'rest', 'stars']; hue = np.array([[1.0, .70, .36], [1.0, .52, .46], [.95, .78, .50], [.62, .88, .58], [1.0, .66, .34], [.98, .74, .56], [1.0, .60, .30], [.46, .66, .98], [.42, .56, .92]], 'float32'); order = [4, 1, 6, 2, 3, 8, 0, 5, 7]; ex = w('often', 1.0, -0.4) * (1 - w('computer', 0.9, -0.5)); bl = w('blood', 0.9, -0.5) * (1 - w('computer', 0.9, -0.5)); pc = w('computer', 1.0, -0.2); verd = w('tell', 1.0)
+        for k in range(9):
+            o_ = float(ease((tau - T['way'] + 0.5 - 0.62 * order.index(k)) / 0.7)) if order.index(k) else float(ease((tau - 0.9) / 0.8)); x0, y0 = wx[k], wy[k]; pair = k in (3, 4); f = o_ * (1 - (0.80 * ex if not pair else 0)) * (1 - 0.45 * pc * (1 - verd)) * (1 - (0.72 * verd if k < 6 else 0)); jx, jy = x0 // 2, y0 // 2; h_, w_ = H_ // 2, W_ // 2; yy, xx = np.mgrid[0:h_, 0:w_].astype('float32'); lx, ly = {0: (91, 22), 7: (112, 34)}.get(k, (w_ * 0.5, 14))
+            lamp = 0.28 + 0.95 * np.exp(-((xx - lx) / 46) ** 2 - ((yy - ly) / 40) ** 2); fl = 1 + (0.13 * math.sin(5 * t) * math.sin(2.3 * t) if k == 7 else 0.02 * math.sin(3 * t + k)); room = np.repeat((lamp * f * fl * 0.62)[..., None], 3, 2) * (hue[k] * (1 - (ex if pair else 0)) + s.QWM * (ex if pair else 0)); room = room + 0.018
+            sil = s._qroom(kinds[k], t + k) if f > 0.02 else np.zeros((h_, w_), 'float32')
+            if pair and ex > 0.01: sil = sil * (1 - ex) + s._qroom('stretch', t) * ex * (1 - bl)
+            room = room * (1 - 0.93 * sil[..., None]) + (np.clip(cv2.GaussianBlur(sil, (0, 0), 1.3) - sil, 0, 1) * f * 0.25)[..., None] * s.QWM; room = room * (1 - 0.60 * (bl if pair else 0)); tw_ = 1.0 if k == 3 else 0.965
+            if k == 8: room += (np.exp(-((xx - 96) / 16) ** 2 - ((yy - 14) / 12) ** 2) * 0.25 * f)[..., None] * s.QIC
+            s._im[jy:jy + h_, jx:jx + w_] = room; fr = np.array([(x0, y0), (x0 + W_, y0), (x0 + W_, y0 + H_), (x0, y0 + H_), (x0, y0)], 'float32'); vc, va = s.QIC * 0.75, 0.55 + 0.35 * f
+            if k >= 6: r_ = w('only', 0.28, 0.02 + 0.42 * (k - 6)); vc = vc * (1 - r_) + (s.QGN if k < 8 else s.CORAL) * r_; va += 1.6 * r_; s._qglow(x0 + W_ / 2, y0 + H_ / 2, s.QGN if k < 8 else s.CORAL, 0.06 * r_, 150)
+            s._qline(fr, 820, vc, va, 0.95); s._qline([(x0 + W_ / 2, y0 + 2), (x0 + W_ / 2, y0 + H_ - 2)], 150, s.QIC * 0.3, 0.25 * (1 - ex) + 0.02, 0.9); s._qline([(x0 - 7, y0 + H_ + 6), (x0 + W_ + 7, y0 + H_ + 6)], 260, s.QIC, 0.55 + 0.4 * f, 1.0)
+            s._im += (np.exp(-((X - x0 - W_ / 2) / 150) ** 2 - ((Y - y0 - H_ / 2) / 110) ** 2) * 0.055 * f)[..., None] * hue[k] * (Q['wall'] > 0)[..., None]
+            if pair and bl > 0.01:                                                 # one drop each, and nothing in it to tell them apart
+                cx_, cy_ = x0 + W_ / 2, y0 + H_ / 2 + 10; dx, dy = X - cx_, Y - cy_; q = np.clip((-dy + 8) / 58, 0, 1); rad = np.where(dy > -8, np.hypot(dx, dy + 0) / (34 * tw_), np.abs(dx) / np.maximum(34 * tw_ * (1 - q) ** 0.75 * np.sqrt(1 - (8 / 34) ** 2 * 0), 0.5)); ins = np.clip((1 - rad) * 14, 0, 1) * (dy > -66) * (dy < 36); sh = 0.28 + 0.85 * np.exp(-((dx + 12) ** 2 + (dy + 2) ** 2) / 300) + 0.35 * np.clip(rad, 0, 1) ** 4; s._im = s._im * (1 - ins[..., None] * bl) + (ins * sh * bl)[..., None] * np.array([1.0, 0.36, 0.34], 'float32') * 1.0; s._qglow(cx_, cy_, s.CORAL, 0.10 * bl, 60)
+                for j in range(7): an = j * 2.4 + (1.9 + 0.35 * math.sin(3.7 * j) if k == 4 else 0.0); s._qp([cx_ + 5 * math.sqrt(j) * 2.0 * math.cos(an + 0.3 * t)], [cy_ + 4 + 4 * math.sqrt(j) * 2.0 * math.sin(an + 0.3 * t)], s.QWM, 34 * bl, 2.2)
+        # the board of 89 lamps
+        n = np.arange(89); r_ = np.where(n < 29, 0, np.where(n < 59, 1, 2)); c_ = np.where(n < 29, n + 0.5, np.where(n < 59, n - 29, n - 59)); bx, by = ox + 43 + c_ * 26.0 - 6, 148 + r_ * 26; on = np.clip((tau - T['given'] - 0.25 - 0.75 * n / 89) / 0.2, 0, 1); tw = 0.75 + 0.25 * np.sin(6 * t + n * 1.7)
+        brd = pc; s._qlab(ox + 414, 160, 'NINE INVENTED LIVES, TO ILLUSTRATE', s.QIC, w('way', 0.6, 0.1) * (1 - w('computer', 0.5, -0.7))); s._qp(bx, by, s.QIC, 16 * brd * (1 - on), 2.6); s._qp(bx, by, s.QGN * 0.7 + 0.25, on * (150 + 60 * tw), 3.6); s._qp(bx, by, s.QGN, on * 130 * tw, 10.0); s._qline([(ox + 14, 130), (ox + 814, 130), (ox + 814, 218), (ox + 14, 218), (ox + 14, 130)], 1700, s.QIC, 0.9 * brd, 0.9)
+        for x_ in (ox + 120, ox + 700): s._qline([(x_, 218), (x_, 238)], 30, s.QIC, 0.5 * brd, 1.2)
+        s._qline([(ox - 8, 238), (ox + 836, 238)], 900, s.QIC, 0.8, 1.0)
+        scan = (tau - T['about']) / 1.7                                               # it reads the block from top to bottom
+        if 0 < scan < 1: ys = 240 + 600 * scan; s._im += (np.exp(-((Y - ys) / 26) ** 2) * (X > ox) * (X < ox + 828) * 0.20 * math.sin(math.pi * scan))[..., None] * s.QGN; s._qline([(ox, ys), (ox + 828, ys)], 900, s.QGN, 1.6 * math.sin(math.pi * scan), 1.0)
+        e2 = ex; s._qlab(wx[3] + W_ / 2, wy[3] - 34, 'SUPER AGER', s.QGD, e2); s._qlab(wx[4] + W_ / 2, wy[4] - 34, 'NEIGHBOUR', s.QIC, e2); s._qlab((wx[3] + wx[4] + W_) / 2, wy[6] - 33, 'REPORTED: JUST AS OFTEN', s.QWM, w('same', 0.5, -0.4) * (1 - w('blood', 0.5, -0.6))); s._qlab((wx[3] + wx[4] + W_) / 2, wy[6] - 33, 'NO DIFFERENCE FOUND', s.QWM, bl * w('blood', 0.6, 0.3))
+        for k, tx in ((6, 'RIGHT'), (7, 'RIGHT '), (8, 'WRONG')): s._qlab(wx[k] + W_ / 2, wy[k] - 34, tx, s.QGN if k < 8 else s.CORAL * 1.1, w('only', 0.28, 0.02 + 0.42 * (k - 6)))
+        s._qlab(ox + 646, 92, '89 FACTS, ONE LAMP EACH', s.QGN, w('facts', 0.6, -0.1))
+        q = s.rnd; gx, gy = ox - 6 + q[:, 0] * 840, 240 + q[:, 1] * 600; free = ~((((gx - wx[0]) % 272) < W_ + 4) & (((gy - wy[0]) % 204) < H_ + 4)); s._qbase(gx, gy, s.QIC, 0.5 * free * (q[:, 2] > 0.70) * (0.4 + 0.6 * q[:, 3]), 0.8)
+        return s._qend(cfg)
+    def k_whicharrow(s, cfg, u, tau, t):
+        """A great tree whose crown is a brain, and people on the grass. A stream of light runs between them: one way, then the other, then it stops, because nobody knows. At the close the crown lets words go like leaves, one of the people hurries, one keeps every light, and all of them walk together under the tree."""
+        Q = s._q0(cfg, u, tau); w = lambda k_, d_=0.8, l_=0.0: s._qw(k_, tau, d_, l_); T = s._qT; X, Y = Q['X'], Q['Y']; bx, by = 1492.0, 508.0; Wb = 300
+        if 'bt' not in Q:
+            rgb, al, band, sp, G = s._qbrain(Wb); L = rgb.sum(2); h, w_ = al.shape; rs = np.random.RandomState(77); ys, xs = np.nonzero((al > 0.5) & (np.mgrid[0:h, 0:w_][0] < h * 0.80)); keep = rs.rand(len(xs)) < np.clip(0.25 + 0.9 * G[ys, xs], 0, 1); xs, ys = xs[keep], ys[keep]; i = rs.randint(0, len(xs), 26000); px = (xs[i] + rs.rand(26000) - w_ / 2) * 2 + rs.normal(0, 2.2, 26000); py = (ys[i] + rs.rand(26000) - h * 0.435) * 2 + rs.normal(0, 2.2, 26000); tr = s._qtree(41, 430, bx + 50, 824, 400, 1.0, 7)
+            Q['bt'] = (px.astype('float32'), py.astype('float32'), (L[ys[i], xs[i]] / 1.7).astype('float32'), G[ys[i], xs[i]].astype('float32'), rs.rand((26000)).astype('float32'), rs.rand(26000).astype('float32'), tr)
+        px, py, L, G, r1, r2, tr = Q['bt']; gath = w('itis', 3.4, -0.6); warm = max(0.25, w('everything', 1.6, -1.4)); wm2 = w('itis', 2.0, -0.2)
+        n1 = s._qnoise(960, 540, 170, 91, 5, 2.4); hill = 800 - 34 * np.exp(-((X - bx) / 520) ** 2); sky = np.exp(-np.clip(hill - Y, 0, None) / 210) * np.clip((hill - Y) / 4 + 1, 0, 1); s._im += (sky * (0.35 + 0.8 * n1))[..., None] * np.array([0.035, 0.095, 0.15], 'float32') + (np.exp(-((X - 1240) / 520) ** 2 - ((Y - 800) / 190) ** 2) * (Y < hill) * (0.4 + 0.6 * n1) * wm2)[..., None] * (s.QGD * 0.30 + s.CORAL * 0.08)
+        s._im *= np.clip((Y - 262) / 90, 0, 1)[..., None]; gr = s._qnoise(960, 540, 26, 92, 4, 5.0); fl = np.clip((Y - hill) / 5, 0, 1) * np.exp(-np.clip(Y - hill, 0, None) / 60); s._im += (fl * (0.3 + 0.9 * gr) * (0.5 + 0.9 * np.exp(-((X - bx) / 420) ** 2)))[..., None] * (np.array([0.05, 0.16, 0.16], 'float32') + s.QGD * 0.09 * wm2)
+        # the tree
+        hw = tr['h']; sw = 2.0 * np.sin(0.8 * t + hw * 2) * hw; s._qsoft(tr['X'] + sw, tr['Y'], (np.array([0.44, 0.58, 0.70], 'float32')[None] + s.QWM[None] * 0.22 * wm2) * (tr['sh'] * 0.85)[:, None], np.where(tr['S'] < 0.9, 0.3, 0.8), 0.62, 1.6)
+        pulse = np.exp(-((((px / 640 + 0.35 * py / 420) + 0.5 - 0.20 * t) % 1 - 0.5) / 0.10) ** 2); q = r1; pal = np.where((q < 0.62)[:, None], s.QGN[None] * 0.85 + 0.08, np.where((q < 0.84)[:, None], s.QGD[None], s.QPK[None])); mixw = wm2 * 0.4; pal = pal * (1 - mixw) + s.QGD[None] * mixw; X_ = bx + px + 3 * np.sin(0.9 * t + py * 0.01) + 1.4 * np.sin(2.2 * t + r2 * 6); Y_ = by + py + 1.2 * np.sin(1.9 * t + r1 * 6); b = (0.10 + 1.25 * L) * (0.55 + 0.75 * r2) * (0.92 + 0.35 * warm)
+        s._qsoft(X_, Y_, pal * b[:, None], np.full(len(X_), 0.62, 'float32') * np.clip(0.3 + G, 0, 1), 1.05, 1.2); on = r2 > 0.62; s._qp(X_[on], Y_[on], pal[on] * 0.65 + 0.3, (b * (0.9 + 1.6 * pulse) * 1.5)[on], 1.0); s._qglow(bx, by, s.QGN * (1 - mixw) + s.QGD * mixw, 0.05 + 0.05 * wm2, 250)
+        # people on the grass
+        soc, che, qk = w('sociable', 0.8, -0.3), w('cheerful', 0.8, -0.3), w('quick', 0.9, -0.3); wf = w('faster', 2.4, -1.2) * (1 - gath); few = w('rare', 1.2, -0.3) * (1 - w('itis', 0.9, -1.0)); xs_ = [300, 392, 560, 742]; tgt = [1010, 1096, 1186, 1286]; ppl = [('right', 1, 1, s.QPK * 0.55 + s.QWM * 0.35, soc, 91), ('left', 0, 0, s.QIC * 0.9, soc, 95), ('up', 2, 2, s.QGD * 0.7 + s.QWM * 0.25, che, 90), ('walk', 0, 1, s.QGN * 0.7 + 0.14, qk, 94)]
+        for j_, (pose, we, ha, c_, lit, H) in enumerate(ppl):
+            x_ = xs_[j_] + (tgt[j_] - xs_[j_]) * gath + (150 * wf if j_ == 3 else 0); go = gath > 0.002 and gath < 0.995 or gath >= 0.995; L_ = 0.42 + 0.58 * lit
+            moving = (j_ == 3 and (qk > 0.05 or wf > 0)) or (0.002 < gath); ph = 2 * math.pi * (0.95 * t + 0.21 * j_); 
+            if moving: k_ = (0.72 + 0.35 * max(wf, 0)) if gath < 0.002 else 0.85; body = s._qbody(s._qjoints('walk', ph * (1 + 0.0 * wf), k_, we, ha), H)
+            else: P_ = s._qjoints('stand', 0.8 * t + j_, wear=we, hair=ha); P2 = s._qjoints(pose if pose != 'walk' else 'stand', 0.8 * t + j_, wear=we, hair=ha); e_ = lit * (1 - w('so', 1.0, -0.2) * (j_ == 2)); body = s._qbody([tuple(a * (1 - e_) + b_ * e_ for a, b_ in zip(p_, q_)) for p_, q_ in zip(P_, P2)], H)
+            dimp = 1 - 0.5 * few * (j_ != 1); yb = 822 - 6 * gath; s._im += (np.exp(-((X - x_) / 62) ** 2 - ((Y - yb - 2) / 9) ** 2) * 0.24 * L_ * dimp)[..., None] * c_; s._qstand(body, x_, yb, c_ * (L_ * dimp + (0.35 * few if j_ == 1 else 0)), lx=0.7, ly=0.5, amb=0.18, dif=0.9, rim=0.75, rcol=s.QWM)
+            if j_ == 3: tr_ = np.linspace(0, 1, 260); s._qp(x_ - 14 - tr_ * 190, yb - 6 - 10 * tr_ * np.abs(np.sin(tr_ * 7 + 6 * t)), s.QGN * 0.7 + s.QWM * 0.3, max(0.7 * qk * (1 - w('notother', 1.0)), 1.6 * wf) * (1 - tr_) ** 1.5 * 6, 1.9)
+        s._qglow(346, 640, s.QWM, 0.10 * soc * (1 - gath), 40)
+        if few > 0.01: k = np.arange(40); an = k * 2.39996 + 0.35 * t; lv = (k + 0.5) / 40; s._qp(392 + (50 - 14 * lv) * np.cos(an), 812 - 150 * lv + 9 * np.sin(an), s.QGD, few * (40 + 26 * np.sin(2 * t + k)) * (0.55 - 0.45 * np.sin(an)), 2.4)      # every light held close round one person
+        # the stream between them
+        fwd = w('healthy', 1.0, -0.2) * (1 - w('notother', 0.7, -0.2)); ask = (1 - w('healthy', 0.8, -0.2)) * w('nobody', 0.8, -0.2); rev = w('notother', 0.9, -0.1) * (1 - w('trial', 1.0, -0.4)); none = w('trial', 0.9, 0.0) * (1 - w('so', 0.8, -0.3)); f = np.linspace(0, 1, 3000); ax_ = np.array([1212.0, 872.0]); xx = ax_[0] + (ax_[1] - ax_[0]) * f; yy = 612 + 84 * f - 62 * np.sin(np.pi * f); wd = (s.gau[:3000, 0]) * (7 + 5 * np.sin(np.pi * f)); dirn = 0.5 + 0.5 * math.sin(2.6 * tau)
+        for a_, sg, c_ in ((fwd + ask * dirn, 1, s.QGN * 0.6 + s.QWM * 0.4), (0.8 * rev + ask * (1 - dirn), -1, s.CORAL)):
+            if a_ < 0.01: continue
+            fl_ = 0.5 + 0.5 * np.sin((f * sg - 0.55 * t) * 2 * np.pi * 5); s._qp(xx, yy + wd, c_, a_ * (0.5 + 2.4 * fl_ ** 3) * np.sin(np.pi * np.clip(f, 0.03, 0.97)) ** 0.4, 1.4); s._qp(xx, yy, c_, a_ * 0.9, 1.2); tip, bk = (xx[-1], yy[-1]) if sg > 0 else (xx[0], yy[0]), sg; d_ = np.array([-0.80, 0.60]) if sg > 0 else np.array([0.80, -0.35]); d_ /= np.hypot(*d_); nrm = np.array([-d_[1], d_[0]]); A_ = np.array(tip) + d_ * 14
+            for z_ in (-1, 1): s._qline([A_, A_ - d_ * 44 + nrm * 26 * z_], 260, c_, 2.6 * a_, 1.7)
+            s._qglow(A_[0], A_[1], c_, 0.22 * a_, 34)
+        s._qp(xx, yy, s.QIC, none * 1.5 * (np.sin(f * 2 * np.pi * 11) > 0.1) * (0.8 + 0.2 * math.sin(3 * t)), 1.2); s._qlab(1030, 486, '?', s.QWM, max(none, 0.8 * ask), 74)
+        # words let go like leaves
+        for i_, (wd_, x_, y_, sz) in enumerate((('halcyon', 1010, 452, 44), ('quip', 1106, 338, 42), ('mellow', 1800, 300, 40), ('lilt', 1016, 590, 42), ('candour', 1784, 700, 40), ('evergreen', 1130, 690, 44))):
+            p = float(np.clip((tau - T['words'] + 0.35 - 0.24 * i_) / 1.8, 0, 1)); 
+            if p <= 0: continue
+            e_ = 1 - (1 - p) ** 3; a_ = min(1, 2.4 * p) * (1 - w('what', 1.6, 0.6)); sx, sy = bx + (x_ - bx) * 0.55, by + (y_ - by) * 0.4; sc = 0.3 + 0.7 * e_; gx, gy, ga = s._qtext(wd_, sz); s._qp(gx * sc + sx + (x_ - sx) * e_ + 5 * math.sin(0.8 * t + i_), gy * sc + sy + (y_ - sy) * e_ - 8 * math.sin(0.9 * t + 2 * i_), s.QWM if i_ % 2 else s.QGD, 0.85 * ga * a_ * sc ** 2, 0.8)
+        q = s.rnd; dr = (q[:, 1] + 0.045 * t * (0.6 + q[:, 2])) % 1; onp = q[:, 3] < 0.0045; ptx = bx + 60 + (q[:, 0] - 0.62) * 900 - 60 * np.sin(3 * dr + 6 * q[:, 4]); s._qbase(ptx, 470 + 350 * dr, s.QPK * 0.6 + s.QGD * 0.4, onp * 26 * np.sin(np.pi * dr) * (0.5 + 0.9 * wm2), 2.1)
+        return s._qend(cfg)
+    # <<< new_kinds_sqagers.py
     def k_twin(s, cfg, u, tau, t):
         """Two columns growing side by side from the same floor over the same years ('grow'): the median paper in pages and the mean abstract in words, each drawn against its own 2019 height, so the two rises can be compared."""
         n, r, g, P, C, S = s.base(); grow = s.kv(cfg, 'grow', u, [0, 1], [0.1, 0.65]); cols = ((-0.5, 11, 18, 'THE PAPER', '%d PAGES', s.CORAL * 2.0), (0.5, 144, 180, 'ITS ABSTRACT', '%d WORDS', np.array([0.4, 1.0, 0.85], 'float32') * 1.5)); m = (n - 2000) // 2; base = -0.62

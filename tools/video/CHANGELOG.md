@@ -349,3 +349,20 @@ first Moonlit are `finale.py.bak-1230-moonlit-as-first-made` and `render2.py.bak
 `END_FLAT=1` still gives the flat "Seasoned" ending.
 125. 30 Dec 2026, `PICTURES-GUIDE.md` gains a paragraph, "The look may grow": after seeing the Gathered ending the author said
 the visual style of the rest of the video "can improve and vary over time".
+
+126. 30 Dec 2026, side quest "Who gets better with age?" (episode `episodes/side-quest-super-agers.json`, timings
+`.times.py`). Research and a check as well as the video: a 2026 paper reports that 45% of older adults improved in thinking or
+walking speed; the check (`episodes/side-quest-super-agers.check.py`, output beside it; one run, pass mark written first; a
+note added afterwards with the paper's own baseline spreads) asks how many would score higher from test noise alone if nobody
+truly improved, and finds about 28 in 100 for the thinking test (32 reported) and about 20 past the stricter walking bar (27
+reported), at an assumed test reliability of 0.7. Seven new picture kinds by the Opus helper, two takes and one small third
+build: twenty trees (one per person in twenty); a mountain range whose summits sit at the ages abilities peak; a crowd of 11,300
+people each holding a light, then a hundred figures; a night sea where a boat is a person and the waves are test noise; a
+figure whose reflection is their memory, and two brains; nine lit windows and a board of 89 lamps; a tree whose crown is a
+brain. The source check between takes removed counts that were not the study's (a "more hopeful" split), softened "the same
+markers" to "no difference found", and marked nine invented lives as invented. Not to be reused in other videos.
+127. 30 Dec 2026, `render2.py`: only the ending's frames are written at a higher quality (x264 zones, `END_CRF`, default 14;
+`END_CRF=off` gives the old behaviour); the body is encoded as before. Reason: the author saw the ending look worst on a
+television; the files were 1920x1080 but ran at 0.6 to 1.3 Mbps where YouTube's guidance for 1080p is 8. The author's choice
+was to raise the ending only, since few viewers of short linked videos watch on a television. Measured on the first video:
+the ending went from 5.5 to 25 Mbps and the file from 39 to 63 MB. To do: find the lowest rate that still holds on a television.

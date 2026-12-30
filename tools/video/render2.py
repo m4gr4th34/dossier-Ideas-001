@@ -1117,8 +1117,10 @@ if os.environ.get('STILLS'): print('PLAN', [(p['sc']['id'], round(p['t0'], 2), r
 if os.environ.get('STILLS'):                                     # a few frames only, to look at before a full render
     for t in [float(v) for v in os.environ['STILLS'].split(',')]: frame(t).save(O + 'v2_%07.2f.jpg' % t, quality=88)
     sys.exit(0)
+_NF = int(round((TOTAL + END) * FPS)); _Z0 = max(0, int(round(TOTAL * FPS)) - 6); _EC = os.environ.get('END_CRF', '14')      # the ending (dark sky, glow, fine points of light) is what a low data rate damages first: only its frames are written at a higher quality (END_CRF; 0 or 'off' leaves it like the rest). About 10 MB more per video.
+_ENDZ = ['-x264-params', 'zones=%d,%d,crf=%s' % (_Z0, _NF - 1, _EC)] if _EC not in ('0', 'off', '') and _NF - 1 > _Z0 else []
 enc = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
-                        '-c:v', 'libx264', '-crf', '23' if LOOK else '19', '-preset', 'faster' if LOOK else 'veryfast', '-pix_fmt', 'yuv420p', O + 'silent2.tmp.mp4'], stdin=subprocess.PIPE)
+                        '-c:v', 'libx264', '-crf', '23' if LOOK else '19', '-preset', 'faster' if LOOK else 'veryfast', '-pix_fmt', 'yuv420p'] + _ENDZ + [O + 'silent2.tmp.mp4'], stdin=subprocess.PIPE)
 for k in range(int(round((TOTAL + END) * FPS))): enc.stdin.write(frame(k / FPS).tobytes())
 enc.stdin.close(); assert enc.wait() == 0; os.replace(O + 'silent2.tmp.mp4', O + 'silent2.mp4')
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', O + 'narration.wav', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', str(sr), O + 'voice_n.wav'], check=True)
