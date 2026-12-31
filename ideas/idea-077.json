@@ -199,16 +199,16 @@
   },
   "epochmath2026": {
    "chip": "maths acknowledgements ’26",
-   "who": "Epoch AI, data insight on mathematics preprints (18 September 2026)",
-   "what": "Reported as finding that 25 percent of mathematics preprints on arXiv acknowledged AI use in August 2026, up from 4 percent in April. Seen only as a search-engine excerpt.",
+   "who": "Epoch AI, T. Abrishami, data insight on mathematics preprints (18 September 2026)",
+   "what": "Reports that 25 percent of mathematics preprints on arXiv acknowledged AI use in August 2026, up from 4 percent in April, and that papers with at least one author who published regularly before 2023 stayed within 1.5 percentage points of the overall rate each month. A model classifies the acknowledgements; the page reports 93 percent agreement in a human review of 200. Page fetched once by an automated reader (a stored copy); no person read it.",
    "src": "epoch.ai/data-insights/math-preprints-disclosed-ai-use",
    "kind": "agency",
-   "read": "excerpt"
+   "read": "page"
   },
   "fastco2026": {
    "chip": "press on arXiv flood ’26",
    "who": "Fast Company, article of 30 November 2026",
-   "what": "A press article that relays arXiv's statement of 40,363 submissions in September 2026 and its limit of two papers a month per submitter, and an analyst's study of more than 5,000 arXiv papers from September in which a commercial detector flagged 68 percent as containing AI-generated text with high confidence while 19 percent of authors acknowledged AI use. The article gives no caveat on the detector; detectors can be wrong.",
+   "what": "A press article that relays arXiv's statement of 40,363 submissions in September 2026 and its limit of two papers a month per submitter, and an analyst's study of more than 5,000 arXiv papers from September in which a commercial detector flagged 68 percent as containing AI-generated text with high confidence while 19 percent of authors acknowledged AI use. The article gives no caveat on the detector; detectors can be wrong. It also says arXiv allows research produced with AI tools as long as that use is disclosed, and gives no date for that condition.",
    "src": "fastcompany.com/91648535/ai-overwhelming-arxiv-academic-publishing",
    "kind": "press",
    "read": "page"
@@ -301,10 +301,10 @@
   ],
   [
    "I77-S4",
-   "Epoch AI reported that 25 percent of mathematics preprints acknowledged AI use in August 2026, up from 4 percent in April",
+   "Epoch AI reported that 25 percent of mathematics preprints acknowledged AI use in August 2026, up from 4 percent in April, with papers by authors established before 2023 within 1.5 percentage points of the overall rate each month",
    "REPORTED",
-   "search-engine excerpt only; page not opened",
-   "OPEN-UNVERIFIED"
+   "page fetched once by an automated reader on 31 December 2026 (a stored copy); no person read it",
+   "REPORTED"
   ],
   [
    "I77-S5",
