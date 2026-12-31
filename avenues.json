@@ -3405,6 +3405,12 @@
     "hi": 43.5
    },
    {
+    "label": "Idea 88: June's miss, 7.71 percent less 95 of 1,256, is about 0.15 of a point",
+    "expr": "7.71 - 100 * 95 / 1256",
+    "lo": 0.14,
+    "hi": 0.15
+   },
+   {
     "label": "Idea 89 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
     "expr": "3 + 2 + 5 + 5",
     "lo": 15,

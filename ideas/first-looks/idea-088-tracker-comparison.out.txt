@@ -13,6 +13,7 @@ month    tracker (primary quant-ph)      draw of 30     draw's 95% range   track
 2025-12    40 of 1184 =  3.4 percent    (idea 77's draw: 8 of 120 = 6.7 percent, range 3 to 13 percent)
 first month at one in five: tracker 2026-08, draw 2026-06
 months where the tracker's share is outside the draw's range: 1 of 11 ['2026-06']
+June to two decimals: the draw's range is 7.71 to 38.57 percent; the tracker's share is 7.56 percent; outside by 0.15 of a point
 chance of drawing 6 or more of 30 if June's true share were the tracker's 7.6 percent: 0.023
 tracker's largest month-to-month rise: 2026-08 to 2026-09, 13.2 points
 tracker, January to May: 4.4 percent; July to November: 30.3 percent

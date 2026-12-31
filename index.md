@@ -478,11 +478,11 @@ Does the rise in quantum physics papers that say an AI tool helped them have a d
 
 **See what happened**
 
-**Yes.** **August 2026** is the first month in which a tracker that reads every quantum physics paper finds one in five declaring AI help (289 of 1,344); a month later it is one in three. The dossier's own draw of 30 papers a month said June, met all five of its predictions, and agrees with the tracker in ten of eleven months. June is the one that does not. Thirty a month was too coarse to carry a date; one AI reader, and the tracker's file was read by an automated reader. `●●●●● 5 of 5 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+**Yes.** **August 2026** is the first month in which a tracker that reads every quantum physics paper finds one in five declaring AI help (289 of 1,344); a month later it is one in three. The dossier's own draw of 30 papers a month said June, met all five of its predictions, and agrees with the tracker in ten of eleven months. June is the one that does not, by about a seventh of a point. Thirty a month was too coarse to carry a date; one AI reader, and the tracker's file was read by an automated reader. `●●●●● 5 of 5 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
 
 **The idea behind it, with sources**
 
-On 31 December 2026 the AI drafter drew 30 quant-ph papers at random from each month of January to November 2026, fetched their source text and read, once, every kept passage that a wording net flagged as a possible statement of AI help [monthly text draw ’26]. Papers stating that an AI tool helped make them, of 30 a month: 3, 1, 1, 1, 1, 6, 4, 9, 6, 9, 13. All five predictions written before the fetch were met, and the draw put the first month at one in five in June. The idea was published with one rule for its next step: if a full-text tracker's series disagreed by more than the draw's range, one of the two instruments was wrong. The tracker's file was then opened [Epoch monthly file ’26]. For papers whose primary category is quant-ph it reports 36 of 976 in January, 95 of 1,256 in June (7.6 percent), 289 of 1,344 in August (21.5 percent), 627 of 1,807 in September (34.7 percent) and 667 of 1,650 in November (40.4 percent). The tracker's share lies inside the draw's 95 percent range in ten of eleven months and outside it in June (range 8 to 39 percent). By the tracker the first month at one in five is August, and the largest one-month rise, 13.2 points, is August to September. The two Decembers on either side come from an earlier look in this dossier, 8 of 120 and 58 of 120 [two Decembers ’25–’26]; the tracker's December 2025 is 40 of 1,184. The tracker's method is described on its own pages [AI use tracker ’26].
+On 31 December 2026 the AI drafter drew 30 quant-ph papers at random from each month of January to November 2026, fetched their source text and read, once, every kept passage that a wording net flagged as a possible statement of AI help [monthly text draw ’26]. Papers stating that an AI tool helped make them, of 30 a month: 3, 1, 1, 1, 1, 6, 4, 9, 6, 9, 13. All five predictions written before the fetch were met, and the draw put the first month at one in five in June. The idea was published with one rule for its next step: if a full-text tracker's series disagreed by more than the draw's range, one of the two instruments was wrong. The tracker's file was then opened [Epoch monthly file ’26]. For papers whose primary category is quant-ph it reports 36 of 976 in January, 95 of 1,256 in June (7.6 percent), 289 of 1,344 in August (21.5 percent), 627 of 1,807 in September (34.7 percent) and 667 of 1,650 in November (40.4 percent). The tracker's share lies inside the draw's 95 percent range in ten of eleven months and just outside it in June: the draw's range there is 7.71 to 38.57 percent and the tracker's share is 7.56, a miss of 0.15 of a point. By the tracker the first month at one in five is August, and the largest one-month rise, 13.2 points, is August to September. The two Decembers on either side come from an earlier look in this dossier, 8 of 120 and 58 of 120 [two Decembers ’25–’26]; the tracker's December 2025 is 40 of 1,184. The tracker's method is described on its own pages [AI use tracker ’26].
 
 `14 of 20 · below the bar · one unchecked first look · claims I88-C, I88-N, I88-E · chapter idea-088.html`
 
@@ -1581,6 +1581,7 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 88: the tracker's January to May, 257 of 5,893, is 4.4 percent
 - [PASS] Idea 88: the tracker's July to November, 2,440 of 8,066, is 30.3 percent
 - [PASS] Idea 88: a chance of 0.023 is about 1 in 43
+- [PASS] Idea 88: June's miss, 7.71 percent less 95 of 1,256, is about 0.15 of a point
 - [PASS] Idea 89 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
 - [PASS] Idea 89: hep-th, 372 of 666, is 55.9 percent
 - [PASS] Idea 89: hep-ex, 11 of 94, is 11.7 percent
@@ -1596,7 +1597,7 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 89: mathematics more than doubled, 8,490 against 3,647
 - [PASS] Idea 89: the stated probabilities add to 5.2
 
-**TOTAL: 411 checks · 411 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 412 checks · 412 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 ## References
 

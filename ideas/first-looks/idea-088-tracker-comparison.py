@@ -16,6 +16,8 @@ The two instruments do not count the same thing, and that is stated, not correct
   draw:    30 papers a month listed under quant-ph INCLUDING cross-lists; one AI reader decides from passages a wording
            net flagged; method-only papers are not counted.
 Run once: python3 idea-088-tracker-comparison.py
+Added later the same day, with no change to any count: one more printed line that gives June's range to two decimals,
+because the first print rounded it to whole percents and hid how narrow the miss is. The run is deterministic.
 """
 from math import comb
 TRACKER = {  # period: (examined, acknowledged)
@@ -49,6 +51,9 @@ first_d = next(m for m in sorted(DRAW) if DRAW[m]/N >= 0.2)
 print("first month at one in five: tracker %s, draw %s" % (first_t, first_d))
 print("months where the tracker's share is outside the draw's range: %d of %d %s" % (len(outside), len(DRAW), outside))
 p6 = TRACKER["2026-06"][1]/TRACKER["2026-06"][0]
+p6_ = p6
+lo6, hi6 = exact_range(DRAW["2026-06"], N)
+print("June to two decimals: the draw's range is %.2f to %.2f percent; the tracker's share is %.2f percent; outside by %.2f of a point" % (100*lo6, 100*hi6, 100*p6_, 100*(lo6-p6_)))
 print("chance of drawing 6 or more of 30 if June's true share were the tracker's %.1f percent: %.3f" % (100*p6, 1-cdf(5, N, p6)))
 steps = sorted(((TRACKER[b][1]/TRACKER[b][0]-TRACKER[a][1]/TRACKER[a][0], a, b) for a, b in zip(sorted(TRACKER), sorted(TRACKER)[1:])), reverse=True)
 print("tracker's largest month-to-month rise: %s to %s, %.1f points" % (steps[0][1], steps[0][2], 100*steps[0][0]))
