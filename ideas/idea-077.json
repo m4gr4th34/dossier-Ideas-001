@@ -160,7 +160,7 @@
   "epochx2026": {
    "chip": "AI use tracker ’26",
    "who": "Epoch AI, AI use in research explorer and its documentation (page dated 8 December 2026)",
-   "what": "A tracker that searches the full text of arXiv preprints since January 2023 for AI keywords and has a language model decide whether the authors acknowledge using one; by its documentation a reviewer agreed with 226 of 238 decisions, and using a language model as a research method counts while only studying one does not. Its pages give the shares in charts and a data file, not in text, so no figure for quantum physics was read. It matters here because it is the same measurement at full scale.",
+   "what": "A tracker that searches the full text of arXiv preprints since January 2023 for AI keywords and has a language model decide whether the authors acknowledge using one; by its documentation a reviewer agreed with 226 of 238 decisions, and using a language model as a research method counts while only studying one does not. Its pages give the shares in charts; the figures are in a data file. It matters here because it is the same measurement at full scale.",
    "src": "epoch.ai/data/ai-research-use and epoch.ai/data/ai-research-use-documentation",
    "kind": "agency",
    "read": "page"

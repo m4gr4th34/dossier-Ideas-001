@@ -1,0 +1,248 @@
+{
+ "n": 89,
+ "name": "Who turned first: theory fields declare AI help about twice as often as bench fields",
+ "field": "Science of science; AI for research",
+ "slot": "Thursday 31 December 2026, 10:15 PT (daily engine)",
+ "scores": {
+  "upside": 3,
+  "novelty": 2,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet: if AI tools are first credited where the work is reasoning on paper, then theory fields should have turned before fields whose work is instruments and observation, and the order of the turn would be a map of where these tools already count as useful. The AI drafter sorted physics categories into a theory list and a bench list by name alone, wrote eight predictions, and then read a tracker's monthly file once. In November 2026 the theory list stands at 36.3 percent of papers acknowledging language-model use and the bench list at 17.7 percent (pooled); high-energy theory is at 55.9 percent, high-energy experiment at 11.7; mathematics as a whole is at 53.7 percent. All eight predictions were met, which mostly says they were too easy. We conjecture that the gap is expected to persist and that it reflects where the tools help, but the same gap would appear if large collaborations simply declare less.",
+ "summary": "On 31 December 2026 the AI drafter downloaded a tracker's monthly file of preprints acknowledging language-model use [[epochfields2026]], having sorted physics categories by name alone into a THEORY list (work mainly reasoning on paper: hep-th, gr-qc, math-ph, quant-ph, nucl-th, hep-ph and three condensed-matter theory categories) and a BENCH list (work mainly instruments, experiments or observations: hep-ex, nucl-ex, instruments, optics, materials, four astronomy categories and others), and having written eight predictions. For November 2026, among categories with at least 100 papers examined, the THEORY list's median share is 28.6 percent and the BENCH list's 16.9 percent, a ratio of 1.69; pooled, 1,657 of 4,562 against 439 of 2,478. High-energy theory stands at 372 of 666 and high-energy experiment at 11 of 94; nuclear theory at 24 of 169 and nuclear experiment at 3 of 43. Mathematics as a whole is at 4,560 of 8,490 (53.7 percent), physics at 2,794 of 10,290 (27.2 percent), statistics at 267 of 926. All eight predictions were met. The sorting is crude: one bench category, astronomy instrumentation and methods, is at 27.9 percent, and one theory category, nuclear theory, at 14.2. The tracker's method is on its own pages [[epochx2026]]; its earlier report on mathematics gave 25 percent for August [[epochmath2026]].",
+ "pitch": [
+  "When papers began to say an AI tool helped, who said it first? If these tools earn their credit where the work is reasoning on paper, theory should turn before the laboratory.",
+  "The lists were made from category names alone, before any figure was read, and eight predictions were written with them [[epochfields2026]].",
+  "November 2026. High-energy theory: 372 of 666 papers acknowledge a language model, 55.9 percent. High-energy experiment: 11 of 94. Nuclear theory against nuclear experiment: 14.2 percent against 7.0.",
+  "Pooled over the two lists: theory 36.3 percent, bench 17.7. About two to one.",
+  "Mathematics as a whole stands at 53.7 percent: 4,560 of 8,490 papers. In January it was 69 of 3,647. The pile itself more than doubled in those ten months.",
+  "The order of the turn: mathematical physics and quantum physics pass one in ten in July, high-energy theory in August, high-energy experiment in October, optics in November. The tracker's method is described on its pages [[epochx2026]], and its September report on mathematics gave 25 percent for August [[epochmath2026]]."
+ ],
+ "pitch_punch": "High-energy theory: 372 of 666 papers say a language model helped. High-energy experiment: 11 of 94. The lists were sorted before any number was read.",
+ "why_now": [
+  "The file is one free download and holds every arXiv category by month [[epochfields2026]].",
+  "Eight predictions, each with a probability, written before any row outside quant-ph was read. Met: hep-th above hep-ex (55.9 against 11.7 percent). Met: nucl-th above nucl-ex (14.2 against 7.0). Met: the THEORY median at least 1.5 times the BENCH median (1.69). Met: hep-th reaches 10 percent at least a month before hep-ex (August against October). Met: mathematics above physics (53.7 against 27.2). Met: the highest physics category is on the THEORY list (hep-th). Met: instruments and detectors below physics as a whole (14.6 against 27.2). Met: quant-ph among the five highest (third). The sink mark, a BENCH median at or above the THEORY median, was not reached.",
+  "Eight of eight is not a triumph. The probabilities given add up to about 5.2 expected hits; eight says the predictions were too cautious or too alike, since most of them restate one fact.",
+  "The ordinary explanations deserve equal weight. Experimental papers come from collaborations with their own rules about what goes in an acknowledgement, so the gap may be a gap in telling. Small categories are noisy: hep-ex has 94 papers in the month and nucl-ex 43. And the lists were sorted by name by the AI that made the predictions.",
+  "The same file gives the volume: mathematics went from 3,647 papers examined in January 2026 to 8,490 in November, physics from 7,062 to 10,290. The share and the pile rose together, and this look does not say which drives which."
+ ],
+ "why_punch": "One download, eight guesses written first, and a two-to-one gap that was there on the first read.",
+ "experiment": [
+  "Done once by the AI drafter on 31 December 2026: the two lists, the eight predictions, the count.",
+  "Next: the tracker's use-case file. If the theory lead is real help, it should be largest for research use and smallest for wording; if it is a habit of declaring, it should be the same for both.",
+  "Then: within one bench field, single-author and small-team papers against collaboration papers, to separate the kind of work from the size of the group.",
+  "Then: have a second reader sort the categories blind, and see whether the gap survives a different list.",
+  "Last: the same contrast inside mathematics, pure against applied and numerical."
+ ],
+ "exp_punch": "Next: the use-case file, to see whether theory leads most in research use or equally in wording.",
+ "breakthrough": [
+  "A dated order of adoption across physics, with theory about two to one ahead of the bench in what authors declare.",
+  "A cheap gauge of where AI tools are already credited as useful to research and where they are not, which is where a tool-builder should look next.",
+  "A second set of predictions with probabilities attached, for scoring the drafter's calibration: eight of eight at stated odds near 65 percent is a sign of underconfidence or of predictions that are not independent."
+ ],
+ "risks": [
+  "A declaration is what authors tell, not what they did. Collaborations and laboratories may declare less for reasons of policy, and that alone would make this gap.",
+  "The lists were sorted by category name by the same AI that wrote the predictions; astronomy instrumentation, on the bench list, is at 27.9 percent, and nuclear theory, on the theory list, at 14.2.",
+  "The eight predictions are not independent; most restate one fact.",
+  "Small categories are noisy: 11 of 94 and 3 of 43 carry two of the eight predictions.",
+  "The tracker's decisions are a model's; a paper is filed under its primary category; November may still be incomplete.",
+  "One run, and no person has looked."
+ ],
+ "open": "that theory fields declare help from language models about twice as often as bench fields, and that the gap is expected to reflect where the tools help and not only who declares, is a conjecture from one reading of a tracker's file against lists sorted by one AI reader. It is claim <span class=\"mono\">I89-C</span> in the public ledger. That this pre-sorted theory-against-bench contrast has not been published is claim <span class=\"mono\">I89-N</span>, true only to our knowledge; the tracker itself shows shares by field.",
+ "risk_punch": "The cheapest way this dies: in the use-case file, theory leads no more in research use than in wording.",
+ "rejected": [
+  "One candidate was tested for this slot. It does not reach the sprint’s bar and is published as a tested first look, by the author’s direction of 26 December 2026 to keep a daily engine running after the sprint.",
+  "Ranking all categories and explaining the order afterwards. Dropped before any figure was read: a story fitted after the ranking proves nothing, so the lists and the predictions came first.",
+  "Counting only the two matched pairs (theory against experiment in high-energy and nuclear physics). Kept as two of the eight predictions, but not alone: the experimental categories are too small to carry the idea."
+ ],
+ "score_note": "Upside 3: a map of where AI tools are credited in research. Novelty 2: the tracker already shows shares by field; the pre-sorted contrast is a small step. Data speed 5: tested within the hour. Solo fit 5: one free file. Total 15, below the bar.",
+ "cost": "Nothing but time. The file is free. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 89: hep-th, 372 of 666, is 55.9 percent",
+   "expr": "372 / 666",
+   "lo": 0.5585,
+   "hi": 0.5586
+  },
+  {
+   "label": "Idea 89: hep-ex, 11 of 94, is 11.7 percent",
+   "expr": "11 / 94",
+   "lo": 0.117,
+   "hi": 0.1171
+  },
+  {
+   "label": "Idea 89: nucl-th, 24 of 169, is 14.2 percent",
+   "expr": "24 / 169",
+   "lo": 0.142,
+   "hi": 0.1421
+  },
+  {
+   "label": "Idea 89: nucl-ex, 3 of 43, is 7.0 percent",
+   "expr": "3 / 43",
+   "lo": 0.0697,
+   "hi": 0.0698
+  },
+  {
+   "label": "Idea 89: the THEORY list pooled, 1,657 of 4,562, is 36.3 percent",
+   "expr": "(372 + 124 + 667 + 74 + 152 + 77 + 167 + 24) / (666 + 272 + 1650 + 253 + 545 + 291 + 716 + 169)",
+   "lo": 0.3632,
+   "hi": 0.3633
+  },
+  {
+   "label": "Idea 89: the BENCH list pooled, 439 of 2,478, is 17.7 percent",
+   "expr": "(58 + 57 + 119 + 106 + 18 + 38 + 43) / (208 + 242 + 530 + 626 + 123 + 323 + 426)",
+   "lo": 0.1771,
+   "hi": 0.1772
+  },
+  {
+   "label": "Idea 89: the THEORY median is 28.6 percent",
+   "expr": "(74 / 253 + 152 / 545) / 2",
+   "lo": 0.2856,
+   "hi": 0.2858
+  },
+  {
+   "label": "Idea 89: the BENCH median, 106 of 626, is 16.9 percent",
+   "expr": "106 / 626",
+   "lo": 0.1693,
+   "hi": 0.1694
+  },
+  {
+   "label": "Idea 89: the ratio of the medians is 1.69",
+   "expr": "((74 / 253 + 152 / 545) / 2) / (106 / 626)",
+   "lo": 1.68,
+   "hi": 1.69
+  },
+  {
+   "label": "Idea 89: mathematics, 4,560 of 8,490, is 53.7 percent",
+   "expr": "4560 / 8490",
+   "lo": 0.5371,
+   "hi": 0.5372
+  },
+  {
+   "label": "Idea 89: physics, 2,794 of 10,290, is 27.2 percent",
+   "expr": "2794 / 10290",
+   "lo": 0.2715,
+   "hi": 0.2716
+  },
+  {
+   "label": "Idea 89: mathematics more than doubled, 8,490 against 3,647",
+   "expr": "8490 / 3647",
+   "lo": 2.32,
+   "hi": 2.33
+  },
+  {
+   "label": "Idea 89: the stated probabilities add to 5.2",
+   "expr": "(80 + 70 + 65 + 60 + 55 + 60 + 70 + 60) / 100",
+   "lo": 5.2,
+   "hi": 5.2
+  }
+ ],
+ "card_cites": [
+  "epochfields2026",
+  "epochx2026",
+  "epochmath2026"
+ ],
+ "tried": "One look was run by the AI drafter on 31 December 2026. Physics categories were sorted by name into a theory list and a bench list, and eight predictions with probabilities and a sink mark were written into the script, before any row of the tracker's file outside quant-ph was read. One run: in November 2026 the theory list stands at 36.3 percent and the bench list at 17.7 percent pooled (medians 28.6 and 16.9), high-energy theory at 55.9 percent against 11.7 for high-energy experiment, and mathematics as a whole at 53.7 percent. All eight predictions were met, more than their stated odds would give, which says they were too cautious or not independent. The lists are one AI reader's; the figures are the tracker's; nothing was checked by a person.",
+ "card": {
+  "order": 35,
+  "topic": "Who turned first",
+  "ask": "Did theory fields start declaring AI help before the laboratory did?",
+  "answer": "Yes",
+  "big": "36% vs 18%",
+  "says": "of November 2026 physics papers acknowledge a language model in theory categories against bench categories (pooled, by a tracker's file). High-energy theory: 372 of 666. High-energy experiment: 11 of 94. Mathematics as a whole: 53.7 percent. The lists were sorted by name before any figure was read, and all eight predictions were met, which mostly says they were too easy. A note is what authors tell: collaborations may simply declare less.",
+  "met": 8,
+  "of": 8
+ },
+ "cites": {
+  "epochfields2026": {
+   "chip": "Epoch file by field ’26",
+   "who": "Epoch AI, “AI use in research”, data file ai_research_use_monthly.csv, downloaded 31 December 2026",
+   "what": "A research group's tracker of preprints that acknowledge language-model use. The file gives, for each field, arXiv category and month, the papers examined and the papers acknowledging use; a model decides, and a paper is filed under its primary category. For November 2026 it reports 4,560 of 8,490 for mathematics, 2,794 of 10,290 for physics, 372 of 666 for hep-th and 11 of 94 for hep-ex. Downloaded once (sha256 begins 5824d5107344f546) and read by the drafter's script; no person opened the file.",
+   "src": "epoch.ai/data/ai_research_use_monthly.csv",
+   "kind": "agency",
+   "read": "page"
+  },
+  "epochx2026": {
+   "chip": "AI use tracker ’26",
+   "who": "Epoch AI, AI use in research explorer and its documentation (page dated 8 December 2026)",
+   "what": "A tracker that searches the full text of arXiv preprints since January 2023 for AI keywords and has a language model decide whether the authors acknowledge using one; by its documentation a reviewer agreed with 226 of 238 decisions, and using a language model as a research method counts while only studying one does not. Its pages give the shares in charts; the figures are in a data file. It matters here because it is the same measurement at full scale.",
+   "src": "epoch.ai/data/ai-research-use and epoch.ai/data/ai-research-use-documentation",
+   "kind": "agency",
+   "read": "page"
+  },
+  "epochmath2026": {
+   "chip": "maths acknowledgements ’26",
+   "who": "Epoch AI, T. Abrishami, data insight on mathematics preprints (18 September 2026)",
+   "what": "Reports that 25 percent of mathematics preprints on arXiv acknowledged AI use in August 2026, up from 4 percent in April, and that papers with at least one author who published regularly before 2023 stayed within 1.5 percentage points of the overall rate each month. A model classifies the acknowledgements; the page reports 93 percent agreement in a human review of 200. Page fetched once by an automated reader (a stored copy); no person read it.",
+   "src": "epoch.ai/data-insights/math-preprints-disclosed-ai-use",
+   "kind": "agency",
+   "read": "page"
+  }
+ },
+ "ledger": [
+  [
+   "I89-C",
+   "Idea 89 conjecture: physics categories whose work is mainly reasoning on paper are expected to declare help from language models about twice as often as categories whose work is mainly instruments and observation, and we conjecture that this reflects where the tools help and not only who declares",
+   "EST",
+   "one reading of a tracker's file against two lists sorted by the AI drafter (I89-D1); proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I89-N",
+   "A contrast of theory against bench categories, sorted before the figures were read and scored against predictions, is, to our knowledge, not published; the tracker itself publishes shares by field and category (I89-S1)",
+   "NOVEL",
+   "no search made beyond the tracker's own pages",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I89-E",
+   "Idea 89 scores: upside 3, novelty 2, data speed 5, solo fit 5; total 15, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I89-D1",
+   "One run, eight predictions with probabilities written before any row outside quant-ph was read: November 2026, categories with at least 100 papers examined: THEORY list (8 counted) median 28.6 percent, BENCH list (7 counted) median 16.9 percent, ratio 1.69; pooled 1,657 of 4,562 (36.3 percent) against 439 of 2,478 (17.7 percent); hep-th 372 of 666 against hep-ex 11 of 94 (MET); nucl-th 24 of 169 against nucl-ex 3 of 43 (MET); ratio of medians at least 1.5 (MET); hep-th first at 10 percent in August, hep-ex in October (MET); mathematics 4,560 of 8,490 above physics 2,794 of 10,290 (MET); highest physics category hep-th, on the THEORY list (MET); physics.ins-det 18 of 123 below physics as a whole (MET); quant-ph third highest (MET); 8 of 8 against 5.2 expected from the stated probabilities; the sink mark was not reached; astro-ph.IM on the BENCH list is at 27.9 percent and nucl-th on the THEORY list at 14.2",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-089-who-turned-first.py) from the downloaded file; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I89-X1",
+   "Assumptions: a category's name says what kind of work its papers are; the tracker's model decides alike across fields; a declaration means help was had; November 2026 is complete enough to compare",
+   "EST",
+   "stated by the AI drafter; untested here",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I89-N1",
+   "Sums only: 372 / 666 is 0.559; 11 / 94 is 0.117; 24 / 169 is 0.142; 3 / 43 is 0.070; the pooled THEORY list is 1,657 / 4,562 or 0.363 and the pooled BENCH list 439 / 2,478 or 0.177; the medians are 0.286 and 0.169 and their ratio 1.69; 4560 / 8490 is 0.537; 2794 / 10290 is 0.272; 8490 / 3647 is 2.33; the eight probabilities add to 5.2",
+   "NUM",
+   "python3 verification/verify_numbers.py recomputes each line",
+   "VERIFIED"
+  ],
+  [
+   "I89-S1",
+   "Epoch AI's file ai_research_use_monthly.csv reports, for November 2026, 4,560 of 8,490 mathematics papers, 2,794 of 10,290 physics papers and 267 of 926 statistics papers acknowledging language-model use, and by category the counts printed in the script's output; for January 2026 it reports 69 of 3,647 for mathematics and 190 of 7,062 for physics",
+   "REPORTED",
+   "file downloaded once on 31 December 2026 (sha256 begins 5824d5107344f546) and read by the drafter's script; no person opened it",
+   "REPORTED"
+  ],
+  [
+   "I89-S2",
+   "Epoch AI's tracker searches the full text of arXiv preprints for acknowledgements of language-model use, assigns a paper to a field by its primary category and dates it by its first version; its documentation reports agreement of a reviewer with 226 of 238 decisions",
+   "REPORTED",
+   "documentation page fetched by an automated reader on 30 and 31 December 2026 (a stored copy); no person read it",
+   "REPORTED"
+  ],
+  [
+   "I89-S3",
+   "Epoch AI reported that 25 percent of mathematics preprints acknowledged AI use in August 2026, up from 4 percent in April",
+   "REPORTED",
+   "page fetched once by an automated reader on 31 December 2026 (a stored copy); no person read it",
+   "REPORTED"
+  ]
+ ]
+}

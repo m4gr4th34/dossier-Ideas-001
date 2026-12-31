@@ -45,7 +45,7 @@
  "risks": [
   "Thirty papers a month is a coarse ruler; the draw's June, 6 of 30, is the proof.",
   "A statement says what authors declare, not what they did. arXiv's policy, as the press describes it, asks that AI use be disclosed, and in May 2026 it announced a one-year ban for unchecked AI output; a rise in telling can bend this curve without any change in use, and this look cannot tell the two apart.",
-  "The tracker's rows were read through an automated reader that returns a small model's answer about the file; they were asked for twice and came back the same, and no person opened the file.",
+  "The tracker's rows were read through an automated reader and then matched against the downloaded file; no person opened the file, and the tracker's own decisions are a model's.",
   "The two instruments count different things (primary category against cross-lists; method papers in against out), and that difference was not removed.",
   "One reader sorted the draw's passages, the AI that proposed the idea, and it could see each paper's month. The net missed 1 of 66 labelled statements; one statement was cut off and counted as no declaration.",
   "One run of each step, and no person has looked."
@@ -191,7 +191,7 @@
   "epochqp2026": {
    "chip": "Epoch monthly file ’26",
    "who": "Epoch AI, “AI use in research”, data file ai_research_use_monthly.csv, read 31 December 2026",
-   "what": "A research group's tracker of preprints that acknowledge language-model use. The file gives, for each field, subfield and month, the papers examined and the papers acknowledging use. Its quant-ph rows report 40 of 1,184 for December 2025 and, for 2026, 36 of 976, 25 of 947, 34 of 1,292, 69 of 1,320, 93 of 1,358, 95 of 1,256, 182 of 1,517, 289 of 1,344, 627 of 1,807, 675 of 1,748 and 667 of 1,650 for January to November. The rows were read through an automated reader that returns a small model's answer about the file, asked for twice in two forms, with the same digits both times; no person opened the file.",
+   "what": "A research group's tracker of preprints that acknowledge language-model use. The file gives, for each field, subfield and month, the papers examined and the papers acknowledging use. Its quant-ph rows report 40 of 1,184 for December 2025 and, for 2026, 36 of 976, 25 of 947, 34 of 1,292, 69 of 1,320, 93 of 1,358, 95 of 1,256, 182 of 1,517, 289 of 1,344, 627 of 1,807, 675 of 1,748 and 667 of 1,650 for January to November. The rows were first read through an automated reader that returns a small model's answer about the file, asked for twice with the same digits both times; the file was then downloaded directly and all twelve rows matched. No person opened the file.",
    "src": "epoch.ai/data/ai_research_use_monthly.csv",
    "kind": "agency",
    "read": "page"
@@ -207,7 +207,7 @@
   "epochx2026": {
    "chip": "AI use tracker ’26",
    "who": "Epoch AI, AI use in research explorer and its documentation (page dated 8 December 2026)",
-   "what": "A tracker that searches the full text of arXiv preprints since January 2023 for AI keywords and has a language model decide whether the authors acknowledge using one; by its documentation a reviewer agreed with 226 of 238 decisions, and using a language model as a research method counts while only studying one does not. Its pages give the shares in charts and a data file, not in text, so no figure for quantum physics was read. It matters here because it is the same measurement at full scale.",
+   "what": "A tracker that searches the full text of arXiv preprints since January 2023 for AI keywords and has a language model decide whether the authors acknowledge using one; by its documentation a reviewer agreed with 226 of 238 decisions, and using a language model as a research method counts while only studying one does not. Its pages give the shares in charts; the figures are in a data file. It matters here because it is the same measurement at full scale.",
    "src": "epoch.ai/data/ai-research-use and epoch.ai/data/ai-research-use-documentation",
    "kind": "agency",
    "read": "page"
@@ -278,7 +278,7 @@
    "I88-D2",
    "One comparison, by a rule published before the tracker's file was opened (disagreement beyond the draw's range means one instrument is wrong): the tracker's share for primary-category quant-ph lies inside the draw's exact 95 percent range in 10 of 11 months and outside it in June 2026 (95 of 1,256, 7.6 percent, against 6 of 30, range 8 to 39 percent); first month at one in five is August by the tracker (289 of 1,344) and June by the draw; if June's share were the tracker's, the chance of 6 or more of 30 is 0.023; the tracker's largest one-month rise is August to September, 13.2 points; January to May 4.4 percent against the draw's 7 of 150, July to November 30.3 percent against 41 of 150; the two instruments differ in what they count (primary category against cross-lists; method papers counted against not) and this was not corrected for",
    "EST",
-   "computed once by the AI drafter's script (ideas/first-looks/idea-088-tracker-comparison.py) from rows typed in from the automated reader's two answers; not re-run or checked by any person",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-088-tracker-comparison.py) from rows typed in from the automated reader's two answers, later matched against the file itself; not re-run or checked by any person",
    "OPEN-UNVERIFIED"
   ],
   [
@@ -327,7 +327,7 @@
    "I88-S5",
    "Epoch AI's file ai_research_use_monthly.csv reports, for quant-ph, 40 of 1,184 papers acknowledging language-model use in December 2025 and 36 of 976, 25 of 947, 34 of 1,292, 69 of 1,320, 93 of 1,358, 95 of 1,256, 182 of 1,517, 289 of 1,344, 627 of 1,807, 675 of 1,748 and 667 of 1,650 in January to November 2026",
    "REPORTED",
-   "file read on 31 December 2026 through an automated reader that returns a small model's answer; the rows were asked for twice in two forms and agreed; no person opened the file",
+   "file read on 31 December 2026 through an automated reader, twice, with the same digits; then downloaded directly the same day (sha256 begins 5824d5107344f546) and the twelve rows matched; no person opened the file",
    "REPORTED"
   ],
   [

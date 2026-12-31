@@ -909,6 +909,18 @@
    ]
   },
   {
+   "name": "Idea 89 · Who turned first",
+   "thesis": "High-energy theory: 372 of 666 papers say a language model helped. High-energy experiment: 11 of 94. The lists were sorted before any number was read. Conjecture with one unchecked first look, scored 15 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "epochfields2026",
+    "epochx2026",
+    "epochmath2026"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -3391,6 +3403,90 @@
     "expr": "1 / 0.023",
     "lo": 43.4,
     "hi": 43.5
+   },
+   {
+    "label": "Idea 89 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
+    "expr": "3 + 2 + 5 + 5",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 89: hep-th, 372 of 666, is 55.9 percent",
+    "expr": "372 / 666",
+    "lo": 0.5585,
+    "hi": 0.5586
+   },
+   {
+    "label": "Idea 89: hep-ex, 11 of 94, is 11.7 percent",
+    "expr": "11 / 94",
+    "lo": 0.117,
+    "hi": 0.1171
+   },
+   {
+    "label": "Idea 89: nucl-th, 24 of 169, is 14.2 percent",
+    "expr": "24 / 169",
+    "lo": 0.142,
+    "hi": 0.1421
+   },
+   {
+    "label": "Idea 89: nucl-ex, 3 of 43, is 7.0 percent",
+    "expr": "3 / 43",
+    "lo": 0.0697,
+    "hi": 0.0698
+   },
+   {
+    "label": "Idea 89: the THEORY list pooled, 1,657 of 4,562, is 36.3 percent",
+    "expr": "(372 + 124 + 667 + 74 + 152 + 77 + 167 + 24) / (666 + 272 + 1650 + 253 + 545 + 291 + 716 + 169)",
+    "lo": 0.3632,
+    "hi": 0.3633
+   },
+   {
+    "label": "Idea 89: the BENCH list pooled, 439 of 2,478, is 17.7 percent",
+    "expr": "(58 + 57 + 119 + 106 + 18 + 38 + 43) / (208 + 242 + 530 + 626 + 123 + 323 + 426)",
+    "lo": 0.1771,
+    "hi": 0.1772
+   },
+   {
+    "label": "Idea 89: the THEORY median is 28.6 percent",
+    "expr": "(74 / 253 + 152 / 545) / 2",
+    "lo": 0.2856,
+    "hi": 0.2858
+   },
+   {
+    "label": "Idea 89: the BENCH median, 106 of 626, is 16.9 percent",
+    "expr": "106 / 626",
+    "lo": 0.1693,
+    "hi": 0.1694
+   },
+   {
+    "label": "Idea 89: the ratio of the medians is 1.69",
+    "expr": "((74 / 253 + 152 / 545) / 2) / (106 / 626)",
+    "lo": 1.68,
+    "hi": 1.69
+   },
+   {
+    "label": "Idea 89: mathematics, 4,560 of 8,490, is 53.7 percent",
+    "expr": "4560 / 8490",
+    "lo": 0.5371,
+    "hi": 0.5372
+   },
+   {
+    "label": "Idea 89: physics, 2,794 of 10,290, is 27.2 percent",
+    "expr": "2794 / 10290",
+    "lo": 0.2715,
+    "hi": 0.2716
+   },
+   {
+    "label": "Idea 89: mathematics more than doubled, 8,490 against 3,647",
+    "expr": "8490 / 3647",
+    "lo": 2.32,
+    "hi": 2.33
+   },
+   {
+    "label": "Idea 89: the stated probabilities add to 5.2",
+    "expr": "(80 + 70 + 65 + 60 + 55 + 60 + 70 + 60) / 100",
+    "lo": 5.2,
+    "hi": 5.2
    }
   ]
  }

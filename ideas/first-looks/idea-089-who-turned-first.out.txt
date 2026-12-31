@@ -1,0 +1,42 @@
+November 2026, physics categories with at least 100 papers examined (24 of 46), highest share first:
+  hep-th               THEORY  372 of   666 = 55.9 percent   first month at 10 percent: 2026-08   at 20 percent: 2026-09
+  math-ph              THEORY  124 of   272 = 45.6 percent   first month at 10 percent: 2026-07   at 20 percent: 2026-09
+  quant-ph             THEORY  667 of  1650 = 40.4 percent   first month at 10 percent: 2026-07   at 20 percent: 2026-08
+  astro-ph.CO                  106 of   320 = 33.1 percent   first month at 10 percent: 2026-09   at 20 percent: 2026-10
+  physics.flu-dyn              100 of   313 = 31.9 percent   first month at 10 percent: 2026-07   at 20 percent: 2026-11
+  cond-mat.stat-mech   THEORY   74 of   253 = 29.2 percent   first month at 10 percent: 2026-08   at 20 percent: 2026-10
+  physics.chem-ph               53 of   188 = 28.2 percent   first month at 10 percent: 2026-08   at 20 percent: 2026-11
+  gr-qc                THEORY  152 of   545 = 27.9 percent   first month at 10 percent: 2026-09   at 20 percent: 2026-10
+  astro-ph.IM          BENCH    58 of   208 = 27.9 percent   first month at 10 percent: 2026-02   at 20 percent: 2026-10
+  cond-mat.str-el      THEORY   77 of   291 = 26.5 percent   first month at 10 percent: 2026-09   at 20 percent: 2026-10
+  physics.soc-ph                27 of   108 = 25.0 percent   first month at 10 percent: 2026-02   at 20 percent: 2026-08
+  astro-ph.EP          BENCH    57 of   242 = 23.6 percent   first month at 10 percent: 2026-08   at 20 percent: 2026-11
+  hep-ph               THEORY  167 of   716 = 23.3 percent   first month at 10 percent: 2026-09   at 20 percent: 2026-11
+  astro-ph.GA          BENCH   119 of   530 = 22.5 percent   first month at 10 percent: 2026-08   at 20 percent: 2026-11
+  physics.plasm-ph              28 of   133 = 21.1 percent   first month at 10 percent: 2026-06   at 20 percent: 2026-11
+  cond-mat.mtrl-sci    BENCH   106 of   626 = 16.9 percent   first month at 10 percent: 2026-10   at 20 percent: not yet
+  astro-ph.HE                   62 of   397 = 15.6 percent   first month at 10 percent: 2026-09   at 20 percent: not yet
+  cond-mat.soft                 30 of   193 = 15.5 percent   first month at 10 percent: 2026-10   at 20 percent: not yet
+  physics.ins-det      BENCH    18 of   123 = 14.6 percent   first month at 10 percent: 2026-09   at 20 percent: not yet
+  nucl-th              THEORY   24 of   169 = 14.2 percent   first month at 10 percent: 2026-09   at 20 percent: not yet
+  cond-mat.mes-hall             49 of   351 = 14.0 percent   first month at 10 percent: 2026-10   at 20 percent: not yet
+  cond-mat.supr-con             18 of   135 = 13.3 percent   first month at 10 percent: 2026-11   at 20 percent: not yet
+  astro-ph.SR          BENCH    38 of   323 = 11.8 percent   first month at 10 percent: 2026-10   at 20 percent: not yet
+  physics.optics       BENCH    43 of   426 = 10.1 percent   first month at 10 percent: 2026-11   at 20 percent: not yet
+left out of medians and rankings (fewer than 100 examined): physics.class-ph (10 of 22), hep-lat (32 of 90), cond-mat.dis-nn (19 of 61), physics.comp-ph (29 of 98), physics.bio-ph (14 of 50), physics.ed-ph (6 of 22), physics.ao-ph (25 of 97), physics.space-ph (5 of 21), physics.geo-ph (10 of 50), physics.data-an (3 of 15), physics.acc-ph (10 of 50), cond-mat.quant-gas (16 of 90), physics.med-ph (14 of 82), physics.pop-ph (1 of 6), cond-mat.other (4 of 27), physics.gen-ph (5 of 39), hep-ex (11 of 94), physics.hist-ph (1 of 12), nucl-ex (3 of 43), physics.atom-ph (4 of 68), physics.app-ph (3 of 73), physics.atm-clus (0 of 2)
+THEORY list: 8 categories counted, median 28.6 percent | BENCH list: 7 counted, median 16.9 percent | ratio 1.69
+pooled: THEORY 36.3 percent, BENCH 17.7 percent
+whole fields, November 2026: mathematics 53.7 percent, physics 27.2 percent, statistics 28.8 percent
+  math by month 2026: 1.9 2.5 3.7 3.9 6.6 8.4 15.4 26.2 38.5 47.9 53.7
+  physics by month 2026: 2.7 2.7 3.1 4.0 4.9 5.5 7.3 11.3 17.0 22.3 27.2
+  stat by month 2026: 4.6 5.7 6.8 6.8 9.3 10.5 14.5 18.3 23.7 32.7 28.8
+A1 hep-th above hep-ex: MET (55.9 against 11.7 percent)
+A2 nucl-th above nucl-ex: MET (14.2 against 7.0 percent)
+A3 THEORY median at least 1.5 times BENCH median: MET (ratio 1.69)
+A4 hep-th reaches 10 percent at least a month before hep-ex: MET (hep-th 2026-08, hep-ex 2026-10)
+A5 mathematics above physics: MET (53.7 against 27.2 percent)
+A6 highest physics category is on the THEORY list: MET (hep-th)
+A7 instruments and detectors below physics as a whole: MET (14.6 against 27.2 percent)
+A8 quant-ph among the five highest: MET (top five: hep-th, math-ph, quant-ph, astro-ph.CO, physics.flu-dyn)
+predictions met: 8 of 8
+SINK (BENCH median at or above THEORY median): does not sink
