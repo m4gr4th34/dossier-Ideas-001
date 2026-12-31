@@ -1,0 +1,14 @@
+quant-ph October 2016:   561 listed,   561 read, MARKED   0 = 0.0 in 1,000 (95% 0.0 to 0.0)
+quant-ph October 2020:   817 listed,   817 read, MARKED   1 = 1.2 in 1,000 (95% 0.0 to 3.6)
+quant-ph October 2024:  1300 listed,  1300 read, MARKED   2 = 1.5 in 1,000 (95% 0.0 to 3.7)
+cs.LG    October 2016:   339 listed,   339 read, MARKED   0 = 0.0 in 1,000 (95% 0.0 to 0.0)
+cs.LG    October 2020:  2897 listed,  2897 read, MARKED   3 = 1.0 in 1,000 (95% 0.0 to 2.2)
+cs.LG    October 2024:  4832 listed,  4832 read, MARKED   1 = 0.2 in 1,000 (95% 0.0 to 0.6)
+all six samples: 10746 papers read, MARKED 7 = 0.7 in 1,000
+by family (a paper can be in more than one): CONCURRENT 6, SIMULTANEOUS 1, INDEPENDENT 0, WHILE 0, AWARE 0
+where the wording sits: +comment 4, abstract 3
+G1 quant-ph 2024 at least 5 in 1,000: NOT MET
+G2 quant-ph above cs.LG in 2024: MET
+G3 higher in 2024 than in 2016 in both fields: MET
+G4 at least 30 MARKED in all: NOT MET
+SINK (fewer than 10 MARKED): SINKS

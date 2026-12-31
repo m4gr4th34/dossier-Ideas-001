@@ -897,6 +897,18 @@
    ]
   },
   {
+   "name": "Idea 87 · What authors say they fixed",
+   "thesis": "About 1 revised paper in 70 carries its author's own label of an error: 21 in quantum physics, 3 in machine learning. Conjecture with one unchecked first look, scored 15 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "arxivfix2026",
+    "pseudoformal2026",
+    "withdrawncheck2025"
+   ]
+  },
+  {
    "name": "Idea 2 · A hunt for dark compact objects in Gaia’s star tracks",
    "thesis": "The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -950,6 +962,16 @@
    "signpost": null,
    "cites": [
     "arxivpromise2026"
+   ]
+  },
+  {
+   "name": "Idea 86 · Solved twice",
+   "thesis": "Of 10,746 papers, 7 say in the abstract or comment that someone else got there at the same time. Conjecture with one unchecked first look, scored 14 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "arxivtwin2026"
    ]
   },
   {
@@ -3086,6 +3108,108 @@
     "expr": "7 + 5 + 5",
     "lo": 17,
     "hi": 17
+   },
+   {
+    "label": "Idea 86 total: upside 2 + novelty 2 + data speed 5 + solo fit 5 = 14 of 20",
+    "expr": "2 + 2 + 5 + 5",
+    "lo": 14,
+    "hi": 14
+   },
+   {
+    "label": "Idea 86: 7 of 10,746 is 0.65 in 1,000",
+    "expr": "7 / 10746 * 1000",
+    "lo": 0.65,
+    "hi": 0.66
+   },
+   {
+    "label": "Idea 86: 2 of 1,300 is 1.5 in 1,000",
+    "expr": "2 / 1300 * 1000",
+    "lo": 1.5,
+    "hi": 1.6
+   },
+   {
+    "label": "Idea 86: 1 of 4,832 is 0.2 in 1,000",
+    "expr": "1 / 4832 * 1000",
+    "lo": 0.2,
+    "hi": 0.21
+   },
+   {
+    "label": "Idea 86: the six samples make 10,746 papers",
+    "expr": "561 + 817 + 1300 + 339 + 2897 + 4832",
+    "lo": 10746,
+    "hi": 10746
+   },
+   {
+    "label": "Idea 86: the marked papers make 7",
+    "expr": "0 + 1 + 2 + 0 + 3 + 1",
+    "lo": 7,
+    "hi": 7
+   },
+   {
+    "label": "Idea 87 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
+    "expr": "3 + 2 + 5 + 5",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 87: 847 and 827 revised papers make 1,674",
+    "expr": "847 + 827",
+    "lo": 1674,
+    "hi": 1674
+   },
+   {
+    "label": "Idea 87: 28 of 1,674 is 1.67 percent",
+    "expr": "28 / 1674 * 100",
+    "lo": 1.67,
+    "hi": 1.68
+   },
+   {
+    "label": "Idea 87: 24 of 1,674 is 1.43 percent, about 1 in 70",
+    "expr": "24 / 1674 * 100",
+    "lo": 1.43,
+    "hi": 1.44
+   },
+   {
+    "label": "Idea 87: 1,674 over 24 is about 70",
+    "expr": "1674 / 24",
+    "lo": 69.7,
+    "hi": 69.8
+   },
+   {
+    "label": "Idea 87: 21 of 847 is 2.5 in 100",
+    "expr": "21 / 847 * 100",
+    "lo": 2.47,
+    "hi": 2.48
+   },
+   {
+    "label": "Idea 87: 3 of 827 is 0.4 in 100",
+    "expr": "3 / 827 * 100",
+    "lo": 0.36,
+    "hi": 0.37
+   },
+   {
+    "label": "Idea 87: 561 of 1,674 is 33.5 percent",
+    "expr": "561 / 1674 * 100",
+    "lo": 33.5,
+    "hi": 33.6
+   },
+   {
+    "label": "Idea 87: 24 and 3 and 1 make 28",
+    "expr": "24 + 3 + 1",
+    "lo": 28,
+    "hi": 28
+   },
+   {
+    "label": "Idea 87: 57 and 7 typo notes make 64",
+    "expr": "57 + 7",
+    "lo": 64,
+    "hi": 64
+   },
+   {
+    "label": "Idea 87: 24 in 1,674 is about 1,400 in 100,000",
+    "expr": "24 / 1674 * 100000",
+    "lo": 1433,
+    "hi": 1434
    }
   ]
  }

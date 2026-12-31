@@ -1,0 +1,32 @@
+# Idea 87, second look: the drafter's labels for the 28 comments, in the order of idea-087-error-comment-papers.json
+# (quant-ph first, then cs.LG). Columns: number, label (A admits an error in its own earlier version; T topic word or
+# other use; O other work or unclear), and "where" if an A comment says where the error was. The comments themselves are
+# not published here because some name people; each can be read on the paper's arXiv page.
+1 A
+2 A where
+3 A
+4 A where
+5 A
+6 A
+7 A
+8 A where
+9 A where
+10 T
+11 A where
+12 A where
+13 A
+14 A
+15 A
+16 A
+17 A where
+18 A where
+19 A where
+20 T
+21 A where
+22 O
+23 A where
+24 A where
+25 A where
+26 T
+27 A where
+28 A where

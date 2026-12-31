@@ -1,0 +1,191 @@
+{
+ "n": 86,
+ "name": "Solved twice: do papers say when someone else got there at the same time?",
+ "field": "Science of science",
+ "slot": "Wednesday 30 December 2026, 16:10 PT (daily engine)",
+ "scores": {
+  "upside": 2,
+  "novelty": 2,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet, tested once: at least 5 in 1,000 quantum-physics papers were expected to say, in the abstract or the comment field, that another group reached the same result at the same time. The count sank the bet.",
+ "summary": "In a first look run once by the AI drafter on all 10,746 papers listed in quant-ph and cs.LG in the Octobers of 2016, 2020 and 2024 [[arxivtwin2026]], 7 carry wording that says another work arrived at the same time: fewer than 1 in 1,000. The sink mark written before the run, fewer than 10 papers, was triggered. Two of four predictions were met, both on counts too small to mean anything. Nothing was checked by a person.",
+ "pitch": [
+  "In December 2026 a law of quantum entropy that had been sought for decades was reported twice, about a week apart: by three physicists for five systems [[bffcone2026]], and in a note released by an AI lab for 28 systems, whose own index says the physicists have announced another [[cryptonotesindex2026]].",
+  "How often does that happen? A paper that knows of a twin usually says so: concurrent work, independently and simultaneously, while this manuscript was being completed we became aware of.",
+  "If that note sat in the abstract or the comment field, twins could be counted across a whole field for nothing [[arxivtwin2026]].",
+  "It does not sit there. Of 10,746 papers, 7 carry such wording: 3 in the abstract and 4 in the comment. Six of the seven say concurrent work."
+ ],
+ "pitch_punch": "Of 10,746 papers, 7 say in the abstract or comment that someone else got there at the same time.",
+ "why_now": [
+  "The abstracts and comments are free; the count took about two minutes [[arxivtwin2026]].",
+  "First run, by the AI drafter, four predictions written first, each with a probability. Not met (given 60 percent): at least 5 in 1,000 quant-ph papers of October 2024; it was 2 of 1,300, or 1.5 in 1,000. Met (65 percent): quant-ph above cs.LG in 2024, 1.5 against 0.2 in 1,000, on 2 papers and 1. Met (55 percent): higher in 2024 than in 2016 in both fields, because 2016 had none. Not met (60 percent): at least 30 marked papers in all; there were 7. The sink mark, fewer than 10, was triggered.",
+  "So the first look says where NOT to look: the twin notice lives in the body of the paper, most likely in its introduction or its closing note."
+ ],
+ "why_punch": "A sunk count is still a result: counting twin discoveries is expected to need the full text of papers, and abstracts will not do.",
+ "experiment": [
+  "Day 0, done once by the AI drafter and unchecked: the count above. It sank.",
+  "Days 1 to 3: the same wordings searched in the full text of one month of quant-ph, from the source files arXiv provides, with the rule and a new sink mark written first.",
+  "Days 4 to 7: for each marked paper, find the twin it names and record the days between the two postings.",
+  "Days 8 to 14: the same for one month ten years earlier, to ask whether twins are becoming more common."
+ ],
+ "exp_punch": "Next: the same wordings in the full text of one month of papers, not in the abstracts.",
+ "breakthrough": [
+  "A dated, re-runnable rate of acknowledged twin results, by field and year.",
+  "A baseline for the question of whether AI systems that all read the same literature will collide more often."
+ ],
+ "risks": [
+  "The count sank: 7 marked papers in 10,746 is too few to compare fields or years.",
+  "Most such notes sit in the body of a paper, which was not read, so every rate here is a floor.",
+  "The wordings can be used for other things; none of the 7 was read.",
+  "Older papers have had longer to add a note in a later version.",
+  "Nothing here says the two works really agree.",
+  "No search was made for earlier measurements of simultaneous discovery on arXiv; multiple discovery has been studied for a century."
+ ],
+ "open": "that acknowledged twin results can be counted cheaply is a conjecture this first look weakened: in abstracts and comments the notice is almost never there.",
+ "risk_punch": "The cheapest way this dies has happened: the abstract and comment do not carry the notice.",
+ "rejected": [
+  "Two candidates were sketched for this slot and both were tested. Neither reaches the sprint’s bar, and both are published as tested first looks, by the author’s direction of 26 December 2026 to keep a daily engine running after the sprint.",
+  "Finding twins by matching titles of papers posted within a month by different authors. Dropped before any count: two titles can match without the results matching, and judging that needs a reader for every pair."
+ ],
+ "score_note": "Upside 2: a rate that would matter if it could be measured. Novelty 2: multiple discovery is an old subject and no search was made. Data speed 5: tested in two minutes. Solo fit 5: one script. Total 14, below the sprint's bar.",
+ "cost": "Nothing but time. The abstracts are free. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 86: 7 of 10,746 is 0.65 in 1,000",
+   "expr": "7 / 10746 * 1000",
+   "lo": 0.65,
+   "hi": 0.66
+  },
+  {
+   "label": "Idea 86: 2 of 1,300 is 1.5 in 1,000",
+   "expr": "2 / 1300 * 1000",
+   "lo": 1.5,
+   "hi": 1.6
+  },
+  {
+   "label": "Idea 86: 1 of 4,832 is 0.2 in 1,000",
+   "expr": "1 / 4832 * 1000",
+   "lo": 0.2,
+   "hi": 0.21
+  },
+  {
+   "label": "Idea 86: the six samples make 10,746 papers",
+   "expr": "561 + 817 + 1300 + 339 + 2897 + 4832",
+   "lo": 10746,
+   "hi": 10746
+  },
+  {
+   "label": "Idea 86: the marked papers make 7",
+   "expr": "0 + 1 + 2 + 0 + 3 + 1",
+   "lo": 7,
+   "hi": 7
+  }
+ ],
+ "card_cites": [
+  "arxivtwin2026"
+ ],
+ "tried": "One count with four predictions written down first was run once by the AI drafter on 30 December 2026 on all 10,746 papers listed in quant-ph and cs.LG in the Octobers of 2016, 2020 and 2024. Seven carry wording in the abstract or comment that says another work arrived at the same time; the sink mark, fewer than 10, was triggered; two of four predictions were met on counts of one to three papers. None of the seven was read, and nothing was checked by a person.",
+ "card": {
+  "order": 32,
+  "topic": "Twin results",
+  "ask": "Do at least 5 in 1,000 quantum-physics papers say, in the abstract or comment, that someone else got there at the same time?",
+  "answer": "No",
+  "big": "7 of 10,746",
+  "says": "papers carry such wording in the abstract or comment: fewer than 1 in 1,000 (quant-ph and cs.LG, Octobers of 2016, 2020 and 2024). In quant-ph in 2024 it was 2 of 1,300. The count sank at the mark written first; the notice is expected to sit in the body of papers, which was not read. Two of four predictions met, on a handful of papers.",
+  "met": 2,
+  "of": 4
+ },
+ "cites": {
+  "arxivtwin2026": {
+   "chip": "arXiv twin notices ’16–’24",
+   "who": "arXiv’s public query interface, queried 30 December 2026",
+   "what": "Every paper listed in quant-ph and in cs.LG submitted in October of 2016, 2020 and 2024 (10,746 in all): the abstract and comment field of the latest version, searched by a script for five families of fixed wording. No person read any paper; the seven marked papers are listed by number only.",
+   "src": "export.arxiv.org/api/query; script, printed output and the list of marked papers in ideas/first-looks (idea 86)",
+   "kind": "repo",
+   "read": "page"
+  },
+  "bffcone2026": {
+   "chip": "Entropy cone, five parties ’26",
+   "who": "M. Berta, M. Fanizza and T. C. Fraser, repository front page for their paper",
+   "what": "The front page says the paper, The quantum entropy cone beyond strong sub-additivity, proves that for five parties and more the quantum entropy cone is strictly inside the cone given by strong sub-additivity and weak monotonicity, and that it gives a five-party inequality. The page was read by an automated reader; the paper itself was not opened.",
+   "src": "github.com/fanizzamarco/quantum-entropy-cone",
+   "kind": "repo",
+   "read": "page"
+  },
+  "cryptonotesindex2026": {
+   "chip": "Notes index ’26",
+   "who": "Index page of Anthropic’s crypto-notes repository",
+   "what": "A search excerpt of the index lists a note, An inequality for quantum entropy beyond strong subadditivity, and says that Berta, Fanizza and Fraser have announced another, on only five systems. Seen only as a search excerpt; the note’s own pages could not be opened by the automated reader.",
+   "src": "github.com/anthropics/crypto-notes, notes/000017-index-of-encryption-and-complexity-notes/mathematics.md",
+   "kind": "repo",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I86-C",
+   "Idea 86 conjecture: acknowledged twin results are expected to be countable from the full text of papers; in abstracts and comment fields they are not, by one count",
+   "EST",
+   "one count run once by the AI drafter (I86-D1), which sank at its own mark; proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I86-N",
+   "A count of twin-result notices in arXiv abstracts and comments for quant-ph and cs.LG across 2016, 2020 and 2024 is, to our knowledge, not published",
+   "NOVEL",
+   "no search made; multiple discovery has been studied for a century; doubtful",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I86-E",
+   "Idea 86 scores: upside 2, novelty 2, data speed 5, solo fit 5; total 14, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I86-D1",
+   "One run on all papers listed in quant-ph and cs.LG submitted in October 2016, 2020 and 2024 (quant-ph 561, 817 and 1,300; cs.LG 339, 2,897 and 4,832; 10,746 in all): abstract or comment carries twin-notice wording in 0, 1 and 2 quant-ph papers and 0, 3 and 1 cs.LG papers, 7 in all (0.65 in 1,000); by family, concurrent 6, simultaneous 1, the other three families 0; in the abstract 3, in the comment 4; predictions met 2 of 4 (at least 5 in 1,000 in quant-ph 2024, given 60 percent: not met; quant-ph above cs.LG in 2024, 65 percent: met; higher in 2024 than in 2016 in both fields, 55 percent: met; at least 30 marked in all, 60 percent: not met); sink test (fewer than 10 marked) triggered",
+   "EST",
+   "ideas/first-looks/idea-086-got-there-at-the-same-time.py, its .out.txt and idea-086-marked-papers.json; run once by the AI drafter, unchecked; none of the seven papers was read",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I86-X1",
+   "Assumptions: a paper that knows of a twin says so in one of the fixed wordings; October stands for the year; two fields stand for more",
+   "EST",
+   "none; drafter's assumptions",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I86-N1",
+   "Sums only: 7 / 10,746 is 0.65 in 1,000; 2 / 1,300 is 1.5 in 1,000; 1 / 4,832 is 0.2 in 1,000; 561 + 817 + 1,300 + 339 + 2,897 + 4,832 is 10,746; 0 + 1 + 2 + 0 + 3 + 1 is 7",
+   "NUM",
+   "verify_numbers.py (declared in avenues.json)",
+   "VERIFIED"
+  ],
+  [
+   "I86-S1",
+   "arXiv's public query interface returns abstracts and comment fields by category and date (export.arxiv.org)",
+   "REPORTED",
+   "queried once by the drafter's script; no person read the papers",
+   "REPORTED"
+  ],
+  [
+   "I86-S2",
+   "Berta, Fanizza and Fraser's repository front page says their paper proves the quantum entropy cone is strictly inside the cone of strong sub-additivity and weak monotonicity for five parties and more",
+   "REPORTED",
+   "front page fetched once by an automated reader; the paper not opened; no person read it",
+   "REPORTED"
+  ],
+  [
+   "I86-S3",
+   "The index of Anthropic's crypto-notes lists a note on an inequality for quantum entropy beyond strong subadditivity and says Berta, Fanizza and Fraser have announced another on five systems",
+   "REPORTED",
+   "seen only as a search-engine excerpt; the note's pages could not be opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

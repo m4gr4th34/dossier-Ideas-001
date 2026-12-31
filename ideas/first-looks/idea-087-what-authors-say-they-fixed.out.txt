@@ -1,0 +1,11 @@
+quant-ph first 1500 papers from 1 October 2024: revised 847 (56.5%)
+   of the revised: no comment at all 187 | STATUS or CHANGE 281 (33.2%) | TYPO 57 | ERROR 24 (2.8%, 95% 1.7 to 4.0)
+cs.LG    first 1500 papers from 1 October 2024: revised 827 (55.1%)
+   of the revised: no comment at all 314 | STATUS or CHANGE 280 (33.9%) | TYPO 7 | ERROR 4 (0.5%, 95% 0.0 to 1.0)
+both samples: revised 1674 | STATUS or CHANGE 561 (33.5%) | TYPO 64 | ERROR 28 (1.67%) | no comment 501
+at this rate, 100,000 revised papers would hold about 1673 author-labelled errors
+F1 at least 40 in 100 revised have STATUS or CHANGE: NOT MET
+F2 fewer than 5 in 100 revised have ERROR: MET
+F3 at least 10 ERROR comments: MET
+F4 TYPO at least 3 times ERROR: NOT MET
+SINK (no ERROR comment): does not sink

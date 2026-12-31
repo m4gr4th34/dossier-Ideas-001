@@ -1,0 +1,8 @@
+comments read: 28 | A, admits an error in its own earlier version: 24 (quant-ph 21, cs.LG 3) | T, topic word or other use: 3 (quant-ph 2) | O, other work or unclear: 1
+of the 24 admissions, 15 say where the error was
+corrected rates: quant-ph 21 of 847 revised = 2.5 in 100; cs.LG 3 of 827 revised = 0.4 in 100; both 24 of 1674 = 1.43 in 100
+at the corrected rate, 100,000 revised papers would hold about 1434 author-labelled errors
+R1 at least 15 of 28 are A: MET
+R2 at least 5 of the quant-ph 24 are T: NOT MET
+R3 at least 5 admissions say where: MET
+SINK (fewer than 5 A): does not sink
