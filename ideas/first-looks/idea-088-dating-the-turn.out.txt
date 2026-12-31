@@ -1,0 +1,32 @@
+--- fetch, 31 Dec 2026 (the first start hung on a slow pattern and was stopped with nothing read; this is the restart; the first line is its start time, PT)
+07:58
+202601: interface reports 1313, listed 1313, drawn 30; text read for 30; with a tool word 5; flagged by the net 3; with a first-look phrase in the abstract 0
+202602: interface reports 1276, listed 1276, drawn 30; text read for 30; with a tool word 3; flagged by the net 2; with a first-look phrase in the abstract 1
+202603: interface reports 1703, listed 1703, drawn 30; text read for 30; with a tool word 1; flagged by the net 1; with a first-look phrase in the abstract 0
+202604: interface reports 1716, listed 1716, drawn 30; text read for 30; with a tool word 2; flagged by the net 1; with a first-look phrase in the abstract 0
+202605: interface reports 1744, listed 1744, drawn 30; text read for 30; with a tool word 3; flagged by the net 2; with a first-look phrase in the abstract 0
+202606: interface reports 1668, listed 1668, drawn 30; text read for 30; with a tool word 7; flagged by the net 6; with a first-look phrase in the abstract 0
+202607: interface reports 1965, listed 1965, drawn 30; text read for 30; with a tool word 6; flagged by the net 4; with a first-look phrase in the abstract 0
+202608: interface reports 1784, listed 1784, drawn 30; text read for 30; with a tool word 9; flagged by the net 9; with a first-look phrase in the abstract 0
+202609: interface reports 2308, listed 2308, drawn 30; text read for 30; with a tool word 11; flagged by the net 7; with a first-look phrase in the abstract 0
+202610: interface reports 2250, listed 2250, drawn 30; text read for 30; with a tool word 11; flagged by the net 9; with a first-look phrase in the abstract 0
+202611: interface reports 2202, listed 2202, drawn 30; text read for 30; with a tool word 13; flagged by the net 13; with a first-look phrase in the abstract 0
+fetch finished; passages are in the scratch file, to be read once
+--- score, after one reading of the kept passages
+2026-01:  3 D of 30 drawn (10 percent) | flagged by the net 3 | method or subject only 0 | wording alone 1 | text read for 30
+2026-02:  1 D of 30 drawn (3 percent) | flagged by the net 2 | method or subject only 1 | wording alone 1 | text read for 30
+2026-03:  1 D of 30 drawn (3 percent) | flagged by the net 1 | method or subject only 0 | wording alone 1 | text read for 30
+2026-04:  1 D of 30 drawn (3 percent) | flagged by the net 1 | method or subject only 0 | wording alone 0 | text read for 30
+2026-05:  1 D of 30 drawn (3 percent) | flagged by the net 2 | method or subject only 0 | wording alone 0 | text read for 30
+2026-06:  6 D of 30 drawn (20 percent) | flagged by the net 6 | method or subject only 0 | wording alone 2 | text read for 30
+2026-07:  4 D of 30 drawn (13 percent) | flagged by the net 4 | method or subject only 0 | wording alone 1 | text read for 30
+2026-08:  9 D of 30 drawn (30 percent) | flagged by the net 9 | method or subject only 0 | wording alone 3 | text read for 30
+2026-09:  6 D of 30 drawn (20 percent) | flagged by the net 7 | method or subject only 0 | wording alone 1 | text read for 30
+2026-10:  9 D of 30 drawn (30 percent) | flagged by the net 9 | method or subject only 0 | wording alone 2 | text read for 30
+2026-11: 13 D of 30 drawn (43 percent) | flagged by the net 13 | method or subject only 0 | wording alone 2 | text read for 30
+T1 first month with at least 6 of 30 is June to September: MET (first such month: 202606)
+T2 April has at most 3: MET (1)
+T3 August has at least 8: MET (9)
+T4 November has at least 9: MET (13)
+T5 July to November hold at least three times January to May: MET (41 against 7)
+SINK (November under 5 of 30): does not sink

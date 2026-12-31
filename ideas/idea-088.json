@@ -1,0 +1,239 @@
+{
+ "n": 88,
+ "name": "Dating the turn: the month quantum physics papers began to say an AI tool helped",
+ "field": "Science of science; AI for research",
+ "slot": "Thursday 31 December 2026, 08:50 PT (daily engine)",
+ "scores": {
+  "upside": 3,
+  "novelty": 1,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet: if about half of quantum physics papers declared help from an AI tool in December 2026 and about one in fifteen did a year earlier, the change should have a date. In a look run once by the AI drafter, 30 quant-ph papers were drawn at random from each month of January to November 2026 and their own text read for such statements: 3, 1, 1, 1, 1, then 6, 4, 9, 6, 9 and 13 of 30. The first month at one in five is June. All five predictions written first were met. We conjecture that the turn in what quantum physicists declare came in June 2026 and that the share is expected to have kept rising since; 30 papers a month is a coarse ruler, one AI reader sorted the notes, and a tracker that reads every paper already exists.",
+ "summary": "On 31 December 2026 the AI drafter drew 30 quant-ph papers at random from each month of January to November 2026, fetched their source text and read, once, every kept passage that a wording net flagged as a possible statement of AI help [[monthdraw2026]]. Papers stating that an AI tool helped make them, of 30 a month: January 3, February 1, March 1, April 1, May 1, June 6, July 4, August 9, September 6, October 9, November 13. That is 7 of 150 in January to May and 47 of 180 in June to November. All five predictions written before the fetch were met: the first month at 6 of 30 is June; April has at most 3; August has at least 8; November has at least 9; and July to November hold 41 against 7 for January to May. The two Decembers on either side come from an earlier look in this dossier, 8 of 120 in December 2025 and 58 of 120 in December 2026 [[decembers2026]]. A research group's tracker reads the full text of every arXiv paper for such statements [[epochx2026]]; its figure for quantum physics was not read, so the two were not compared.",
+ "pitch": [
+  "A year ago about one quantum physics paper in fifteen said an AI tool had helped make it. This December about half did. A change that size has a date, and nobody has to guess it: the papers are public.",
+  "The draw: 30 papers a month, January to November 2026, 330 in all, each paper's own text searched for a statement that an AI tool helped [[monthdraw2026]].",
+  "The count, of 30 a month: 3, 1, 1, 1, 1, and then 6, 4, 9, 6, 9, 13. June is the first month at one in five. Five months later it is more than two in five.",
+  "What the statements name, in the 54 papers that make one: research content in 30 (proofs, derivations, analysis, literature, checks), code in 22, wording or presentation alone in 14.",
+  "None of the 54 papers has one of the phrases that the abstract count of this dossier looks for. The front page stays silent the whole year.",
+  "The same turn has been reported for mathematics by a tracker that reads every paper: 4 percent in April 2026, 25 percent in August, as a search excerpt gives it [[epochmath2026]] [[epochx2026]]. The two Decembers that frame this draw are from the dossier's earlier look [[decembers2026]]."
+ ],
+ "pitch_punch": "Thirty papers a month, read from the inside. January to May: 7 of 150 say an AI tool helped. June alone: 6 of 30. November: 13 of 30.",
+ "why_now": [
+  "The source text of each paper is one free request, and the question was set up a day earlier by the two Decembers [[decembers2026]].",
+  "Five predictions were written before any paper was fetched, each with a probability. Met: the first month with at least 6 of 30 is one of June to September (June). Met: April has at most 3 (1). Met: August has at least 8 (9). Met: November has at least 9 (13). Met: July to November hold at least three times January to May (41 against 7). The sink mark, fewer than 5 in November, was not reached.",
+  "The wording net that chose which papers to read was tried first on the 73 papers labelled in the earlier look: it caught 65 of the 66 labelled as declaring help and flagged 3 of the 7 others. In this draw it flagged 57 of 330 papers; 54 were labelled as declaring help, 1 as method or subject only, 1 as another mention and 1 as unclear.",
+  "A month of 30 is coarse: 6 of 30 fits a true share between about 10 and 37 percent, and 13 of 30 between about 27 and 61 percent. The order of the months is better supported than any one month's figure.",
+  "A better instrument exists and was not consulted before the draw: a tracker with a monthly series by field [[epochx2026]] [[epochmath2026]]."
+ ],
+ "why_punch": "The papers are public, the draw takes under an hour, and the year has a visible bend in it.",
+ "experiment": [
+  "Done once by the AI drafter on 31 December 2026: the monthly draw of 30, the reading, the count.",
+  "Next: open the tracker's data file and lay its monthly quantum-physics series beside this draw. If they disagree by more than the draw's range, one of the two instruments is wrong.",
+  "Then: 120 a month for May, June and July, to pin the bend to a month and see whether it is a step or a slope.",
+  "Then: what happened in June. Read the June statements for the tools they name and compare with the tools named in May and July.",
+  "Last: the same draw in one field of mathematics and one of computer science."
+ ],
+ "exp_punch": "Next: lay the tracker's own monthly series beside this draw, then 120 papers a month around June.",
+ "breakthrough": [
+  "A date for the turn in one field: the share of papers declaring AI help passes one in five in June 2026.",
+  "An independent small check on a full-text tracker, once the two are laid side by side.",
+  "A reusable net and reading protocol: 65 of 66 labelled statements caught, 57 papers read in place of 330."
+ ],
+ "risks": [
+  "Thirty papers a month is a coarse ruler; June's 6 of 30 could be a true 10 percent or a true 37 percent.",
+  "A statement says what authors declare, not what they did. A rule that asks for disclosure, or a new habit of disclosing, bends this curve without any change in use.",
+  "One reader sorted the passages, the AI that proposed the idea, and it could see each paper's month.",
+  "The net reads only passages near a tool word and missed 1 of 66 labelled statements; papers it does not flag were not read. One statement was cut off and counted as no declaration.",
+  "The month is the month of first submission as the interface reports it; the category includes cross-listed papers.",
+  "The question is taken at scale by a tracker whose figures were not compared here. One run, and no person has looked."
+ ],
+ "open": "that the share of quantum physics papers declaring help from an AI tool passed one in five in June 2026 and is expected to have kept rising is a conjecture from a draw of 30 papers a month read by one AI reader. It is claim <span class=\"mono\">I88-C</span> in the public ledger. That this month-by-month series for quant-ph has not been published is claim <span class=\"mono\">I88-N</span>, true only to our knowledge; a tracker that reads every arXiv paper exists and its series was not opened.",
+ "risk_punch": "The cheapest way this dies: the tracker's own monthly series for quantum physics, one download away, shows a different month.",
+ "rejected": [
+  "One candidate was tested for this slot. It does not reach the sprint’s bar and is published as a tested first look, by the author’s direction of 26 December 2026 to keep a daily engine running after the sprint.",
+  "Opening the tracker's data file first. Left for the next step on purpose: the draw was made blind to it, so that laying the two side by side is a test and not a fit.",
+  "Drawing 120 papers a month. Dropped for this look: at one request every 6.5 seconds it is over two hours of fetching; 30 a month answers which month, not how much."
+ ],
+ "score_note": "Upside 3: a date for a fast change in how a field works, and a check on a larger tracker. Novelty 1: a full-text tracker already measures this monthly. Data speed 5: tested within the hour. Solo fit 5: one free interface. Total 14, below the bar.",
+ "cost": "Nothing but time. The papers' source text is free. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 88: eleven months of 30 papers make 330",
+   "expr": "11 * 30",
+   "lo": 330,
+   "hi": 330
+  },
+  {
+   "label": "Idea 88: January to May, 3 and 1 and 1 and 1 and 1 make 7",
+   "expr": "3 + 1 + 1 + 1 + 1",
+   "lo": 7,
+   "hi": 7
+  },
+  {
+   "label": "Idea 88: June to November, 6 and 4 and 9 and 6 and 9 and 13 make 47",
+   "expr": "6 + 4 + 9 + 6 + 9 + 13",
+   "lo": 47,
+   "hi": 47
+  },
+  {
+   "label": "Idea 88: July to November, 4 and 9 and 6 and 9 and 13 make 41",
+   "expr": "4 + 9 + 6 + 9 + 13",
+   "lo": 41,
+   "hi": 41
+  },
+  {
+   "label": "Idea 88: 7 and 47 declaring papers make 54",
+   "expr": "7 + 47",
+   "lo": 54,
+   "hi": 54
+  },
+  {
+   "label": "Idea 88: 13 of 30 is 43 percent",
+   "expr": "13 / 30",
+   "lo": 0.433,
+   "hi": 0.434
+  },
+  {
+   "label": "Idea 88: 6 of 30 is 20 percent",
+   "expr": "6 / 30",
+   "lo": 0.2,
+   "hi": 0.2
+  },
+  {
+   "label": "Idea 88: 41 is more than three times 7",
+   "expr": "41 / 7",
+   "lo": 5.85,
+   "hi": 5.86
+  },
+  {
+   "label": "Idea 88: 54 and 1 and 1 and 1 read papers make 57 flagged",
+   "expr": "54 + 1 + 1 + 1",
+   "lo": 57,
+   "hi": 57
+  }
+ ],
+ "card_cites": [
+  "monthdraw2026",
+  "decembers2026",
+  "epochx2026"
+ ],
+ "tried": "One look was run by the AI drafter on 31 December 2026, with five predictions and a sink mark written down first. Thirty quant-ph papers were drawn at random from each month of January to November 2026, their source text fetched, and the passages flagged by a wording net read once. Papers stating that an AI tool helped make them, of 30 a month: 3, 1, 1, 1, 1, 6, 4, 9, 6, 9, 13. All five predictions were met; the first month at one in five is June. The first start of the fetch hung on a slow search pattern and was stopped with nothing read; the pattern was fixed and the guesses left as they were. One reader, the AI itself, who could see each paper's month; a coarse draw; nothing was checked by a person.",
+ "card": {
+  "order": 34,
+  "topic": "AI in quantum physics",
+  "ask": "Does the rise in quantum physics papers that say an AI tool helped them have a date in 2026?",
+  "answer": "Yes",
+  "big": "June 2026",
+  "says": "is the first month in which at least 6 of 30 randomly drawn quantum physics papers state that an AI tool helped make them. January to May: 7 of 150. November: 13 of 30. All five predictions met. Thirty a month is a coarse ruler (June could be 10 to 37 percent), one AI reader sorted the notes, and a tracker that reads every paper was not compared.",
+  "met": 5,
+  "of": 5
+ },
+ "cites": {
+  "monthdraw2026": {
+   "chip": "monthly text draw ’26",
+   "who": "arXiv's export site, source text of 330 papers, fetched 31 December 2026",
+   "what": "The drafter's look: 30 quant-ph papers drawn at random (seed 88) from each month of January to November 2026 by first submission date, their TeX source or PDF text fetched at one request every 6.5 seconds, passages near a tool word kept when they matched a net for declaration-like wording, and the 57 flagged papers read once by the AI drafter by labels fixed in an earlier look. The passages are not published because acknowledgements name people; the list of papers and the labels are.",
+   "src": "export.arxiv.org/src; script, printed output, sample list and labels in ideas/first-looks (idea-088-*)",
+   "kind": "repo",
+   "read": "page"
+  },
+  "decembers2026": {
+   "chip": "two Decembers ’25–’26",
+   "who": "arXiv's export site, source text of 240 papers, fetched 30 December 2026",
+   "what": "The dossier's earlier look (idea 77, 30 December 2026): 120 quant-ph papers drawn at random from each of December 2025 and December 2026, their text searched for tool words and the kept passages read once by the AI drafter. It found a statement that an AI tool helped make the paper in 8 of 120 and 58 of 120. It frames the months drawn here and supplied the labelled papers on which this look's net was tried.",
+   "src": "export.arxiv.org/src; script, printed output, sample list and labels in ideas/first-looks",
+   "kind": "repo",
+   "read": "page"
+  },
+  "epochx2026": {
+   "chip": "AI use tracker ’26",
+   "who": "Epoch AI, AI use in research explorer and its documentation (page dated 8 December 2026)",
+   "what": "A tracker that searches the full text of arXiv preprints since January 2023 for AI keywords and has a language model decide whether the authors acknowledge using one; by its documentation a reviewer agreed with 226 of 238 decisions, and using a language model as a research method counts while only studying one does not. Its pages give the shares in charts and a data file, not in text, so no figure for quantum physics was read. It matters here because it is the same measurement at full scale.",
+   "src": "epoch.ai/data/ai-research-use and epoch.ai/data/ai-research-use-documentation",
+   "kind": "agency",
+   "read": "page"
+  },
+  "epochmath2026": {
+   "chip": "maths acknowledgements ’26",
+   "who": "Epoch AI, data insight on mathematics preprints (18 September 2026)",
+   "what": "Reported as finding that 25 percent of mathematics preprints on arXiv acknowledged AI use in August 2026, up from 4 percent in April. Seen only as a search-engine excerpt.",
+   "src": "epoch.ai/data-insights/math-preprints-disclosed-ai-use",
+   "kind": "agency",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I88-C",
+   "Idea 88 conjecture: the share of quantum physics papers stating that an AI tool helped make them is expected to have passed one in five in June 2026 and to have kept rising to December; we conjecture that June 2026 is the month of the turn",
+   "EST",
+   "one draw of 330 papers read once by the AI drafter (I88-D1), framed by idea 77's two Decembers; proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I88-N",
+   "A month-by-month series, for quant-ph in 2026, of papers whose own text declares help from an AI tool is, to our knowledge, not published as a figure for this field; a tracker that reads every arXiv paper for such statements exists (I88-S3)",
+   "NOVEL",
+   "searches made for idea 77 on 27 and 30 December 2026; the tracker's data file was not opened; no thorough search",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I88-E",
+   "Idea 88 scores: upside 3, novelty 1, data speed 5, solo fit 5; total 14, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I88-D1",
+   "One run, five predictions written before any paper was fetched, each with a probability: 30 quant-ph papers drawn at random (seed 88) from each month of January to November 2026; text read for all 330 (325 from TeX, 5 from PDF); flagged by the wording net 57; papers stating that an AI tool helped make them, by month: 3, 1, 1, 1, 1, 6, 4, 9, 6, 9, 13, 54 in all (first month with at least 6 is one of June to September: MET, June; April at most 3: MET; August at least 8: MET; November at least 9: MET; July to November at least three times January to May: MET, 41 against 7); of the 54, research content named in 30, code in 22, wording or presentation alone in 14; none has a first-look phrase in its abstract; 1 flagged paper was method or subject only, 1 another mention, 1 unclear and counted as no declaration; the sink mark of fewer than 5 in November was not reached",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-088-dating-the-turn.py) and one reading of the kept passages by the AI drafter (idea-088-labels.txt); the first start hung on a slow search pattern and was stopped with nothing read, the pattern was fixed and the predictions left unchanged; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I88-X1",
+   "Assumptions: a tool word appears wherever a statement of help is made; the wording net flags such statements (it caught 65 of 66 in a labelled set); two kept passages per paper are enough to label it; the interface's month of first submission is right; a statement of help means help was had",
+   "EST",
+   "stated by the AI drafter; untested here",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I88-N1",
+   "Sums only: 11 * 30 is 330; 3 + 1 + 1 + 1 + 1 is 7; 6 + 4 + 9 + 6 + 9 + 13 is 47; 4 + 9 + 6 + 9 + 13 is 41; 7 + 47 is 54; 13 / 30 is 0.433; 6 / 30 is 0.2; 41 / 7 is 5.86; 54 + 1 + 1 + 1 is 57",
+   "NUM",
+   "python3 verification/verify_numbers.py recomputes each line",
+   "VERIFIED"
+  ],
+  [
+   "I88-S1",
+   "arXiv's export site returns the source of a paper by its number (export.arxiv.org/src)",
+   "REPORTED",
+   "330 sources fetched once by the drafter's script; flagged passages read once by the AI drafter; no person read the papers",
+   "REPORTED"
+  ],
+  [
+   "I88-S2",
+   "This dossier's idea 77 found a statement of AI help in 8 of 120 quant-ph papers drawn from December 2025 and 58 of 120 from December 2026",
+   "EST",
+   "idea 77's own script and one reading by the AI drafter (claim I77-D3); not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I88-S3",
+   "Epoch AI's tracker searches the full text of arXiv preprints for acknowledgements of language-model use; its documentation reports agreement of a reviewer with 226 of 238 decisions; its pages give no figure for quantum physics in text",
+   "REPORTED",
+   "two pages fetched once by an automated reader on 30 December 2026; data file not opened; no person read them",
+   "REPORTED"
+  ],
+  [
+   "I88-S4",
+   "Epoch AI reported that 25 percent of mathematics preprints acknowledged AI use in August 2026, up from 4 percent in April",
+   "REPORTED",
+   "search-engine excerpt only; page not opened",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

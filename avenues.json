@@ -975,6 +975,18 @@
    ]
   },
   {
+   "name": "Idea 88 · Dating the turn",
+   "thesis": "Thirty papers a month, read from the inside. January to May: 7 of 150 say an AI tool helped. June alone: 6 of 30. November: 13 of 30. Conjecture with one unchecked first look, scored 14 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "monthdraw2026",
+    "decembers2026",
+    "epochx2026"
+   ]
+  },
+  {
    "name": "Idea 34 · The eye as a detector",
    "thesis": "Can you see a single photon? Decades on, the answer is still disputed. Be the detector. Untested conjecture, scored 13 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -3271,6 +3283,66 @@
     "expr": "45 / 2412 * 100000",
     "lo": 1865,
     "hi": 1866
+   },
+   {
+    "label": "Idea 88 total: upside 3 + novelty 1 + data speed 5 + solo fit 5 = 14 of 20",
+    "expr": "3 + 1 + 5 + 5",
+    "lo": 14,
+    "hi": 14
+   },
+   {
+    "label": "Idea 88: eleven months of 30 papers make 330",
+    "expr": "11 * 30",
+    "lo": 330,
+    "hi": 330
+   },
+   {
+    "label": "Idea 88: January to May, 3 and 1 and 1 and 1 and 1 make 7",
+    "expr": "3 + 1 + 1 + 1 + 1",
+    "lo": 7,
+    "hi": 7
+   },
+   {
+    "label": "Idea 88: June to November, 6 and 4 and 9 and 6 and 9 and 13 make 47",
+    "expr": "6 + 4 + 9 + 6 + 9 + 13",
+    "lo": 47,
+    "hi": 47
+   },
+   {
+    "label": "Idea 88: July to November, 4 and 9 and 6 and 9 and 13 make 41",
+    "expr": "4 + 9 + 6 + 9 + 13",
+    "lo": 41,
+    "hi": 41
+   },
+   {
+    "label": "Idea 88: 7 and 47 declaring papers make 54",
+    "expr": "7 + 47",
+    "lo": 54,
+    "hi": 54
+   },
+   {
+    "label": "Idea 88: 13 of 30 is 43 percent",
+    "expr": "13 / 30",
+    "lo": 0.433,
+    "hi": 0.434
+   },
+   {
+    "label": "Idea 88: 6 of 30 is 20 percent",
+    "expr": "6 / 30",
+    "lo": 0.2,
+    "hi": 0.2
+   },
+   {
+    "label": "Idea 88: 41 is more than three times 7",
+    "expr": "41 / 7",
+    "lo": 5.85,
+    "hi": 5.86
+   },
+   {
+    "label": "Idea 88: 54 and 1 and 1 and 1 read papers make 57 flagged",
+    "expr": "54 + 1 + 1 + 1",
+    "lo": 57,
+    "hi": 57
    }
   ]
  }

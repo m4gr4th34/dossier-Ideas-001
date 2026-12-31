@@ -1,0 +1,78 @@
+# Idea 88: the drafter's labels, one line per sampled paper that the declaration net flagged (57 of 330).
+# Columns: arXiv number, label, and for D the purposes named.
+#   D  the authors say an AI tool helped make this paper   M  a language model or AI agent is the method or subject only
+#   N  the authors state that none was used                 O  any other mention
+#   U  unclear: the kept passage is an AI-use statement cut off before it says what the tool did; counted as not D
+#   Purposes: W wording, language, typesetting, figures or layout; C code; R research content (ideas, derivations, proofs,
+#   analysis, literature search, checks of results). "W" alone means wording or presentation was the only purpose seen.
+# The passages are not published here because acknowledgements name people; each paper can be read on arXiv.
+# Read once, 31 December 2026, by the AI drafter, from at most two passages per paper.
+# The month is the month of first submission as the interface reports it, which can differ from the number's prefix.
+# --- January 2026
+2601.19979 D R
+2601.07049 D W
+2601.16892 D W C
+# --- February
+2602.06852 M
+2602.04239 D W
+# --- March
+2603.13073 D W
+# --- April
+2604.05962 D R
+# --- May
+2605.06734 O
+2605.17604 D R C W
+# --- June
+2606.17359 D R W
+2606.14677 D W
+2606.15062 D R C W
+2606.24928 D W C
+2606.19020 D R
+2606.17907 D W
+# --- July
+2607.24687 D R
+2607.11234 D R C W
+2607.21367 D R W
+2607.09893 D W
+# --- August
+2609.20854 D W
+2608.25545 D W
+2608.17629 D R
+2608.05287 D C W
+2608.16994 D W
+2608.15833 D R C W
+2608.12504 D R C W
+2608.05749 D R C
+2608.11850 D R W
+# --- September
+2609.14031 D R
+2609.40184 U
+2609.35488 D W
+2609.10424 D R
+2609.11901 D R W
+2609.14632 D R
+2609.16159 D R C W
+# --- October
+2610.41890 D W C
+2610.37589 D R C W
+2610.06840 D R W
+2610.35585 D R C W
+2610.35016 D W C
+2610.10684 D W
+2610.06811 D R C W
+2610.26228 D R C W
+2610.17883 D W
+# --- November
+2611.31847 D C
+2611.26436 D W C
+2611.16113 D W C
+2611.27251 D R W
+2611.12520 D R W
+2611.12779 D R C W
+2611.25825 D W
+2611.34853 D W
+2611.12746 D R
+2611.26695 D R W
+2611.06528 D R
+2611.35211 D W C
+2611.17036 D W C

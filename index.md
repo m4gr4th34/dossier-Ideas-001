@@ -8,7 +8,7 @@ An Open Dossier · **Ideas-001**
 
 ## 01 Guess first, then look
 
-33 of the 87 ideas had a first test on public data. Each card asks what its test asked: make your call, then look. Every result was computed once by an AI system, and nobody has checked it.
+34 of the 88 ideas had a first test on public data. Each card asks what its test asked: make your call, then look. Every result was computed once by an AI system, and nobody has checked it.
 
 ### Idea 55 · AI for research
 
@@ -472,17 +472,31 @@ In three looks run once each by the AI drafter on the first 1,500 papers each of
 
 `15 of 20 · below the bar · one unchecked first look · claims I87-C, I87-N, I87-E · chapter idea-087.html`
 
+### Idea 88 · AI in quantum physics
+
+Does the rise in quantum physics papers that say an AI tool helped them have a date in 2026?
+
+**See what happened**
+
+**Yes.** **June 2026** is the first month in which at least 6 of 30 randomly drawn quantum physics papers state that an AI tool helped make them. January to May: 7 of 150. November: 13 of 30. All five predictions met. Thirty a month is a coarse ruler (June could be 10 to 37 percent), one AI reader sorted the notes, and a tracker that reads every paper was not compared. `●●●●● 5 of 5 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+On 31 December 2026 the AI drafter drew 30 quant-ph papers at random from each month of January to November 2026, fetched their source text and read, once, every kept passage that a wording net flagged as a possible statement of AI help [monthly text draw ’26]. Papers stating that an AI tool helped make them, of 30 a month: January 3, February 1, March 1, April 1, May 1, June 6, July 4, August 9, September 6, October 9, November 13. That is 7 of 150 in January to May and 47 of 180 in June to November. All five predictions written before the fetch were met: the first month at 6 of 30 is June; April has at most 3; August has at least 8; November has at least 9; and July to November hold 41 against 7 for January to May. The two Decembers on either side come from an earlier look in this dossier, 8 of 120 in December 2025 and 58 of 120 in December 2026 [two Decembers ’25–’26]. A research group's tracker reads the full text of every arXiv paper for such statements [AI use tracker ’26]; its figure for quantum physics was not read, so the two were not compared.
+
+`14 of 20 · below the bar · one unchecked first look · claims I88-C, I88-N, I88-E · chapter idea-088.html`
+
 > **OPEN-UNVERIFIED** — **Honest label:** every result in these cards was computed once by the AI system that proposed the idea, usually within the hour and usually with predictions written down before the numbers came in, and nobody has checked it. A card reports a first look, not a finding. Its headline is one number from that look; the idea’s own page gives the rest, including what failed. The scripts and their printed outputs are in the repository, in `ideas/first-looks`. That these looks were run once and are unchecked is claim `G3` in the public ledger.
 
 *Each card is one run by one machine. Rerun one, and the next version names you.*
 
-**One idea an hour, for 72 hours. Almost all of them untested.** For 72 hours from 17 December 2026 an AI system proposed one research idea an hour, from any discipline; that sprint ended at idea 73. By the author’s direction of 26 December 2026 a daily engine continues from idea 74, a few tested ideas a day. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86 and 87 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
+**One idea an hour, for 72 hours. Almost all of them untested.** For 72 hours from 17 December 2026 an AI system proposed one research idea an hour, from any discipline; that sprint ended at idea 73. By the author’s direction of 26 December 2026 a daily engine continues from idea 74, a few tested ideas a day. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87 and 88 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
 
 ## 02 The other 54: proposed, not tested
 
 These 54 ideas were written up and nothing in them has been tried. They are in the order they were proposed. Each has its own chapter page with the full argument and its sources.
 
-> **OPEN-UNVERIFIED** — **Honest label:** every idea on this page is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86 and 87 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
+> **OPEN-UNVERIFIED** — **Honest label:** every idea on this page is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87 and 88 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -1032,7 +1046,7 @@ The earlier dossiers in this series were desk research: surveys, error budgets a
 
 So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.
 
-The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86 and 87 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
+The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87 and 88 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
 
 *An idea without a first measurement does not make the list.*
 
@@ -1056,7 +1070,7 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 
 ## 06 Every idea, ranked, and the checks
 
-The cards below show all 87 ideas ranked by the AI drafter’s total score. Under them, the console recomputes each total from its four parts.
+The cards below show all 88 ideas ranked by the AI drafter’s total score. Under them, the console recomputes each total from its four parts.
 
 ## Avenues
 
@@ -1146,6 +1160,7 @@ The cards below show all 87 ideas ranked by the AI drafter’s total score. Unde
 | Idea 78 · One name on the paper | One quantum paper in six now has a single author. Two years ago it was one in nine. Conjecture with one unchecked first look, scored 14 of 20. | OPEN-UNVERIFIED | — | arxivauthors2026, solofields2026 |
 | Idea 85 · Did the code arrive? Abstracts that promised a release, two years on | Of 17 abstracts that promised code in October 2024, 7 show a link two years later and 5 are still promising. Conjecture with one unchecked first look, scored 14 of 20. | OPEN-UNVERIFIED | — | arxivpromise2026 |
 | Idea 86 · Solved twice | Of 10,746 papers, 7 say in the abstract or comment that someone else got there at the same time. Conjecture with one unchecked first look, scored 14 of 20. | OPEN-UNVERIFIED | — | arxivtwin2026 |
+| Idea 88 · Dating the turn | Thirty papers a month, read from the inside. January to May: 7 of 150 say an AI tool helped. June alone: 6 of 30. November: 13 of 30. Conjecture with one unchecked first look, scored 14 of 20. | OPEN-UNVERIFIED | — | monthdraw2026, decembers2026, epochx2026 |
 | Idea 34 · The eye as a detector | Can you see a single photon? Decades on, the answer is still disputed. Be the detector. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | tinsley2016, holmes2018, vdreep2023 |
 | Idea 65 · Can your brain feel north? A home replication of the human magnetic-sense brainwave result | A 2019 lab reported that human brainwaves drop when the Earth-strength field around the head is swung counter-clockwise, and not when it is swung clockwise. The mirror-image swing is a free control. Two coil pairs and a hobby brainwave recorder can look for it. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | wangmagneto2019full |
 | Idea 77 · The silent abstract | One quantum abstract in a hundred mentions a language model. Inside the papers, 58 of 120 say an AI tool helped. A year ago it was 8 of 120. Conjecture with one unchecked first look, scored 13 of 20. | OPEN-UNVERIFIED | — | arxivcounts2026, fulltext2026, epochx2026 |
@@ -1533,8 +1548,18 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 87: 15 and 9 that say where make 24
 - [PASS] Idea 87: 57 and 7 typo notes make 64
 - [PASS] Idea 87: 45 in 2,412 is about 1,900 in 100,000
+- [PASS] Idea 88 total: upside 3 + novelty 1 + data speed 5 + solo fit 5 = 14 of 20
+- [PASS] Idea 88: eleven months of 30 papers make 330
+- [PASS] Idea 88: January to May, 3 and 1 and 1 and 1 and 1 make 7
+- [PASS] Idea 88: June to November, 6 and 4 and 9 and 6 and 9 and 13 make 47
+- [PASS] Idea 88: July to November, 4 and 9 and 6 and 9 and 13 make 41
+- [PASS] Idea 88: 7 and 47 declaring papers make 54
+- [PASS] Idea 88: 13 of 30 is 43 percent
+- [PASS] Idea 88: 6 of 30 is 20 percent
+- [PASS] Idea 88: 41 is more than three times 7
+- [PASS] Idea 88: 54 and 1 and 1 and 1 read papers make 57 flagged
 
-**TOTAL: 379 checks · 379 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 389 checks · 389 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 ## References
 
@@ -1667,6 +1692,10 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - **Barkallah et al. ’26** — S. Barkallah, L. Bailey, K. Wen, M. Abouzaid and T. Ma, preprint (2026). Proposes a format that splits a written proof into self-contained modules which a language model checks one by one, and releases a test set built from arXiv mathematics papers whose authors later corrected errors, found through update comments that mention fixing a flawed lemma, theorem or proposition. It matters here because it is the same way of finding labelled errors, already in use for mathematics. *arXiv:2605.20531*
 
 - **Zhang & Abernethy ’25** — T. M. Zhang and N. F. Abernethy, preprint (2025). Proposes using language models to check manuscripts for critical errors and tests them on papers withdrawn from arXiv, using the authors' withdrawal comments as the record of what was wrong. It matters here because withdrawn papers are the other published source of author-labelled errors; revisions that stay up are the larger pool this idea counts. *arXiv:2505.23824*
+
+- **monthly text draw ’26** — arXiv's export site, source text of 330 papers, fetched 31 December 2026. The drafter's look: 30 quant-ph papers drawn at random (seed 88) from each month of January to November 2026 by first submission date, their TeX source or PDF text fetched at one request every 6.5 seconds, passages near a tool word kept when they matched a net for declaration-like wording, and the 57 flagged papers read once by the AI drafter by labels fixed in an earlier look. The passages are not published because acknowledgements name people; the list of papers and the labels are. *export.arxiv.org/src; script, printed output, sample list and labels in ideas/first-looks (idea-088-*)*
+
+- **two Decembers ’25–’26** — arXiv's export site, source text of 240 papers, fetched 30 December 2026. The dossier's earlier look (idea 77, 30 December 2026): 120 quant-ph papers drawn at random from each of December 2025 and December 2026, their text searched for tool words and the kept passages read once by the AI drafter. It found a statement that an AI tool helped make the paper in 8 of 120 and 58 of 120. It frames the months drawn here and supplied the labelled papers on which this look's net was tried. *export.arxiv.org/src; script, printed output, sample list and labels in ideas/first-looks*
 
 - **Arlt ’25** — Arlt, Gu and Krenn (2025). Describes AI-Mandel, an LLM agent that forms quantum-physics ideas from the literature and turns them into experiment designs with a domain-specific design tool. Its abstract reports ideas and follow-up papers but no laboratory run, which is the gap this idea aims at. *‘Towards autonomous quantum physics research using LLM agents with access to intelligent tools’, arXiv:2511.11752, submitted 13 Nov 2025 (preprint)*
 
