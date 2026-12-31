@@ -17,7 +17,7 @@
   "The first count looked for a heading about limits and found 39 of 223. The drafter had guessed at least 80 percent, and reported that fewer than two notes in ten say what they do not show.",
   "That was a count of headings. So the drafter read 40 notes drawn at random. 33 of them name a concrete thing the result does not establish: an assumption left unproved, a size too large to run, a case outside the argument.",
   "Where they say it is the finding. In 25 of those 33 the first specific limit stands below the top third of the page. And of the 32 that mention a Lean proof, 5 say what the machine proof leaves out.",
-  "A reviewer who went through the release by hand calls the labels verification theatre [[symbolic2026]]; a press account of that review notes that many of the limits it lists come from the notes' own documents [[tnw2026]]. Both can be true: the limits are written, and a reader who stops at the title and the proof label does not meet them."
+  "A consultancy that reviewed the whole release, leaning heavily on AI agents by its director's later account, calls the labels verification theatre [[symbolic2026]] [[unchained2026]]; a press account of that review notes that many of the limits it lists come from the notes' own documents [[tnw2026]]. Both can be true: the limits are written, and a reader who stops at the title and the proof label does not meet them."
  ],
  "pitch_punch": "Counted by heading: 39 of 223 notes state their limits. Read: 33 of 40 do. But 25 of those 33 say it only in the lower two thirds of the page.",
  "why_now": [
@@ -29,17 +29,17 @@
   "Second look, 31 December, five predictions written before any passage was read, each with a probability. Met: at least 28 of 40 state a specific limit (33). Met: fewer than half of those state it in the top third (8 of 33). Not met: at least 60 percent of notes that mention Lean say what is not machine-checked (5 of 32). Met: at least 60 percent of notes without a limits heading still state a specific limit (26 of 33). Met: at most 4 of 40 show nothing (2). The sink mark, fewer than 16 of 40, was not reached.",
   "The first look named its own cheapest death: a reading that finds the limits stated plainly in most notes, just not under a heading. The reading found that. The 17.5 percent stands as a count of headings and fails as a measure of candour.",
   "Not blind, counted after the reading: 10 of the 40 drawn pages, and 48 of all 222, say that the Lean proof assumes nothing or the like. For those the fair question is what the proved statement means, not what was left unproved, and this look did not open the Lean files.",
-  "Two of the review's worst cases can be named from press excerpts, notes 000005 and 000007; both front pages carry a section on limits. The review's page itself could not be opened by the automated reader on 31 December, so its ten were not compared as a set."
+  "Three of the review's worst cases can be named from press reports, notes 000005, 000007 and 000090; all three front pages carry a section on limits. The review's page itself could not be opened by the automated reader on 31 December, so its ten were not compared as a set."
  ],
  "why_punch": "The release is public, the first count was a week old and wrong in what it implied, and reading forty pages took an hour.",
  "experiment": [
   "Day 0, 27 December, done once by the AI drafter: the count of headings and its follow-up.",
   "Done once on 31 December: 40 notes drawn at random by rules written first and read for a specific stated limit, its place on the page, and what the Lean proof is said to leave out.",
   "Next: a second reader that has not seen these labels sorts the same 40 pages, to see how far the labels are one reader's.",
-  "Then: the ten cases of the hand review, once its page can be read, against the same three questions.",
+  "Then: the ten cases of the outside review, once its page can be read, against the same three questions.",
   "Last: a checker that asks for two lines near the top of a note (what the machine proof covers, what it does not) and a count of how many AI-written proof collections would pass."
  ],
- "exp_punch": "Next: a second reader on the same forty pages, then the hand review's ten cases against the same three questions.",
+ "exp_punch": "Next: a second reader on the same forty pages, then the outside review's ten cases against the same three questions.",
  "breakthrough": [
   "A measured rate at which AI-written proofs state their own limits (33 of 40 read), and a measured place where they state them (25 of 33 below the top third).",
   "A sharper reporting rule than a required section: two lines near the top saying what the machine proof covers and what it does not.",
@@ -49,7 +49,7 @@
   "One reader made every label, and it is the same family of model as the notes' author: a reader inclined to recognise its own way of hedging. A second reader has not sorted the pages.",
   "Only headings and up to four passages around limiting words were read on each front page; the papers, the proofs and the reports inside each note were not opened. A limit stated without one of the search words was missed.",
   "Forty pages: 33 of 40 fits a true share between about 67 and 93 percent.",
-  "Whether a stated limit is the right one, and whether a title promises more than the proof gives, was not judged. That is the hand review's question, and this look does not answer it.",
+  "Whether a stated limit is the right one, and whether a title promises more than the proof gives, was not judged. That is the outside review's question, and this look does not answer it.",
   "The first look's four front pages seen beforehand were not a fair sample, and the prediction built on them was wrong by a wide margin.",
   "One run of each look, and no person has looked."
  ],
@@ -57,9 +57,9 @@
  "risk_punch": "The cheapest way this dies: a second reader sorts the same forty pages and finds far fewer than 33 with a specific limit.",
  "rejected": [
   "One candidate was sketched for this slot. It is below the sprint's bar on novelty and is published as a tested first look, by the author's direction of 26 December 2026 to keep a daily engine running after the sprint.",
-  "A review of whether the release's claims hold. Taken, by hand: a reviewer reports going through all of it and picking out ten worst cases [[symbolic2026]]."
+  "A review of whether the release's claims hold. Taken: a reviewer reports going through all of it and picking out ten worst cases [[symbolic2026]]."
  ],
- "score_note": "Upside 3: a reporting rule with a number behind it. Novelty 2: a hand review exists; a count of the notes' own limit sections is new to our knowledge. Data speed 5: tested within the hour. Solo fit 5: one repository and a laptop. Total 15, below the bar.",
+ "score_note": "Upside 3: a reporting rule with a number behind it. Novelty 2: an outside review exists; a count of the notes' own limit sections is new to our knowledge. Data speed 5: tested within the hour. Solo fit 5: one repository and a laptop. Total 15, below the bar.",
  "cost": "Nothing but time. The repository is public. Not priced.",
  "numeric": [
   {
@@ -161,9 +161,9 @@
    "read": "page"
   },
   "symbolic2026": {
-   "chip": "hand review ’26",
+   "chip": "outside review ’26",
    "who": "A cryptography consultancy's review of the release (23 December 2026)",
-   "what": "A review whose authors say they went through all the notes, papers and Lean statements. It argues that the volume and the proof labels outpace what the proofs establish, describes ten worst cases, and grants that some pure-mathematics notes check out. A company blog: one party's account.",
+   "what": "A review whose authors say they went through all the notes, papers and Lean statements. It argues that the volume and the proof labels outpace what the proofs establish, describes ten worst cases, and grants that some pure-mathematics notes check out. Its director later said the review relied heavily on AI agents and that he validated the results himself. A company blog: one party's account. The page was read on 27 December 2026 and could not be opened by the automated reader on 31 December.",
    "src": "symbolic.software/blog/2026-12-23-anthropic-crypto-dump/",
    "kind": "vendor",
    "read": "page"
@@ -171,8 +171,16 @@
   "tnw2026": {
    "chip": "press on the review ’26",
    "who": "The Next Web, article of 24 December 2026 on the consultancy's review",
-   "what": "A press report of the hand review. It says the review does not claim that the Lean checks failed, that its complaint is that some proofs cover less than their titles suggest, and that many of the limits the review lists come from the notes' own documents, which readers who see only the titles would miss. Page fetched once by an automated reader (a stored copy); no person read it.",
+   "what": "A press report of the outside review. It says the review does not claim that the Lean checks failed, that its complaint is that some proofs cover less than their titles suggest, and that many of the limits the review lists come from the notes' own documents, which readers who see only the titles would miss. Page fetched once by an automated reader (a stored copy); no person read it.",
    "src": "thenextweb.com/news/claude-cryptography-notes-review-symbolic-software",
+   "kind": "press",
+   "read": "page"
+  },
+  "unchained2026": {
+   "chip": "interview on the review ’26",
+   "who": "Unchained, article of 28 December 2026 on the consultancy director's account of the review",
+   "what": "A press article reporting the reviewer's own description of his method: the audit relied heavily on AI agents, he did not check all the notes manually, he validated the results himself and chose ten to publish. It names note 000090 as one of them and reports no response from the company and no corrections to the repository. Page fetched once by an automated reader; no person read it.",
+   "src": "unchainedcrypto.com/cryptographer-calls-out-anthropic-over-a-claude-study-backed-by-1600-lines-of-nothing/",
    "kind": "press",
    "read": "page"
   }
@@ -187,7 +195,7 @@
   ],
   [
    "I76-N",
-   "A reading of a random sample of this release's front pages for where each states its limits has not, to our knowledge, been published; a hand review of the release exists",
+   "A reading of a random sample of this release's front pages for where each states its limits has not, to our knowledge, been published; an outside review of the release exists",
    "NOVEL",
    "web searches and pages fetched by an AI reader on 27 and 31 December 2026; not a systematic review",
    "TO-OUR-KNOWLEDGE"
@@ -243,9 +251,9 @@
   ],
   [
    "I76-S2",
-   "A consultancy's review argues the release's proof labels outpace what the proofs establish (symbolic.software, 23 December 2026)",
+   "A consultancy's review argues the release's proof labels outpace what the proofs establish (symbolic.software, 23 December 2026); by its director's later account the review relied heavily on AI agents, with the results validated by him (Unchained, 28 December 2026)",
    "REPORTED",
-   "page fetched once by an automated reader and summarised; one party's account; no person opened it",
+   "page fetched once by an automated reader and summarised; one party's account; no person opened it; the Unchained page fetched once by an automated reader on 31 December 2026",
    "REPORTED"
   ],
   [
@@ -257,9 +265,9 @@
   ],
   [
    "I76-S4",
-   "Notes 000005 and 000007, named in press excerpts as two of the review's worst cases, each carry a section on limits on their front page",
+   "Notes 000005, 000007 and 000090, named in press reports as three of the review's worst cases, each carry a section on limits on their front page",
    "EST",
-   "note numbers from search-engine excerpts of press reports; the two front pages' headings read by the AI drafter's script; the review's own page could not be opened by the automated reader on 31 December 2026",
+   "two note numbers from search-engine excerpts of press reports and one from a press page fetched by an automated reader; the three front pages' headings read by the AI drafter's script; the review's own page could not be opened by the automated reader on 31 December 2026",
    "OPEN-UNVERIFIED"
   ]
  ]
