@@ -976,14 +976,14 @@
   },
   {
    "name": "Idea 88 · Dating the turn",
-   "thesis": "Thirty papers a month, read from the inside. January to May: 7 of 150 say an AI tool helped. June alone: 6 of 30. November: 13 of 30. Conjecture with one unchecked first look, scored 14 of 20.",
+   "thesis": "Thirty papers a month said June. A tracker that reads every paper says August: 289 of 1,344. Ten of eleven months agree; the one that does not is the one that carried the date. Conjecture with one unchecked first look, scored 14 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
    "cites": [
     "monthdraw2026",
-    "decembers2026",
-    "epochx2026"
+    "epochqp2026",
+    "decembers2026"
    ]
   },
   {
@@ -3343,6 +3343,54 @@
     "expr": "54 + 1 + 1 + 1",
     "lo": 57,
     "hi": 57
+   },
+   {
+    "label": "Idea 88: the tracker's August, 289 of 1,344, is 21.5 percent",
+    "expr": "289 / 1344",
+    "lo": 0.215,
+    "hi": 0.2151
+   },
+   {
+    "label": "Idea 88: the tracker's June, 95 of 1,256, is 7.6 percent",
+    "expr": "95 / 1256",
+    "lo": 0.0756,
+    "hi": 0.0757
+   },
+   {
+    "label": "Idea 88: the tracker's September, 627 of 1,807, is 34.7 percent",
+    "expr": "627 / 1807",
+    "lo": 0.3469,
+    "hi": 0.347
+   },
+   {
+    "label": "Idea 88: the tracker's November, 667 of 1,650, is 40.4 percent",
+    "expr": "667 / 1650",
+    "lo": 0.4042,
+    "hi": 0.4043
+   },
+   {
+    "label": "Idea 88: the tracker's rise from August to September is 13.2 points",
+    "expr": "627 / 1807 - 289 / 1344",
+    "lo": 0.1319,
+    "hi": 0.132
+   },
+   {
+    "label": "Idea 88: the tracker's January to May, 257 of 5,893, is 4.4 percent",
+    "expr": "(36 + 25 + 34 + 69 + 93) / (976 + 947 + 1292 + 1320 + 1358)",
+    "lo": 0.0436,
+    "hi": 0.0437
+   },
+   {
+    "label": "Idea 88: the tracker's July to November, 2,440 of 8,066, is 30.3 percent",
+    "expr": "(182 + 289 + 627 + 675 + 667) / (1517 + 1344 + 1807 + 1748 + 1650)",
+    "lo": 0.3025,
+    "hi": 0.3026
+   },
+   {
+    "label": "Idea 88: a chance of 0.023 is about 1 in 43",
+    "expr": "1 / 0.023",
+    "lo": 43.4,
+    "hi": 43.5
    }
   ]
  }
