@@ -419,3 +419,19 @@ a place; a bolt of 100,000 stitches and one lens sorting 52 cards; ten weighted 
 versions waiting. Between takes the source check kept the lens off the real page's wrong line (whether an AI finds real
 errors is not known), marked the scoring picture as how a score would work, marked the formulas as made up, and gave the
 two cloths that stand for other people's published sets equal threads and no count. Not to be reused in other videos.
+
+132. 30 Dec 2026, idea 77 remade: "1 in 100 quantum abstracts mentions AI. Inside the papers, nearly half do" (episode
+`episodes/idea-77-what-papers-say-inside.json`, timings `.times.py`). The remake carries new research: a second look that
+reads the papers' own text (58 of 120 drawn from December 2026 state that an AI tool helped make them; 8 of 120 a year
+earlier). Eight new picture kinds by the Opus helper, two takes, on moonlit blue paper where amber means "this paper says
+an AI tool helped": 100 standing papers seen from the front (one abstract lit) and then from behind (their feet lit);
+one front page, then walls of 2,276 and 1,606 abstracts with 23 and 4 lit; piles seen from the edge, one sheet for 100
+papers, with a slot that takes two; 120 papers lifted out of 2,404 and unrolled into strips, 58 lit near the foot; 58
+notes sorted by what the help was for, with the overlap of code and research drawn as split notes; a snowy village of
+books, 8 of 120 lit on one hill and 58 of 120 on the other; one light that carries through five doubts (a glass whose
+level will not settle between 40 and 57, the same AI, declared against done, folders already lit inside, a slate for
+mathematics only); and a house with twelve month doors, only December open. Between takes the source check changed a
+label that read as a count ("48 in 100") to "58 of 120 drawn: about 48 in 100", made the record count land on 40,363
+before the next thing arrives, kept the glass level off both marks, and shortened on-screen words that did not fit.
+Nothing is drawn between the two Decembers, and nothing names a cause for the growing pile. Not to be reused in other
+videos.

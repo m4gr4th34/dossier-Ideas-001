@@ -1,0 +1,577 @@
+[
+ {
+  "id": "s1",
+  "label": "WHY CARE",
+  "look": "particles",
+  "theme": "amber",
+  "series": "IDEA LOG  ·  IDEA 77",
+  "layout": "hero",
+  "thumb_at": 0.8,
+  "screen": [
+   {
+    "t": "title",
+    "text": "Is AI doing the physics? Ask the papers.",
+    "st": 0,
+    "px": 80,
+    "reveal": "words"
+   },
+   {
+    "t": "bar",
+    "text": "Quantum physics on arXiv, counted twice.",
+    "st": 1,
+    "col": "amber",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "People say AI now does real work in physics. You don't have to take anyone's word for that. The papers say it themselves, if you know where to look.",
+    0
+   ],
+   [
+    "I counted quantum physics papers twice. On the front page, one in a hundred mentions an AI. In the small print at the back, almost half of them do.",
+    1
+   ]
+  ],
+  "viz": {
+   "kind": "turnaround",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "ifyou": 8.57,
+    "count": 10.59,
+    "front": 14.47,
+    "one": 15.47,
+    "small": 18.87,
+    "half": 20.57
+   }
+  }
+ },
+ {
+  "id": "s2",
+  "label": "THE FRONT PAGE",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Abstracts: 1 in 100",
+    "st": 1,
+    "size": 68,
+    "px": 58
+   },
+   {
+    "t": "bar",
+    "text": "My guess, written first: 2 in 100.",
+    "st": 0,
+    "col": "amber",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "December 2026: 23 of 2,276 abstracts.",
+    "st": 1,
+    "col": "amber",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "December 2025: 4 of 1,606.",
+    "st": 2,
+    "col": "coral",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "Start with the abstract. That is the short summary on top, the only part most people read. I wrote my guess down first: by this December, two abstracts in a hundred would mention a language model or an AI agent.",
+    0
+   ],
+   [
+    "The count said one in a hundred. Twenty-three abstracts. Out of two thousand two hundred and seventy-six.",
+    1
+   ],
+   [
+    "A year earlier it was one in four hundred. So the share grew four times, and it is still tiny.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "silentwall",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "short": 2.66,
+    "only": 4.56,
+    "wrote": 7.06,
+    "two": 11.16,
+    "count": 17.37,
+    "oneh": 18.26,
+    "n23": 19.46,
+    "lm": 13.96,
+    "ag": 16.41,
+    "year": 25.58,
+    "oneq": 27.26,
+    "share": 29.16,
+    "four": 29.96,
+    "tiny": 32.36
+   }
+  }
+ },
+ {
+  "id": "s3",
+  "label": "NOT PREDICTED",
+  "screen": [
+   {
+    "t": "title",
+    "text": "The pile itself grew",
+    "st": 0,
+    "size": 68
+   },
+   {
+    "t": "bar",
+    "text": "Quantum papers: 16,002 in 2025. 22,202 in 2026.",
+    "st": 0,
+    "col": "amber",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "All of arXiv, September 2026: 40,363. A record.",
+    "st": 1,
+    "col": "amber",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "October: a limit of two submissions a month.",
+    "st": 1,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "COUNTS: ARXIV  ·  THE RECORD AND THE LIMIT: AS ARXIV AND THE PRESS REPORT THEM",
+    "st": 1
+   }
+  ],
+  "parts": [
+   [
+    "Here is what I did not predict. The pile itself grew. Sixteen thousand quantum papers last year. Twenty-two thousand this year.",
+    0
+   ],
+   [
+    "And not only in quantum physics. Across all of arXiv, September set a record: more than forty thousand new papers in one month. In October, arXiv capped every submitter at two a month.",
+    1
+   ],
+   [
+    "Something is speeding science up. And the abstracts barely mention it.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "edgepile",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "e16": 7.38,
+    "e22": 9.28,
+    "across": 12.58,
+    "emon": 17.88,
+    "sept": 14.58,
+    "inoct": 19.58,
+    "capped": 21.13,
+    "every": 21.78,
+    "two": 22.98,
+    "some": 24.68,
+    "andthe": 27.38,
+    "abst": 27.68,
+    "barely": 28.28
+   }
+  },
+  "layout": "right"
+ },
+ {
+  "id": "s4",
+  "label": "INSIDE",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Inside: 58 of 120",
+    "st": 2,
+    "size": 68,
+    "px": 58
+   },
+   {
+    "t": "bar",
+    "text": "120 papers drawn at random from December 2026.",
+    "st": 0,
+    "col": "amber",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "My guess, written first: at least 12.",
+    "st": 1,
+    "col": "amber",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "58 say an AI tool helped make the paper.",
+    "st": 2,
+    "col": "amber",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "So I went inside. I drew a hundred and twenty of this December's papers at random, pulled the full text of each one, and read every passage that names an AI tool.",
+    0
+   ],
+   [
+    "Again I guessed first. At least twelve of them would say an AI helped make the paper.",
+    1
+   ],
+   [
+    "Fifty-eight did. Nearly half. Usually in a short note near the end, under a heading like AI disclosure, or tucked in among the thank-yous.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "longstrips",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "drew": 2.51,
+    "ahundred": 2.91,
+    "pulled": 6.31,
+    "every": 8.71,
+    "guessed": 12.81,
+    "twelve": 14.71,
+    "f58": 18.93,
+    "nearly": 20.81,
+    "usually": 22.41,
+    "short": 23.31,
+    "aid": 26.41,
+    "tucked": 28.01
+   }
+  }
+ },
+ {
+  "id": "s5",
+  "label": "WHAT THEY SAY",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Not just spell-checking",
+    "st": 0,
+    "size": 68
+   },
+   {
+    "t": "bar",
+    "text": "Wording only: 8 of the 58.",
+    "st": 0,
+    "col": "amber",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Code: 34. The research itself: 38.",
+    "st": 1,
+    "col": "amber",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Said in the abstract: 3.",
+    "st": 3,
+    "col": "coral",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "And it is not just spell-checking. Only eight of them say they used it for wording alone.",
+    0
+   ],
+   [
+    "Thirty-four name code. Thirty-eight name the research itself: derivations, proofs, analysis, checking results.",
+    1
+   ],
+   [
+    "A few say it plainly: an AI developed the proofs, or ran the analysis and drafted the text, and the authors checked the work.",
+    2
+   ],
+   [
+    "And how many of the fifty-eight mention any of this in the abstract? Three.",
+    3
+   ]
+  ],
+  "viz": {
+   "kind": "whatfor",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "notj": 1.29,
+    "spell": 2.39,
+    "eight0": 3.59,
+    "eight": 4.89,
+    "wording": 5.69,
+    "code": 8.69,
+    "rese": 10.59,
+    "some": 11.99,
+    "vig": 12.59,
+    "deriv": 12.59,
+    "proofs": 13.69,
+    "ana": 14.59,
+    "chk": 15.69,
+    "few": 17.89,
+    "dev": 20.49,
+    "orr": 22.09,
+    "ran": 22.39,
+    "draf": 23.69,
+    "authors": 25.19,
+    "checked": 25.69,
+    "how": 27.22,
+    "mention": 28.99,
+    "three": 31.89
+   }
+  },
+  "layout": "right"
+ },
+ {
+  "id": "s6",
+  "label": "A YEAR EARLIER",
+  "screen": [
+   {
+    "t": "title",
+    "text": "A year earlier: 8 of 120",
+    "st": 0,
+    "size": 68
+   },
+   {
+    "t": "bar",
+    "text": "December 2025: 8 of 120. Five for wording alone.",
+    "st": 0,
+    "col": "amber",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "December 2026: 58 of 120.",
+    "st": 1,
+    "col": "amber",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "Is this new? I made the same draw from December a year ago. Eight papers. Out of a hundred and twenty. And five of them were about wording alone.",
+    0
+   ],
+   [
+    "Eight then. Fifty-eight now. Seven times as many, in twelve months.",
+    1
+   ]
+  ],
+  "viz": {
+   "kind": "booktown",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "dec": 3.32,
+    "eightp": 5.52,
+    "outof": 7.42,
+    "five": 9.62,
+    "wording": 11.12,
+    "then": 13.42,
+    "f58": 14.02,
+    "now": 15.42,
+    "seven": 16.62,
+    "intw": 18.62
+   }
+  },
+  "layout": "hero"
+ },
+ {
+  "id": "s7",
+  "label": "THE CATCH",
+  "screen": [
+   {
+    "t": "title",
+    "text": "What this does not show",
+    "st": 0,
+    "size": 68,
+    "px": 54
+   },
+   {
+    "t": "bar",
+    "text": "A small draw: likely 40 to 57 percent.",
+    "st": 0,
+    "col": "coral",
+    "size": 40
+   },
+   {
+    "t": "bar",
+    "text": "One reader: the AI that proposed the idea.",
+    "st": 1,
+    "col": "coral",
+    "size": 40
+   },
+   {
+    "t": "bar",
+    "text": "A note says what authors declare, not what they did.",
+    "st": 2,
+    "col": "coral",
+    "size": 40
+   },
+   {
+    "t": "bar",
+    "text": "Epoch AI reads every arXiv paper for these notes.",
+    "st": 3,
+    "col": "amber",
+    "size": 40
+   }
+  ],
+  "parts": [
+   [
+    "Now the limits. A hundred and twenty papers is a small draw. The true share for the month could be anywhere between forty percent and fifty-seven percent.",
+    0
+   ],
+   [
+    "One reader sorted the notes, and it was the AI that proposed the idea.",
+    1
+   ],
+   [
+    "A note tells you what authors declare, not what they did. ArXiv asks authors to disclose significant AI use, so part of this rise may be people starting to say it.",
+    2
+   ],
+   [
+    "And this is not a first. A research group, Epoch AI, reads every paper on arXiv for these notes. For mathematics, it reported a quarter of papers in August. In April, it had been four in a hundred.",
+    3
+   ]
+  ],
+  "viz": {
+   "kind": "fourdoubts",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "ah": 1.38,
+    "draw": 4.48,
+    "true": 5.48,
+    "any": 8.08,
+    "f40": 9.18,
+    "f57": 10.78,
+    "oner": 12.28,
+    "that": 16.18,
+    "anote": 18.78,
+    "decl": 20.38,
+    "notw": 21.28,
+    "asks": 23.78,
+    "discl": 24.68,
+    "partof": 27.38,
+    "andthis": 31.22,
+    "group": 33.68,
+    "reads": 36.08,
+    "form": 39.18,
+    "quar": 41.38,
+    "apr": 44.58,
+    "four": 46.08
+   }
+  },
+  "layout": "right"
+ },
+ {
+  "id": "s8",
+  "label": "NEXT",
+  "screen": [
+   {
+    "t": "title",
+    "text": "The abstract is the wrong place to look",
+    "st": 0,
+    "size": 68
+   },
+   {
+    "t": "bar",
+    "text": "4 of 8 guesses held.",
+    "st": 1,
+    "col": "amber",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Next: the same draw for every month of 2026.",
+    "st": 2,
+    "col": "amber",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "IDEA 77  ·  23 OF 2,276 ABSTRACTS  ·  58 OF 120 PAPERS  ·  TWO LOOKS, GUESSES WRITTEN FIRST",
+    "st": 0
+   }
+  ],
+  "parts": [
+   [
+    "So here is where it stands. In this draw, nearly half of the papers say an AI helped make them. A year ago, one in fifteen did. They say it in their own words. Just not on the front page.",
+    0
+   ],
+   [
+    "Half of my eight guesses held. My biggest miss: I guessed twelve. I found fifty-eight.",
+    1
+   ],
+   [
+    "Next, the same draw for every month of the year, to find when it turned.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "twelvedoors",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "stands": 1.81,
+    "inthis": 3.21,
+    "nearly": 4.41,
+    "ayear": 8.71,
+    "onein": 9.41,
+    "own": 13.01,
+    "justn": 14.21,
+    "front": 15.21,
+    "half8": 16.61,
+    "held": 18.11,
+    "mybig": 18.61,
+    "g12": 21.01,
+    "ifound": 22.11,
+    "f58e": 24.09,
+    "nextt": 25.01,
+    "every": 26.91,
+    "tofind": 28.31,
+    "turned": 29.51
+   }
+  }
+ }
+]
