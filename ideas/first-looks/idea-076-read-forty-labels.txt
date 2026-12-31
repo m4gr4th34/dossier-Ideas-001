@@ -1,0 +1,46 @@
+# Idea 76, second look: the drafter's labels for the 40 drawn notes, from one reading of the kept passages and headings.
+# Columns: note number, label, then for S where the first specific limit stands (T top third, L later), then for notes that
+# mention Lean: K (says what is not machine-checked or what the Lean statement leaves out) or k.
+#   S states a specific limit   G generic hedging only   N nothing found in the kept passages
+# Read once, 31 December 2026, by the AI drafter (same model family as the notes' author). Where only a heading named the
+# limit and no passage was kept under it, the note is S and L. Where a heading only hinted at a gap, the note is G.
+000002 S T K
+000007 S L K
+000014 S L k
+000016 S L K
+000017 S T k
+000022 S T k
+000026 S L
+000039 S T k
+000052 S L k
+000059 S L
+000060 S L k
+000061 G k
+000073 S L k
+000077 S T
+000078 S L k
+000085 N k
+000086 G k
+000095 S L
+000099 S L k
+000100 S T K
+000104 S L K
+000106 S L k
+000108 G k
+000113 G k
+000117 S L k
+000119 S L k
+000126 S L k
+000137 S L k
+000139 S L k
+000152 S L k
+000156 S L
+000162 N k
+000169 S T k
+000170 S L k
+000191 G k
+000193 S L
+000203 S L
+000207 S L
+000213 S L k
+000215 S T k

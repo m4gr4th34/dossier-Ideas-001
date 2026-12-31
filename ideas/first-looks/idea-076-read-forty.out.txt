@@ -1,0 +1,86 @@
+Idea 76, second look: READ forty front pages. Do they say what the result does not show?
+
+The first look (27 December 2026) counted headings: 39 of 223 front pages have a section on limits. A count of headings cannot
+tell a note that hides its limits from a note that states them in a sentence. This look reads.
+
+WRITTEN BEFORE ANY PASSAGE WAS READ. What the drafter had seen: the first look's counts (39 of 223 with a limits heading; 160 of
+the 184 without one contain limiting words), four front pages read on 27 December (000000, 000140, 000220, 000221), and press
+reports of an outside review which say that many of the limits the review lists come from the notes' own documents.
+
+Data: github.com/anthropics/crypto-notes, commit a9d52cd, files notes/*/README.md (the same local copy as the first look).
+Draw: 40 of the 222 note folders numbered 000001 to 000222, at random without replacement, seed 76.
+For each drawn front page the script keeps its headings and up to four passages of about 90 words around limiting words, each
+with its position on the page (percent of the way down). The AI drafter reads the kept passages once and gives each note one label:
+  S  states a SPECIFIC limit: names at least one concrete thing the result or proof does not establish (an assumption that is
+     not proved, a case not covered, a step not machine-checked, a gap between the formal statement and the claim in the title)
+  G  generic hedging only (no concrete thing named)
+  N  nothing found in the kept passages
+and, for S, where the first specific limit stands: T (top third of the page) or L (later).
+For notes that mention Lean, a second mark: K if the page says specifically what is NOT machine-checked or what the Lean
+statement leaves out, else k.
+The passages are not published (they cite other people's papers by author); the list of drawn notes and the labels are.
+The reader is an AI system of the same family as the notes' author: a reader inclined to recognise its own way of hedging.
+
+Predictions, each with the drafter's probability:
+  F1 (0.70) at least 28 of the 40 are S.
+  F2 (0.60) fewer than half of the S notes have their first specific limit in the top third of the page.
+  F3 (0.65) of drawn notes that mention Lean, at least 60 percent are K.
+  F4 (0.60) of drawn notes WITHOUT a limits heading, at least 60 percent are S.
+  F5 (0.55) at most 4 of the 40 are N.
+SINK: fewer than 16 of the 40 are S. Then the first look's headline stands whole and "they say it, in the small print" is false.
+Run:  python3 idea-076-read-forty.py draw /path/to/repo   then, after one reading,   python3 idea-076-read-forty.py score /path/to/repo
+
+note folders to draw from: 222; drawn: 40
+000002  words  6861  limits-heading n  lean Y  matches-kept 4
+000007  words  6360  limits-heading Y  lean Y  matches-kept 4
+000014  words  2973  limits-heading n  lean Y  matches-kept 1
+000016  words  3529  limits-heading n  lean Y  matches-kept 4
+000017  words   711  limits-heading n  lean Y  matches-kept 4
+000022  words  1043  limits-heading n  lean Y  matches-kept 3
+000026  words  1283  limits-heading n  lean n  matches-kept 4
+000039  words  1182  limits-heading n  lean Y  matches-kept 4
+000052  words  1241  limits-heading n  lean Y  matches-kept 2
+000059  words  1025  limits-heading n  lean n  matches-kept 2
+000060  words  1094  limits-heading n  lean Y  matches-kept 3
+000061  words   944  limits-heading n  lean Y  matches-kept 1
+000073  words  1167  limits-heading Y  lean Y  matches-kept 2
+000077  words  1303  limits-heading Y  lean n  matches-kept 3
+000078  words  1038  limits-heading Y  lean Y  matches-kept 2
+000085  words  1098  limits-heading n  lean Y  matches-kept 0
+000086  words  1104  limits-heading n  lean Y  matches-kept 1
+000095  words  1172  limits-heading n  lean n  matches-kept 1
+000099  words  1176  limits-heading n  lean Y  matches-kept 3
+000100  words  1039  limits-heading n  lean Y  matches-kept 4
+000104  words  1325  limits-heading n  lean Y  matches-kept 2
+000106  words  1089  limits-heading Y  lean Y  matches-kept 3
+000108  words  1081  limits-heading n  lean Y  matches-kept 2
+000113  words  1063  limits-heading n  lean Y  matches-kept 1
+000117  words   944  limits-heading n  lean Y  matches-kept 2
+000119  words  1040  limits-heading Y  lean Y  matches-kept 0
+000126  words  1310  limits-heading n  lean Y  matches-kept 2
+000137  words  1063  limits-heading n  lean Y  matches-kept 1
+000139  words  1339  limits-heading n  lean Y  matches-kept 2
+000152  words  1124  limits-heading n  lean Y  matches-kept 4
+000156  words  1201  limits-heading Y  lean n  matches-kept 1
+000162  words  1155  limits-heading n  lean Y  matches-kept 0
+000169  words  1088  limits-heading n  lean Y  matches-kept 3
+000170  words  1289  limits-heading n  lean Y  matches-kept 1
+000191  words  1366  limits-heading n  lean Y  matches-kept 2
+000193  words  1294  limits-heading n  lean n  matches-kept 1
+000203  words  1265  limits-heading n  lean n  matches-kept 2
+000207  words  1364  limits-heading n  lean n  matches-kept 4
+000213  words  1083  limits-heading n  lean Y  matches-kept 3
+000215  words  1075  limits-heading n  lean Y  matches-kept 4
+passages kept for reading: 92 (in a scratch file, not published)
+--- score, after one reading of the kept passages
+read: 40 notes. S (states a specific limit) 33; G (generic only) 5; N (nothing found) 2
+of the 33 S notes, first specific limit in the top third of the page: 8; later: 25
+drawn notes that mention Lean: 32; of those, say specifically what is not machine-checked or what the Lean statement leaves out: 5
+with a limits heading: 7, of which S 7; without: 33, of which S 26
+F1 at least 28 of 40 are S: MET (33)
+F2 fewer than half of S in the top third: MET (8 of 33)
+F3 at least 60 percent of Lean notes are K: NOT MET (5 of 32)
+F4 at least 60 percent of notes without a limits heading are S: MET (26 of 33)
+F5 at most 4 of 40 are N: MET (2)
+predictions met: 4 of 5
+SINK (fewer than 16 of 40 are S): does not sink

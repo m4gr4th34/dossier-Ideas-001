@@ -306,15 +306,15 @@ In a first look run once by the AI drafter on a public list of error-correction 
 
 ### Idea 76 · AI-written proofs
 
-An AI system published 223 research notes, most with machine-checked proofs. Do most of their front pages have a section saying what the proof does not show?
+An AI system published 223 research notes, most with machine-checked proofs. Do their front pages say what the proof does not show?
 
 **See what happened**
 
-**No.** **17.5%** of 223 front pages have a section on limits; 80.3% mention a machine proof. Most of the rest use limiting words in running text. Headings counted by script, not read. `●○○○ 1 of 4 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+**Yes.** **33 of 40** front pages, read, name a concrete thing the result does not establish, but mostly lower down: 25 of those 33 say it only below the top third of the page, and 5 of the 32 that mention a machine proof say what it leaves out. A first count of headings had said 39 of 223. One AI reader, the same family of model as the notes' author; front pages only. `●●●●●○○○○ 5 of 9 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
 
 **The idea behind it, with sources**
 
-In a first look run once by the AI drafter on the front page of every note in a public release [AI notes release ’26], 179 of 223 (80.3 percent) mention a Lean proof and 39 of 223 (17.5 percent) have a section on limits; among those that mention Lean it is 33 of 179 (18.4 percent). One of four predictions written first was met: the drafter expected at least 80 percent. A second run, not blind, found limiting words in the running text of 160 of the 184 front pages without such a section. Critics who read the release by hand say its proof labels outrun what the proofs establish [hand review ’26].
+A first look on 27 December 2026 counted headings on the front page of every note in a public release [AI notes release ’26]: 179 of 223 mention a Lean proof and 39 of 223 (17.5 percent) have a section on limits; one of four predictions was met. A second look on 31 December drew 40 of the 222 notes at random and the AI drafter read, once, the headings and up to four passages around limiting words on each front page, with five predictions written first. 33 of the 40 name at least one concrete thing the result does not establish (82.5 percent; the draw allows about 67 to 93); 5 hedge only in general terms and 2 show nothing in the passages kept. Of the 33, 8 state their first specific limit in the top third of the page and 25 only later. Of the 32 drawn notes that mention Lean, 5 say what is not machine-checked or what the Lean statement leaves out. Of the 33 drawn notes without a limits heading, 26 still state a specific limit, so the heading count understated badly. Four of five predictions were met. A consultancy's review calls the release's proof labels misleading and lists ten worst cases [hand review ’26]; a press report of that review says many of the limits it lists come from the notes' own documents [press on the review ’26], which fits: the limits are there, and they are not where a reader starts.
 
 `15 of 20 · below the bar · one unchecked first look · claims I76-C, I76-N, I76-E · chapter idea-076.html`
 
@@ -1162,7 +1162,7 @@ The cards below show all 89 ideas ranked by the AI drafter’s total score. Unde
 | Idea 70 · The encyclopedia that checks itself | If an entry is named ‘Partial sums of’ another, add up the other’s terms and compare. Of 1,500 such entries, nine did not match, and three of the nine cannot both be right. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | oeisdataself, consistencywiki |
 | Idea 71 · The open-row sweep | Fifteen earlier dossiers hold 1,222 claims; 498 are still open. About one open claim in eight could be tested on public data within an hour. Sweep those, one hour each. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | ownledgers, popper2025 |
 | Idea 74 · Same budget or just more spending? Counting the missing control in papers about AI research agents | Most abstracts that claim a gain for an AI research agent do not say the comparison had the same budget. In a first count, 6.1 percent did. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | arxivapi2026, ras2026 |
-| Idea 76 · Do AI-written research notes say what they do not show? A count across 223 notes | Eight in ten of the AI's notes mention a machine proof. Fewer than two in ten have a section saying what the proof does not show. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | cryptonotes2026, symbolic2026 |
+| Idea 76 · Do AI-written research notes say what they do not show? Counted across 223 notes, then read in 40 | Counted by heading: 39 of 223 notes state their limits. Read: 33 of 40 do. But 25 of those 33 say it only in the lower two thirds of the page. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | cryptonotes2026, symbolic2026, tnw2026 |
 | Idea 79 · The drafter's own record | The AI drafter's own predictions come true 56 times in a hundred. It picks the predictions. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | owncards2026, outcomeguess2026 |
 | Idea 80 · The swelling paper | The median quantum physics paper grew from 11 pages to 18 in seven years, and a quarter now run to thirty or more. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | arxivpages2026, llmlength2025 |
 | Idea 83 · Code in the abstract | The share of machine-learning abstracts that name a code host climbed from 2 to 14 percent in six years, then fell to under 10. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | arxivcode2026 |
@@ -1449,6 +1449,13 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 76: 33 of 179 is 18.4 percent
 - [PASS] Idea 76: 85 of 223 is 38.1 percent
 - [PASS] Idea 76: 160 of 184 is 87.0 percent
+- [PASS] Idea 76: 33 of 40 read is 82.5 percent
+- [PASS] Idea 76: 33 and 5 and 2 make the 40 read
+- [PASS] Idea 76: 8 and 25 make 33
+- [PASS] Idea 76: 25 of 33 is 75.8 percent
+- [PASS] Idea 76: 5 of 32 is 15.6 percent
+- [PASS] Idea 76: 26 of 33 is 78.8 percent
+- [PASS] Idea 76: 7 and 33 make the 40 drawn
 - [PASS] Idea 77 total: upside 2 + novelty 1 + data speed 5 + solo fit 5 = 13 of 20
 - [PASS] Idea 77: 23 of 2,276 abstracts is 1.01 percent
 - [PASS] Idea 77: 4 of 1,606 abstracts is 0.25 percent
@@ -1597,7 +1604,7 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 89: mathematics more than doubled, 8,490 against 3,647
 - [PASS] Idea 89: the stated probabilities add to 5.2
 
-**TOTAL: 412 checks · 412 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 419 checks · 419 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 ## References
 
@@ -1685,9 +1692,11 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 
 - **QEC progress review ’25** — Le Régent (2025). The review behind the public list. It fits exponential trends to the largest qubit counts by platform and gives approximate doubling times of 1.4 years for neutral atoms, 2.6 for superconducting circuits and 5.0 for ion traps. Seen only as search-engine excerpts; no held-out test appears in the part seen. *‘Awesome Quantum Computing Experiments: Benchmarking Experimental Progress Towards Fault-Tolerant Quantum Computation’, arXiv:2507.03678*
 
-- **AI notes release ’26** — A public repository of research notes written by an AI system (state of 22 December 2026). 223 folders of notes on cryptography, complexity and related mathematics, each with a front page and many with proofs in the Lean proof checker; the repository's own front page calls them rough notes shared as they are. The drafter's script read every front page and counted headings and words. No person read them. *github.com/anthropics/crypto-notes, commit a9d52cd, files notes/*/README.md; scripts and printed output in ideas/first-looks*
+- **AI notes release ’26** — A public repository of research notes written by an AI system (state of 22 December 2026). 223 folders of notes on cryptography, complexity and related mathematics, each with a front page and many with proofs in the Lean proof checker; the repository's own front page calls them rough notes shared as they are. The drafter's first script read every front page and counted headings and words; in the second look the AI drafter read headings and passages from 40 front pages drawn at random. No person read them. *github.com/anthropics/crypto-notes, commit a9d52cd, files notes/*/README.md; scripts and printed output in ideas/first-looks*
 
 - **hand review ’26** — A cryptography consultancy's review of the release (23 December 2026). A review whose authors say they went through all the notes, papers and Lean statements. It argues that the volume and the proof labels outpace what the proofs establish, describes ten worst cases, and grants that some pure-mathematics notes check out. A company blog: one party's account. *symbolic.software/blog/2026-12-23-anthropic-crypto-dump/*
+
+- **press on the review ’26** — The Next Web, article of 24 December 2026 on the consultancy's review. A press report of the hand review. It says the review does not claim that the Lean checks failed, that its complaint is that some proofs cover less than their titles suggest, and that many of the limits the review lists come from the notes' own documents, which readers who see only the titles would miss. Page fetched once by an automated reader (a stored copy); no person read it. *thenextweb.com/news/claude-cryptography-notes-review-symbolic-software*
 
 - **arXiv counts ’26** — arXiv's public query interface, queried 27 December 2026. Monthly counts of papers in the category quant-ph by date of first submission, and of those whose abstract contains language model, LLM, AI agent, AI-assisted or AI scientist. The drafter's script asked for 48 counts. Read by a script; no person read any abstract. *export.arxiv.org/api/query, counts only; script and printed output in ideas/first-looks*
 

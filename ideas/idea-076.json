@@ -1,6 +1,6 @@
 {
  "n": 76,
- "name": "Do AI-written research notes say what they do not show? A count across 223 notes",
+ "name": "Do AI-written research notes say what they do not show? Counted across 223 notes, then read in 40",
  "field": "AI for research; honest reporting",
  "slot": "Sunday 27 December 2026, 16:10 PT (daily engine)",
  "scores": {
@@ -9,45 +9,52 @@
   "data": 5,
   "solo": 5
  },
- "thesis": "The bet, tested once: when an AI system writes up research with a machine-checked proof, the reader's risk is taking the proof for more than it shows. In a first look run once by the AI drafter on a public release of 223 AI-written notes, 179 front pages mention a Lean proof and 33 of those carry a section on limits; over all 223 it is 39. We conjecture that a required limits section, checked by script, is the cheapest guard against that risk. The drafter is the same family of model as the notes' author.",
- "summary": "In a first look run once by the AI drafter on the front page of every note in a public release [[cryptonotes2026]], 179 of 223 (80.3 percent) mention a Lean proof and 39 of 223 (17.5 percent) have a section on limits; among those that mention Lean it is 33 of 179 (18.4 percent). One of four predictions written first was met: the drafter expected at least 80 percent. A second run, not blind, found limiting words in the running text of 160 of the 184 front pages without such a section. Critics who read the release by hand say its proof labels outrun what the proofs establish [[symbolic2026]].",
+ "thesis": "The bet, tested twice: when an AI system writes up research with a machine-checked proof, the reader's risk is taking the proof for more than it shows. A first count of headings said few notes guard against it: 39 of 223 front pages carry a section on limits. Then the drafter read. Of 40 front pages drawn at random, 33 state a specific limit somewhere, but 25 of those 33 state it only below the top third of the page, and only 5 of the 32 that mention a Lean proof say what the machine proof leaves out. The first look's headline was wrong by its own cheapest test; what survives is narrower. We conjecture that the gap is one of place and not of honesty: the limits are written, in the small print, and a short statement near the top of what the machine proof covers is expected to do more for a reader than a required section. The reader is the same family of model as the notes' author.",
+ "summary": "A first look on 27 December 2026 counted headings on the front page of every note in a public release [[cryptonotes2026]]: 179 of 223 mention a Lean proof and 39 of 223 (17.5 percent) have a section on limits; one of four predictions was met. A second look on 31 December drew 40 of the 222 notes at random and the AI drafter read, once, the headings and up to four passages around limiting words on each front page, with five predictions written first. 33 of the 40 name at least one concrete thing the result does not establish (82.5 percent; the draw allows about 67 to 93); 5 hedge only in general terms and 2 show nothing in the passages kept. Of the 33, 8 state their first specific limit in the top third of the page and 25 only later. Of the 32 drawn notes that mention Lean, 5 say what is not machine-checked or what the Lean statement leaves out. Of the 33 drawn notes without a limits heading, 26 still state a specific limit, so the heading count understated badly. Four of five predictions were met. A consultancy's review calls the release's proof labels misleading and lists ten worst cases [[symbolic2026]]; a press report of that review says many of the limits it lists come from the notes' own documents [[tnw2026]], which fits: the limits are there, and they are not where a reader starts.",
  "pitch": [
-  "A machine-checked proof shows that a conclusion follows from its definitions. It does not show that the definitions match the world. The honest place to say so is a section on limits.",
+  "A machine-checked proof shows that a conclusion follows from its definitions. It does not show that the definitions match the world. The honest place to say so is on the front page.",
   "On 22 December a company published 223 research notes written by its AI system, most with proofs in the Lean proof checker [[cryptonotes2026]].",
-  "The drafter counted front pages. 179 mention Lean. 39 have a heading about limits, scope or what is not claimed. Among the Lean notes: 33 of 179, or 18.4 percent.",
-  "The drafter had predicted at least 80 percent. It had seen four front pages before writing the test, three with a limits section, and guessed from those.",
-  "A reviewer who went through the release by hand reports that the labels outpace what the proofs establish, and calls it verification theatre [[symbolic2026]]. This count agrees in one narrow respect and softens it in another: most notes without the section still use limiting words somewhere."
+  "The first count looked for a heading about limits and found 39 of 223. The drafter had guessed at least 80 percent, and reported that fewer than two notes in ten say what they do not show.",
+  "That was a count of headings. So the drafter read 40 notes drawn at random. 33 of them name a concrete thing the result does not establish: an assumption left unproved, a size too large to run, a case outside the argument.",
+  "Where they say it is the finding. In 25 of those 33 the first specific limit stands below the top third of the page. And of the 32 that mention a Lean proof, 5 say what the machine proof leaves out.",
+  "A reviewer who went through the release by hand calls the labels verification theatre [[symbolic2026]]; a press account of that review notes that many of the limits it lists come from the notes' own documents [[tnw2026]]. Both can be true: the limits are written, and a reader who stops at the title and the proof label does not meet them."
  ],
- "pitch_punch": "Eight in ten of the AI's notes mention a machine proof. Fewer than two in ten have a section saying what the proof does not show.",
+ "pitch_punch": "Counted by heading: 39 of 223 notes state their limits. Read: 33 of 40 do. But 25 of those 33 say it only in the lower two thirds of the page.",
  "why_now": [
   "The whole release is one public repository, fetched in one command [[cryptonotes2026]].",
   "First run, by the AI drafter, four predictions written first. Not met: at least 80 percent with a limits heading (17.5 percent, 39 of 223). Met: at least 60 percent mention Lean (80.3 percent, 179 of 223). Not met: at least 85 percent of Lean notes state limits (18.4 percent, 33 of 179). Not met: at most 30 percent name an outside paper (38.1 percent, 85 of 223).",
   "Where a limits section exists it is not a token: the median is 154 words and none is under 30.",
   "Second run, not blind: 184 front pages have no such heading; 160 of them (87.0 percent) contain limiting words in running text, such as assumes, conjecture, does not show or open problem. That pattern is loose: assumes is ordinary mathematical language.",
-  "The front pages use few shared headings at all: the commonest, of independent interest, appears in 14."
+  "The front pages use few shared headings at all: the commonest, of independent interest, appears in 14.",
+  "Second look, 31 December, five predictions written before any passage was read, each with a probability. Met: at least 28 of 40 state a specific limit (33). Met: fewer than half of those state it in the top third (8 of 33). Not met: at least 60 percent of notes that mention Lean say what is not machine-checked (5 of 32). Met: at least 60 percent of notes without a limits heading still state a specific limit (26 of 33). Met: at most 4 of 40 show nothing (2). The sink mark, fewer than 16 of 40, was not reached.",
+  "The first look named its own cheapest death: a reading that finds the limits stated plainly in most notes, just not under a heading. The reading found that. The 17.5 percent stands as a count of headings and fails as a measure of candour.",
+  "Not blind, counted after the reading: 10 of the 40 drawn pages, and 48 of all 222, say that the Lean proof assumes nothing or the like. For those the fair question is what the proved statement means, not what was left unproved, and this look did not open the Lean files.",
+  "Two of the review's worst cases can be named from press excerpts, notes 000005 and 000007; both front pages carry a section on limits. The review's page itself could not be opened by the automated reader on 31 December, so its ten were not compared as a set."
  ],
- "why_punch": "The release is public and a week old, a hand review has already raised the alarm, and the count takes seconds.",
+ "why_punch": "The release is public, the first count was a week old and wrong in what it implied, and reading forty pages took an hour.",
  "experiment": [
-  "Day 0, done once by the AI drafter and unchecked: the two runs above.",
-  "Days 1 to 3: read 40 notes drawn at random by rules written first: does the front page say, anywhere, what the proof does not establish? Compare with the script.",
-  "Days 4 to 7: for the same 40, compare the stated limits with the ten cases the hand review picked out.",
-  "Days 8 to 14: write a checker that fails a note without a limits section, and measure on other AI-written proof collections how many would fail."
+  "Day 0, 27 December, done once by the AI drafter: the count of headings and its follow-up.",
+  "Done once on 31 December: 40 notes drawn at random by rules written first and read for a specific stated limit, its place on the page, and what the Lean proof is said to leave out.",
+  "Next: a second reader that has not seen these labels sorts the same 40 pages, to see how far the labels are one reader's.",
+  "Then: the ten cases of the hand review, once its page can be read, against the same three questions.",
+  "Last: a checker that asks for two lines near the top of a note (what the machine proof covers, what it does not) and a count of how many AI-written proof collections would pass."
  ],
- "exp_punch": "Read 40 notes by rules written first, compare with the hand review's worst cases, then build the checker and try it on other collections.",
+ "exp_punch": "Next: a second reader on the same forty pages, then the hand review's ten cases against the same three questions.",
  "breakthrough": [
-  "A measured rate at which AI-written proofs state their own limits.",
-  "A script check that any AI research pipeline can adopt.",
-  "A way to tell honest formal work from proof-shaped decoration at a glance."
+  "A measured rate at which AI-written proofs state their own limits (33 of 40 read), and a measured place where they state them (25 of 33 below the top third).",
+  "A sharper reporting rule than a required section: two lines near the top saying what the machine proof covers and what it does not.",
+  "A worked case of a headline number undone by its own next test, published as such."
  ],
  "risks": [
-  "A heading is a crude sign. A note can state its limits in its first paragraph, or in its paper, and fail this count; the second run suggests many do.",
-  "Only the front page was read. The papers, the proofs and the reports inside each note were not opened.",
-  "The four front pages seen beforehand were not a fair sample, and the prediction built on them was wrong by a wide margin.",
-  "The drafter and the notes' author are the same family of model: a reader should weigh that.",
-  "One run and one follow-up, no hand reading, and no person has looked."
+  "One reader made every label, and it is the same family of model as the notes' author: a reader inclined to recognise its own way of hedging. A second reader has not sorted the pages.",
+  "Only headings and up to four passages around limiting words were read on each front page; the papers, the proofs and the reports inside each note were not opened. A limit stated without one of the search words was missed.",
+  "Forty pages: 33 of 40 fits a true share between about 67 and 93 percent.",
+  "Whether a stated limit is the right one, and whether a title promises more than the proof gives, was not judged. That is the hand review's question, and this look does not answer it.",
+  "The first look's four front pages seen beforehand were not a fair sample, and the prediction built on them was wrong by a wide margin.",
+  "One run of each look, and no person has looked."
  ],
- "open": "that a required limits section, checked by script, would guard readers of AI-written proofs is a conjecture: no note was read in full and no checker was tried. It is claim <span class=\"mono\">I76-C</span> in the public ledger. That such a count has not been published for this release is claim <span class=\"mono\">I76-N</span>, true only to our knowledge after one search.",
- "risk_punch": "The cheapest way this dies: the hand reading finds the limits stated plainly in most notes, just not under a heading.",
+ "open": "that the limits of these notes are written but placed where a reader does not start, and that two lines near the top on what the machine proof covers are expected to guard readers better than a required section, is a conjecture from one reading of 40 front pages by one AI reader. It is claim <span class=\"mono\">I76-C</span> in the public ledger. That such a reading has not been published for this release is claim <span class=\"mono\">I76-N</span>, true only to our knowledge.",
+ "risk_punch": "The cheapest way this dies: a second reader sorts the same forty pages and finds far fewer than 33 with a specific limit.",
  "rejected": [
   "One candidate was sketched for this slot. It is below the sprint's bar on novelty and is published as a tested first look, by the author's direction of 26 December 2026 to keep a daily engine running after the sprint.",
   "A review of whether the release's claims hold. Taken, by hand: a reviewer reports going through all of it and picking out ten worst cases [[symbolic2026]]."
@@ -84,28 +91,71 @@
    "expr": "160 / 184",
    "lo": 0.869,
    "hi": 0.87
+  },
+  {
+   "label": "Idea 76: 33 of 40 read is 82.5 percent",
+   "expr": "33 / 40",
+   "lo": 0.825,
+   "hi": 0.825
+  },
+  {
+   "label": "Idea 76: 33 and 5 and 2 make the 40 read",
+   "expr": "33 + 5 + 2",
+   "lo": 40,
+   "hi": 40
+  },
+  {
+   "label": "Idea 76: 8 and 25 make 33",
+   "expr": "8 + 25",
+   "lo": 33,
+   "hi": 33
+  },
+  {
+   "label": "Idea 76: 25 of 33 is 75.8 percent",
+   "expr": "25 / 33",
+   "lo": 0.757,
+   "hi": 0.758
+  },
+  {
+   "label": "Idea 76: 5 of 32 is 15.6 percent",
+   "expr": "5 / 32",
+   "lo": 0.156,
+   "hi": 0.157
+  },
+  {
+   "label": "Idea 76: 26 of 33 is 78.8 percent",
+   "expr": "26 / 33",
+   "lo": 0.787,
+   "hi": 0.788
+  },
+  {
+   "label": "Idea 76: 7 and 33 make the 40 drawn",
+   "expr": "7 + 33",
+   "lo": 40,
+   "hi": 40
   }
  ],
  "card_cites": [
   "cryptonotes2026",
-  "symbolic2026"
+  "symbolic2026",
+  "tnw2026"
  ],
- "tried": "One count with four predictions written down first was run once by the AI drafter on 27 December 2026 over the front pages of 223 AI-written research notes, then a second run that was not blind. First run: 179 mention a Lean proof, 39 have a section on limits (17.5 percent, against a predicted 80 or more); one prediction met, three not. Second run: 160 of the 184 without such a section use limiting words in running text. Headings and words on front pages only; nothing was read by a person.",
+ "tried": "Two looks, each run once by the AI drafter. On 27 December 2026 a script counted headings on 223 front pages: 39 have a section on limits (17.5 percent, against a predicted 80 or more); one of four predictions met; a follow-up that was not blind found limiting words in 160 of the 184 without such a section. On 31 December, with five predictions written first, 40 notes were drawn at random and their headings and passages around limiting words read once: 33 state a specific limit, 25 of those only below the top third of the page, and 5 of the 32 that mention Lean say what the machine proof leaves out; four of five predictions met. The reader is the same family of model as the notes' author; only front pages were read; nothing was checked by a person.",
  "card": {
   "order": 22,
   "topic": "AI-written proofs",
-  "ask": "An AI system published 223 research notes, most with machine-checked proofs. Do most of their front pages have a section saying what the proof does not show?",
-  "answer": "No",
-  "big": "17.5%",
-  "says": "of 223 front pages have a section on limits; 80.3% mention a machine proof. Most of the rest use limiting words in running text. Headings counted by script, not read.",
-  "met": 1,
-  "of": 4
+  "ask": "An AI system published 223 research notes, most with machine-checked proofs. Do their front pages say what the proof does not show?",
+  "answer": "Yes",
+  "big": "33 of 40",
+  "says": "front pages, read, name a concrete thing the result does not establish, but mostly lower down: 25 of those 33 say it only below the top third of the page, and 5 of the 32 that mention a machine proof say what it leaves out. A first count of headings had said 39 of 223. One AI reader, the same family of model as the notes' author; front pages only.",
+  "met": 5,
+  "of": 9
  },
  "cites": {
   "cryptonotes2026": {
    "chip": "AI notes release ’26",
    "who": "A public repository of research notes written by an AI system (state of 22 December 2026)",
-   "what": "223 folders of notes on cryptography, complexity and related mathematics, each with a front page and many with proofs in the Lean proof checker; the repository's own front page calls them rough notes shared as they are. The drafter's script read every front page and counted headings and words. No person read them.",
+   "what": "223 folders of notes on cryptography, complexity and related mathematics, each with a front page and many with proofs in the Lean proof checker; the repository's own front page calls them rough notes shared as they are. The drafter's first script read every front page and counted headings and words; in the second look the AI drafter read headings and passages from 40 front pages drawn at random. No person read them.",
    "src": "github.com/anthropics/crypto-notes, commit a9d52cd, files notes/*/README.md; scripts and printed output in ideas/first-looks",
    "kind": "repo",
    "read": "page"
@@ -117,21 +167,29 @@
    "src": "symbolic.software/blog/2026-12-23-anthropic-crypto-dump/",
    "kind": "vendor",
    "read": "page"
+  },
+  "tnw2026": {
+   "chip": "press on the review ’26",
+   "who": "The Next Web, article of 24 December 2026 on the consultancy's review",
+   "what": "A press report of the hand review. It says the review does not claim that the Lean checks failed, that its complaint is that some proofs cover less than their titles suggest, and that many of the limits the review lists come from the notes' own documents, which readers who see only the titles would miss. Page fetched once by an automated reader (a stored copy); no person read it.",
+   "src": "thenextweb.com/news/claude-cryptography-notes-review-symbolic-software",
+   "kind": "press",
+   "read": "page"
   }
  },
  "ledger": [
   [
    "I76-C",
-   "Idea 76 conjecture: a required limits section, checked by script, would guard readers of AI-written proofs against taking a proof for more than it shows",
+   "Idea 76 conjecture: the limits of these AI-written notes are written but placed where a reader does not start, and a short statement near the top of what the machine proof covers and does not cover is expected to guard readers better than a required limits section",
    "EST",
-   "no note read in full and no checker tried; two runs by the AI drafter (I76-D1, I76-D2); proposal drafted by AI",
+   "one count of headings (I76-D1), one follow-up (I76-D2) and one reading of 40 front pages by the AI drafter (I76-D3); no note read in full; no checker tried; proposal drafted by AI",
    "OPEN-UNVERIFIED"
   ],
   [
    "I76-N",
-   "A count of how many notes in this release carry their own limits section has not been published; a hand review of the release exists",
+   "A reading of a random sample of this release's front pages for where each states its limits has not, to our knowledge, been published; a hand review of the release exists",
    "NOVEL",
-   "one web search and one page fetched by an AI reader on 27 December 2026; not a systematic review",
+   "web searches and pages fetched by an AI reader on 27 and 31 December 2026; not a systematic review",
    "TO-OUR-KNOWLEDGE"
   ],
   [
@@ -156,6 +214,13 @@
    "OPEN-UNVERIFIED"
   ],
   [
+   "I76-D3",
+   "Second look, one run, five predictions with probabilities written before any passage was read: 40 of the 222 note folders drawn at random (seed 76); headings and up to four passages around limiting words read once on each front page; 33 state a specific limit (at least 28: MET), 5 hedge only in general terms, 2 show nothing in the kept passages (at most 4: MET); of the 33, 8 state the first specific limit in the top third of the page and 25 later (fewer than half in the top third: MET); of the 32 drawn notes that mention Lean, 5 say what is not machine-checked or what the Lean statement leaves out (at least 60 percent: NOT MET); of the 33 drawn notes without a limits heading, 26 state a specific limit (at least 60 percent: MET); all 7 with such a heading do; the sink mark of fewer than 16 was not reached; counted after the reading and not blind: 10 of the 40 pages, and 48 of all 222, say the Lean proof assumes nothing or the like",
+   "EST",
+   "drawn by the AI drafter's script (ideas/first-looks/idea-076-read-forty.py); labels from one reading by the AI drafter, the same family of model as the notes' author (idea-076-read-forty-labels.txt); passages not published; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
    "I76-X1",
    "Assumptions: a heading is a fair sign of a limits section; the front page reflects the note; the word patterns mark limiting language",
    "EST",
@@ -164,7 +229,7 @@
   ],
   [
    "I76-N1",
-   "Sums only: 39 / 223 is 0.175; 179 / 223 is 0.803; 33 / 179 is 0.184; 85 / 223 is 0.381; 160 / 184 is 0.870",
+   "Sums only: 39 / 223 is 0.175; 179 / 223 is 0.803; 33 / 179 is 0.184; 85 / 223 is 0.381; 160 / 184 is 0.870; 33 / 40 is 0.825; 33 + 5 + 2 is 40; 8 + 25 is 33; 25 / 33 is 0.758; 5 / 32 is 0.156; 26 / 33 is 0.788; 7 + 33 is 40",
    "NUM",
    "verify_numbers.py (declared in avenues.json)",
    "VERIFIED"
@@ -182,6 +247,20 @@
    "REPORTED",
    "page fetched once by an automated reader and summarised; one party's account; no person opened it",
    "REPORTED"
+  ],
+  [
+   "I76-S3",
+   "The Next Web reported on 24 December 2026 that the consultancy's review does not claim the Lean checks failed, that its complaint is that some proofs cover less than their titles suggest, and that many of the limits it lists come from the notes' own documents",
+   "REPORTED",
+   "page fetched once by an automated reader on 31 December 2026 (a stored copy); no person read it",
+   "REPORTED"
+  ],
+  [
+   "I76-S4",
+   "Notes 000005 and 000007, named in press excerpts as two of the review's worst cases, each carry a section on limits on their front page",
+   "EST",
+   "note numbers from search-engine excerpts of press reports; the two front pages' headings read by the AI drafter's script; the review's own page could not be opened by the automated reader on 31 December 2026",
+   "OPEN-UNVERIFIED"
   ]
  ]
 }

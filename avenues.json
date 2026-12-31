@@ -844,14 +844,15 @@
    ]
   },
   {
-   "name": "Idea 76 · Do AI-written research notes say what they do not show? A count across 223 notes",
-   "thesis": "Eight in ten of the AI's notes mention a machine proof. Fewer than two in ten have a section saying what the proof does not show. Conjecture with one unchecked first look, scored 15 of 20.",
+   "name": "Idea 76 · Do AI-written research notes say what they do not show? Counted across 223 notes, then read in 40",
+   "thesis": "Counted by heading: 39 of 223 notes state their limits. Read: 33 of 40 do. But 25 of those 33 say it only in the lower two thirds of the page. Conjecture with one unchecked first look, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
    "cites": [
     "cryptonotes2026",
-    "symbolic2026"
+    "symbolic2026",
+    "tnw2026"
    ]
   },
   {
@@ -2611,6 +2612,48 @@
     "expr": "160 / 184",
     "lo": 0.869,
     "hi": 0.87
+   },
+   {
+    "label": "Idea 76: 33 of 40 read is 82.5 percent",
+    "expr": "33 / 40",
+    "lo": 0.825,
+    "hi": 0.825
+   },
+   {
+    "label": "Idea 76: 33 and 5 and 2 make the 40 read",
+    "expr": "33 + 5 + 2",
+    "lo": 40,
+    "hi": 40
+   },
+   {
+    "label": "Idea 76: 8 and 25 make 33",
+    "expr": "8 + 25",
+    "lo": 33,
+    "hi": 33
+   },
+   {
+    "label": "Idea 76: 25 of 33 is 75.8 percent",
+    "expr": "25 / 33",
+    "lo": 0.757,
+    "hi": 0.758
+   },
+   {
+    "label": "Idea 76: 5 of 32 is 15.6 percent",
+    "expr": "5 / 32",
+    "lo": 0.156,
+    "hi": 0.157
+   },
+   {
+    "label": "Idea 76: 26 of 33 is 78.8 percent",
+    "expr": "26 / 33",
+    "lo": 0.787,
+    "hi": 0.788
+   },
+   {
+    "label": "Idea 76: 7 and 33 make the 40 drawn",
+    "expr": "7 + 33",
+    "lo": 40,
+    "hi": 40
    },
    {
     "label": "Idea 77 total: upside 2 + novelty 1 + data speed 5 + solo fit 5 = 13 of 20",
