@@ -320,15 +320,15 @@ In a first look run once by the AI drafter on the front page of every note in a 
 
 ### Idea 77 · AI in quantum physics
 
-By December 2026, do at least two in a hundred quantum physics abstracts on arXiv mention a language model or an AI agent?
+Do quantum physics papers say inside what their abstracts leave out: that an AI tool helped make them?
 
 **See what happened**
 
-**No.** **1.01%** of 2,276 quant-ph abstracts in December 2026 mention one, four times the share a year earlier. Words in abstracts only; full-text trackers appear to find far more. `●○○○ 1 of 4 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+**Yes.** **58 of 120** papers drawn from December 2026 state in their text that an AI tool helped make them; a year earlier it was 8 of 120. In the abstracts of the same month, 23 of 2,276 mention a language model or an AI agent. One AI reader, a small draw (about 40 to 57 percent), and a tracker that reads every paper already exists. Four of eight predictions met. `●●●●○○○○ 4 of 8 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
 
 **The idea behind it, with sources**
 
-In a first look run once by the AI drafter on arXiv's public counts [arXiv counts ’26], 23 of 2,276 quant-ph abstracts in December 2026 (1.01 percent) mention a language model or an AI agent, against 4 of 1,606 (0.25 percent) a year earlier. One of four predictions written first was met; the drafter expected at least 2 percent and at least 600 such abstracts in 2026, and found 193. Not predicted: the category's volume rose from 16,002 papers in 2025 to 22,202 in 2026. A tracker that searches full texts for acknowledgements gives a figure of about 80 percent for physics papers, in an excerpt cut off mid-sentence [AI use tracker ’26]; the abstract count sits far below anything of that order.
+In a first look run once by the AI drafter on arXiv's public counts [arXiv counts ’26], 23 of 2,276 quant-ph abstracts in December 2026 (1.01 percent) mention a language model or an AI agent, against 4 of 1,606 (0.25 percent) a year earlier; one of four predictions written first was met. In a second look on 30 December 2026 [paper text draw ’26], the drafter drew 120 papers at random from each of the two Decembers, fetched their source text and read every kept passage that names an AI tool: 58 of 120 in December 2026 (48 percent) state that such a tool helped make the paper, against 8 of 120 (7 percent) in December 2025; three of four predictions were met, one of them a guess of at least 12 that fell far short of the 58 found. Of the 58, 38 name research content, 34 name code, 8 name wording alone, and 3 have one of the first look's phrases in the abstract. A research group's tracker reads the full text of every arXiv paper for such statements [AI use tracker ’26]; its page gives no figure for quantum physics in text, so the two were not compared.
 
 `13 of 20 · below the bar · one unchecked first look · claims I77-C, I77-N, I77-E · chapter idea-077.html`
 
@@ -1148,7 +1148,7 @@ The cards below show all 87 ideas ranked by the AI drafter’s total score. Unde
 | Idea 86 · Solved twice | Of 10,746 papers, 7 say in the abstract or comment that someone else got there at the same time. Conjecture with one unchecked first look, scored 14 of 20. | OPEN-UNVERIFIED | — | arxivtwin2026 |
 | Idea 34 · The eye as a detector | Can you see a single photon? Decades on, the answer is still disputed. Be the detector. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | tinsley2016, holmes2018, vdreep2023 |
 | Idea 65 · Can your brain feel north? A home replication of the human magnetic-sense brainwave result | A 2019 lab reported that human brainwaves drop when the Earth-strength field around the head is swung counter-clockwise, and not when it is swung clockwise. The mirror-image swing is a free control. Two coil pairs and a hobby brainwave recorder can look for it. Untested conjecture, scored 13 of 20. | OPEN-UNVERIFIED | — | wangmagneto2019full |
-| Idea 77 · The silent abstract | One quantum abstract in a hundred mentions a language model. A year ago it was one in four hundred. The papers themselves are up by a third. Conjecture with one unchecked first look, scored 13 of 20. | OPEN-UNVERIFIED | — | arxivcounts2026, epochx2026 |
+| Idea 77 · The silent abstract | One quantum abstract in a hundred mentions a language model. Inside the papers, 58 of 120 say an AI tool helped. A year ago it was 8 of 120. Conjecture with one unchecked first look, scored 13 of 20. | OPEN-UNVERIFIED | — | arxivcounts2026, fulltext2026, epochx2026 |
 
 ## Consistency checks
 
@@ -1425,6 +1425,13 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 77: the December share rose 4.06 times
 - [PASS] Idea 77: 22,202 papers over 16,002 is 1.39
 - [PASS] Idea 77: second half of 2026, 136 of 12,783 is 1.06 percent
+- [PASS] Idea 77: 58 of 120 papers is 48.3 percent
+- [PASS] Idea 77: 8 of 120 papers is 6.7 percent
+- [PASS] Idea 77: 58 over 8 is 7.25
+- [PASS] Idea 77: 22 of 2,404 abstracts is 0.92 percent
+- [PASS] Idea 77: the purposes named in 58 papers, 38 research and 34 code, with 8 wording only
+- [PASS] Idea 77: 58 and 8 declaring papers make 66
+- [PASS] Idea 77: predictions met, 1 of 4 and 3 of 4, make 4 of 8
 - [PASS] Idea 78 total: upside 3 + novelty 1 + data speed 5 + solo fit 5 = 14 of 20
 - [PASS] Idea 78: 356 of 2,249 papers is 15.83 percent
 - [PASS] Idea 78: 141 of 1,300 papers is 10.85 percent
@@ -1527,7 +1534,7 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 87: 57 and 7 typo notes make 64
 - [PASS] Idea 87: 45 in 2,412 is about 1,900 in 100,000
 
-**TOTAL: 372 checks · 372 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 379 checks · 379 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 ## References
 
@@ -1621,7 +1628,9 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 
 - **arXiv counts ’26** — arXiv's public query interface, queried 27 December 2026. Monthly counts of papers in the category quant-ph by date of first submission, and of those whose abstract contains language model, LLM, AI agent, AI-assisted or AI scientist. The drafter's script asked for 48 counts. Read by a script; no person read any abstract. *export.arxiv.org/api/query, counts only; script and printed output in ideas/first-looks*
 
-- **AI use tracker ’26** — A research organisation's tracker of AI use in research (updated 30 October 2026). A tracker that searches the full text of every arXiv preprint since January 2023 for acknowledgements of language-model use and sorts them by purpose. The excerpt seen gives an estimate of about 80 percent for physics papers, with the sentence cut off. Seen only as a search-engine excerpt. *epoch.ai/data/ai-research-use*
+- **paper text draw ’26** — arXiv's export site, source text of 240 papers, fetched 30 December 2026. The drafter's second look: 120 quant-ph papers drawn at random from each of December 2025 and December 2026, their TeX source or PDF text searched for tool words, at most five passages per paper kept and read once by the AI drafter by labels written first. The passages are not published because acknowledgements name people; the list of papers and the labels are. The interface's rate limit stopped the first run after the 2026 half; the 2025 half was fetched later at half the pace. *export.arxiv.org/src; script, printed output, sample list and labels in ideas/first-looks*
+
+- **AI use tracker ’26** — Epoch AI, AI use in research explorer and its documentation (page dated 8 December 2026). A tracker that searches the full text of arXiv preprints since January 2023 for AI keywords and has a language model decide whether the authors acknowledge using one; by its documentation a reviewer agreed with 226 of 238 decisions, and using a language model as a research method counts while only studying one does not. Its pages give the shares in charts and a data file, not in text, so no figure for quantum physics was read. It matters here because it is the same measurement at full scale. *epoch.ai/data/ai-research-use and epoch.ai/data/ai-research-use-documentation*
 
 - **arXiv author lists ’26** — arXiv's public query interface, queried 28 December 2026. For each October from 2019 to 2026, every paper in the category quant-ph by date of first submission, 9,653 in all, with the number of authors listed on each. The drafter's script kept only the count per paper. Read by a script; no person read any paper. *export.arxiv.org/api/query; script and printed output in ideas/first-looks*
 

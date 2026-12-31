@@ -998,12 +998,13 @@
   },
   {
    "name": "Idea 77 · The silent abstract",
-   "thesis": "One quantum abstract in a hundred mentions a language model. A year ago it was one in four hundred. The papers themselves are up by a third. Conjecture with one unchecked first look, scored 13 of 20.",
+   "thesis": "One quantum abstract in a hundred mentions a language model. Inside the papers, 58 of 120 say an AI tool helped. A year ago it was 8 of 120. Conjecture with one unchecked first look, scored 13 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
    "cites": [
     "arxivcounts2026",
+    "fulltext2026",
     "epochx2026"
    ]
   }
@@ -2622,6 +2623,48 @@
     "expr": "(27 + 9 + 18 + 29 + 30 + 23) / (1965 + 1784 + 2308 + 2249 + 2201 + 2276)",
     "lo": 0.0106,
     "hi": 0.0107
+   },
+   {
+    "label": "Idea 77: 58 of 120 papers is 48.3 percent",
+    "expr": "58 / 120",
+    "lo": 0.483,
+    "hi": 0.484
+   },
+   {
+    "label": "Idea 77: 8 of 120 papers is 6.7 percent",
+    "expr": "8 / 120",
+    "lo": 0.066,
+    "hi": 0.067
+   },
+   {
+    "label": "Idea 77: 58 over 8 is 7.25",
+    "expr": "58 / 8",
+    "lo": 7.25,
+    "hi": 7.25
+   },
+   {
+    "label": "Idea 77: 22 of 2,404 abstracts is 0.92 percent",
+    "expr": "22 / 2404",
+    "lo": 0.0091,
+    "hi": 0.0092
+   },
+   {
+    "label": "Idea 77: the purposes named in 58 papers, 38 research and 34 code, with 8 wording only",
+    "expr": "58 - 8",
+    "lo": 50,
+    "hi": 50
+   },
+   {
+    "label": "Idea 77: 58 and 8 declaring papers make 66",
+    "expr": "58 + 8",
+    "lo": 66,
+    "hi": 66
+   },
+   {
+    "label": "Idea 77: predictions met, 1 of 4 and 3 of 4, make 4 of 8",
+    "expr": "1 + 3",
+    "lo": 4,
+    "hi": 4
    },
    {
     "label": "Idea 78 total: upside 3 + novelty 1 + data speed 5 + solo fit 5 = 14 of 20",

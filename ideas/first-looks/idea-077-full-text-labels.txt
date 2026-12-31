@@ -1,0 +1,83 @@
+# Idea 77, second look: the drafter's labels, one line per sampled paper whose text holds a tool word.
+# Columns: arXiv number, label, and for D the purposes named.
+#   D  the authors say an AI tool helped make this paper   M  a language model or AI agent is the method or subject, no such statement
+#   N  the authors state that none was used                 O  any other mention (related work, an institute's name, outlook)
+#   Purposes: W wording, language, typesetting or layout; C code; R research content (ideas, derivations, proofs, analysis,
+#   literature search, checks of results). "W" alone means wording was the only purpose seen.
+# The passages are not published here because acknowledgements name people; each paper can be read on arXiv.
+# Read once, 30 December 2026, by the AI drafter, from at most five passages per paper (those with a cue word first).
+# --- December 2026 (62 papers with a tool word among the 120 drawn)
+2612.25936 D R W
+2612.16703 D W C
+2612.10135 D W
+2612.19634 D R C W
+2612.00807 D R C W
+2612.22786 D R
+2612.37588 D R
+2612.14841 O
+2612.16374 D R C
+2612.38137 D R W
+2612.30073 D R W
+2612.15679 D W
+2612.07485 D W
+2612.21357 O
+2612.39952 D R C
+2612.35827 M
+2612.18730 D W C
+2612.07142 D C
+2612.40167 D R W
+2612.08578 D R C
+2612.17560 D R C W
+2612.26233 D R W
+2612.07508 D R W
+2612.07899 D C W
+2612.43310 D R C W
+2612.35464 D C W
+2612.06857 D R C
+2612.40139 D R C W
+2612.10644 D R W
+2612.05337 D C
+2612.31116 D W C
+2612.43852 D R C W
+2612.39792 D R C
+2612.42919 D W
+2612.31066 D W C
+2612.12092 D R W
+2612.03461 D R W
+2612.04812 D R C W
+2612.33666 D W
+2612.21018 D R C W
+2612.37884 D R
+2612.05267 D R C
+2612.35971 D R C W
+2612.07905 D C W
+2612.39794 D R C W
+2612.36939 D R C
+2612.27781 D W
+2612.05813 D R W
+2612.36677 D C
+2612.19804 D R W
+2612.30141 D W
+2612.08966 D R C W
+2612.17337 D R C W
+2612.13887 O
+2612.14103 D W C
+2612.13040 D R W
+2612.02594 D C
+2612.04667 D R C W
+2612.37793 D R C W
+2612.29417 D R C W
+2612.32089 D R W
+2612.37233 D W
+# --- December 2025 (11 papers with a tool word among the 120 drawn)
+2512.07809 M
+2512.20614 D W
+2512.04066 D R
+2512.16138 D W
+2512.22863 D C W
+2512.23050 D R
+2512.18555 D W
+2512.02323 O
+2512.12944 D W
+2512.22634 D W
+2512.14582 O

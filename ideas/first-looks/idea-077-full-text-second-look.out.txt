@@ -1,0 +1,23 @@
+--- first run, 30 Dec 2026, 20:24 PT: fetch (stopped by the interface's rate limit after the December 2026 half)
+December 2026: the interface reports 2404 papers; listed 2404; with a first-look phrase in the abstract (by this script's pattern): 22
+  drawn 120; source kinds {"pdf": 6, "tex": 113, "unreadable": 1}; text read for 119; papers with at least one tool word in the text: 62; of the drawn, with a phrase in the abstract: 4
+no answer for cat:quant-ph AND submittedDate:[202512010000 TO 202512312359]
+--- 20:40 PT: relist 2026 (no paper fetched), then fetch 2025 at half the pace
+December 2026: the interface reports 2404 papers; listed 2404; with a first-look phrase in the abstract (by this script's pattern): 22
+  drawn again 120; 62 papers have passages kept from the first run; places that do not match the first draw: 0
+wrote the December 2026 half of the sample list (source kind per paper not kept; totals as the first run printed them)
+December 2025: the interface reports 1606 papers; listed 1606; with a first-look phrase in the abstract (by this script's pattern): 4
+  drawn 120; source kinds {"pdf": 5, "tex": 115}; text read for 120; papers with at least one tool word in the text: 11; of the drawn, with a phrase in the abstract: 0
+wrote the December 2025 half of the sample list; its passages are in the scratch file, to be read once
+--- score, after one reading of the kept passages
+December 2026, 120 papers drawn, text read for 119: D declares help from an AI tool 58 (48.3 percent) | M method or subject 1 | N says none was used 0 | O other mention 3 | no tool word 58
+   of the 58 D papers: wording or language only 8; research content named 38; code named 34; with a first-look phrase in the abstract 3
+   of the 120 drawn, with a first-look phrase in the abstract: 4
+December 2025, 120 papers drawn, text read for 120: D declares help from an AI tool 8 (6.7 percent) | M method or subject 1 | N says none was used 0 | O other mention 2 | no tool word 109
+   of the 8 D papers: wording or language only 5; research content named 2; code named 1; with a first-look phrase in the abstract 0
+   of the 120 drawn, with a first-look phrase in the abstract: 0
+H1 at least 12 of 120 in December 2026 are D: MET (58)
+H2 more D in December 2026 than in December 2025: MET (58 against 8)
+H3 more than half of the December 2026 D papers name wording only: NOT MET (8 of 58)
+H4 at most 1 in 5 of all D papers has a phrase in its abstract: MET (3 of 66)
+SINK (fewer than 3 D among the 120 of December 2026): does not sink

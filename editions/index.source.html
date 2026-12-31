@@ -239,11 +239,11 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
 
 <h3 class="tq">Idea 77 · AI in quantum physics</h3>
 
-<p class="ask">By December 2026, do at least two in a hundred quantum physics abstracts on arXiv mention a language model or an AI agent?</p>
+<p class="ask">Do quantum physics papers say inside what their abstracts leave out: that an AI tool helped make them?</p>
 
-<details class="deeper reveal"><summary>See what happened</summary><div class="body"><b>No.</b> <b>1.01%</b> of 2,276 quant-ph abstracts in December 2026 mention one, four times the share a year earlier. Words in abstracts only; full-text trackers appear to find far more. <span class="mono">●○○○ 1 of 4 predictions written first were met</span> <em>First look, run once by the AI drafter. Nobody has checked it.</em></div></details>
+<details class="deeper reveal"><summary>See what happened</summary><div class="body"><b>Yes.</b> <b>58 of 120</b> papers drawn from December 2026 state in their text that an AI tool helped make them; a year earlier it was 8 of 120. In the abstracts of the same month, 23 of 2,276 mention a language model or an AI agent. One AI reader, a small draw (about 40 to 57 percent), and a tracker that reads every paper already exists. Four of eight predictions met. <span class="mono">●●●●○○○○ 4 of 8 predictions written first were met</span> <em>First look, run once by the AI drafter. Nobody has checked it.</em></div></details>
 
-<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">In a first look run once by the AI drafter on arXiv's public counts <button class="cite" data-c="arxivcounts2026">arXiv counts ’26</button>, 23 of 2,276 quant-ph abstracts in December 2026 (1.01 percent) mention a language model or an AI agent, against 4 of 1,606 (0.25 percent) a year earlier. One of four predictions written first was met; the drafter expected at least 2 percent and at least 600 such abstracts in 2026, and found 193. Not predicted: the category's volume rose from 16,002 papers in 2025 to 22,202 in 2026. A tracker that searches full texts for acknowledgements gives a figure of about 80 percent for physics papers, in an excerpt cut off mid-sentence <button class="cite" data-c="epochx2026">AI use tracker ’26</button>; the abstract count sits far below anything of that order.</div></details>
+<details class="deeper case"><summary>The idea behind it, with sources</summary><div class="body">In a first look run once by the AI drafter on arXiv's public counts <button class="cite" data-c="arxivcounts2026">arXiv counts ’26</button>, 23 of 2,276 quant-ph abstracts in December 2026 (1.01 percent) mention a language model or an AI agent, against 4 of 1,606 (0.25 percent) a year earlier; one of four predictions written first was met. In a second look on 30 December 2026 <button class="cite" data-c="fulltext2026">paper text draw ’26</button>, the drafter drew 120 papers at random from each of the two Decembers, fetched their source text and read every kept passage that names an AI tool: 58 of 120 in December 2026 (48 percent) state that such a tool helped make the paper, against 8 of 120 (7 percent) in December 2025; three of four predictions were met, one of them a guess of at least 12 that fell far short of the 58 found. Of the 58, 38 name research content, 34 name code, 8 name wording alone, and 3 have one of the first look's phrases in the abstract. A research group's tracker reads the full text of every arXiv paper for such statements <button class="cite" data-c="epochx2026">AI use tracker ’26</button>; its page gives no figure for quantum physics in text, so the two were not compared.</div></details>
 
 <p class="meta"><span class="mono">13 of 20 · below the bar · one unchecked first look · claims I77-C, I77-N, I77-E · chapter idea-077.html</span></p>
 
@@ -1907,10 +1907,15 @@ THE LIST · EVERY IDEA SO FAR, EACH A CONJECTURE
   "what": "Monthly counts of papers in the category quant-ph by date of first submission, and of those whose abstract contains language model, LLM, AI agent, AI-assisted or AI scientist. The drafter's script asked for 48 counts. Read by a script; no person read any abstract.",
   "src": "export.arxiv.org/api/query, counts only; script and printed output in ideas/first-looks"
  },
+ "fulltext2026": {
+  "who": "arXiv's export site, source text of 240 papers, fetched 30 December 2026",
+  "what": "The drafter's second look: 120 quant-ph papers drawn at random from each of December 2025 and December 2026, their TeX source or PDF text searched for tool words, at most five passages per paper kept and read once by the AI drafter by labels written first. The passages are not published because acknowledgements name people; the list of papers and the labels are. The interface's rate limit stopped the first run after the 2026 half; the 2025 half was fetched later at half the pace.",
+  "src": "export.arxiv.org/src; script, printed output, sample list and labels in ideas/first-looks"
+ },
  "epochx2026": {
-  "who": "A research organisation's tracker of AI use in research (updated 30 October 2026)",
-  "what": "A tracker that searches the full text of every arXiv preprint since January 2023 for acknowledgements of language-model use and sorts them by purpose. The excerpt seen gives an estimate of about 80 percent for physics papers, with the sentence cut off. Seen only as a search-engine excerpt.",
-  "src": "epoch.ai/data/ai-research-use"
+  "who": "Epoch AI, AI use in research explorer and its documentation (page dated 8 December 2026)",
+  "what": "A tracker that searches the full text of arXiv preprints since January 2023 for AI keywords and has a language model decide whether the authors acknowledge using one; by its documentation a reviewer agreed with 226 of 238 decisions, and using a language model as a research method counts while only studying one does not. Its pages give the shares in charts and a data file, not in text, so no figure for quantum physics was read. It matters here because it is the same measurement at full scale.",
+  "src": "epoch.ai/data/ai-research-use and epoch.ai/data/ai-research-use-documentation"
  },
  "arxivauthors2026": {
   "who": "arXiv's public query interface, queried 28 December 2026",
