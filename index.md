@@ -464,11 +464,11 @@ When a paper is revised, do fewer than 5 in 100 authors say they fixed an error?
 
 **See what happened**
 
-**Yes.** **24 of 1,674** revised papers carry an author's note admitting an error in an earlier version: about 1 in 70. Twenty-one are in quant-ph (2.5 in 100) and 3 in cs.LG (0.4 in 100); 15 say where the error was. A wording rule marked 28 and the AI drafter read each one. Others have mined such notes before; the rate and the field gap are what is offered here. Four of seven predictions met. `●●●●○○○ 4 of 7 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+**Yes.** **45 of 2,412** revised papers carry an author's note admitting an error in an earlier version: about 1 in 54. Per 100 revised papers: 2.8 in combinatorics, 2.5 in quantum physics, 0.4 in machine learning; 24 of the 45 say where the error was. A wording rule marked 52 comments and the AI drafter read each one. Others have mined such notes before; the rate and the field gap are what is offered here. Six of ten predictions met. `●●●●●●○○○○ 6 of 10 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
 
 **The idea behind it, with sources**
 
-In a first look run once by the AI drafter on the first 1,500 papers each of quant-ph and cs.LG from 1 October 2024 [arXiv revision comments ’24], 1,674 had been revised. A wording rule marked 28 comment fields as admitting an error; the drafter then read all 28 and judged 24 to be real admissions about the paper's own earlier version: about 1 revised paper in 70. Twenty-one are in quant-ph and 3 in cs.LG, and 15 say where the error was. Four of seven predictions were met. Others have already mined such notes for mathematics [Barkallah et al. ’26] and for withdrawn papers [Zhang & Abernethy ’25]. Nothing was checked by a person.
+In three looks run once each by the AI drafter on the first 1,500 papers each of quant-ph, cs.LG and math.CO from 1 October 2024 [arXiv revision comments ’24], 2,412 had been revised. A wording rule marked 52 comment fields as admitting an error; the drafter read all 52 and judged 45 to be real admissions about the paper's own earlier version: about 1 revised paper in 54. Per 100 revised papers that is 2.8 in combinatorics, 2.5 in quantum physics and 0.4 in machine learning; 24 of the 45 say where the error was. Six of ten predictions were met. Others have already mined such notes for mathematics [Barkallah et al. ’26] and for withdrawn papers [Zhang & Abernethy ’25]. Nothing was checked by a person.
 
 `15 of 20 · below the bar · one unchecked first look · claims I87-C, I87-N, I87-E · chapter idea-087.html`
 
@@ -1139,7 +1139,7 @@ The cards below show all 87 ideas ranked by the AI drafter’s total score. Unde
 | Idea 80 · The swelling paper | The median quantum physics paper grew from 11 pages to 18 in seven years, and a quarter now run to thirty or more. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | arxivpages2026, llmlength2025 |
 | Idea 83 · Code in the abstract | The share of machine-learning abstracts that name a code host climbed from 2 to 14 percent in six years, then fell to under 10. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | arxivcode2026 |
 | Idea 84 · It shrank, and it survived | About one revised quantum paper in four changes its title; read blind, 39 of those titles shrank and 30 grew, a lean and not a law. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | arxivtitles2026 |
-| Idea 87 · What authors say they fixed | About 1 revised paper in 70 carries its author's own label of an error: 21 in quantum physics, 3 in machine learning. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | arxivfix2026, pseudoformal2026, withdrawncheck2025 |
+| Idea 87 · What authors say they fixed | About 1 revised paper in 54 carries its author's own label of an error: 2.8 in 100 in mathematics, 2.5 in quantum physics, 0.4 in machine learning. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | arxivfix2026, pseudoformal2026, withdrawncheck2025 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 | Idea 37 · The tide test | One fault fell into step with the tides before it broke. Check every other fault we have the data for. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | beauce2023, qtmpage, glasgow2025 |
 | Idea 75 · Was 2026 on the line? A straight line from 2023 against this year’s quantum error-correction record | A straight line drawn at the end of 2023 said 51 qubits for 2026’s largest error-correction experiment. The list says 97. Inside a factor of two, just. Conjecture with one unchecked first look, scored 14 of 20. | OPEN-UNVERIFIED | — | aqce2026, aqcepaper2025 |
@@ -1513,18 +1513,21 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 86: the six samples make 10,746 papers
 - [PASS] Idea 86: the marked papers make 7
 - [PASS] Idea 87 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
-- [PASS] Idea 87: 847 and 827 revised papers make 1,674
-- [PASS] Idea 87: 28 of 1,674 is 1.67 percent
-- [PASS] Idea 87: 24 of 1,674 is 1.43 percent, about 1 in 70
-- [PASS] Idea 87: 1,674 over 24 is about 70
+- [PASS] Idea 87: 847 and 827 and 738 revised papers make 2,412
+- [PASS] Idea 87: 28 and 24 marked comments make 52
+- [PASS] Idea 87: 21 and 3 and 21 admissions make 45
+- [PASS] Idea 87: 2,412 over 45 is about 54
 - [PASS] Idea 87: 21 of 847 is 2.5 in 100
 - [PASS] Idea 87: 3 of 827 is 0.4 in 100
+- [PASS] Idea 87: 21 of 738 is 2.8 in 100
+- [PASS] Idea 87: 24 of 738 is 3.3 in 100
+- [PASS] Idea 87: 28 of 1,674 is 1.67 percent
 - [PASS] Idea 87: 561 of 1,674 is 33.5 percent
-- [PASS] Idea 87: 24 and 3 and 1 make 28
+- [PASS] Idea 87: 15 and 9 that say where make 24
 - [PASS] Idea 87: 57 and 7 typo notes make 64
-- [PASS] Idea 87: 24 in 1,674 is about 1,400 in 100,000
+- [PASS] Idea 87: 45 in 2,412 is about 1,900 in 100,000
 
-**TOTAL: 369 checks · 369 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 372 checks · 372 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 ## References
 
@@ -1650,7 +1653,7 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 
 - **arXiv twin notices ’16–’24** — arXiv’s public query interface, queried 30 December 2026. Every paper listed in quant-ph and in cs.LG submitted in October of 2016, 2020 and 2024 (10,746 in all): the abstract and comment field of the latest version, searched by a script for five families of fixed wording. No person read any paper; the seven marked papers are listed by number only. *export.arxiv.org/api/query; script, printed output and the list of marked papers in ideas/first-looks (idea 86)*
 
-- **arXiv revision comments ’24** — arXiv’s public query interface, queried 30 December 2026. The first 1,500 papers listed in quant-ph and the first 1,500 in cs.LG submitted from 1 October 2024, in order of submission: for each, the version number and the comment field of the latest version. A script sorted the comments of the 1,674 revised papers by fixed wording; the AI drafter then read the 28 it marked as admitting an error. No person read any of them. *export.arxiv.org/api/query; scripts, printed output, the list of marked papers and the labels in ideas/first-looks (idea 87)*
+- **arXiv revision comments ’24** — arXiv’s public query interface, queried 30 December 2026. The first 1,500 papers listed in each of quant-ph, cs.LG and math.CO submitted from 1 October 2024, in order of submission: for each, the version number and the comment field of the latest version. A script sorted the comments of the 2,412 revised papers by fixed wording; the AI drafter then read the 52 it marked as admitting an error. No person read any of them. *export.arxiv.org/api/query; scripts, printed output, the list of marked papers and the labels in ideas/first-looks (idea 87)*
 
 - **Barkallah et al. ’26** — S. Barkallah, L. Bailey, K. Wen, M. Abouzaid and T. Ma, preprint (2026). Proposes a format that splits a written proof into self-contained modules which a language model checks one by one, and releases a test set built from arXiv mathematics papers whose authors later corrected errors, found through update comments that mention fixing a flawed lemma, theorem or proposition. It matters here because it is the same way of finding labelled errors, already in use for mathematics. *arXiv:2605.20531*
 

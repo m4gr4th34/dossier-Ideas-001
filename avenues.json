@@ -898,7 +898,7 @@
   },
   {
    "name": "Idea 87 · What authors say they fixed",
-   "thesis": "About 1 revised paper in 70 carries its author's own label of an error: 21 in quantum physics, 3 in machine learning. Conjecture with one unchecked first look, scored 15 of 20.",
+   "thesis": "About 1 revised paper in 54 carries its author's own label of an error: 2.8 in 100 in mathematics, 2.5 in quantum physics, 0.4 in machine learning. Conjecture with one unchecked first look, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -3152,28 +3152,28 @@
     "hi": 15
    },
    {
-    "label": "Idea 87: 847 and 827 revised papers make 1,674",
-    "expr": "847 + 827",
-    "lo": 1674,
-    "hi": 1674
+    "label": "Idea 87: 847 and 827 and 738 revised papers make 2,412",
+    "expr": "847 + 827 + 738",
+    "lo": 2412,
+    "hi": 2412
    },
    {
-    "label": "Idea 87: 28 of 1,674 is 1.67 percent",
-    "expr": "28 / 1674 * 100",
-    "lo": 1.67,
-    "hi": 1.68
+    "label": "Idea 87: 28 and 24 marked comments make 52",
+    "expr": "28 + 24",
+    "lo": 52,
+    "hi": 52
    },
    {
-    "label": "Idea 87: 24 of 1,674 is 1.43 percent, about 1 in 70",
-    "expr": "24 / 1674 * 100",
-    "lo": 1.43,
-    "hi": 1.44
+    "label": "Idea 87: 21 and 3 and 21 admissions make 45",
+    "expr": "21 + 3 + 21",
+    "lo": 45,
+    "hi": 45
    },
    {
-    "label": "Idea 87: 1,674 over 24 is about 70",
-    "expr": "1674 / 24",
-    "lo": 69.7,
-    "hi": 69.8
+    "label": "Idea 87: 2,412 over 45 is about 54",
+    "expr": "2412 / 45",
+    "lo": 53.6,
+    "hi": 53.7
    },
    {
     "label": "Idea 87: 21 of 847 is 2.5 in 100",
@@ -3188,16 +3188,34 @@
     "hi": 0.37
    },
    {
+    "label": "Idea 87: 21 of 738 is 2.8 in 100",
+    "expr": "21 / 738 * 100",
+    "lo": 2.84,
+    "hi": 2.85
+   },
+   {
+    "label": "Idea 87: 24 of 738 is 3.3 in 100",
+    "expr": "24 / 738 * 100",
+    "lo": 3.25,
+    "hi": 3.26
+   },
+   {
+    "label": "Idea 87: 28 of 1,674 is 1.67 percent",
+    "expr": "28 / 1674 * 100",
+    "lo": 1.67,
+    "hi": 1.68
+   },
+   {
     "label": "Idea 87: 561 of 1,674 is 33.5 percent",
     "expr": "561 / 1674 * 100",
     "lo": 33.5,
     "hi": 33.6
    },
    {
-    "label": "Idea 87: 24 and 3 and 1 make 28",
-    "expr": "24 + 3 + 1",
-    "lo": 28,
-    "hi": 28
+    "label": "Idea 87: 15 and 9 that say where make 24",
+    "expr": "15 + 9",
+    "lo": 24,
+    "hi": 24
    },
    {
     "label": "Idea 87: 57 and 7 typo notes make 64",
@@ -3206,10 +3224,10 @@
     "hi": 64
    },
    {
-    "label": "Idea 87: 24 in 1,674 is about 1,400 in 100,000",
-    "expr": "24 / 1674 * 100000",
-    "lo": 1433,
-    "hi": 1434
+    "label": "Idea 87: 45 in 2,412 is about 1,900 in 100,000",
+    "expr": "45 / 2412 * 100000",
+    "lo": 1865,
+    "hi": 1866
    }
   ]
  }

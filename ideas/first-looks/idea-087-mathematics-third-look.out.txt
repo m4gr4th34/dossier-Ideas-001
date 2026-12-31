@@ -1,0 +1,7 @@
+math.CO first 1500 papers from 1 October 2024: revised 738; error wording in 24 (3.3 in 100 revised)
+comments read: 24 | A, admits an error in its own earlier version: 21 | T: 3 | O: 0 | of the A, 9 say where
+admissions per 100 revised papers: math.CO 2.8 (quant-ph 2.5, cs.LG 0.4 from the first two looks)
+M1 rule marks at least 2.8 in 100 revised: MET
+M2 at least 8 in 10 marked are A: MET
+M3 at least half of the A say where: NOT MET
+SINK (fewer than 5 marked): does not sink

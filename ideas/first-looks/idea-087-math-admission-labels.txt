@@ -1,0 +1,27 @@
+# Idea 87, third look: the drafter's labels for the 24 marked math.CO comments, in the order of
+# idea-087-math-error-comment-papers.json. Columns as in idea-087-admission-labels.txt. The comments themselves are not
+# published here because some name people; each can be read on the paper's arXiv page.
+1 A where
+2 A where
+3 A
+4 A
+5 A
+6 A where
+7 A
+8 A where
+9 A
+10 T
+11 A
+12 A
+13 T
+14 A
+15 T
+16 A where
+17 A where
+18 A where
+19 A
+20 A where
+21 A
+22 A where
+23 A
+24 A

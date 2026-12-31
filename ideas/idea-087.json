@@ -9,75 +9,78 @@
   "data": 5,
   "solo": 5
  },
- "thesis": "The bet, tested once: fewer than 5 in 100 revised papers are expected to carry an author's own note admitting an error, and yet enough of them to seed a set of real, author-labelled errors for an AI referee. We conjecture that physicists leave such notes far more often than machine-learning authors.",
- "summary": "In a first look run once by the AI drafter on the first 1,500 papers each of quant-ph and cs.LG from 1 October 2024 [[arxivfix2026]], 1,674 had been revised. A wording rule marked 28 comment fields as admitting an error; the drafter then read all 28 and judged 24 to be real admissions about the paper's own earlier version: about 1 revised paper in 70. Twenty-one are in quant-ph and 3 in cs.LG, and 15 say where the error was. Four of seven predictions were met. Others have already mined such notes for mathematics [[pseudoformal2026]] and for withdrawn papers [[withdrawncheck2025]]. Nothing was checked by a person.",
+ "thesis": "The bet, tested once: fewer than 5 in 100 revised papers are expected to carry an author's own note admitting an error, and yet enough of them to seed a set of real, author-labelled errors for an AI referee. We conjecture that mathematicians and physicists leave such notes several times more often than machine-learning authors.",
+ "summary": "In three looks run once each by the AI drafter on the first 1,500 papers each of quant-ph, cs.LG and math.CO from 1 October 2024 [[arxivfix2026]], 2,412 had been revised. A wording rule marked 52 comment fields as admitting an error; the drafter read all 52 and judged 45 to be real admissions about the paper's own earlier version: about 1 revised paper in 54. Per 100 revised papers that is 2.8 in combinatorics, 2.5 in quantum physics and 0.4 in machine learning; 24 of the 45 say where the error was. Six of ten predictions were met. Others have already mined such notes for mathematics [[pseudoformal2026]] and for withdrawn papers [[withdrawncheck2025]]. Nothing was checked by a person.",
  "pitch": [
   "An AI that referees papers needs real errors with labels. Invented errors are easy to make and easy to spot.",
   "arXiv keeps every version of a paper and a comment field the author fills in. When a comment says an error in a lemma was corrected, the earlier version holds the error, the later one the fix, and the author wrote the label [[arxivfix2026]].",
   "The count: the first 1,500 papers each in quantum physics and machine learning from 1 October 2024. 1,674 were revised. In 501 of those the comment field is empty, and in 561 it gives a publication status or says something changed.",
   "A wording rule marked 28 comments as admitting an error. Read one by one, 24 are real admissions about the paper's own earlier version, 3 use the word for something else and 1 is unclear. Fifteen of the 24 say where the error was: a lemma, a proof, a section, a figure.",
   "Twenty-one of the 24 are quantum-physics papers and 3 are machine-learning papers, from almost the same number of revised papers: 2.5 in 100 against 0.4 in 100.",
+  "A third look added combinatorics, a field with no error vocabulary of its own: 738 revised papers, 24 marked, 21 real admissions, or 2.8 in 100. Mathematics and physics sit together; machine learning sits apart.",
   "This way of finding errors is not new. A 2026 preprint built a test set of mathematics papers the same way [[pseudoformal2026]], and a 2025 preprint tested AI reviewers on papers withdrawn from arXiv [[withdrawncheck2025]]. What this count adds is the rate, and the gap between two fields."
  ],
- "pitch_punch": "About 1 revised paper in 70 carries its author's own label of an error: 21 in quantum physics, 3 in machine learning.",
+ "pitch_punch": "About 1 revised paper in 54 carries its author's own label of an error: 2.8 in 100 in mathematics, 2.5 in quantum physics, 0.4 in machine learning.",
  "why_now": [
   "The comment fields are free; the count took about a minute [[arxivfix2026]].",
   "First run, by the AI drafter, four predictions written first, each with a probability. Not met (given 60 percent): at least 40 in 100 revised papers give a status or a change; it was 33.5. Met (65 percent): fewer than 5 in 100 admit an error; the rule marked 1.67. Met (55 percent): at least 10 such comments; there were 28. Not met (55 percent): typo notes at least three times the error notes; 64 against 28.",
   "Second look, three predictions written before any comment was read. Met (55 percent): at least 15 of the 28 are real admissions; 24 are. Not met (60 percent): at least 5 of the quant-ph comments use the word as a topic; 2 do. Met (50 percent): at least 5 say where the error was; 15 do.",
-  "At 24 in 1,674, every 100,000 revised papers is expected to hold about 1,400 author-labelled errors."
+  "Third look, three predictions written before the run. Met (60 percent): the rule marks at least 2.8 in 100 revised combinatorics papers; it marked 3.3. Met (55 percent): at least 8 in 10 marked comments are real admissions; 21 of 24. Not met (50 percent): at least half say where the error was; 9 of 21.",
+  "At 45 in 2,412, every 100,000 revised papers is expected to hold about 1,900 author-labelled errors."
  ],
  "why_punch": "The labels cost nothing and were written by the people who made the errors; an AI referee tested on them is expected to face the errors real papers have.",
  "experiment": [
-  "Day 0, done once by the AI drafter and unchecked: the count and the reading above.",
+  "Day 0, done once by the AI drafter and unchecked: the three counts and the two readings above.",
   "Days 1 to 3: the same rule over one year of quant-ph and of mathematics, with the comment of every version and not only the latest, to reach several hundred admissions.",
   "Days 4 to 8: for 50 admissions that say where the error was, fetch both versions and confirm by reading that the named place changed.",
   "Days 9 to 14: give an AI reviewer the earlier versions without the notes and count how many of the named errors it finds, against a matched set of papers with no admission."
  ],
- "exp_punch": "Next: one year of two fields, every version's comment, to turn 24 admissions into several hundred.",
+ "exp_punch": "Next: one year of two fields, every version's comment, to turn 45 admissions into several hundred.",
  "breakthrough": [
   "A dated, re-runnable rate of author-admitted errors by field.",
   "A way to ask why one field says so and another does not: fewer errors found, or fewer admitted?"
  ],
  "risks": [
-  "Twenty-four admissions; the gap between fields rests on 21 against 3.",
+  "Forty-five admissions; the gap between machine learning and the other two fields rests on 3 against 21 and 21.",
   "Silence is not no error: most revisions leave no note, and machine-learning authors may fix errors without saying so.",
-  "One reader sorted the 28 comments, the AI that proposed the idea, and it could see which field each came from.",
+  "One reader sorted the 52 comments, the AI that proposed the idea, and it could see which field each came from.",
+  "One subfield, combinatorics, stands for mathematics.",
   "Only the latest version's comment was read; a note written at version 2 and removed later is missed.",
   "Several admissions say the paper is withdrawn or that a fix is still to come, so the fixed version does not exist yet.",
   "The idea of mining these notes is published; only the rate and the field gap are offered as new, and no thorough search was made."
  ],
- "open": "that about 1 revised paper in 70 carries its author's label of an error, and that physicists leave such labels several times more often than machine-learning authors, is a conjecture resting on 24 comments read by one reader.",
+ "open": "that about 1 revised paper in 54 carries its author's label of an error, and that mathematicians and physicists leave such labels several times more often than machine-learning authors, is a conjecture resting on 45 comments read by one reader.",
  "risk_punch": "The cheapest way this dies: every version's comment over a full year shows the two fields admit errors at the same rate.",
  "rejected": [
   "Two candidates were sketched for this slot and both were tested. Neither reaches the sprint’s bar, and both are published as tested first looks, by the author’s direction of 26 December 2026 to keep a daily engine running after the sprint.",
   "Counting the word error in abstracts of revised papers. Dropped before any count: in quantum physics the word is a topic, and an abstract describes the paper, not its history."
  ],
- "score_note": "Upside 3: free, real, author-labelled errors for testing AI referees, and a field gap worth explaining. Novelty 2: mining such notes is published for mathematics and for withdrawn papers; the rate and the gap are, to our knowledge, not. Data speed 5: tested in a minute. Solo fit 5: one script and one reading. Total 15, below the sprint's bar.",
+ "score_note": "Upside 3: free, real, author-labelled errors for testing AI referees, and a field gap worth explaining. Novelty 2: mining such notes is published for mathematics and for withdrawn papers; the rate and the gap are, to our knowledge, not. Data speed 5: tested in minutes. Solo fit 5: three scripts and two readings. Total 15, below the sprint's bar.",
  "cost": "Nothing but time. The comment fields are free. Not priced.",
  "numeric": [
   {
-   "label": "Idea 87: 847 and 827 revised papers make 1,674",
-   "expr": "847 + 827",
-   "lo": 1674,
-   "hi": 1674
+   "label": "Idea 87: 847 and 827 and 738 revised papers make 2,412",
+   "expr": "847 + 827 + 738",
+   "lo": 2412,
+   "hi": 2412
   },
   {
-   "label": "Idea 87: 28 of 1,674 is 1.67 percent",
-   "expr": "28 / 1674 * 100",
-   "lo": 1.67,
-   "hi": 1.68
+   "label": "Idea 87: 28 and 24 marked comments make 52",
+   "expr": "28 + 24",
+   "lo": 52,
+   "hi": 52
   },
   {
-   "label": "Idea 87: 24 of 1,674 is 1.43 percent, about 1 in 70",
-   "expr": "24 / 1674 * 100",
-   "lo": 1.43,
-   "hi": 1.44
+   "label": "Idea 87: 21 and 3 and 21 admissions make 45",
+   "expr": "21 + 3 + 21",
+   "lo": 45,
+   "hi": 45
   },
   {
-   "label": "Idea 87: 1,674 over 24 is about 70",
-   "expr": "1674 / 24",
-   "lo": 69.7,
-   "hi": 69.8
+   "label": "Idea 87: 2,412 over 45 is about 54",
+   "expr": "2412 / 45",
+   "lo": 53.6,
+   "hi": 53.7
   },
   {
    "label": "Idea 87: 21 of 847 is 2.5 in 100",
@@ -92,16 +95,34 @@
    "hi": 0.37
   },
   {
+   "label": "Idea 87: 21 of 738 is 2.8 in 100",
+   "expr": "21 / 738 * 100",
+   "lo": 2.84,
+   "hi": 2.85
+  },
+  {
+   "label": "Idea 87: 24 of 738 is 3.3 in 100",
+   "expr": "24 / 738 * 100",
+   "lo": 3.25,
+   "hi": 3.26
+  },
+  {
+   "label": "Idea 87: 28 of 1,674 is 1.67 percent",
+   "expr": "28 / 1674 * 100",
+   "lo": 1.67,
+   "hi": 1.68
+  },
+  {
    "label": "Idea 87: 561 of 1,674 is 33.5 percent",
    "expr": "561 / 1674 * 100",
    "lo": 33.5,
    "hi": 33.6
   },
   {
-   "label": "Idea 87: 24 and 3 and 1 make 28",
-   "expr": "24 + 3 + 1",
-   "lo": 28,
-   "hi": 28
+   "label": "Idea 87: 15 and 9 that say where make 24",
+   "expr": "15 + 9",
+   "lo": 24,
+   "hi": 24
   },
   {
    "label": "Idea 87: 57 and 7 typo notes make 64",
@@ -110,10 +131,10 @@
    "hi": 64
   },
   {
-   "label": "Idea 87: 24 in 1,674 is about 1,400 in 100,000",
-   "expr": "24 / 1674 * 100000",
-   "lo": 1433,
-   "hi": 1434
+   "label": "Idea 87: 45 in 2,412 is about 1,900 in 100,000",
+   "expr": "45 / 2412 * 100000",
+   "lo": 1865,
+   "hi": 1866
   }
  ],
  "card_cites": [
@@ -121,22 +142,22 @@
   "pseudoformal2026",
   "withdrawncheck2025"
  ],
- "tried": "Two looks were run by the AI drafter on 30 December 2026 on the first 1,500 papers each of quant-ph and cs.LG from 1 October 2024, each with predictions written down first. Of 1,674 revised papers, a wording rule marked 28 comment fields as admitting an error (two of four predictions met). The drafter then read all 28: 24 are admissions about the paper's own earlier version, 21 in quant-ph and 3 in cs.LG, and 15 say where the error was (two of three predictions met). One reader, the AI itself, who could see each comment's field; only the latest version's comment was read; nothing was checked by a person.",
+ "tried": "Three looks were run by the AI drafter on 30 December 2026 on the first 1,500 papers each of quant-ph, cs.LG and math.CO from 1 October 2024, each with predictions written down first. Of 2,412 revised papers, a wording rule marked 52 comment fields as admitting an error; the drafter read all 52: 45 are admissions about the paper's own earlier version (math.CO 21, quant-ph 21, cs.LG 3), and 24 say where the error was. Six of ten predictions were met. One reader, the AI itself, who could see each comment's field; only the latest version's comment was read; nothing was checked by a person.",
  "card": {
   "order": 33,
   "topic": "Author-labelled errors",
   "ask": "When a paper is revised, do fewer than 5 in 100 authors say they fixed an error?",
   "answer": "Yes",
-  "big": "24 of 1,674",
-  "says": "revised papers carry an author's note admitting an error in an earlier version: about 1 in 70. Twenty-one are in quant-ph (2.5 in 100) and 3 in cs.LG (0.4 in 100); 15 say where the error was. A wording rule marked 28 and the AI drafter read each one. Others have mined such notes before; the rate and the field gap are what is offered here. Four of seven predictions met.",
-  "met": 4,
-  "of": 7
+  "big": "45 of 2,412",
+  "says": "revised papers carry an author's note admitting an error in an earlier version: about 1 in 54. Per 100 revised papers: 2.8 in combinatorics, 2.5 in quantum physics, 0.4 in machine learning; 24 of the 45 say where the error was. A wording rule marked 52 comments and the AI drafter read each one. Others have mined such notes before; the rate and the field gap are what is offered here. Six of ten predictions met.",
+  "met": 6,
+  "of": 10
  },
  "cites": {
   "arxivfix2026": {
    "chip": "arXiv revision comments ’24",
    "who": "arXiv’s public query interface, queried 30 December 2026",
-   "what": "The first 1,500 papers listed in quant-ph and the first 1,500 in cs.LG submitted from 1 October 2024, in order of submission: for each, the version number and the comment field of the latest version. A script sorted the comments of the 1,674 revised papers by fixed wording; the AI drafter then read the 28 it marked as admitting an error. No person read any of them.",
+   "what": "The first 1,500 papers listed in each of quant-ph, cs.LG and math.CO submitted from 1 October 2024, in order of submission: for each, the version number and the comment field of the latest version. A script sorted the comments of the 2,412 revised papers by fixed wording; the AI drafter then read the 52 it marked as admitting an error. No person read any of them.",
    "src": "export.arxiv.org/api/query; scripts, printed output, the list of marked papers and the labels in ideas/first-looks (idea 87)",
    "kind": "repo",
    "read": "page"
@@ -161,14 +182,14 @@
  "ledger": [
   [
    "I87-C",
-   "Idea 87 conjecture: about 1 revised paper in 70 is expected to carry its author's note admitting an error in an earlier version, and we conjecture that quantum-physics authors leave such notes several times more often than machine-learning authors",
+   "Idea 87 conjecture: about 1 revised paper in 54 is expected to carry its author's note admitting an error in an earlier version, and we conjecture that mathematicians and quantum physicists leave such notes several times more often than machine-learning authors",
    "EST",
-   "one count (I87-D1) and one reading by one reader, the AI drafter (I87-D2); 24 admissions; proposal drafted by AI",
+   "three counts (I87-D1, I87-D3) and two readings by one reader, the AI drafter (I87-D2, I87-D3); 45 admissions; proposal drafted by AI",
    "OPEN-UNVERIFIED"
   ],
   [
    "I87-N",
-   "The rate of author-admitted errors in revision comments, and its gap between quant-ph and cs.LG, is, to our knowledge, not published; mining such comments for labelled errors is published (I87-S2, I87-S3)",
+   "The rate of author-admitted errors in revision comments, and its gap between mathematics, quantum physics and machine learning, is, to our knowledge, not published; mining such comments for labelled errors is published (I87-S2, I87-S3)",
    "NOVEL",
    "one search made; two related works found; no thorough search",
    "TO-OUR-KNOWLEDGE"
@@ -195,15 +216,22 @@
    "OPEN-UNVERIFIED"
   ],
   [
+   "I87-D3",
+   "Third look, three predictions written before the run, each with a probability: the first 1,500 math.CO papers from 1 October 2024, the same wording rule: revised 738; error wording in 24 (3.3 in 100 revised); read once by the AI drafter: admits an error in the paper's own earlier version 21 (2.8 in 100 revised), the word used for something else 3; 9 of the 21 say where the error was; the rule marks at least 2.8 in 100 met (given 60 percent); at least 8 in 10 marked are admissions met (55 percent); at least half say where not met (50 percent); sink test not triggered",
+   "EST",
+   "ideas/first-looks/idea-087-mathematics-third-look.py, its labels and .out.txt; one reader, the AI drafter; one subfield stands for mathematics; the comments themselves are not published; unchecked",
+   "OPEN-UNVERIFIED"
+  ],
+  [
    "I87-X1",
-   "Assumptions: the first 1,500 papers of the window stand for the field; the latest version's comment stands for the revision history; an admission in a comment means the earlier version held the error",
+   "Assumptions: the first 1,500 papers of the window stand for the field; combinatorics stands for mathematics; the latest version's comment stands for the revision history; an admission in a comment means the earlier version held the error",
    "EST",
    "none; drafter's assumptions",
    "OPEN-UNVERIFIED"
   ],
   [
    "I87-N1",
-   "Sums only: 847 + 827 is 1,674; 28 / 1,674 is 1.67 percent; 24 / 1,674 is 1.43 percent, about 1 in 70; 21 / 847 is 2.5 in 100; 3 / 827 is 0.4 in 100; 561 / 1,674 is 33.5 percent; 24 + 3 + 1 is 28; 57 + 7 is 64; 24 / 1,674 is about 1,400 in 100,000",
+   "Sums only: 847 + 827 + 738 is 2,412; 28 + 24 is 52; 21 + 3 + 21 is 45; 2,412 / 45 is about 54; 21 / 847 is 2.5 in 100; 3 / 827 is 0.4 in 100; 21 / 738 is 2.8 in 100; 24 / 738 is 3.3 in 100; 28 / 1,674 is 1.67 percent; 561 / 1,674 is 33.5 percent; 15 + 9 is 24; 57 + 7 is 64; 45 / 2,412 is about 1,900 in 100,000",
    "NUM",
    "verify_numbers.py (declared in avenues.json)",
    "VERIFIED"
