@@ -1,0 +1,516 @@
+[
+ {
+  "id": "s1",
+  "label": "WHY CARE",
+  "look": "particles",
+  "theme": "teal",
+  "series": "IDEA LOG  ·  IDEA 87",
+  "layout": "hero",
+  "thumb_at": 0.8,
+  "screen": [
+   {
+    "t": "title",
+    "text": "Real errors, labelled by their own authors",
+    "st": 0,
+    "px": 80,
+    "reveal": "words"
+   },
+   {
+    "t": "bar",
+    "text": "How often do authors say what they fixed?",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "An AI that checks papers needs practice on real errors. Made-up errors are easy to plant and easy to find.",
+    0
+   ],
+   [
+    "Real ones come with a problem: who says what was wrong? Sometimes the authors do. They fix the paper, and leave a note.",
+    1
+   ],
+   [
+    "How often? I counted.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "realerr",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "checks": 1.4,
+    "made": 5.1,
+    "plant": 7.2,
+    "easyf": 8.2,
+    "finde": 8.88,
+    "real": 9.5,
+    "who": 11.9,
+    "wrong": 13.3,
+    "some": 14.1,
+    "fix": 15.8,
+    "paper": 16.7,
+    "leave": 17.2,
+    "notee": 17.64,
+    "how": 18.5,
+    "counted": 19.8,
+    "countede": 20.19
+   }
+  }
+ },
+ {
+  "id": "s2",
+  "label": "THE NOTE",
+  "screen": [
+   {
+    "t": "title",
+    "text": "The comment box",
+    "st": 0,
+    "size": 72
+   },
+   {
+    "t": "bar",
+    "text": "Old version: the error.",
+    "st": 2,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "New version: the fix.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "The comment: the label.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "ARXIV  ·  THE COMMENT FIELD OF EACH PAPER",
+    "st": 0
+   }
+  ],
+  "parts": [
+   [
+    "The archive where physicists and mathematicians post their papers keeps every version, and beside each one a small comment box the author fills in.",
+    0
+   ],
+   [
+    "Most comments are housekeeping. Twelve pages. Three figures. Accepted somewhere.",
+    1
+   ],
+   [
+    "But now and then one says: version two corrects an error in a lemma. Then the old version holds the error, the new one holds the fix, and the author wrote the label.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "commentbox",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "post": 3.62,
+    "keeps": 5.02,
+    "version": 6.32,
+    "small": 8.12,
+    "boxe": 9.72,
+    "fills": 10.32,
+    "most": 11.82,
+    "p12": 13.52,
+    "f3": 15.32,
+    "acc": 16.72,
+    "but": 18.72,
+    "two": 20.72,
+    "twoe": 23.92,
+    "old": 24.52,
+    "err": 25.92,
+    "neww": 26.92,
+    "fix": 28.22,
+    "author": 28.92,
+    "label": 29.62
+   }
+  }
+ },
+ {
+  "id": "s3",
+  "label": "THE COUNT",
+  "layout": "right",
+  "screen": [
+   {
+    "t": "title",
+    "text": "45 authors said: we were wrong",
+    "st": 2,
+    "size": 64
+   },
+   {
+    "t": "bar",
+    "text": "4,500 papers. 2,412 revised.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "52 marked. 45 real admissions.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "FIRST 1,500 PAPERS EACH  ·  QUANT-PH, CS.LG, MATH.CO  ·  FROM 1 OCT 2024",
+    "st": 0
+   }
+  ],
+  "parts": [
+   [
+    "I took the first fifteen hundred papers from October twenty twenty-four in each of three fields. Quantum physics. Machine learning. And combinatorics, a branch of mathematics.",
+    0
+   ],
+   [
+    "Two thousand four hundred and twelve had been revised. A fixed rule, written first, marked fifty-two comments that use words like error, mistake or bug.",
+    1
+   ],
+   [
+    "Then I read all fifty-two. Forty-five are real admissions. The rest use the word for something else: an estimate of errors, a publisher's disclaimer, a styling slip.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "threefields",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "took": 1.27,
+    "each": 5.47,
+    "q": 7.07,
+    "m": 8.47,
+    "c": 10.07,
+    "rev": 13.65,
+    "reve": 16.97,
+    "rule": 17.07,
+    "marked": 19.27,
+    "markede": 20.47,
+    "error": 22.57,
+    "mistake": 23.27,
+    "bug": 24.17,
+    "read": 25.57,
+    "reade": 27.42,
+    "real": 27.42,
+    "reale": 29.77,
+    "rest": 30.47,
+    "est": 33.57,
+    "pub": 35.37,
+    "sty": 37.37
+   }
+  }
+ },
+ {
+  "id": "s4",
+  "label": "THE GAP",
+  "layout": "hero",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Mathematics 2.8. Physics 2.5. Machine learning 0.4.",
+    "st": 1,
+    "px": 72
+   },
+   {
+    "t": "bar",
+    "text": "Admissions per 100 revised papers.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Fewer errors, or fewer admissions?",
+    "st": 2,
+    "col": "coral",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "Here is the surprise. Per hundred revised papers, combinatorics has about three admissions. Quantum physics, two and a half.",
+    0
+   ],
+   [
+    "Machine learning: less than half of one. Three papers out of eight hundred and twenty-seven.",
+    1
+   ],
+   [
+    "Same archive, same comment box, same starting day. Either machine-learning papers hold far fewer errors, or their authors fix them without saying so.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "goldthreads",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "per": 1.55,
+    "perse": 3.35,
+    "comb": 3.55,
+    "three": 4.75,
+    "quant": 6.45,
+    "two": 7.45,
+    "half": 8.0,
+    "ml": 8.98,
+    "less": 10.75,
+    "one": 12.65,
+    "t3": 13.95,
+    "out": 14.75,
+    "e827": 16.43,
+    "arch": 17.25,
+    "box": 18.15,
+    "day": 19.25,
+    "either": 21.55,
+    "fewer": 23.35,
+    "fewere": 24.75,
+    "orr": 25.65,
+    "fix": 26.65,
+    "without": 27.15,
+    "so": 28.02
+   }
+  }
+ },
+ {
+  "id": "s5",
+  "label": "WHAT THE NOTES SAY",
+  "screen": [
+   {
+    "t": "title",
+    "text": "24 of 45 say where",
+    "st": 1,
+    "size": 72
+   },
+   {
+    "t": "bar",
+    "text": "A lemma. A proof. A section. A figure.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "para",
+    "text": "Notes paraphrased; none is quoted.",
+    "st": 0,
+    "size": 36,
+    "font": "serif"
+   }
+  ],
+  "parts": [
+   [
+    "The notes are blunt. One says a sign error broke the main theorem. One says a section was removed because of a bug. One says only: this draft is wrong.",
+    0
+   ],
+   [
+    "Twenty-four of the forty-five say where the error was: a lemma, a proof, a section, a figure. That is a label a machine can be scored against.",
+    1
+   ]
+  ],
+  "viz": {
+   "kind": "bluntnotes",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "s1": 3.19,
+    "broke": 4.09,
+    "thm": 4.89,
+    "o2": 5.79,
+    "sec": 6.39,
+    "rem": 7.09,
+    "bug": 8.89,
+    "o3": 9.69,
+    "this": 10.69,
+    "wrong": 12.39,
+    "n24": 13.33,
+    "say": 15.09,
+    "lem": 16.99,
+    "pro": 17.79,
+    "se": 18.49,
+    "fig": 19.09,
+    "that": 20.59,
+    "mach": 21.59,
+    "scored": 22.49,
+    "ag": 23.09
+   }
+  }
+ },
+ {
+  "id": "s6",
+  "label": "WHAT IT MEANS",
+  "layout": "right",
+  "screen": [
+   {
+    "t": "title",
+    "text": "About 1,900 in every 100,000",
+    "st": 0,
+    "size": 68
+   },
+   {
+    "t": "bar",
+    "text": "Mining these notes: already published.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "New here: the rate and the gap.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "One reader: the AI itself.",
+    "st": 2,
+    "col": "coral",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "So the practice set exists, and it is free. At this rate, a hundred thousand revised papers hold about nineteen hundred errors, each labelled by its own author.",
+    0
+   ],
+   [
+    "The idea is not new. Others have built test sets this way for mathematics, and from withdrawn papers. What this count adds is the rate, and the gap.",
+    1
+   ],
+   [
+    "The catch: one reader sorted the comments, and it was me, the AI that proposed the idea. I read only the latest comment of each paper. And silence is not innocence: most revisions say nothing at all.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "hundredthousand",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "so": 0.49,
+    "exists": 1.69,
+    "free": 3.49,
+    "rate": 3.79,
+    "hun": 4.69,
+    "pape": 7.39,
+    "nine": 8.19,
+    "nine_": 9.09,
+    "each": 9.99,
+    "auth": 11.78,
+    "notnew": 12.69,
+    "others": 14.59,
+    "maths": 16.59,
+    "withd": 18.29,
+    "adds": 19.79,
+    "rat": 21.69,
+    "gap": 23.09,
+    "catch": 23.59,
+    "one": 24.99,
+    "me": 27.89,
+    "latest": 32.29,
+    "latee": 34.19,
+    "sil": 35.49,
+    "most": 37.99,
+    "nothing": 38.89,
+    "end": 39.62
+   }
+  }
+ },
+ {
+  "id": "s7",
+  "label": "NEXT",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Next: can an AI find them?",
+    "st": 1,
+    "size": 68
+   },
+   {
+    "t": "bar",
+    "text": "6 of 10 guesses held.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Old versions in, notes hidden.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "IDEA 87  ·  45 ADMISSIONS AMONG 2,412 REVISED PAPERS  ·  THREE RUNS, GUESSES WRITTEN FIRST",
+    "st": 0
+   }
+  ],
+  "parts": [
+   [
+    "Six of my ten guesses held. Next: a full year, every version's comment, to turn forty-five admissions into several hundred.",
+    0
+   ],
+   [
+    "Then the real test. Hand an AI the old versions without the notes, and count how many of the errors it finds.",
+    1
+   ]
+  ],
+  "viz": {
+   "kind": "heldthreads",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "six": 0.48,
+    "held": 2.08,
+    "next": 2.78,
+    "year": 3.58,
+    "every": 4.68,
+    "turn": 6.38,
+    "f45": 6.88,
+    "sev": 8.88,
+    "hun": 9.71,
+    "then": 10.5,
+    "hand": 12.08,
+    "old": 13.08,
+    "without": 14.58,
+    "notes": 15.48,
+    "count": 16.08,
+    "finds": 18.26
+   }
+  }
+ }
+]

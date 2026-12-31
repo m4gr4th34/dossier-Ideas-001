@@ -408,3 +408,14 @@ with an empty room beneath and one grain per random state; a doorway, a marked g
 back; a border on a map with 53 marks. Between takes the source check reworded three labels so they claim no more than
 was read, replaced a street scene with the opening's proofs, and marked the joining of the 24 spare systems as a drawing.
 Not to be reused in other videos.
+131. 30 Dec 2026, idea 87 "One revised paper in 54 admits an error. In machine learning, almost none do" (episode
+`episodes/idea-87-what-authors-say-they-fixed.json`, timings `.times.py`). Seven new picture kinds by the Opus helper,
+two takes, built on one idea, a repair you can see (coral for the error, gold for what the author wrote or stitched, an
+ice-blue lens for the checker): planted wrong sums ringed at once and a real page that carries no mark until its author
+sews in a patch and leaves a note; two versions of a paper with their comment boxes; three fields of 1,500 stalks, with
+the marked ones in ear and the admissions gold; cloth of 100 threads per field with 2.8, 2.5 and 0.4 in gold, and the
+same cloth mended in its own colour; three paraphrased notes as handwritten slips, and 45 cards of which 24 are pinned to
+a place; a bolt of 100,000 stitches and one lens sorting 52 cards; ten weighted threads, six holding, and a floor of old
+versions waiting. Between takes the source check kept the lens off the real page's wrong line (whether an AI finds real
+errors is not known), marked the scoring picture as how a score would work, marked the formulas as made up, and gave the
+two cloths that stand for other people's published sets equal threads and no count. Not to be reused in other videos.

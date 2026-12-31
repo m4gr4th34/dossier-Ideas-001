@@ -3594,6 +3594,474 @@ void vrt(float* out, int w, int h, float x0, float y0, float st, int spp, const 
         k.lab(scr[2, 0] + 330, scr[2, 1] + 18, 'THE LAW OF 1973', k.LICE, k.to('size', 0.6) * (1 - k.w('proof', 0.5, -0.3)) + k.to('had', 0.5) , 25)
         k.motes(0, 430, 1920, 850, k.ICE * 0.6, 0.5); return k.end(0)
     # <<< new_kinds_epic1227r.py
+    # >>> new_kinds_idea87.py
+    # ---- Idea 87, "What authors say they fixed" (30 Dec 2026). Seven pictures of their own, on real-looking paper and woven cloth under a lamp.
+    # What they share: a repair you can SEE. Coral = the error, gold = what the author wrote and stitched, ice = the checker (a lens). Papers are cream and carry dark print; notes are dark cards with gold ink.
+    # Places are pixels (1920 x 1080); every entry has c [960, 540], R 540.
+    class _K87(_E27):
+        from PIL import ImageFont as IF_
+        T = {}; N8 = None; SCR = ImageDraw.Draw(Image.new('L', (8, 8)))
+        LM = '/usr/share/texmf/fonts/opentype/public/lm/lmroman10-%s.otf'
+        GO = np.array([1.0, 0.70, 0.27], 'float32'); CO = np.array([1.0, 0.36, 0.24], 'float32'); CD = np.array([1.25, 0.16, 0.05], 'float32'); IC = np.array([0.55, 0.84, 1.0], 'float32'); TE = np.array([0.26, 0.86, 0.74], 'float32'); GR = np.array([0.50, 0.62, 0.68], 'float32')
+        LGO = np.array([1.0, 0.82, 0.48]); LCO = np.array([1.0, 0.62, 0.50]); LIC = np.array([0.72, 0.90, 1.0]); LTE = np.array([0.45, 0.95, 0.82]); LGR = np.array([0.66, 0.74, 0.78]); LWH = np.array([0.90, 0.95, 0.96])
+        # -- places
+        @staticmethod
+        def q3(x, y, w, h, yaw=0.0, pit=0.0, rol=0.0, z=1.0, D=1600.0):
+            P = np.array([[-w / 2, -h / 2, 0], [w / 2, -h / 2, 0], [w / 2, h / 2, 0], [-w / 2, h / 2, 0]], 'float32') * z; P = P @ rot_z(rol).T @ rot_x(pit).T @ rot_y(yaw).T; f = D / (D + P[:, 2]); return np.stack([x + P[:, 0] * f, y + P[:, 1] * f], 1).astype('float32')
+        @staticmethod
+        def hom(w, h, q): return cv2.getPerspectiveTransform(np.array([[0, 0], [w, 0], [w, h], [0, h]], 'float32'), np.asarray(q, 'float32'))
+        @staticmethod
+        def at(M, P): return cv2.perspectiveTransform(np.asarray(P, 'float32').reshape(1, -1, 2), M)[0]
+        def sub(k, M, x, y, w, h): return k.at(M, [(x, y), (x + w, y), (x + w, y + h), (x, y + h)])
+        def key(k, K):                                          # a place that moves from key to key: rows of (seconds, values...), eased
+            K = np.asarray(K, 'float32'); i = int(np.clip(np.searchsorted(K[:, 0], k.tau) - 1, 0, len(K) - 2)); f = float(ease((k.tau - K[i, 0]) / max(1e-3, K[i + 1, 0] - K[i, 0]))); return K[i, 1:] * (1 - f) + K[i + 1, 1:] * f
+        # -- surfaces
+        def font(k, f, sz):
+            sz = int(round(sz)); key = ('fo', f, sz)
+            if key not in k.T: k.T[key] = k.s.serif(sz) if f == 'serif' else k.IF_.truetype('/tmp/fonts/Allura.ttf' if f == 'hand' else k.LM % {'r': 'regular', 'i': 'italic', 'b': 'bold'}[f], sz)
+            return k.T[key]
+        def row(k, d, z, x, y, runs, sz, fill=255):               # runs of (font, words) on one baseline; gives back where it ends
+            for f, tx in runs: F_ = k.font(f, sz * z); d.text((x * z, y * z), tx, font=F_, fill=fill, anchor='ls', stroke_width=1 if f in 'ri' else 0, stroke_fill=fill); x += d.textlength(tx, font=F_) / z
+            return x
+        def wid(k, runs, sz):
+            key = ('wi', tuple(runs), sz)
+            if key not in k.T: k.T[key] = sum(k.SCR.textlength(tx, font=k.font(f, sz)) for f, tx in runs)
+            return k.T[key]
+        @staticmethod
+        def print_(d, z, rs, x, y, w, rows, lh, th=3.4, last=0.6, fill=190):          # small print, as word-long dashes
+            for r_ in range(rows):
+                q = 0.0; end = last if r_ == rows - 1 else 1.0
+                while q < end - 0.03: l = rs.uniform(0.04, 0.15); e_ = min(end, q + l); d.rounded_rectangle([(x + q * w) * z, (y + r_ * lh) * z, (x + e_ * w) * z, (y + r_ * lh + th) * z], radius=th * z / 2, fill=fill); q = e_ + 0.018
+        def paper(k, key, w, h, draw, seed=1, tone=1.0, col=(0.40, 0.330, 0.235)):
+            """A sheet of cream paper with dark print. Kept once made."""
+            key = ('pp', key)
+            if key not in k.T:
+                m = k.mask(w, h, lambda d, z: d.rounded_rectangle([z, z, (w - 1) * z, (h - 1) * z], radius=4 * z, fill=255)); nz = cv2.resize(k.noise(512, 512, 14, seed), (w, h)); nb = cv2.resize(k.noise(512, 512, 200, seed + 1), (w, h)); yy = np.linspace(0, 1, h, dtype='float32')[:, None]; L = (1.10 - 0.24 * yy) * (0.93 + 0.14 * nz) * (0.86 + 0.28 * nb)
+                e = m - k.mask(w, h, lambda d, z: d.rounded_rectangle([3 * z, 3 * z, (w - 3) * z, (h - 3) * z], radius=3 * z, fill=255)); L = L * tone + 0.35 * np.clip(e, 0, 1); ink = k.mask(w, h, draw) if draw else 0 * m; k.T[key] = np.dstack([np.asarray(col, 'float32')[None, None] * (L * m * (1 - 0.97 * ink))[..., None], m]).astype('float32')
+            return k.T[key]
+        def card(k, key, w, h, hole=False):
+            """A dark card with a fine gold edge: the author's note."""
+            key = ('cd', key, w, h)
+            if key not in k.T:
+                m = k.mask(w, h, lambda d, z: d.rounded_rectangle([z, z, (w - 1) * z, (h - 1) * z], radius=9 * z, fill=255)); e = np.clip(m - k.mask(w, h, lambda d, z: d.rounded_rectangle([3.2 * z, 3.2 * z, (w - 3.2) * z, (h - 3.2) * z], radius=7 * z, fill=255)), 0, 1); nz = cv2.resize(k.noise(512, 512, 30, 9), (w, h)); yy = np.linspace(0, 1, h, dtype='float32')[:, None]
+                k.T[key] = np.dstack([(np.array([0.035, 0.065, 0.080], 'float32')[None, None] * ((1.3 - 0.5 * yy) * (0.8 + 0.4 * nz))[..., None] + e[..., None] * k.GO * 0.55) * m[..., None], m * 0.96]).astype('float32')
+            return k.T[key]
+        def shade(k, q, a=0.6, dx=8, dy=16, grow=1.0):
+            if a < 0.01: return
+            if 'sh' not in k.T: m = np.zeros((96, 96), 'float32'); m[16:80, 16:80] = 1; k.T['sh'] = cv2.GaussianBlur(m, (0, 0), 6)
+            c = q.mean(0); q = ((q - c) * 1.5 * grow + c + np.array([dx, dy], 'float32')).astype('float32'); x0, y0 = np.maximum(np.floor(q.min(0)).astype(int), 0); x1, y1 = np.minimum(np.ceil(q.max(0)).astype(int), (1920, 900))
+            if x1 <= x0 or y1 <= y0: return
+            M = cv2.getPerspectiveTransform(np.array([[0, 0], [96, 0], [96, 96], [0, 96]], 'float32'), q - np.array([x0, y0], 'float32')); k.C[y0:y1, x0:x1] *= 1 - a * cv2.warpPerspective(k.T['sh'], M, (int(x1 - x0), int(y1 - y0)))[..., None]
+        def lay(k, m, q, col, b=1.0, dark=0.0):
+            """A mask laid on four corners: takes light away (dark, for ink) and adds light of a colour."""
+            if b < 0.004 and dark < 0.004: return
+            q = np.asarray(q, 'float32'); x0, y0 = np.maximum(np.floor(q.min(0)).astype(int) - 1, 0); x1, y1 = np.minimum(np.ceil(q.max(0)).astype(int) + 2, (1920, 900))
+            if x1 <= x0 or y1 <= y0: return
+            h, w = m.shape[:2]; M = cv2.getPerspectiveTransform(np.array([[0, 0], [w, 0], [w, h], [0, h]], 'float32'), q - np.array([x0, y0], 'float32')); o = cv2.warpPerspective(m, M, (int(x1 - x0), int(y1 - y0)), flags=cv2.INTER_LINEAR)[..., None]; c = k.C[y0:y1, x0:x1]
+            if dark: c *= 1 - np.clip(o * dark, 0, 1)
+            if b: c += o * (np.asarray(col, 'float32') * b)
+        def type_(k, runs, sz, bold=0):                          # words as a mask, with 0.4 sz of room above the baseline and below it
+            key = ('ty', tuple(runs), sz, bold)
+            if key not in k.T: w = int(k.wid(runs, sz * 2) / 2) + 24; h = int(sz * 1.7); k.T[key] = k.mask(w, h, (lambda d, z: k.row(d, z, 12, sz * 1.15, runs, sz)) if not bold else (lambda d, z: d.text((12 * z, sz * 1.15 * z), runs[0][1], font=k.font(runs[0][0], sz * z), fill=255, anchor='ls', stroke_width=int(bold * z), stroke_fill=255)))
+            return k.T[key]
+        def set_(k, M, runs, sz, x, y, col, b=1.0, dark=0.0, upto=1.0, bold=0, z=1.0):
+            """Words set on a sheet: x and y (the baseline) in the sheet's own places; M carries them to the screen. upto writes them from left to right."""
+            m = k.type_(runs, sz, bold); h, w = m.shape
+            if upto <= 0: return
+            if upto < 1: m = m * np.clip((upto * (w + 30) - np.arange(w)) / 30, 0, 1).astype('float32')[None]
+            cx, cy = x - 12 + w / 2, y - sz * 1.15 + h / 2; k.lay(m, k.sub(M, cx - w * z / 2, cy - h * z / 2, w * z, h * z), col, b, dark)
+        def chip(k, M, x, y, w, h, a, col=(0.13, 0.018, 0.010)):    # a dark red tile under something wrong, so the coral on it burns
+            if a > 0.01: q = k.sub(M, x, y, w, h); k.fill(q, col, 0.88 * a); k.line(np.concatenate([q, q[:1]]), k.CO, 0.8 * a, 1.5)
+        # -- light
+        def segs(k, A, B, col, b=1.0, S=1.0):                   # many short strokes at once; b may be one per stroke
+            A = np.asarray(A, 'float32').reshape(-1, 2); B = np.asarray(B, 'float32').reshape(-1, 2)
+            if not len(A): return
+            L = np.hypot(*(B - A).T); st = 0.6 * max(S, 0.8); m = max(2, int(L.max() / st) + 1); f = ((np.arange(m) + 0.5) / m)[None, :, None]; P = (A[:, None] * (1 - f) + B[:, None] * f).reshape(-1, 2); bb = np.repeat(np.broadcast_to(np.asarray(b, 'float32'), (len(A),)) * (L / m), m); on = bb > 0.002; k.dots(P[on, 0], P[on, 1], col, bb[on] * 2.5066 * S, S)
+        def lamp(k, field):                                     # the light in the room: a soft field over all that is drawn so far
+            k.C[:896] *= cv2.resize(field.astype('float32'), (1920, 1080), interpolation=cv2.INTER_LINEAR)[:896, :, None]
+        def pool(k, x, y, sx, sy): X, Y = k.N8; return np.exp(-((X - x) / sx) ** 2 / 2 - ((Y - y) / sy) ** 2 / 2)
+        def fill(k, P, col, a=1.0):
+            P = np.asarray(P, 'float32'); x0, y0 = np.maximum(np.floor(P.min(0)).astype(int) - 2, 0); x1, y1 = np.minimum(np.ceil(P.max(0)).astype(int) + 3, (1920, 900))
+            if x1 <= x0 or y1 <= y0 or a < 0.004: return
+            m = np.zeros((y1 - y0, x1 - x0), 'uint8'); cv2.fillPoly(m, [np.round((P - (x0, y0)) * 16).astype('int32')], 255, cv2.LINE_AA, 4); m = (m.astype('float32') * (a / 255))[..., None]; c = k.C[y0:y1, x0:x1]; c *= 1 - m; c += m * np.asarray(col, 'float32')
+        def lens(k, x, y, r, al=1.0, mag=1.5, lit=1.0, col=None):
+            """The checker: a round lens held over the page. What is under it is larger and better lit."""
+            if al < 0.01: return
+            col = k.IC if col is None else col; R_ = r * 1.35; x0, x1, y0, y1 = int(max(0, x - R_)), int(min(1920, x + R_ + 1)), int(max(0, y - R_)), int(min(896, y + R_ + 1))
+            if x1 <= x0 or y1 <= y0: return
+            Y, X = np.mgrid[y0:y1, x0:x1].astype('float32'); dx, dy = X + 0.5 - x, Y + 0.5 - y; d = np.sqrt(dx * dx + dy * dy) / r; sh = np.clip(1.28 - np.sqrt((dx - 10) ** 2 + (dy - 20) ** 2) / r, 0, 1) * np.clip((d - 0.9) * 8, 0, 1); ins = np.clip((1 - d) * r + 0.5, 0, 1); g = mag - (mag - 1) * 0.55 * np.clip(d, 0, 1) ** 4; src = cv2.remap(k.C, x + dx / g - 0.5, y + dy / g - 0.5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); c = k.C[y0:y1, x0:x1].copy()
+            rim = np.exp(-((d - 1.0) * r / 4.6) ** 2); an = np.arctan2(dy, dx); hi = np.exp(-((d - 0.90) / 0.035) ** 2) * np.clip(np.cos(an + 2.3), 0, 1) ** 6; out = c * (1 - 0.65 * sh * al)[..., None]; o2 = src * (0.92 + 0.16 * lit) + col * (0.004 + 0.05 * lit * np.clip(d, 0, 1) ** 4)[..., None]; out = out * (1 - ins * al)[..., None] + o2 * (ins * al)[..., None] + (col * 0.6 + 0.35)[None, None] * ((rim * 0.95 + hi * 0.55) * al)[..., None]; k.C[y0:y1, x0:x1] = out; k.glow(x, y, col, 0.035 * al * lit, r * 1.3)
+        def pen(k, x, y, al=1.0, an=-0.95, L=330):
+            """A nib with its holder, its point at x, y."""
+            if al < 0.01: return
+            c, s_ = math.cos(an), math.sin(an); R2 = lambda u, v: (x + u * c - v * s_, y + u * s_ + v * c); nib = [R2(0, 0), R2(26, -9), R2(58, -11), R2(74, -7), R2(74, 7), R2(58, 11), R2(26, 9)]; k.fill([(a + 10, b + 16) for a, b in nib], (0, 0, 0), 0.45 * al)
+            hold = [R2(68, -9), R2(120, -13), R2(L, -8), R2(L, 8), R2(120, 13), R2(68, 9)]; k.fill([(a + 14, b + 22) for a, b in hold], (0, 0, 0), 0.35 * al); k.fill(hold, (0.06, 0.13, 0.15), al); k.line([R2(76, -5), R2(120, -8), R2(L - 6, -4)], k.IC, 0.55 * al, 1.6, taper=0.1); k.fill(nib, (0.72, 0.47, 0.17), al); k.fill([R2(0, 0), R2(26, -9), R2(58, -11), R2(74, -7), R2(74, -2), R2(20, -1)], (1.25, 0.92, 0.45), al); k.line([R2(3, 0), R2(40, 0)], (0, 0, 0), 0.1, 1.0); k.fill([R2(40, -2.6), R2(45, 0), R2(40, 2.6), R2(35, 0)], (0.05, 0.03, 0.01), al); k.glow(x, y, k.GO, 0.16 * al, 34)
+        # -- the repair: a patch of paper stitched in with gold thread
+        def patch(k, M, x, y, w, h, v, st, draw=None, z0=0.35, seed=5, gap=17.0, th=1.5, tint=(0.36, 0.42, 0.36)):
+            """v = 0 to 1, the patch comes down; st = 0 to 1, it is sewn in. x, y, w, h in the sheet's own places."""
+            if v <= 0.01: return None
+            e = k.sp(v); zz = 1 + z0 * (1 - e); lift = 60 * (1 - e); q = k.sub(M, x - w * (zz - 1) / 2, y - h * (zz - 1) / 2 - lift, w * zz, h * zz); k.shade(q, 0.55 * min(1, v * 2), 3 + 14 * (1 - e), 5 + 30 * (1 - e)); a = min(1.0, v * 3); k.put(k.paper(('patch', w, h, seed), int(w), int(h), draw, seed=seed, col=tint), q, 1.12, a)
+            if st > 0:
+                per = 2 * (w + h); n = int(per / gap); s_ = (np.arange(n) + 0.5) / n * per; e_ = 7.0; A, B = [], []
+                for q_ in s_:
+                    if q_ < w: p, nr = (x + q_, y), (0.35, -1)
+                    elif q_ < w + h: p, nr = (x + w, y + q_ - w), (1, 0.35)
+                    elif q_ < 2 * w + h: p, nr = (x + w - (q_ - w - h), y + h), (-0.35, 1)
+                    else: p, nr = (x, y + h - (q_ - 2 * w - h)), (-1, -0.35)
+                    A.append((p[0] - nr[0] * e_, p[1] - nr[1] * e_)); B.append((p[0] + nr[0] * e_, p[1] + nr[1] * e_))
+                A, B = k.at(M, A), k.at(M, B); f = np.clip(st * (n + 2) - np.arange(n), 0, 1); B_ = A + (B - A) * f[:, None]; k.segs(A + (2, 3), B_ + (2, 3), (0, 0, 0), 0.0); k.segs(A, B_, k.GO, 1.5 * (f > 0) * (1 + 1.5 * np.exp(-((np.arange(n) - st * (n + 2) + 2) / 2.0) ** 2) * (st < 1)), th); c = q.mean(0); k.glow(c[0], c[1], k.GO, 0.13 * st, 0.36 * np.ptp(q[:, 0]) + 20, 0.5 * np.ptp(q[:, 1]) + 16)
+                j = min(n - 1, int(st * (n + 1)))
+                if st < 1: return B[j]
+            return None
+        def script(k, txt, sz, x, y, b=1.0, upto=1.0, col=None, rol=0.0, bold=1, left=True, z=1.0):
+            """Handwriting in light, straight on the screen, starting at x with its baseline at y. Gives back where the pen is."""
+            m = k.type_([('hand', txt)], sz, bold); h, w = m.shape; c, s_ = math.cos(rol), math.sin(rol); x = x if left else x - (w - 24) * z / 2; M = np.array([[z * c, -z * s_, x], [z * s_, z * c, y], [0, 0, 1]], 'float32'); k.set_(M, [('hand', txt)], sz, 0, 0, k.GO if col is None else col, 1.35 * b, 0.0, upto, bold); u_ = np.clip(upto, 0, 1) * (w - 24); return x + z * c * u_, y + z * s_ * u_ - 6 * math.sin(k.tau * 23) * (upto < 1)
+        def cloth(k, x0, y0, w, h, n, al=1.0, gain=1.0, drop=1.0, ph=0.0, gold=(), mend=(), mr=0.0, fr=16, col=(0.20, 0.33, 0.35), folds=3.2, sway=3.0, seed=3, gw=None, rake=None):
+            """Woven cloth hung from its top edge: n upright threads across w. gold = (which thread, share of its length, brightness)."""
+            if al < 0.01: return
+            X0, X1, Y0, Y1 = int(max(0, x0 - 12)), int(min(1920, x0 + w + 13)), int(max(0, y0)), int(min(896, y0 + h + fr + 1)); Y, X = np.mgrid[Y0:Y1, X0:X1].astype('float32'); Y += 0.5; X += 0.5; t = k.t; v = np.clip((Y - y0) / h, 0, 1.2); dis = lambda y_, v_: sway * v_ * np.sin(0.55 * t + 0.011 * y_ + ph); u = (X - x0 + dis(Y, v)) / w * n; i = np.floor(u); f = u - i; i = i.astype(int); ok = (i >= 0) & (i < n); i = np.clip(i, 0, n - 1); p = w / n
+            rs = np.random.RandomState(seed); J = (rs.uniform(0.80, 1.20, n) if w / n > 3 else rs.uniform(0.45, 1.35, n)).astype('float32'); Ln = (h + fr * rs.uniform(0.1, 1, n)).astype('float32'); st = rs.uniform(0, 1, n).astype('float32'); d_ = ease(np.clip(drop * 1.7 - 0.7 * st, 0, 1)).astype('float32'); edge = np.clip(y0 + (Ln * d_)[i] - Y, 0, 1); dep = 0.85 if p > 3.5 else 0.5; prof = 1 - dep * np.abs(2 * f - 1.15) ** 2; wy = max(4.4, min(9.0, p * 1.35)); wf = 0.80 + 0.20 * np.cos(np.pi * (Y / wy + (i % 2))); wf = np.where(Y > y0 + h, 0.9, wf)
+            fo = 0.70 + 0.30 * np.sin(X * 6.2832 * folds / w + 0.9 * np.sin(0.009 * Y + ph) + 0.30 * t + ph) + 0.10 * np.sin(X * 6.2832 * folds * 2.3 / w + ph * 2); L = np.clip(prof, 0.12, 1) * wf * fo * J[i]
+            if rake: L = L * (1 + rake[2] * np.exp(-((X + 0.35 * (Y - y0) - rake[0]) / rake[1]) ** 2))
+            for mx, my, mw, mh, *m1 in mend:                         # a mend in the cloth's own colour: the weave turns, and nothing else
+                mr = m1[0] if m1 else mr
+                a_ = np.clip(np.minimum(np.minimum(X - mx, mx + mw - X), np.minimum(Y - my, my + mh - Y)) / 1.5, 0, 1) * mr; g_ = (Y / p) % 1.0; L2 = (1 - 0.8 * np.abs(2 * g_ - 1) ** 2) * (0.82 + 0.18 * np.cos(np.pi * (X / wy + np.floor(Y / p) % 2))) * fo * 1.12; ed = np.exp(-(np.minimum(np.minimum(np.abs(X - mx), np.abs(X - mx - mw)) + 99 * ((Y < my) | (Y > my + mh)), np.minimum(np.abs(Y - my), np.abs(Y - my - mh)) + 99 * ((X < mx) | (X > mx + mw))) / 1.6) ** 2) * ((X + Y) % 13 < 8); L = L * (1 - a_) + L2 * a_ + 0.95 * ed * mr
+            m = (ok * edge * al)[..., None]; c = k.C[Y0:Y1, X0:X1]; c *= 1 - m; c += m * (np.asarray(col, 'float32')[None, None] * (L * gain)[..., None])
+            for i0, share, b in gold:
+                if b <= 0.01 or share < 0.02: continue
+                yy = np.linspace(y0 + 1, y0 + h * share, 60); vv = (yy - y0) / h; xx = x0 + (i0 + 0.5) / n * w - dis(yy, vv); gs = gw or max(1.25, 0.34 * p); f_ = 0.88 + 0.12 * np.sin(xx * 6.2832 * folds / w + 0.9 * np.sin(0.009 * yy + ph) + 0.30 * t + ph); k.line(np.stack([xx, yy], 1), k.GO, 1.55 * b * al * float(f_.mean()), gs); k.glow(float(xx.mean()), float(yy.mean()), k.GO, 0.20 * b * al, 16, max(12.0, 0.30 * h * share))
+        def done(k, x0=80, y0=140, x1=1840, y1=850, col=None, b=0.45, last=False): k.motes(x0, y0, x1, y1, k.s.acc * 0.4 + k.s.WARM * 0.3 if col is None else col, b); return k.end(0 if last else 0.45)
+
+    def k_realerr(s, cfg, u, tau, t):
+        """Errors that were planted are found at once; a real one is on the page and the lens passes over it. Then the author's pen strikes it, a patch is sewn in, a note is left; and the back of the note becomes a tally of 45."""
+        if cfg.get('thumb'): u, tau = 0.5, float(cfg['thumb'])
+        k = s._K87(s, cfg, u, tau, t, (0, 350, 1920, 880)); PW, PH = 1300, 560; Q = lambda dx: np.array([(372 + dx, 384), (1548 + dx, 384), (1716 + dx * 1.1, 884), (204 + dx * 1.1, 884)], 'float32'); eq = [(90, '2 + 2 = ', '4', '5'), (530, '7 < ', '9', '3'), (840, '3 × 3 = ', '9', '6')]
+        def p1(d, z):
+            k.print_(d, z, np.random.RandomState(4), 100, 60, 1100, 2, 34, 9)
+            for x, a_, b_, c_ in eq: k.row(d, z, x, 262, [('r', a_)], 84)
+            k.print_(d, z, np.random.RandomState(5), 100, 340, 1100, 6, 36, 9)
+        LEM = [('b', 'Lemma 2.  '), ('i', '(a + b)² = ')]; BAD, NEW = [('i', 'a² + b²')], [('i', 'a² + 2ab + b²')]; lx = 100 + k.wid(LEM, 52)
+        def p2(d, z):
+            k.print_(d, z, np.random.RandomState(14), 100, 46, 1100, 1, 34, 9, 1.0); k.row(d, z, 100, 148, [('b', 'Lemma 1.  '), ('i', 'a(b + c) = ab + ac')], 52); k.print_(d, z, np.random.RandomState(15), 100, 188, 1100, 1, 34, 9, 0.8); k.row(d, z, 100, 292, LEM, 52); k.print_(d, z, np.random.RandomState(17), 100, 344, 1100, 1, 34, 9, 0.7); k.row(d, z, 100, 442, [('b', 'Lemma 3.  '), ('i', '(ab)c = a(bc)')], 52); k.print_(d, z, np.random.RandomState(19), 100, 484, 1100, 2, 34, 9)
+        sw = k.to('real', 0.9, 0.35); pg1, pg2 = k.paper('s1a', PW, PH, p1, 11), k.paper('s1b', PW, PH, p2, 12); fl = k.w('how', 0.75, -0.35); lit = 1 - 0.75 * fl
+        if sw < 1:
+            q = Q(-1900 * sw); M = k.hom(PW, PH, q); k.shade(q, 0.6); k.put(pg1, q)
+            for j, (x, a_, b_, c_) in enumerate(eq):
+                xx = x + k.wid([('r', a_)], 84); pl = float(np.clip((tau - (k.cue['plant'] - 0.55 + 0.27 * j)) / 0.42, 0, 1)); k.set_(M, [('r', b_)], 84, xx, 262, k.CO, 0, 0.9 * (1 - min(1, pl * 3)))
+                if pl > 0: dz = 1 - k.sp(pl); k.chip(M, xx - 13, 262 - 130 * dz - 74, 70, 92, min(1, pl * 3)); k.set_(M, [('b', c_)], 84, xx - 2, 262 - 130 * dz, k.CO, 1.9 * min(1, pl * 3), 0, z=1 + 0.3 * dz); cc_ = k.at(M, [(xx + 20, 236 - 130 * dz)])[0]; k.glow(cc_[0], cc_[1], k.CO, 0.10 * pl, 46)
+        if sw > 0:
+            q = Q(1900 * (1 - sw)); M = k.hom(PW, PH, q); k.shade(q, 0.6); k.put(pg2, q); pt = k.w('paper', 0.75, -0.62); stc = k.w('paper', 0.95, -0.05); k.set_(M, BAD, 52, lx, 292, k.CO, 0, 0.9)
+            sk = k.w('fix', 0.45, -0.25)
+            if sk > 0: A = k.at(M, [(lx - 8, 280)])[0]; B = k.at(M, [(lx + k.wid(BAD, 52) + 10, 272)])[0]; k.set_(M, BAD, 52, lx, 292, k.CD, 0.8 * sk); k.line([A, B], k.CO, 2.2, 3.2, upto=sk)
+            nd = k.patch(M, lx - 14, 236, k.wid(NEW, 52) + 34, 76, pt, stc, lambda d, z: k.row(d, z, 16, 56, NEW, 52), seed=21, th=2.0)
+        # the lens
+        E_ = []; M1 = k.hom(PW, PH, Q(0)); c_ = k.cue
+        for x, a_, b_, cc in eq: E_.append(k.at(M1, [(x + k.wid([('r', a_ + '0')], 84) - 22, 236)])[0])
+        ln = lambda x, y: k.at(M1, [(x, y)])[0]; a, b = ln(120, 128), ln(1180, 128); d, e = ln(120, 412), ln(1180, 412); f1, g1, h1, i1, j1 = ln(1030, 128), ln(1090, 150), ln(1075, 215), ln(1010, 300), ln(1060, 330)
+        x, y = k.key([(0, *a), (0.6, *a), (2.5, *b), (3.0, *d), (4.6, *e), (5.6, 1650, 560), (c_['easyf'] - 0.15, 1650, 560), (c_['easyf'] + 0.05, *E_[0]), (c_['easyf'] + 0.24, *E_[0]), (c_['easyf'] + 0.42, *E_[1]), (c_['easyf'] + 0.56, *E_[1]), (c_['easyf'] + 0.74, *E_[2]), (9.2, *E_[2]), (10.0, 1600, 520), (10.7, *f1), (11.5, *g1), (12.2, *h1), (12.9, *i1), (13.5, *j1), (14.4, 1840, 640), (21, 1850, 640)])
+        seen = 1 - k.w('who', 1.2, 0.2); la = min(1.0, tau / 0.5) * (1 - k.w('some', 0.5, -0.1))
+        for j in range(3):
+            fd = float(np.clip((tau - (c_['easyf'] + 0.05 + 0.32 * j)) / 0.22, 0, 1)) * (1 - min(1, sw * 5))
+            if fd > 0: an = np.linspace(-1.9, -1.9 + 6.3 * fd, 60); kx = k.at(M1, [(eq[j][0] + k.wid([('r', eq[j][1] + '0')], 84) - 22, 236)])[0]; k.line(np.stack([kx[0] + 52 * np.cos(an), kx[1] + 47 * np.sin(an)], 1), k.IC, 1.7, 2.4); k.glow(kx[0], kx[1], k.IC, 0.16 * fd, 50)
+        k.lens(x, y, 96, la, lit=0.35 + 0.65 * seen, mag=1.5 - 0.42 * sw)
+        qm = k.w('who', 0.6, -0.2) * (1 - k.w('some', 0.4, -0.3))      # on the real page nothing is ringed: the page carries no mark, and the lens can only ask
+        if qm > 0: k.fill([(x + 62 * math.cos(v), y + 62 * math.sin(v)) for v in np.linspace(0, 6.283, 48)], (0.02, 0.05, 0.065), 0.72 * qm); k.ink('?', x, y - 4, 96, k.IC * 0.7 + 0.3, 1.5 * qm)
+        if not k.th: k.lab(1500, 344, 'FORMULAS: MADE UP FOR THE PICTURE', k.LGR, k.w('plant', 0.5, -0.3) * (1 - k.w('how', 0.4, -0.4)), 24)
+        # the author's pen and the note
+        ps = k.w('some', 0.8); pw = 1 - k.w('how', 0.4, -0.5)
+        if ps > 0 and pw > 0 and sw >= 1:
+            A = k.at(M, [(lx - 8, 280)])[0]; B = k.at(M, [(lx + k.wid(BAD, 52) + 10, 272)])[0]; px, py = k.key([(c_['some'], 1900, 330), (c_['fix'] - 0.3, *A), (c_['fix'] + 0.2, *B), (c_['fix'] + 0.7, B[0] + 150, B[1] - 60), (c_['paper'] + 0.6, B[0] + 170, B[1] - 40), (c_['leave'] + 0.1, 1130, 730), (c_['how'] - 0.3, 1500, 725)])
+        nt = k.w('leave', 0.6, -0.5); nx, ny = k.mix(1340, 960, fl), k.mix(728, 640, fl); W2, H2 = k.mix(590, 1180, fl), k.mix(128, 400, fl); hf = abs(math.cos(math.pi * fl))
+        k.lamp((0.62 * (0.62 if k.th else 1) + 0.22 * k.pool(x, y, 380, 240) * la + 0.38 * k.pool(960, 600, 620, 300)) * lit)
+        if nt > 0:
+            e_ = k.sp(nt); q = k.q3(nx, ny + 190 * (1 - e_), W2, max(6.0, H2 * hf), rol=-0.02 * (1 - fl)); k.shade(q, 0.6 * nt); k.put(k.card('s1n', 590, 200), q, 1 + 0.5 * fl, min(1, nt * 2)); k.glow(nx, ny, k.GO, 0.10 * nt, W2 * 0.36, 90)
+            wr = k.w('leave', 0.95, 0.0); end_ = None
+            if fl < 0.5: end_ = k.script('I fixed an error here', 68, nx - 254, ny + 22, 1.0 * (1 - 2 * fl), wr, rol=-0.02)
+            else:
+                tl = float(np.clip((tau - c_['how'] - 0.38) / (c_['countede'] - c_['how'] - 0.42), 0, 1)) * 45; i = np.arange(45); g_ = i // 5; r_ = i % 5; X = nx - 4 * 116 + g_ * 116 + (r_ - 1.5) * 19; jt = s.rnd[:45]; f = np.clip(tl - i, 0, 1); A = np.stack([X + 5 * jt[:, 0] + 4, ny - 78 + 10 * jt[:, 1]], 1); B = np.stack([X + 5 * jt[:, 2] - 4, ny + 78 + 10 * jt[:, 3]], 1); cr = r_ == 4; gx = nx - 4 * 116 + g_ * 116; A[cr] = np.stack([gx - 46, ny + 42 + 8 * jt[:, 1]], 1)[cr]; B[cr] = np.stack([gx + 46, ny - 46 + 8 * jt[:, 2]], 1)[cr]; k.segs(A, A + (B - A) * f[:, None], k.GO, 1.5 * (f > 0), 3.0)
+        if ps > 0 and pw > 0 and sw >= 1:
+            if nt > 0 and end_ is not None and 0 < wr < 1: px, py = end_
+            k.pen(px, py, min(1, ps * 2) * pw)
+        if k.th: k.box = (715, 350, 1665, 880); k.C *= 1.0; k.G *= 0.7
+        return k.done(120, 380, 1800, 850)
+
+    def k_commentbox(s, cfg, u, tau, t):
+        """Two versions of one paper side by side, a small comment box under each. The second box opens wide: housekeeping is typed in it and fades, then the author writes, and the note lights the error in the old version and the sewn fix in the new one."""
+        k = s._K87(s, cfg, u, tau, t, (985, 60, 1920, 880)); k.ef = 26; PW, PH = 430, 520; LEM = [('i', '(a + b)² =')]; BAD, NEW = [('i', 'a² + b²')], [('i', 'a² + 2ab + b²')]
+        def pg(d, z, sd, tail):
+            rs = np.random.RandomState(31); d.rounded_rectangle([60 * z, 40 * z, 370 * z, 54 * z], radius=4 * z, fill=235); d.rounded_rectangle([110 * z, 66 * z, 320 * z, 80 * z], radius=4 * z, fill=235); k.print_(d, z, rs, 40, 112, 350, 4, 18, 6); k.row(d, z, 40, 236, [('b', 'Lemma 2.')], 44); k.row(d, z, 40, 296, LEM, 50); k.print_(d, z, rs, 40, 410, 350, 5, 18, 6)
+        pp = k.paper('s2p', PW, PH, lambda d, z: pg(d, z, 1, None), 33); c = k.cue; v2 = k.to('version', 1.2); ap = min(1.0, tau / 0.9); old, new, lab_ = k.w('old', 0.7), k.w('neww', 0.7), k.w('author', 0.75, -0.35); wide = k.w('most', 0.9, -0.4)
+        x1, x2 = k.mix(1430, 1218, v2), k.mix(1430, 1668, v2); zz = 0.92; cy = k.mix(410, 386, wide); br = 0.012 * math.sin(0.5 * t); bx = [None, None]
+        for j, (x, a, yaw) in enumerate(((x1, ap, 0.10), (x2, min(1, v2 * 4), -0.10))):
+            if a <= 0: continue
+            q = k.q3(x, cy + 4 * math.sin(0.7 * t + j), PW, PH, yaw=yaw * v2 + br, z=zz); M = k.hom(PW, PH, q); k.shade(q, 0.6 * a); foc = 1 + (0.30 * old * (1 - new) - 0.25 * new * (1 - lab_)) * (1 if j == 0 else -1); k.put(pp, q, foc, a); by = 360
+            if j == 0: k.set_(M, BAD, 50, 52, by, k.CO, 0, 0.9 * a * (1 - old)); k.chip(M, 36, by - 48, k.wid(BAD, 50) + 32, 68, old); k.set_(M, BAD, 50, 52, by, k.CO, 1.75 * old, 0)
+            if j == 0 and old > 0:
+                A = k.at(M, [(46, by + 34), (52 + k.wid(BAD, 50) + 6, by + 34)]); w_ = np.linspace(0, 1, 60); P = A[0] * (1 - w_[:, None]) + A[1] * w_[:, None]; P[:, 1] += 4 * np.sin(w_ * 50); k.line(P, k.CO, 1.9, 2.0, upto=old); k.glow(*k.at(M, [(140, by - 12)])[0], k.CO, 0.20 * old * (1 - 0.4 * new), 90, 46); bx[0] = k.at(M, [(150, by + 42)])[0]
+            if j == 1: k.patch(M, 34, by - 50, k.wid(NEW, 50) + 34, 72, min(1.0, v2 * 1.2), k.w('fix', 1.0, -0.55), None, seed=35, gap=15, th=1.7); k.set_(M, NEW, 50, 50, by, k.CO, 0, 0.95, k.w('neww', 0.95, 0.05)); bx[1] = k.at(M, [(170, by + 30)])[0]
+            k.lab(x, k.mix(116, 88, wide), 'VERSION %d' % (j + 1), k.LCO if (j == 0 and old > 0.5) else (k.LTE if (j == 1 and new > 0.5) else k.LWH), a * float(np.clip(v2 * 2.5 - 1.5, 0, 1)), 30)
+            # its small comment box
+            sb = k.w('small', 0.8, 0.12 * j) * (1 - (k.w('most', 0.6, -0.3)))
+            if sb > 0:
+                yb = 696; e_ = k.sp(sb); q = k.q3(x, yb, 370 * e_, 84); k.put(k.card('s2s', 370, 84), q, 1.2, min(1, sb * 2)); k.glow(x, yb, k.GO, 0.08 * sb, 150, 40); fi = k.w('fills', 0.9, 0.1)
+                if j == 0 or True:
+                    n_ = 26; f = np.arange(n_ * 5) / (n_ * 5); P = np.stack([x - 150 + 250 * f, yb + 6 - 10 * np.sin(f * 60 + j) * (0.6 + 0.4 * np.sin(f * 23 + j)) - 3 * np.sin(f * 131)], 1); k.line(P, k.GO, 1.0 * sb, 1.5, upto=fi); cx = x - 150 + 250 * fi
+                    k.line([(cx + 6, yb - 20), (cx + 6, yb + 20)], k.GO, 1.1 * sb * (0.5 + 0.5 * (math.sin(tau * 6) > 0)), 1.4)
+        # the box, opened wide
+        if wide > 0:
+            e_ = k.sp(wide); q = k.q3(k.mix(x2, 1443, wide), k.mix(696, 742, wide), k.mix(370, 860, e_), k.mix(84, 176, e_)); k.shade(q, 0.5 * wide); k.put(k.card('s2w', 860, 176), q, 1.2, min(1, wide * 2)); hk = 1 - k.w('but', 0.6, -0.1); k.lab(1443, 666, 'THE COMMENT BOX OF VERSION 2' if False else 'COMMENT BOX', k.LGO, wide, 24)
+            I_ = np.array([[1, 0, 0], [0, 1, 0], [0, 0, 1]], 'float32'); xs = 1052
+            for key, tx in (('p12', '12 pages, '), ('f3', '3 figures, '), ('acc', 'accepted somewhere')):
+                up = k.w(key, 0.8, -0.05); k.set_(I_, [('r', tx)], 46, xs, 757, k.GR + 0.15, 1.0 * hk, 0, up); xs += k.wid([('r', tx)], 46)
+            up = float(np.clip((tau - c['two'] + 0.05) / (c['twoe'] - c['two'] - 0.1), 0, 1))
+            if up > 0: pe = k.script('version 2 corrects an error in a lemma', 64, 1443, 770, 1.0 + 0.35 * k.ping('label'), up, left=False, bold=1); k.glow(1443, 745, k.GO, 0.10 * up + 0.14 * lab_, 330, 50); 
+            if lab_ > 0:                                        # the note points at both: what was wrong, and what mended it
+                for j, bz in enumerate(((1190, 654), (1690, 654))):
+                    p0 = np.array(bz); p1 = bx[j]; f = np.linspace(0, 1, 60)[:, None]; mid = (p0 + p1) / 2 + np.array([24 if j == 0 else -24, 0]); P = p0 * (1 - f) ** 2 + 2 * mid * f * (1 - f) + p1 * f ** 2; k.line(P, k.GO, 1.5, 1.9, upto=lab_, run=(((tau * 0.6) % 1.3), 0.09, 1.4)); 
+                    if lab_ > 0.9: k.dots([p1[0]], [p1[1]], k.GO, 120.0, 4.2)
+            if 0 < up < 1: k.pen(pe[0], pe[1], 1.0, L=240)
+        k.lamp(0.72 + 0.45 * k.pool(1443, 420, 520, 380))
+        return k.done(1010, 130, 1880, 850)
+
+    def k_threefields(s, cfg, u, tau, t):
+        """Three terraces of 1,500 stalks each, one stalk for one paper. The revised ones stand up (847, 827, 738), 52 come into ear where the wording rule marks them, a light reads them, 45 turn gold and seven fold and are set aside."""
+        k = s._K87(s, cfg, u, tau, t, (0, 60, 990, 880)); c = k.cue; NC, NR = 75, 20; N = NC * NR; REV = (847, 827, 738); MK = (24, 4, 24); AD = (21, 3, 21); NM = ('QUANTUM PHYSICS', 'MACHINE LEARNING', 'MATHEMATICS (COMBINATORICS)'); TOP = (186, 384, 582)
+        if 's3' not in k.T:
+            rs = np.random.RandomState(87); D = []
+            for j in range(3):
+                ro = np.repeat(np.arange(NR), NC); co = np.tile(np.arange(NC), NR); d = ro / (NR - 1.0); x = 500 + (co - (NC - 1) / 2 + rs.uniform(-0.38, 0.38, N)) * (10.7 + 1.25 * d); yb = 86 * d + rs.uniform(-1.5, 1.5, N); rk = rs.permutation(N); rev = rk < REV[j]; ok = np.nonzero(rev & (ro > 1) & (ro < NR - 1) & (co > 3) & (co < NC - 4))[0]
+                pick = []; lo_, hi_ = x[ok].min(), x[ok].max(); sl = (hi_ - lo_) / MK[j]          # the marked ones stand far enough apart to be counted
+                for v in range(MK[j]): goal = lo_ + (v + 0.5 + rs.uniform(-0.20, 0.20)) * sl; cand = ok[np.abs(x[ok] - goal) < 7]; pick.append(int(rs.choice(cand)) if len(cand) else int(ok[np.argmin(np.abs(x[ok] - goal))]))
+                assert rev.sum() == REV[j] and len(set(pick)) == MK[j]
+                pick = np.array(pick)[np.argsort(x[np.array(pick)])]; no = np.zeros(MK[j], bool); no[rs.permutation(MK[j])[:MK[j] - AD[j]]] = True; D.append(dict(x=x, yb=yb, d=d, rev=rev, pick=pick, no=no, ph=rs.uniform(0, 6.28, N), h=rs.uniform(0.8, 1.2, N), o=rs.uniform(0, 1, N), lean=rs.uniform(-1, 1, N)))
+            k.T['s3'] = D
+        D = k.T['s3']; aside = []; na = 0; F = np.linspace(0, 1, 5)
+        for j in range(3):
+            q = D[j]; gr = k.w(0.1, 1.9, 0.28 * j); nm = k.w(('q', 'm', 'c')[j], 0.7, -0.25); pn = k.ping(('q', 'm', 'c')[j], 0.3, 1.4); up = k.to('reve', 2.4) ; y0 = TOP[j] + 74; x, d = q['x'], q['d']; g_ = np.clip(gr * 1.7 - 0.7 * (x / 1000), 0, 1); r_ = np.clip(up * 1.6 - 0.6 * q['o'], 0, 1) * q['rev']; r_ = r_ * r_ * (3 - 2 * r_)
+            if gr <= 0: continue
+            wind = np.sin(0.9 * t - x * 0.010 + 0.8 * j) + 0.5 * np.sin(2.1 * t - x * 0.023 + q['ph'] * 0.5); H_ = (15 + 8 * d) * q['h'] * g_ + (27 + 13 * d) * q['h'] * r_; H_[q['pick']] += (27 * k.w('marked', 0.9, -0.3)); wx = (2.5 + 5.5 * r_) * wind * 0.8 + q['lean'] * 3; yb = y0 + q['yb']
+            PX = x[:, None] + wx[:, None] * F[None] ** 2; PY = yb[:, None] - H_[:, None] * F[None]; q['tip'] = (PX[:, -1], PY[:, -1]); L = np.zeros((190, 1000, 3), 'uint8'); oy = y0 - 88; P = np.round(np.stack([PX, PY - oy], 2) * 16).astype('int32'); k.fill([(30, y0 - 6), (970, y0 - 6), (990, y0 + 92), (10, y0 + 92)], (0.018, 0.045, 0.045), 0.35 * gr)
+            for b in range(5):
+                on = (d >= b / 5) & (d <= (b + 1) / 5) if b == 4 else (d >= b / 5) & (d < (b + 1) / 5); dm = 0.42 + 0.58 * (b + 1) / 5
+                for rv in (0, 1):
+                    sel = on & (q['rev'] == bool(rv)); m_ = up if rv else 0; col = (np.array([58, 82, 88]) * (1 - m_ * rv) + np.array([44, 128, 112]) * m_ * rv) * (dm ** 1.6) * gr * (1 + 1.5 * pn); cv2.polylines(L, list(P[sel]), False, tuple(float(v) for v in col), 1, cv2.LINE_AA, 4)
+            fd = np.clip((np.arange(1000) - 8) / 40, 0, 1) * np.clip((992 - np.arange(1000)) / 40, 0, 1); k.C[oy:oy + 190, 0:1000] += L.astype('float32') / 255 * 1.0 * fd[None, :, None].astype('float32'); k.glow(500, y0 + 50, s.acc, 0.03 * gr + 0.02 * up + 0.22 * pn, 330, 44)
+            # the marked ones come into ear
+            sweep = float(np.clip((tau - c['read'] - 0.62 * j) / 0.80, 0, 1)); lx = 20 + 960 * sweep; ra = min(1, sweep * 8) * min(1, (1 - sweep) * 8); re_ = k.to('reale', 1.9, -0.15)
+            for n_, i in enumerate(q['pick']):
+                tx, ty = float(PX[i, -1]), float(PY[i, -1]); mk = float(np.clip((tau - c['error'] + 0.15 - (c['bug'] - c['error']) * (x[i] / 1000)) / 0.35, 0, 1)); st_ = k.w('marked', 0.9, -0.3) * (1 - mk)
+                if st_ > 0: k.line([(float(PX[i, 0]), float(PY[i, 0])), (float(PX[i, 2]), float(PY[i, 2])), (tx, ty)], s.acc * 0.6 + 0.35, 0.55 * st_, 1.2)
+                if mk <= 0: continue
+                rd = float(np.clip((lx - tx) / 40, 0, 1)) if sweep > 0 else 0; ad = 0 if q['no'][n_] else float(np.clip(re_ * 2 - (tx / 1000), 0, 1)); out = k.w('rest', 1.3, 0.10 * na) if q['no'][n_] else 0
+                if q['no'][n_]: aside.append((tx, ty, out, mk, na)); na += 1
+                if out < 1: 
+                    col = k.IC * (1 - ad) + k.GO * ad; b_ = mk * (1 + 0.5 * rd) * (1 - out); k.fill([(tx, ty - 13), (tx + 4.6, ty - 3), (tx, ty + 6), (tx - 4.6, ty - 3)], col * (0.95 + 0.6 * ad), b_ if b_ < 1 else 1); k.glow(tx, ty - 3, col, (0.16 + 0.24 * ad) * mk * (1 - out), 11 + 4 * ad); k.line([(float(PX[i, 0]), float(PY[i, 0])), (float(PX[i, 2]), float(PY[i, 2])), (tx, ty)], col, 1.0 * mk * (1 - out), 1.3)
+            if ra > 0: k.glow(lx, y0 + 10, k.IC, 0.34 * ra, 46, 70); k.line([(lx, y0 - 66), (lx, y0 + 88)], k.IC, 0.8 * ra, 1.6, taper=0.4)
+            k.lab(56 + len(NM[j]) * 9.0, TOP[j] - 47, NM[j], k.LWH * (1 - min(1, pn)) + k.LTE * min(1, pn), nm, 30); a2 = up * (1 - k.w('real', 0.4, -0.1)); txt = '%d REVISED' % REV[j] if tau > c['reve'] - 0.1 else '%d REVISED' % int(REV[j] * up); k.lab(850, TOP[j] - 44, txt, k.LTE, a2 * (1 - k.w('marked', 0.4)), 25); k.lab(850, TOP[j] - 44, '%d MARKED' % MK[j], k.LIC, k.w('markede', 0.5, -0.3) * (1 - k.w('real', 0.5, 0.2)), 25); k.lab(830, TOP[j] - 44, '%d REAL ADMISSIONS' % AD[j], k.LGO, k.w('real', 0.6, 0.7), 25)
+        # the seven that use the word for something else
+        for tx, ty, out, mk, n_ in aside:
+            if out <= 0: continue
+            e = float(ease(out)); X_, Y_ = 500 + (n_ - 3) * 78, 772; x_ = tx + (X_ - tx) * e; y_ = ty + (Y_ - ty) * e - 40 * math.sin(math.pi * e); rl = 1.35 * e; c_, s_ = math.cos(rl), math.sin(rl); G = lambda a, b: (x_ + a * c_ - b * s_, y_ + a * s_ + b * c_); k.fill([G(0, -15), G(6, -3), G(0, 8), G(-6, -3)], k.GR * 0.95, 1.0); k.line([G(0, 6), G(1, 24), G(5, 42)], k.GR, 0.8, 1.3); k.glow(x_, y_, k.GR, 0.10, 14)
+        a_ = [k.w(q_, 0.35, -0.1) for q_ in ('est', 'pub', 'sty')]
+        for tx_, a, b in (('AN ESTIMATE OF ERRORS', a_[0], a_[1]), ("A PUBLISHER'S DISCLAIMER", a_[1], a_[2]), ('A STYLING SLIP', a_[2], 0)): k.lab(500, 806, tx_, k.LGR + 0.12, a * (1 - b), 28)
+        k.lab(500, 806, 'ONE STALK = ONE PAPER', k.LGR, k.w('took', 0.8, 0.3) * (1 - k.w('rule', 0.5, -0.1)), 26)
+        rc = k.w('rule', 0.7, 0.0) * (1 - k.w('read', 0.6, -0.3))      # the rule: a card with its words, written before the counting
+        if rc > 0:
+            k.put(k.card('s3r', 760, 72), k.q3(500, 798 + 30 * (1 - k.sp(rc)), 760, 72), 1.2, min(1, rc * 1.6)); k.lab(236, 786, 'WORDS LIKE', k.LIC, rc, 25)
+            for tx_, xx_, ky in (('error', 440, 'error'), ('mistake', 606, 'mistake'), ('bug', 768, 'bug')): h_ = k.w(ky, 0.25, -0.1); k.ink(tx_, xx_, 804, 44, k.GR * (1 - h_) + (k.IC * 0.7 + 0.3) * h_, rc * (0.55 + 1.0 * h_) * (1.0 if tau > c['marked'] else k.w('rule', 0.8, 0.5)))
+        return k.done(30, 100, 970, 850)
+
+    def k_goldthreads(s, cfg, u, tau, t):
+        """Cloth as a rate: 100 threads for 100 revised papers, the admissions in gold (2.8, 2.5 and 0.4 of a thread). Then machine learning's 827 threads across the frame with three in gold; then the same cloth twice, once plain and once mended in its own colour."""
+        k = s._K87(s, cfg, u, tau, t, (0, 270, 1920, 880)); c = k.cue; go = k.w('t3', 0.8, -0.75); back = k.w('arch', 0.9, -0.4); two = k.w('either', 0.9, -0.3); NM = ('MATHEMATICS (COMBINATORICS)', 'QUANTUM PHYSICS', 'MACHINE LEARNING'); PL = ((30, 1.0), (52, 1.0), (74, 0.8)), ((36, 1.0), (60, 1.0), (82, 0.5)), ((55, 0.4),)
+        ct = (('three', 0.0, 0.32), ('two', 0.0, 0.32), ('less', 0.25, 0.0)); w0, h0, y0 = 500, 372, 402; al1 = (1 - go)
+        if al1 > 0 or (back > 0 and two < 1):
+            for j in range(3):
+                x0 = 120 + j * 590; dr = k.w('per', 1.9, -0.75 + 0.18 * j); foc = k.w(('comb', 'quant', 'ml')[j], 0.6, -0.2); nx_ = k.w(('quant', 'ml', 'ml')[j], 0.6, -0.2) if j < 2 else 0; bright = 0.62 + 0.38 * foc * (1 - 0.35 * nx_); key, lg, st = ct[j]; G = [(i0, sh * k.w(key, 0.9, lg - 0.5 + st * n_), 1.0) for n_, (i0, sh) in enumerate(PL[j])]
+                if al1 > 0: k.cloth(x0, y0, w0, h0, 100, al1, bright, dr, ph=1.3 * j, gold=G, seed=3 + j); k.line([(x0 - 16, y0 - 3), (x0 + w0 + 16, y0 - 3)], k.IC * 0.6 + 0.2, 0.9 * al1 * min(1, dr * 3), 3.0); k.lab(x0 + w0 / 2, 808, NM[j], k.LGO if foc and not nx_ else k.LWH, al1 * max(0.45, foc) * min(1, dr * 2), 26)
+                b2 = back * (1 - two)
+                if b2 > 0: pu = max(k.ping(q, 0.2, 0.5) for q in ('arch', 'box', 'day')); y2 = 474; k.cloth(x0, y2, w0, 306, 100, b2, 0.78 + 0.5 * pu, 1.0, ph=1.3 * j, gold=[(a, b, 1.0) for a, b in PL[j]], seed=3 + j); k.lab(x0 + w0 / 2, 808, NM[j] + ' ', k.LWH, max(0.0, 2 * back - 1) * (1 - two), 26); 
+            b2 = back * (1 - two)
+            if b2 > 0: k.line([(90, 470), (1830, 470)], k.IC * 0.6 + 0.2, 1.1 * b2 * (1 + 0.8 * max(k.ping(q, 0.2, 0.5) for q in ('arch', 'box', 'day'))), 3.4)
+            k.lab(1450, 320, 'ONE THREAD = ONE REVISED PAPER', k.LGR, al1 * k.w('perse', 0.6, -0.5), 26)
+            for q, nq, tx in (('arch', 'box', 'SAME ARCHIVE'), ('box', 'day', 'SAME COMMENT BOX'), ('day', 'either', 'SAME STARTING DAY')): k.lab(1390, 392, tx, k.LTE, k.w(q, 0.3, -0.1) * (1 - k.w(nq, 0.3, -0.2)), 36)
+        gb = go * (1 - back)
+        if gb > 0:
+            wd = k.mix(500, 1740, go); xx = k.mix(1300, 90, go); G = [(i0, 1.0, k.w('t3', 0.5, -0.1 + 0.22 * n_)) for n_, i0 in enumerate((187, 402, 655))]; k.cloth(xx, 402, wd, 374, 827, gb, 1.0, 1.0, ph=2.6, gold=G, seed=5, folds=6.5, sway=5, gw=2.0); k.line([(xx - 20, 399), (xx + wd + 20, 399)], k.IC * 0.6 + 0.2, 1.0 * gb, 3.2); k.lab(960, 808, 'MACHINE LEARNING: 3 OF 827 REVISED PAPERS', k.LGO, max(0.0, 2 * gb - 1) * k.w('t3', 0.6), 28)
+        if two > 0:
+            for j, (key, tx, col) in enumerate((('fewer', 'FEWER ERRORS', k.LWH), ('orr', 'FIXED WITHOUT SAYING SO', k.LWH))):
+                x0 = 120 + 890 * j; a = two * (0.55 + 0.45 * k.w(key, 0.6, -0.2)); G = [(q, 1.0, 1.0) for q in (47, 108, 165)]; hm = k.w('orr', 0.6, -0.25); rx = x0 - 160 + 1130 * float(np.clip((tau - c['orr'] + 0.1) / 2.3, 0, 1)); md = [(x0 + a, b, c1, d1, hm * (0.42 + 0.95 * math.exp(-((x0 + a + c1 / 2 - rx + 70) / 190) ** 2))) for a, b, c1, d1 in ((96, 530, 88, 66), (214, 660, 112, 70), (352, 512, 84, 72), (436, 640, 98, 60), (540, 530, 74, 58), (660, 600, 104, 76))] if j else (); lift = 0.70 + 0.5 * k.w(key, 0.6, -0.2) - (0.18 * k.w('orr', 0.6, -0.2) if j == 0 else 0)
+                k.cloth(x0, 474, 790, 306, 210, two, lift, k.w('either', 0.8, -0.2 + 0.25 * j) if 0 else 1.0, ph=2.0, gold=G, mend=md, mr=k.w('fix', 1.4, -0.2) if j else 0, seed=7, folds=4.2, gw=1.8, rake=(rx, 110, 0.85 * hm * float(np.clip((c['orr'] + 2.35 - tau) / 0.3, 0, 1))) if j else None); k.line([(x0 - 14, 470), (x0 + 804, 470)], k.IC * 0.6 + 0.2, 1.0 * two, 3.2); k.lab(x0 + 395, 808, tx, col, k.w(key, 0.5, -0.2) * two, 32)
+            k.lab(1405, 396, 'EITHER COULD BE TRUE', k.LCO, k.w('fix', 0.5, -0.3), 32); k.lab(1405, 340, 'MENDS: AN ILLUSTRATION', k.LGR, k.w('orr', 0.6, 0.1), 24)
+        return k.done(60, 300, 1860, 850)
+
+    def k_bluntnotes(s, cfg, u, tau, t):
+        """Three pages and what went wrong with them: a plus that should be a minus cracks the theorem under it; a section is cut out and carried off with its bug; a hand writes across a whole draft. Then 45 note cards: 24 have a pin, and the pin goes into a place on the page, where a checker's lens can be scored against it."""
+        k = s._K87(s, cfg, u, tau, t, (0, 60, 1920, 880)); k.ef = 26; c = k.cue; W_, H_ = 520, 620; bt = k.w('n24', 0.8, -0.35); I_ = np.eye(3, dtype='float32')
+        def b1(d, z): rs = np.random.RandomState(51); k.print_(d, z, rs, 48, 50, 424, 3, 22, 7); k.row(d, z, 48, 178, [('b', 'Lemma 1.')], 40); k.print_(d, z, rs, 48, 292, 424, 3, 22, 7)
+        def bx(d, z): d.rounded_rectangle([3 * z, 3 * z, 421 * z, 157 * z], radius=6 * z, outline=255, width=3 * z); k.row(d, z, 24, 62, [('b', 'Main theorem.')], 44); k.print_(d, z, np.random.RandomState(52), 24, 92, 372, 2, 26, 8)
+        def b2(d, z): rs = np.random.RandomState(53); k.row(d, z, 48, 84, [('b', '4  Method')], 40); k.print_(d, z, rs, 48, 112, 424, 4, 22, 7); d.rounded_rectangle([36 * z, 222 * z, 484 * z, 432 * z], radius=3 * z, fill=255); k.print_(d, z, rs, 48, 540, 424, 3, 22, 7); k.row(d, z, 48, 510, [('b', '6  Results')], 40)
+        def bs(d, z): k.row(d, z, 14, 52, [('b', '5  Examples')], 40); k.print_(d, z, np.random.RandomState(54), 14, 82, 420, 5, 23, 7)
+        def b3(d, z): rs = np.random.RandomState(55); d.rounded_rectangle([90 * z, 50 * z, 430 * z, 66 * z], radius=5 * z, fill=235); d.rounded_rectangle([150 * z, 80 * z, 370 * z, 96 * z], radius=5 * z, fill=235); k.print_(d, z, rs, 48, 150, 424, 20, 22, 7)
+        def b4(d, z):
+            rs = np.random.RandomState(56)
+            for y, nm in ((44, 'Lemma 1.'), (152, 'Proof.')): k.row(d, z, 40, y + 14, [('b', nm)], 40); k.print_(d, z, rs, 40, y + 38, 330, 2, 20, 7)
+            k.row(d, z, 440, 58, [('b', '2  Section')], 40); k.print_(d, z, rs, 440, 82, 330, 3, 20, 7); d.rounded_rectangle([440 * z, 156 * z, 770 * z, 250 * z], radius=4 * z, outline=230, width=3 * z); d.line([(456 * z, 236 * z), (530 * z, 210 * z), (600 * z, 220 * z), (680 * z, 178 * z), (754 * z, 168 * z)], fill=230, width=5 * z)
+            k.row(d, z, 440, 286, [('b', 'Figure 1.')], 34)
+        P_ = [k.paper('s5%d' % i, W_, H_, f, 51 + i) for i, f in enumerate((b1, b2, b3))]; ent = [min(1.0, tau / 0.8), k.w('o2', 0.8, -0.35), k.w('o3', 0.8, -0.35)]; gone = [ent[1], ent[2], 0.0]; fa = 1 - bt
+        if fa > 0:
+            for i in range(3):
+                en, go = ent[i], gone[i]
+                if en <= 0: continue
+                x = 1476 + 520 * (1 - k.sp(en)) * (i > 0) - go * (1476 - 1084); y = 462 + (290 - 220 * i) * go; z = 1.10 * (1 - go) + 0.30 * go; al = min(1.0, en * (9 if i else 2.5)) * fa; 
+                if go > 0.6 and i == 0 and gone[1] > 0: pass
+                q = k.q3(x, y, W_, H_, yaw=0.05 * math.sin(0.5 * t + i) * (1 - go), rol=(-0.03 + 0.03 * i) * go, z=z); M = k.hom(W_, H_, q); k.shade(q, 0.6 * al); k.put(P_[i], q, 1.0 - 0.45 * go, al)
+                if i == 0:
+                    F_ = [('i', '(a '), ('r', '−'), ('i', ' b)² = a² ')]; F2 = [('i', ' 2ab + b²')]; w1, wp = k.wid(F_, 38), k.wid([('r', '+')], 38); k.set_(M, F_, 38, 30, 246, k.CO, 0, 0.95 * al); k.set_(M, F2, 38, 30 + w1 + wp, 246, k.CO, 0, 0.95 * al); hot = k.w('s1', 0.5, -0.1); k.set_(M, [('r', '+')], 38, 30 + w1, 246, k.CO, 0, 0.95 * al * (1 - hot)); k.set_(M, [('b', '+')], 38, 30 + w1 - 2, 246, k.CD, 0.95 * hot * al, 0.95 * hot * al, z=1 + 0.7 * hot + 0.25 * k.ping('s1')); sp_ = k.at(M, [(30 + w1 + 14, 234)])[0]; k.glow(sp_[0], sp_[1], k.CO, 0.13 * hot * al, 50 * z); ar_ = 17 * z * (1 + 0.5 * k.ping('s1')); k.fill([(sp_[0] + 1.75 * ar_ * math.cos(v), sp_[1] + 1.75 * ar_ * math.sin(v)) for v in np.linspace(0, 6.283, 40)], (0.10, 0.02, 0.012), 0.80 * hot * al); k.segs([(sp_[0] - ar_, sp_[1]), (sp_[0], sp_[1] - ar_)], [(sp_[0] + ar_, sp_[1]), (sp_[0], sp_[1] + ar_)], k.CO, 2.2 * hot * al, 2.6 * z)
+                    br = k.w('broke', 0.75, -0.1); ha = k.w('thm', 0.6, -0.1); rs = np.random.RandomState(5); cx_ = 30 + w1 + 14; n_ = 26; CR = np.stack([cx_ + np.interp(np.arange(n_), [0, 13, 25], [0, -62, -20]) + rs.uniform(-13, 13, n_) * (np.arange(n_) > 0), np.linspace(256, 588, n_)], 1); bxm = k.mask(424, 160, bx); jx = np.interp(np.arange(160) + 400, CR[:, 1], CR[:, 0]) - 48; lm = (np.arange(424)[None] < jx[:, None]).astype('float32')
+                    for sg, mk in ((-1, lm), (1, 1 - lm)):
+                        key = ('s5pt', sg); 
+                        if key not in k.T: T_ = k.paper('s5bx', 424, 160, bx, 57, 1.05).copy(); k.T[key] = T_ * mk[..., None]
+                        cx, cy = 260 + sg * 13 * ha, 480 + (18 * ha if sg > 0 else 6 * ha); an = sg * 0.055 * ha; R2 = np.array([[math.cos(an), -math.sin(an)], [math.sin(an), math.cos(an)]]); Q4 = np.array([(-212, -80), (212, -80), (212, 80), (-212, 80)]) @ R2.T + (cx, cy); k.put(k.T[key], k.at(M, Q4), 1.0 - 0.45 * go, al)
+                    if br > 0: pc = k.at(M, CR); k.line(pc + (2, 1), (0, 0, 0), 0.0); k.line(pc, k.CO, 2.0 * al * (1 - 0.4 * go), 2.6 * (0.6 + 0.4 * (1 - go)), upto=br); k.glow(*pc[int((n_ - 1) * br)], k.CO, 0.30 * al * (1 - go), 40)
+                if i == 1:
+                    cut = k.w('rem', 1.5, -0.1); fx = 330 * cut ** 1.6; fy = -26 * math.sin(math.pi * min(1, cut * 1.3)) + 150 * cut ** 2.4; sa = al * (1 - go) * float(np.clip((1.12 - cut) / 0.3, 0, 1)) if cut > 0.7 else al
+                    hole = [(36, 222), (484, 222), (484, 432), (36, 432)]; hq = k.at(M, hole); k.fill(hq, (0.012, 0.03, 0.034), al)
+                    A = k.at(M, hole + hole[:1]); k.line(A, k.CO, 1.5 * al * k.w('sec', 0.5), 1.9, dash=13)
+                    if cut < 1 or sa > 0:
+                        an = 0.22 * cut; R2 = np.array([[math.cos(an), -math.sin(an)], [math.sin(an), math.cos(an)]]); Q4 = np.array([(-224, -105), (224, -105), (224, 105), (-224, 105)]) @ R2.T + (260 + fx, 327 + fy); q4 = k.at(M, Q4); k.shade(q4, 0.5 * sa * min(1, cut * 3), 10, 26); k.put(k.paper('s5s', 448, 210, bs, 58, 1.08), q4, 1.0, sa); Mb = k.hom(448, 210, q4)
+                        bw = k.w('sec', 0.5); wk = (tau - c['sec']) * 46; bxp = 300 + 60 * math.sin(wk / 60); byp = 142 + 22 * math.sin(wk / 23); he = 0.6 * math.cos(wk / 60); O_ = lambda a, b: (bxp + a * math.cos(he) - b * math.sin(he), byp + a * math.sin(he) + b * math.cos(he)); el = lambda a, b, ra, rb: [O_(a + ra * math.cos(v), b + rb * math.sin(v)) for v in np.linspace(0, 6.283, 28)]      # a small beetle, for the bug
+                        LG = [(O_(o, 0), O_(o + 5 * sg2 * 0 + 6 * math.sin(tau * 16 + o + sg2) + (o - 0) * 0.5, sg2 * 27)) for o in (-13, 0, 13) for sg2 in (-1, 1)]
+                        for a, b in LG: k.line(k.at(Mb, [a, ((a[0] + b[0]) / 2 + 3, (a[1] + b[1]) / 2), b]), k.CO, 1.3 * bw * sa, 1.5)
+                        k.fill(k.at(Mb, el(0, 0, 23, 15)), (0.95, 0.20, 0.11), bw * sa); k.fill(k.at(Mb, el(22, 0, 8, 8)), (0.45, 0.10, 0.06), bw * sa); k.line(k.at(Mb, [O_(-22, 0), O_(16, 0)]), (0.1, 0.02, 0.01), 0.1); k.fill(k.at(Mb, el(-4, -6, 11, 3)), (1.3, 0.62, 0.45), 0.8 * bw * sa)
+                if i == 2:
+                    a0, a1 = k.at(M, [(58, 566), (468, 56)]); up = float(np.clip((tau - c['this'] - 0.35) / (c['wrong'] - c['this'] - 0.45), 0, 1)); f = np.linspace(0, 1, 70)[:, None]; P = a0 * (1 - f) + a1 * f + np.stack([5 * np.sin(9 * f[:, 0]), 7 * np.sin(6 * f[:, 0] + 1)], 1)      # one stroke across the whole draft
+                    if up > 0: k.line(P + (3, 5), k.CO, 0.35 * al, 6.0, upto=up); k.line(P, k.CO, 2.4 * al, 4.4, upto=up); k.glow(*P[int(69 * up)], k.CO, 0.16 * al, 60)
+                    if 0 < up < 1: k.pen(*P[int(69 * up)], al, L=300)
+        for i, (tx, a_, b_) in enumerate((('a sign error broke the main theorem', c['s1'], c['thm'] + 0.45), ('a section removed: a bug', c['sec'], c['bug'] - 0.1), ('this draft is wrong', c['this'], c['wrong']))):      # each note on its own slip, as it is spoken
+            v = float(np.clip((tau - a_ + 0.55) / 0.55, 0, 1)); fl = float(ease((tau - c['wrong'] - 0.12 - 0.07 * i) / 0.55))
+            if v <= 0 or fl >= 1: continue
+            e = k.sp(v); w_ = (850, 620, 540)[i]; x0, y0 = 112 + w_ / 2 - 90 * (1 - e), 232 + 134 * i; gx, gy = 1443 + (i - 7) * 58, 176; X, Y, zz = k.mix(x0, gx, fl), k.mix(y0, gy, fl) - 70 * math.sin(math.pi * fl), k.mix(1.0, 0.09, fl); al = min(1, v * 2) * (1 - max(0.0, fl * 3 - 2)); on = 1.0 if i == (0 if tau < c['sec'] - 0.5 else 1 if tau < c['this'] - 0.5 else 2) else 0.72; q = k.q3(X, Y, w_, 108, rol=(-0.012, 0.010, -0.008)[i], z=zz); k.shade(q, 0.55 * al); k.put(k.card(('s5n', i), w_, 108), q, 1.2 * on, al); k.glow(X, Y, k.GO, 0.05 * al * on, w_ * 0.3 * zz, 34); wr = float(np.clip((tau - a_ + 0.02) / (b_ - a_), 0, 1))
+            if wr > 0: k.script(tx, 64, X - (w_ / 2 - 34) * zz, Y + 20 * zz, 1.1 * al * on, wr, rol=(-0.012, 0.010, -0.008)[i], z=zz)
+        if bt > 0:
+            say = k.w('say', 0.9, -0.5); PG = k.paper('s5map', 810, 300, b4, 61); q = k.q3(1443, 628, 810, 300, z=1.0 * (0.9 + 0.1 * bt)); M = k.hom(810, 300, q); k.shade(q, 0.6 * bt); k.put(PG, q, 0.92, bt); rs = np.random.RandomState(24); has = np.zeros(45, bool); has[rs.permutation(45)[:24]] = True; SP = ((206, 44, 'lem'), (150, 152, 'pro'), (636, 44, 'se'), (600, 196, 'fig')); tk = k.w('that', 0.7, -0.2)
+            for i in range(45):
+                r_, cc = divmod(i, 15); a = float(np.clip(bt * 2.2 - 0.03 * i, 0, 1)); xx = 1443 + (cc - 7) * 58; yy = 176 + r_ * 74 - 40 * (1 - a) + 2 * math.sin(t + i); lit = say * has[i]; qq = k.q3(xx, yy, 48, 58, rol=0.05 * math.sin(i * 2.3)); k.put(k.card('s5c', 48, 58), qq, (1.0 + 1.6 * lit) if has[i] else (1.0 - 0.15 * say), a); A = np.array([(xx - 14, yy - 12 + 10 * v) for v in range(3)]); k.segs(A, A + np.array([(26, 0), (20, 0), (24, 0)]), k.GO * (0.5 + 0.5 * lit) + (0 if has[i] else 0.06), (0.55 + 0.6 * lit) * a, 1.1)
+                if lit > 0: k.dots([xx], [yy - 24], k.GO, 90 * lit * a, 3.4); k.glow(xx, yy, k.GO, 0.10 * lit * a, 26)
+            k.lab(1443, 380, '24 PINNED TO A PLACE, 21 NOT', k.LGO, k.w('say', 0.6) * (1 - 0 * tk), 27)
+            for j, (px, py, key) in enumerate(SP):              # the four kinds of place, one after another
+                a = k.w(key, 0.45, -0.15); 
+                if a <= 0: continue
+                p = k.at(M, [(px + (30 if j != 2 else 40), py)])[0]; e = k.sp(a); y_ = p[1] - 150 * (1 - e); k.line([(p[0], p[1]), (p[0] + 9, y_ - 30)], k.GO, 1.6 * a, 1.8); k.fill([(p[0] + 9 + 9 * math.cos(v), y_ - 34 + 9 * math.sin(v)) for v in np.linspace(0, 6.283, 24)], k.GO * 1.2, a); k.glow(p[0], p[1], k.GO, 0.20 * a + 0.2 * k.ping(key), 36); 
+            pt = [k.at(M, [(px + (30 if j != 2 else 40), py)])[0] for j, (px, py, _) in enumerate(SP)]; L_ = k.key([(c['that'] - 0.3, 1860, 800), (c['mach'] - 0.1, 1560, 690), (c['scored'] - 0.4, 1500, 660), (c['scored'] + 0.25, pt[1][0], pt[1][1]), (30, pt[1][0], pt[1][1])]); hit = k.w('scored', 0.4, 0.2); k.lens(L_[0], L_[1], 62, tk, mag=1.35)
+            if hit > 0: k.glow(*pt[1], k.GO, 0.5 * hit * (0.6 + 0.4 * math.sin(tau * 5)), 46); an = np.linspace(0, 6.283, 90); rr = 62 + 26 * hit; k.line(np.stack([pt[1][0] + rr * np.cos(an), pt[1][1] + rr * np.sin(an)], 1), k.GO, 1.5 * hit * (1.25 - hit * 0.6), 2.0)
+            k.lab(1443, 806, 'LENS: THE MACHINE.  PIN: THE AUTHOR.', k.LIC, tk, 27); k.lab(1443, 430, 'HOW A SCORE WOULD WORK', k.LWH, tk, 27)
+        return k.done(1010, 130, 1880, 850)
+
+    def k_hundredthousand(s, cfg, u, tau, t):
+        """A bolt of cloth unrolls: 100,000 crossings, one for each revised paper, and 1,866 of them stitched in gold. Two finished cloths lie in front of it, for the sets others published. Then one lamp, one reader, a pile of comments with only the top one read, and the cloth of the silent papers."""
+        k = s._K87(s, cfg, u, tau, t, (0, 60, 990, 880)); c = k.cue; NX, NY = 250, 400; ro = float(np.clip((tau - 0.9) / (c['pape'] - 0.9), 0, 1)); ro = 0.05 + 0.95 * (0.5 * ro + 0.5 * float(ease(ro)))
+        if 's6' not in k.T: rs = np.random.RandomState(6); X_, Z_ = np.meshgrid((np.arange(NX) + 0.5) / NX * 2 - 1, (np.arange(NY) + 0.5) / NY); X_, Z_ = X_.ravel().astype('float32'), Z_.ravel().astype('float32'); g = np.zeros(NX * NY, bool); g[rs.permutation(NX * NY)[:1866]] = True; k.T['s6'] = (X_, Z_, g, rs.uniform(0, 1, NX * NY).astype('float32'), rs.uniform(0.75, 1.25, NX * NY).astype('float32'))
+        X_, Z_, G_, R_, J_ = k.T['s6']; push = k.w('others', 1.2, -0.7) * (1 - 0.40 * k.w('adds', 1.0)) * (1 - k.w('one', 1.0, -0.7)); pil = k.w('latest', 0.9, -0.9) * (1 - k.w('sil', 0.8, -0.5)); rd = k.w('one', 0.8, -0.6); dim = (1 - 0.45 * push) * (1 - 0.93 * rd * (1 - k.w('sil', 1.2, -0.4)))
+        top, dep = k.mix(180, 164, push), k.mix(590, 330, push)
+        def proj(x, z, h): sc = 0.70 + 0.30 * z; return 500 + 455 * sc * x, top + dep * (0.72 * z + 0.28 * z * z) - h * sc
+        wave = 15 * np.sin(5.2 * Z_ + 2.1 * X_ + 0.55 * t) + 8 * np.sin(9 * X_ - 3 * Z_ - 0.4 * t); slope = np.cos(5.2 * Z_ + 2.1 * X_ + 0.55 * t) * 0.55 + 0.45 * np.cos(9 * X_ - 3 * Z_ - 0.4 * t); on = Z_ <= ro; x, y = proj(X_, Z_, wave); edge = np.clip((ro - Z_) * 60, 0, 1); L = (0.55 + 0.38 * slope) * J_ * edge * dim; sil = k.w('sil', 1.0, -0.2); sw = np.exp(-((X_ + 1.3 - 2.6 * float(np.clip((tau - c['sil']) / 3.4, 0, 1))) / 0.22) ** 2) * sil; L = L * (1 + 0.9 * sw)
+        pl = on & ~G_; col = np.array([0.20, 0.36, 0.38], 'float32'); k.dots(x[pl], y[pl], col, L[pl] * 3.6 * (0.62 + 0.38 * Z_[pl]) * (0.75 + 0.25 * (1 - push)), 0.82)
+        gl = float(np.clip((tau - c['nine'] + 0.55) / 1.3, 0, 1)); ga = np.clip(gl * 1.4 - 0.4 * R_[G_], 0, 1) * (Z_[G_] <= ro); ea = k.w('each', 1.6, -0.2) * (1 - k.w('notnew', 0.8)); pr = k.ping('rat', 0.3, 1.0); gb = ga * (0.9 + 0.1 * slope[G_]) * (dim ** 0.6) * (1 + 1.2 * pr) * (1 - 0.45 * sil); gx, gy = x[G_], y[G_]; tw = 0.8 + 0.35 * np.sin(3 * t + 40 * R_[G_]); k.dots(gx, gy, k.GO, gb * tw * 15.0 * (0.55 + 0.45 * Z_[G_]), 1.35 + 0.15 * Z_[G_]); k.glow(500, top + dep * 0.55, k.GO, 0.055 * gl * dim, 330, 0.30 * dep)
+        if ea > 0:                                              # each one puts up its own small tag
+            h = (9 + 13 * Z_[G_]) * np.clip(ea * 1.5 - 0.5 * (1 - Z_[G_]), 0, 1); A = np.stack([gx, gy], 1); B = A + np.stack([0 * h, -h], 1); k.segs(A, B, k.GO, 0.5 * ga * (0.4 + 0.6 * Z_[G_]), 0.8); k.segs(B, B + np.stack([0.55 * h, 0.18 * h], 1), k.GO, 1.0 * ga * (0.4 + 0.6 * Z_[G_]), 1.0)
+        if ro < 1:                                              # the bolt itself
+            r_ = 34 * (1.15 - 0.55 * ro) + 8; xa, ya = proj(np.array([-1.0, 1.0]), np.array([ro, ro]), np.array([0, 0])); f1 = float(np.clip((1 - ro) * 12, 0, 1)); n_ = 9
+            for i in range(n_): v = (i + 0.5) / n_ * 2 - 1; b = (0.35 + 0.65 * math.sqrt(1 - v * v)) * (0.7 + 0.3 * math.sin(v * 3 - 20 * ro + 1)); k.fill([(xa[0] - 8, ya[0] + v * r_ - r_ / n_ - 1 - r_ * 0.5), (xa[1] + 8, ya[1] + v * r_ - r_ / n_ - 1 - r_ * 0.5), (xa[1] + 8, ya[1] + v * r_ + r_ / n_ + 1 - r_ * 0.5), (xa[0] - 8, ya[0] + v * r_ + r_ / n_ + 1 - r_ * 0.5)], np.array([0.15, 0.27, 0.29]) * b, f1)
+            for xq in (xa[0] - 8, xa[1] + 8): k.fill([(xq + 10 * math.cos(a), ya[0] - r_ * 0.5 + r_ * math.sin(a)) for a in np.linspace(0, 6.283, 30)], (0.10, 0.19, 0.20), f1)
+        fr_ = k.w('free', 0.5, -0.75) * (1 - k.w('hun', 0.8, 0.9))      # it is free: a tag on the bolt, and that is all it says
+        if fr_ > 0 and ro < 1:
+            xt, yt = float(xa[1]) - 86, float(ya[0]) + r_ * 0.55; sg = 0.16 * math.sin(2.6 * tau) * (0.4 + 0.6 * math.exp(-0.6 * max(0, tau - c['free']))); T_ = np.array([[math.cos(sg), -math.sin(sg), xt], [math.sin(sg), math.cos(sg), yt], [0, 0, 1]], 'float32'); k.line(k.at(T_, [(0, -6), (0, 46)]), k.WHT * 0.7, 1.0 * fr_, 1.5); tq = k.at(T_, [(-92, 44), (92, 44), (92, 134), (-92, 134)]); k.shade(tq, 0.5 * fr_); k.put(k.paper('s6t', 184, 90, lambda d, z: d.ellipse([85 * z, 6 * z, 99 * z, 20 * z], fill=255), 66), tq, 1.05, fr_); k.set_(k.hom(184, 90, tq), [('hand', 'free')], 66, 48, 68, k.CO, 0, 0.98, k.w('free', 0.45, -0.15), 2)
+        k.lab(500, 806, 'ONE STITCH = ONE REVISED PAPER', k.LGR, k.w('hun', 0.7, -0.4) * (1 - k.w('nine', 0.4, 0.3)), 26); k.lab(500, 806, 'GOLD = AN ERROR ITS AUTHOR LABELLED', k.LGO, k.w('nine_', 0.6) * (1 - k.w('notnew', 0.5, -0.1)), 26)
+        # the cloths others have finished
+        for j, (key, tx) in enumerate((('maths', 'FOR MATHEMATICS'), ('withd', 'FROM WITHDRAWN PAPERS'))):
+            a = k.w('others', 0.8, 0.25 * j - 0.1) * (1 - k.w('adds', 0.7, -0.1))
+            if a <= 0: continue
+            e = k.sp(a); x0 = 70 + 450 * j; yy = 560 + 120 * (1 - e); nm = k.w(key, 0.5, -0.2); k.fill([(x0 - 8, yy + 14), (x0 + 418, yy + 14), (x0 + 430, yy + 238), (x0 - 20, yy + 238)], (0, 0, 0), 0.6 * a); G = [(q, 1.0, 0.75 + 0.35 * nm) for q in ((17, 43, 68) if j == 0 else (20, 47, 71))]; k.cloth(x0, yy + 18, 410, 190, 88, a, 0.55, 1.0, ph=j + 0.5, gold=(), seed=20 + j, col=(0.30, 0.30, 0.34), fr=10); k.cloth(x0 - 6, yy, 422, 172, 88, a, 0.75 + 0.35 * nm, 1.0, ph=j, gold=G, seed=22 + j, col=(0.34, 0.33, 0.36), fr=12); k.lab(x0 + 205, 780, tx, k.LWH, a * nm, 27)
+        k.lab(500, 510, 'ALREADY PUBLISHED BY OTHERS', k.LGR, k.w('others', 0.6) * (1 - k.w('adds', 0.5)), 25)
+        ga2 = k.w('gap', 0.7, -0.75) * (1 - rd); ra2 = k.w('rat', 0.6, -0.2) * (1 - rd); k.lab(250, 806, 'THE RATE', k.LGO, ra2, 30); k.lab(720, 806, 'THE GAP', k.LGO, ga2, 30)
+        if ra2 > 0:                                             # 100 revised papers, 1.87 of them gold
+            ii = np.arange(100); X = 250 + (ii % 20 - 9.5) * 18.0; Y = 706 + (ii // 20) * 18.0; gd = np.isin(ii, (33, 71)); k.dots(X[~gd], Y[~gd], k.GR, 14 * ra2, 2.3); k.dots(X[gd], Y[gd], k.GO, 95 * ra2 * np.array([1.0, 0.87]), 3.6)
+        for v, h in enumerate((2.8, 2.5, 0.4)): x_ = 632 + 66 * v; k.fill([(x_, 790), (x_ + 44, 790), (x_ + 44, 790 - 36 * h * ga2), (x_, 790 - 36 * h * ga2)], k.GO * 0.8, ga2); k.glow(x_ + 22, 790 - 18 * h, k.GO, 0.12 * ga2, 26, 10 + 14 * h)
+        # one reader: 52 cards go under the one lens, one at a time, and it alone says which pile
+        ct = k.w('one', 0.9, -0.4) * (1 - k.w('sil', 0.8, -0.3)); sa = rd * (1 - k.w('latest', 0.5, -1.1))
+        if sa > 0:
+            rs = np.random.RandomState(52); no = np.zeros(52, bool); no[rs.permutation(np.arange(3, 50))[:7]] = True; T0, dT = c['one'] - 0.1, (c['latest'] - 1.9 - c['one']) / 52; lx0, ly0 = 330, 430; ng = nb = 0
+            for i in range(52):
+                if no[i]: gx, gy = 588 + nb * 48, 640; nb += 1
+                else: gx, gy = 556 + (ng % 9) * 44, 246 + (ng // 9) * 60; ng += 1
+                p_ = (tau - T0 - i * dT) / 0.62; w1, h1 = 40, 50; c0 = k.GR * 0.55
+                if p_ <= 0: X, Y, z = 116 + (i % 3) * 3, 610 - (51 - i) * 5.4, 1.35; al = sa; lit = 0
+                else: a = float(ease(p_ / 0.45)); b = float(ease((p_ - 0.55) / 0.45)); X = k.mix(k.mix(116, lx0, a), gx, b); Y = k.mix(k.mix(610 - (51 - i) * 5.4, ly0, a), gy, b) - 46 * math.sin(math.pi * b); z = k.mix(k.mix(1.35, 2.1, a), 1.0, b); al = sa; lit = float(np.clip((p_ - 0.45) * 6, 0, 1))
+                cl = k.GR * 0.75 if no[i] else k.GO; q = k.q3(X, Y, w1, h1, z=z, rol=0.04 * math.sin(i * 2.1)); k.fill(q, k.GR * 0.42 * (1 - lit) + cl * (0.80 if not no[i] else 0.45) * lit, al); k.fill(k.q3(X, Y, w1 - 4 / z, h1 - 4 / z, z=z, rol=0.04 * math.sin(i * 2.1)), np.array([0.035, 0.065, 0.080]) + cl * 0.10 * lit, al)
+                if p_ > 0 or i % 1 == 0 and i < 3: A = np.array([(X - 11 * z, Y + (v - 1) * 10 * z) for v in range(3)]); k.segs(A, A + np.array([(22, 0), (16, 0), (20, 0)]) * z, cl * lit + k.GR * (1 - lit), 0.9 * al, 1.2)
+            k.lens(lx0 + 5 * math.sin(1.1 * tau), ly0 + 4 * math.sin(1.7 * tau), 100, 1.0 * rd if pil <= 0 else 0.0, mag=1.25, lit=0.7); k.glow(lx0, ly0, k.IC, 0.16 * sa * (k.ping('me', 0.3, 1.2) + 0.5), 120)
+            k.lab(732, 178, '45 REAL ADMISSIONS', k.LGO, sa * k.w('one', 0.6, 0.3), 27); k.lab(732, 690, '7 SOMETHING ELSE', k.LGR, sa * k.w('one', 0.6, 0.3), 27); k.lab(500, 806, 'ONE READER, NO SECOND', k.LIC, sa * k.w('one', 0.6), 28)
+        if pil > 0:
+            e = k.sp(pil)
+            for i in range(4):                                  # the pile of one paper's comments: only the newest was read
+                yy = 610 - 62 * i + 60 * (1 - e); q = k.q3(620 + 14 * i, yy, 480, 104, rol=0.02 * (i - 1.5)); k.shade(q, 0.6 * pil); tp = i == 3; k.put(k.card('s6c', 480, 104), q, 1.7 if tp else 0.55, min(1, pil * 2)); P = np.stack([np.linspace(420 + 14 * i, 780 + 14 * i, 220), yy + (2 if tp else -34) + 7 * np.sin(np.linspace(0, 70, 220) + i) * (0.6 + 0.4 * np.sin(np.linspace(0, 23, 220) + 2 * i))], 1); k.line(P, k.GO, (1.5 if tp else 0.28) * pil, 1.8)
+            k.lab(620, 296, 'LATEST COMMENT: READ', k.LGO, pil * k.w('latest', 0.5), 27); k.lab(640, 690, 'EARLIER ONES: NOT READ', k.LGR, pil * k.w('latest', 0.5, 0.5), 27)
+        if pil > 0: go_ = pil if tau < c['latest'] + 1 else 1.0; k.lens(k.mix(330, 670 + 110 * math.sin(0.9 * (tau - c['latest'])), go_), k.mix(430, 426, go_), k.mix(100, 80, go_), 1.0 if tau < c['latest'] + 1 else pil, mag=1.3, lit=0.9)
+        k.lab(500, 806, 'NO NOTE: NO WAY TO TELL FROM HERE', k.LWH, k.w('nothing', 0.6, -0.3), 28)
+        return k.done(40, 120, 960, 850)
+
+    def k_heldthreads(s, cfg, u, tau, t):
+        """Ten guesses as ten threads with a weight on each: six hold, four snap, in the real order. Then the planned full year around the 45. Then the practice ground: old versions laid out, their gold notes put away under a cover, and the checker's lens arriving at the edge."""
+        k = s._K87(s, cfg, u, tau, t, (985, 60, 1920, 880)); k.ef = 26; c = k.cue; HIT = (0, 1, 1, 0, 1, 0, 1, 1, 1, 0); GX = [1040, 1112, 1184, 1256, 1372, 1444, 1516, 1632, 1704, 1776]; a1 = 1 - k.w('year', 0.6, -0.5); a2 = k.w('year', 0.7, -0.2) * (1 - k.w('then', 0.6, -0.2)); a3 = k.w('then', 0.8, 0.0)
+        if a1 > 0:
+            y0 = 210; en = min(1.0, max(0.0, tau - 0.1) / 0.5)
+            for x0, x1, nm in ((1014, 1282, 'FIRST LOOK'), (1346, 1542, 'SECOND LOOK'), (1606, 1802, 'THIRD LOOK')): k.rod((x0, y0), (x1, y0), 7, k.IC, lit=0.35 * a1, glass=0.6, al=a1); k.lab((x0 + x1) / 2, y0 - 62, nm, k.LWH, a1, 26)
+            for i, (x, h) in enumerate(zip(GX, HIT)):
+                T0 = 1.05 + 0.10 * i; q = tau - T0; sw = 5 * math.sin(2.2 * t + i) * (1 - 0.6 * min(1, max(0, q + 0.5))); L_ = 400 + 14 * math.sin(i * 1.9); load = float(np.clip((q + 0.45) / 0.45, 0, 1)); st = 16 * load * (1 if h else 1.5); yb = y0 + L_ * en + st
+                if h or q < 0:
+                    f = np.linspace(0, 1, 50); P = np.stack([x + sw * f ** 1.5, y0 + 6 + (yb - y0) * f], 1); held = float(np.clip(q / 0.3, 0, 1)) if h else 0; cl = k.GR * (1 - held) + k.GO * held; k.line(P, cl, (1.0 + 0.7 * held) * a1 * en, 2.2); wx, wy, wr, wa = x + sw, yb, 0, 1
+                    if held: k.glow(x + sw / 2, y0 + L_ / 2, k.GO, 0.12 * held * a1, 15, 150)
+                else:                                           # the ones that did not hold: a frayed end above, the weight gone
+                    cut = 0.42 + 0.05 * math.sin(i * 3); f = np.linspace(0, 1, 40); bk = math.exp(-3.0 * q); P = np.stack([x + 12 * math.sin(9 * q) * bk * f ** 2 + 8 * f ** 2, y0 + 6 + L_ * cut * f * (1 - 0.18 * bk)], 1); k.line(P, k.CO, 1.2 * a1, 2.0); e_ = P[-1]; k.segs(np.repeat(e_[None], 4, 0), e_ + np.array([(-9, 15), (-2, 19), (5, 17), (12, 11)]), k.CO, 0.9 * a1, 1.1); wx, wy, wr, wa = x + sw + 14 * q, yb + 640 * q * q, 0.9 * q, float(np.clip(1.6 - 2.6 * q, 0, 1)) if yb + 640 * q * q < 830 else 0
+                if wa > 0: c_, s_ = math.cos(wr), math.sin(wr); G = lambda a, b: (wx + a * c_ - b * s_, wy + a * s_ + b * c_); k.fill([G(-9, 0), G(9, 0), G(19, 44), G(-19, 44)], (0.16, 0.25, 0.28), a1 * en * wa); k.fill([G(-9, 0), G(-3, 0), G(-9, 44), G(-19, 44)], (0.36, 0.52, 0.56), a1 * en * wa); k.line([G(-9, 0), G(0, -9), G(9, 0)], k.IC, 0.8 * a1 * en * wa, 1.8)
+            k.lab(1408, 734, '6 HELD, 4 SNAPPED', k.LGO, a1 * k.w('held', 0.4, -0.3), 34)
+        if a2 > 0:
+            gr = float(np.clip((tau - c['sev'] + 1.2) / 1.9, 0, 1)); xe = k.mix(1190, 1870, ease(gr)); k.cloth(1016, 250, 170, 400, 34, a2, 0.95, 1.0, ph=0.4, seed=31, sway=0); rs = np.random.RandomState(45); f4 = k.to('f45', 0.6, 0.35)
+            A = np.stack([1034 + (np.arange(45) % 5) * 33.0, 276 + (np.arange(45) // 5) * 42.0], 1) + rs.uniform(-5, 5, (45, 2)); k.segs(A - (7, 7), A + (7, 7), k.GO, 1.5 * a2 * np.clip(f4 * 2 - np.arange(45) / 45, 0, 1), 2.4); k.segs(A - (7, -7), A + (7, -7), k.GO, 1.5 * a2 * np.clip(f4 * 2 - np.arange(45) / 45, 0, 1), 2.4); k.glow(1100, 450, k.GO, 0.14 * a2 * f4, 80, 170)
+            if gr > 0:
+                k.line([(1192, 250), (xe, 250)], k.IC, 1.1 * a2, 1.7, dash=12); k.line([(1192, 650), (xe, 650)], k.IC, 1.1 * a2, 1.7, dash=12); k.line([(xe, 250), (xe, 650)], k.IC, 1.1 * a2 * (gr > 0.05), 1.7, dash=12); nc, nr = 34, 10; ii = np.arange(nc * nr); X = 1208 + (ii % nc) * 19.6 + rs.uniform(-4, 4, nc * nr); Y = 272 + (ii // nc) * 39.5 + rs.uniform(-7, 7, nc * nr); o = np.clip((xe - X) / 30, 0, 1); B = np.stack([X, Y], 1)
+                for sg in (1, -1): k.segs(B - (4.5, 4.5 * sg), B + (4.5, 4.5 * sg), k.GO * 0.55 + k.IC * 0.2, 0.42 * o * a2, 1.1)
+            k.lab(1100, 668, '45 SO FAR', k.LGO, a2 * f4, 27); k.lab(1530, 668, 'A FULL YEAR: STILL TO DO', k.LIC, a2 * k.w('sev', 0.6, -0.4), 27)
+            ev = k.w('every', 0.6, -0.2) * (1 - k.w('turn', 0.5, 0.0)) * a2
+            for i in range(4):
+                if ev <= 0: break
+                q = k.q3(1530 + 16 * i, 560 - 62 * i + 40 * (1 - k.sp(ev)), 460, 100, rol=0.02 * (i - 1.5)); k.shade(q, 0.6 * ev); lt = k.w('every', 0.4, 0.05 + 0.16 * (3 - i)); k.put(k.card('s6c', 480, 104), q, 0.6 + 1.0 * lt, ev); f = np.linspace(0, 1, 220); k.line(np.stack([1340 + 16 * i + 340 * f, 534 - 62 * i + 40 * (1 - k.sp(ev)) + 7 * np.sin(70 * f + i) * (0.6 + 0.4 * np.sin(23 * f + 2 * i))], 1), k.GO, (0.3 + 1.2 * lt) * ev, 1.8)
+            pass
+        if a3 > 0:
+            hid = k.w('without', 1.0, -0.15); ar = k.w('hand', 1.6, -0.2); cn = k.w('count', 0.8, -0.2); fin = k.w('finds', 0.9, -0.85); PG = k.paper('s7p', 330, 360, lambda d, z: (d.rounded_rectangle([54 * z, 28 * z, 276 * z, 44 * z], radius=5 * z, fill=245), k.row(d, z, 30, 104, [('b', 'Lemma 4.')], 38), k.print_(d, z, np.random.RandomState(71), 30, 128, 270, 10, 22, 8)), 71)
+            pan = 0.10 * math.sin(0.22 * (tau - c['then'])) ; pr = lambda X, Z: (1446 + 338 * (X + pan * (Z - 0.3)) / (0.58 + Z), 176 + 318 / (0.58 + Z)); tx, ty = 1446, 752; front = None
+            for r_, m_ in reversed(list(enumerate((2, 5, 7, 11, 13)))):      # old versions laid out on the ground, row behind row
+                Z0 = 0.05 + 0.80 * r_; fade = (1.0, 0.86, 0.62, 0.42, 0.26)[r_]
+                for i in range(m_):
+                    d_ = float(np.clip(a3 * 2.6 - 0.22 * r_ - 0.05 * abs(i - (m_ - 1) / 2), 0, 1))
+                    if d_ <= 0: continue
+                    X0 = (i - (m_ - 1) / 2) * (0.86 if r_ == 0 else 0.80); up_ = 50 * (1 - k.sp(d_)) / (0.58 + Z0); h_ = 0.33; q = np.array([pr(X0 - h_, Z0 + 0.62), pr(X0 + h_, Z0 + 0.62), pr(X0 + h_, Z0), pr(X0 - h_, Z0)], 'float32') - np.array([0, up_], 'float32')
+                    if q[:, 0].max() < 985 or q[:, 0].min() > 1920: continue
+                    if r_ < 2: k.shade(q, 0.5 * d_, 4, 8)
+                    k.put(PG, q, 0.98 * fade, d_)
+                    if r_ == 0 and i == 1: front = q
+                    e = float(np.clip(hid * 2.3 - 0.16 * r_ - 0.05 * i, 0, 1)); e2 = float(ease(e)); na = d_ * fade ** 0.4 * (1 - float(np.clip((e - 0.84) / 0.16, 0, 1)))
+                    if na > 0: M = k.hom(330, 360, q); n0 = k.sub(M, 150, 250, 168, 84); cc = n0.mean(0); tg = k.q3(tx, ty, 90, 40); nq = (n0 * (1 - e2) + tg * e2).astype('float32'); nq[:, 1] -= 70 * math.sin(math.pi * e2); k.put(k.card('s7n', 168, 84), nq, 1.5, na); Mn = k.hom(168, 84, nq); g = np.linspace(0, 1, 90 if r_ < 2 else 24); k.line(k.at(Mn, np.stack([22 + 124 * g, 42 + 10 * np.sin(30 * g + i)], 1)), k.GO, 1.5 * na, (1.9, 1.3, 1.0, 0.9, 0.9)[r_]); k.glow(*nq.mean(0), k.GO, 0.12 * na * fade, 60 * fade ** 2 + 8, 26 * fade ** 2 + 6)
+            L_ = k.key([(c['hand'] - 0.2, 2060, 300), (c['hand'] + 1.7, 1838, 268), (c['notes'], 1800, 292), (c['finds'] - 0.9, 1806, 276), (c['finds'] + 0.05, 1770, 300), (30, 1770, 300)])
+            if fin > 0 and front is not None:                   # its light reaches the first page, and the film stops there
+                fc = front.mean(0); far = np.array(L_); sp_ = far + (fc - far) * fin; k.lamp(1 + fin * (0.75 * k.pool(sp_[0], sp_[1], 150, 80)) - 0.22 * fin * (1 - k.pool(sp_[0], sp_[1], 330, 220))); k.seg8(far, sp_, k.IC, 0.13 * fin, 46); k.glow(sp_[0], sp_[1], k.IC, 0.22 * fin, 130, 62)
+            k.lens(L_[0], L_[1], 108, ar, mag=1.4, lit=0.5 + 0.8 * fin); k.glow(L_[0], L_[1], k.IC, 0.10 * ar + 0.16 * fin, 110)
+            if hid > 0:                                         # the cover the notes go under
+                q = k.q3(tx, ty, 440, 62); k.shade(q, 0.6 * hid); k.put(k.card('s7h', 440, 62), q, 1.1, min(1, hid * 2)); k.lab(tx, ty - 17, 'NOTES HIDDEN', k.LGO, k.w('notes', 0.5, -0.4) * (1 - cn), 28); k.lab(tx, ty - 18, 'ERRORS FOUND: ?', k.LIC, k.w('count', 0.5, 0.55), 30)
+            k.lab(tx, 796, 'THE TEST: NOT RUN YET', k.LGR, cn, 25)
+        return k.done(1010, 130, 1880, 850, last=True)
+    # <<< new_kinds_idea87.py
     def k_twin(s, cfg, u, tau, t):
         """Two columns growing side by side from the same floor over the same years ('grow'): the median paper in pages and the mean abstract in words, each drawn against its own 2019 height, so the two rises can be compared."""
         n, r, g, P, C, S = s.base(); grow = s.kv(cfg, 'grow', u, [0, 1], [0.1, 0.65]); cols = ((-0.5, 11, 18, 'THE PAPER', '%d PAGES', s.CORAL * 2.0), (0.5, 144, 180, 'ITS ABSTRACT', '%d WORDS', np.array([0.4, 1.0, 0.85], 'float32') * 1.5)); m = (n - 2000) // 2; base = -0.62
