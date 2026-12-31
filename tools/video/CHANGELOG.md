@@ -435,3 +435,24 @@ label that read as a count ("48 in 100") to "58 of 120 drawn: about 48 in 100", 
 before the next thing arrives, kept the glass level off both marks, and shortened on-screen words that did not fit.
 Nothing is drawn between the two Decembers, and nothing names a cause for the growing pile. Not to be reused in other
 videos.
+
+133. 31 Dec 2026, Epic result of the day: "Unpublished maths from AI labs just put an end date on the web's locks"
+(episode `episodes/epic-2026-12-31-web-locks-end-date.json`, its timing script and the small check beside it, with the
+check's printed output). On 30 December 2026 five US agencies said that mathematical discoveries by US AI labs put some
+traditional public-key cryptography at risk, and the standards institute's timeline page marks elliptic curves under 384
+bits as deprecated now and disallowed after 31 December 2027, where October's plan said after 2035. No method is
+published, no broken key is shown and no lab is named; the video says so in its own scene and on screen. The statements
+and the timeline page were read at source by an automated reader. Check, five guesses written first, one run: of the 115
+master keys on the build machine's trusted list, 76 are RSA, 35 are on P-384, 3 on P-256, 1 on P-521 and none is
+quantum-safe; all five guesses held. Score, the AI's own judgment: size 5, proof 2, reach 5, 12 of 15. Eight new picture
+kinds by the Opus helper, two takes, in blue: one padlock that becomes a field of tagged locks and then a closed folder of
+mathematics; a drawn statement signed by five offices and a rulebook page that rewrites itself; a road of arches where
+the lock at 2035 is carried back to the end of 2027 and two more follow to 2032; mountains for hard open problems, with a
+dotted quantum computer that is not built yet and lights for the AI labs; three empty glass cases (not published, not
+shown, not named) and people standing outside a closed door; 115 keys sorted on hooks, with an empty row for
+quantum-safe; two crystal balls marked IF and IF NOT; and a standards table where one date changes. The kinds need
+`solids1231.c` compiled beside `viz3.py` (the compiled file is not kept here). Between takes the source check restored a
+missing label for RSA and the larger curves, kept "NOT PUBLISHED" on screen for the whole of its case, enlarged the IF
+and IF NOT labels, and added "THE STATEMENT'S WORDS, NOT A SHOWN RESULT" where the statement's wording is drawn. Known
+soft spots: the last scene is quiet for about five seconds before the date changes, and its closing line still reads
+"full write-up" where this video has sources only. Not to be reused in other videos.

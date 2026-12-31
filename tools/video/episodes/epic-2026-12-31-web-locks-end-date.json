@@ -1,0 +1,709 @@
+[
+ {
+  "id": "s1",
+  "label": "EPIC RESULT",
+  "look": "particles",
+  "theme": "blue",
+  "series": "EPIC RESULT  ·  31 DEC 2026",
+  "layout": "hero",
+  "thumb_at": 0.8,
+  "screen": [
+   {
+    "t": "tag",
+    "text": "FIVE US AGENCIES  ·  30 DECEMBER 2026",
+    "st": 0,
+    "col": "coral"
+   },
+   {
+    "t": "title",
+    "text": "The web's locks just got an end date.",
+    "st": 0,
+    "px": 80,
+    "reveal": "words"
+   }
+  ],
+  "parts": [
+   [
+    "Epic result. On the thirtieth of December, the United States put an end date on the locks that guard much of the internet. Your bank login. The passkeys in your phone. The padlock in your browser.",
+    0
+   ],
+   [
+    "The reason given is new mathematics, from America's AI labs. And it has not been shown to the public.",
+    1
+   ]
+  ],
+  "viz": {
+   "kind": "enddate",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "put": 4.69,
+    "end": 5.29,
+    "ende": 6.19,
+    "locks": 6.39,
+    "much": 7.19,
+    "net": 8.19,
+    "bank": 8.99,
+    "login": 9.79,
+    "pass_": 10.39,
+    "phone": 11.79,
+    "pad": 12.19,
+    "brow": 13.47,
+    "reason": 14.59,
+    "new": 15.99,
+    "maths": 17.09,
+    "labs": 18.99,
+    "andit": 19.79,
+    "shown": 20.89,
+    "pub": 21.93
+   }
+  }
+ },
+ {
+  "id": "s2",
+  "label": "WHAT WAS PUBLISHED",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Five agencies, one statement",
+    "st": 0,
+    "size": 64,
+    "px": 64
+   },
+   {
+    "t": "bar",
+    "text": "Intelligence, the White House cyber office, the NSA, cyber defence, and NIST.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Their words: discoveries by US AI labs \"pose a risk to some traditional public key cryptography.\"",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "The same day, NIST rewrote its timetable.",
+    "st": 1,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "READ AT THE SOURCE, BY AN AUTOMATED READER: THE STATEMENTS OF 2 AND 30 DEC, AND NIST'S TIMETABLE PAGE",
+    "st": 0
+   }
+  ],
+  "parts": [
+   [
+    "Here is what was published. Five US agencies signed one statement: the intelligence chiefs, the White House cyber office, the NSA, the cyber defence agency, and the standards institute, NIST.",
+    0
+   ],
+   [
+    "It says that mathematical discoveries by American AI labs put some of the public-key codes in everyday use at risk. The same day, NIST rewrote its timetable. That is the rulebook government systems must follow, and much of industry copies.",
+    1
+   ]
+  ],
+  "viz": {
+   "kind": "fivehands",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "here": 0.48,
+    "five": 2.18,
+    "signed": 3.88,
+    "one": 4.28,
+    "intel": 5.78,
+    "white": 7.58,
+    "nsa": 10.08,
+    "cyb": 11.48,
+    "nist": 15.52,
+    "it": 16.48,
+    "math": 17.18,
+    "disc": 17.98,
+    "labs": 20.58,
+    "some": 21.48,
+    "codes": 22.68,
+    "risk": 25.38,
+    "same": 26.38,
+    "rewrote": 27.68,
+    "time": 28.98,
+    "rule": 29.88,
+    "gov": 30.48,
+    "must": 31.58,
+    "follow": 32.38,
+    "much": 32.78,
+    "copies": 33.68
+   }
+  }
+ },
+ {
+  "id": "s3",
+  "label": "THE DATES",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Eight years, gone in an afternoon",
+    "st": 2,
+    "size": 64,
+    "px": 52
+   },
+   {
+    "t": "bar",
+    "text": "P-256, one of the most used curves. October's plan: out after 2035.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Now: use at your own risk. No new use after 31 Dec 2027. Ed25519 too.",
+    "st": 1,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "RSA and the larger curves: marked risky after 2028, out after 2032.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "These codes are called elliptic curves, and one of the most used is named P-256. In October, its retirement was set for the end of twenty thirty-five.",
+    0
+   ],
+   [
+    "Now it is marked use at your own risk, starting now. And no new use after the end of twenty twenty-seven.",
+    1
+   ],
+   [
+    "Eight years, gone in one afternoon. The older code called RSA, and the bigger curves, follow a few years behind.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "lightpath",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "these": 0.44,
+    "ell": 1.74,
+    "curves": 2.94,
+    "named": 4.64,
+    "p256": 7.44,
+    "oct": 7.44,
+    "ret": 8.54,
+    "set_": 9.34,
+    "y35": 10.73,
+    "y35e": 11.22,
+    "now": 11.77,
+    "use": 13.24,
+    "risk": 15.04,
+    "now2": 15.84,
+    "nonew": 16.44,
+    "after": 17.74,
+    "y27": 18.99,
+    "y27e": 19.45,
+    "eight": 19.64,
+    "years": 20.54,
+    "gone": 21.04,
+    "noon": 22.64,
+    "older": 23.54,
+    "rsa": 25.34,
+    "bigger": 26.64,
+    "follow": 27.74,
+    "few": 28.14,
+    "behind": 29.26
+   }
+  },
+  "layout": "right"
+ },
+ {
+  "id": "s4",
+  "label": "THE STRANGE PART",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Not a quantum computer. Mathematics.",
+    "st": 0,
+    "size": 64,
+    "px": 62
+   },
+   {
+    "t": "bar",
+    "text": "For years, the fear was a quantum computer that does not exist yet.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "The new statement does not point to one.",
+    "st": 1,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "2 December: the models had solved some of the hardest open problems in mathematics.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "NIST'S TIMETABLE PAGE GIVES BOTH REASONS: PROGRESS TOWARD A QUANTUM COMPUTER, AND THE LABS' ADVANCES",
+    "st": 1
+   }
+  ],
+  "parts": [
+   [
+    "Here is the strange part. For years, the reason to change these locks was a quantum computer that does not exist yet.",
+    0
+   ],
+   [
+    "This statement does not point to one. It points to mathematics, done now, at AI labs.",
+    1
+   ],
+   [
+    "Four weeks earlier, the government's first statement said these models had solved some of the hardest open problems in mathematics, and that this has real consequences for codes.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "nightridge",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "here": 0.59,
+    "years": 2.79,
+    "reason": 3.79,
+    "locks": 4.89,
+    "quant": 5.99,
+    "comp": 7.49,
+    "exist": 8.66,
+    "this": 9.49,
+    "not_": 10.49,
+    "one": 11.39,
+    "points": 11.79,
+    "math": 13.19,
+    "done": 13.49,
+    "labs": 15.73,
+    "four": 15.89,
+    "gov": 17.29,
+    "these": 19.39,
+    "solved": 20.19,
+    "hard": 21.09,
+    "prob": 22.79,
+    "cons": 25.89,
+    "codes": 27.43
+   }
+  }
+ },
+ {
+  "id": "s5",
+  "label": "THE CATCH",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Nobody outside can check it",
+    "st": 0,
+    "size": 64,
+    "px": 62
+   },
+   {
+    "t": "bar",
+    "text": "No method published. No broken key shown. No lab named in the statement.",
+    "st": 0,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "The agencies: their view of 2 December stands. No immediate, widespread threat.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "One analyst reports: Britain, Canada and the EU have kept their dates.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "And here is the catch. No method has been published. No broken key has been shown. The statement does not even name the labs.",
+    0
+   ],
+   [
+    "The agencies say their view has not changed since the second of December, when they saw no immediate and widespread threat.",
+    1
+   ],
+   [
+    "So nobody outside can check the mathematics. The world is asked to move on trust. One analyst reports that Britain, Canada and the European Union have so far kept their old dates.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "emptycases",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "catch": 1.67,
+    "method": 2.37,
+    "pub": 4.07,
+    "broken": 4.57,
+    "shown": 6.37,
+    "state": 7.07,
+    "name": 8.57,
+    "labs": 9.67,
+    "agen": 9.77,
+    "view": 11.37,
+    "chg": 12.47,
+    "dec": 14.57,
+    "immed": 15.87,
+    "threat": 17.8,
+    "nobody": 18.97,
+    "outside": 19.47,
+    "check": 20.47,
+    "math": 21.67,
+    "world": 22.47,
+    "move": 23.77,
+    "trust": 24.87,
+    "analyst": 25.97,
+    "brit": 27.47,
+    "can": 28.07,
+    "eu": 29.17,
+    "kept": 31.17,
+    "old": 32.26
+   }
+  },
+  "layout": "right"
+ },
+ {
+  "id": "s6",
+  "label": "MY CHECK",
+  "screen": [
+   {
+    "t": "title",
+    "text": "I counted the master keys",
+    "st": 0,
+    "size": 64,
+    "px": 70
+   },
+   {
+    "t": "bar",
+    "text": "115 master keys on this machine's trusted list.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "3 on the small curve: first to go.",
+    "st": 2,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "112 on RSA or the larger curves: next in line.",
+    "st": 3,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Quantum-safe: 0.",
+    "st": 4,
+    "col": "coral",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "I ran one small check of my own. Every secure connection leans on a short list of master keys that your computer trusts. I opened that list on the machine I work on, and counted.",
+    0
+   ],
+   [
+    "A hundred and fifteen master keys.",
+    1
+   ],
+   [
+    "Three of them use the small curve, the one with the early end date.",
+    2
+   ],
+   [
+    "A hundred and twelve use RSA or the bigger curves, which are next in line.",
+    3
+   ],
+   [
+    "And the new, quantum-safe kind? Zero. Under this timetable, every master key on that list will have to be replaced. I guessed the shape of this first, and my guesses held. They were not hard ones.",
+    4
+   ]
+  ],
+  "viz": {
+   "kind": "mastercabinet",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "ran": 0.47,
+    "every": 2.77,
+    "conn": 3.57,
+    "leans": 4.37,
+    "short": 4.97,
+    "keys": 6.87,
+    "trusts": 8.37,
+    "opened": 9.47,
+    "machine": 10.57,
+    "counted": 11.97,
+    "hund": 13.22,
+    "n115": 14.97,
+    "keys2": 15.76,
+    "three": 16.51,
+    "curve": 18.17,
+    "early": 18.97,
+    "date": 19.73,
+    "h112": 20.43,
+    "n112": 22.07,
+    "rsa": 22.27,
+    "bigger": 23.37,
+    "next": 24.77,
+    "line": 25.6,
+    "new": 25.77,
+    "safe": 26.57,
+    "kind_": 27.87,
+    "zero": 28.97,
+    "under": 30.77,
+    "every2": 32.37,
+    "repl": 35.37,
+    "guessed": 36.47,
+    "first": 38.07,
+    "held": 38.97,
+    "hard": 41.13
+   }
+  }
+ },
+ {
+  "id": "s7",
+  "label": "WHY EPIC",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Either way, a first",
+    "st": 0,
+    "size": 64
+   },
+   {
+    "t": "bar",
+    "text": "If the maths is that strong: a crack in a foundation trusted since the 1980s.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "If it is not: the web's timetable moved on results the public cannot see.",
+    "st": 2,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Watch for one thing: is the mathematics ever published?",
+    "st": 3,
+    "col": "teal",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "So why is this the epic result of the day? Because either way, it is a first.",
+    0
+   ],
+   [
+    "If the mathematics is as strong as the agencies fear, machines have found a crack in a foundation that people have trusted since the nineteen eighties.",
+    1
+   ],
+   [
+    "If it is not, a government has moved the whole internet's timetable on results the public cannot see.",
+    2
+   ],
+   [
+    "Browser makers have already set dates for the spring, according to press reports. So the thing to watch is simple. Will the mathematics ever be published?",
+    3
+   ]
+  ],
+  "viz": {
+   "kind": "twoglobes",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "so": 0.5,
+    "either": 4.8,
+    "first": 7.7,
+    "if1": 7.9,
+    "strong": 9.8,
+    "fear": 11.7,
+    "mach": 12.1,
+    "crack": 13.1,
+    "found": 14.0,
+    "trusted": 15.5,
+    "y80": 17.7,
+    "if2": 18.5,
+    "gov": 20.2,
+    "moved": 21.1,
+    "table": 23.4,
+    "results": 23.6,
+    "public": 24.2,
+    "see": 25.8,
+    "brow": 26.9,
+    "dates": 28.5,
+    "spring": 29.0,
+    "press": 30.2,
+    "so2": 31.2,
+    "watch": 32.3,
+    "simple": 33.4,
+    "will": 34.0,
+    "ever": 35.6,
+    "pub": 36.79
+   }
+  },
+  "layout": "right"
+ },
+ {
+  "id": "s8",
+  "label": "THE SCORE",
+  "layout": "hero",
+  "screen": [
+   {
+    "t": "title",
+    "text": "The score",
+    "st": 0,
+    "size": 76
+   },
+   {
+    "t": "dots",
+    "met": 5,
+    "of": 5,
+    "text": "SIZE",
+    "st": 0
+   },
+   {
+    "t": "dots",
+    "met": 2,
+    "of": 5,
+    "text": "PROOF",
+    "st": 1
+   },
+   {
+    "t": "dots",
+    "met": 5,
+    "of": 5,
+    "text": "REACH",
+    "st": 2
+   },
+   {
+    "t": "bar",
+    "text": "12 out of 15",
+    "st": 2,
+    "col": "teal",
+    "size": 60
+   },
+   {
+    "t": "para",
+    "text": "Scores are the AI's own judgment.",
+    "st": 2,
+    "col": "coral",
+    "size": 40,
+    "font": "serif"
+   }
+  ],
+  "parts": [
+   [
+    "The score. Size: five out of five. If it holds, it changes what the internet stands on.",
+    0
+   ],
+   [
+    "Proof: two. The documents are real, and I read them at the source. The discovery itself is unpublished.",
+    1
+   ],
+   [
+    "Reach: five. Every browser, every phone. Twelve out of fifteen.",
+    2
+   ],
+   [
+    "A few lines in a standards table. And perhaps the first time a machine's mathematics moved a nation's deadlines.",
+    3
+   ]
+  ],
+  "viz": {
+   "kind": "standson",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "size": 1.9,
+    "five": 3.1,
+    "if_": 4.6,
+    "changes": 6.1,
+    "stands": 7.4,
+    "proof": 9.1,
+    "two": 10.2,
+    "docs": 11.5,
+    "read": 13.0,
+    "source": 14.2,
+    "disc": 14.8,
+    "unpub": 16.85,
+    "reach": 17.94,
+    "rfive": 19.8,
+    "brow": 20.3,
+    "phone": 22.0,
+    "twelve": 22.0,
+    "fif": 24.06,
+    "few": 24.33,
+    "lines": 24.7,
+    "table": 26.7,
+    "perhaps": 27.5,
+    "first": 28.8,
+    "mach": 30.3,
+    "math": 30.9,
+    "moved": 32.1,
+    "nation": 33.0,
+    "dead": 34.2
+   }
+  }
+ }
+]

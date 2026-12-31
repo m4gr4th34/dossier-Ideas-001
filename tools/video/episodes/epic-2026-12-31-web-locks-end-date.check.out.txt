@@ -1,0 +1,13 @@
+root list package: 20261130ubuntu0.24.04.1
+roots on this machine: 115
+  RSA               76  (66.1 percent)
+  EC secp384r1      35  (30.4 percent)
+  EC secp256r1       3  (2.6 percent)
+  EC secp521r1       1  (0.9 percent)
+  RSA key sizes: {2048: 21, 4096: 55}
+G1 at least 60 percent RSA: MET (66.1 percent)
+G2 more than half of the elliptic-curve roots on P-384: MET (35 of 39)
+G3 P-256 roots fewer than 10 percent of all: MET (3 of 115, 2.6 percent)
+G4 at least one root on P-256: MET (3)
+G5 no root on Ed25519 or a post-quantum key: MET (Ed25519 0, other key types 0)
+On the list for the end of 2027 (curves under 384 bits): 3 of 115 roots. On the list for 2028 and 2032 (RSA and larger curves): 112. On neither list: 0.

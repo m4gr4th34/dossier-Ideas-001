@@ -4628,6 +4628,584 @@ void vrt(float* out, int w, int h, float x0, float y0, float st, int spp, const 
             r3 = s.rnd[:260]; ys_ = 60 + (r3[:, 1] * 800 + 30 * t * (0.5 + r3[:, 2])) % 800; k.dots(1000 + (r3[:, 0] * 900 + 20 * np.sin(0.5 * t + 9 * r3[:, 2])) % 900, ys_, (0.8, 0.9, 1.0), 7 * (0.3 + r3[:, 3]) * a, 0.9 + 0.8 * r3[:, 2]); k.lab(X0, 160, 'WHEN DID IT TURN?', k.LWH, k.w('tofind', 0.6, -0.1), 32)
         return k.done(1010, 60, 1880, 850, last=False)
     # <<< new_kinds_idea77r.py
+    # >>> new_kinds_epic1231.py
+    # ---- Epic result of 31 Dec 2026, "The web's locks just got an end date". Eight pictures made for it.
+    # What they share: ICE BLUE = the locks the web stands on; CORAL = the new end date (always a paper tag, never a break); GOLD = the mathematics nobody outside has seen, which is only ever light round the edge of something closed.
+    # The solid things (padlock, key, telescope) are marched in solids1231.c, kept beside this file. Places on the screen are pixels; every entry has c [960, 540], R 540.
+    class _W31(_I77):
+        T = {}; N8 = None; LIBS = None
+        BL = np.array([0.40, 0.72, 1.0], 'float32'); GO = np.array([1.0, 0.70, 0.27], 'float32'); CO = np.array([1.0, 0.40, 0.27], 'float32'); IC = np.array([0.60, 0.85, 1.0], 'float32'); TE = np.array([0.26, 0.90, 0.76], 'float32'); AMB = np.array([1.0, 0.62, 0.18], 'float32')
+        LCO = np.array([1.0, 0.66, 0.54]); LGO = np.array([1.0, 0.83, 0.50]); LIC = np.array([0.76, 0.90, 1.0]); LGR = np.array([0.66, 0.75, 0.80]); LWH = np.array([0.93, 0.96, 1.0]); LTE = np.array([0.50, 0.95, 0.84])
+        @staticmethod
+        def turn(yaw, pit=0.0, rol=0.0): return (rot_y(yaw) @ rot_x(pit) @ rot_z(rol)).astype('float32')
+        def solid(k, ty, P, yaw=0.0, pit=0.0, rol=0.0, size=1.0, q=(0, 0), gain=1.0, al=1.0, tex=None, win=1.0, strip=0.8, sc=(0.70, 0.88, 1.0), pt=None, pc=(0, 0, 0), amb=0.55, enam=(0.030, 0.120, 0.235), brass=(0.85, 0.60, 0.28), glow=(0, 0, 0), hole=(0.02, 0.05, 0.08), steel=(0.60, 0.74, 0.86), fog=(0, 0, 0)):
+            """ty: 0 padlock, 1 key, 2 telescope. Drawn live, with this scene's own camera."""
+            if al < 0.004: return
+            if k.LIBS is None:
+                src = os.path.join(HERE, 'solids1231.c'); so = src[:-1] + 'so'
+                if not os.path.exists(so): subprocess.check_call(['gcc', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-shared', '-fPIC', src, '-o', so, '-lm'])
+                type(k).LIBS = ctypes.CDLL(so)
+            P = np.asarray(P, 'float32'); M = k.turn(yaw, pit, rol); bc = np.array([(0, 0.27, 0), (0, 0, 0), (0, 0, 0.15)][ty], 'float32'); m, z = k.pr(P + M @ bc * size); r = 1.2 * size
+            if z < r * 1.1: return
+            e = k.fc * r / math.sqrt(z * z - r * r) + 2; x0, x1, y0, y1 = int(max(0, m[0] - e)), int(min(1920, m[0] + e)), int(max(0, m[1] - e)), int(min(890, m[1] + e))
+            if x1 <= x0 or y1 <= y0: return
+            A = lambda *v: np.concatenate([np.atleast_1d(np.asarray(w_, 'float32')).ravel() for w_ in v]).astype('float32'); cf = ctypes.c_float
+            cam = A(k.pos, k.ax, k.fc, k.cc); ob = A(P, M[:, 0], M[:, 1], M[:, 2], size); L = A(win, strip, sc, pt if pt is not None else (0, 0, 0), pc, amb); mt = A(enam, brass, glow, hole, steel); fg = A(fog); q = A(q); tx = None if tex is None else fp(np.ascontiguousarray(tex))
+            k.LIBS.solid(fp(k.C), 1920, 1080, x0, y0, x1, y1, fp(cam), fp(ob), ty, fp(q), fp(L), fp(mt), tx, 0 if tex is None else tex.shape[0], cf(gain), cf(al), fp(fg))
+        def sprite(k, key, ty, yaw, w=240, h=360, pit=0.0, size=1.0, up=0.27, **kw):
+            """A solid drawn once, with its cover, for crowds of small ones."""
+            key = ('spr', key)
+            if key not in k.T:
+                C, pos, ax, fc, cc = k.C, getattr(k, 'pos', None), getattr(k, 'ax', None), getattr(k, 'fc', 1), getattr(k, 'cc', (0, 0)); o = []
+                for bg in (0.0, 1.0): k.C = np.full((1080, 1920, 3), bg, 'float32'); k.eye((0, up, -8), (0, up, 0), h / 2.0 * 8 / 0.92, (400, 440)); k.solid(ty, (0, 0, 0), yaw, pit, 0, size, **kw); o.append(k.C[int(440 - h / 2):int(440 + h / 2), int(400 - w / 2):int(400 + w / 2)].copy())
+                k.C = C; k.pos, k.ax, k.fc, k.cc = pos, ax, fc, cc; k.T[key] = np.dstack([o[0], np.clip(1 - (o[1] - o[0]).mean(2), 0, 1)]).astype('float32')
+            return k.T[key]
+        def stamp(k, key, x, y, w, h, gain=1.0, al=1.0, rol=0.0): k.put(k.small(key, k.T[key], max(8, w), 1.2), k.q3(x, y, w, h, rol=rol) if rol else k.rect(x - w / 2, y - h / 2, w, h), gain, al)
+        def curve(k, n=512):
+            """A plain elliptic curve, y2 = x3 - 3x + 3.2, as a line to be engraved on a lock's face: a shape, not anybody's secret."""
+            if 'ell' not in k.T:
+                P = k.ellpts(); m = np.asarray(Image.fromarray((k.mask(n, n, lambda d, z: [d.line([(n * (0.5 + 0.30 * a) * z, n * (0.5 - 0.30 * b) * z) for a, b in P], fill=255, width=int(9 * z), joint='curve')]) * 255).astype('uint8')), 'float32') / 255; k.T['ell'] = np.ascontiguousarray(cv2.GaussianBlur(m, (0, 0), 1.6))
+            return k.T['ell']
+        def ellpts(k, m=240):
+            """Its points, from the lower arm round to the upper one, in a square of about -1 to 1."""
+            r_ = float(np.max(np.real(np.roots([1, 0, -3, 3.2])[np.abs(np.imag(np.roots([1, 0, -3, 3.2]))) < 1e-6]))); X = r_ + (np.linspace(0, 1, m) ** 2) * (2.25 - r_); Y = np.sqrt(np.maximum(X ** 3 - 3 * X + 3.2, 0)); x = (np.r_[X[::-1], X[1:]] - 0.1) / 2.45; y = np.r_[-Y[::-1], Y[1:]] / 3.1; return np.stack([x, y], 1)
+        # -- paper tags, panes, and the closed folder
+        def tagtex(k, lines, kind='co'):
+            key = ('tag', tuple(lines), kind)
+            if key not in k.T:
+                w, h = 340, 226; col = dict(co=(0.62, 0.205, 0.125), old=(0.235, 0.32, 0.39), am=(0.62, 0.36, 0.08))[kind]
+                def body(d, z): d.polygon([(a * z, b * z) for a, b in ((46, 2), (w - 46, 2), (w - 3, 44), (w - 3, h - 12), (w - 12, h - 3), (12, h - 3), (3, h - 12), (3, 44))], fill=255); d.ellipse([(w / 2 - 11) * z, 13 * z, (w / 2 + 11) * z, 35 * z], fill=0)
+                m = k.mask(w, h, body); e = np.clip(m - cv2.erode(m, np.ones((5, 5))), 0, 1); nz = cv2.resize(k.noise(512, 512, 16, 31), (w, h)); yy = np.linspace(0, 1, h, dtype='float32')[:, None]
+                def wr(d, z):
+                    H_ = [sz for _, sz in lines]; y = 46 + (h - 58 - sum(H_) * 1.08) / 2
+                    for tx, sz in lines: d.text((w / 2 * z, (y + sz * 0.92) * z), tx, font=k.font('serif', sz * z), fill=255, anchor='ms', stroke_width=int(1.6 * z), stroke_fill=255); y += sz * 1.08
+                    d.ellipse([(w / 2 - 17) * z, 7 * z, (w / 2 + 17) * z, 41 * z], outline=130, width=int(3 * z))
+                k.T[key] = np.dstack([np.asarray(col, 'float32')[None, None] * ((1.12 - 0.26 * yy) * (0.88 + 0.24 * nz) * (1 - 0.96 * k.mask(w, h, wr)) * m + 0.55 * e)[..., None], m]).astype('float32')
+            return k.T[key]
+        def tag(k, x, y, w, lines, rol=0.0, al=1.0, kind='co', yaw=0.0, gain=1.0, glow=0.10, hole=None, string=None):
+            """A paper tag hung by its hole at x, y; string = where the thread comes from."""
+            if al < 0.01 or w < 3: return
+            h = w * 226 / 340; c, s_ = math.cos(rol), math.sin(rol); cy = h * 0.5 - w * 0.0706; q = k.q3(0, 0, w, h, yaw=yaw, rol=rol) + (x - s_ * cy, y + c * cy)
+            if string is not None: k.line([string, (0.5 * (string[0] + x) + 2, 0.5 * (string[1] + y) + 3), (x, y)], k.LWH * 0.8, 0.75 * al, max(0.9, w / 150))
+            k.shade(q, 0.45 * al, 0.03 * w, 0.06 * w); T_ = k.tagtex(lines, kind); k.put(k.small(('tg', tuple(lines), kind), T_, w, 1.1), q, gain, al); m = q.mean(0); k.glow(m[0], m[1], dict(co=k.CO, old=k.IC, am=k.AMB)[kind], glow * al * gain, w * 0.62, h * 0.7); return q
+        def pane(k, key, w, h, draw=None, rad=16, tint=(0.030, 0.062, 0.095), inkc=(0.62, 0.86, 1.0), rim=0.42):
+            """Dark glass with a lit rim: a screen."""
+            key = ('pane', key)
+            if key not in k.T:
+                m = k.mask(w, h, lambda d, z: d.rounded_rectangle([z, z, (w - 1) * z, (h - 1) * z], radius=rad * z, fill=255)); e = np.clip(m - k.mask(w, h, lambda d, z: d.rounded_rectangle([4 * z, 4 * z, (w - 4) * z, (h - 4) * z], radius=(rad - 3) * z, fill=255)), 0, 1); yy = np.linspace(0, 1, h, dtype='float32')[:, None]; ink = k.mask(w, h, draw) if draw else 0 * m
+                k.T[key] = np.dstack([(np.asarray(tint, 'float32')[None, None] * (1.5 - 0.8 * yy)[..., None] + e[..., None] * np.array([0.45, 0.72, 0.95], 'float32') * rim + ink[..., None] * np.asarray(inkc, 'float32') * 0.62) * m[..., None], m * 0.94]).astype('float32')
+            return k.T[key]
+        def folder(k, x, y, w, al=1.0, leak=1.0, band=0.0, yaw=0.0, rol=0.0, name=True, lift=0.0):
+            """The mathematics: a closed folder. Light gets out round its edges and nothing else does."""
+            if al < 0.01: return None
+            W_, H_ = 640, 440; h = w * H_ / W_; fl = 0.93 + 0.05 * math.sin(2.3 * k.t) + 0.03 * math.sin(5.1 * k.t + 1); q = k.q3(x, y, w, h, yaw=yaw, rol=rol); key = ('fold', name)
+            if key not in k.T:
+                m = k.mask(W_, H_, lambda d, z: (d.rounded_rectangle([z, 34 * z, (W_ - 1) * z, (H_ - 1) * z], radius=12 * z, fill=255), d.rounded_rectangle([40 * z, z, 250 * z, 80 * z], radius=14 * z, fill=255))); e = np.clip(m - cv2.erode(m, np.ones((5, 5))), 0, 1); nz = cv2.resize(k.noise(512, 512, 22, 41), (W_, H_)); yy = np.linspace(0, 1, H_, dtype='float32')[:, None]; cr = k.mask(W_, H_, lambda d, z: d.line([(18 * z, 74 * z), ((W_ - 18) * z, 74 * z)], fill=255, width=int(3 * z)))
+                tx = k.mask(W_, H_, lambda d, z: (d.text((W_ / 2 * z, 178 * z), 'The mathematics', font=k.font('serif', 58 * z), fill=255, anchor='ms'))) if name else 0 * m
+                k.T[key] = np.dstack([(np.array([0.042, 0.066, 0.098], 'float32')[None, None] * ((1.45 - 0.7 * yy) * (0.75 + 0.5 * nz) * (1 - 0.6 * cr))[..., None] + e[..., None] * k.GO * 0.75 + tx[..., None] * k.GO * 0.62) * m[..., None], m]).astype('float32')
+            c = q.mean(0); L_ = leak * al * fl; k.cg(c[0], c[1], k.GO, 0.16 * L_, 0.62 * w, 0.62 * h); k.cg(c[0], c[1], k.GO, 0.34 * L_, 0.42 * w, 0.40 * h); k.shade(q, 0.5 * al, 6, 16); M = k.hom(W_, H_, q); ed = k.at(M, [(2, 40), (42, 38), (46, 6), (244, 6), (252, 38), (W_ - 2, 38), (W_ - 2, H_ - 2), (2, H_ - 2), (2, 40)]); k.line(ed, k.GO * 0.75 + 0.25, 2.2 * L_, 5.0); k.put(k.small(key, k.T[key], w, 1.1), q, 1.0, al); k.line(ed, k.GO * 0.6 + 0.4, 1.0 * L_, 1.5)
+            r = k.s.rnd[2000:2150]; a = (r[:, 0] + 0.10 * k.t * (0.5 + r[:, 1])) % 1; sd = (r[:, 2] * 4).astype(int); f = r[:, 3]; ex = np.where(sd % 2 == 0, f * 2 - 1, np.where(sd == 1, 1, -1)) * w / 2; ey = np.where(sd % 2 == 1, f * 2 - 1, np.where(sd == 0, -1, 1)) * h / 2; ln = np.hypot(ex, ey); k.dots(c[0] + ex * (1 + 0.38 * a), c[1] + ey * (1 + 0.38 * a) - 14 * a, k.GO, 5.0 * L_ * np.sin(math.pi * a) * r[:, 4], 1.1)
+            if band > 0:                                       # the band goes round and is closed
+                e_ = float(ease(min(1.0, band * 1.6))); b0 = k.sub(M, W_ / 2 - W_ / 2 * e_, 238, W_ * e_, 62); k.fill(b0, (0.30, 0.095, 0.060), al); k.line([b0[0], b0[1]], k.CO, 0.7 * al, 1.3); k.line([b0[3], b0[2]], k.CO, 0.4 * al, 1.3); v = float(np.clip(band * 2.2 - 1.2, 0, 1))
+                if v > 0: z_ = 1 + 0.6 * (1 - k.sp(v)); P_ = lambda r_: k.at(M, [(W_ / 2 + r_ * z_ * math.cos(a_) * (1 + 0.025 * math.sin(7 * a_)), 269 + r_ * z_ * math.sin(a_) * (1 + 0.025 * math.sin(5 * a_ + 1))) for a_ in np.linspace(0, 6.283, 60)]); k.fill(P_(50) + (3, 5), (0, 0, 0), 0.4 * al * v); k.fill(P_(50), (0.46, 0.125, 0.075), al * v); k.fill(P_(38), (0.36, 0.090, 0.055), al * v); k.line(P_(38), k.CO, 0.8 * al * v, 1.4)
+            return q
+        def cg(k, x, y, col, b, sx, sy=None):                   # soft light laid on the sheet itself, so a thing put down after it stands in front of it
+            if b < 0.003: return
+            sy = sy or sx; X, Y = k.N8; f = b * np.clip(np.exp(-((X - x) / sx) ** 2 / 2 - ((Y - y) / sy) ** 2 / 2) - 0.006, 0, 1); k.C[:896] += cv2.resize(f.astype('float32'), (1920, 1080), interpolation=cv2.INTER_LINEAR)[:896, :, None] * np.asarray(col, 'float32')
+        def lab(k, x, y, txt, col, a=1.0, size=None):          # as before; a label fades only where it would really touch the edge of the frame or the words beside the picture
+            hw = 0.30 * (size or 28) * len(txt); lo = k.box[0] - 22 if k.box[0] > 0 else 34; hi = 1886 if k.box[2] >= 1920 else k.box[2] + 6; g = float(np.clip((min(x - hw - lo, hi - x - hw) + 8) / 24, 0, 1)); a = float(np.clip(a, 0, 1)); (k.s._asked.append((txt, a, a * g)) if hasattr(k.s, '_asked') else None)
+            if a * g > 0.004: k.s.lab.append(((x - 960) / 540, (540 - y) / 540, 0.0, txt, np.clip(np.asarray(col, 'float32'), 0, 1), a * g))
+            if size: k.s.lmap[txt] = size
+        def net(k, P, Q, sag=0.12, col=None, b=0.3, S=0.9, run=None, m=14):      # a thread of light between two places, hanging a little
+            f = np.linspace(0, 1, m)[:, None]; L = np.asarray(P, 'float32') * (1 - f) + np.asarray(Q, 'float32') * f; L[:, 1] -= sag * (4 * f[:, 0] * (1 - f[:, 0])); X, z = k.pr(L)
+            if z.min() > 0.2: k.line(X, k.BL if col is None else col, b, S, run=run)
+        def tops(k, y, a=1.0, h=60, x0=0, x1=1920):              # nothing bright climbs behind the words above y
+            Y = np.arange(1080, dtype='float32') + 0.5; f = 1 - a * (1 - np.clip((Y - y) / h, 0, 1)); k.C[:, x0:x1] *= f[:, None, None]; Yg = k.N8[1][:, x0 // 8:x1 // 8]; k.G[:, x0 // 8:x1 // 8] *= (1 - a * (1 - np.clip((Yg - y) / h, 0, 1)))[..., None]
+
+    def k_enddate(s, cfg, u, tau, t):
+        """One padlock, close; a paper tag swings down on it. The camera draws back: it is one of a whole web of them. A bank login, a phone, a browser come up behind the front three. Then their light sinks and the reason rises in front of them, closed."""
+        th = bool(cfg.get('thumb')); 
+        if th: u, tau = 0.95, float(cfg['thumb'])
+        k = s._W31(s, cfg, u, tau, t, (0, 306, 1920, 880)); c = k.cue; w = k.w
+        g = k.flow([(-0.5, 0.30, 0.30, 4.6, 0.26), (0, 0.27, 0.30, 4.6, 0.26), (5.6, -0.06, 0.28, 4.9, 0.24), (8.1, -0.2, 1.9, 11.0, 0.55), (9.6, -1.1, 1.35, 8.5, 0.42), (11.7, 0.1, 1.25, 8.3, 0.42), (13.5, 1.1, 1.25, 8.5, 0.42), (15.2, 0.2, 1.6, 9.8, 0.42), (23, 0.0, 1.7, 10.4, 0.42)]); x_, y_, d_, a_ = [float(v) for v in g]
+        if th: x_, y_, d_, a_ = 0.0, 0.40, 4.3, 0.36
+        k.eye((x_, y_, -d_), (x_ * 0.55, a_, 0), 1500, (960, 606 + 44 * w('locks', 1.8, -0.6) if not th else 560)); dk = 1 - 0.72 * k.to('new', 1.4, 0.2) if not th else 1.0; far = w('locks', 1.6, -0.9) if not th else 0.0; tagx = c['end']
+        if 'e1' not in k.T: k.T['e1'] = True; [k.sprite('lk%d' % i, 0, yw, strip=1.0) for i, yw in enumerate((-0.45, -0.15, 0.2, 0.5))]
+        rs = np.random.RandomState(5); rows = [(r_, i) for r_ in (4, 3, 2, 1) for i in range(-5, 6)]; node = {}
+        for r_ in range(5):
+            for i in range(-6, 7): node[(r_, i)] = (i * 3.4 + (1.7 if r_ % 2 else 0) + (0.25 * rs.uniform(-1, 1) if r_ else 0), 0.86 + 0.46 * r_ + (0.18 * rs.uniform(-1, 1) if r_ else 0), 3.3 * r_)
+        if far > 0:
+            for (r_, i), P in node.items():
+                b = 0.42 * far * dk * (0.86 ** r_)
+                if (r_, i + 1) in node: k.net(P, node[(r_, i + 1)], 0.20, None, b, 1.0, run=((0.13 * t * (1 + 0.3 * (i % 3)) + 0.37 * i + 0.2 * r_) % 1.4 - 0.2, 0.05, 2.2))
+                for j in (i, i + (1 if r_ % 2 else -1)):
+                    if (r_ + 1, j) in node: k.net(P, node[(r_ + 1, j)], 0.10, None, 0.6 * b, 0.9)
+            for r_, i in rows:
+                P = np.array(node[(r_, i)]) - (0, 0.86, 0); m, z = k.pr(P + (0, 0.27, 0)); hh = 2 * 0.92 / 0.92 * k.fc / z; e = far * dk * (0.80 ** r_)
+                if -100 < m[0] < 2020:
+                    k.stamp(('spr', 'lk%d' % ((i + r_) % 4)), m[0], m[1], hh * 240 / 360 * 1.0, hh, 1.15 * (0.82 ** r_) * (0.35 + 0.65 * dk), far)
+                    tw = k.w('much', 0.5, 0.06 * abs(i) + 0.16 * r_) * far
+                    if tw > 0: k.tag(m[0] + 0.10 * hh, m[1] - 0.10 * hh, 0.26 * hh, (('', 20),), 0.10 * math.sin(1.3 * t + i + r_) - 0.1, tw, 'co', gain=0.9 * dk * (0.84 ** r_), glow=0.05)
+        # the front three, and what each one guards
+        front = (-1, 0, 1); keys = ('bank', 'pass_', 'pad'); GX = {-1: -3.4, 0: 0.0, 1: 3.4}
+        def bankd(d, z): d.text((40 * z, 64 * z), 'Your bank', font=k.font('serif', 40 * z), fill=255, anchor='ls'); d.rounded_rectangle([40 * z, 96 * z, 420 * z, 150 * z], radius=8 * z, outline=170, width=int(2.5 * z)); d.rounded_rectangle([60 * z, 118 * z, 230 * z, 128 * z], radius=5 * z, fill=170); d.rounded_rectangle([40 * z, 172 * z, 420 * z, 226 * z], radius=8 * z, outline=170, width=int(2.5 * z)); [d.ellipse([(62 + 26 * q) * z, 192 * z, (76 + 26 * q) * z, 206 * z], fill=255) for q in range(8)]; d.rounded_rectangle([40 * z, 252 * z, 190 * z, 300 * z], radius=10 * z, fill=120)
+        def phoned(d, z):
+            for q in range(6): r_ = 14 + 13 * q; d.arc([(100 - r_) * z, (196 - r_ * 1.15) * z, (100 + r_) * z, (196 + r_ * 1.15) * z], 150 + 9 * q, 390 - 7 * q, fill=255, width=int(5 * z)); d.line([((100 + r_ * math.cos(math.radians(150 + 9 * q))) * z, (196 + 1.15 * r_ * math.sin(math.radians(150 + 9 * q))) * z), ((100 + r_ * 0.96 * math.cos(math.radians(150 + 9 * q))) * z, (216 + 7 * q) * z)], fill=255, width=int(5 * z))
+            d.rounded_rectangle([70 * z, 16 * z, 130 * z, 24 * z], radius=4 * z, fill=110); d.text((100 * z, 70 * z), 'passkey', font=k.font('serif', 34 * z), fill=255, anchor='ms')
+        def browd(d, z): [d.ellipse([(24 + 26 * q) * z, 20 * z, (38 + 26 * q) * z, 34 * z], fill=150) for q in range(3)]; d.rounded_rectangle([22 * z, 52 * z, 478 * z, 104 * z], radius=24 * z, outline=200, width=int(2.5 * z)); d.rounded_rectangle([44 * z, 74 * z, 66 * z, 92 * z], radius=3 * z, fill=255); d.arc([48 * z, 62 * z, 62 * z, 84 * z], 180, 360, fill=255, width=int(3 * z)); d.text((80 * z, 88 * z), 'https://', font=k.font('serif', 30 * z), fill=255, anchor='ls'); k.print_(d, z, np.random.RandomState(4), 30, 136, 260, 8, 20, 8, 0.6, 130); d.rounded_rectangle([316 * z, 134 * z, 470 * z, 270 * z], radius=8 * z, outline=120, width=int(2 * z))
+        PN = {-1: ('bank', 460, 326, bankd, 2.35), 0: ('phone', 200, 356, phoned, 1.28), 1: ('brow', 500, 326, browd, 2.5)}
+        for i, ky in zip(front, keys):
+            v = w(ky, 0.8, -0.5)
+            if v > 0 and not th:
+                nm, pw, ph, dr, ww = PN[i]; m, z = k.pr((GX[i] + (-0.62 if i else -0.72), 0.36, 0.9)); W_ = ww * k.fc / z; H_ = W_ * ph / pw; on = k.ping(ky, 0.3, 1.6); e = k.sp(v); q = k.q3(m[0], m[1] + 60 * (1 - e), W_, H_, yaw=-0.10 * i, z=0.8 + 0.2 * e); k.glow(m[0], m[1], k.BL, (0.05 + 0.15 * on) * dk * v, W_ * 0.6, H_ * 0.6); k.put(k.pane(nm, pw, ph, dr), q, (1.0 + 0.55 * on) * dk, v)
+        fl_ = far * (0.35 + 0.65 * dk)
+        gold = (k.w('new', 1.6) if not th else 0.0); lead = 0.94 * max(0.0, 1.0 - 0) 
+        for i in (-1, 1, 0):
+            ap = 1.0 if i == 0 else far; yw = {-1: 0.30, 0: 0.34 * math.sin(0.35 * t + 0.6) if far < 1 else 0.10, 1: -0.30}[i]; yw = yw if i else 0.42 * math.cos(0.30 * tau) * (1 - 0.5 * far) + 0.06; q0 = tau - tagx
+            if ap <= 0: continue
+            kick = 0.05 * math.exp(-max(0, q0) * 1.6) * math.sin(5.2 * q0) if q0 > 0 and i == 0 else 0.0; P = (GX[i], 0.0 if not th else 0.02, 0.0); k.solid(0, P, yw + kick, 0.02, kick * 0.6, 1.0, gain=(1.2 if i == 0 and far < 0.5 else 1.1) * (0.40 + 0.60 * dk), al=ap, strip=1.1, pt=(0, -0.3, -2.4), pc=np.array([2.6, 1.6, 0.5]) * gold, hole=(0.05, 0.15, 0.25))
+            hk, z = k.pr((GX[i] + 0.285 * math.cos(yw), 0.62, -0.285 * math.sin(yw) * -1)); sc_ = k.fc / z; tt = tau - (tagx if i == 0 else c['much'] + 0.12); fall = float(np.clip(tt / 0.42 + 1, 0, 1)) if not th else 1.0
+            if fall > 0: sw = (0.50 * math.exp(-max(0, tt) * 0.95) * math.cos(4.1 * max(0, tt)) + 0.02 * math.sin(1.1 * t + i)) if tt > 0 or th else 0.5; dy = -330 * (1 - fall) ** 2 * (i == 0); tw = 0.86 * sc_; k.tag(hk[0] + 0.16 * sc_, hk[1] + 0.12 * sc_ + dy, tw, (('END', 74), ('DATE', 74)), sw if not th else -0.06, min(1.0, fall * 1.5) * ap, 'co', gain=(1.05 if i == 0 else 0.95) * (0.42 + 0.58 * dk), glow=0.12, string=(hk[0], hk[1] + dy))
+        if not th and far > 0:                                 # the floor under the web: dark water that gives it back
+            yl = 806; dp = 62; rf = k.C[yl - 2 * dp - 14:yl - 14][::-1][::2].copy(); xs_ = np.arange(1920); rp = (2.4 * np.sin(np.arange(dp) * 0.55 + 1.6 * t) * np.linspace(0.2, 1.6, dp)).astype(int)
+            for r_ in range(dp): rf[r_] = rf[r_][np.clip(xs_ + rp[r_], 0, 1919)]
+            k.C[yl:yl + dp] += rf * (np.linspace(0.62, 0.05, dp)[:, None, None] * fl_).astype('float32'); k.line([(0, yl), (1920, yl)], k.BL, 0.16 * fl_, 1.2); k.glow(960, yl + 20, k.BL, 0.05 * fl_, 700, 24)
+        if not th and tau > c['new'] - 1.4:
+            e = k.to('new', 1.2, 0.35); y = 594 + 210 * (1 - k.sp(e)) - 4 * math.sin(0.8 * t); k.shaft(1 - 0.55 * e * k.pool(960, 600, 330, 220)); k.folder(960, y, 470, min(1, e * 1.4), 0.75 + 0.5 * k.ping('maths', 0.4, 1.4), k.w('shown', 0.9, -0.35), yaw=0.10 * math.sin(0.5 * t))
+            k.lab(960, 812, 'NOT SHOWN TO THE PUBLIC', k.LCO, w('shown', 0.5, 0.35), 34); k.lab(960, 812, 'FROM US AI LABS', k.LGO, w('labs', 0.4, -0.8) * (1 - w('andit', 0.4, -0.2)), 34)
+        k.tops(306, 1.0, 46); return k.done(0, 330, 1920, 850, k.BL, 0.4)
+
+    def k_fivehands(s, cfg, u, tau, t):
+        """One sheet, signed by five hands as each is named; a padlock stands on its corner. Then the rulebook is opened under it, one leaf is turned, and copies of the book open behind, row on row."""
+        k = s._W31(s, cfg, u, tau, t, (992, 50, 1920, 880)); k.ef = 24; c = k.cue; w = k.w; go = k.to('same', 1.0, 0.7); X0 = 1452
+        NM = ('Intelligence chiefs', 'White House cyber office', 'NSA', 'Cyber defence agency', 'NIST'); ST = [c['intel'], c['white'], c['nsa'], c['cyb'], c['nist'] - 1.5]; W_, H_ = 620, 800; ry = [398 + 82 * i for i in range(5)]
+        def sig(i, m=150):                                     # five plain scribbles, each its own; nobody's real hand
+            f = np.linspace(0, 1, m); a, b, d_, e, g = ((3.2, 0.9, 19, 0.35, 2.0), (5.4, 0.55, 14, 0.9, 0.6), (2.1, 1.3, 22, 0.2, 3.6), (6.6, 0.35, 11, 1.4, 1.2), (3.9, 1.1, 17, 0.6, 5.0))[i]
+            x = 6 + 178 * f + 13 * np.sin(2 * math.pi * a * f + g); y = -d_ * (0.35 + 0.65 * np.abs(np.cos(math.pi * (1.1 * f + 0.2 * e)))) * np.sin(2 * math.pi * a * f + g + b) - 5 * np.sin(5 * f * e); x[-22:] += np.linspace(0, 22, 22); y[-22:] = y[-23] + np.linspace(0, 9 * (-1) ** i, 22); return np.stack([x, y], 1)
+        T8 = lambda d, z, x, y, tx, sz: d.text((x * z, y * z), tx, font=k.font('serif', sz * z), fill=255, anchor='ls', stroke_width=max(1, int(0.6 * z)), stroke_fill=255)
+        def page(d, z):
+            rs = np.random.RandomState(12); T8(d, z, 54, 92, 'Statement', 56); T8(d, z, 54, 130, '30 December 2026', 28); k.print_(d, z, rs, 54, 176, 512, 7, 24, 10, 0.55, 250); d.line([(54 * z, 346 * z), (566 * z, 346 * z)], fill=110, width=int(2 * z))
+            for i, n_ in enumerate(NM): T8(d, z, 50, ry[i] + 12, n_, 28); d.line([(386 * z, (ry[i] + 18) * z), (572 * z, (ry[i] + 18) * z)], fill=200, width=int(1.6 * z))
+        e = k.sp(w(0.15, 1.1)); al = min(1, tau / 0.7)
+        read = w('it', 1.6, -0.3) * (1 - go); pu = sum(k.w(v_, 1.5, -0.2) for v_ in ST) / 5 * (1 - read) * (1 - go); sx, sy, z_ = X0 - 24 - 100 * go + 26 * pu, 452 + 40 * (1 - e) + 40 * read - 330 * go - 6 * pu, 0.90 + 0.12 * read - 0.40 * go + 0.07 * pu; q = k.q3(sx, sy, W_, H_, yaw=0.10 * math.sin(0.35 * t) * (1 - go) - 0.05, pit=0.10 + 0.5 * go, rol=-0.018 + 0.02 * math.sin(0.23 * t), z=z_)
+        if go < 1:
+            k.cg(sx, sy, k.BL, 0.07 * al * (1 - go), 420, 420); k.shade(q, 0.55 * al); k.put(k.small('stm', k.paper('stm', W_, H_, page, 5, 1.0, (0.215, 0.285, 0.365)), W_ * z_, 1.1), q, 1.0, al * (1 - go)); M = k.hom(W_, H_, q); px = None
+            for i in range(5):
+                v = float(np.clip((tau - ST[i] - 0.05) / 1.25, 0, 1)); on = k.ping(ST[i] + 0.2, 0.3, 1.1)
+                if on > 0.02: k.lay(np.ones((8, 8), 'float32'), k.sub(M, 44, ry[i] - 26, 532, 58), k.IC, 0.10 * on * (1 - go))
+                if v > 0:
+                    if ('sig', i) not in k.T: k.T[('sig', i)] = k.mask(230, 80, lambda d, z: d.line([(a * z, (b + 40) * z) for a, b in sig(i)], fill=255, width=int(5.4 * z), joint='curve'))
+                    m = k.T[('sig', i)] * np.clip((v * 262 - np.arange(230)) / 26, 0, 1).astype('float32')[None]; k.lay(m, k.sub(M, 378, ry[i] - 38, 222, 80), (0.02, 0.07, 0.20), 0.8 * (1 - go), 0.97 * (1 - go))
+            pt = k.flow([(-1, 700, 200), (c['signed'], 640, 330), (ST[0], 378, ry[0])] + sum([[(ST[i] + 1.25, 600, ry[i] + 2), (max(ST[i] + 1.5, ST[min(4, i + 1)] - 0.05), 378 if i < 4 else 760, ry[min(4, i + 1)] if i < 4 else 470)] for i in range(5)], [])); act = [i for i in range(5) if 0 < tau - ST[i] < 1.3]
+            wob = 13 * math.sin(tau * 21) if act else 0.0; pp = k.at(M, [(pt[0], pt[1] + wob)])[0]; k.pen(pp[0], pp[1], w('five', 0.6) * (1 - w(ST[4] + 1.5, 0.5)), -0.95, 300)
+            hl = float(np.clip((tau - c['math']) / (c['risk'] - c['math']), 0, 1))      # the light runs along the lines as the sentence is said
+            if hl > 0:
+                m = k.lines('stmhl', W_, H_, 54, 176 + 24, 512, 4, 24, 9, 0.8, 12); rowf = np.clip(hl * 4 - ((np.arange(H_) - 200) // 24), 0, 1)[:, None]; X_ = np.arange(W_)[None]; k.lay((m * np.clip((rowf * 560 + 30 - X_) / 30, 0, 1) * ((np.arange(H_) > 192) & (np.arange(H_) < 296))[:, None]).astype('float32'), q, k.GO, 1.3 * (1 - go), 0.4)
+            k.eye((0, 0.2, -8), (0, 0.2, 0), 1500 * (1 + 0.10 * pu), (1770 + 8 * pu, 708 + 8 * pu)); rk = w('risk', 0.6, -0.7); up = w('codes', 0.6, -0.9); k.solid(0, (0, -0.05 * (1 - e), 0), -0.42 + 0.06 * math.sin(0.4 * t), 0.05, 0, 0.98, gain=1.1 + 0.4 * k.ping('codes', 0.4, 1.0), al=al * (1 - go), hole=(0.05, 0.14, 0.22), tex=k.curve(), q=(1, 0), glow=k.BL * (0.45 + 0.9 * up))
+            k.tag(1716, 652, 168 * (0.6 + 0.4 * k.sp(rk)), (('AT', 84), ('RISK', 84)), 0.10 + 0.4 * math.exp(-max(0, tau - c['risk'] + 0.6) * 1.4) * math.cos(4 * (tau - c['risk'])), rk * (1 - go), 'co')
+            k.lab(X0 - 24, 846 - 14, 'DRAWN: NOT THE REAL PAGE, NOT REAL SIGNATURES', k.LGR, w('one', 0.6) * (1 - w('math', 0.6, -0.4)), 22)
+        if tau > c['same'] - 0.9:
+            b = k.to('same', 1.0, 0.8); fly = float(ease((tau - c['rewrote'] + 0.15) / (c['time'] - c['rewrote'] + 0.1))); bk = k.w('gov', 2.6, -0.4); ey = k.mix(np.array([0.0, 2.75, -2.55, 0.10]), np.array([0.05, 3.25, -4.3, 1.55]), bk); k.eye((ey[0] + 0.12 * math.sin(0.3 * t), ey[1], ey[2]), (0, 0, ey[3]), 1330 + 200 * bk, (X0 + 4, 470 - 24 * bk - 40 * (1 - b)))
+            TW, TH = 500, 680
+            def leaf(new):
+                def d_(d, z):
+                    T8(d, z, 44, 84, 'Timetable', 54); rs = np.random.RandomState(8)
+                    for r_ in range(8): y = 142 + 64 * r_; d.rounded_rectangle([44 * z, y * z, (44 + 90 + 40 * rs.rand()) * z, (y + 14) * z], radius=6 * z, fill=255); d.line([(44 * z, (y + 34) * z), (456 * z, (y + 34) * z)], fill=70, width=int(z))
+                    if not new: rs = np.random.RandomState(9); [d.rounded_rectangle([200 * z, (138 + 64 * r_) * z, (200 + 215 + 40 * rs.rand()) * z, (158 + 64 * r_) * z], radius=9 * z, fill=170) for r_ in range(8)]
+                return d_
+            def blank(d, z): k.print_(d, z, np.random.RandomState(3), 44, 74, 410, 24, 24, 8, 0.7, 150)
+            OLD, NEW, TXT = k.paper('lfo', TW, TH, leaf(0), 21, 1.0, (0.215, 0.285, 0.365)), k.paper('lfn', TW, TH, leaf(1), 22, 1.06, (0.215, 0.28, 0.355)), k.paper('lft', TW, TH, blank, 23, 0.86, (0.215, 0.285, 0.365))
+            def quad(P, x0, x1, y0=0.0, y1=0.0, sc_=1.0): Z = 0.68 * sc_; return k.pr(np.array([(P[0] + x0, y0, P[2] + Z), (P[0] + x1, y1, P[2] + Z), (P[0] + x1, y1, P[2] - Z), (P[0] + x0, y0, P[2] - Z)], 'float32'))[0]
+            def bars(M, a_, v):
+                rs = np.random.RandomState(10)
+                for r_ in range(8): L = (54 + 26 * rs.rand()) if r_ < 3 else (120 + 34 * rs.rand()); o = float(np.clip(v * 2.2 - 0.14 * r_, 0, 1)); qd = k.sub(M, 200, 138 + 64 * r_, L * o + 1, 20); k.fill(qd, k.CO * 0.62 if r_ < 3 else k.CO * 0.40, a_ * min(1, o * 3)); m = qd.mean(0); (k.glow(m[0], m[1], k.CO, 0.10 * a_ * o, 26, 12) if r_ < 3 and L > 3 else None)
+            def book(P, a_, g_, f_=1.0, v=1.0, sc_=1.0, big=False):
+                if a_ < 0.01: return
+                q0 = quad(P, -1.06 * sc_, 1.06 * sc_, -0.10, -0.10, 1.05 * sc_); k.shade(q0, 0.6 * a_, 4, 14); k.fill(q0, np.array([0.030, 0.075, 0.13]) * g_, a_); k.line(np.concatenate([q0, q0[:1]]), k.BL, 0.28 * a_ * g_, 1.2)
+                for h_ in ((0.085, 0.065, 0.045, 0.025, 0.012) if big else (0.05,)): qk = quad(P, -sc_, sc_, -h_, -h_, sc_); k.fill(qk, np.array([0.15, 0.20, 0.26]) * g_ * (0.7 + 3 * (0.09 - h_)), a_)
+                wd = abs(quad(P, -sc_, 0, 0, 0, sc_)[3, 0] - quad(P, -sc_, 0, 0, 0, sc_)[2, 0]); ql = quad(P, -sc_, 0, 0, 0, sc_); qr = quad(P, 0, sc_, 0, 0, sc_); k.put(k.small('lft', TXT, wd, 1.1), ql, 0.9 * g_, a_); k.put(k.small('lfn', NEW, wd, 1.1) if f_ > 0 else k.small('lfo', OLD, wd, 1.1), qr, g_, a_)
+                if f_ > 0: bars(k.hom(TW, TH, qr), a_ * min(1.0, 0.35 + g_), v)
+                if 0 < f_ < 1:
+                    th = math.pi * f_; q1 = quad(P, 0, math.cos(th) * sc_, 0, math.sin(th) * sc_, sc_); sh = 0.55 + 0.45 * abs(math.cos(th)); k.put(k.small('lfo', OLD, wd, 1.1) if th < math.pi / 2 else k.small('lft', TXT, wd, 1.1), q1 if th < math.pi / 2 else q1[[1, 0, 3, 2]], g_ * sh, a_)
+                k.line(k.pr([(P[0], 0.004, P[2] - 0.68 * sc_), (P[0], 0.004, P[2] + 0.68 * sc_)])[0], (0.02, 0.03, 0.04), 0.0, 1); cq = qr.mean(0); k.glow(cq[0], cq[1], k.BL, 0.05 * a_ * g_, wd * 0.8)
+            ind = w('much', 1.6, -0.2)
+            for r_, xs, z0, st, g_ in ((3, (-4.8, -2.4, 0, 2.4, 4.8), 7.2, c['copies'] - 0.25, 0.42), (2, (-3.6, -1.2, 1.2, 3.6), 5.0, c['much'], 0.55), (1, (-2.4, 0.0, 2.4), 2.55, c['must'] - 0.75, 0.9)):
+                for j, x_ in enumerate(xs):
+                    skip = r_ > 1 and (j * 7 + r_) % 5 == 0; v = float(ease((tau - st - 0.13 * j) / 0.7)); book((x_ * 1.12, 0, z0), v, g_ * (0.35 if skip else 1.0), 0.0 if skip else 1.0, v, 0.62 + 0.38 * v)
+            book((0, 0, -0.05), b, 1.08, fly, float(np.clip((fly - 0.45) * 2.2, 0, 1)), 0.9 + 0.1 * b, True)
+            k.lab(X0, 826, 'THE RULEBOOK: NIST’S TIMETABLE, SIMPLIFIED', k.LIC, w('rule', 0.5, -0.9), 24); k.lab(X0 + 215, 372, 'GOVERNMENT SYSTEMS', k.LIC, 0, 24)
+        return k.done(1010, 60, 1900, 850, k.BL, 0.35)
+
+    def k_lightpath(s, cfg, u, tau, t):
+        """An elliptic curve is drawn, and becomes the face of the lock named P-256. The lock goes down a lit path to the gate of 2035. Then the path turns amber, the lock comes all the way back to 2027, and the eight years behind it go out one by one. RSA and the larger curves stop at 2032."""
+        k = s._W31(s, cfg, u, tau, t, (0, 50, 996, 880)); c = k.cue; w = k.w; HZ = 236; k.eye((0.0, 1.8, 0), (0.0, 1.8, 1), 1000, (430, HZ)); N = 9; path = w('named', 2.0, 1.15)
+        gz = lambda j: 3.25 + 1.12 * j; gx = lambda j: -0.45 + 4.55 * (np.clip(j, 0, 9) / 8.0) ** 1.5 if np.isscalar(j) else -0.45 + 4.55 * (np.clip(j, 0, 9) / 8.0) ** 1.5
+        go = float(ease((tau - c['oct'] - 0.5) / (c['y35'] - c['oct'] - 0.3))); bk = float(ease((tau - c['after']) / (c['y27'] + 0.10 - c['after']))); pos = 8 * (go - bk) if tau > c['oct'] else 0.0; amb = w('now', 1.6); rsa = w('older', 0.9, -0.2); done8 = tau > c['y27'] + 0.1
+        sky = path * (1 - 0) ; k.cg(620, HZ + 60, k.BL, 0.07 * path, 420, 90)
+        rev = lambda j: float(np.clip(path * 1.5 * 10 - j, 0, 1))
+        for j in range(8, -1, -1):                             # tile j is the year that ends at gate j: gate 0 = the end of 2027, gate 8 = the end of 2035
+            a = rev(j)
+            if a <= 0: continue
+            z1 = gz(j) - 0.10; z0 = (gz(j - 1) + 0.10) if j else 2.35; xa = gx(j - 0.92) if j else -0.62; xb = gx(j - 0.08) if j else gx(0); hw = 0.60; q = k.pr(np.array([(xa - hw, 0, z0), (xa + hw, 0, z0), (xb + hw, 0, z1), (xb - hw, 0, z1)], 'float32'))[0]; near = 3.25 / gz(j)
+            left = 1.0 if j == 0 else float(np.clip((pos - j) / 0.5 + 1.0, 0, 1)) if bk > 0 else 1.0; am = float(np.clip(amb * 9.5 - j, 0, 1)); col = k.mix(k.BL * 0.30, k.AMB * 0.34, am); lit = left
+            if rsa > 0 and j > 0: r_ = float(np.clip(w('older', 2.6, 0.1) * 6 - j + 1, 0, 1)) * (j <= 5); lit = r_; col = k.BL * 0.30 if j == 1 else k.AMB * 0.30
+            if rsa > 0 and j == 0: col = k.mix(col, k.BL * 0.30, w('older', 0.8))
+            fl = 1 + 0.10 * math.sin(1.7 * t + j); k.fill(q, col * (0.55 + 0.45 * near) * fl, 0.92 * a * lit); k.fill(q, np.array([0.012, 0.022, 0.032]), 0.75 * a * (1 - lit)); ed = np.concatenate([q, q[:1]]); k.line(ed, col / 0.3, 0.75 * a * lit * (0.4 + 0.6 * near), 1.6)
+            gone = 0.0
+            if done8 and j > 0: st = c['eight'] + 0.115 * (j - 1); gone = float(np.clip((tau - st) / 0.12, 0, 1)) * (1 - w('older', 0.9, -0.5)); k.line(ed, k.CO, 1.5 * a * gone, 2.6, dash=13); k.glow(q[:, 0].mean(), q[:, 1].mean(), k.CO, 0.20 * gone, 60 * near + 20, 20 * near + 8)
+            if lit > 0.05: m = q.mean(0); k.glow(m[0], m[1], col / 0.3, 0.12 * lit * a * near, 260 * near, 60 * near)
+        def gate(j, a, col, b=1.0):
+            x, z = float(gx(j)), gz(j); big = 1 + 0.55 * (j == 8) * (1 - rsa); hw, h = 0.86 * big, 1.46 * big; P = k.pr([(x - hw, 0, z), (x - hw, h * 0.72, z)] + [(x - hw * math.cos(v), h * 0.72 + 0.42 * math.sin(v), z) for v in np.linspace(0.05, math.pi - 0.05, 18)] + [(x + hw, h * 0.72, z), (x + hw, 0, z)])[0]; n_ = 3.25 / z; k.line(P, col, 1.1 * a * b * (0.45 + 0.55 * n_), 1.3 + 2.6 * n_); return k.pr((x, h * 0.72 + 0.42, z))[0]
+        def lock(j, a, sz=1.0, dx=0.0, yaw=0.0, tex=True, **kw):
+            z = gz(j) - 0.02 if j >= 0 else gz(j); x = float(gx(j)) if j >= 0 else -0.45; S_ = (0.74 + (0.115 if tex and sz == 1.0 else 0.075) * j) * sz; P = (x + dx, 0.40 * S_ + 0.02 + 0.03 * math.sin(1.2 * t), z); k.solid(0, P, yaw, 0.0, 0, S_, al=a, q=(1 if tex else 0, 0), tex=k.curve() if tex else None, **kw); m, d_ = k.pr((x + dx, 0.40 * S_, z)); return m, 1000 * S_ / d_
+        cur = path * (1 if tau > c['oct'] else 0); cols = {}
+        order = list(range(8, -1, -1)); drew = False; k27 = w('y27', 0.5, -0.4); r28 = w('follow', 0.6, -0.5) ; pl = k.w('named', 1.3, -0.1); lockat = pos; near27 = 1 - 0.45 * rsa
+        for j in order:
+            a = rev(j) * path; sel = j in (0, 8) or (rsa > 0 and j in (1, 5)); col = k.IC
+            if j == 0 and k27 > 0: col = k.mix(k.IC, k.CO, k27)
+            if rsa > 0 and j == 1: col = k.mix(k.IC, k.AMB, r28)
+            if rsa > 0 and j == 5: col = k.mix(k.IC, k.CO, r28)
+            hot = 1.0 if (j == 8 and k27 < 1) or (j == 0 and k27 > 0) else 0.0; hot = max(hot * (1 - 0.0), r28 if j in (1, 5) else 0); m = gate(j, a, col, (0.30 - 0.21 * float(np.clip((lockat - 2) / 4, 0, 1)) * (0 < j < 8)) + 1.0 * hot * (1 if j != 8 else 1 - k27)); cols[j] = m
+            if j == 5 and rsa > 0:
+                ar = float(ease((tau - c['older'] - 0.2) / (c['follow'] - c['older'] + 0.1))); jj = 1.0 + 4 * ar; 
+                ab = float(ease((tau - c['bigger'] + 0.2) / 1.6)); jb = 2.0 + 3 * ab
+                lock(jb, w('bigger', 0.4, -0.2), 0.84, 0.44, -0.25, True, glow=k.TE * 1.2, enam=(0.03, 0.15, 0.16), gain=1.1); RL = lock(jj, w('older', 0.6, -0.1), 0.84, -0.42, 0.25, False, enam=(0.10, 0.12, 0.15), hole=(0.2, 0.5, 0.8), gain=1.15)
+        if path > 0: lp = lock(lockat, 1.0, 1.0, 0, 0.18 * math.sin(0.4 * t) + 0.05, glow=k.IC * (0.8 + 0.5 * k.ping('y27', 0.2, 1) + 0.12 * lockat), gain=(1.15 + 0.03 * lockat) * near27); (k.glow(lp[0][0], lp[0][1] - 0.15 * lp[1], k.IC, 0.030 * lockat, 0.8 * lp[1]) if lockat > 0.5 else None)
+        if path <= 0:                   # the curve, then the lock it names
+            a0 = 1 - 0.0; P = k.ellpts(); dr = float(ease((tau - c['these'] - 0.5) / (c['curves'] - c['these'] + 0.1))); S0 = 0.74; z = gz(0) - 0.02; f0 = k.pr((-0.45, 0.40 * S0 + 0.02 + 0.03 * math.sin(1.2 * t), z - 0.185 * S0))[0]; bg = np.array([470, 440]); sc0 = k.mix(330, 1000 * 0.36 * 0.75 * S0 / (z - 0.137), pl); ctr = k.mix(bg, f0, pl); L = ctr + P * (1, -1) * sc0
+            ax = (1 - pl) * w('these', 0.8); k.line([(110, 440), (850, 440)], k.IC, 0.20 * ax, 1.2); k.line([(436, 110), (436, 790)], k.IC, 0.20 * ax, 1.2); mid = 0.5; k.line(L, k.IC, 1.7 * (1 - w('named', 0.4, 1.0)), 5.0 - 2 * pl, upto=dr, run=((0.22 * t) % 1.3 - 0.15, 0.06, 1.0)); k.cg(ctr[0], ctr[1], k.BL, 0.08 * dr * (1 - pl), 260, 260)
+            if path <= 0: lock(0, w('named', 0.7, 0.35), 1.0, 0, 0.05 + 0.18 * math.sin(0.4 * t) * w('named', 0.5, 1.2), glow=k.IC * 1.5 * w('named', 0.5, 0.9), gain=1.15); lp = (f0, 200)
+            k.lab(470, 818, 'AN ELLIPTIC CURVE: ITS SHAPE, AN ILLUSTRATION', k.LGR, dr * (1 - w('named', 0.5)), 24)
+        m, wd = lp; near = float(np.clip(1 - lockat / 1.5, 0, 1))
+        k.lab(m[0], min(816, m[1] + 0.50 * wd + 6), 'P-256', k.LIC, w('p256', 0.4, -1.0) * (1 - rsa), 34 if lockat < 1 else 30)
+        L35 = cols.get(8)
+        if L35 is not None: k.lab(L35[0], L35[1] - 46, '2035', k.LIC, w('y35', 0.4, -0.35) * (1 - 0.62 * k27) * (1 - rsa), 40)
+        if 0 in cols: k.lab(cols[0][0] - 74 * rsa, cols[0][1] - 54, 'END OF 2027', k.LCO, w('y27', 0.4, 0.05), 38)
+        ur = w('use', 0.5, -0.1) * (1 - w('after', 0.5, 0.2)); k.lab(720, 640, 'USE AT YOUR', k.LGO, ur, 44); k.lab(720, 700, 'OWN RISK, NOW', k.LGO, ur, 44); tg = w('y27', 0.35, 0.15)
+        if tg > 0 and lockat < 0.1: q0 = tau - c['y27'] - 0.4; k.tag(m[0] + 0.26 * wd, m[1] - 0.40 * wd, 0.66 * wd, (('31 DEC', 66), ('2027', 82)), -0.05 + 0.45 * math.exp(-max(0, q0) * 1.2) * math.cos(4.3 * max(0, q0)), tg, 'co', gain=near27, string=(m[0] + 0.28 * wd, m[1] - 0.52 * wd))
+        a8 = w('years', 0.35, -0.35) * (1 - w('older', 0.6, -0.5)); k.lab(742, 610, '8 YEARS', k.LCO, a8, 64); k.lab(742, 690, 'GONE', k.LCO, w('gone', 0.3) * (1 - w('older', 0.6, -0.5)), 44)
+        if rsa > 0 and 5 in cols:
+            k.lab(cols[1][0] + 48, cols[1][1] - 46, '2028', k.LGO, r28, 34); k.lab(cols[5][0] + 10, cols[5][1] - 48, '2032', k.LCO, r28, 40); k.fill(k.rect(566, 640, 420, 190), (0.010, 0.020, 0.030), 0.62 * w('rsa', 0.5)); k.lab(776, 652, 'RSA' , k.LIC, w('rsa', 0.4) * (1 - w('bigger', 0.22, -0.25)), 36); k.lab(776, 654, 'RSA AND THE LARGER CURVES', k.LIC, w('bigger', 0.3, 0.02), 27); k.lab(776, 706, 'RISKY AFTER 2028', k.LGO, r28, 34); k.lab(776, 764, 'OUT AFTER 2032', k.LCO, w('follow', 0.5, 0.0), 34)
+        return k.done(20, 80, 980, 850, k.BL, 0.35)
+
+    def _w31ridge(s, k):
+        """The mountains, made once: a height field walked from front to back, with moonlight from the left, snow, and distance."""
+        if 'ridge' in k.T: return k.T['ridge']
+        W_, H_ = 960, 860; n1, n2, n3 = k.noise(1024, 1024, 256, 71), k.noise(1024, 1024, 90, 72), k.noise(1024, 1024, 26, 73); hz, f = 520.0, 620.0
+        PK = [(-2.6, 10.5, 3.55, 0.36, 0.10), (-0.75, 12.0, 3.1, 0.62, -0.22), (0.75, 9.2, 3.0, 0.33, 0.16), (2.55, 14.0, 6.6, 0.50, -0.12), (5.1, 11.5, 2.7, 0.74, 0.25), (-4.6, 13.0, 3.0, 0.6, 0.0), (7.6, 14.0, 4.9, 0.4, 0.1)]
+        def hgt(x, z):
+            x = np.asarray(x, 'float64'); z = np.broadcast_to(np.asarray(z, 'float64'), x.shape); u, v = (x * 62) % 1023, (z * 62) % 1023; i, j = u.astype(int), v.astype(int); r1 = 1 - np.abs(2 * n1[j, i] - 1); r2 = 1 - np.abs(2 * n2[j, i] - 1); h = 0 * x + 0.35 * r1
+            for a, b, p, wd, sk in PK: dx = x - a; dx = dx * (1 + sk * np.sign(dx)); d = np.hypot(dx, (z - b) * 0.9) * (1 + 0.55 * (r2 - 0.5)); h = np.maximum(h, p * np.exp(-(d / (wd * p)) ** 1.15) + 0.20 * p * (r2 - 0.5) * np.exp(-d / p))
+            return h * np.clip((z - 3.2) / 2.5, 0.05, 1) + 0.10 * r2 + 0.05 * n3[j, i]
+        C = np.zeros((H_, W_, 3), 'float32'); A = np.zeros((H_, W_), 'float32'); yb = np.full(W_, float(H_)); X = np.arange(W_, dtype='float32'); Y = np.arange(H_)[:, None]; z = 2.6; top = np.full(W_, float(H_))
+        while z < 19:
+            x = (X - 460) / f * z; h = hgt(x, z); y = hz - f * (h - 1.35) / z; e = 0.035; sx = (hgt(x + e, z) - h) / e; sz = (hgt(x, z + e) - h) / e; N = np.stack([-sx, np.ones_like(h), -sz], -1); N = N / np.linalg.norm(N, axis=1)[:, None]; l = np.clip(N @ np.array([-0.62, 0.45, -0.60], 'float32'), 0, 1); sn = np.clip((h - 1.1) / 1.0 + 0.8 * (N[:, 1] - 0.45), 0, 1); q = math.exp(-0.055 * z)
+            c = np.stack([0.030 + 0.21 * l * sn, 0.050 + 0.30 * l * sn + 0.03 * l, 0.075 + 0.41 * l * sn + 0.05 * l], -1) * (0.45 + 0.75 * q) + np.array([0.012, 0.030, 0.048]) * (1 - q); r = (Y >= y[None]) & (Y < yb[None]); C += r[..., None] * c[None].astype('float32'); A[r] = 1; yb = np.minimum(yb, y); z *= 1.0042
+        A = cv2.GaussianBlur(A, (0, 0), 0.8); C = cv2.GaussianBlur(C, (0, 0), 0.7); pk = []
+        for a, b, p, wd, sk in PK[:5]:
+            xs = np.linspace(a - 0.5, a + 0.5, 60); g = np.array([[hz - f * (hgt(np.array([x]), np.array([z_]))[0] - 1.35) / z_ for z_ in np.linspace(b - 0.6, b + 0.6, 24)] for x in xs]); i, j = np.unravel_index(np.argmin(g), g.shape); z_ = np.linspace(b - 0.6, b + 0.6, 24)[j]; pk.append((460 + f * xs[i] / z_, g[i, j]))
+        foot = np.clip((H_ - 1 - np.arange(H_)) / 60, 0, 1)[:, None]; k.T['ridge'] = (np.dstack([C * foot[..., None], A * foot]).astype('float32'), pk); return k.T['ridge']
+
+    def k_nightridge(s, cfg, u, tau, t):
+        """Night. A telescope beside a lock has long been turned to a machine in the sky that is only a drawing in dotted light. It swings down to the mountains, where the lamps of the labs are on and lines of gold climb some of the peaks; and that light comes down to the lock."""
+        k = s._W31(s, cfg, u, tau, t, (985, 50, 1920, 880)); k.ef = 60; c = k.cue; w = k.w; tex, pk = s._w31ridge(k); OX, OY = 980, 34 + 6 * math.sin(0.12 * t); pk = [(a + OX, b + OY) for a, b in pk]; al = min(1, tau / 1.0); rs = np.random.RandomState(4)
+        turn = float(ease((tau - c['not_'] + 0.1) / (c['points'] - c['not_'] + 0.9))); r = s.rnd[4000:4420]; sx = 985 + 935 * r[:, 0]; sy = 50 + 520 * r[:, 1] ** 1.2; k.dots(sx, sy, k.LWH, 2.2 * al * (0.25 + r[:, 2] ** 6 * 3) * (0.75 + 0.25 * np.sin(t * (1 + 2 * r[:, 3]) + 9 * r[:, 4])), 0.8 + 0.6 * r[:, 2] ** 5); k.cg(1450, 470, k.BL, 0.10 * al, 460, 120)
+        # the machine that is not there yet: plates and rods in dotted lines, hung among the stars
+        qx, qy = 1366, 92; qa = al * (0.72 + 0.28 * w('years', 1.2)) * (1 - 0.52 * turn); PL = [(0, 128), (62, 112), (122, 92), (180, 70), (232, 50)]
+        if qa > 0:
+            for i, (dy, R_) in enumerate(PL):
+                a = np.linspace(0, 2 * math.pi, 80); up = 1.0; k.line(np.stack([qx + R_ * np.cos(a), qy + dy + 0.20 * R_ * np.sin(a)], 1), k.IC, 1.25 * min(1, qa * 1.3), 1.8, dash=8, upto=up)
+                if i < 4:
+                    for v in (0.3, 1.4, 2.5, 3.6, 4.7, 5.8): x0 = qx + PL[i + 1][1] * 0.86 * math.cos(v); k.line([(x0, qy + dy + 0.17 * R_ * math.sin(v)), (x0, qy + PL[i + 1][0] + 0.17 * PL[i + 1][1] * math.sin(v))], k.IC, 0.75 * qa, 1.2, dash=6, upto=up)
+                for v in np.arange(0.2, 6.2, 1.25): k.dots([qx + R_ * math.cos(v + i)], [qy + dy + 0.20 * R_ * math.sin(v + i)], k.LWH, 26 * qa * up * (0.8 + 0.2 * math.sin(2 * t + v * 5 + i)), 1.9)
+            k.line([(qx - 26, qy + 262), (qx + 26, qy + 262), (qx + 26, qy + 314), (qx - 26, qy + 314), (qx - 26, qy + 262)], k.IC, 1.3 * qa, 1.8, dash=7); k.line([(qx, qy + 242), (qx, qy + 262)], k.IC, 0.8 * qa, 1.2, dash=6); k.cg(qx, qy + 140, k.BL, 0.07 * qa, 170, 160)
+        k.put(tex, k.rect(OX, OY, 960, 860), 1.05 + 0.15 * turn, al)
+        fr = np.random.RandomState(9)                          # a frozen lake on the plain, and firs on its shores
+        lk_ = np.array([(1500 + (250 + 26 * math.sin(3 * v)) * math.cos(v), 706 + (17 + 3 * math.sin(2 * v + 1)) * math.sin(v)) for v in np.linspace(0, 6.283, 60)]); k.fill(lk_, (0.085, 0.140, 0.195), 0.75 * al); k.line(lk_, k.IC, 0.30 * al, 1.2)
+        for v in range(46):
+            fx = 1010 + 890 * fr.rand(); fy = 622 + 58 * fr.rand() ** 0.7; h_ = (15 + 22 * (fy - 620) / 58) * fr.uniform(0.7, 1.3)
+            if 1480 < fx < 1840 and fy > 612: fy = 612 + 8 * fr.rand(); h_ *= 0.5
+            for w_ in range(3): yy = fy - h_ * (0.30 * w_); q_ = h_ * (0.25 - 0.06 * w_); k.fill([(fx - q_, yy), (fx + q_, yy), (fx, yy - 0.46 * h_)], np.array([0.016, 0.036, 0.050]) * (1 + 0.3 * w_), 0.95 * al)
+        # the labs at the foot, and the climbs
+        LX, LY = 1652, 668; math_ = w('math', 0.9, -0.9); lb = w('labs', 1.2, -0.9)
+        BD = [(-150, 74, 34), (-92, 58, 52), (-30, 88, 40), (64, 66, 58), (134, 82, 36)]
+        if math_ > 0:
+            k.cg(LX, LY - 10, k.GO, 0.16 * math_ + 0.10 * lb, 200, 60)
+            for n_, (dx, wd, ht) in enumerate(BD):
+                q = k.rect(LX + dx, LY - ht, wd, ht + 14); k.fill(q, (0.020, 0.034, 0.052), math_); k.line([q[3], q[0], q[1], q[2]], k.BL, 0.35 * math_, 1.2); nx, ny = int(wd // 13), int(ht // 14)
+                for a in range(nx):
+                    for b in range(ny):
+                        on = float(np.clip(math_ * 0.35 + lb * 1.7 - rs.rand(), 0, 1)) * (0.8 + 0.2 * math.sin(0.7 * t + 7 * rs.rand())); k.fill(k.rect(LX + dx + 5 + a * 13, LY - ht + 6 + b * 14, 7, 7), k.GO * 0.95, on * math_)
+        SO = (0, 2, 3); solved = [k.w('solved', 0.9, 0.05 + 0.75 * i) for i in range(3)]; cl_ = [float(ease((tau - c['these'] + 0.2 - 0.62 * i) / 1.35)) for i in range(3)]; tips = [pk[i] for i in SO]
+        for i, (px_, py_) in enumerate(tips):
+            f = np.linspace(0, 1, 60); wx = (LX + (-60, 20, 90)[i]) * (1 - f) + px_ * f + (1 - f) * 34 * np.sin(f * (13 + 3 * i)) * np.sin(math.pi * np.clip(f * 1.1, 0, 1)); wy = (LY - 30) * (1 - f) + (py_ + 2) * f; k.line(np.stack([wx, wy], 1), k.GO, 1.35, 1.9, upto=cl_[i], run=((0.35 * t + 0.3 * i) % 1.4 - 0.2, 0.05, 1.2))
+            if 0 < cl_[i] < 1: j = int(cl_[i] * 59); k.dots([wx[j]], [wy[j]], k.GO * 0.6 + 0.4, 90, 3.0); k.glow(wx[j], wy[j], k.GO, 0.4, 22)
+            v = float(np.clip((cl_[i] - 0.96) / 0.04, 0, 1)); 
+            if v > 0: k.dots([px_], [py_ - 2], k.GO * 0.5 + 0.5, 150 * v, 4.0); k.glow(px_, py_, k.GO, 0.55 * v, 34); k.segs([(px_ - 24, py_ - 2), (px_, py_ - 26)], [(px_ + 24, py_ - 2), (px_, py_ + 18)], k.GO, 0.8 * v, 1.2)
+        # the hill in front, the lock, the telescope
+        hx = np.linspace(940, 1920, 90); hy = 742 + 0.00022 * (hx - 1180) ** 2 + 5 * np.sin(hx * 0.03) + 3 * np.sin(hx * 0.083); hill = np.concatenate([np.stack([hx, hy], 1), [(1920, 899), (940, 899)]]); k.fill(hill, (0.010, 0.019, 0.027), al); k.line(np.stack([hx, hy], 1), k.BL, 0.35 * al, 1.6)
+        gx_ = s.rnd[5000:5300]; bx = 960 + 900 * gx_[:, 0]; by = np.interp(bx, hx, hy) + 1; k.segs(np.stack([bx, by], 1), np.stack([bx + 6 * np.sin(0.9 * t + 0.02 * bx) + 5 * (gx_[:, 1] - 0.5), by - 6 - 14 * gx_[:, 2]], 1), k.BL, 0.22 * al, 0.9)
+        TX_, TY_ = 1262, 640; goal = np.array([qx - 6, qy + 170]) * (1 - turn) + np.array([LX - 40, LY - 40]) * turn; d = goal - (TX_, TY_); an = math.atan2(-d[1], d[0]); an = (1 - turn) * math.atan2(-(qy + 170 - TY_), qx - 6 - TX_) + turn * math.atan2(-(LY - 34 - TY_), LX - 60 - TX_)
+        for fx in (-54, 8, 60): k.fill([(TX_ - 5, TY_ + 14), (TX_ + 5, TY_ + 14), (TX_ + fx + 4, 752), (TX_ + fx - 4, 752)], (0.045, 0.070, 0.095), al); k.line([(TX_ - 4, TY_ + 14), (TX_ + fx - 3, 750)], k.BL, 0.35 * al, 1.2)
+        sl = al * w('years', 1.2, 0.6) * (1 - w('not_', 0.5, -0.1)) + w('points', 0.7, 0.25) * (1 - 0.65 * w('these', 1.0)); s0 = np.array([TX_ + 150 * math.cos(an), TY_ - 150 * math.sin(an)]); s1 = goal if turn < 0.5 else np.array([LX - 175, LY - 30]); k.line([s0, s1], k.IC if turn < 0.5 else k.GO, 0.85 * sl, 1.6, dash=12)
+        k.eye((0, 0, -8), (0, 0, 0), 1500, (TX_, TY_)); k.solid(2, (0, 0, 0), math.pi / 2 - 0.30, 0, 0, 0.0001, al=0)
+        M = np.array([math.cos(an) * 0.94, math.sin(an) * 0.94, -0.34]); yaw = math.atan2(M[0], M[2]); pit = -math.asin(M[1] / np.linalg.norm(M)); k.solid(2, (0, 0, 0), yaw, pit, 0, 0.78, gain=1.15, al=al, enam=(0.03, 0.10, 0.18), hole=(0.10, 0.25, 0.40), pt=(3.0, 0.2, -1.5), pc=np.array([5, 3.2, 1.0]) * turn * 0.8)
+        gl = w('cons', 1.0, 0.2); lx, ly = 1088, 706; k.eye((0, 0.25, -8), (0, 0.25, 0), 1500, (lx, ly)); 
+        if gl > 0:
+            for i, (px_, py_) in enumerate(tips + [(LX - 100, LY - 20)]):
+                f = np.linspace(0, 1, 50); ex, ey = lx + 40, ly - 6; v = float(ease((tau - c['cons'] + 0.5 - 0.12 * i) / 1.3)); k.line(np.stack([px_ * (1 - f) + ex * f, py_ * (1 - f) + ey * f - 60 * np.sin(math.pi * f) * (1 - i * 0.2)], 1), k.GO, 0.65 * (1 - 0.35 * w('codes', 0.8)), 1.3, upto=v, run=((0.5 * t + 0.27 * i) % 1.3 - 0.15, 0.05, 2.0))
+        lk = k.ping('locks', 0.4, 1.4); k.solid(0, (0, 0, 0), 0.32 + 0.08 * math.sin(0.3 * t), 0.02, 0, 0.62, gain=1.1 + 0.5 * lk, al=al, q=(1, 0), tex=k.curve(), glow=k.IC * (0.8 + 0.8 * lk) * (1 - gl) + k.GO * 1.8 * gl, pt=(1.5, 0.5, -1.2), pc=np.array([6, 3.8, 1.2]) * gl); k.glow(lx, ly, k.GO, 0.20 * gl, 90)
+        k.lab(1700, 118, 'A QUANTUM COMPUTER', k.LIC, w('quant', 0.5, -0.1) * (1 - 0.40 * turn), 26); k.lab(1700, 154, 'THAT IS NOT BUILT YET', k.LIC, w('exist', 0.5, -1.2) * (1 - 0.40 * turn), 26)
+        k.lab(LX, LY + 24, 'AI LABS, NOW', k.LGO, w('labs', 0.5, -0.7), 30); k.lab(1500, 812, 'EACH PEAK: A HARD OPEN PROBLEM. SOME REACHED. A DRAWING, NOT A COUNT', k.LGR, 0, 20); k.lab(1450, 812, 'PEAKS = HARD OPEN PROBLEMS (A DRAWING, NOT A COUNT)', k.LGR, w('hard', 0.6) * (1 - w('cons', 0.5, -0.5)), 25); k.lab(1450, 812, 'THE STATEMENT’S WORDS, NOT A SHOWN RESULT', k.LGO, w('cons', 0.5, 0.0), 29)
+        return k.done(1010, 70, 1900, 760, k.BL, 0.3)
+
+    def k_emptycases(s, cfg, u, tau, t):
+        """A walk along a museum at night. Three cases, each under its lamp, each with nothing in it. A line on the wall that has not moved. A closed door with light round it and people outside. Then, further on, three locks that still wear their old tags."""
+        k = s._W31(s, cfg, u, tau, t, (0, 50, 996, 880)); c = k.cue; w = k.w; T_ = c; F0 = 900
+        g = k.flow([(-1, -0.2, 1.6), (0, -0.05, 1.6), (T_['pub'], 0.12, 1.5), (T_['pub'] + 0.35, 0.20, 1.5), (T_['broken'] + 0.65, 2.02, 1.5), (T_['shown'] + 0.35, 2.16, 1.45), (T_['name'] - 0.3, 3.25, 1.0), (T_['name'], 3.20, 0.85), (T_['labs'] - 0.1, 1.75, -0.38), (T_['agen'] + 1.0, 1.82, -0.32), (T_['view'] + 0.55, 7.35, 2.0), (T_['threat'], 7.75, 2.15), (T_['nobody'] + 0.3, 13.35, 0.8), (T_['world'], 13.6, 1.0), (T_['trust'], 15.6, 0.9), (T_['analyst'] + 0.6, 20.75, 1.35), (T_['old'], 20.95, 1.5), (40, 21.0, 1.55)])
+        ex, ez = float(g[0]), float(g[1]); k.eye((ex, 0.0, ez), (ex, 0.0, ez + 1), F0, (486, 440)); ZW, ZF, FL = 7.0, 4.7, -1.62; pr = lambda P: k.pr(np.asarray(P, 'float32'))[0]; al = min(1, tau / 0.8)
+        yw = pr((ex, FL, ZW))[1]; Y = np.arange(1080, dtype='float32') + 0.5; up = np.clip((yw - Y) / 700, 0, 1); wl = (0.050 - 0.026 * up) * (Y < yw) + (Y >= yw) * 0.050 * np.exp(-(Y - yw) / 130); k.C[:, :1000] += (wl[:, None, None] * np.array([0.42, 0.78, 1.10], 'float32')) * al
+        for i in range(int((ex - 6) // 2.35), int((ex + 8) // 2.35) + 1):          # panels on the wall and the lines of the floor, so the walk is felt
+            X = i * 2.35 + 1.1; a, b = pr((X, FL + 0.18, ZW)), pr((X, 2.6, ZW)); k.line([a, b], k.BL, 0.16 * al, 1.6); a, b = pr((X, FL, ZW)), pr((X, FL, max(ez + 1.2, 2.2))); k.line([a, b], k.BL, 0.08 * al, 1.3)
+        k.line([(0, yw), (1000, yw)], k.BL, 0.30 * al, 1.8); a = pr((ex, FL + 0.18, ZW))[1]; k.line([(0, a), (1000, a)], k.BL, 0.14 * al, 1.2)
+        def lamp(X, Z, on, col, wide=0.62, top=2.05, b=1.0):
+            if on < 0.01: return
+            q = pr([(X - 0.10, top, Z), (X + 0.10, top, Z), (X + wide, FL + 1.0, Z), (X - wide, FL + 1.0, Z)]); x0, x1, y0, y1 = int(max(0, q[:, 0].min())), int(min(1000, q[:, 0].max() + 1)), int(max(0, q[0, 1])), int(min(890, q[2, 1]))
+            if x1 <= x0 or y1 <= y0: return
+            yy, xx = np.mgrid[y0:y1, x0:x1].astype('float32'); f = (yy - q[0, 1]) / max(1, q[2, 1] - q[0, 1]); hf = (q[1, 0] - q[0, 0]) / 2 * (1 - f) + (q[2, 0] - q[3, 0]) / 2 * f; cxm = (q[0, 0] + q[1, 0]) / 2; k.C[y0:y1, x0:x1] += (np.clip((1 - np.abs(xx - cxm) / hf) * 3.0, 0, 1) ** 1.3 * (0.17 - 0.10 * f) * on * b)[..., None] * np.asarray(col, 'float32'); k.fill(pr([(X - 0.14, top + 0.13, Z), (X + 0.14, top + 0.13, Z), (X + 0.10, top, Z), (X - 0.10, top, Z)]), np.array([0.55, 0.62, 0.66]) * (0.25 + on), al)
+        # three cases with nothing in them
+        CS = (('The method', 'NOT PUBLISHED', 'method', 'pub'), ('A broken key', 'NOT SHOWN', 'broken', 'shown'), ('The labs’ names', 'NOT NAMED', 'name', 'labs'))
+        for i, (nm, no, k0, k1) in enumerate(CS):
+            X = i * 1.75; on = w(k0, 0.5, -0.25); hw, d_, y0, y1 = 0.62, 0.42, FL, -0.55
+            if abs(pr((X, 0, ZF))[0] - 486) > 900: continue
+            lamp(X, ZF, on, (1.0, 0.94, 0.80)); P = lambda x, y, z: (X + x, y, ZF + z); base = 0.45 + 0.75 * on
+            k.fill(pr([P(-hw, y1, -d_), P(hw, y1, -d_), P(hw, y1, d_), P(-hw, y1, d_)]), np.array([0.10, 0.135, 0.165]) * (0.5 + 2.2 * on), al); k.fill(pr([P(-hw, y1, -d_), P(hw, y1, -d_), P(hw, y0, -d_), P(-hw, y0, -d_)]), np.array([0.034, 0.052, 0.072]) * base, al); sd = 1 if ex > X else -1
+            if abs(ex - X) > hw: k.fill(pr([P(sd * hw, y1, -d_), P(sd * hw, y1, d_), P(sd * hw, y0, d_), P(sd * hw, y0, -d_)]), np.array([0.020, 0.032, 0.046]) * base, al)
+            q = pr([P(-hw * 0.86, y1 - 0.16, -d_), P(hw * 0.86, y1 - 0.16, -d_), P(hw * 0.86, y1 - 0.50, -d_), P(-hw * 0.86, y1 - 0.50, -d_)]); k.fill(q, np.array([0.30, 0.34, 0.36]) * (0.30 + 0.75 * on), al); m = k.type_([('serif', nm)], 60); r_ = (q[1, 0] - q[0, 0]) * 0.90; h_ = r_ * m.shape[0] / m.shape[1]; h_ = min(h_, (q[2, 1] - q[1, 1]) * 1.1); r2 = h_ * m.shape[1] / m.shape[0]; cq = q.mean(0); k.lay(m, k.rect(cq[0] - r2 / 2, cq[1] - h_ * 0.49, r2, h_), (0, 0, 0), 0, 0.97 * al)
+            top = 0.92; B = [P(a, y, z) for y in (y1, top) for a, z in ((-hw, -d_), (hw, -d_), (hw, d_), (-hw, d_))]; B = pr(B)
+            for a, b in ((4, 5), (5, 6), (6, 7), (7, 4), (0, 4), (1, 5), (2, 6), (3, 7), (0, 1), (1, 2), (2, 3), (3, 0)): k.line([B[a], B[b]], k.IC, (0.35 + 0.65 * on) * al * (1.0 if a in (0, 1, 4, 5) and b in (0, 1, 4, 5) else 0.5), 1.7)
+            sh = pr([P(-hw * 0.7, top - 0.05, -d_), P(-hw * 0.35, top - 0.05, -d_), P(-hw * 0.75, y1 + 0.1, -d_), P(-hw * 0.92, y1 + 0.1, -d_)]); k.C *= 1; cs = pr([P(-0.17, y1 + 0.01, 0), P(0.17, y1 + 0.01, 0)]); k.line([(cs[:, 0].mean() + 0.5 * (cs[1, 0] - cs[0, 0]) * math.cos(v), cs[0, 1] + 0.12 * (cs[1, 0] - cs[0, 0]) * math.sin(v)) for v in np.linspace(0, 6.3, 40)], k.LWH, 0.9 * on * al, 1.6)          # the empty stand: a ring where the thing would be
+            r = s.rnd[6000 + 60 * i:6060 + 60 * i]; dp = pr(np.stack([X + (r[:, 0] - 0.5) * hw * 1.7, y1 + 0.1 + 1.3 * ((r[:, 1] + 0.02 * t) % 1), ZF + 0 * r[:, 0]], 1)); k.dots(dp[:, 0], dp[:, 1], k.WARM if hasattr(k, 'WARM') else k.LGO, 2.2 * on * r[:, 2], 1.0)
+            mt = pr(P(0, 0.46, -d_)); sz = int(round(np.clip(36 * F0 / (ZF - ez) / 280, 30, 36))); hw_ = 0.30 * sz * len(no); vis = float(np.clip((mt[0] + 40) / 70, 0, 1) * np.clip((960 - mt[0]) / 70, 0, 1)); k.lab(float(np.clip(mt[0], 46 + hw_, 966 - hw_)), mt[1], no, k.LCO, w(k1, 0.35, (-1.0, -0.85, -1.1)[i]) * al * vis, sz)
+        # the line that has not moved
+        X = 7.6; on = w('view', 1.0, -1.2)
+        if on > 0 and ex > 3 and ex < 13:
+            q = pr([(X - 1.75, 1.0, ZW - 0.02), (X + 1.75, 1.0, ZW - 0.02), (X + 1.75, -0.72, ZW - 0.02), (X - 1.75, -0.72, ZW - 0.02)]); lamp(X, ZW - 0.4, on, (0.8, 0.95, 1.0), 1.6, 2.0, 0.6); k.fill(q + np.array([(-9, -9), (9, -9), (9, 9), (-9, 9)]), (0.14, 0.19, 0.23), on); k.fill(q, (0.016, 0.032, 0.046), on); M = k.hom(350, 172, q)
+            for gx_ in range(0, 351, 25): k.segs(k.at(M, [(gx_, 0)]), k.at(M, [(gx_, 172)]), k.BL, 0.13 * on, 1.0)
+            for gy in range(0, 173, 24): k.segs(k.at(M, [(0, gy + 2)]), k.at(M, [(350, gy + 2)]), k.BL, 0.13 * on, 1.0)
+            v = float(ease((tau - c['view']) / (c['dec'] - c['view']))); L = k.at(M, [(36, 84), (314, 84)]); k.line(L, k.TE, 1.7 * on, 4.0, upto=v); nb = L[0] * (1 - v) + L[1] * v; k.glow(nb[0], nb[1], k.TE, 0.35 * on, 26); k.dots([L[0][0]], [L[0][1]], k.TE, 90 * on, 4.0); k.dots([nb[0]], [nb[1]], k.TE * 0.6 + 0.4, 110 * on, 4.0)
+            a = k.at(M, [(36, 100), (314, 100), (175, 20)]); k.lab(a[0][0] + 14, a[0][1], '2 DEC', k.LTE, on, 34); k.lab(a[1][0] - 14, a[1][1], '30 DEC', k.LTE, w('chg', 0.5) * on, 34); k.lab(a[2][0], a[2][1], 'THEIR VIEW: UNCHANGED', k.LTE, w('chg', 0.5) * on, 36); f_ = pr((X, -0.72, ZW)); k.lab(f_[0], f_[1] + 34, 'NO IMMEDIATE, WIDESPREAD THREAT', k.LIC, w('immed', 0.6) * (1 - w('nobody', 0.4, -1.2)), 34)
+        # the closed door
+        X = 13.6; on = w('nobody', 1.2, -1.2)
+        if on > 0 and 8 < ex < 19:
+            q = pr([(X - 1.05, 1.45, ZW), (X + 1.05, 1.45, ZW), (X + 1.05, FL, ZW), (X - 1.05, FL, ZW)]); m = q.mean(0); fl = 0.94 + 0.06 * math.sin(2.1 * t); k.cg(m[0], m[1], k.GO, 0.30 * on * fl, 150, 210); k.cg(m[0], q[2, 1] + 16, k.GO, 0.42 * on * fl, 170, 22); k.fill(q + np.array([(-7, -7), (7, -7), (7, 0), (-7, 0)]), k.GO * 1.1, on); hx_ = (q[0, 0] + q[1, 0]) / 2
+            for a, b in ((q[0, 0], hx_ - 2.5), (hx_ + 2.5, q[1, 0])):
+                k.fill(k.rect(a, q[0, 1], b - a, q[2, 1] - q[0, 1] - 5), (0.026, 0.044, 0.064), on); wd = b - a
+                for yy_ in (0.06, 0.52): k.line(np.concatenate([k.rect(a + 0.15 * wd, q[0, 1] + yy_ * (q[2, 1] - q[0, 1]), 0.70 * wd, 0.38 * (q[2, 1] - q[0, 1])), [(a + 0.15 * wd, q[0, 1] + yy_ * (q[2, 1] - q[0, 1]))]]), k.BL, 0.35 * on, 1.4)
+            k.dots([hx_ - 15, hx_ + 15], [m[1] + 22] * 2, k.GO, 60 * on, 3.0); k.lab(m[0], q[0, 1] - 48, 'THE MATHEMATICS', k.LGO, on, 32)
+        # three locks further on, with their old tags
+        for i, (nm, ky) in enumerate((('BRITAIN', 'brit'), ('CANADA', 'can'), ('THE EU', 'eu'))):
+            X = 19.35 + 1.62 * i; on = w(ky, 0.6, -0.35); dimv = w('analyst', 1.0, -0.8)
+            if ex < 15: continue
+            lamp(X, 6.4, 0.35 * dimv + 0.65 * on, (0.85, 0.95, 1.0), 0.66, 2.0, 0.8); a, b = pr((X - 0.02, 0.98, 6.4)), pr((X, 0.80, 6.4)); k.line([a, b], k.LWH, 0.8 * dimv, 3.0); k.solid(0, (X, -0.02, 6.4), 0.25 * math.sin(0.5 * t + i) * 0.4 + 0.12, 0, 0, 0.88, gain=0.45 + 0.75 * on, al=dimv, hole=(0.05, 0.14, 0.22)); S_ = F0 * 0.88 / (6.4 - ez); hk = pr((X + 0.22, 0.50, 6.2)); sw = 0.03 * math.sin(0.9 * t + 2 * i); k.tag(hk[0], hk[1] + 0.14 * S_, 0.74 * S_, (('OLD', 80), ('DATE', 80)), -0.04 + sw, w(ky, 0.4, -0.1), 'old', gain=1.0 + 0.4 * k.ping('old', 0.4, 1.0), string=hk); f_ = pr((X, -0.60, 6.4)); k.lab(f_[0], f_[1] + 14, nm, k.LIC, on, 32)
+        k.lab(486, 790, 'KEPT SO FAR, ONE ANALYST REPORTS', k.LIC, w('kept', 0.5, -0.2), 34)
+        # the people: they stand outside the door, then walk on
+        wk = float(np.clip((tau - c['world'] - 0.4) / 5.5, 0, 1)); pa = w('nobody', 1.0, -1.0)
+        if pa > 0 and ex > 9:
+            for i, (dx, z, hs, ph) in enumerate(((-1.62, 5.3, 0.97, 0.1), (-0.85, 5.0, 0.90, 1.9), (0.0, 5.4, 0.99, 3.1), (0.80, 5.0, 0.86, 4.4), (1.62, 5.35, 0.94, 5.2))):
+                q_ = tau - c['world'] - 0.15 - 0.18 * (4 - i); st = float(np.clip(q_ / 0.7, 0, 1) * np.clip((4.3 - q_) / 0.8, 0, 1)); X = 13.6 + dx + 2.5 * float(ease(q_ / 4.0)); f_, z_ = k.pr((X, FL, z)); H = 1.72 * hs * F0 / z_; x, y = f_[0], f_[1]; bob = 0.012 * H * abs(math.sin(4.2 * tau + ph)) * st; stp = 0.13 * H * math.sin(4.2 * tau + ph) * st
+                if x < -150 or x > 1150: continue
+                body = np.array([0.012, 0.020, 0.030]); y -= bob; leg = 0.050 * H
+                for sg in (-1, 1): hp = x + sg * 0.034 * H * (1 - 0.6 * st); ft = x + sg * (stp + 0.046 * H * (1 - st)); kn = 0.5 * (hp + ft) + 0.02 * H * st; k.fill([(hp - 0.036 * H, y - 0.52 * H), (hp + 0.036 * H, y - 0.52 * H), (kn + 0.028 * H, y - 0.26 * H), (ft + 0.022 * H, y + bob), (ft + 0.050 * H * st + 0.022 * H, y + bob + 2), (ft - 0.022 * H, y + bob + 2), (kn - 0.028 * H, y - 0.26 * H)], body, pa)
+                sh_ = 0.135 * H * (1 - 0.32 * st); tor = [(x - sh_ * 0.45, y - 0.845 * H), (x + sh_ * 0.45, y - 0.845 * H), (x + sh_, y - 0.79 * H), (x + sh_ * 1.10, y - 0.55 * H), (x + sh_ * 0.72, y - 0.46 * H), (x - sh_ * 0.72, y - 0.46 * H), (x - sh_ * 1.10, y - 0.55 * H), (x - sh_, y - 0.79 * H)]; k.fill(tor, body, pa); a = np.linspace(0, 6.283, 30); hd = np.stack([x + 0.052 * H * np.cos(a), y - 0.925 * H + 0.066 * H * np.sin(a)], 1); k.fill(hd, body, pa); near = math.exp(-((X - 13.6) / 1.9) ** 2); rc = k.GO * near + k.IC * 0.6 * (1 - near); k.line(hd[15:30], rc, 0.65 * pa, 1.6); k.line([tor[7], tor[0]], rc, 0.6 * pa, 1.6); k.line([tor[1], tor[2], tor[3]], rc, 0.5 * pa, 1.6); k.line([tor[7], tor[6]], rc, 0.4 * pa, 1.4)
+        k.lab(486, 818, 'OUTSIDE', k.LGR, w('outside', 0.5) * (1 - w('world', 0.5, 0.2)), 32); k.keep(96, 262, 78, 122); return k.done(10, 80, 980, 850, k.BL, 0.3)
+
+    def k_mastercabinet(s, cfg, u, tau, t):
+        """Threads from many connections lean on one small cabinet. It is opened: 115 keys on hooks, counted. Three are lifted out to a rail; the other 112 close ranks, sixteen by seven, in their three kinds; a third shelf has hooks and no keys. Then every key turns away, one after another."""
+        k = s._W31(s, cfg, u, tau, t, (988, 50, 1920, 880)); k.ef = 24; c = k.cue; w = k.w; X0 = 1452; Y0 = 452; rs = np.random.RandomState(115)
+        op = float(ease((tau - c['opened'] + 0.2) / 1.7)); gr = float(ease((tau - c['opened'] + 0.5) / 1.9)); W_, H_ = 270 + 576 * gr, 340 + 428 * gr; x0, y0 = X0 - W_ / 2, Y0 - H_ / 2; al = min(1, tau / 0.7)
+        # the threads
+        th = 1 - gr
+        if th > 0.01:
+            for i in range(34):
+                a = 2 * math.pi * (i + 0.5 * rs.rand()) / 34; R_ = 0.90 + 0.16 * rs.rand(); ex, ey = X0 + 432 * R_ * math.cos(a), Y0 + 372 * R_ * math.sin(a); v = float(ease((tau - c['every'] - 0.05 * ((i * 13) % 34)) / 1.3)); ix, iy = X0 + 0.47 * W_ * np.clip(1.5 * math.cos(a), -1, 1), Y0 + 0.47 * H_ * np.clip(1.5 * math.sin(a), -1, 1)
+                if v <= 0: continue
+                f = np.linspace(0, 1, 24); q = np.stack([ex + (ix - ex) * f, ey + (iy - ey) * f + 26 * np.sin(math.pi * f) * (1 if ey < Y0 + 60 else -0.5)], 1); k.line(q, k.BL, 0.62 * th * al, 1.3, upto=v, run=((0.42 * t + 0.31 * i) % 1.5 - 0.2, 0.05, 3.0)); sz = 15; k.put(k.small('wn', k.pane('mini', 120, 84, lambda d, z: (d.rounded_rectangle([12 * z, 12 * z, 108 * z, 26 * z], radius=6 * z, fill=255), k.print_(d, z, rs, 12, 42, 96, 3, 13, 5, 0.6, 180)), 9, rim=1.0), 44, 1.1), k.rect(ex - 24, ey - 17, 48, 34), 1.5 * th, v * th)
+            ln = k.ping('leans', 0.4, 1.4) + 0.6 * k.ping('trusts', 0.4, 1.0); k.cg(X0, Y0, k.BL, (0.12 + 0.22 * ln) * th * al, 230, 260)
+        # the cabinet: its back, its frame, its two doors
+        bx = k.rect(x0, y0, W_, H_); k.shade(bx, 0.5 * al, 6, 14); key = 'cabk'
+        if key not in k.T: n1 = cv2.resize(k.noise(512, 512, 20, 51), (430, 390)); yy = np.linspace(0, 1, 390)[:, None]; k.T[key] = np.dstack([np.array([0.026, 0.050, 0.074])[None, None] * ((1.25 - 0.5 * yy) * (0.75 + 0.5 * n1))[..., None], np.ones((390, 430))]).astype('float32')
+        k.put(k.T[key], bx, 1.0, al); fr_ = 10 + 6 * gr
+        for a, b_, wd, hg in ((x0 - fr_, y0 - fr_, W_ + 2 * fr_, fr_), (x0 - fr_, y0 + H_, W_ + 2 * fr_, fr_), (x0 - fr_, y0, fr_, H_), (x0 + W_, y0, fr_, H_)): k.fill(k.rect(a, b_, wd, hg), (0.050, 0.095, 0.135), al)
+        k.line(np.concatenate([k.rect(x0 - fr_, y0 - fr_, W_ + 2 * fr_, H_ + 2 * fr_), [(x0 - fr_, y0 - fr_)]]), k.BL, 0.60 * al, 1.5); k.line(np.concatenate([bx, bx[:1]]), k.BL, 0.35 * al, 1.2)
+        # the keys: 76 RSA, 35 on P-384, 1 on P-521, and 3 on the small curve, mixed as a list would mix them
+        kd = np.array([0] * 76 + [1] * 35 + [2] + [3] * 3)[rs.permutation(115)]; assert [(kd == q).sum() for q in range(4)] == [76, 35, 1, 3]; rk = np.zeros(115, int); o = np.argsort(kd, kind='stable'); rk[o] = np.arange(115)
+        ST = [(0.66, 0.74, 0.82), (0.30, 0.66, 1.0), (0.22, 0.95, 0.78), (1.0, 0.42, 0.28)]
+        for q in range(4): k.sprite('key%d' % q, 1, 0.32, 150, 320, up=0.0, size=0.98, steel=ST[q], enam=ST[q], win=1.6, strip=1.6, amb=1.6)
+        sep = float(ease((tau - c['three'] - 0.55) / 1.2)); cl_ = float(ease((tau - c['three'] - 0.75) / 1.5)); lit2 = w('h112', 0.8, -0.2); cnt = float(np.clip((tau - c['hund'] + 0.1) / (c['n115'] - c['hund'] + 0.1), 0, 1)) * 115; show = float(np.clip((op - 0.25) / 0.75, 0, 1)); card = w('guessed', 0.8, -0.4)
+        if gr > 0.3 and show > 0:
+            sx, sy = W_ / 846, H_ / 768; cw = 826 / 13.0; rr = 1.0
+            for i in range(115):
+                r_, q_ = divmod(i, 13); xa = x0 + (10 + cw * (q_ + 0.5)) * sx; ya = y0 + (56 + 81.5 * r_) * sy; j = rk[i]
+                if kd[i] == 3: e = sep; xb, yb = X0 - 172 + 0 + 172 * (j - 112), 142.0; s1 = 1.55
+                else: e = cl_; r2, q2 = divmod(j, 16); xb, yb = x0 + 10 + 826 / 16.0 * (q2 + 0.5), 306 + 60.5 * r2; s1 = 0.80
+                x, y = xa * (1 - e) + xb * e, ya * (1 - e) + yb * e - 26 * math.sin(math.pi * e) * (kd[i] == 3); sc_ = sy * (1 + (s1 - 1) * e); hh = 74 * sc_; on = float(np.clip(cnt - i, 0, 1)); fl = math.exp(-max(0, cnt - i) / 3.5) * (cnt < 115) * (on > 0); g = (0.34 + 0.70 * on) * show
+                if kd[i] == 3: hot = w('three', 0.6, -0.2); g *= 1 + 0.5 * hot
+                else: hot = 0; g *= 1 - 0.55 * w('three', 0.6, -0.1) * (1 - lit2)
+                if kd[i] != 3:                                 # 'which are next in line': the light goes over the three kinds in turn
+                    gp = k.ping(('rsa', 'bigger', 'next')[kd[i]], 0.25, 0.8) + (1.0 * math.exp(-((j - (tau - c['next']) / 1.25 * 112) / 9.0) ** 2) if 0 < tau - c['next'] < 1.6 else 0); g *= 1 + 0.75 * gp; (k.glow(x, y, k.LWH, 0.16 * gp, 22, 30) if gp > 0.1 else None)
+                uy = 100 + 640 * (tau - c['under']) / 1.7; ud = math.exp(-((y - uy) / 34) ** 2) * (c['under'] < tau < c['under'] + 1.75); g *= 1 + 0.9 * ud
+                sw = 0.05 * math.sin(1.4 * t + i * 1.7) + 0.35 * fl; rp = float(np.clip((tau - c['every2'] + 0.1 - 0.0165 * (j if kd[i] != 3 else j - 112)) / 0.5, 0, 1)); sq = abs(math.cos(math.pi * 0.5 * rp)) if rp < 1 else 0.0
+                k.dots([x], [y - 0.44 * hh], k.LWH, 7 * show, 1.4)
+                if rp < 1: k.stamp(('spr', 'key%d' % (kd[i] if (kd[i] != 3 or hot > 0.3) and (lit2 > 0.3 or kd[i] == 3) else 0)), x, y, hh * 150 / 320 * max(0.06, sq), hh, (1.5 + 0.8 * fl) * g, show, sw)
+                if rp > 0:                                     # what is left: its outline, waiting for the key that will replace it
+                    a_ = min(1.0, rp * 2) * (1 - 0.45 * card); yk = y - 0.22 * hh; rk_ = 0.115 * hh; v = np.linspace(0, 6.283, 16); k.line(np.stack([x + rk_ * np.cos(v), yk + rk_ * np.sin(v)], 1), k.CO if kd[i] == 3 else k.IC, 0.75 * a_, 1.3); k.line([(x, yk + rk_), (x, y + 0.36 * hh)], k.CO if kd[i] == 3 else k.IC, 0.75 * a_, 1.3); k.line([(x, y + 0.34 * hh), (x + 0.09 * hh, y + 0.34 * hh)], k.CO if kd[i] == 3 else k.IC, 0.75 * a_, 1.3)
+                if kd[i] == 3 and hot > 0: k.glow(x, y, k.CO, 0.22 * hot * (1 - rp), 34, 50)
+                if fl > 0.05: k.glow(x, y, k.IC, 0.35 * fl, 26, 36)
+        k.lab(X0, 846 - 6, '%d' % round(cnt), k.LIC, 0, 24); nl = w('hund', 0.3, -0.1) * (1 - w('three', 0.4, -0.35))
+        if nl > 0: k.fill(k.rect(X0 + 246, 758, 166, 68), (0.016, 0.034, 0.052), 0.88 * nl); k.lab(X0 + 329, 762, '%d' % round(cnt), k.LWH, nl, 58)
+        a = sep
+        if a > 0: k.line([(x0 + 14, 206), (x0 + W_ - 14, 206)], k.CO, 0.45 * a, 1.5); k.lab(X0 + 318, 112, '3', k.LCO, a, 62); k.lab(X0 - 322, 112, 'SMALL', k.LCO, w('curve', 0.4, -0.7), 30); k.lab(X0 - 322, 148, 'CURVE', k.LCO, w('curve', 0.4, -0.7), 30)
+        a = cl_ * w('n112', 0.4, -0.35); k.lab(X0, 212, '112', k.LIC, a, 50); k.lab(X0 - 250, 712, '76 RSA', k.LWH, w('rsa', 0.4, -0.1), 28); k.lab(X0 + 20, 712, '35 ON P-384', k.LIC, w('bigger', 0.4, -0.1), 28); k.lab(X0 + 290, 712, '1 ON P-521', k.LTE, w('bigger', 0.4, 0.25), 28)
+        a = w('new', 0.7, -0.1)
+        if a > 0:
+            k.line([(x0 + 14, 756), (x0 + W_ - 14, 756)], k.TE, 0.5 * a, 1.5); z = w('zero', 0.35, -0.15); k.cg(X0, 800, k.TE, 0.06 * a + 0.08 * k.ping('zero', 0.2, 1.2), 380, 30)
+            hh_ = (tau - c['safe'] + 0.1) / (c['zero'] - 0.25 - c['safe'] + 0.1) * 8.6; hop = float(np.clip(hh_, 0, 8)); sx_ = X0 - 80 + 42 * (math.floor(hop) + float(ease((hop % 1) * 1.6))); sy_ = 790 - 20 * math.sin(math.pi * min(1.0, (hop % 1) * 1.6)); sa_ = float(np.clip((hh_ + 0.5) * 2, 0, 1) * np.clip((9.2 - hh_) * 1.6, 0, 1)) * a
+            if sa_ > 0: v = np.linspace(0, 6.283, 22); k.line(np.stack([sx_ + 8 * np.cos(v), sy_ + 8 * np.sin(v)], 1), k.LWH, 1.6 * sa_, 2.0, dash=5); k.line([(sx_, sy_ + 8), (sx_, sy_ + 34)], k.LWH, 1.6 * sa_, 2.0, dash=5); k.line([(sx_, sy_ + 32), (sx_ + 8, sy_ + 32)], k.LWH, 1.5 * sa_, 2.0); k.glow(sx_, sy_ + 10, k.TE, 0.5 * sa_, 28)          # the outline of a key, tried on each hook: there is none to hang
+            for i in range(9): hx = X0 - 90 + 42 * i; k.line([(hx, 766), (hx, 790), (hx + 5, 799), (hx + 14, 801), (hx + 21, 794)], k.TE, 1.2 * a, 2.6)
+            k.lab(X0 - 270, 782, 'QUANTUM-SAFE', k.LTE, w('safe', 0.4, -0.1), 32); k.lab(X0 + 330, 766, '0', k.LTE, z, 62)
+        if c['under'] < tau < c['under'] + 1.75: uy = 100 + 640 * (tau - c['under']) / 1.7; k.line([(x0 + 10, uy), (x0 + W_ - 10, uy)], k.CO, 1.3 * math.sin(math.pi * (tau - c['under']) / 1.75), 2.4); k.seg8((x0 + 20, uy), (x0 + W_ - 20, uy), k.CO, 0.16 * math.sin(math.pi * (tau - c['under']) / 1.75), 22)
+        # the doors, over the keys until they have swung
+        if op < 1:
+            hw = W_ / 2; an = 1.95 * op; dz = math.sin(an) * hw; ps = 1 + dz / 1500 * 1.0; dx = math.cos(an) * hw
+            for sd in (-1, 1):
+                h0 = X0 + sd * hw; e0 = h0 - sd * dx * (1 + dz / 1600); yt, yb_ = Y0 - H_ / 2 * (1 + dz / 1300), Y0 + H_ / 2 * (1 + dz / 1300); q = np.array([(h0, Y0 - H_ / 2), (e0, yt), (e0, yb_), (h0, Y0 + H_ / 2)], 'float32'); sh = 0.55 + 0.6 * abs(math.cos(an)); fd = al * (1 - float(np.clip((op - 0.72) / 0.28, 0, 1))); k.fill(q, np.array([0.036, 0.086, 0.150]) * sh, fd); k.line(np.concatenate([q, q[:1]]), k.BL, 0.75 * fd, 1.5); M = k.hom(100, 200, q)
+                for yy_ in (12, 106): k.line(k.at(M, [(14, yy_), (86, yy_), (86, yy_ + 82), (14, yy_ + 82), (14, yy_)]), k.BL, 0.35 * fd, 1.3)
+                kn = k.at(M, [(92, 100)])[0]; k.dots([kn[0]], [kn[1]], k.LGO, 90 * fd, 3.2)
+            k.lab(X0, Y0 + H_ / 2 + 26, 'THE TRUSTED LIST', k.LIC, w('short', 0.6) * (1 - op) * (gr < 0.3), 30)
+        # a guess, written first
+        if card > 0:
+            e = k.sp(card); y = 470 + 300 * (1 - e); q = k.q3(X0, y, 470, 262, rol=-0.03, yaw=0.05 * math.sin(0.5 * t)); k.shade(q, 0.7 * card, 8, 18); k.put(k.paper('guess', 470, 262, lambda d, z: (k.row(d, z, 40, 84, [('serif', 'My guess,')], 52), k.row(d, z, 40, 142, [('serif', 'written first')], 52), k.print_(d, z, np.random.RandomState(3), 40, 182, 250, 2, 24, 8, 0.7, 170)), 77, 1.0, (0.225, 0.29, 0.365)), q, 1.1, card); M = k.hom(470, 262, q); v = w('held', 0.45, -0.1); k.line(k.at(M, [(322, 156), (362, 206), (436, 88)]), k.TE, 2.4 * v, 8.0, upto=v); k.glow(*k.at(M, [(376, 150)])[0], k.TE, 0.35 * v, 60)
+        return k.done(1010, 60, 1900, 850, k.BL, 0.3)
+
+    def k_twoglobes(s, cfg, u, tau, t):
+        """Two crystal balls go round each other: two worlds that may be, neither of them shown as so. In one a line of gold runs through a foundation; in the other the hands of the great clock move while a curtain hangs over the reason. Then both draw back, and the closed folder is what is left to watch."""
+        k = s._W31(s, cfg, u, tau, t, (0, 50, 996, 880)); c = k.cue; w = k.w; al = min(1, tau / 0.9)
+        A = k.flow([(-1, 276, 430, 168), (0, 276, 430, 172), (c['either'], 276, 440, 182), (c['first'], 300, 440, 186), (c['if1'] + 1.1, 372, 424, 280), (c['y80'], 378, 424, 286), (c['if2'] + 1.3, 126, 620, 90), (c['see'], 126, 620, 90), (c['brow'] + 0.9, 250, 300, 134), (c['so2'] + 1.0, 236, 268, 114), (39, 236, 268, 114)]); B = k.flow([(-1, 712, 430, 168), (0, 712, 430, 172), (c['either'], 712, 440, 182), (c['first'], 716, 440, 186), (c['if1'] + 1.1, 838, 236, 104), (c['y80'], 838, 236, 104), (c['if2'] + 1.3, 570, 424, 280), (c['see'], 564, 424, 286), (c['brow'] + 0.9, 734, 300, 134), (c['so2'] + 1.0, 748, 268, 114), (39, 748, 268, 114)])
+        fA = w('if1', 0.9) * (1 - w('if2', 1.0)); fB = w('if2', 0.9) * (1 - w('brow', 0.9)); ei = w('either', 0.5) * (1 - w('if1', 0.8)); cs_ = np.linspace(c['crack'] - 0.1, c['found'] + 0.25, 4); crk = float(sum(ease((tau - v_) / 0.42) for v_ in cs_) / 4); mv = float(ease((tau - c['moved'] + 0.1) / (c['table'] - c['moved']))); cur = w('results', 1.4, -0.3)
+        def worldA(x, y, z):                                   # the web's towers on courses of old stone
+            k.C[int(max(0, y - 235 * z)):int(min(896, y + 235 * z)), int(max(0, x - 235 * z)):int(min(1920, x + 235 * z))] += np.array([0.012, 0.030, 0.050], 'float32'); k.cg(x, y + 10 * z, k.BL, 0.16, 190 * z, 50 * z); r3 = np.random.RandomState(6); hs = [70, 118, 84, 150, 104, 176, 96, 132, 74, 100, 60]
+            for i, h in enumerate(hs):
+                xx = x + (-176 + 33 * i) * z; q = k.rect(xx, y + (18 - h) * z, 28 * z, h * z); k.fill(q, (0.030, 0.070, 0.115), 1.0); k.line([q[0], q[1]], k.IC, 0.6, 1.2); k.line([q[0], q[3]], k.IC, 0.25, 1.0)
+                for a in range(3):
+                    for b in range(int(h // 14)):
+                        if r3.rand() < 0.62: k.fill(k.rect(xx + (4 + 8 * a) * z, y + (24 - h + 14 * b) * z, 4.6 * z, 7 * z), k.IC * (0.35 + 0.35 * math.sin(0.6 * t + 9 * r3.rand()) ** 2), 1.0)
+            r3 = np.random.RandomState(8)
+            for r_ in range(4):
+                q_ = -220.0
+                while q_ < 215: wd = r3.uniform(56, 92); sh = r3.uniform(0.8, 1.25); k.fill(k.rect(x + q_ * z, y + (20 + 40 * r_) * z, (wd - 3) * z, 37 * z), np.array([0.105, 0.135, 0.165]) * sh * (1.05 - 0.17 * r_), 1.0); k.line([(x + q_ * z, y + (20 + 40 * r_) * z), (x + (q_ + wd - 3) * z, y + (20 + 40 * r_) * z)], k.LWH, 0.32, 1.0); q_ += wd
+            y8 = w('trusted', 0.8) * float(np.clip(fA * 1.3, 0, 1))
+            if y8 > 0:
+                k.fill(k.rect(x - 196 * z, y + 63 * z, 236 * z, 74 * z), (0.042, 0.060, 0.078), 0.94 * y8)
+                for tx, yy, ww in (('trusted since', 62, 214), ('the 1980s', 99, 156)): m = k.type_([('serif', tx)], 60, 1); k.lay(m, k.rect(x - 78 * z - ww * z / 2, y + (yy - 3) * z, ww * z, ww * z * m.shape[0] / m.shape[1]), k.LWH, 1.15 * y8)
+            if crk > 0:
+                L = np.array([(74, 20), (81, 31), (71, 45), (76, 60), (64, 71), (71, 86), (60, 100), (66, 113), (55, 126), (60, 140), (50, 153), (54, 178)], 'float32') * z + (x, y); d_ = np.r_[0, np.cumsum(np.hypot(*np.diff(L, axis=0).T))]; f = np.linspace(0, 1, 140); f = f[f <= crk]; P_ = np.stack([np.interp(f * d_[-1], d_, L[:, v]) for v in (0, 1)], 1); wd = z * (3.6 * (1 - 0.55 * f) * np.clip((crk - f) / 0.10, 0.12, 1) + 0.5); k.cg(x + 64 * z, y + (20 + 78 * crk) * z, k.GO, 0.10 * crk, 30 * z, (24 + 50 * crk) * z)
+                if len(P_) > 2:                                # an open seam: dark in its heart, with gold only on its two lips
+                    A_, B_ = P_ - np.stack([wd, 0 * wd], 1), P_ + np.stack([wd, 0 * wd], 1); k.line(A_, k.GO, 1.15, 1.2 * max(0.6, z)); k.line(B_, k.GO, 0.75, 1.0 * max(0.6, z)); k.fill(np.concatenate([A_, B_[::-1]]), (0.004, 0.004, 0.005), 1.0)
+                for Q_, u0 in ((((71, 45), (54, 50), (46, 58)), 0.30), (((71, 86), (88, 92), (97, 103)), 0.55), (((55, 126), (38, 131), (28, 141)), 0.78)): k.line(np.array(Q_) * z + (x, y), k.GO, 0.8, 1.1 * max(0.5, z), upto=float(np.clip((crk - u0) / 0.2, 0, 1)))
+        def worldB(x, y, z):                                   # the great clock of the web, and the curtain
+            k.C[int(max(0, y - 235 * z)):int(min(896, y + 235 * z)), int(max(0, x - 235 * z)):int(min(1920, x + 235 * z))] += np.array([0.012, 0.030, 0.050], 'float32'); cy = y + 34 * z; a = np.linspace(0, 6.2832, 90); R_ = 122 * z; ci = np.stack([x + R_ * np.cos(a), cy + R_ * np.sin(a)], 1); r3 = np.random.RandomState(12); nd = np.stack([x + 205 * z * np.sin(2.4 * np.arange(26)) * np.sqrt((np.arange(26) + 1) / 26), cy + 205 * z * np.cos(2.4 * np.arange(26)) * np.sqrt((np.arange(26) + 1) / 26)], 1)
+            for i in range(26):
+                for j in range(i): 
+                    if np.hypot(*(nd[i] - nd[j])) < 74 * z: k.line([nd[i], nd[j]], k.BL, 0.35, 1.0)
+            k.dots(nd[:, 0], nd[:, 1], k.IC, 22 * z, 2.2 * max(0.6, z)); k.fill(ci, (0.028, 0.058, 0.088), 0.96); k.line(ci, k.IC, 1.5, 3.4 * max(0.5, z)); k.line((ci - (x, cy)) * 0.90 + (x, cy), k.IC, 0.4, 1.1)
+            for q in range(12): v = q * math.pi / 6; r0 = 0.74 if q % 3 == 0 else 0.80; k.line([(x + r0 * R_ * math.sin(v), cy - r0 * R_ * math.cos(v)), (x + 0.87 * R_ * math.sin(v), cy - 0.87 * R_ * math.cos(v))], k.IC, 1.1, (3.4 if q % 3 == 0 else 2.0) * max(0.5, z))
+            h_ = 0.35 + 5.0 * mv; m_ = 12 * h_ * 0.5236 / 6.2832 * 1.0
+            for an, L_, S_ in ((h_ * 0.5236, 0.50, 6.0), (h_ * 6.2832 * 0.5, 0.74, 4.0)): k.line([(x - 0.10 * R_ * math.sin(an), cy + 0.10 * R_ * math.cos(an)), (x + L_ * R_ * math.sin(an), cy - L_ * R_ * math.cos(an))], k.CO if mv > 0 and mv < 1 else k.mix(k.LWH.astype('float32'), k.CO, 0.5 * (mv > 0)), 1.7, S_ * max(0.5, z))
+            k.dots([x], [cy], k.LWH, 90 * z, 4 * max(0.5, z))
+            if cur > 0:                                        # what moved them hangs behind cloth
+                ry = 232 * z * cur; x0_, x1_ = int(max(0, x - 232 * z)), int(min(1000, x + 232 * z)); y0_ = int(max(0, y - 235 * z)); k.cg(x, y - 128 * z, k.GO, 0.30 * cur, 120 * z, 52 * z); xx = np.arange(x0_, x1_, dtype='float32'); fo = 0.5 + 0.5 * np.sin((xx - x) / (15 * z) + 0.9 * np.sin((xx - x) / (41 * z)) + 0.25 * math.sin(0.7 * t)); hm = y - 235 * z + (150 * z + 7 * z * np.sin((xx - x) / (15 * z))) * cur; yy = np.arange(y0_, int(y - 60 * z), dtype='float32')
+                if len(yy) > 1: m = np.clip(hm[None] - yy[:, None], 0, 1)[..., None]; q = k.C[y0_:y0_ + len(yy), x0_:x1_]; q *= 1 - 0.97 * m; q += m * (np.array([0.150, 0.040, 0.034], 'float32') * (0.22 + 1.1 * fo[None] ** 2)[..., None])
+                k.line(np.stack([xx, hm], 1)[::3], k.GO, 1.2 * cur, 2.0)
+        def ball(x, y, r, world, lit, ph):
+            r = float(r); x, y = float(x), float(y); sv, sg = k.C, k.G; k.C = np.zeros_like(sv); k.G = np.zeros_like(sg); world(x, y, r / 230.0); inn = k.C; k.C, k.G = sv, sg; q = r * 1.03 + 3; x0, x1, y0, y1 = int(max(0, x - q)), int(min(1920, x + q)), int(max(0, y - q)), int(min(896, y + q)); Y, X = np.mgrid[y0:y1, x0:x1].astype('float32'); dx, dy = (X + 0.5 - x) / r, (Y + 0.5 - y) / r; d = np.sqrt(dx * dx + dy * dy); ins = np.clip((1 - d) * r + 0.5, 0, 1); g = 0.80 + 0.20 * np.clip(d, 0, 1) ** 3.0; im = cv2.remap(inn, x + dx * r * g - 0.5, y + dy * r * g - 0.5, cv2.INTER_LINEAR)
+            k.cg(x, y + 1.10 * r, k.BL, 0.10 * al * (0.4 + lit), 0.62 * r, 0.07 * r); k.cg(x, y, k.BL, (0.05 + 0.10 * lit) * al, 0.95 * r, 0.95 * r); vg = 1 - 0.55 * np.clip(d, 0, 1) ** 4; rim = np.clip(d, 0, 1) ** 9 * ins; an = np.arctan2(dy, dx); hi = np.exp(-(((dx + 0.42) * 0.8 + (dy + 0.52) * 0.6) / 0.26) ** 2 - ((-(dx + 0.42) * 0.6 + (dy + 0.52) * 0.8) / 0.085) ** 2) + 0.35 * np.exp(-((d - 0.90) / 0.03) ** 2) * np.clip(np.cos(an - 0.8), 0, 1) ** 4
+            out = im * (vg * (0.42 + 0.75 * lit))[..., None] + np.array([0.45, 0.72, 0.95], 'float32') * (0.62 * rim)[..., None] + (0.55 * hi)[..., None]; C = k.C[y0:y1, x0:x1]; C *= 1 - (ins * al * 0.97)[..., None]; C += out * (ins * al)[..., None]; a = np.linspace(0, 6.2832, 120) + 0.06 * t * ph; k.line(np.stack([x + (r + 13) * np.cos(a), y + (r + 13) * np.sin(a)], 1), k.IC, (0.35 + 0.65 * lit) * al, 1.7, dash=11)      # a dotted ring: only an if
+            by = y + r * 0.985; k.fill([(x - 0.42 * r, by + 0.02 * r), (x + 0.42 * r, by + 0.02 * r), (x + 0.52 * r, by + 0.15 * r), (x - 0.52 * r, by + 0.15 * r)], (0.050, 0.075, 0.100), al); k.line([(x - 0.42 * r, by + 0.02 * r), (x + 0.42 * r, by + 0.02 * r)], k.IC, 0.8 * al, 1.6)
+        fin = w('so2', 0.9); lt = 0.35 + 0.35 * ei
+        for nm, P, wd_, L_, ph in sorted((('A', A, worldA, max(lt * (1 - fB), fA), 1), ('B', B, worldB, max(lt * (1 - fA), fB), -1)), key=lambda q: q[1][2]): ball(P[0], P[1] - 3 * math.sin(0.7 * t + ph), P[2], wd_, L_ * (1 - 0.35 * fin), ph)
+        for nm, P, f_, sh, lg, cl in (('A', A, fA, 'IF', 'IF IT IS THAT STRONG', k.LGO), ('B', B, fB, 'IF NOT', 'IF IT IS NOT', k.LCO)):      # each world wears its if for as long as it is on the screen
+            yb = float(P[1]) + 1.17 * float(P[2]) + 10; sz = int(round(np.clip(0.30 * float(P[2]), 38, 56))); up = float(ease(np.clip((f_ - 0.50) / 0.10, 0, 1))); hw_ = 0.30 * 46 * len(lg); k.lab(float(np.clip(P[0], 50 + 0.3 * sz * len(sh), 985 - 0.3 * sz * len(sh))), yb, sh, cl, al * (1 - float(ease(np.clip((f_ - 0.40) / 0.10, 0, 1)))), sz); k.lab(float(np.clip(P[0], 46 + hw_, 985 - hw_)), min(790, yb), lg, cl, up * al, 46)
+        sp_ = w('brow', 0.8, -0.1) * (1 - w('so2', 0.7, 0.1))
+        if sp_ > 0:                                            # three browser windows, each with its spring date
+            for i in range(3): e = k.sp(float(np.clip(sp_ * 1.5 - 0.25 * i, 0, 1))); x, y = 200 + 292 * i, 642 + 160 * (1 - e); q = k.rect(x - 118, y - 82, 236, 164); k.shade(q, 0.6 * sp_, 5, 12); k.put(k.pane('brw7', 236, 164, lambda d, z: ([d.ellipse([(14 + 16 * v) * z, 12 * z, (23 + 16 * v) * z, 21 * z], fill=170) for v in range(3)], d.rounded_rectangle([12 * z, 32 * z, 224 * z, 54 * z], radius=10 * z, outline=210, width=int(2 * z)), k.print_(d, z, np.random.RandomState(4), 16, 72, 200, 5, 16, 6, 0.6, 130)), 10), q, 1.15, sp_); k.tag(x + 44, y - 26, 150, (('SPRING', 74),), 0.05 * math.sin(1.1 * t + i) - 0.03 + 0.3 * math.exp(-max(0, tau - c['spring']) * 1.6) * math.cos(4 * (tau - c['spring'])), w('spring', 0.35, -0.30 + 0.10 * i) * sp_, 'co', string=(x + 58, y - 60))
+            k.lab(492, 790, 'BROWSER MAKERS, AS THE PRESS REPORTS', k.LIC, w('press', 0.4, -0.9) * sp_, 32)
+        f_ = w('watch', 1.3, -0.4)
+        if f_ > 0: e = k.sp(f_); ask = w('will', 0.8); k.folder(492, 628 + 120 * (1 - e) - 3 * math.sin(0.8 * t), 400 + 34 * ask, f_, 0.7 + 0.55 * ask * (0.8 + 0.2 * math.sin(1.6 * t)), 1.0, yaw=0.08 * math.sin(0.5 * t)); k.lab(492, 806, 'STILL CLOSED', k.LGO, w('ever', 0.6, -0.2), 40)
+        return k.done(10, 80, 980, 850, k.BL, 0.3)
+
+    def k_standson(s, cfg, u, tau, t):
+        """A page of a standards table, seen as a plain at night, with one great lock standing on its lines. The two signed papers are set up beside it, and the closed folder. Lights of browsers and phones come on to the horizon. Then the camera goes down to the lines themselves, and one date moves."""
+        k = s._W31(s, cfg, u, tau, t, (0, 40, 1920, 880)); c = k.cue; w = k.w; al = min(1, tau / 0.9); D7 = k.D
+        g = k.flow([(-1, 0.55, 2.02, -6.9, -0.10), (0, 0.50, 2.02, -6.8, -0.10), (c['stands'], 0.25, 2.12, -6.5, -0.16), (c['proof'], 0.05, 2.12, -6.6, -0.15), (c['unpub'], -0.05, 2.14, -6.6, -0.15), (c['phone'], 0.0, 2.30, -6.9, -0.10), (c['fif'], 0.0, 2.30, -6.9, -0.10), (c['table'] + 0.4, 0.0, 2.3, -6.35, -0.27), (c['dead'], 0.0, 2.3, -5.95, -0.32), (40, 0.0, 2.3, -5.9, -0.32)]); ex, ey, ez, ay = [float(v) for v in g]; k.eye((ex, ey, ez), (ex * 0.4, ay, 0.6), 1500, (960, 640)); pr = lambda P: k.pr(np.asarray(P, 'float32'))[0]; dn = w('few', 1.4, -0.2)
+        hz = pr((0, 0, 60))[1]; rc = w('rfive', 1.0, -1.5); sx = s.rnd[7000:7400]; k.dots(1920 * sx[:, 0], 40 + (hz - 60) * sx[:, 1], k.LWH, 2.0 * al * (0.3 + 2.5 * sx[:, 2] ** 6), 0.9); k.cg(960, hz, k.BL, (0.13 + 0.12 * rc) * al, 900, 34)
+        # the page as ground: rows run across it, away to the dark
+        TW, TH = 1800, 1500; X_, Z0, Z1 = 5.4, -3.6, 5.4; ROW = [150 + 135 * i for i in range(10)]; RP = 7
+        if 'tab8' not in k.T:
+            rs = np.random.RandomState(20)
+            def tb(d, z):
+                for i, y in enumerate(ROW):
+                    if i not in (RP, RP - 1): [d.rounded_rectangle([a * z, (y - 16) * z, (a + b * rs.uniform(0.7, 1)) * z, (y + 10) * z], radius=12 * z, fill=205) for a, b in ((500, 120), (1150, 110))]
+            nz = cv2.resize(k.noise(1024, 1024, 60, 61), (TW, TH)); ink = k.mask(TW, TH, tb); e = np.minimum(np.minimum(np.arange(TW), np.arange(TW)[::-1])[None] / 160, np.minimum(np.arange(TH)[:, None] / 900.0, 1)); k.T['tab8'] = np.dstack([np.array([0.120, 0.180, 0.245])[None, None] * ((0.88 + 0.24 * nz) * (1 - 0.88 * ink) * np.where(((np.arange(TH) - ROW[0] - 44) // 135) % 2 == 0, 1.30, 0.74)[:, None])[..., None] * np.clip(e, 0, 1)[..., None], np.clip(e, 0, 1)]).astype('float32')
+        q = pr([(-X_, 0, Z1), (X_, 0, Z1), (X_, 0, Z0), (-X_, 0, Z0)]); lv = 1 + 0.35 * k.ping('stands', 0.6, 1.5) + 0.35 * dn; k.put(k.small('tab8', k.T['tab8'], 1800, 1.0), q, lv, al); M = k.hom(TW, TH, q); yr = ROW[RP]
+        for i in range(0, 10): a_, b_ = k.at(M, [(80, ROW[i] + 44), (TW - 80, ROW[i] + 44)]); k.line([a_, b_], k.IC, al * float(np.interp(i, [0, 5, 9], [0.10, 0.34, 0.50])), 1.0 + 0.10 * i)
+        for x_ in (300, 830, 1460): k.line(k.at(M, [(x_, 470), (x_, TH - 60)]), k.IC, 0.26 * al, 1.3)
+        land = c['five'] + 0.08; drop = float(np.clip((land - tau) / 0.62, 0, 1)); q_ = tau - land
+        if 0 < q_ < 1.6:                                       # the lock comes down on the table, and the table feels it
+            for v_ in (0.0, 0.22):
+                r_ = 0.75 + 2.4 * max(0.0, q_ - v_); a = np.linspace(0, 6.2832, 80); rg, dz_ = k.pr(np.stack([2.95 + r_ * np.cos(a), 0 * a + 0.005, 0.75 + r_ * np.sin(a)], 1)); k.line(rg, k.IC, 1.3 * max(0.0, 1 - q_ / 1.4) ** 1.5 * (q_ > v_), 2.4)
+        hd = w('if_', 0.9, 0.05) * (1 - w('docs', 0.8, -1.4))
+        if hd > 0:                                             # 'if it holds': the dotted ring that means only an if, as round the two worlds
+            a = np.linspace(0, 6.2832, 120) + 0.12 * t; rg, dz_ = k.pr(np.stack([2.95 + 1.18 * np.cos(a), 0 * a + 0.005, 0.75 + 1.18 * np.sin(a)], 1)); k.line(rg, k.GO, 1.7 * hd, 3.0, dash=11, upto=hd); fl_ = k.pr((2.95, 0, 0.75))[0]; k.glow(fl_[0], fl_[1], k.GO, 0.16 * hd, 190, 40)
+        stn = k.ping('stands', 0.7, 1.3) * (1 - dn)
+        for i in range(2, 9): k.line(k.at(M, [(80, ROW[i] + 44), (TW - 80, ROW[i] + 44)]), k.IC, 1.0 * stn, 2.0, upto=k.w('stands', 0.9, -0.8 + 0.06 * (8 - i)))
+        # lights of browsers and phones out to the horizon
+        if rc > 0:
+            rs = np.random.RandomState(33); n = 190; zz = 2.2 + 22 * rs.rand(n) ** 1.5; xx = rs.uniform(-1, 1, n) * (2.2 + 0.55 * (zz + 6)); o = np.argsort(-zz); P, dz = k.pr(np.stack([xx, 0 * xx + 0.0, zz], 1)); kd = rs.rand(n)
+            hh_ = lambda q_, H: H * (0.92 if q_ < 0.5 else 1.0)
+            for i in o:
+                on = float(np.clip(rc * 1.9 - zz[i] / 24 - 0.1 * kd[i], 0, 1)) * (1 - 0.62 * dn); H = 0.46 * 1500 / dz[i]; x, y = P[i]
+                on *= 1 - (x < 800) * float(np.clip((440 + 70 * dn - y + hh_(kd[i], H)) / 26, 0, 1)) - (1040 < x < 1440) * float(np.clip((430 - y + hh_(kd[i], H)) / 26, 0, 1))      # none behind the small words
+                if on <= 0 or not -60 < x < 1980: continue
+                bw = kd[i] < 0.5; wd = H * (1.35 if bw else 0.55); hh = H * (0.92 if bw else 1.0); f = math.exp(-0.05 * zz[i]); k.fill(k.rect(x - wd / 2, y - hh, wd, hh), k.BL * 0.16, on); k.line(np.concatenate([k.rect(x - wd / 2, y - hh, wd, hh), [(x - wd / 2, y - hh)]]), k.IC, 0.9 * on * f, 1.2); (k.line([(x - wd * 0.38, y - hh * 0.80), (x + wd * 0.38, y - hh * 0.80)], k.IC, 0.8 * on * f, 1.4) if bw else None); lx, ly = x, y - hh * 0.40; r_ = 0.085 * H; k.fill(k.rect(lx - r_, ly - r_ * 0.6, 2 * r_, 1.6 * r_), k.IC * 0.95, on); a = np.linspace(math.pi, 2 * math.pi, 9); k.line(np.stack([lx + 0.65 * r_ * np.cos(a), ly - 0.6 * r_ + 0.9 * r_ * np.sin(a)], 1), k.IC, 1.1 * on, 1.2)
+        # the two papers that are real, and the folder that is closed
+        dc = w('docs', 0.9, -0.5)
+        if dc > 0:
+            for i, (X, Z, nm, yw) in enumerate(((-2.45, 0.05, 'Statement', 0.20), (-1.42, -0.05, 'Timetable', 0.08))):
+                e = k.sp(float(np.clip(dc * 1.4 - 0.3 * i, 0, 1))); hw, hh = 0.42, 0.98; ca, sa = math.cos(yw), math.sin(yw); q = pr([(X - hw * ca, hh * e, Z + 0.10 + hw * sa), (X + hw * ca, hh * e, Z + 0.10 - hw * sa), (X + hw * ca, 0, Z - hw * sa), (X - hw * ca, 0, Z + hw * sa)]); b = 0.95 + 0.35 * k.ping('read', 0.4, 1.3)
+                def pg(d, z, nm=nm, i=i):
+                    d.text((30 * z, 66 * z), nm, font=k.font('serif', 54 * z), fill=255, anchor='ls', stroke_width=int(0.8 * z), stroke_fill=255); rs = np.random.RandomState(7 + i)
+                    if i == 0: k.print_(d, z, rs, 30, 104, 240, 6, 18, 7, 0.6, 170); [(k.print_(d, z, rs, 30, 238 + 30 * v, 110, 1, 18, 7, 1.0, 190), d.line([((170 + a * 4.6) * z, (242 + 30 * v - 9 * math.sin(a * (0.7 + 0.2 * v))) * z) for a in range(22)], fill=230, width=int(3 * z))) for v in range(5)]
+                    else: [(d.rounded_rectangle([30 * z, (112 + 34 * v) * z, 120 * z, (121 + 34 * v) * z], radius=4 * z, fill=190), d.rounded_rectangle([150 * z, (109 + 34 * v) * z, (190 + 24 * (v % 4)) * z, (124 + 34 * v) * z], radius=5 * z, fill=235)) for v in range(8)]
+                k.put(k.small(('p8', i), k.paper(('p8', i), 300, 400, pg, 80 + i, 1.0, (0.215, 0.28, 0.355)), np.ptp(q[:, 0]), 1.1), q, b, min(1, dc * 2) * (1 - dn)); m = q.mean(0); k.glow(m[0], m[1], k.IC, 0.12 * dc * (1 - dn), 90)
+        fo = w('disc', 0.9, -0.3)
+        if fo > 0: p_ = pr((-0.10, 0.42, 0.5)); S_ = 1500 / (0.5 - ez); k.folder(p_[0], p_[1] + 30 * (1 - k.sp(fo)), 1.12 * S_, fo * (1 - 0.0 * dn), (0.55 + 0.35 * k.ping('unpub', 0.5, 1.2)) * (1 - 0.35 * dn) + 0.7 * k.ping('math', 0.5, 1.6), 1.0)
+        # the lock the web stands on, standing on the lines
+        lx, lz = 2.95, 0.75; S_ = 1.45; P = (lx, 0.412 * S_ + 2.6 * drop ** 2 + 0.05 * abs(math.sin(9 * max(0.0, q_))) * math.exp(-5 * max(0.0, q_)) * (q_ > 0), lz); f_ = pr((lx, 0, lz - 0.2)); gl = 1500 * S_ / (lz - ez); k.C[int(max(0, f_[1] - 30)):890] *= 1 - 0.55 * al * (1 - drop) * np.exp(-((np.arange(1920) - f_[0]) / (0.42 * gl)) ** 2 - ((np.arange(int(max(0, f_[1] - 30)), 890)[:, None] - f_[1] + 4) / (0.10 * gl)) ** 2)[..., None].astype('float32'); mvd = w('math', 1.2, -0.2); k.solid(0, P, 0.34 + 0.07 * math.sin(0.35 * t), 0, 0, S_, q=(1, 0), tex=k.curve(), glow=k.IC * (0.9 + 0.5 * k.ping('size', 0.5, 1.5) + 0.5 * k.ping('changes', 0.5, 1.6)), gain=1.12, al=al, strip=1.1, pt=(-0.4, 0.5, -0.4), pc=np.array([2.6, 1.65, 0.5]) * fo)
+        # the lines, and the date that moves
+        def say(tx, sz, x, y, col, b, bold=0, xs=0.42):         # words lying on the page, drawn narrow so that they read true from where we stand
+            m_ = k.type_([('serif', tx)], sz, bold); h_, w_ = m_.shape; q_ = k.sub(M, x - w_ * xs / 2, y - sz * 0.80, w_ * xs, h_); k.lay(m_, q_, col, b); return q_.mean(0)
+        go = float(ease((tau - c['moved'] + 0.15) / (c['nation'] - c['moved'] + 0.25))); xo = 1210
+        hv = al * (0.42 + 0.58 * dn); st = float(np.clip(go * 2.2, 0, 1)); say('P-256', 104, 560, yr, k.LWH, 0.95 * hv); say('curve', 72, 560, ROW[RP - 1] + 8, k.LIC, 0.80 * hv); say('no new use after the end of', 72, 1130, ROW[RP - 1] + 8, k.LIC, 0.80 * hv); say('2035', 104, xo, yr, k.LWH, 0.95 * hv * (1 - 0.66 * st))
+        if dn > 0:
+            if st > 0: k.line(k.at(M, [(xo - 72, yr - 12), (xo + 72, yr - 12)]), k.CO, 1.9 * dn, 4.5, upto=st)
+            v = float(np.clip(go * 1.6 - 0.6, 0, 1))
+            if v > 0: m = say('2027', 116, xo - 290 * float(ease(v)), yr, k.CO, 1.9 * min(1, v * 3) * dn, 1); k.glow(m[0], m[1], k.CO, 0.36 * v, 130, 34)
+            ln = w('lines', 0.8, -0.2) * (1 - 0.6 * w('table', 1.6, 0.6))
+            for i in (RP - 2, RP - 1, RP): k.line(k.at(M, [(80, ROW[i] + 44), (TW - 80, ROW[i] + 44)]), k.IC, 0.9 * ln, 2.4, upto=w('lines', 0.9, 0.12 * (i - RP + 2)))
+            if mvd > 0: a_ = pr((-0.10, 0.10, 0.4)); b_ = k.at(M, [(xo - 145 * float(ease(np.clip(go * 1.6 - 0.6, 0, 1))) * 2, yr - 74)])[0]; f = np.linspace(0, 1, 50); k.line(np.stack([a_[0] + (b_[0] - a_[0]) * f, a_[1] + (b_[1] - a_[1]) * f ** 1.6 + 0 * f], 1), k.GO, 1.1 * mvd * (1 - 0.6 * w('dead', 1.0)), 2.2, upto=mvd, run=((0.6 * t) % 1.3 - 0.15, 0.08, 1.6))
+        sh = 1 - 0.35 * rc * k.pool(400, 390, 270, 110); k.shaft(np.clip(sh, 0.1, 1)); return k.done(0, 60, 1920, 850, k.BL, 0.3, last=True)
+    # <<< new_kinds_epic1231.py
     def k_twin(s, cfg, u, tau, t):
         """Two columns growing side by side from the same floor over the same years ('grow'): the median paper in pages and the mean abstract in words, each drawn against its own 2019 height, so the two rises can be compared."""
         n, r, g, P, C, S = s.base(); grow = s.kv(cfg, 'grow', u, [0, 1], [0.1, 0.65]); cols = ((-0.5, 11, 18, 'THE PAPER', '%d PAGES', s.CORAL * 2.0), (0.5, 144, 180, 'ITS ABSTRACT', '%d WORDS', np.array([0.4, 1.0, 0.85], 'float32') * 1.5)); m = (n - 2000) // 2; base = -0.62
