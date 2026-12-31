@@ -474,3 +474,23 @@ moves from June to August. Between takes the source check made the frames say wh
 on screen: June misses the draw's range by about 0.15 of a point, which the dossier page now states. Known soft spots: in
 the second scene flying cards pass behind one label for about a second, and in the sixth a label sits on the 20 percent
 rail. Not to be reused in other videos.
+
+135. 31 Dec 2026, idea 76 remade: "I said few AI-written notes state their limits. Then I read forty of them" (episode
+`episodes/idea-76-read-forty.json` and its timing script; it replaces the first video of 28 December, which reported a
+count of headings). The hour went to the research first: forty front pages were drawn at random and read against five
+predictions written beforehand, and the first look's headline was taken back. 33 of 40 name a concrete thing the result
+does not establish; 25 of those 33 say it only below the top third of the page; 5 of the 32 that mention a machine proof
+say what that proof leaves out. Reading the other side further corrected the page as well: the outside review was done
+with heavy use of AI agents, by its author's own account, and was not a hand review. The script says what was not judged
+(whether any title promises more than its proof) and that the reader is the same family of model as the notes' author.
+Eight new picture kinds by the Opus helper, two takes, in violet: a turning wheel of 223 notes and a hand stamp whose seal
+lands on 179 of them; a file drawer where a script lights 39 tabs and a page with no tab still carries its sentence; a
+flock of notes, forty dropped into a pile, and three small models of a limit; a round window of forty panes, 33 gold,
+whose heart of seven lifts out; one long page, with the first limit marked above or below the one-third line and a fall
+to a line near the foot; a tape of 32 seals, five with a gold line, and a bridge with one plank trusted and one only
+tested; ten blocks with slabs reaching past them, shown as the reviewers see them and then as an open question; and two
+lines rising to the top of every page. Between takes the source check made exactly 33 notes carry both a seal and a
+heading mark, moved the "5" on screen to the moment it is spoken (one part split in two, no word changed), kept the
+reviewers' label on screen for as long as their slabs overhang, and replaced two flower-like figures with two prints from
+one plate. Known soft spots: the cipher diagram in the fifth scene is whole for about a second, and the seventh scene
+changes picture five times. Not to be reused in other videos.
