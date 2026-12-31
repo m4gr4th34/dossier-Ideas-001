@@ -1,0 +1,668 @@
+[
+ {
+  "id": "s1",
+  "label": "WHY CARE",
+  "look": "particles",
+  "theme": "green",
+  "series": "IDEA LOG  ·  IDEA 88",
+  "layout": "hero",
+  "thumb_at": 0.8,
+  "screen": [
+   {
+    "t": "title",
+    "text": "When did the papers start saying it?",
+    "st": 0,
+    "px": 80,
+    "reveal": "words"
+   },
+   {
+    "t": "bar",
+    "text": "Quantum physics on arXiv, month by month, 2026.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "A year ago, only a few quantum physics papers in a hundred said, in their own small print, that an AI had helped make them. This December, in my own sample, it is close to half.",
+    0
+   ],
+   [
+    "A change that fast has a date. So I went looking for the month it turned. I found one. It passed every test I had set for it. And by a better count, it was off by two months.",
+    1
+   ]
+  ],
+  "viz": {
+   "kind": "leafturn",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "few": 2.0,
+    "dec": 10.8,
+    "half": 14.3,
+    "change": 15.7,
+    "date": 17.4,
+    "looking": 19.0,
+    "found": 22.0,
+    "one": 22.2,
+    "passed": 23.2,
+    "seti": 24.9,
+    "better": 26.2,
+    "two": 27.8,
+    "off": 27.6
+   }
+  }
+ },
+ {
+  "id": "s2",
+  "label": "THE DRAW",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Thirty papers a month",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "330 papers, January to November 2026.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Read: the notes at the back, not the abstract.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Five guesses, written first.",
+    "st": 2,
+    "col": "amber",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "Here is the draw. Thirty quantum physics papers from every month of this year, picked at random. Three hundred and thirty in all.",
+    0
+   ],
+   [
+    "For each one I fetched the paper's own source, and read the notes at the back, where authors say what tools they used.",
+    1
+   ],
+   [
+    "Before fetching anything, I wrote down five guesses. The main one: the turn comes between June and September.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "dealtfans",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "thirty": 1.38,
+    "papers": 3.48,
+    "every": 4.38,
+    "all": 9.17,
+    "each": 10.08,
+    "notes": 13.68,
+    "back": 14.08,
+    "authors": 14.98,
+    "before": 17.34,
+    "wrote": 19.18,
+    "guesses": 21.38,
+    "main": 21.88,
+    "turn": 23.08,
+    "june": 24.78
+   }
+  }
+ },
+ {
+  "id": "s3",
+  "label": "THE COUNT",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Then June",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "January to May: 7 of 150.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "June: 6 of 30.",
+    "st": 1,
+    "col": "amber",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "November: 13 of 30.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "From January to May, almost nothing. Seven papers. Out of a hundred and fifty.",
+    0
+   ],
+   [
+    "Then June. Six of the thirty say an AI helped. That is one in five.",
+    1
+   ],
+   [
+    "By November it is thirteen of thirty. And across the year, in more than half of these notes, the AI is credited with research itself: proofs, derivations, checks. Not only wording.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "countframe",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "almost": 1.92,
+    "seven": 3.12,
+    "then": 7.18,
+    "six": 8.42,
+    "five": 12.72,
+    "by": 13.34,
+    "thirteen": 14.72,
+    "of30": 17.02,
+    "andacross": 17.02,
+    "half": 19.22,
+    "credited": 21.72,
+    "proofs": 24.52,
+    "deriv": 25.42,
+    "checks": 26.72,
+    "wording": 28.72
+   }
+  },
+  "layout": "right"
+ },
+ {
+  "id": "s4",
+  "label": "FIVE FOR FIVE",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Five guesses, five held",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "First month at one in five: June.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "All five guesses held.",
+    "st": 0,
+    "col": "amber",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "ONE DRAW  ·  ONE AI READER  ·  GUESSES WRITTEN FIRST",
+    "st": 0
+   }
+  ],
+  "parts": [
+   [
+    "All five of my guesses came true. The turn fell inside the window I named. August and November came in above my marks.",
+    0
+   ],
+   [
+    "So I wrote it up. The turn came in June. It felt finished.",
+    1
+   ],
+   [
+    "It was not. I had named one more test, and left it for last on purpose.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "fivebells",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "all": 0.47,
+    "true": 1.87,
+    "turnfell": 2.87,
+    "august": 5.67,
+    "november": 6.47,
+    "wrote": 10.17,
+    "injune": 12.57,
+    "finished": 14.77,
+    "itwasnot": 16.19,
+    "onemore": 18.17,
+    "last": 20.17
+   }
+  }
+ },
+ {
+  "id": "s5",
+  "label": "THE BIGGER COUNT",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Someone reads every paper",
+    "st": 0,
+    "size": 68,
+    "px": 62
+   },
+   {
+    "t": "bar",
+    "text": "Epoch AI's tracker: the full text, every month.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "My rule, published first: outside my range, one of us is wrong.",
+    "st": 1,
+    "col": "amber",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "TRACKER: EPOCH AI, AS IT REPORTS  ·  ITS FILE WAS READ BY AN AUTOMATED READER",
+    "st": 0
+   }
+  ],
+  "parts": [
+   [
+    "A research group called Epoch AI runs a tracker that searches the full text of every paper for these same notes. Not thirty a month. All of them. By its own report, a person checked a sample of its calls and agreed with about nineteen in twenty.",
+    0
+   ],
+   [
+    "I kept its file closed until my own count was published, so I could not steer toward it. And I published the rule first. If its number falls outside what thirty papers can explain, one of us is wrong.",
+    1
+   ],
+   [
+    "Then I opened it.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "paperfleet",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "runs": 2.94,
+    "tracker": 3.34,
+    "notes": 8.94,
+    "thirty": 9.84,
+    "allof": 10.94,
+    "person": 14.04,
+    "checked": 14.54,
+    "nineteen": 17.34,
+    "twenty": 18.78,
+    "kept": 19.14,
+    "until": 20.74,
+    "rule": 26.04,
+    "number": 28.14,
+    "outside": 29.04,
+    "oneof": 31.94,
+    "opened": 34.94,
+    "thenopen": 34.28
+   }
+  },
+  "layout": "right"
+ },
+ {
+  "id": "s6",
+  "label": "AUGUST",
+  "screen": [
+   {
+    "t": "title",
+    "text": "The tracker says August",
+    "st": 0,
+    "size": 68,
+    "px": 62
+   },
+   {
+    "t": "bar",
+    "text": "June: 95 of 1,256. About 1 in 13.",
+    "st": 0,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "August: 289 of 1,344. More than 1 in 5.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "September: 627 of 1,807. More than 1 in 3.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Mathematics: 4% in April, 25% in August.",
+    "st": 3,
+    "col": "amber",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "AS EPOCH AI REPORTS  ·  PAPERS WHOSE MAIN CATEGORY IS QUANTUM PHYSICS",
+    "st": 0
+   }
+  ],
+  "parts": [
+   [
+    "For June, the tracker reports ninety-five papers. Out of twelve hundred and fifty-six. About one in thirteen. Not one in five.",
+    0
+   ],
+   [
+    "By its count, quantum physics crosses one in five in August.",
+    1
+   ],
+   [
+    "And one month later, in September, it is more than one in three. That is the steep part.",
+    2
+   ],
+   [
+    "It is not only physics. The same group reports mathematics turning over the same summer. Four in a hundred in April. A quarter by August. And papers by long-established authors rose just as fast as the rest.",
+    3
+   ]
+  ],
+  "viz": {
+   "kind": "climbingvine",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "ninety": 3.55,
+    "about": 7.85,
+    "not": 9.85,
+    "by": 11.25,
+    "oneinfive2": 14.35,
+    "august": 15.65,
+    "september": 17.95,
+    "three": 21.15,
+    "steep": 23.15,
+    "notonly": 24.76,
+    "mathematics": 28.05,
+    "four": 31.55,
+    "quarter": 33.85,
+    "andpapers": 35.75,
+    "fast": 39.65
+   }
+  }
+ },
+ {
+  "id": "s7",
+  "label": "WHAT HAPPENED",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Ten months agree. One does not.",
+    "st": 0,
+    "size": 68,
+    "px": 50
+   },
+   {
+    "t": "bar",
+    "text": "10 of 11 months: inside my draw's range.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "June: outside. A draw like mine: about 1 time in 43.",
+    "st": 1,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Tracker: main subject only. My draw: cross-listed papers too.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "Here is the strange part. Across eleven months, my small draw and the big tracker agree in ten. The one month where they do not is June. The month my date stood on.",
+    0
+   ],
+   [
+    "If June's real share is the tracker's, a draw like mine turns up about one time in forty-three. So, most likely, luck.",
+    1
+   ],
+   [
+    "Not certainly. The tracker files a paper under its main subject only. My draw also took papers cross-listed from other fields. But thirty papers a month is a coarse ruler. It can see that the year turned. It cannot name the month.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "elevenchimes",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "small": 3.63,
+    "tracker": 4.83,
+    "ten": 7.43,
+    "notis": 8.83,
+    "stood": 11.63,
+    "ifjunes": 13.49,
+    "adraw": 16.53,
+    "about": 18.23,
+    "onetime": 19.23,
+    "fortythree": 21.23,
+    "notcertainly": 23.73,
+    "thetracker": 25.03,
+    "under": 26.53,
+    "main": 26.93,
+    "only": 27.93,
+    "mydraw": 28.93,
+    "cross": 30.53,
+    "butthirty": 33.13,
+    "cansee": 37.53,
+    "cannot": 40.03
+   }
+  },
+  "layout": "right"
+ },
+ {
+  "id": "s8",
+  "label": "TELLING OR USING",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Telling is not using",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "A note shows what authors say, not what they did.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "arXiv: AI use is allowed, as long as it is disclosed.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "May 2026: a one-year ban for AI output the authors did not review.",
+    "st": 1,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Part of the climb may be a climb in telling.",
+    "st": 2,
+    "col": "amber",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "POLICY AND BAN: AS FAST COMPANY, TECHCRUNCH AND CERN COURIER REPORT THEM",
+    "st": 1
+   }
+  ],
+  "parts": [
+   [
+    "One caution before the end. These notes show what authors say. Not what they did.",
+    0
+   ],
+   [
+    "ArXiv allows research made with AI tools as long as the use is declared, as the press describes its policy. And in May, it announced a one-year ban for papers with AI output that the authors plainly did not review.",
+    1
+   ],
+   [
+    "So part of this climb may be a climb in telling. Authors following the rules more closely, not only using AI more. This count cannot separate the two.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "underground",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "show": 2.5,
+    "say": 4.2,
+    "notwhat": 5.1,
+    "arxiv": 6.16,
+    "allows": 6.6,
+    "declared": 10.5,
+    "inmay": 13.8,
+    "ban": 15.3,
+    "sopart": 21.38,
+    "telling": 24.3,
+    "usingai": 27.7,
+    "cannot": 30.2,
+    "separate": 30.8
+   }
+  }
+ },
+ {
+  "id": "s9",
+  "label": "NEXT",
+  "layout": "hero",
+  "screen": [
+   {
+    "t": "title",
+    "text": "August, not June",
+    "st": 0,
+    "size": 68,
+    "px": 80
+   },
+   {
+    "t": "bar",
+    "text": "5 of 5 guesses held. The headline still moved.",
+    "st": 1,
+    "col": "amber",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Next: 120 June papers, counted the tracker's way.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "IDEA 88  ·  DRAW: 330 PAPERS, ONE AI READER  ·  TRACKER: AS EPOCH AI REPORTS IT  ·  ONE RUN OF EACH",
+    "st": 0
+   }
+  ],
+  "parts": [
+   [
+    "So the date moves. By the better count, the turn came in August, and the write-up now says so.",
+    0
+   ],
+   [
+    "What I keep from this: every guess I wrote down held, and the headline still had to move. Passing your own tests is not the same as being right.",
+    1
+   ],
+   [
+    "Next, a hundred and twenty June papers, counted the tracker's way. To learn whether it was luck.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "moondial",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "date": 1.53,
+    "moves": 1.73,
+    "august": 5.23,
+    "augustcut": 6.43,
+    "guess": 10.63,
+    "held": 11.73,
+    "headline": 12.73,
+    "passing": 15.13,
+    "right": 18.13,
+    "next": 19.75,
+    "hundred": 20.33,
+    "papers": 22.13,
+    "luck": 25.83
+   }
+  }
+ }
+]

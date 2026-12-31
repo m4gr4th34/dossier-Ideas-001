@@ -456,3 +456,21 @@ missing label for RSA and the larger curves, kept "NOT PUBLISHED" on screen for 
 and IF NOT labels, and added "THE STATEMENT'S WORDS, NOT A SHOWN RESULT" where the statement's wording is drawn. Known
 soft spots: the last scene is quiet for about five seconds before the date changes, and its closing line still reads
 "full write-up" where this video has sources only. Not to be reused in other videos.
+
+134. 31 Dec 2026, idea 88: "I dated the AI turn in quantum physics to June. A bigger count says August" (episode
+`episodes/idea-88-dating-the-turn.json` and its timing script). The story is a result that passed all five predictions
+written for it and still had its date moved by the next test: a draw of 30 papers a month said June, a tracker that
+reads every paper said August, and the two agree in ten of eleven months. The script was judged in writing and changed
+before any picture: the hook now promises that turn; a ninth scene gives the ordinary explanation its own place (a note
+shows what authors tell, not what they did); and the voice was retaken until every number was heard right and no line
+could be read as a remark about the video itself. Nine new picture kinds by the Opus helper, two takes, in green: a tree
+of 100 leaves that goes from 7 gold to 48, then a row of twelve trees and a lantern that settles on June and moves to
+August; 330 cards dealt into eleven fans of 30, one turned over to its notes; an abacus of eleven wires with the true
+counts; five bells that ring and a sixth left unrung; 1,256 paper boats under a lighthouse, fog, and a rule marked by two
+buoys; a vine on a trellis with every month at its true share; eleven glass tubes spanning what 30 papers allow, with
+June's light a hair outside; flowers above ground and bulbs below for telling against using; and a moondial whose shadow
+moves from June to August. Between takes the source check made the frames say which instrument each figure comes from
+(the two samples of 120; the tracker for January to November), named June on the boats, and kept the helper's own finding
+on screen: June misses the draw's range by about 0.15 of a point, which the dossier page now states. Known soft spots: in
+the second scene flying cards pass behind one label for about a second, and in the sixth a label sits on the 20 percent
+rail. Not to be reused in other videos.
