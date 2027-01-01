@@ -1,0 +1,8 @@
+BB84 textbook 0.427206 ; referee at the BB84 angles 0.427206
+evaluations 1501 ; solver did not finish on 0 ; seconds 1464.1
+RANDOM best per seed [np.float64(0.4267), np.float64(0.4271), np.float64(0.4271), np.float64(0.4272), np.float64(0.4272)] median 0.4271 = 100.0 percent of BB84
+CLIMB  best per seed [np.float64(0.4272), np.float64(0.4272), np.float64(0.4272), np.float64(0.4272), np.float64(0.4272)] median 0.4272 = 100.0 percent of BB84
+highest score seen 0.427206 (BB84 0.427206, difference -2.30e-08)
+best protocol found by climb : angles in degrees [99.7, 0.0, 147.4] ; off BB84 by 9.7 0.0 47.7 degrees
+random protocols scoring zero or less: 47.5 percent of 750
+H1..H6 met: [True, True, True, True, False, True] = 5 of 6; expected 4.05

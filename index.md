@@ -8,7 +8,7 @@ An Open Dossier · **Ideas-001**
 
 ## 01 Guess first, then look
 
-37 of the 91 ideas had a first test on public data. Each card asks what its test asked: make your call, then look. Every result was computed once by an AI system, and nobody has checked it.
+39 of the 93 ideas had a first test on public data. Each card asks what its test asked: make your call, then look. Every result was computed once by an AI system, and nobody has checked it.
 
 ### Idea 55 · AI for research
 
@@ -528,17 +528,45 @@ On 31 December 2026 the AI drafter ran one count on a tracker's monthly file [Ep
 
 `16 of 20 · cleared the bar · one unchecked first look · claims I91-C, I91-N, I91-E · chapter idea-091.html`
 
+### Idea 92 · Machine-checked maths
+
+In a release of 386 machine-written results, are the counterexamples machine-checked more often than the proofs of conjectures?
+
+**See what happened**
+
+**Yes.** **78 vs 62** percent of families carry the release's own machine-check mark: those that build or disprove something against those that prove a statement. Overall 258 of 386, two in three. The guess that failed: the newest are the most marked, 11 of the 12 December families. Three of six predictions met. A mark says a proof file exists; none was run here. `●●●○○○ 3 of 6 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+On 1 January 2027 the AI drafter ran one count on the table of contents of a public release of machine-written mathematics [OpenAI maths release ’26], with six predictions written first. Of 386 result families, 258 (66.8 percent) carry the release's mark that a note on a machine-checked proof exists. Sorted by the first sentence with the mark removed: families that construct or disprove carry it 59 times in 76 (77.6 percent); families that prove or resolve a statement 131 in 212 (61.8 percent). Families whose first sentence names a conjecture carry it 125 in 200 (62.5 percent), the rest 133 in 186 (71.5 percent). By date the guess was wrong: families with only September manuscripts carry it 194 in 275 (70.5 percent), families with a December manuscript 11 in 12 (91.7 percent). All five families of the last update carry it, and their notes state in prose what the proof checker is said to prove. The release's own figure, about 42 percent, counts top-line results, not families. Lists of such claims now record how each was checked [Checked-claims list ’26].
+
+`17 of 20 · cleared the bar · one unchecked first look · claims I92-C, I92-N, I92-E · chapter idea-092.html`
+
+### Idea 93 · A referee for ciphers
+
+Scored only by a key-rate solver, does a blind search find the 1984 protocol's rate without ever being paid more?
+
+**See what happened**
+
+**Yes.** **0.4272** is the best score in 1,501 tries, equal to the textbook rate of the 1984 protocol BB84 at 5 percent errors; nothing scored higher. The surprise: the winner is not BB84. Its second directions are 48 degrees off and it earns the same. Five of six predictions met. Smallest setting, ideal devices; the solver's answers are not certified bounds. `●●●●●○ 5 of 6 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+On 1 January 2027 the AI drafter ran two scripts once each, with predictions written first. The first checked an open solver [QICS solver ’24] against textbook rates: for BB84, the six-state protocol and a four-level two-basis protocol it agrees to six decimals, and a protocol that never checks a second basis gets zero (five of five predictions met, which says the test was easy). The second let two blind searches, random draws and a simple climb, choose three measurement angles for two parties sharing noisy entangled pairs with 5 percent errors, scored only by the solver. At the BB84 angles the solver returns 0.427206, the textbook value. Over 1,501 evaluations the highest score is 0.427206 and none is above BB84. The random search's median best over five seeds is 0.4271 and the climb's 0.4272. The best protocol has Bob's first direction aligned with Alice's to 0.0 degrees, and the second directions 9.7 and 47.7 degrees off BB84's. 47.5 percent of random protocols score zero or less. The method that makes such a referee safe, a second step that turns any answer into a valid lower bound [Winick ’18], is not in this solver and was not added. Designs scored by key rate exist already [Key-rate design patent] [Automated DIQKD design ’22].
+
+`15 of 20 · below the bar · one unchecked first look · claims I93-C, I93-N, I93-E · chapter idea-093.html`
+
 > **OPEN-UNVERIFIED** — **Honest label:** every result in these cards was computed once by the AI system that proposed the idea, usually within the hour and usually with predictions written down before the numbers came in, and nobody has checked it. A card reports a first look, not a finding. Its headline is one number from that look; the idea’s own page gives the rest, including what failed. The scripts and their printed outputs are in the repository, in `ideas/first-looks`. That these looks were run once and are unchecked is claim `G3` in the public ledger.
 
 *Each card is one run by one machine. Rerun one, and the next version names you.*
 
-**One idea an hour, for 72 hours. Almost all of them untested.** For 72 hours from 17 December 2026 an AI system proposed one research idea an hour, from any discipline; that sprint ended at idea 73. By the author’s direction of 26 December 2026 a daily engine continues from idea 74, a few tested ideas a day. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90 and 91 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
+**One idea an hour, for 72 hours. Almost all of them untested.** For 72 hours from 17 December 2026 an AI system proposed one research idea an hour, from any discipline; that sprint ended at idea 73. By the author’s direction of 26 December 2026 a daily engine continues from idea 74, a few tested ideas a day. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92 and 93 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
 
 ## 02 The other 54: proposed, not tested
 
 These 54 ideas were written up and nothing in them has been tried. They are in the order they were proposed. Each has its own chapter page with the full argument and its sources.
 
-> **OPEN-UNVERIFIED** — **Honest label:** every idea on this page is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90 and 91 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
+> **OPEN-UNVERIFIED** — **Honest label:** every idea on this page is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92 and 93 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -1088,7 +1116,7 @@ The earlier dossiers in this series were desk research: surveys, error budgets a
 
 So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.
 
-The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90 and 91 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
+The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92 and 93 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
 
 *An idea without a first measurement does not make the list.*
 
@@ -1112,7 +1140,7 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 
 ## 06 Every idea, ranked, and the checks
 
-The cards below show all 91 ideas ranked by the AI drafter’s total score. Under them, the console recomputes each total from its four parts.
+The cards below show all 93 ideas ranked by the AI drafter’s total score. Under them, the console recomputes each total from its four parts.
 
 ## Avenues
 
@@ -1126,6 +1154,7 @@ The cards below show all 91 ideas ranked by the AI drafter’s total score. Unde
 | Idea 49 · How faint can you see | Meteor watchers have written down the faintest star they could see, at every watch, since 1984. Nobody has read it as a record of the sky. Conjecture with one unchecked first look, scored 17 of 20. | OPEN-UNVERIFIED | — | imoobs, kybapress, metfnsdata |
 | Idea 52 · The Moon as a standard lamp | The Moon is a lamp of known brightness. Watch how a stargazer’s limit falls under it and you can read the brightness of their sky. Five predictions written first, five met. Conjecture with one unchecked first look, scored 17 of 20. | OPEN-UNVERIFIED | — | imolmtables, specsimks, metfnsdata |
 | Idea 69 · Count the newcomers | New terms of hard integer sequences must be computed and pass an editor. For fifteen years about 170 people a year signed such a note. In 2026, 462 did, and 321 of them were new. Conjecture with one unchecked first look, scored 17 of 20. | OPEN-UNVERIFIED | — | oeisdataext, oeisaipolicy |
+| Idea 92 · Which machine-made proofs got a machine check? Counterexamples more than conjectures, and the newest most of all | Two in three of 386 machine-made results carry a machine-check mark: 78 percent of the counterexamples, 62 percent of the conjecture proofs, and 11 of the 12 newest. Conjecture with one unchecked first look, scored 17 of 20. | OPEN-UNVERIFIED | — | oaimath2026, cairnlist2026 |
 | Idea 1 · An AI physicist with real photons in the loop | The agent does not stop at a design. It is told what the photons did. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | arlt2025, quandela2026, dalyac2026 |
 | Idea 5 · Graded by the sky | Ask the model what the sky will say, then ask the sky. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | sehwag2026, agarwal2025, gaiadr4 |
 | Idea 6 · Problems with a referee built in | Pick problems where being right can be checked by a machine, then let the machines try. Untested conjecture, scored 16 of 20. | OPEN-UNVERIFIED | — | chen2026, kanitschar2024 |
@@ -1199,6 +1228,7 @@ The cards below show all 91 ideas ranked by the AI drafter’s total score. Unde
 | Idea 87 · What authors say they fixed | About 1 revised paper in 54 carries its author's own label of an error: 2.8 in 100 in mathematics, 2.5 in quantum physics, 0.4 in machine learning. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | arxivfix2026, pseudoformal2026, withdrawncheck2025 |
 | Idea 89 · Who turned first | High-energy theory: 372 of 666 papers say a language model helped. High-energy experiment: 11 of 94. The lists were sorted before any number was read. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | epochfields2026, epochx2026, epochmath2026 |
 | Idea 90 · What for? Theory's lead over the bench is four to one for research use and two to one for wording | Research use: 23 percent of theory papers, 5 percent of bench papers. Writing: 27 against 14. The gap is widest where the AI would have to be doing research. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | epochuses2026, epochfields2026, epochx2026 |
+| Idea 93 · A blind search, scored only by a key-rate solver, finds BB84's rate at once and never gets paid more | Scored only by a solver, a blind search hit BB84's rate, 0.4272, and 1,501 tries never beat it. The winner is 48 degrees away from BB84 and earns the same. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | qics2024, winick2018, qkdpatent, autodiqkd2022 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 | Idea 37 · The tide test | One fault fell into step with the tides before it broke. Check every other fault we have the data for. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | beauce2023, qtmpage, glasgow2025 |
 | Idea 75 · Was 2026 on the line? A straight line from 2023 against this year’s quantum error-correction record | A straight line drawn at the end of 2023 said 51 qubits for 2026’s largest error-correction experiment. The list says 97. Inside a factor of two, just. Conjecture with one unchecked first look, scored 14 of 20. | OPEN-UNVERIFIED | — | aqce2026, aqcepaper2025 |
@@ -1653,8 +1683,26 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 91: 6,183 of 8,670 extra physics papers is 71 percent
 - [PASS] Idea 91: silent physics papers, 21,490 to 23,977, rose 12 percent
 - [PASS] Idea 91: the top third grew 1.87 times the bottom third, 2.31 against 1.23
+- [PASS] Idea 92 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20
+- [PASS] Idea 92: 258 of 386 families is 66.8 percent
+- [PASS] Idea 92: build-or-disprove families, 59 of 76 is 77.6 percent
+- [PASS] Idea 92: prove families, 131 of 212 is 61.8 percent
+- [PASS] Idea 92: the lead is 15.8 points
+- [PASS] Idea 92: September families, 194 of 275 is 70.5 percent
+- [PASS] Idea 92: December families, 11 of 12 is 91.7 percent
+- [PASS] Idea 92: families naming a conjecture, 125 of 200 is 62.5 percent
+- [PASS] Idea 92: the rest, 133 of 186 is 71.5 percent
+- [PASS] Idea 92: the three kinds add up to 386
+- [PASS] Idea 92: the three date groups add up to 386
+- [PASS] Idea 92: expected predictions met, 3.75 of 6
+- [PASS] Idea 93 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
+- [PASS] Idea 93: BB84 at 5 percent errors, 1 minus twice the binary entropy of 0.05, is 0.4272
+- [PASS] Idea 93: 1,501 evaluations: one check plus two searches of 150 on five seeds
+- [PASS] Idea 93: 750 random protocols
+- [PASS] Idea 93: expected predictions met, 4.05 of 6
+- [PASS] Idea 93: the referee test expected 3.70 of 5
 
-**TOTAL: 439 checks · 439 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 457 checks · 457 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 ## References
 
@@ -1801,6 +1849,18 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - **maths acknowledgements ’26** — Epoch AI, T. Abrishami, data insight on mathematics preprints (18 September 2026). Reports that 25 percent of mathematics preprints on arXiv acknowledged AI use in August 2026, up from 4 percent in April, and that papers with at least one author who published regularly before 2023 stayed within 1.5 percentage points of the overall rate each month. A model classifies the acknowledgements; the page reports 93 percent agreement in a human review of 200. Page fetched once by an automated reader (a stored copy); no person read it. *epoch.ai/data-insights/math-preprints-disclosed-ai-use*
 
 - **Epoch file by use ’26** — Epoch AI, “AI use in research”, data file ai_research_use_cases_monthly.csv, downloaded 31 December 2026. A research group's tracker of preprints that acknowledge language-model use, sorted by what the tool is said to have been used for: research, writing, literature review, code and computation, other, unstated. One row per field, arXiv category, use and month; a paper reporting several uses counts under each; a model does the sorting. For November 2026 it reports research use in 3,339 and writing in 3,510 of 8,490 mathematics papers. Downloaded once (sha256 begins 593e739802189922) and read by the drafter's script; no person opened the file. *epoch.ai/data/ai_research_use_cases_monthly.csv*
+
+- **OpenAI maths release ’26** — OpenAI, public repository “math”, state of 31 December 2026 (commit a2bbc6f). A company's release of mathematics manuscripts written by an unnamed internal AI model: by its own front page, 821 manuscripts in 386 result families, “at different stages of verification”, best read as “raw research data”, with about 42 percent of top-line results formalized in the Lean proof checker. Its table of contents marks a family with a Lean link when a note on a machine-checked proof exists for it. The drafter's script read the table of contents once (sha256 begins 900a968e8e09cd6b) and counted the marks; the front page and five of the Lean notes were read through a reader. No proof was run and no person opened the files. *github.com/openai/math, commit a2bbc6fd79ca59f967fa6599169d1e688ca75185, files README.md, CONTENTS.md, lean/docs/387.md to 391.md; script and printed output in ideas/first-looks*
+
+- **Checked-claims list ’26** — Cairn Commons, “Open problems solved by AI: the running list”, updated 30 December 2026. A running public list of open problems that AI systems are said to have settled, with a column for how each was checked (a Lean proof, an outside replay, an expert reading). The page says it was drafted with AI. Read once through an automated reader in a stored copy; it is used here only as an example that readers now ask of each claim how it was checked. *cairn-commons.com/guides/open-problems-solved-by-ai*
+
+- **QICS solver ’24** — He, Saunderson and Fawzi (2024), and the solver's documentation (version 1.1.3). An open interior-point solver written in Python for optimisation problems from quantum information, with a cone made for quantum key distribution rates; it can be installed with one command. The paper was seen as a search excerpt and the documentation pages and the package's own help text were read; the solver was then installed and run by the drafter's scripts. No person read them. *‘QICS: Quantum Information Conic Solver’, arXiv:2410.17803; qics.readthedocs.io*
+
+- **Winick ’18** — Winick, Lütkenhaus and Coles (2018). A numerical method for the asymptotic secret key rate of finite-dimensional key distribution protocols. Step one approximately finds the best attack; step two linearises about it and solves a dual problem, so that every output is a valid lower bound on the key rate even if step one misses the optimum. In three examples, a detector with mismatched efficiencies, a Trojan-horse attack and a phase-coherent protocol, it gave higher key rates than earlier analyses. Finite key lengths are left for future work, and very large problems may take days. *‘Reliable numerical key rates for quantum key distribution’, Quantum (2018), arXiv:1710.05511*
+
+- **Key-rate design patent** — United States patent 12689503, “Method for determining a quantum communication setup, quantum communication setup, computer program, and data processing system”. A patent describing a procedure that designs key distribution setups step by step: a component is added, the maximum key rate of the resulting setup is computed, and a reward is adjusted by how that rate compares with the last. Seen only as a search excerpt; it is cited to show that designs scored by key rate exist. *image-ppubs.uspto.gov, patent 12689503*
+
+- **Automated DIQKD design ’22** — Authors of “Automated design of quantum optical experiments for device-independent quantum key distribution” (2022). A preprint in which an algorithm designs an optical circuit for device-independent key distribution and is scored by key rate; its excerpt reports a circuit that reaches a given rate at a slightly lower detection efficiency than a reference circuit. Seen only as a search excerpt. *arXiv:2209.06468*
 
 - **Arlt ’25** — Arlt, Gu and Krenn (2025). Describes AI-Mandel, an LLM agent that forms quantum-physics ideas from the literature and turns them into experiment designs with a domain-specific design tool. Its abstract reports ideas and follow-up papers but no laboratory run, which is the gap this idea aims at. *‘Towards autonomous quantum physics research using LLM agents with access to intelligent tools’, arXiv:2511.11752, submitted 13 Nov 2025 (preprint)*
 
@@ -2089,7 +2149,5 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - **referee report ’25** — A referee of the 2025 paper (published review file). The published peer-review file of the paper on identical silicone samples: one referee notes that the self-ordering and memory effect are shown for a single polymer and that it is not known whether this is a general trend for all polymers. Seen only as a search-engine excerpt. *Peer Review File, ‘Spontaneous Ordering of Identical Materials into a Triboelectric Series’, Nature (2025), supplementary file to doi:10.1038/s41586-024-08530-6*
 
 - **Wang ’19, magnetic sense** — Wang, Hilburn, Wu, Mizuhara, Cousté, Abrahams, Bernstein, Matani, Shimojo and Kirschvink (2019). Thirty-six adults sat in darkness inside a shielded cage while three-axis coils about two metres across rotated a field of about 35 microtesla over a tenth of a second, more than 100 trials a run. Alpha brainwave power began to fall about a tenth of a second after a rotation, dropped by up to about 50 percent and recovered within about a second. With a downward field, counter-clockwise swings gave about three times the response of clockwise swings, which did not differ from no rotation; upward-field rotations gave no response; sham runs with double-wrapped coils showed no major change. Saline and melon phantoms showed the induced artefact but no alpha drop. Four strong responders were retested weeks to months later with similar results. *‘Transduction of the Geomagnetic Field as Evidenced from alpha-Band Activity in the Human Brain’, eNeuro 6(2), ENEURO.0483-18.2019 (2019), doi:10.1523/ENEURO.0483-18.2019*
-
-- **Winick ’18** — Winick, Lütkenhaus and Coles (2018). A numerical method for the asymptotic secret key rate of finite-dimensional key distribution protocols. Step one approximately finds the best attack; step two linearises about it and solves a dual problem, so that every output is a valid lower bound on the key rate even if step one misses the optimum. In three examples, a detector with mismatched efficiencies, a Trojan-horse attack and a phase-coherent protocol, it gave higher key rates than earlier analyses. Finite key lengths are left for future work, and very large problems may take days. *‘Reliable numerical key rates for quantum key distribution’, Quantum (2018), arXiv:1710.05511*
 
 - **energy agency, Virginia ’26** — U.S. Energy Information Administration (May 2026). Commercial electricity sales in Virginia rose by nearly 30.0 million megawatt-hours between 2019 and 2025, faster than in any state but Texas, driven largely by data centres. In the Dominion zone the summer 2025 peak was 23,905 megawatts, 23 percent above 2019, and the winter 2025 to 2026 peak was 25,413 megawatts, 45 percent above; 47 of the 50 highest hourly loads since 2019 fell in 2024 or 2025. By the automated reader’s account the article reports no minimum or overnight loads, gives no figure for data-centre load, and does not estimate it from the hourly shape. An agency’s own analysis. *eia.gov, Today in Energy, ‘Commercial electricity sales have soared in Virginia, driven by data centers’, 5 May 2026*

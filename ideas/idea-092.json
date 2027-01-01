@@ -1,0 +1,225 @@
+{
+ "n": 92,
+ "name": "Which machine-made proofs got a machine check? Counterexamples more than conjectures, and the newest most of all",
+ "field": "Science of science; AI for research",
+ "slot": "Friday 1 January 2027, 10:10 PT (daily engine)",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet: when a company releases hundreds of machine-written proofs and says that a share of them is machine-checked, the checked ones are expected to be the easy-to-state kind, a counterexample or a construction, and the newest and largest claims the least checked. In one count run once by the AI drafter on a public release of 386 result families, the first half held and the second failed. 258 of 386 families, 67 percent, carry the release's own mark that a machine-checked proof exists. Families that build or disprove something carry it 78 percent of the time, families that prove a conjecture 62 percent. But the December families carry it most of all, 11 of 12, including all five from the New Year's Eve update. Three of six predictions were met. The mark is the release's own; no proof was run here.",
+ "summary": "On 1 January 2027 the AI drafter ran one count on the table of contents of a public release of machine-written mathematics [[oaimath2026]], with six predictions written first. Of 386 result families, 258 (66.8 percent) carry the release's mark that a note on a machine-checked proof exists. Sorted by the first sentence with the mark removed: families that construct or disprove carry it 59 times in 76 (77.6 percent); families that prove or resolve a statement 131 in 212 (61.8 percent). Families whose first sentence names a conjecture carry it 125 in 200 (62.5 percent), the rest 133 in 186 (71.5 percent). By date the guess was wrong: families with only September manuscripts carry it 194 in 275 (70.5 percent), families with a December manuscript 11 in 12 (91.7 percent). All five families of the last update carry it, and their notes state in prose what the proof checker is said to prove. The release's own figure, about 42 percent, counts top-line results, not families. Lists of such claims now record how each was checked [[cairnlist2026]].",
+ "pitch": [
+  "In late 2026 one company released 821 mathematics manuscripts written by an AI model, in 386 families of results [[oaimath2026]].",
+  "It says about 42 percent of the top-line results have a proof that a proof-checking program can verify.",
+  "Which ones? If the checked ones are mostly counterexamples, then the famous claims are the unchecked ones, and the figure says less than it sounds.",
+  "One count, six guesses written first. Families that build or disprove something: 78 percent carry the mark. Families that prove a conjecture: 62 percent.",
+  "The guess that failed: the newest are the most marked, 11 of 12 December families, and all five from the New Year's Eve update.",
+  "A mark is not a verdict. It says a proof file exists. Whether the file says what the paper says is the question lists of these claims now track [[cairnlist2026]]."
+ ],
+ "pitch_punch": "Two in three of 386 machine-made results carry a machine-check mark: 78 percent of the counterexamples, 62 percent of the conjecture proofs, and 11 of the 12 newest.",
+ "why_now": [
+  "The table of contents is one public file, and the last update was the day before the count [[oaimath2026]].",
+  "Six predictions with probabilities, written before any mark was counted by kind or date. Not met: the share of families with the mark lies between 35 and 50 percent (66.8). Met: build-or-disprove families lead prove families by at least 10 points (15.8). Not met: September families lead December families by at least 15 points (they trail by 21.1). Met: families naming a conjecture trail the rest by at least 5 points (9.0). Met: of ten families with a released reasoning summary, at least six carry the mark (ten). Not met: of the five families of the last update, at most two carry it (five).",
+  "What the drafter had seen before guessing is stated in the script: the release's own 42 percent, the layout of the first entries, and the first verbs with the marks stripped.",
+  "Readers now ask of each such claim how it was checked [[cairnlist2026]]; a count by kind is the cheapest first answer."
+ ],
+ "why_punch": "One public file, six guesses written first, and the most surprising answer is that the biggest claims are the most marked.",
+ "experiment": [
+  "Done once by the AI drafter on 1 January 2027: the count of marks across 386 families by kind, date and wording.",
+  "Next: for a random draw of 30 marked families, read the Lean statement beside the paper's main theorem and score whether they say the same thing; the guess and the pass mark written first.",
+  "Then: the share of each family's stated results that the note covers, since a mark can cover a part.",
+  "Last: run the release's own checking instructions on one small family, to see what a check costs."
+ ],
+ "exp_punch": "Next: thirty marked families, the machine statement read beside the paper's theorem, same or not.",
+ "breakthrough": [
+  "A first map of which machine-made results carry a machine-check mark: 67 percent of families, 78 percent of constructions and disproofs, 62 percent of proofs.",
+  "A corrected expectation: the newest and largest claims are not the least marked but the most.",
+  "A reading rule for such releases: ask what the mark covers, not whether there is one."
+ ],
+ "risks": [
+  "A mark says a note on a proof exists; it does not say the proof passes, or that the formal statement matches the paper's. No proof was run.",
+  "Kinds come from first verbs and two words; a family that proves one thing and disproves another is filed once.",
+  "The 42 percent and the 67 percent count different things: top-line results against families.",
+  "Dates come from folder names; a family's note may be newer than its manuscripts.",
+  "One release from one company; nothing here carries to other collections.",
+  "One count, and no person has looked."
+ ],
+ "open": "that in releases of machine-written mathematics the results that build or disprove something are expected to be machine-checked more often than proofs of named conjectures is a conjecture from one count of one release's own marks. It is claim <span class=\"mono\">I92-C</span> in the public ledger. That such a count by kind has not been published is claim <span class=\"mono\">I92-N</span>, true only to our knowledge after no search beyond two lists.",
+ "risk_punch": "The cheapest way this dies: the marked notes, read one by one, turn out to cover side results and not the headline.",
+ "rejected": [
+  "One candidate was tested for this slot. On the drafter's own scores it stands at 17 of 20; it is published as a tested first look from the daily engine, by the author’s direction of 26 December 2026.",
+  "Counting by mathematical field. Dropped: the table of contents gives no field per family; the overview PDF does, and was not read.",
+  "Running the proofs. Not possible here: the library is far larger than this machine's budget for one look."
+ ],
+ "score_note": "Upside 4: tells a reader how to weigh a release of hundreds of machine-made results. Novelty 3: the release states one overall share; a count by kind and date with guesses first was not found. Data speed 5: tested within the hour. Solo fit 5: one public file. Total 17.",
+ "cost": "Nothing but time. The file is public. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 92: 258 of 386 families is 66.8 percent",
+   "expr": "258 / 386",
+   "lo": 0.668,
+   "hi": 0.669
+  },
+  {
+   "label": "Idea 92: build-or-disprove families, 59 of 76 is 77.6 percent",
+   "expr": "59 / 76",
+   "lo": 0.776,
+   "hi": 0.777
+  },
+  {
+   "label": "Idea 92: prove families, 131 of 212 is 61.8 percent",
+   "expr": "131 / 212",
+   "lo": 0.617,
+   "hi": 0.618
+  },
+  {
+   "label": "Idea 92: the lead is 15.8 points",
+   "expr": "100 * (59 / 76 - 131 / 212)",
+   "lo": 15.8,
+   "hi": 15.9
+  },
+  {
+   "label": "Idea 92: September families, 194 of 275 is 70.5 percent",
+   "expr": "194 / 275",
+   "lo": 0.705,
+   "hi": 0.706
+  },
+  {
+   "label": "Idea 92: December families, 11 of 12 is 91.7 percent",
+   "expr": "11 / 12",
+   "lo": 0.916,
+   "hi": 0.917
+  },
+  {
+   "label": "Idea 92: families naming a conjecture, 125 of 200 is 62.5 percent",
+   "expr": "125 / 200",
+   "lo": 0.625,
+   "hi": 0.625
+  },
+  {
+   "label": "Idea 92: the rest, 133 of 186 is 71.5 percent",
+   "expr": "133 / 186",
+   "lo": 0.715,
+   "hi": 0.716
+  },
+  {
+   "label": "Idea 92: the three kinds add up to 386",
+   "expr": "76 + 212 + 98",
+   "lo": 386,
+   "hi": 386
+  },
+  {
+   "label": "Idea 92: the three date groups add up to 386",
+   "expr": "275 + 99 + 12",
+   "lo": 386,
+   "hi": 386
+  },
+  {
+   "label": "Idea 92: expected predictions met, 3.75 of 6",
+   "expr": "(75 + 65 + 70 + 55 + 50 + 60) / 100",
+   "lo": 3.75,
+   "hi": 3.75
+  }
+ ],
+ "card_cites": [
+  "oaimath2026",
+  "cairnlist2026"
+ ],
+ "tried": "One count was run by the AI drafter on 1 January 2027, with six predictions and a sink mark written into the script before any mark was counted by kind or date. One pass over the table of contents of a public release of machine-written mathematics: 258 of 386 result families (66.8 percent) carry the release's mark that a machine-checked proof exists; families that construct or disprove carry it 77.6 percent of the time and families that prove a statement 61.8 percent; December families carry it most (11 of 12). Three of six predictions were met; the drafter wrongly expected the newest and largest claims to be the least marked. The mark is the release's own: no proof was run, and no person has checked the count.",
+ "card": {
+  "order": 38,
+  "topic": "Machine-checked maths",
+  "ask": "In a release of 386 machine-written results, are the counterexamples machine-checked more often than the proofs of conjectures?",
+  "answer": "Yes",
+  "big": "78 vs 62",
+  "says": "percent of families carry the release's own machine-check mark: those that build or disprove something against those that prove a statement. Overall 258 of 386, two in three. The guess that failed: the newest are the most marked, 11 of the 12 December families. Three of six predictions met. A mark says a proof file exists; none was run here.",
+  "met": 3,
+  "of": 6
+ },
+ "cites": {
+  "oaimath2026": {
+   "chip": "OpenAI maths release ’26",
+   "who": "OpenAI, public repository “math”, state of 31 December 2026 (commit a2bbc6f)",
+   "what": "A company's release of mathematics manuscripts written by an unnamed internal AI model: by its own front page, 821 manuscripts in 386 result families, “at different stages of verification”, best read as “raw research data”, with about 42 percent of top-line results formalized in the Lean proof checker. Its table of contents marks a family with a Lean link when a note on a machine-checked proof exists for it. The drafter's script read the table of contents once (sha256 begins 900a968e8e09cd6b) and counted the marks; the front page and five of the Lean notes were read through a reader. No proof was run and no person opened the files.",
+   "src": "github.com/openai/math, commit a2bbc6fd79ca59f967fa6599169d1e688ca75185, files README.md, CONTENTS.md, lean/docs/387.md to 391.md; script and printed output in ideas/first-looks",
+   "kind": "repo",
+   "read": "page"
+  },
+  "cairnlist2026": {
+   "chip": "Checked-claims list ’26",
+   "who": "Cairn Commons, “Open problems solved by AI: the running list”, updated 30 December 2026",
+   "what": "A running public list of open problems that AI systems are said to have settled, with a column for how each was checked (a Lean proof, an outside replay, an expert reading). The page says it was drafted with AI. Read once through an automated reader in a stored copy; it is used here only as an example that readers now ask of each claim how it was checked.",
+   "src": "cairn-commons.com/guides/open-problems-solved-by-ai",
+   "kind": "press",
+   "read": "page"
+  }
+ },
+ "ledger": [
+  [
+   "I92-C",
+   "Idea 92 conjecture: in releases of machine-written mathematics, results that build or disprove something are expected to be machine-checked more often than proofs of named conjectures, and we conjecture that a release's overall checked share says little about its largest claims until the checked statements are read",
+   "EST",
+   "one count of one release's own marks (I92-D1); proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I92-N",
+   "A count of machine-check marks by kind of result and by date across a release of machine-written mathematics, with predictions written first, is, to our knowledge, not published",
+   "NOVEL",
+   "no thorough search; two public lists of such claims were read for another purpose",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I92-E",
+   "Idea 92 scores: upside 4, novelty 3, data speed 5, solo fit 5; total 17",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I92-D1",
+   "One count, six predictions with probabilities written before any mark was counted by kind or date: 386 families; 258 with the mark (66.8 percent; between 35 and 50: NOT MET); build-or-disprove 59 of 76 (77.6 percent) against prove 131 of 212 (61.8 percent), a lead of 15.8 points (at least 10: MET); other 68 of 98; September-only 194 of 275 (70.5 percent) against December 11 of 12 (91.7 percent) (September ahead by at least 15: NOT MET); names a conjecture 125 of 200 (62.5 percent) against 133 of 186 (71.5 percent) (at least 5 points: MET); reasoning-summary families 10 of 10 (at least six: MET); families 387 to 391: 5 of 5 (at most two: NOT MET); 3 of 6 met, 3.75 expected",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-092-which-claims-got-checked.py, output beside it); not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I92-X1",
+   "Assumptions: the release's Lean link on a family means a note on a machine-checked proof exists for it; first verbs sort families into kinds well enough; folder names date the manuscripts",
+   "EST",
+   "stated by the AI drafter; untested here; no proof was run",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I92-N1",
+   "Sums only: 258 / 386 is 0.668; 59 / 76 is 0.776; 131 / 212 is 0.618; the lead is 15.8 points; 194 / 275 is 0.705; 11 / 12 is 0.917; 125 / 200 is 0.625; 133 / 186 is 0.715; 76 + 212 + 98 is 386; 275 + 99 + 12 is 386",
+   "NUM",
+   "python3 verification/verify_numbers.py recomputes each line",
+   "VERIFIED"
+  ],
+  [
+   "I92-S1",
+   "OpenAI's public repository “math” states that it holds 821 manuscripts in 386 result families produced by an unnamed internal model, at different stages of verification, with about 42 percent of top-line results formalized in Lean, and describes the manuscripts as raw research data",
+   "REPORTED",
+   "front page fetched once on 1 January 2027 at commit a2bbc6f and read by the AI drafter; no person opened it",
+   "REPORTED"
+  ],
+  [
+   "I92-S2",
+   "The repository's notes for families 387 to 391 state in prose that the proof checker proves the families' headline statements",
+   "REPORTED",
+   "five note files fetched once on 1 January 2027 and read by the AI drafter after the count; no proof was run; no person opened them",
+   "REPORTED"
+  ],
+  [
+   "I92-S3",
+   "A public running list of open problems said to be settled by AI records for each how it was checked",
+   "REPORTED",
+   "page fetched once by an automated reader on 1 January 2027 (a stored copy); the page says it was drafted with AI; no person read it",
+   "REPORTED"
+  ]
+ ]
+}

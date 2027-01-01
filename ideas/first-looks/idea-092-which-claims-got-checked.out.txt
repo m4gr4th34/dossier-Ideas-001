@@ -1,0 +1,13 @@
+file sha256 begins 900a968e8e09cd6b bytes 735310
+families found 386 (the file says 386); with the marker 258 = 66.8 percent
+BUILD                 59 of  76 =  77.6 percent
+PROVE                131 of 212 =  61.8 percent
+OTHER                 68 of  98 =  69.4 percent
+EARLY                194 of 275 =  70.5 percent
+MID                   53 of  99 =  53.5 percent
+LATE                  11 of  12 =  91.7 percent
+names a conjecture   125 of 200 =  62.5 percent
+names none           133 of 186 =  71.5 percent
+reasoning-summary families with the marker: 10 of 10 ; families 387-391 with the marker: 5 of 5 [(387, True), (388, True), (389, True), (390, True), (391, True)]
+G1..G6 met: [False, True, False, True, True, False] = 3 of 6; expected 3.75
+BUILD minus PROVE: 15.8 points; EARLY minus LATE: -21.1 points; no conjecture minus conjecture: 9.0 points

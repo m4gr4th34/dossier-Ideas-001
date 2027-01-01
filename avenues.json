@@ -95,6 +95,17 @@
    ]
   },
   {
+   "name": "Idea 92 · Which machine-made proofs got a machine check? Counterexamples more than conjectures, and the newest most of all",
+   "thesis": "Two in three of 386 machine-made results carry a machine-check mark: 78 percent of the counterexamples, 62 percent of the conjecture proofs, and 11 of the 12 newest. Conjecture with one unchecked first look, scored 17 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "oaimath2026",
+    "cairnlist2026"
+   ]
+  },
+  {
    "name": "Idea 1 · An AI physicist with real photons in the loop",
    "thesis": "The agent does not stop at a design. It is told what the photons did. Untested conjecture, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -943,6 +954,19 @@
     "epochuses2026",
     "epochfields2026",
     "epochx2026"
+   ]
+  },
+  {
+   "name": "Idea 93 · A blind search, scored only by a key-rate solver, finds BB84's rate at once and never gets paid more",
+   "thesis": "Scored only by a solver, a blind search hit BB84's rate, 0.4272, and 1,501 tries never beat it. The winner is 48 degrees away from BB84 and earns the same. Conjecture with one unchecked first look, scored 15 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "qics2024",
+    "winick2018",
+    "qkdpatent",
+    "autodiqkd2022"
    ]
   },
   {
@@ -3680,6 +3704,114 @@
     "expr": "2.31 / 1.23",
     "lo": 1.87,
     "hi": 1.88
+   },
+   {
+    "label": "Idea 92 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20",
+    "expr": "4 + 3 + 5 + 5",
+    "lo": 17,
+    "hi": 17
+   },
+   {
+    "label": "Idea 92: 258 of 386 families is 66.8 percent",
+    "expr": "258 / 386",
+    "lo": 0.668,
+    "hi": 0.669
+   },
+   {
+    "label": "Idea 92: build-or-disprove families, 59 of 76 is 77.6 percent",
+    "expr": "59 / 76",
+    "lo": 0.776,
+    "hi": 0.777
+   },
+   {
+    "label": "Idea 92: prove families, 131 of 212 is 61.8 percent",
+    "expr": "131 / 212",
+    "lo": 0.617,
+    "hi": 0.618
+   },
+   {
+    "label": "Idea 92: the lead is 15.8 points",
+    "expr": "100 * (59 / 76 - 131 / 212)",
+    "lo": 15.8,
+    "hi": 15.9
+   },
+   {
+    "label": "Idea 92: September families, 194 of 275 is 70.5 percent",
+    "expr": "194 / 275",
+    "lo": 0.705,
+    "hi": 0.706
+   },
+   {
+    "label": "Idea 92: December families, 11 of 12 is 91.7 percent",
+    "expr": "11 / 12",
+    "lo": 0.916,
+    "hi": 0.917
+   },
+   {
+    "label": "Idea 92: families naming a conjecture, 125 of 200 is 62.5 percent",
+    "expr": "125 / 200",
+    "lo": 0.625,
+    "hi": 0.625
+   },
+   {
+    "label": "Idea 92: the rest, 133 of 186 is 71.5 percent",
+    "expr": "133 / 186",
+    "lo": 0.715,
+    "hi": 0.716
+   },
+   {
+    "label": "Idea 92: the three kinds add up to 386",
+    "expr": "76 + 212 + 98",
+    "lo": 386,
+    "hi": 386
+   },
+   {
+    "label": "Idea 92: the three date groups add up to 386",
+    "expr": "275 + 99 + 12",
+    "lo": 386,
+    "hi": 386
+   },
+   {
+    "label": "Idea 92: expected predictions met, 3.75 of 6",
+    "expr": "(75 + 65 + 70 + 55 + 50 + 60) / 100",
+    "lo": 3.75,
+    "hi": 3.75
+   },
+   {
+    "label": "Idea 93 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
+    "expr": "3 + 2 + 5 + 5",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 93: BB84 at 5 percent errors, 1 minus twice the binary entropy of 0.05, is 0.4272",
+    "expr": "1 - 2 * (0.286397)",
+    "lo": 0.4272,
+    "hi": 0.4273
+   },
+   {
+    "label": "Idea 93: 1,501 evaluations: one check plus two searches of 150 on five seeds",
+    "expr": "1 + 2 * 5 * 150",
+    "lo": 1501,
+    "hi": 1501
+   },
+   {
+    "label": "Idea 93: 750 random protocols",
+    "expr": "5 * 150",
+    "lo": 750,
+    "hi": 750
+   },
+   {
+    "label": "Idea 93: expected predictions met, 4.05 of 6",
+    "expr": "(85 + 80 + 60 + 70 + 60 + 50) / 100",
+    "lo": 4.05,
+    "hi": 4.05
+   },
+   {
+    "label": "Idea 93: the referee test expected 3.70 of 5",
+    "expr": "(80 + 75 + 85 + 60 + 70) / 100",
+    "lo": 3.7,
+    "hi": 3.7
    }
   ]
  }

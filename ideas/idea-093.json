@@ -1,0 +1,214 @@
+{
+ "n": 93,
+ "name": "A blind search, scored only by a key-rate solver, finds BB84's rate at once and never gets paid more",
+ "field": "Quantum cryptography; AI for research",
+ "slot": "Friday 1 January 2027, 10:10 PT (daily engine)",
+ "scores": {
+  "upside": 3,
+  "novelty": 2,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet: a search that knows nothing about quantum cryptography and is scored only by an open key-rate solver is expected to find the 1984 protocol BB84 in the smallest setting, and the solver is expected never to pay more than BB84's rate. In one run by the AI drafter, both held, with a twist. Over 1,501 protocols the highest score equals the textbook BB84 rate to seven decimals and none exceeds it. A random search reaches it within 150 tries. But the best protocol found is not BB84: its second measurement directions sit 48 degrees away from where BB84 puts them, and it scores the same. When all the statistics are used, the rate in this setting depends on one alignment only. Five of six predictions were met. The solver's answers are optima to a tolerance, not certified bounds.",
+ "summary": "On 1 January 2027 the AI drafter ran two scripts once each, with predictions written first. The first checked an open solver [[qics2024]] against textbook rates: for BB84, the six-state protocol and a four-level two-basis protocol it agrees to six decimals, and a protocol that never checks a second basis gets zero (five of five predictions met, which says the test was easy). The second let two blind searches, random draws and a simple climb, choose three measurement angles for two parties sharing noisy entangled pairs with 5 percent errors, scored only by the solver. At the BB84 angles the solver returns 0.427206, the textbook value. Over 1,501 evaluations the highest score is 0.427206 and none is above BB84. The random search's median best over five seeds is 0.4271 and the climb's 0.4272. The best protocol has Bob's first direction aligned with Alice's to 0.0 degrees, and the second directions 9.7 and 47.7 degrees off BB84's. 47.5 percent of random protocols score zero or less. The method that makes such a referee safe, a second step that turns any answer into a valid lower bound [[winick2018]], is not in this solver and was not added. Designs scored by key rate exist already [[qkdpatent]] [[autodiqkd2022]].",
+ "pitch": [
+  "Can a search that knows no physics be trusted to design a cipher? Only if its referee cannot be fooled.",
+  "Quantum key distribution has such a referee in principle: a solver that returns how much secret key a protocol is worth [[winick2018]].",
+  "An open solver of that kind installs in a minute [[qics2024]]. It reproduced three textbook rates to six decimals and gave zero to a protocol that checks too little.",
+  "Then a blind search: three angles, 150 tries, no knowledge. It reached the 1984 protocol's rate, 0.4272, and in 1,501 tries the solver never paid more.",
+  "The twist: the winner is not the 1984 protocol. Its second directions are 48 degrees off, and it earns the same. With all the statistics in use, only one alignment matters here.",
+  "This is the smallest setting, ideal devices, infinitely long keys. Others have scored designs by key rate before [[qkdpatent]] [[autodiqkd2022]]; the step here is a referee test with guesses written first."
+ ],
+ "pitch_punch": "Scored only by a solver, a blind search hit BB84's rate, 0.4272, and 1,501 tries never beat it. The winner is 48 degrees away from BB84 and earns the same.",
+ "why_now": [
+  "The solver is free and runs in a script [[qics2024]]; each score takes about a second on two busy cores.",
+  "Six predictions with probabilities, written before the run. Met: the solver returns the textbook 0.427206 at the BB84 angles. Met: nothing scores more than 0.00001 above BB84 (the highest is 0.00000002 below). Met: random search's median best is at least 80 percent of BB84's (100.0 percent). Met: the climb's median best is at least 98 percent and above random's. Not met: the best protocol is BB84 to within 10 degrees (its second directions are 9.7 and 47.7 degrees off). Met: at least 30 percent of random protocols score zero or less (47.5 percent).",
+  "The first attempt was stopped by a time limit before it printed anything; the same file was run again unchanged.",
+  "The safety step this needs is published and not yet added here [[winick2018]]."
+ ],
+ "why_punch": "A free referee, six guesses written first, and a failed guess that teaches more than the five that held.",
+ "experiment": [
+  "Done once by the AI drafter on 1 January 2027: the referee against three textbook rates, and two blind searches over three angles at 5 percent errors.",
+  "Next: add the second, certifying step to the referee and repeat, to see whether any score moves.",
+  "Then: let the search add a classical step on the key, with the published thresholds for added noise as the target to rediscover.",
+  "Last: the same with a language model proposing protocols, on the same budget as the random search."
+ ],
+ "exp_punch": "Next: make the referee certify its answers, then see whether a search rediscovers that adding noise helps.",
+ "breakthrough": [
+  "A working, free referee for key distribution protocols that matches three textbook rates to six decimals.",
+  "A first sign that the referee does not flatter: 1,501 protocols, none above the known best.",
+  "A reminder that a rate does not pick a protocol: a whole family ties with BB84 when every correlation is used."
+ ],
+ "risks": [
+  "The solver returns an optimum to a tolerance; the certifying second step was not added, and a longer search could find what the tolerance lets through.",
+  "The setting is the smallest one: two-level systems, two directions each in a plane, ideal devices, no loss, infinitely long keys.",
+  "The tie between protocols may be a known fact about using all the statistics; no search for it was made.",
+  "Random search winning says the problem here is easy, not that search works on hard ones.",
+  "Scores are numbers from a solver, not measurements.",
+  "One run of each script, and no person has looked."
+ ],
+ "open": "that a search scored only by a key-rate solver is expected to find the known best rate in small settings, and that the solver is expected not to pay more than that rate, is a conjecture supported by one run in the smallest setting. It is claim <span class=\"mono\">I93-C</span> in the public ledger. That such a referee test with predictions written first has not been published is claim <span class=\"mono\">I93-N</span>, true only to our knowledge; designs scored by key rate are published.",
+ "risk_punch": "The cheapest way this dies: the certified version of the referee disagrees with the fast one on a protocol the search likes.",
+ "rejected": [
+  "One candidate was tested for this slot. It does not reach the sprint’s bar and is published as a tested first look, by the author’s direction of 26 December 2026 to keep a daily engine running after the sprint.",
+  "A prepare-and-measure version with loss. Dropped for this look: it needs a channel model and a sifting rule that would take longer than the slot.",
+  "A language model as the proposer. Dropped for this look: the question here is the referee, and a random proposer is the fairest test of it."
+ ],
+ "score_note": "Upside 3: a first, small proof that the referee of an earlier idea works. Novelty 2: designs scored by key rate exist; the step is the test with guesses first. Data speed 5: tested within the slot. Solo fit 5: a free solver and a laptop. Total 15, below the bar.",
+ "cost": "Nothing but time. The solver is free. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 93: BB84 at 5 percent errors, 1 minus twice the binary entropy of 0.05, is 0.4272",
+   "expr": "1 - 2 * (0.286397)",
+   "lo": 0.4272,
+   "hi": 0.4273
+  },
+  {
+   "label": "Idea 93: 1,501 evaluations: one check plus two searches of 150 on five seeds",
+   "expr": "1 + 2 * 5 * 150",
+   "lo": 1501,
+   "hi": 1501
+  },
+  {
+   "label": "Idea 93: 750 random protocols",
+   "expr": "5 * 150",
+   "lo": 750,
+   "hi": 750
+  },
+  {
+   "label": "Idea 93: expected predictions met, 4.05 of 6",
+   "expr": "(85 + 80 + 60 + 70 + 60 + 50) / 100",
+   "lo": 4.05,
+   "hi": 4.05
+  },
+  {
+   "label": "Idea 93: the referee test expected 3.70 of 5",
+   "expr": "(80 + 75 + 85 + 60 + 70) / 100",
+   "lo": 3.7,
+   "hi": 3.7
+  }
+ ],
+ "card_cites": [
+  "qics2024",
+  "winick2018",
+  "qkdpatent",
+  "autodiqkd2022"
+ ],
+ "tried": "Two scripts were run once each by the AI drafter on 1 January 2027, with predictions written into each before it ran. An open key-rate solver matched the textbook rates of three standard protocols to six decimals. Then two blind searches over three measurement angles, scored only by the solver: the highest of 1,501 scores equals the textbook BB84 rate, 0.427206, and none exceeds it; a random search reaches it within 150 tries. The best protocol is not BB84: its second directions are 9.7 and 47.7 degrees off and it scores the same. Five of six predictions were met. The solver's answers are optima to a tolerance, not certified bounds, and no person has checked the run.",
+ "card": {
+  "order": 39,
+  "topic": "A referee for ciphers",
+  "ask": "Scored only by a key-rate solver, does a blind search find the 1984 protocol's rate without ever being paid more?",
+  "answer": "Yes",
+  "big": "0.4272",
+  "says": "is the best score in 1,501 tries, equal to the textbook rate of the 1984 protocol BB84 at 5 percent errors; nothing scored higher. The surprise: the winner is not BB84. Its second directions are 48 degrees off and it earns the same. Five of six predictions met. Smallest setting, ideal devices; the solver's answers are not certified bounds.",
+  "met": 5,
+  "of": 6
+ },
+ "cites": {
+  "qics2024": {
+   "chip": "QICS solver ’24",
+   "who": "He, Saunderson and Fawzi (2024), and the solver's documentation (version 1.1.3)",
+   "what": "An open interior-point solver written in Python for optimisation problems from quantum information, with a cone made for quantum key distribution rates; it can be installed with one command. The paper was seen as a search excerpt and the documentation pages and the package's own help text were read; the solver was then installed and run by the drafter's scripts. No person read them.",
+   "src": "‘QICS: Quantum Information Conic Solver’, arXiv:2410.17803; qics.readthedocs.io",
+   "kind": "paper",
+   "read": "excerpt"
+  },
+  "winick2018": {
+   "chip": "Winick ’18",
+   "who": "Winick, Lütkenhaus and Coles (2018)",
+   "what": "A numerical method for the asymptotic secret key rate of finite-dimensional key distribution protocols. Step one approximately finds the best attack; step two linearises about it and solves a dual problem, so that every output is a valid lower bound on the key rate even if step one misses the optimum. In three examples, a detector with mismatched efficiencies, a Trojan-horse attack and a phase-coherent protocol, it gave higher key rates than earlier analyses. Finite key lengths are left for future work, and very large problems may take days.",
+   "src": "‘Reliable numerical key rates for quantum key distribution’, Quantum (2018), arXiv:1710.05511",
+   "kind": "paper",
+   "read": "abstract and part of the body"
+  },
+  "qkdpatent": {
+   "chip": "Key-rate design patent",
+   "who": "United States patent 12689503, “Method for determining a quantum communication setup, quantum communication setup, computer program, and data processing system”",
+   "what": "A patent describing a procedure that designs key distribution setups step by step: a component is added, the maximum key rate of the resulting setup is computed, and a reward is adjusted by how that rate compares with the last. Seen only as a search excerpt; it is cited to show that designs scored by key rate exist.",
+   "src": "image-ppubs.uspto.gov, patent 12689503",
+   "kind": "agency",
+   "read": "excerpt"
+  },
+  "autodiqkd2022": {
+   "chip": "Automated DIQKD design ’22",
+   "who": "Authors of “Automated design of quantum optical experiments for device-independent quantum key distribution” (2022)",
+   "what": "A preprint in which an algorithm designs an optical circuit for device-independent key distribution and is scored by key rate; its excerpt reports a circuit that reaches a given rate at a slightly lower detection efficiency than a reference circuit. Seen only as a search excerpt.",
+   "src": "arXiv:2209.06468",
+   "kind": "paper",
+   "read": "excerpt"
+  }
+ },
+ "ledger": [
+  [
+   "I93-C",
+   "Idea 93 conjecture: a search scored only by a key-rate solver is expected to reach the known best rate in small settings, and we conjecture that a referee built this way does not pay more than that rate",
+   "EST",
+   "one run in the smallest setting (I93-D2) and one check of the referee (I93-D1); proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I93-N",
+   "A test of a key-rate solver as the referee of a blind protocol search, with predictions written first, is, to our knowledge, not published; automated designs scored by key rate are",
+   "NOVEL",
+   "three web searches on 1 January 2027; results read as excerpts",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I93-E",
+   "Idea 93 scores: upside 3, novelty 2, data speed 5, solo fit 5; total 15, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I93-D1",
+   "Referee check, one run, five predictions with probabilities written first: the solver's rate agrees with the textbook value to within 0.0001 for BB84 and for the six-state protocol at 1, 3, 5, 8 and 10 percent errors (MET, MET), a protocol that checks only the key basis gets no more than 0.0001 bits (MET), a four-level two-basis protocol agrees to within 0.001 at 2, 5 and 10 percent (MET), and all 18 solves end optimal with the dual within 0.000001 of the primal (MET); 5 of 5 met, 3.70 expected",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-093-referee-first-test.py, output beside it); not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I93-D2",
+   "Search, one run, six predictions with probabilities written first: at the BB84 angles the solver returns 0.427206 (MET); over 1,501 evaluations the highest score is 0.427206 and none is more than 0.00001 above BB84 (MET); random search, median best over five seeds 0.4271, 100.0 percent of BB84 (at least 80 percent: MET); climb, median best 0.4272 and above random's (MET); best protocol at angles 99.7, 0.0 and 147.4 degrees, off BB84 by 9.7, 0.0 and 47.7 degrees (within 10 degrees on all three: NOT MET); 47.5 percent of 750 random protocols score zero or less (at least 30 percent: MET); 5 of 6 met, 4.05 expected",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-093-blind-search-finds-bb84.py, output beside it); a first attempt was stopped by a time limit before printing and the unchanged file was run again; not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I93-X1",
+   "Assumptions: two-level systems, two measurement directions each in one plane, a Bell pair mixed with white noise at visibility 0.9, all observed correlations used, infinitely long keys, ideal devices; the solver's dual value is taken as the score without a certifying step",
+   "EST",
+   "stated by the AI drafter; untested beyond this run",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I93-N1",
+   "Sums only: 1 + 2 * 5 * 150 is 1501; 5 * 150 is 750; the expected counts are 4.05 of 6 and 3.70 of 5",
+   "NUM",
+   "python3 verification/verify_numbers.py recomputes each line",
+   "VERIFIED"
+  ],
+  [
+   "I93-S1",
+   "An open conic solver for quantum information problems, QICS, is published with a cone for key distribution rates and can be installed from the Python package index",
+   "REPORTED",
+   "search excerpt of the paper and the documentation pages read on 1 January 2027; the package was installed and run; no person read the pages",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I93-S2",
+   "Winick, Lütkenhaus and Coles (2018) give a two-step numerical method whose second step makes every output a valid lower bound on the key rate",
+   "CITE",
+   "abstract and part of the body fetched by an automated reader on 20 December 2026 for an earlier idea; no person read it",
+   "VERIFIED"
+  ],
+  [
+   "I93-S3",
+   "A United States patent and a 2022 preprint describe automated designs of key distribution setups scored by key rate",
+   "REPORTED",
+   "both seen only as search excerpts on 1 January 2027",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

@@ -50,11 +50,11 @@
  "open": "that most of the 2026 growth in papers in these fields is expected to be AI-assisted work is a conjecture from one reading of a tracker's file. It is claim <span class=\"mono\">I91-C</span> in the public ledger. That this link across categories has not been published is claim <span class=\"mono\">I91-N</span>, true only to our knowledge; growth in arXiv submissions and the tracker's shares are each reported elsewhere.",
  "risk_punch": "The cheapest way this dies: the extra papers turn out to come from a change in what arXiv lists, not from more work.",
  "rejected": [
-  "One candidate was tested for this slot. It does not reach the sprint’s bar and is published as a tested first look, by the author’s direction of 26 December 2026 to keep a daily engine running after the sprint.",
+  "One candidate was tested for this slot. On the drafter's own scores it reaches the sprint’s bar (16 of 20 with an upside of 4); it is published as a tested first look from the daily engine, by the author’s direction of 26 December 2026.",
   "Comparing November with January alone. Dropped: single months are noisy and differ in length; two windows of three months each are steadier.",
   "Adding computer science. Not possible here: the tracker's file covers physics, mathematics, statistics and biology."
  ],
- "score_note": "Upside 4: ties the year's growth in output to declared AI help, field by field. Novelty 2: both halves are reported elsewhere; the link across categories, with predictions, is the step. Data speed 5: tested within the hour. Solo fit 5: one free file. Total 16, below the bar.",
+ "score_note": "Upside 4: ties the year's growth in output to declared AI help, field by field. Novelty 2: both halves are reported elsewhere; the link across categories, with predictions, is the step. Data speed 5: tested within the hour. Solo fit 5: one free file. Total 16 with an upside of 4, which reaches the sprint's bar on the drafter's own scores.",
  "cost": "Nothing but time. The file is free. Not priced.",
  "numeric": [
   {
@@ -171,7 +171,7 @@
   ],
   [
    "I91-E",
-   "Idea 91 scores: upside 4, novelty 2, data speed 5, solo fit 5; total 16, below the sprint's bar",
+   "Idea 91 scores: upside 4, novelty 2, data speed 5, solo fit 5; total 16, at the sprint's bar",
    "EST",
    "none; AI drafter's judgment, author sign-off pending",
    "OPEN-UNVERIFIED"
