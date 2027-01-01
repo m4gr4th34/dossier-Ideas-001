@@ -1,0 +1,229 @@
+{
+ "n": 91,
+ "name": "The flood and the footnote: the fields that declare the most AI help grew the most",
+ "field": "Science of science; AI for research",
+ "slot": "Thursday 31 December 2026, 16:20 PT (daily engine)",
+ "scores": {
+  "upside": 4,
+  "novelty": 2,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet: if the 2026 flood of papers and the rise of declared AI help are one event, the arXiv categories that declare the most should be the ones that grew the most. In a look run once by the AI drafter across 48 categories, the rank correlation between the share of papers declaring help and the growth in papers is 0.90. Mathematics went from 11,514 papers in the first quarter to 25,535 in September to November, and 83 percent of the extra papers declare AI help. Three of five predictions were met: the drafter wrongly expected the count of papers that declare nothing to stay flat; it rose by about a fifth in mathematics. We conjecture that most of the 2026 growth in these fields is expected to be AI-assisted work, and the count cannot say whether the extra papers are good.",
+ "summary": "On 31 December 2026 the AI drafter ran one count on a tracker's monthly file [[epochfields2026]], comparing January to March 2026 with September to November for every arXiv category in physics, mathematics and statistics with enough papers (48 of 81), with five predictions written first. The rank correlation between a category's late share of papers acknowledging language-model use and its growth in papers is 0.90. The top third of categories by share grew by a median factor of 2.31 and the bottom third by 1.23. Mathematics as a whole went from 11,514 papers to 25,535 (2.22 times) and from 317 acknowledging papers to 11,953, so 11,636 of the 14,021 extra papers acknowledge use; physics went from 22,125 to 30,795, with 6,183 of 8,670 extra papers acknowledging. Papers that acknowledge nothing rose too: 11,197 to 13,582 in mathematics and 21,490 to 23,977 in physics. A follow-up that was not blind found the relation inside each field as well: 0.59 across 19 mathematics categories and 0.73 across 26 in physics. Three of five predictions were met. The tracker's method is on its own pages [[epochx2026]]; its September report had put mathematics at 25 percent in August [[epochmath2026]].",
+ "pitch": [
+  "Mathematics papers on arXiv more than doubled in 2026. In the same months, the share that say an AI helped went from a few percent to about half.",
+  "One event or two? If one, the fields that declare the most should be the fields that grew the most.",
+  "Forty-eight categories, first quarter against September to November, five predictions written first [[epochfields2026]].",
+  "The rank correlation between declared share and growth: 0.90. The top third of categories by share grew 2.3 times. The bottom third, 1.2 times.",
+  "Mathematics: 14,021 extra papers in a quarter. 11,636 of them, 83 percent, declare AI help.",
+  "The papers that declare nothing grew too, by about a fifth in mathematics, so not all of the flood carries the footnote. The relation holds inside mathematics and inside physics when each is taken alone [[epochx2026]] [[epochmath2026]]."
+ ],
+ "pitch_punch": "Across 48 fields, the more papers declare AI help, the faster the field grew: rank correlation 0.90. In mathematics, 83 percent of the extra papers carry the footnote.",
+ "why_now": [
+  "The file is one free download and the year is complete through November [[epochfields2026]].",
+  "Five predictions with probabilities, written before any category's early count was read. Met: rank correlation at least 0.30 (0.90). Met: the top third by share grew at least 1.3 times the bottom third (1.87 times). Not met: in the top third, papers that declare nothing stayed flat (median up 23 percent). Not met: in mathematics, papers that declare nothing stayed within 15 percent (up 21 percent). Met: the same for physics (up 12 percent). The sink mark, a correlation of zero or less, was not reached.",
+  "Not blind, run after the result: the correlation is 0.59 across the 19 mathematics categories alone and 0.73 across the 26 physics categories alone, so it is not only a difference between mathematics and physics.",
+  "The ordinary explanations deserve equal weight. A field that grows for any reason and a rule that asks authors to disclose would rise together. Papers that used a tool and say nothing are counted as silent, so the silent growth may itself be assisted work. And a count of papers says nothing about whether they are right or worth reading."
+ ],
+ "why_punch": "One download, five guesses written first, and the strongest relation this dossier has measured.",
+ "experiment": [
+  "Done once by the AI drafter on 31 December 2026: the count across 48 categories, and a follow-up inside each field that was not blind.",
+  "Next: for the fastest-growing category, draw 40 papers from each window and read them for what kind of result they claim, to see whether the extra papers differ in kind.",
+  "Then: authors. Is the growth new authors, or the same authors writing more?",
+  "Last: the same count on a field the tracker does not cover, from arXiv's own listings."
+ ],
+ "exp_punch": "Next: forty papers from each window in the fastest-growing field, read for what they claim.",
+ "breakthrough": [
+  "A measured link between declared AI help and growth in output across 48 fields, 0.90 by rank.",
+  "An accounting for one field: in mathematics, 83 percent of a quarter's 14,021 extra papers declare AI help.",
+  "A warning for anyone counting papers as progress: the count more than doubled in under a year."
+ ],
+ "risks": [
+  "Correlation across categories is not cause: fields can grow and start declaring for separate reasons.",
+  "Silent is not unassisted: a paper that used a tool and did not say so counts as silent.",
+  "The tracker's decisions are a model's, and November may be incomplete.",
+  "Two windows of three months; seasons in submission differ between them.",
+  "Nothing here measures quality; a doubled count may be a doubled burden on readers.",
+  "One run and one follow-up, and no person has looked."
+ ],
+ "open": "that most of the 2026 growth in papers in these fields is expected to be AI-assisted work is a conjecture from one reading of a tracker's file. It is claim <span class=\"mono\">I91-C</span> in the public ledger. That this link across categories has not been published is claim <span class=\"mono\">I91-N</span>, true only to our knowledge; growth in arXiv submissions and the tracker's shares are each reported elsewhere.",
+ "risk_punch": "The cheapest way this dies: the extra papers turn out to come from a change in what arXiv lists, not from more work.",
+ "rejected": [
+  "One candidate was tested for this slot. It does not reach the sprint’s bar and is published as a tested first look, by the author’s direction of 26 December 2026 to keep a daily engine running after the sprint.",
+  "Comparing November with January alone. Dropped: single months are noisy and differ in length; two windows of three months each are steadier.",
+  "Adding computer science. Not possible here: the tracker's file covers physics, mathematics, statistics and biology."
+ ],
+ "score_note": "Upside 4: ties the year's growth in output to declared AI help, field by field. Novelty 2: both halves are reported elsewhere; the link across categories, with predictions, is the step. Data speed 5: tested within the hour. Solo fit 5: one free file. Total 16, below the bar.",
+ "cost": "Nothing but time. The file is free. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 91: mathematics grew 2.22 times, 25,535 against 11,514",
+   "expr": "25535 / 11514",
+   "lo": 2.21,
+   "hi": 2.22
+  },
+  {
+   "label": "Idea 91: 14,021 extra mathematics papers",
+   "expr": "25535 - 11514",
+   "lo": 14021,
+   "hi": 14021
+  },
+  {
+   "label": "Idea 91: 11,636 extra acknowledging papers in mathematics",
+   "expr": "11953 - 317",
+   "lo": 11636,
+   "hi": 11636
+  },
+  {
+   "label": "Idea 91: 11,636 of 14,021 is 83 percent",
+   "expr": "(11953 - 317) / (25535 - 11514)",
+   "lo": 0.829,
+   "hi": 0.83
+  },
+  {
+   "label": "Idea 91: silent mathematics papers, 11,197 to 13,582, rose 21 percent",
+   "expr": "(25535 - 11953) / (11514 - 317)",
+   "lo": 1.21,
+   "hi": 1.22
+  },
+  {
+   "label": "Idea 91: physics grew 1.39 times, 30,795 against 22,125",
+   "expr": "30795 / 22125",
+   "lo": 1.39,
+   "hi": 1.4
+  },
+  {
+   "label": "Idea 91: 6,183 of 8,670 extra physics papers is 71 percent",
+   "expr": "(6818 - 635) / (30795 - 22125)",
+   "lo": 0.713,
+   "hi": 0.714
+  },
+  {
+   "label": "Idea 91: silent physics papers, 21,490 to 23,977, rose 12 percent",
+   "expr": "(30795 - 6818) / (22125 - 635)",
+   "lo": 1.11,
+   "hi": 1.12
+  },
+  {
+   "label": "Idea 91: the top third grew 1.87 times the bottom third, 2.31 against 1.23",
+   "expr": "2.31 / 1.23",
+   "lo": 1.87,
+   "hi": 1.88
+  }
+ ],
+ "card_cites": [
+  "epochfields2026",
+  "epochx2026",
+  "epochmath2026"
+ ],
+ "tried": "One look was run by the AI drafter on 31 December 2026, with five predictions and a sink mark written into the script before any category's early-2026 count was read. One run across 48 arXiv categories, January to March against September to November 2026: the rank correlation between the share of papers acknowledging language-model use and growth in papers is 0.90; mathematics grew 2.22 times and 83 percent of its extra papers acknowledge use. Three of five predictions were met; the drafter wrongly expected papers that acknowledge nothing to stay flat. A follow-up that was not blind found the relation inside mathematics (0.59) and inside physics (0.73). The figures are the tracker's; nothing was checked by a person.",
+ "card": {
+  "order": 37,
+  "topic": "The paper flood",
+  "ask": "Did the fields where the most papers declare AI help also grow the most in 2026?",
+  "answer": "Yes",
+  "big": "0.90",
+  "says": "is the rank correlation, across 48 arXiv fields, between the share of papers declaring AI help and growth in papers from the first quarter of 2026 to September through November. Mathematics grew 2.2 times; 83 percent of its extra papers declare help. Three of five predictions met: silent papers grew too. A count of papers is not a count of results, and fields can grow and declare for separate reasons.",
+  "met": 3,
+  "of": 5
+ },
+ "cites": {
+  "epochfields2026": {
+   "chip": "Epoch file by field ’26",
+   "who": "Epoch AI, “AI use in research”, data file ai_research_use_monthly.csv, downloaded 31 December 2026",
+   "what": "A research group's tracker of preprints that acknowledge language-model use. The file gives, for each field, arXiv category and month, the papers examined and the papers acknowledging use; a model decides, and a paper is filed under its primary category. For November 2026 it reports 4,560 of 8,490 for mathematics, 2,794 of 10,290 for physics, 372 of 666 for hep-th and 11 of 94 for hep-ex. Downloaded once (sha256 begins 5824d5107344f546) and read by the drafter's script; no person opened the file.",
+   "src": "epoch.ai/data/ai_research_use_monthly.csv",
+   "kind": "agency",
+   "read": "page"
+  },
+  "epochx2026": {
+   "chip": "AI use tracker ’26",
+   "who": "Epoch AI, AI use in research explorer and its documentation (page dated 8 December 2026)",
+   "what": "A tracker that searches the full text of arXiv preprints since January 2023 for AI keywords and has a language model decide whether the authors acknowledge using one; by its documentation a reviewer agreed with 226 of 238 decisions, and using a language model as a research method counts while only studying one does not. Its pages give the shares in charts; the figures are in a data file. It matters here because it is the same measurement at full scale.",
+   "src": "epoch.ai/data/ai-research-use and epoch.ai/data/ai-research-use-documentation",
+   "kind": "agency",
+   "read": "page"
+  },
+  "epochmath2026": {
+   "chip": "maths acknowledgements ’26",
+   "who": "Epoch AI, T. Abrishami, data insight on mathematics preprints (18 September 2026)",
+   "what": "Reports that 25 percent of mathematics preprints on arXiv acknowledged AI use in August 2026, up from 4 percent in April, and that papers with at least one author who published regularly before 2023 stayed within 1.5 percentage points of the overall rate each month. A model classifies the acknowledgements; the page reports 93 percent agreement in a human review of 200. Page fetched once by an automated reader (a stored copy); no person read it.",
+   "src": "epoch.ai/data-insights/math-preprints-disclosed-ai-use",
+   "kind": "agency",
+   "read": "page"
+  }
+ },
+ "ledger": [
+  [
+   "I91-C",
+   "Idea 91 conjecture: most of the 2026 growth in papers in arXiv's mathematics and physics categories is expected to be work that declares help from language models, and we conjecture that the flood and the rise in declarations are one event",
+   "EST",
+   "one reading of a tracker's file (I91-D1) and one follow-up that was not blind (I91-D2); proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I91-N",
+   "A category-by-category link between declared language-model use and growth in papers, with predictions written first, is, to our knowledge, not published; growth in submissions and the tracker's shares are each reported elsewhere",
+   "NOVEL",
+   "no thorough search; a preprint on arXiv growth and the tracker's pages were read for an earlier idea",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I91-E",
+   "Idea 91 scores: upside 4, novelty 2, data speed 5, solo fit 5; total 16, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I91-D1",
+   "One run, five predictions with probabilities written before any category's early count was read: 48 of 81 arXiv categories counted (at least 150 papers in January to March 2026 and 300 in September to November); Spearman rank correlation between late share acknowledging use and growth in papers 0.90 (at least 0.30: MET); top third by share: median share 47.1 percent, growth 2.31, silent 1.23; bottom third: 13.1 percent, 1.23, 1.10 (top grew at least 1.3 times the bottom: MET, 1.87; top third silent at most 1.05: NOT MET); mathematics 11,514 to 25,535 papers, 317 to 11,953 acknowledging, silent 11,197 to 13,582 or 1.21 (between 0.85 and 1.15: NOT MET); physics 22,125 to 30,795 papers, 635 to 6,818 acknowledging, silent 1.12 (MET); statistics 2,015 to 2,983; the sink mark was not reached",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-091-flood-and-declaration.py) from the downloaded file; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I91-D2",
+   "Follow-up, NOT BLIND: the rank correlation inside mathematics alone is 0.59 (19 categories) and inside physics alone 0.73 (26 categories); statistics has too few categories to say",
+   "EST",
+   "computed once by the AI drafter's follow-up script (ideas/first-looks/idea-091-followup-within-fields.py), written after the first result was seen; no pass marks; not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I91-X1",
+   "Assumptions: papers examined by the tracker equal new papers; a paper that acknowledges nothing used no tool; two windows of three months are comparable; November 2026 is complete",
+   "EST",
+   "stated by the AI drafter; untested here",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I91-N1",
+   "Sums only: 25535 / 11514 is 2.22; 25535 - 11514 is 14021; 11953 - 317 is 11636; 11636 / 14021 is 0.83; 13582 / 11197 is 1.21; 30795 / 22125 is 1.39; 6183 / 8670 is 0.71; 23977 / 21490 is 1.12; 2.31 / 1.23 is 1.87",
+   "NUM",
+   "python3 verification/verify_numbers.py recomputes each line",
+   "VERIFIED"
+  ],
+  [
+   "I91-S1",
+   "Epoch AI's file ai_research_use_monthly.csv reports, for January to March and September to November 2026 summed, 11,514 and 25,535 mathematics papers examined with 317 and 11,953 acknowledging language-model use, and 22,125 and 30,795 physics papers with 635 and 6,818, with category counts as printed in the script's output",
+   "REPORTED",
+   "file downloaded once on 31 December 2026 (sha256 begins 5824d5107344f546) and read by the drafter's script; no person opened it",
+   "REPORTED"
+  ],
+  [
+   "I91-S2",
+   "Epoch AI's tracker searches the full text of arXiv preprints for acknowledgements of language-model use, files a paper under its primary category and dates it by its first version",
+   "REPORTED",
+   "documentation page fetched by an automated reader on 30 and 31 December 2026 (a stored copy); no person read it",
+   "REPORTED"
+  ],
+  [
+   "I91-S3",
+   "Epoch AI reported that 25 percent of mathematics preprints acknowledged AI use in August 2026, up from 4 percent in April",
+   "REPORTED",
+   "page fetched once by an automated reader on 31 December 2026 (a stored copy); no person read it",
+   "REPORTED"
+  ]
+ ]
+}

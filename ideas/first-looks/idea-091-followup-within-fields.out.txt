@@ -1,0 +1,3 @@
+math     19 categories: rank correlation of share against growth 0.59
+physics  26 categories: rank correlation of share against growth 0.73
+stat      3 categories: rank correlation of share against growth too few to say

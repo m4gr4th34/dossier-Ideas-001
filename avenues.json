@@ -548,6 +548,18 @@
    ]
   },
   {
+   "name": "Idea 91 · The flood and the footnote",
+   "thesis": "Across 48 fields, the more papers declare AI help, the faster the field grew: rank correlation 0.90. In mathematics, 83 percent of the extra papers carry the footnote. Conjecture with one unchecked first look, scored 16 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "epochfields2026",
+    "epochx2026",
+    "epochmath2026"
+   ]
+  },
+  {
    "name": "Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments",
    "thesis": "The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -919,6 +931,18 @@
     "epochfields2026",
     "epochx2026",
     "epochmath2026"
+   ]
+  },
+  {
+   "name": "Idea 90 · What for? Theory's lead over the bench is four to one for research use and two to one for wording",
+   "thesis": "Research use: 23 percent of theory papers, 5 percent of bench papers. Writing: 27 against 14. The gap is widest where the AI would have to be doing research. Conjecture with one unchecked first look, scored 15 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "epochuses2026",
+    "epochfields2026",
+    "epochx2026"
    ]
   },
   {
@@ -3536,6 +3560,126 @@
     "expr": "(80 + 70 + 65 + 60 + 55 + 60 + 70 + 60) / 100",
     "lo": 5.2,
     "hi": 5.2
+   },
+   {
+    "label": "Idea 90 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20",
+    "expr": "3 + 2 + 5 + 5",
+    "lo": 15,
+    "hi": 15
+   },
+   {
+    "label": "Idea 90: research use in theory, 1,048 of 4,562, is 23.0 percent",
+    "expr": "1048 / 4562",
+    "lo": 0.2297,
+    "hi": 0.2298
+   },
+   {
+    "label": "Idea 90: research use on the bench, 130 of 2,478, is 5.2 percent",
+    "expr": "130 / 2478",
+    "lo": 0.0524,
+    "hi": 0.0525
+   },
+   {
+    "label": "Idea 90: the research lead is 4.38",
+    "expr": "(1048 / 4562) / (130 / 2478)",
+    "lo": 4.37,
+    "hi": 4.38
+   },
+   {
+    "label": "Idea 90: writing in theory, 1,250 of 4,562, is 27.4 percent",
+    "expr": "1250 / 4562",
+    "lo": 0.274,
+    "hi": 0.2741
+   },
+   {
+    "label": "Idea 90: writing on the bench, 351 of 2,478, is 14.2 percent",
+    "expr": "351 / 2478",
+    "lo": 0.1416,
+    "hi": 0.1417
+   },
+   {
+    "label": "Idea 90: the writing lead is 1.93",
+    "expr": "(1250 / 4562) / (351 / 2478)",
+    "lo": 1.93,
+    "hi": 1.94
+   },
+   {
+    "label": "Idea 90: the code lead is 1.65",
+    "expr": "(887 / 4562) / (292 / 2478)",
+    "lo": 1.65,
+    "hi": 1.66
+   },
+   {
+    "label": "Idea 90: the literature-review lead is 3.22",
+    "expr": "(332 / 4562) / (56 / 2478)",
+    "lo": 3.22,
+    "hi": 3.23
+   },
+   {
+    "label": "Idea 90: quantum physics research use in November, 443 of 1,650, is 26.8 percent",
+    "expr": "443 / 1650",
+    "lo": 0.2684,
+    "hi": 0.2685
+   },
+   {
+    "label": "Idea 91 total: upside 4 + novelty 2 + data speed 5 + solo fit 5 = 16 of 20",
+    "expr": "4 + 2 + 5 + 5",
+    "lo": 16,
+    "hi": 16
+   },
+   {
+    "label": "Idea 91: mathematics grew 2.22 times, 25,535 against 11,514",
+    "expr": "25535 / 11514",
+    "lo": 2.21,
+    "hi": 2.22
+   },
+   {
+    "label": "Idea 91: 14,021 extra mathematics papers",
+    "expr": "25535 - 11514",
+    "lo": 14021,
+    "hi": 14021
+   },
+   {
+    "label": "Idea 91: 11,636 extra acknowledging papers in mathematics",
+    "expr": "11953 - 317",
+    "lo": 11636,
+    "hi": 11636
+   },
+   {
+    "label": "Idea 91: 11,636 of 14,021 is 83 percent",
+    "expr": "(11953 - 317) / (25535 - 11514)",
+    "lo": 0.829,
+    "hi": 0.83
+   },
+   {
+    "label": "Idea 91: silent mathematics papers, 11,197 to 13,582, rose 21 percent",
+    "expr": "(25535 - 11953) / (11514 - 317)",
+    "lo": 1.21,
+    "hi": 1.22
+   },
+   {
+    "label": "Idea 91: physics grew 1.39 times, 30,795 against 22,125",
+    "expr": "30795 / 22125",
+    "lo": 1.39,
+    "hi": 1.4
+   },
+   {
+    "label": "Idea 91: 6,183 of 8,670 extra physics papers is 71 percent",
+    "expr": "(6818 - 635) / (30795 - 22125)",
+    "lo": 0.713,
+    "hi": 0.714
+   },
+   {
+    "label": "Idea 91: silent physics papers, 21,490 to 23,977, rose 12 percent",
+    "expr": "(30795 - 6818) / (22125 - 635)",
+    "lo": 1.11,
+    "hi": 1.12
+   },
+   {
+    "label": "Idea 91: the top third grew 1.87 times the bottom third, 2.31 against 1.23",
+    "expr": "2.31 / 1.23",
+    "lo": 1.87,
+    "hi": 1.88
    }
   ]
  }

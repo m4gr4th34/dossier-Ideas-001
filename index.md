@@ -8,7 +8,7 @@ An Open Dossier · **Ideas-001**
 
 ## 01 Guess first, then look
 
-35 of the 89 ideas had a first test on public data. Each card asks what its test asked: make your call, then look. Every result was computed once by an AI system, and nobody has checked it.
+37 of the 91 ideas had a first test on public data. Each card asks what its test asked: make your call, then look. Every result was computed once by an AI system, and nobody has checked it.
 
 ### Idea 55 · AI for research
 
@@ -500,17 +500,45 @@ On 31 December 2026 the AI drafter downloaded a tracker's monthly file of prepri
 
 `15 of 20 · below the bar · one unchecked first look · claims I89-C, I89-N, I89-E · chapter idea-089.html`
 
+### Idea 90 · What the AI was used for
+
+Theory fields declare more AI help than bench fields. Is the gap widest for research use, as real help would predict?
+
+**See what happened**
+
+**Yes.** **4.4 to 1** is theory's lead over the bench in papers that credit a language model with research (23.0 against 5.2 percent, November 2026). For writing help the lead is 1.9 to 1. Help and habit predict different gaps, and this is the gap help predicts. Four of seven predictions met: writing is still the commonest declared use everywhere. A model sorted the acknowledgements. `●●●●○○○ 4 of 7 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+On 31 December 2026 the AI drafter ran one count on a tracker's file that sorts each acknowledgement of language-model use by purpose [Epoch file by use ’26], using the same two lists of physics categories as the dossier's earlier look [Epoch file by field ’26] and seven predictions written first. In November 2026, pooled over categories with at least 100 papers, research use is acknowledged in 1,048 of 4,562 theory papers (23.0 percent) and 130 of 2,478 bench papers (5.2 percent), a lead of 4.38; writing in 1,250 and 351 (27.4 and 14.2 percent), a lead of 1.93; literature review 332 and 56 (lead 3.22); code and computation 887 and 292 (lead 1.65). For mathematics as a whole, 3,339 of 8,490 papers acknowledge research use and 3,510 writing. In quantum physics, papers acknowledging research use went from 5 of 976 in January to 443 of 1,650 in November. Four of seven predictions were met. The tracker's method, a model sorting acknowledgements, is described on its pages [AI use tracker ’26].
+
+`15 of 20 · below the bar · one unchecked first look · claims I90-C, I90-N, I90-E · chapter idea-090.html`
+
+### Idea 91 · The paper flood
+
+Did the fields where the most papers declare AI help also grow the most in 2026?
+
+**See what happened**
+
+**Yes.** **0.90** is the rank correlation, across 48 arXiv fields, between the share of papers declaring AI help and growth in papers from the first quarter of 2026 to September through November. Mathematics grew 2.2 times; 83 percent of its extra papers declare help. Three of five predictions met: silent papers grew too. A count of papers is not a count of results, and fields can grow and declare for separate reasons. `●●●○○ 3 of 5 predictions written first were met` *First look, run once by the AI drafter. Nobody has checked it.*
+
+**The idea behind it, with sources**
+
+On 31 December 2026 the AI drafter ran one count on a tracker's monthly file [Epoch file by field ’26], comparing January to March 2026 with September to November for every arXiv category in physics, mathematics and statistics with enough papers (48 of 81), with five predictions written first. The rank correlation between a category's late share of papers acknowledging language-model use and its growth in papers is 0.90. The top third of categories by share grew by a median factor of 2.31 and the bottom third by 1.23. Mathematics as a whole went from 11,514 papers to 25,535 (2.22 times) and from 317 acknowledging papers to 11,953, so 11,636 of the 14,021 extra papers acknowledge use; physics went from 22,125 to 30,795, with 6,183 of 8,670 extra papers acknowledging. Papers that acknowledge nothing rose too: 11,197 to 13,582 in mathematics and 21,490 to 23,977 in physics. A follow-up that was not blind found the relation inside each field as well: 0.59 across 19 mathematics categories and 0.73 across 26 in physics. Three of five predictions were met. The tracker's method is on its own pages [AI use tracker ’26]; its September report had put mathematics at 25 percent in August [maths acknowledgements ’26].
+
+`16 of 20 · cleared the bar · one unchecked first look · claims I91-C, I91-N, I91-E · chapter idea-091.html`
+
 > **OPEN-UNVERIFIED** — **Honest label:** every result in these cards was computed once by the AI system that proposed the idea, usually within the hour and usually with predictions written down before the numbers came in, and nobody has checked it. A card reports a first look, not a finding. Its headline is one number from that look; the idea’s own page gives the rest, including what failed. The scripts and their printed outputs are in the repository, in `ideas/first-looks`. That these looks were run once and are unchecked is claim `G3` in the public ledger.
 
 *Each card is one run by one machine. Rerun one, and the next version names you.*
 
-**One idea an hour, for 72 hours. Almost all of them untested.** For 72 hours from 17 December 2026 an AI system proposed one research idea an hour, from any discipline; that sprint ended at idea 73. By the author’s direction of 26 December 2026 a daily engine continues from idea 74, a few tested ideas a day. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88 and 89 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
+**One idea an hour, for 72 hours. Almost all of them untested.** For 72 hours from 17 December 2026 an AI system proposed one research idea an hour, from any discipline; that sprint ended at idea 73. By the author’s direction of 26 December 2026 a daily engine continues from idea 74, a few tested ideas a day. Each has to name a first experiment that is expected to return real data within about two weeks on what one person can afford. Every idea is a conjecture, labelled OPEN-UNVERIFIED. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90 and 91 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. The scores are the AI drafter’s judgments, and the author has not reviewed the list. A script recomputes the arithmetic on this page; it checks the sums, not the inputs. **Don't trust this paper — run it.**
 
 ## 02 The other 54: proposed, not tested
 
 These 54 ideas were written up and nothing in them has been tried. They are in the order they were proposed. Each has its own chapter page with the full argument and its sources.
 
-> **OPEN-UNVERIFIED** — **Honest label:** every idea on this page is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88 and 89 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
+> **OPEN-UNVERIFIED** — **Honest label:** every idea on this page is a proposal. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90 and 91 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. For each one, feasibility, novelty and scores are separate claims in the public ledger, named on the idea’s own line: `C` for feasibility, `N` for novelty, `E` for the scores. **The first person to confirm or refute one of them gets named credit in the next version.**
 
 ### Idea 1 — An AI physicist with real photons in the loop
 
@@ -1060,7 +1088,7 @@ The earlier dossiers in this series were desk research: surveys, error budgets a
 
 So this sprint has one rule. An idea counts only if it names a first experiment that is expected to return real data within about two weeks, on what one person can afford. The data can come from a machine rented by the second, from a public archive, or from a bench at home. It cannot come from more reading.
 
-The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88 and 89 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
+The second rule is speed. One idea is proposed each hour and published as it is made, the weak ones included. Ideas 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 61, 62, 64, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90 and 91 have had a first look, run once by the AI drafter and checked by nobody; no other idea has been tried. Most of it will not survive contact with a first experiment. The point of the list is to find the few ideas that deserve one.
 
 *An idea without a first measurement does not make the list.*
 
@@ -1084,7 +1112,7 @@ No hostile referee has read any idea. The plan is one such pass a day on the hig
 
 ## 06 Every idea, ranked, and the checks
 
-The cards below show all 89 ideas ranked by the AI drafter’s total score. Under them, the console recomputes each total from its four parts.
+The cards below show all 91 ideas ranked by the AI drafter’s total score. Under them, the console recomputes each total from its four parts.
 
 ## Avenues
 
@@ -1137,6 +1165,7 @@ The cards below show all 89 ideas ranked by the AI drafter’s total score. Unde
 | Idea 73 · Did the limit hold? Grading physics’ ‘nothing found’ claims by what was found later | Physics’ ‘nothing found’ claims can be graded: the thing was often found later. In a first look, 90 percent limits on decay rates were later exceeded about 8 percent of the time. The label roughly holds. Conjecture with one unchecked first look, scored 16 of 20. | OPEN-UNVERIFIED | — | pdgdb2026, lhcmeta2026 |
 | Idea 81 · The abstract hits the ceiling | One quantum physics abstract in seven now runs within a tenth of arXiv's length limit. Four years ago it was one in eighteen. Conjecture with one unchecked first look, scored 16 of 20. | OPEN-UNVERIFIED | — | arxivabstracts2026, rewriteexp2026 |
 | Idea 82 · The Moon and the meteor law | The Moon dims the sky by a known amount. Counts fall by 2.35 for each magnitude it takes, where the standard correction assumes about 3. Conjecture with one unchecked first look, scored 16 of 20. | OPEN-UNVERIFIED | — | zhrformula2002, imcslides2013, metfnsrates |
+| Idea 91 · The flood and the footnote | Across 48 fields, the more papers declare AI help, the faster the field grew: rank correlation 0.90. In mathematics, 83 percent of the extra papers carry the footnote. Conjecture with one unchecked first look, scored 16 of 20. | OPEN-UNVERIFIED | — | epochfields2026, epochx2026, epochmath2026 |
 | Idea 3 · A few-hundred-dollar robot arm that builds and aligns optics experiments | The expensive part of an optics lab is the patient hands. This idea tries to buy them for the price of a phone. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | choi2026, wiggers2025, richtmann2024 |
 | Idea 4 · A lab economy for a basic-income currency | A currency rule is a claim about how people will behave. People can be asked. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | camera2020, ashokkumar2026, elokda2024 |
 | Idea 7 · The unwritten half | The literature records what worked. The corridor remembers what did not. Untested conjecture, scored 15 of 20. | OPEN-UNVERIFIED | — | bisht2026, stark2026, wang2026 |
@@ -1169,6 +1198,7 @@ The cards below show all 89 ideas ranked by the AI drafter’s total score. Unde
 | Idea 84 · It shrank, and it survived | About one revised quantum paper in four changes its title; read blind, 39 of those titles shrank and 30 grew, a lean and not a law. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | arxivtitles2026 |
 | Idea 87 · What authors say they fixed | About 1 revised paper in 54 carries its author's own label of an error: 2.8 in 100 in mathematics, 2.5 in quantum physics, 0.4 in machine learning. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | arxivfix2026, pseudoformal2026, withdrawncheck2025 |
 | Idea 89 · Who turned first | High-energy theory: 372 of 666 papers say a language model helped. High-energy experiment: 11 of 94. The lists were sorted before any number was read. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | epochfields2026, epochx2026, epochmath2026 |
+| Idea 90 · What for? Theory's lead over the bench is four to one for research use and two to one for wording | Research use: 23 percent of theory papers, 5 percent of bench papers. Writing: 27 against 14. The gap is widest where the AI would have to be doing research. Conjecture with one unchecked first look, scored 15 of 20. | OPEN-UNVERIFIED | — | epochuses2026, epochfields2026, epochx2026 |
 | Idea 2 · A hunt for dark compact objects in Gaia’s star tracks | The experiment has already been run. The data arrived this month. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | gaia2026, vantilburg2018, chen2023 |
 | Idea 37 · The tide test | One fault fell into step with the tides before it broke. Check every other fault we have the data for. Untested conjecture, scored 14 of 20. | OPEN-UNVERIFIED | — | beauce2023, qtmpage, glasgow2025 |
 | Idea 75 · Was 2026 on the line? A straight line from 2023 against this year’s quantum error-correction record | A straight line drawn at the end of 2023 said 51 qubits for 2026’s largest error-correction experiment. The list says 97. Inside a factor of two, just. Conjecture with one unchecked first look, scored 14 of 20. | OPEN-UNVERIFIED | — | aqce2026, aqcepaper2025 |
@@ -1603,8 +1633,28 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Idea 89: physics, 2,794 of 10,290, is 27.2 percent
 - [PASS] Idea 89: mathematics more than doubled, 8,490 against 3,647
 - [PASS] Idea 89: the stated probabilities add to 5.2
+- [PASS] Idea 90 total: upside 3 + novelty 2 + data speed 5 + solo fit 5 = 15 of 20
+- [PASS] Idea 90: research use in theory, 1,048 of 4,562, is 23.0 percent
+- [PASS] Idea 90: research use on the bench, 130 of 2,478, is 5.2 percent
+- [PASS] Idea 90: the research lead is 4.38
+- [PASS] Idea 90: writing in theory, 1,250 of 4,562, is 27.4 percent
+- [PASS] Idea 90: writing on the bench, 351 of 2,478, is 14.2 percent
+- [PASS] Idea 90: the writing lead is 1.93
+- [PASS] Idea 90: the code lead is 1.65
+- [PASS] Idea 90: the literature-review lead is 3.22
+- [PASS] Idea 90: quantum physics research use in November, 443 of 1,650, is 26.8 percent
+- [PASS] Idea 91 total: upside 4 + novelty 2 + data speed 5 + solo fit 5 = 16 of 20
+- [PASS] Idea 91: mathematics grew 2.22 times, 25,535 against 11,514
+- [PASS] Idea 91: 14,021 extra mathematics papers
+- [PASS] Idea 91: 11,636 extra acknowledging papers in mathematics
+- [PASS] Idea 91: 11,636 of 14,021 is 83 percent
+- [PASS] Idea 91: silent mathematics papers, 11,197 to 13,582, rose 21 percent
+- [PASS] Idea 91: physics grew 1.39 times, 30,795 against 22,125
+- [PASS] Idea 91: 6,183 of 8,670 extra physics papers is 71 percent
+- [PASS] Idea 91: silent physics papers, 21,490 to 23,977, rose 12 percent
+- [PASS] Idea 91: the top third grew 1.87 times the bottom third, 2.31 against 1.23
 
-**TOTAL: 419 checks · 419 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 439 checks · 439 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 ## References
 
@@ -1749,6 +1799,8 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - **Epoch file by field ’26** — Epoch AI, “AI use in research”, data file ai_research_use_monthly.csv, downloaded 31 December 2026. A research group's tracker of preprints that acknowledge language-model use. The file gives, for each field, arXiv category and month, the papers examined and the papers acknowledging use; a model decides, and a paper is filed under its primary category. For November 2026 it reports 4,560 of 8,490 for mathematics, 2,794 of 10,290 for physics, 372 of 666 for hep-th and 11 of 94 for hep-ex. Downloaded once (sha256 begins 5824d5107344f546) and read by the drafter's script; no person opened the file. *epoch.ai/data/ai_research_use_monthly.csv*
 
 - **maths acknowledgements ’26** — Epoch AI, T. Abrishami, data insight on mathematics preprints (18 September 2026). Reports that 25 percent of mathematics preprints on arXiv acknowledged AI use in August 2026, up from 4 percent in April, and that papers with at least one author who published regularly before 2023 stayed within 1.5 percentage points of the overall rate each month. A model classifies the acknowledgements; the page reports 93 percent agreement in a human review of 200. Page fetched once by an automated reader (a stored copy); no person read it. *epoch.ai/data-insights/math-preprints-disclosed-ai-use*
+
+- **Epoch file by use ’26** — Epoch AI, “AI use in research”, data file ai_research_use_cases_monthly.csv, downloaded 31 December 2026. A research group's tracker of preprints that acknowledge language-model use, sorted by what the tool is said to have been used for: research, writing, literature review, code and computation, other, unstated. One row per field, arXiv category, use and month; a paper reporting several uses counts under each; a model does the sorting. For November 2026 it reports research use in 3,339 and writing in 3,510 of 8,490 mathematics papers. Downloaded once (sha256 begins 593e739802189922) and read by the drafter's script; no person opened the file. *epoch.ai/data/ai_research_use_cases_monthly.csv*
 
 - **Arlt ’25** — Arlt, Gu and Krenn (2025). Describes AI-Mandel, an LLM agent that forms quantum-physics ideas from the literature and turns them into experiment designs with a domain-specific design tool. Its abstract reports ideas and follow-up papers but no laboratory run, which is the gap this idea aims at. *‘Towards autonomous quantum physics research using LLM agents with access to intelligent tools’, arXiv:2511.11752, submitted 13 Nov 2025 (preprint)*
 

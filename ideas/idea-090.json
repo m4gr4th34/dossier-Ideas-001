@@ -1,0 +1,215 @@
+{
+ "n": 90,
+ "name": "What for? Theory's lead over the bench is four to one for research use and two to one for wording",
+ "field": "Science of science; AI for research",
+ "slot": "Thursday 31 December 2026, 16:15 PT (daily engine)",
+ "scores": {
+  "upside": 3,
+  "novelty": 2,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet: if theory fields declare more AI help than bench fields because that is where the tools help with the work itself, the gap should be widest for research use and narrowest for wording; if it were only a habit of declaring, the gap would be the same for every use. In a look run once by the AI drafter on a tracker's file of declared uses, the theory list leads the bench list 4.4 to 1 for research use and 1.9 to 1 for writing, in November 2026. The reading of the earlier look survives its own sink test. Four of seven predictions were met: the drafter wrongly expected theory papers to cite research use more often than writing, and bench papers to be level on code. We conjecture that language models are credited with research content mainly where the research is done on paper, and that the gap is expected to narrow as tools reach the laboratory.",
+ "summary": "On 31 December 2026 the AI drafter ran one count on a tracker's file that sorts each acknowledgement of language-model use by purpose [[epochuses2026]], using the same two lists of physics categories as the dossier's earlier look [[epochfields2026]] and seven predictions written first. In November 2026, pooled over categories with at least 100 papers, research use is acknowledged in 1,048 of 4,562 theory papers (23.0 percent) and 130 of 2,478 bench papers (5.2 percent), a lead of 4.38; writing in 1,250 and 351 (27.4 and 14.2 percent), a lead of 1.93; literature review 332 and 56 (lead 3.22); code and computation 887 and 292 (lead 1.65). For mathematics as a whole, 3,339 of 8,490 papers acknowledge research use and 3,510 writing. In quantum physics, papers acknowledging research use went from 5 of 976 in January to 443 of 1,650 in November. Four of seven predictions were met. The tracker's method, a model sorting acknowledgements, is described on its pages [[epochx2026]].",
+ "pitch": [
+  "An earlier look found that theory fields declare AI help about twice as often as bench fields. Two readings fit: the tools help more where the work is on paper, or theorists simply declare more.",
+  "The two readings predict different things. Real help should show most in research use. A habit of declaring should look the same for research, wording and code.",
+  "The tracker sorts every acknowledgement by purpose [[epochuses2026]]. Same two lists as before [[epochfields2026]], seven predictions written first.",
+  "November 2026. Research use: 23.0 percent of theory papers, 5.2 percent of bench papers. More than four to one.",
+  "Writing: 27.4 percent against 14.2. Under two to one. Code and computation: 19.4 against 11.8.",
+  "So the gap is widest exactly where the tools would have to be doing research. And in quantum physics the count of papers crediting research use went from 5 in January to 443 in November [[epochx2026]]."
+ ],
+ "pitch_punch": "Research use: 23 percent of theory papers, 5 percent of bench papers. Writing: 27 against 14. The gap is widest where the AI would have to be doing research.",
+ "why_now": [
+  "The file is one free download and the lists were already fixed by the earlier look [[epochuses2026]] [[epochfields2026]].",
+  "Seven predictions with probabilities, written before any row was read. Met: the lead for research use is larger than for writing (4.38 against 1.93). Met: the research lead is at least 2.5. Met: the writing lead is below 2.0. Not met: theory papers acknowledge research more often than writing (1,048 against 1,250). Met: bench papers acknowledge writing more often than research (351 against 130). Not met: bench level with theory on code (lead 1.65). Not met: mathematics acknowledges research more often than writing (3,339 against 3,510). The sink mark, a research lead no larger than the writing lead, was not reached.",
+  "The three misses point one way: writing help is the commonest declared use everywhere, even in mathematics. The research lead is real, but research is not yet the main thing these tools are credited with.",
+  "The ordinary explanation still stands beside it: a model sorted the acknowledgements, and an author who writes that a tool helped with the research may mean little. A paper that reports several uses is counted under each."
+ ],
+ "why_punch": "One download, lists fixed in advance, and a test the earlier idea had named as the one that could sink it.",
+ "experiment": [
+  "Done once by the AI drafter on 31 December 2026: the count by purpose for the two lists.",
+  "Next: read 30 theory and 30 bench acknowledgements sorted as research use, and say what the tool is credited with in each.",
+  "Then: the same contrast month by month, to see whether research use arrived in theory first or everywhere at once.",
+  "Last: inside one bench field, small-team papers against collaboration papers."
+ ],
+ "exp_punch": "Next: read thirty research-use acknowledgements from each list and say what the tool actually did.",
+ "breakthrough": [
+  "A test that separates help from habit: the theory lead is 4.4 to 1 for research use and 1.9 to 1 for wording.",
+  "A map of where language models are credited with research content, and where they are still mostly editors.",
+  "A measure to watch: the research-use share in bench fields, 5.2 percent in November 2026."
+ ],
+ "risks": [
+  "A model sorted each acknowledgement by purpose; the tracker reports good agreement for research and writing and weaker for unstated purposes, and no person checked these rows.",
+  "What an author calls research help ranges from a proof to a sanity check.",
+  "A paper with several uses counts under each, so the shares overlap.",
+  "The lists were sorted by category name by the AI that wrote the predictions.",
+  "Collaborations may declare research help less readily than single authors.",
+  "One run, and no person has looked."
+ ],
+ "open": "that language models are credited with research content mainly where research is done on paper, and that this gap is expected to narrow, is a conjecture from one reading of a tracker's file. It is claim <span class=\"mono\">I90-C</span> in the public ledger. That this contrast by purpose has not been published is claim <span class=\"mono\">I90-N</span>, true only to our knowledge; the tracker itself shows uses by field.",
+ "risk_punch": "The cheapest way this dies: thirty research-use acknowledgements from theory papers, read, turn out to mean proofreading.",
+ "rejected": [
+  "One candidate was tested for this slot. It does not reach the sprint’s bar and is published as a tested first look, by the author’s direction of 26 December 2026 to keep a daily engine running after the sprint.",
+  "Re-sorting the categories after seeing idea 89's shares. Not done: the lists are idea 89's, unchanged, so this look cannot tune them.",
+  "Counting only research use. Dropped: without writing and code beside it there is no way to tell help from habit."
+ ],
+ "score_note": "Upside 3: separates where AI does research from where it edits. Novelty 2: the tracker shows uses by field; the pre-sorted contrast by purpose is a small step. Data speed 5: tested within the hour. Solo fit 5: one free file. Total 15, below the bar.",
+ "cost": "Nothing but time. The file is free. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 90: research use in theory, 1,048 of 4,562, is 23.0 percent",
+   "expr": "1048 / 4562",
+   "lo": 0.2297,
+   "hi": 0.2298
+  },
+  {
+   "label": "Idea 90: research use on the bench, 130 of 2,478, is 5.2 percent",
+   "expr": "130 / 2478",
+   "lo": 0.0524,
+   "hi": 0.0525
+  },
+  {
+   "label": "Idea 90: the research lead is 4.38",
+   "expr": "(1048 / 4562) / (130 / 2478)",
+   "lo": 4.37,
+   "hi": 4.38
+  },
+  {
+   "label": "Idea 90: writing in theory, 1,250 of 4,562, is 27.4 percent",
+   "expr": "1250 / 4562",
+   "lo": 0.274,
+   "hi": 0.2741
+  },
+  {
+   "label": "Idea 90: writing on the bench, 351 of 2,478, is 14.2 percent",
+   "expr": "351 / 2478",
+   "lo": 0.1416,
+   "hi": 0.1417
+  },
+  {
+   "label": "Idea 90: the writing lead is 1.93",
+   "expr": "(1250 / 4562) / (351 / 2478)",
+   "lo": 1.93,
+   "hi": 1.94
+  },
+  {
+   "label": "Idea 90: the code lead is 1.65",
+   "expr": "(887 / 4562) / (292 / 2478)",
+   "lo": 1.65,
+   "hi": 1.66
+  },
+  {
+   "label": "Idea 90: the literature-review lead is 3.22",
+   "expr": "(332 / 4562) / (56 / 2478)",
+   "lo": 3.22,
+   "hi": 3.23
+  },
+  {
+   "label": "Idea 90: quantum physics research use in November, 443 of 1,650, is 26.8 percent",
+   "expr": "443 / 1650",
+   "lo": 0.2684,
+   "hi": 0.2685
+  }
+ ],
+ "card_cites": [
+  "epochuses2026",
+  "epochfields2026",
+  "epochx2026"
+ ],
+ "tried": "One look was run by the AI drafter on 31 December 2026, with seven predictions and a sink mark written into the script before any row of the tracker's use-case file was read, and with the two lists of categories taken unchanged from the dossier's earlier look. One run: in November 2026 research use is acknowledged in 23.0 percent of theory papers and 5.2 percent of bench papers (a lead of 4.38), writing in 27.4 and 14.2 percent (1.93). Four of seven predictions were met; the three misses all say writing is still the commonest declared use. A model sorted the acknowledgements; nothing was checked by a person.",
+ "card": {
+  "order": 36,
+  "topic": "What the AI was used for",
+  "ask": "Theory fields declare more AI help than bench fields. Is the gap widest for research use, as real help would predict?",
+  "answer": "Yes",
+  "big": "4.4 to 1",
+  "says": "is theory's lead over the bench in papers that credit a language model with research (23.0 against 5.2 percent, November 2026). For writing help the lead is 1.9 to 1. Help and habit predict different gaps, and this is the gap help predicts. Four of seven predictions met: writing is still the commonest declared use everywhere. A model sorted the acknowledgements.",
+  "met": 4,
+  "of": 7
+ },
+ "cites": {
+  "epochuses2026": {
+   "chip": "Epoch file by use ’26",
+   "who": "Epoch AI, “AI use in research”, data file ai_research_use_cases_monthly.csv, downloaded 31 December 2026",
+   "what": "A research group's tracker of preprints that acknowledge language-model use, sorted by what the tool is said to have been used for: research, writing, literature review, code and computation, other, unstated. One row per field, arXiv category, use and month; a paper reporting several uses counts under each; a model does the sorting. For November 2026 it reports research use in 3,339 and writing in 3,510 of 8,490 mathematics papers. Downloaded once (sha256 begins 593e739802189922) and read by the drafter's script; no person opened the file.",
+   "src": "epoch.ai/data/ai_research_use_cases_monthly.csv",
+   "kind": "agency",
+   "read": "page"
+  },
+  "epochfields2026": {
+   "chip": "Epoch file by field ’26",
+   "who": "Epoch AI, “AI use in research”, data file ai_research_use_monthly.csv, downloaded 31 December 2026",
+   "what": "A research group's tracker of preprints that acknowledge language-model use. The file gives, for each field, arXiv category and month, the papers examined and the papers acknowledging use; a model decides, and a paper is filed under its primary category. For November 2026 it reports 4,560 of 8,490 for mathematics, 2,794 of 10,290 for physics, 372 of 666 for hep-th and 11 of 94 for hep-ex. Downloaded once (sha256 begins 5824d5107344f546) and read by the drafter's script; no person opened the file.",
+   "src": "epoch.ai/data/ai_research_use_monthly.csv",
+   "kind": "agency",
+   "read": "page"
+  },
+  "epochx2026": {
+   "chip": "AI use tracker ’26",
+   "who": "Epoch AI, AI use in research explorer and its documentation (page dated 8 December 2026)",
+   "what": "A tracker that searches the full text of arXiv preprints since January 2023 for AI keywords and has a language model decide whether the authors acknowledge using one; by its documentation a reviewer agreed with 226 of 238 decisions, and using a language model as a research method counts while only studying one does not. Its pages give the shares in charts; the figures are in a data file. It matters here because it is the same measurement at full scale.",
+   "src": "epoch.ai/data/ai-research-use and epoch.ai/data/ai-research-use-documentation",
+   "kind": "agency",
+   "read": "page"
+  }
+ },
+ "ledger": [
+  [
+   "I90-C",
+   "Idea 90 conjecture: language models are credited with research content mainly where research is done on paper, and the gap between theory and bench fields in research use is expected to narrow as tools reach the laboratory",
+   "EST",
+   "one reading of a tracker's file (I90-D1); proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I90-N",
+   "A contrast of declared uses between theory and bench categories fixed in advance is, to our knowledge, not published; the tracker publishes uses by field and category (I90-S1)",
+   "NOVEL",
+   "no search made beyond the tracker's own pages",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I90-E",
+   "Idea 90 scores: upside 3, novelty 2, data speed 5, solo fit 5; total 15, below the sprint's bar",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I90-D1",
+   "One run, seven predictions with probabilities written before any row was read, lists unchanged from idea 89: November 2026, categories with at least 100 papers examined, pooled: research use 1,048 of 4,562 theory papers against 130 of 2,478 bench papers, lead 4.38; writing 1,250 against 351, lead 1.93; literature review 332 against 56, lead 3.22; code and computation 887 against 292, lead 1.65; research lead larger than writing lead (MET); research lead at least 2.5 (MET); writing lead below 2.0 (MET); theory: research above writing (NOT MET, 1,048 against 1,250); bench: writing above research (MET); code lead at most 1.2 (NOT MET); mathematics: research above writing (NOT MET, 3,339 against 3,510); the sink mark was not reached; quant-ph research use 5 of 976 in January and 443 of 1,650 in November",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-090-what-for-by-field.py) from the downloaded file; not re-run or checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I90-X1",
+   "Assumptions: the tracker's model sorts purposes alike across fields; a category's name says what kind of work its papers are; an acknowledgement of research use means the tool contributed to the research",
+   "EST",
+   "stated by the AI drafter; untested here",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I90-N1",
+   "Sums only: 1048 / 4562 is 0.230; 130 / 2478 is 0.052; their ratio is 4.38; 1250 / 4562 is 0.274; 351 / 2478 is 0.142; their ratio is 1.93; the code ratio is 1.65; the literature-review ratio is 3.22; 443 / 1650 is 0.268",
+   "NUM",
+   "python3 verification/verify_numbers.py recomputes each line",
+   "VERIFIED"
+  ],
+  [
+   "I90-S1",
+   "Epoch AI's file ai_research_use_cases_monthly.csv reports, by field, arXiv category, declared use and month, the papers examined and the papers acknowledging that use, with the counts printed in the script's output; for November 2026 it gives research use in 3,339 and writing in 3,510 of 8,490 mathematics papers",
+   "REPORTED",
+   "file downloaded once on 31 December 2026 (sha256 begins 593e739802189922) and read by the drafter's script; no person opened it",
+   "REPORTED"
+  ],
+  [
+   "I90-S2",
+   "Epoch AI's tracker has a model sort acknowledgements by purpose; its documentation reports precision and recall of 94 and 90 percent for research and 94 and 96 percent for writing, and a reviewer's agreement with 226 of 238 decisions",
+   "REPORTED",
+   "documentation page fetched by an automated reader on 31 December 2026 (a stored copy); no person read it",
+   "REPORTED"
+  ]
+ ]
+}

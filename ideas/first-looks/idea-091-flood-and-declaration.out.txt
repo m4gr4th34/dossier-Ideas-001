@@ -1,0 +1,17 @@
+categories counted: 48 (of 81 in the file); thirds of 16
+Spearman rank correlation, share against growth: 0.90
+top third by share:    median share 47.1 percent, median growth 2.31, median silent 1.23
+bottom third by share: median share 13.1 percent, median growth 1.23, median silent 1.10
+five highest by share: math.GT 69% x2.27 silent 0.71; math.CO 59% x2.53 silent 1.10; math.AG 57% x2.35 silent 1.02; math.DG 57% x2.95 silent 1.28; math.CA 54% x3.25 silent 1.55
+five lowest by share:  nucl-th 11% x1.50 silent 1.34; cond-mat.mes-hall 11% x1.22 silent 1.10; hep-ex 10% x1.12 silent 1.02; cond-mat.supr-con 8% x1.12 silent 1.05; physics.optics 7% x1.20 silent 1.14
+five fastest growing:  math.CA x3.25 54%; math.DG x2.95 57%; math.CV x2.83 45%; math.FA x2.68 43%; math.CO x2.53 59%
+whole field math     EARLY 11514 papers, 317 acknowledging | LATE 25535 papers, 11953 acknowledging | growth 2.22 | silent 1.21 (11197 to 13582)
+whole field physics  EARLY 22125 papers, 635 acknowledging | LATE 30795 papers, 6818 acknowledging | growth 1.39 | silent 1.12 (21490 to 23977)
+whole field stat     EARLY 2015 papers, 117 acknowledging | LATE 2983 papers, 857 acknowledging | growth 1.48 | silent 1.12 (1898 to 2126)
+G1 rank correlation at least 0.30: MET (0.90)
+G2 top third grew at least 1.3 times the bottom third: MET (1.87)
+G3 top third: median silent at most 1.05: NOT MET (1.23)
+G4 mathematics: silent between 0.85 and 1.15: NOT MET (1.21)
+G5 physics: silent between 0.85 and 1.15: MET (1.12)
+predictions met: 3 of 5
+SINK (rank correlation zero or negative): does not sink

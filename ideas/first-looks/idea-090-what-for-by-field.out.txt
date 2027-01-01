@@ -1,0 +1,21 @@
+November 2026. Papers acknowledging each use / papers examined, pooled over each list (categories with at least 100 examined).
+  research           THEORY 1048 of  4562 =  23.0 percent (8 categories) | BENCH  130 of  2478 =   5.2 percent (7 categories) | lead 4.38
+  writing            THEORY 1250 of  4562 =  27.4 percent (8 categories) | BENCH  351 of  2478 =  14.2 percent (7 categories) | lead 1.93
+  literature_review  THEORY  332 of  4562 =   7.3 percent (8 categories) | BENCH   56 of  2478 =   2.3 percent (7 categories) | lead 3.22
+  code_computation   THEORY  887 of  4562 =  19.4 percent (8 categories) | BENCH  292 of  2478 =  11.8 percent (7 categories) | lead 1.65
+  other              THEORY  277 of  4562 =   6.1 percent (8 categories) | BENCH   75 of  2478 =   3.0 percent (7 categories) | lead 2.01
+  unspecified        THEORY   32 of  4562 =   0.7 percent (8 categories) | BENCH    5 of  2478 =   0.2 percent (7 categories) | lead 3.48
+  whole field math     research 3339 of 8490 (39.3%)  writing 3510 of 8490 (41.3%)  literature_review 1163 of 8490 (13.7%)  code_computation 1091 of 8490 (12.9%)
+  whole field physics  research 1483 of 10290 (14.4%)  writing 2134 of 10290 (20.7%)  literature_review 471 of 10290 (4.6%)  code_computation 1657 of 10290 (16.1%)
+  whole field stat     research 138 of 926 (14.9%)  writing 226 of 926 (24.4%)  literature_review 40 of 926 (4.3%)  code_computation 177 of 926 (19.1%)
+  quant-ph research  by month 2026: 5/976 8/947 13/1292 23/1320 28/1358 37/1256 101/1517 174/1344 467/1807 464/1748 443/1650
+  quant-ph writing   by month 2026: 28/976 17/947 19/1292 53/1320 60/1358 53/1256 118/1517 199/1344 458/1807 516/1748 522/1650
+U1 lead for research larger than lead for writing: MET (4.38 against 1.93)
+U2 lead for research at least 2.5: MET (4.38)
+U3 lead for writing below 2.0: MET (1.93)
+U4 THEORY: research above writing: NOT MET (1048 against 1250 papers)
+U5 BENCH: writing above research: MET (351 against 130 papers)
+U6 code and computation: lead at most 1.2: NOT MET (1.65)
+U7 mathematics: research above writing: NOT MET (3339 against 3510 papers)
+predictions met: 4 of 7
+SINK (lead for research no larger than lead for writing): does not sink
