@@ -7323,6 +7323,1413 @@ void vrt(float* out, int w, int h, float x0, float y0, float st, int spp, const 
         X_ = float(k.pr((0, 0, 0))[0]); k.lab(X_ - 90, 824, 'INK: CHECK FROM OUTSIDE', k.LWH, k.w('check', 0.6, -0.3) * (1 - k.w('which2', 0.5, 0.0)), 28); k.lab(X_ - 90, 825, 'WHITE: TAKE ON TRUST', k.LWH, k.w('take', 0.6, -0.2) * (1 - k.w(k.D - 0.55, 0.35)), 28)
         return k.done()
     # <<< new_kinds_sq8nm.py
+    # >>> new_kinds_epic0101.py
+    # ---- Epic result of 1 January 2027, "Six bodies. One second. Infinity." Eight pictures of real things: six polished balls, cloth, slate, sand and glass in a lit room.
+    # Solid things, drawn by orbs0101.c and laid on the film's ground as a picture, not as grains. Only an episode whose first scene is one of these kinds gets this way of
+    # laying down a frame; the switch hands every other film on to whatever 'cfgs' was before it, so older films are drawn as before.
+    # The same six balls all through: GREEN STONE (the base), STEEL, GLASS, RED STONE (the other three), and TWO SMALL BRASS ONES, which are always the tight pair.
+    E01K = ('e1open', 'e1old', 'e1claim', 'e1how', 'e1six', 'e1catch', 'e1not', 'e1score')
+    _cfgs_before01 = cfgs
+    def _set01(s, v):
+        import types
+        if v and v[0].get('kind') in s.E01K: s.__dict__['_cfgs'] = v; s.layer = types.MethodType(type(s)._lay01, s)
+        else: type(s)._cfgs_before01.fset(s, v)
+    cfgs = property(lambda s: s.__dict__['_cfgs'], _set01)
+    def _lay01(s, fr, i, tau, t):
+        """One frame: the scene's shots over the ground; for the first half second the last scene's picture is still leaving."""
+        K = s._E01; K.BASE = np.ascontiguousarray(np.asarray(fr, 'uint8')).copy(); cfg = s.cfgs[i]; K.TH = i == 0 and cfg['R'] == 330; K.GO = True
+        if i > 0 and tau < 0.6: K.AMT = 1 - float(ease(tau / 0.6)); s.state(i - 1, s.durs[i - 1] + tau, t)
+        K.AMT = 1.0 if K.TH else float(ease(tau / (0.8 if i else 0.7))); s.state(i, tau, t); K.GO = False; fr = Image.fromarray(K.BASE, 'RGB'); K.BASE = None
+        if K.TH: K.TH = False; return fr
+        dr = ImageDraw.Draw(fr, 'RGBA'); fa = min(1.0, max(0.0, (tau - 0.4) / 0.4)) * min(1.0, max(0.0, (s.durs[i] - 0.15 - tau) / 0.35))
+        for x, y, tx, col, al in s.labxy:
+            a = fa * al
+            if a < 0.02: continue
+            f = s.mono(s.lmap.get(tx, s.lsz)); c = tuple(int(255 * min(1, float(v))) for v in col); w_ = int(dr.textlength(tx, font=f)) + 80; h_ = int(f.size * 1.3) + 60
+            im = Image.new('L', (w_, h_), 0); ImageDraw.Draw(im).text((w_ / 2, 30), tx, font=f, fill=255, anchor='ma', stroke_width=5 if f.size < 36 else 12, stroke_fill=255); sh = Image.fromarray((cv2.GaussianBlur(np.asarray(im, 'float32'), (0, 0), 9) * 0.78 * a).clip(0, 255).astype('uint8')); fr.paste((8, 12, 15), (int(x - w_ / 2), int(y - 30)), sh)
+            dr.text((x, y), tx, font=f, fill=c + (int(255 * a),), anchor='ma')
+        return fr
+
+    class _E01:
+        LIB = None; X = {}; TI = {}; MI = {}; MATS = []; CA = {}; BASE = None; TH = False; GO = False; AMT = 1.0
+        LWH = np.array([0.95, 0.97, 0.97]); LGR = np.array([0.74, 0.81, 0.84]); LGO = np.array([1.0, 0.82, 0.48]); LCO = np.array([1.0, 0.66, 0.54]); LTE = np.array([0.52, 0.93, 0.86]); GOLD = np.array([1.0, 0.56, 0.16])
+        # what each ball is when another ball mirrors it: colour, kind (0 dull, 1 metal, 2 glass), roughness
+        ORB = dict(stone=((0.050, 0.150, 0.115), 0, 0.06), steel=((0.80, 0.84, 0.88), 1, 0.03), glass=((0.93, 0.985, 0.975), 2, 0.0), red=((0.36, 0.070, 0.040), 0, 0.07), brass=((0.98, 0.70, 0.33), 1, 0.06), ivory=((0.74, 0.69, 0.60), 0, 0.1), granite=((0.22, 0.21, 0.20), 0, 0.3), glow=((1.0, 0.72, 0.36), 0, 0.2))
+        def __init__(k, s, cfg, u, tau, t):
+            k.s, k.cfg, k.tau, k.t, k.cue = s, cfg, tau, t, cfg['T']; k.D = s.durs[s.cfgs.index(cfg)] if cfg in s.cfgs else tau / max(u, 1e-6); k.th = k.TH
+            if k.th: k.tau = float(cfg['thumb'])
+            s.lab = []; s.lsz = 27; s.lmap = {}; k.K = [200.0, 1 / 6.0, 20.0, 0.16, 1.0, 1.06]; k.sa = 0.0; k.cut(1.0)
+            if k.GO and k.LIB is None: k.setup()
+        def cut(k, a):
+            """Starts a shot that is a (0 to 1) there. Returns a. Shots are laid one over another in the order they are made."""
+            k.sa = float(a); k.go = k.GO and k.sa > 0.002; k.Vs, k.Ts, k.n, k.LP, k.SP, k.MV = [], [], 0, [], [], None; k.FL = [-1e9, -1, 1, 1, 1, 1, 0.06, 0, 0, 0]; return k.sa
+        def lit(k, p, col, r=1.0, soft=0.05): k.LP.append([*p, *col, r, soft])      # a small lamp at p
+        @classmethod
+        def mat(k, name, tex=None, col=(1, 1, 1), spec=0.0, rough=0.5, metal=0, thru=0.0, emit=0.0, ghost=0, mode=0, relief=0.0): k.MI[name] = len(k.MATS); k.MATS.append([-1 if tex is None else k.TI[tex], *col, spec, rough, metal, thru, emit, ghost, mode, relief])
+        def w(k, key, dur=0.8, lag=0.0): return float(ease((k.tau - (k.cue[key] if isinstance(key, str) else key) - lag) / dur))      # starts on the word
+        def to(k, key, dur=0.8, lag=0.0): return k.w(key, dur, lag - dur)                                                         # is there on the word
+        @staticmethod
+        def sp(x): x = np.clip(x, 0, 1); return 1 + 2.4 * (x - 1) ** 3 + 1.4 * (x - 1) ** 2                                      # arrives, goes a little past, settles
+        def flow(k, K):                                          # a path through keys (time, values...) that never stops dead and never overshoots
+            K = np.asarray(K, 'float64'); K = K[np.r_[True, np.diff(K[:, 0]) > 0.01]]; T_, V = K[:, 0], K[:, 1:]; q = float(np.clip(k.tau, T_[0], T_[-1] - 1e-4)); h = np.diff(T_)[:, None]; d = np.diff(V, axis=0) / h; m = np.zeros_like(V); w1, w2 = 2 * h[1:] + h[:-1], h[1:] + 2 * h[:-1]; ok = d[1:] * d[:-1] > 0
+            m[1:-1] = np.where(ok, (w1 + w2) / (w1 / np.where(ok, d[:-1], 1) + w2 / np.where(ok, d[1:], 1)), 0); i = min(int(np.searchsorted(T_, q, side='right') - 1), len(T_) - 2); H_ = float(h[i, 0]); f = (q - T_[i]) / H_
+            return V[i] * (2 * f ** 3 - 3 * f ** 2 + 1) + m[i] * H_ * (f ** 3 - 2 * f ** 2 + f) + V[i + 1] * (3 * f ** 2 - 2 * f ** 3) + m[i + 1] * H_ * (f ** 3 - f ** 2)
+        @classmethod
+        def noise(k, h, w, cy, cx, seed, oct=4):                 # soft noise that tiles
+            rs = np.random.RandomState(seed); o = np.zeros((h, w), 'float32'); a = 1.0
+            for q in range(oct):
+                g = rs.uniform(-1, 1, (max(2, cy), max(2, cx))).astype('float32'); g = np.pad(g, 2, mode='wrap'); big = cv2.resize(g, (int(w * g.shape[1] / max(2, cx)), int(h * g.shape[0] / max(2, cy))), interpolation=cv2.INTER_CUBIC); oy, ox = int(2 * h / max(2, cy)), int(2 * w / max(2, cx)); o += a * big[oy:oy + h, ox:ox + w]; a *= 0.5; cy *= 2; cx *= 2
+            return o
+        @classmethod
+        def tex(k, name, rgb, a=None):
+            """rgb in linear light 0..1; kept as square roots, with its smaller copies."""
+            i = len(k.TI); k.TI[name] = i; im = np.dstack([np.sqrt(np.clip(rgb, 0, 1)), np.zeros(rgb.shape[:2], 'float32') if a is None else np.clip(a, 0, 1)]).astype('float32'); L = [im]
+            while min(L[-1].shape[:2]) > 4 and len(L) < 12: q = L[-1].copy(); q[..., :3] **= 2; q = cv2.resize(q, (q.shape[1] // 2, q.shape[0] // 2), interpolation=cv2.INTER_AREA); q[..., :3] **= 0.5; L.append(q)
+            L = [np.ascontiguousarray((q * 255 + 0.5).astype('uint8')) for q in L]; k.X[name] = L
+            for j, q in enumerate(L): k.LIB.settex(i, j, q.ctypes.data_as(UP), q.shape[1], q.shape[0], len(L))
+        def add(k, V, T, mat):
+            if not k.go: return
+            T = np.asarray(T, 'int32'); m = np.broadcast_to(np.asarray([k.MI[q] for q in mat] if isinstance(mat, (list, tuple, np.ndarray)) else k.MI[mat], 'int32'), (len(T),)); k.Vs.append(np.asarray(V, 'float32')); k.Ts.append(np.concatenate([T + k.n, m[:, None]], 1).astype('int32')); k.n += len(V)
+        def quads(k, P, mat, uv=((0, 0), (1, 0), (1, 1), (0, 1)), tint=(1, 1, 1), mark=0.0, N=None):
+            """P (n,4,3)."""
+            if not k.go: return
+            P = np.asarray(P, 'float32').reshape(-1, 4, 3); n = len(P)
+            if not n: return
+            if N is None: N = np.cross(P[:, 1] - P[:, 0], P[:, 3] - P[:, 0])
+            V = np.zeros((n, 4, 12), 'float32'); V[..., :3] = P; V[..., 3:6] = np.asarray(N, 'float32').reshape(-1, 1, 3); uv = np.asarray(uv, 'float32'); V[..., 6:8] = uv if uv.ndim == 3 else uv[None]; tint = np.asarray(tint, 'float32'); V[..., 8:11] = tint[:, None] if tint.ndim == 2 else tint; mark = np.asarray(mark, 'float32'); V[..., 11] = mark[:, None] if mark.ndim == 1 else mark
+            i = np.arange(n)[:, None] * 4; T = np.concatenate([i + [0, 1, 2], i + [0, 2, 3]]); m = list(mat) * 2 if isinstance(mat, (list, tuple, np.ndarray)) else mat; k.add(V.reshape(-1, 12), T, m)
+        def lathe(k, c, prof, mat, seg=28, tint=(1, 1, 1), R=None, sq=1.0):
+            """A turned thing: (radius, height) from the bottom up."""
+            if not k.go: return
+            p = np.asarray(prof, 'float32'); d = np.gradient(p, axis=0); a = np.linspace(0, 2 * np.pi, seg + 1); ca, sa = np.cos(a), np.sin(a); m = len(p); V = np.zeros((m, seg + 1, 12), 'float32'); L_ = np.stack([p[:, :1] * ca, np.repeat(p[:, 1:], seg + 1, 1), p[:, :1] * sa * sq], -1); nn = np.stack([d[:, 1:] * ca, -np.repeat(d[:, :1], seg + 1, 1), d[:, 1:] * sa], -1); R = np.eye(3) if R is None else R
+            V[..., :3] = L_ @ np.asarray(R).T + np.asarray(c); V[..., 3:6] = nn @ np.asarray(R).T; V[..., 6] = a / 6.283 * 3; V[..., 7] = np.linspace(0, 1, m)[:, None]; V[..., 8:11] = tint; i = (np.arange(m - 1)[:, None] * (seg + 1) + np.arange(seg)[None]).ravel(); k.add(V.reshape(-1, 12), np.concatenate([np.stack([i, i + 1, i + seg + 2], 1), np.stack([i, i + seg + 2, i + seg + 1], 1)]), mat)
+        def tube(k, pts, r, mat, tint=(1, 1, 1), seg=7, mark=0.0):
+            if not k.go: return
+            p = np.asarray(pts, 'float32'); m = len(p); d = np.gradient(p, axis=0); d /= np.linalg.norm(d, axis=1)[:, None] + 1e-9; up = np.array([0, 1, 0.01]) if abs(d[:, 1]).mean() < 0.8 else np.array([0.01, 0, 1]); a1 = np.cross(d, up); a1 /= np.linalg.norm(a1, axis=1)[:, None] + 1e-9; a2 = np.cross(a1, d); a = np.linspace(0, 2 * np.pi, seg + 1); nn = a1[:, None] * np.cos(a)[None, :, None] + a2[:, None] * np.sin(a)[None, :, None]; r = np.broadcast_to(np.asarray(r, 'float32'), (m,)); V = np.zeros((m, seg + 1, 12), 'float32'); V[..., :3] = p[:, None] + nn * r[:, None, None]; V[..., 3:6] = nn; V[..., 6] = np.linspace(0, 1, m)[:, None]; V[..., 7] = a / 6.283; V[..., 8:11] = tint; V[..., 11] = mark
+            i = (np.arange(m - 1)[:, None] * (seg + 1) + np.arange(seg)[None]).ravel(); k.add(V.reshape(-1, 12), np.concatenate([np.stack([i, i + 1, i + seg + 2], 1), np.stack([i, i + seg + 2, i + seg + 1], 1)]), mat)
+        def eye(k, pos, at, f=1500, c=(960, 600), focus=None):
+            k.pos = np.asarray(pos, 'float32'); d = np.asarray(at, 'float32') - k.pos; k.dist = float(np.linalg.norm(d)); d = d / k.dist; r_ = np.cross((0, 1, 0), d) if abs(d[1]) < 0.999 else np.array([1.0, 0, 0]); r_ = r_ / np.linalg.norm(r_); k.ax = np.stack([r_, np.cross(d, r_), d]).astype('float32')
+            if k.th: a_ = k.cfg.get('fit', [960, 600, 1.0]); c = (c[0] + (1480 - a_[0]), c[1] + (560 - a_[1])); f = f * a_[2]
+            k.fc, k.cc = float(f), c; k.K[1] = 1 / (k.dist if focus is None else float(((np.asarray(focus, 'float32') - k.pos) @ k.ax[2]) if np.ndim(focus) else focus))
+        def pr(k, P): q = (np.asarray(P, 'float32') - k.pos) @ k.ax.T; z = np.maximum(q[..., 2], 0.05); return np.stack([k.cc[0] + k.fc * q[..., 0] / z, k.cc[1] - k.fc * q[..., 1] / z], -1)
+        def lab(k, x, y, txt, col, a=1.0, size=None):          # x = its middle, y = its top, in pixels; never lower than the captions allow
+            y = min(y, 856 - 1.15 * (size or k.s.lsz))
+            k.s.lab.append(((x - 960) / 540, (540 - y) / 540, 0.0, txt, np.asarray(col, 'float32'), float(np.clip(a, 0, 1))))
+            if size: k.s.lmap[txt] = size
+        def say(k, P, txt, col, a=1.0, size=None, dx=0, dy=0):
+            if a <= 0.004: return
+            m = k.pr(P); k.lab(float(m[0]) + dx, float(m[1]) + dy, txt, col, a, size)
+        def mesh(k, P, mat, uv=None, tint=(1, 1, 1), mark=0.0, N=None):
+            """A surface given as a grid of places (rows, columns, 3); it finds its own slopes."""
+            if not k.go: return
+            P = np.asarray(P, 'float32'); h, w = P.shape[:2]
+            if N is None: N = np.cross(np.gradient(P, axis=1), np.gradient(P, axis=0))
+            V = np.zeros((h, w, 12), 'float32'); V[..., :3] = P; V[..., 3:6] = N
+            if uv is None: uv = np.stack(np.meshgrid(np.linspace(0, 1, w), np.linspace(0, 1, h)), -1)
+            V[..., 6:8] = uv; V[..., 8:11] = tint; V[..., 11] = mark; i = (np.arange(h - 1)[:, None] * w + np.arange(w - 1)[None]).ravel(); k.add(V.reshape(-1, 12), np.concatenate([np.stack([i, i + 1, i + w + 1], 1), np.stack([i, i + w + 1, i + w], 1)]), mat)
+        @staticmethod
+        def face(d, up=(0, 1, 0)):      # a turn that points a turned thing's axis (its y) along d
+            d = np.asarray(d, 'float64'); d = d / np.linalg.norm(d); a = np.cross(d, up) if abs(np.dot(d, up)) < 0.999 else np.array([1.0, 0, 0]); a /= np.linalg.norm(a); return np.stack([a, d, np.cross(a, d)], 1)
+        def rod(k, A, B, r, mat, seg=20, tint=(1, 1, 1), caps=True):
+            A, B = np.asarray(A, 'float64'), np.asarray(B, 'float64'); L = float(np.linalg.norm(B - A))
+            if L < 1e-4: return
+            R = k.face((B - A) / L); k.lathe(A, [(r, 0), (r, L)], mat, seg, tint, R)
+            if caps: k.lathe(A, [(0, 0), (r, 0)], mat, seg, tint, R); k.lathe(A, [(r, L), (0, L)], mat, seg, tint, R)
+        def block(k, c, h, mat, R=None, tint=(1, 1, 1), e=0.02, uvs=0.5):
+            """A box whose edges are softened, so that they catch the light."""
+            if not k.go: return
+            h = np.asarray(h, 'float64'); R = np.eye(3) if R is None else np.asarray(R); e = min(e, 0.45 * h.min()); i = h - e; c = np.asarray(c, 'float64'); P, N = [], []
+            for a in range(3):
+                b, d = [(1, 2), (2, 0), (0, 1)][a]
+                for g in (-1, 1):
+                    q = np.zeros((4, 3)); q[:, a] = g * h[a]; q[:, b] = np.array([-1, 1, 1, -1]) * i[b]; q[:, d] = np.array([-1, -1, 1, 1]) * i[d]; n = np.zeros(3); n[a] = g; P.append(q); N.append(np.repeat(n[None], 4, 0))
+                    for g2 in (-1, 1): q = np.zeros((4, 3)); q[:2, a] = g * h[a]; q[:2, b] = g2 * i[b]; q[2:, a] = g * i[a]; q[2:, b] = g2 * h[b]; q[:, d] = np.array([-1, 1, 1, -1]) * i[d]; n1, n2 = np.zeros(3), np.zeros(3); n1[a] = g; n2[b] = g2; P.append(q); N.append(np.stack([n1, n1, n2, n2]))
+            for sx in (-1, 1):
+                for sy in (-1, 1):
+                    for sz in (-1, 1): g = np.array([sx, sy, sz]); q = np.array([g * (h[0], i[1], i[2]), g * (i[0], h[1], i[2]), g * (i[0], i[1], h[2]), g * (i[0], i[1], h[2])]); P.append(q); N.append(np.repeat((g / 1.732)[None], 4, 0))
+            P, N = np.array(P), np.array(N); V = np.zeros((len(P), 4, 12), 'float32'); V[..., :3] = P @ R.T + c; V[..., 3:6] = N @ R.T; ax = np.abs(N[:, 0]).argmax(1); u = np.array([1, 0, 0])[ax]; v = np.array([2, 2, 1])[ax]; I = np.arange(len(P)); V[..., 6] = np.stack([P[I, j, u] for j in range(4)], 1) * uvs + c[0] * 0.37 + 0.3; V[..., 7] = np.stack([P[I, j, v] for j in range(4)], 1) * uvs + c[2] * 0.53; V[..., 8:11] = tint; I = I[:, None] * 4; k.add(V.reshape(-1, 12), np.concatenate([I + [0, 1, 2], I + [0, 2, 3]]), mat)
+        # -- balls, floors
+        def orb(k, c, r, name, R=None, seg=0, mark=0.0, mat=None):
+            """One of the balls. R = how it has rolled. It is also told to the other balls, which mirror it."""
+            if not k.go or r < 1e-4: return
+            c = np.asarray(c, 'float32'); col, kind, ro = k.ORB[name]; k.SP.append([*c, r, *col, kind, ro, 1.6 if name == 'glow' else 0, 0, 0]); d = float((c - k.pos) @ k.ax[2]) if hasattr(k, 'pos') else 5.0
+            if d < -r: return
+            seg = seg or int(np.clip(0.30 * k.fc * r / max(d, r) if hasattr(k, 'fc') else 96, 20, 128)) // 2 * 2; key = ('orb', seg)
+            if key not in k.CA:
+                la, lo = np.linspace(-np.pi / 2, np.pi / 2, seg // 2 + 1), np.linspace(0, 2 * np.pi, seg + 1); N = np.stack([np.cos(la)[:, None] * np.cos(lo), np.repeat(np.sin(la)[:, None], seg + 1, 1), np.cos(la)[:, None] * np.sin(lo)], -1).reshape(-1, 3).astype('float32'); uv = np.stack(np.meshgrid(lo / (2 * np.pi), 0.5 - la / np.pi), -1).reshape(-1, 2); w = seg + 1; i = (np.arange(seg // 2)[:, None] * w + np.arange(seg)[None]).ravel(); k.CA[key] = (N, uv, np.concatenate([np.stack([i, i + 1, i + w + 1], 1), np.stack([i, i + w + 1, i + w], 1)]))
+            N, uv, T = k.CA[key]; n = N if R is None else N @ np.asarray(R, 'float32').T; V = np.zeros((len(N), 12), 'float32'); V[:, :3] = n * r + c; V[:, 3:6] = n; V[:, 6:8] = uv; V[:, 8:11] = 1; V[:, 11] = mark; k.add(V, T, mat or name)
+        def dots(k, C, r, mat, tint=(1, 1, 1), seg=14, rings=6, low=-0.35, mark=0.0):
+            """Many small balls at once (their lower halves left out). C (n,3); r, tint, mark may differ for each."""
+            if not k.go or not len(C): return
+            la, lo = np.linspace(low, np.pi / 2, rings), np.linspace(0, 2 * np.pi, seg + 1); N = np.stack([np.cos(la)[:, None] * np.cos(lo), np.repeat(np.sin(la)[:, None], seg + 1, 1), np.cos(la)[:, None] * np.sin(lo)], -1).reshape(-1, 3).astype('float32'); w = seg + 1; i = (np.arange(rings - 1)[:, None] * w + np.arange(seg)[None]).ravel(); T = np.concatenate([np.stack([i, i + 1, i + w + 1], 1), np.stack([i, i + w + 1, i + w], 1)]); C = np.asarray(C, 'float32'); n = len(C); r = np.broadcast_to(np.asarray(r, 'float32'), (n,)); V = np.zeros((n, len(N), 12), 'float32'); V[..., :3] = C[:, None] + N[None] * r[:, None, None]; V[..., 3:6] = N; tint = np.asarray(tint, 'float32'); V[..., 8:11] = tint[:, None] if tint.ndim == 2 else tint; V[..., 11] = np.broadcast_to(np.asarray(mark, 'float32'), (n,))[:, None]; k.add(V.reshape(-1, 12), (T[None] + (np.arange(n) * len(N))[:, None, None]).reshape(-1, 3), mat)
+        def floor(k, mat, x=(-9, 9), z=(-6, 6), y=0.0, uv=0.16, n=16, tint=(1, 1, 1), dents=None, glows=None, seen=True, fade=0.05, off=(0.0, 0.0)):
+            """A level ground; dents = places pressed into it: (x, z, width, depth) each. The balls mirror it (without its dents)."""
+            if seen: q = k.MATS[k.MI[mat]] if k.MATS else None; k.FL = [y, q[0], uv, *(np.array(q[1:4]) * tint), fade, 0, *off] if q else k.FL
+            if not k.go: return
+            X, Z = np.meshgrid(np.linspace(*x, n + 1), np.linspace(*z, n + 1)); Y = 0 * X; gx, gz = 0 * X, 0 * X
+            for a, b, w, d in (dents or []):
+                e = np.exp(-((X - a) ** 2 + (Z - b) ** 2) / w ** 2); rr = np.hypot(X - a, Z - b); lip = 0.16 * d * np.exp(-((rr - 1.9 * w) / (0.7 * w)) ** 2); Y += lip - d * e; gx += d * e * 2 * (X - a) / w ** 2 - lip * 2 * (rr - 1.9 * w) / (0.7 * w) ** 2 * (X - a) / (rr + 1e-4); gz += d * e * 2 * (Z - b) / w ** 2 - lip * 2 * (rr - 1.9 * w) / (0.7 * w) ** 2 * (Z - b) / (rr + 1e-4)
+            mk = 0.0
+            for a, b, w, q_ in (glows or []): mk = mk + q_ * np.exp(-((X - a) ** 2 + (Z - b) ** 2) / (w * w))
+            k.mesh(np.stack([X, Y + y, Z], -1), mat, np.stack([X * uv + off[0], Z * uv + off[1]], -1), tint, mark=mk, N=np.stack([-gx, 1 + 0 * X, -gz], -1))
+        def wall(k, mat, z=5, x=(-14, 14), y=(-0.5, 10), uv=0.14, tint=(1, 1, 1)): k.quads([[(x[0], y[1], z), (x[1], y[1], z), (x[1], y[0], z), (x[0], y[0], z)]], mat, [(x[0] * uv, -y[1] * uv), (x[1] * uv, -y[1] * uv), (x[1] * uv, -y[0] * uv), (x[0] * uv, -y[0] * uv)], tint, N=[(0, 0, -1)])
+        @staticmethod
+        def turn(ax, a):                                          # a turn by a about the axis ax
+            x, y, z = np.asarray(ax, 'float64') / (np.linalg.norm(ax) + 1e-12); c, s_ = math.cos(a), math.sin(a); C = 1 - c; return np.array([[c + x * x * C, x * y * C - z * s_, x * z * C + y * s_], [y * x * C + z * s_, c + y * y * C, y * z * C - x * s_], [z * x * C - y * s_, z * y * C + x * s_, c + z * z * C]], 'float32')
+        def moving(k, fn, shutter=0.55): k.MV = (fn, shutter / 30.0)      # fn(dt) puts down what moves fast, dt seconds away from now: it is drawn several times and averaged, as a shutter does
+        def crowd(k, x): return float(np.clip(x, 0, 1))
+        def shoot(k, box=(0, 0, 1920, 1080), sun=(-7, 8, -4), at=(0, 0.3, 0), width=5.5, col=(3.0, 2.95, 2.85), soft=0.5, sky=(0.20, 0.26, 0.31), bounce=(0.07, 0.08, 0.085), aoc=None, aow=9.0, aor=0.5, ao=1.0, cone=(0.5, 0.98), pool=None, studio=(0.0, 1.0, 0.3), pulse=0.0, bg=(0.012, 0.018, 0.022), left=None, right=None, top=None, top2=None, floor=0.30, side=0.14, bottom=(800, 930), bfloor=0.16, far=(0.036, 0.078)):
+            """Draws everything put down since the last cut, and lays it over the frame."""
+            if not k.go: return
+            sun, at = np.asarray(sun, 'float32'), np.asarray(at, 'float32'); d = at - sun; D_ = float(np.linalg.norm(d)); d /= D_; r_ = np.cross((0, 1, 0), d) if abs(d[1]) < 0.99 else np.array([1.0, 0, 0]); r_ /= np.linalg.norm(r_); u_ = np.cross(d, r_); foc = D_ / width; h_ = math.cos(math.atan(1 / foc)); up = np.array([0, 1, 0], 'float32'); hr = np.array([1.0, 0, 0]); hu = np.cross(up, hr); aoc = at if aoc is None else np.asarray(aoc, 'float32'); pc = pool or (0, 0, 0, 0, 0, 1)
+            L_ = np.array([*sun, *r_, *u_, *d, foc, 1.0, *col, 1 - (1 - h_) * cone[0], 1 - (1 - h_) * cone[1], soft, *sky, *bounce, 0, 1, 0, 0, *aoc, *hr, *hu, *up, 0.0, aow, aor, ao, *k.GOLD, pulse, 0, 0, *pc, 0, 0, 0, 0, 0, 0], 'float32'); cam = np.array([*k.pos, *k.ax.ravel(), k.fc, *k.cc, 0], 'float32'); IP = ctypes.POINTER(ctypes.c_int); cf = ctypes.c_float; Lf = k.LIB; MA = k.MA; bgc = np.array(bg, 'float32')
+            lp = np.zeros((12, 8), 'float32'); lp[:len(k.LP)] = np.array(k.LP[:12], 'float32').reshape(-1, 8); Lf.lamps(fp(lp), len(k.LP[:12])); Lf.studio(fp(np.array([*studio, 0], 'float32'))); Lf.ground(fp(np.array(k.FL, 'float32'))); Lf.paving(fp(np.array(getattr(k, 'PAVE', (1, 0, 0, 0, 1, 1)), 'float32'))); hold = (list(k.Vs), list(k.Ts), k.n, list(k.SP)); X0 = [int(v) for v in ((960, 0, 1920, 1080) if k.th else box)]
+            def pass_(H_, bx, geo):
+                V, T, sp = geo; Tp = T.ctypes.data_as(IP); sp_ = np.array(sp[:32], 'float32').reshape(-1, 12); Lf.balls(fp(np.ascontiguousarray(sp_)) if len(sp_) else None, len(sp_)); Lf.depthmap(fp(V), len(V), Tp, len(T), fp(MA), fp(L_), 2048, fp(k.SM), cf(0)); Lf.depthmap(fp(V), len(V), Tp, len(T), fp(MA), fp(L_[30:]), 768, fp(k.HM), cf(-50))
+                Lf.render(fp(V), len(V), Tp, len(T), fp(MA), fp(cam), fp(L_), fp(k.SM), 2048, fp(k.HM), 768, fp(k.GOB), 64, 1920, 1080, *bx, fp(H_), fp(bgc)); Lf.blown(None, fp(V), Tp, len(T), fp(MA), fp(cam), 1920, *bx, fp(H_))
+            def gather(dt):
+                k.Vs, k.Ts, k.n, k.SP = list(hold[0]), list(hold[1]), hold[2], list(hold[3]); n0 = k.n; k.MV[0](dt); mv = np.concatenate([v[:, :3] for v in k.Vs[len(hold[0]):]]) if len(k.Vs) > len(hold[0]) else None; return (np.ascontiguousarray(np.concatenate(k.Vs)), np.ascontiguousarray(np.concatenate(k.Ts)), k.SP), mv
+            H_ = k.HDR; H_[:] = 0; x0, y0, x1, y1 = X0
+            if k.MV is None:
+                if not k.Vs: return
+                pass_(H_, X0, (np.ascontiguousarray(np.concatenate(k.Vs)), np.ascontiguousarray(np.concatenate(k.Ts)), k.SP))
+            else:
+                sh = k.MV[1]; g0, ma = gather(-sh / 2); g1, mb = gather(sh / 2); mo = 0.0
+                if ma is not None and mb is not None and len(ma) == len(mb): za = (ma - k.pos) @ k.ax[2]; ok = za > 0.2; mo = float(np.abs(k.pr(ma[ok]) - k.pr(mb[ok])).max()) if ok.any() else 0.0
+                elif ma is not None or mb is not None: mo = 40.0
+                n = int(np.clip(mo / 4, 1, 24))
+                if n == 1 or k.th: pass_(H_, X0, gather(0.0)[0])
+                else:
+                    pass_(H_, X0, g0); Q = np.concatenate([q for q in (ma, mb) if q is not None]); fy = k.FL[0] if k.FL[0] > -1e8 else 0.0; dn = Q - sun; sh_ = sun + dn * ((fy - sun[1]) / np.minimum(dn[:, 1:2], -0.05)); Q = np.concatenate([Q, sh_[Q[:, 1] > fy]]); z_ = (Q - k.pos) @ k.ax[2]; near = (z_ < 0.25).any(); q = k.pr(Q[z_ >= 0.25]); b = X0 if near or not len(q) else [int(max(x0, q[:, 0].min() - 40)), int(max(y0, q[:, 1].min() - 40)), int(min(x1, q[:, 0].max() + 40)), int(min(y1, q[:, 1].max() + 40))]
+                    if b[2] > b[0] + 4 and b[3] > b[1] + 4:
+                        b = [b[0] // 2 * 2, b[1] // 2 * 2, b[2], b[3]]; sl = (slice(b[1], b[3]), slice(b[0], b[2])); acc = H_[sl].copy()
+                        ar_ = (b[2] - b[0]) * (b[3] - b[1]); n = min(n, 24 if getattr(k, 'fine', False) else 6 if ar_ > 900000 else 9 if ar_ > 300000 else 14 if ar_ > 120000 else 24)
+                        for j in range(1, n): pass_(k.HD2, b, gather(sh * (j / (n - 1) - 0.5))[0]); acc += k.HD2[sl]
+                        H_[sl] = acc / n
+            X, Y = np.arange(1920, dtype='float32')[None], np.arange(1080, dtype='float32')[:, None]; sm = lambda a, b, v: ease((v - a) / (b - a)); m = np.ones((1080, 1920), 'float32')
+            if k.th: m *= sm(1075, 1180, X)
+            else:
+                if top:
+                    a_, b_ = top
+                    if top2: w_ = sm(top2[0], top2[1], X); a_, b_ = a_ + (top2[2] - a_) * w_, b_ + (top2[3] - b_) * w_      # the fade sits higher at the right, where there are fewer words
+                    m *= floor + (1 - floor) * sm(a_, b_, Y)
+                if left: m *= side + (1 - side) * sm(left[0], left[1], X)
+                if right: m *= 1 - (1 - side) * sm(right[0], right[1], X)
+                m *= 1 - (1 - bfloor) * sm(bottom[0], bottom[1], Y)
+            if far: m *= cv2.GaussianBlur(ease((H_[..., 3] - far[0]) / (far[1] - far[0])).astype('float32'), (0, 0), 1.2)      # what is far off sinks into the film's ground
+            m[:y0] = 0; m[y1:] = 0; m[:, :x0] = 0; m[:, x1:] = 0; M_ = np.ascontiguousarray((m * k.AMT * k.sa).astype('float32')); K_ = np.array(k.K, 'float32'); gl = cv2.resize(H_[..., :3], (480, 270), interpolation=cv2.INTER_AREA)
+            if not np.isfinite(gl).all(): print('NOTE: a pixel without a value at', k.cfg['kind'], round(k.tau, 2)); np.nan_to_num(H_, copy=False, nan=0.0, posinf=4.0, neginf=0.0); gl = cv2.resize(H_[..., :3], (480, 270), interpolation=cv2.INTER_AREA)
+            hi = np.minimum(np.maximum(gl - 0.8, 0), 6); gl = np.ascontiguousarray((0.55 * cv2.GaussianBlur(hi, (0, 0), 4) + 0.45 * cv2.GaussianBlur(hi, (0, 0), 16)).astype('float32')); base = type(k).BASE; out = base.copy()
+            for ps in (0, 1): Lf.finish(fp(H_), 1920, 1080, x0, y0, x1, y1, fp(K_), fp(M_), base.ctypes.data_as(UP), out.ctypes.data_as(UP), fp(k.TMP), fp(gl), ps)
+            type(k).BASE = out
+        def spark(k, P, r, col, a):
+            """A far small light, laid on last: it is not hidden by the distance."""
+            if not k.go or a < 0.01: return
+            m = k.pr(P); x, y = float(m[0]), float(m[1]); R_ = int(r * 9) + 2; x0, x1, y0, y1 = max(0, int(x) - R_), min(1920, int(x) + R_), max(0, int(y) - R_), min(900, int(y) + R_)
+            if x1 <= x0 or y1 <= y0: return
+            X, Y = np.meshgrid(np.arange(x0, x1) - x, np.arange(y0, y1) - y); q = X * X + Y * Y; v = (1.25 * np.exp(-q / (r * r)) + 0.22 * np.exp(-q / (9 * r * r)) + 0.10 * np.exp(-np.abs(Y) / (0.35 * r)) * np.exp(-np.abs(X) / (2.6 * r))) * a * k.sa; B_ = type(k).BASE[y0:y1, x0:x1].astype('float32') / 255; type(k).BASE[y0:y1, x0:x1] = (255 * (1 - (1 - B_) * np.exp(-v[..., None] * np.asarray(col, 'float32') * 1.8))).clip(0, 255).astype('uint8')
+        def done(k): return k.s.base()[3:] + (0.0, 0.0)
+        # -- what things are made of
+        @classmethod
+        def fbm3(k, P, f, seed, oct=5, gain=0.5):
+            """Soft noise in space, read off at the places P, so that a ball's pattern has no seam and no pinched ends."""
+            from scipy.ndimage import map_coordinates
+            G = np.random.RandomState(seed).uniform(-1, 1, (32, 32, 32)).astype('float32'); o = 0; a = 1.0
+            for j in range(oct): q = (P * f + 7.3 * j + 50.0) % 32; o = o + a * map_coordinates(G, [q[..., 0], q[..., 1], q[..., 2]], order=1, mode='grid-wrap'); a *= gain; f *= 2.03
+            return o.astype('float32')
+        @classmethod
+        def setup(k):
+            src = os.path.join(HERE, 'orbs0101.c'); so = src[:-1] + 'so'
+            if not os.path.exists(src): src = '/tmp/recap/src/orbs0101.c'; so = src[:-1] + 'so'
+            if not os.path.exists(so) or os.path.getmtime(so) < os.path.getmtime(src): subprocess.check_call(['gcc', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-shared', '-fPIC', src, '-o', so, '-lm'])
+            k.LIB = ctypes.CDLL(so); k.HDR = np.zeros((1080, 1920, 4), 'float32'); k.HD2 = np.zeros((1080, 1920, 4), 'float32'); k.TMP = np.zeros((2, 540, 960, 4), 'float32'); k.SM = np.zeros((2048, 2048), 'float32'); k.HM = np.zeros((768, 768), 'float32'); k.GOB = np.ones((64, 64), 'float32'); mix = lambda a, b, w: np.array(a, 'float32') * (1 - w[..., None]) + np.array(b, 'float32') * w[..., None]
+            h, w = 1024, 2048; la, lo = np.meshgrid(np.pi * (0.5 - (np.arange(h) + 0.5) / h), 2 * np.pi * (np.arange(w) + 0.5) / w, indexing='ij'); P = np.stack([np.cos(la) * np.cos(lo), np.sin(la), np.cos(la) * np.sin(lo)], -1).astype('float32')
+            # green marble: dark bodies, a cloud of lighter green, white veins that fork
+            a, b, c = k.fbm3(P, 1.3, 1, 6), k.fbm3(P, 1.9, 2, 5), k.fbm3(P, 5.0, 3, 5); v1 = np.exp(-np.abs(P[..., 0] * 1.1 + 0.7 * P[..., 1] + 0.95 * a) * 26) ; v2 = np.exp(-np.abs(0.9 * P[..., 2] - 0.8 * P[..., 1] + 1.05 * b + 0.25) * 34); v3 = np.exp(-np.abs(a - 0.8 * b + 0.3 * c) * 30); cl_ = np.clip(0.45 + 0.55 * b + 0.25 * c, 0, 1); ve = np.clip(1.0 * v1 * (0.55 + 0.6 * np.clip(b + 0.4, 0, 1)) + 0.8 * v2 * np.clip(a + 0.6, 0, 1) + 0.40 * v3, 0, 1); k.tex('stone', mix(mix((0.008, 0.040, 0.034), (0.050, 0.170, 0.125), cl_ ** 1.5), (0.66, 0.74, 0.66), ve ** 1.25))
+            # red jasper: bands and grit
+            a, b = k.fbm3(P, 1.6, 11, 6), k.fbm3(P, 7.0, 12, 4); bd = 0.5 + 0.5 * np.sin(7.0 * (P[..., 1] + 0.55 * a) + 1.5 * b * 0.5); ve = np.exp(-np.abs(a + 0.35 * b - 0.35) * 24); k.tex('red', mix(mix((0.20, 0.026, 0.018), (0.47, 0.105, 0.052), np.clip(bd * 0.9 + 0.25 * b, 0, 1)), (0.80, 0.55, 0.38), np.clip(ve * 0.75, 0, 1)))
+            # rough granite, with relief
+            a, b = k.fbm3(P, 9.0, 21, 4, 0.7), k.fbm3(P, 2.2, 22, 6); sp_ = k.fbm3(P, 26.0, 23, 2); k.tex('granite', mix(mix((0.085, 0.080, 0.078), (0.33, 0.31, 0.29), np.clip(0.5 + 0.55 * a, 0, 1)), (0.03, 0.03, 0.032), np.clip((sp_ - 0.35) * 4, 0, 1)) * (1 + 0.25 * b[..., None]), np.clip(0.5 + 0.22 * a + 0.22 * b, 0, 1))
+            a = k.fbm3(P, 1.2, 31, 5); k.tex('ivory', mix((0.60, 0.54, 0.45), (0.80, 0.76, 0.68), np.clip(0.5 + 0.6 * a, 0, 1)))
+            # dark felt, woven
+            n = 1024; yy, xx = np.mgrid[0:n, 0:n].astype('float32'); th = 2 * np.pi / 16; wv = np.sin(xx * th) * np.sign(np.sin(yy * th / 2)) * 0.5 + np.sin(yy * th) * np.sign(np.sin(xx * th / 2)) * 0.5; fz = k.noise(n, n, 200, 200, 41, 3); bl = k.noise(n, n, 5, 5, 42, 4); hgt = np.clip(0.5 + 0.20 * cv2.GaussianBlur(wv.astype('float32'), (0, 0), 1.2) + 0.13 * fz, 0, 1); k.tex('cloth', np.array([0.0085, 0.030, 0.037], 'float32') * ((0.55 + 0.9 * hgt) * (1 + 0.16 * bl))[..., None], hgt)
+            # slate tiles: 4 by 4 to a sheet, joints, each its own shade
+            n = 2048; yy, xx = np.mgrid[0:n, 0:n].astype('float32'); q = n / 4; fx, fy = np.minimum(xx % q, q - xx % q), np.minimum(yy % q, q - yy % q); e = np.minimum(fx, fy); jt = ease((e - 3) / 5); bev = ease((e - 3) / 12); sh = np.random.RandomState(5).uniform(0.74, 1.20, (4, 4)).astype('float32')[(yy // q).astype(int), (xx // q).astype(int)]; f1, f2 = k.noise(n, n, 26, 9, 51, 5), k.noise(n, n, 260, 260, 52, 2); k.tex('tiles', np.array([0.060, 0.082, 0.090], 'float32') * ((1 + 0.22 * f1 + 0.12 * f2) * sh * (0.18 + 0.82 * jt))[..., None], np.clip(0.35 + 0.45 * bev + 0.05 * f1 + 0.03 * f2, 0, 1)); k.tex('slate', np.array([0.060, 0.080, 0.088], 'float32') * (1 + 0.25 * f1[:1024, :1024] + 0.12 * f2[:1024, :1024])[..., None], np.clip(0.5 + 0.12 * f1[:1024, :1024] + 0.07 * f2[:1024, :1024], 0, 1))
+            def grain(w, h, seed, a, b, rings=11, seen=True):      # planed wood
+                n1 = k.noise(h, w, 3, 2, seed, 3); yy, xx = np.mgrid[0:h, 0:w].astype('float32'); v = yy / h * rings + 1.0 * n1; rg = (0.5 + 0.5 * np.sin(6.283 * v + 1.1 * k.noise(h, w, 20, 3, seed + 1, 2))) ** 1.7; po = np.clip(k.noise(h, w, 320, 8, seed + 2, 1) * 1.4 - 0.55, 0, 1); st = k.noise(h, w, 150, 4, seed + 3, 3); L_ = np.clip(0.50 + 0.34 * (rg - 0.5) + 0.18 * st + 0.14 * n1, 0, 1); return mix(a, b, L_) * (1 - 0.45 * po[..., None]), np.clip(0.6 - 0.35 * po + 0.08 * st, 0, 1)
+            k.tex('wood', *grain(1024, 1024, 61, (0.050, 0.022, 0.012), (0.190, 0.092, 0.046))); k.tex('oak', *grain(1024, 1024, 71, (0.17, 0.090, 0.040), (0.40, 0.245, 0.125), 9)); k.tex('cedar', grain(512, 256, 81, (0.46, 0.25, 0.085), (0.70, 0.43, 0.17), 4)[0])
+            br = k.noise(1024, 1024, 300, 5, 31, 3); k.tex('brush', np.repeat((0.82 + 0.12 * br)[..., None], 3, 2).astype('float32')); bl = k.noise(1024, 1024, 5, 5, 34, 5); st_ = k.noise(1024, 1024, 90, 90, 33, 3); k.tex('plaster', np.array([0.105, 0.140, 0.150], 'float32') * (1 + 0.12 * bl + 0.05 * st_)[..., None]); ro = k.noise(1024, 1024, 40, 40, 36, 5); k.tex('rough', np.array([0.20, 0.205, 0.20], 'float32') * (1 + 0.16 * ro + 0.16 * bl + 0.10 * st_)[..., None], np.clip(0.5 + 0.20 * ro + 0.05 * st_, 0, 1)); gr = k.noise(1024, 1024, 420, 420, 37, 2); k.tex('sand', np.array([0.70, 0.47, 0.215], 'float32') * np.clip(1 + 0.42 * gr + 0.10 * bl, 0.2, 2)[..., None], np.clip(0.5 + 0.3 * gr, 0, 1)); k.more_tex(mix, grain)
+            k.MATS.clear(); k.MI.clear(); m = k.mat; m('none'); m('stone', 'stone', spec=0.045, rough=0.10, mode=1); m('red', 'red', spec=0.045, rough=0.12, mode=1); m('steel', None, (0.80, 0.84, 0.88), 0.95, 0.03, 1, mode=1); m('brass', None, (0.98, 0.70, 0.33), 0.95, 0.07, 1, mode=1); m('glass', None, (0.90, 0.985, 0.97), 0.05, 0.02, mode=2); m('ivory', 'ivory', spec=0.04, rough=0.16, mode=1); m('granite', 'granite', spec=0.03, rough=0.5, relief=0.010); m('glow', None, (1.0, 0.72, 0.36), emit=2.0)
+            m('cloth', 'cloth', spec=0.012, rough=0.7, relief=0.008); m('tiles', 'tiles', spec=0.05, rough=0.26, mode=1, relief=0.006); m('slate', 'slate', spec=0.045, rough=0.30, mode=1, relief=0.006); m('wood', 'wood', (1.35, 1.25, 1.2), spec=0.04, rough=0.30, mode=1, relief=0.002); m('oak', 'oak', spec=0.035, rough=0.35, relief=0.002); m('cedar', 'cedar', spec=0.03, rough=0.4); m('plaster', 'plaster'); m('rough', 'rough', spec=0.02, rough=0.6, relief=0.010); m('sand', 'sand', relief=0.004)
+            m('bbrass', 'brush', (0.98, 0.70, 0.33), 0.9, 0.24, 1); m('bsteel', 'brush', (0.72, 0.76, 0.80), 0.9, 0.24, 1); m('dsteel', 'brush', (0.22, 0.25, 0.28), 0.8, 0.32, 1); m('black', None, (0.016, 0.020, 0.024), 0.05, 0.22); m('matte', None); m('paint', None, spec=0.05, rough=0.26); m('lamp', None, emit=1.0); m('ghost', None, emit=1.0, ghost=1); m('blown', None, (0.86, 0.97, 0.95), 0.05, 0.02, ghost=1, mode=3, relief=0.15); m('bead', None, (0.85, 0.89, 0.92), 0.95, 0.10, 1); m('mark', None, spec=0.05, rough=0.3); k.more_mat(); k.MA = np.array(k.MATS, 'float32')
+        @classmethod
+        def more_tex(k, mix, grain):
+            """Printed and inlaid faces: the stopwatch, and later ones."""
+            def art(w, h, draw, z=2): im = Image.new('L', (w * z, h * z), 0); draw(ImageDraw.Draw(im), z); return np.asarray(im.resize((w, h), Image.LANCZOS), 'float32') / 255
+            # the stopwatch: one turn is one second. Its marks thin out before the end and then there are none
+            def dial(d, z):
+                for j in range(100):
+                    q = j / 100.0; a = 2 * math.pi * q; v = int(255 * (1 - float(ease((q - 0.86) / 0.075)))); r0 = 470; r1 = 395 if j % 10 == 0 else (425 if j % 5 == 0 else 443); wd = 15 if j % 10 == 0 else 7
+                    if v > 4: d.line([((512 + r0 * math.sin(a)) * z, (512 - r0 * math.cos(a)) * z), ((512 + r1 * math.sin(a)) * z, (512 - r1 * math.cos(a)) * z)], fill=v, width=int(wd * z))
+            a = art(1024, 1024, dial); b = art(1024, 1024, lambda d, z: d.polygon([(512 * z, 128 * z), (486 * z, 62 * z), (538 * z, 62 * z)], fill=255)); yy, xx = np.mgrid[0:1024, 0:1024].astype('float32'); rr = np.hypot(xx - 512, yy - 512) / 512; sun = 1 + 0.10 * k.noise(1024, 1024, 4, 4, 91, 3); f = np.array([0.36, 0.345, 0.30], 'float32') * (sun * (1 - 0.25 * ease((rr - 0.86) / 0.1)))[..., None]; f = f * (1 - a[..., None]) + np.array([0.012, 0.016, 0.02]) * a[..., None]; f = f * (1 - b[..., None]) + np.array([0.62, 0.10, 0.05]) * b[..., None]; k.tex('dial', f.astype('float32'))
+            k.extra_tex(mix, art)
+        @classmethod
+        def more_mat(k): m = k.mat; m('dial', 'dial', spec=0.03, rough=0.3); k.extra_mat(m)
+        @classmethod
+        def extra_tex(k, mix, art):
+            fib = k.noise(1024, 1024, 60, 60, 103, 4); rs = np.random.RandomState(12)
+            def page(d, z):                                       # set text as grey bars: a page, not words to read
+                y = 90
+                while y < 940:
+                    n = rs.randint(3, 8)
+                    for j in range(n):
+                        x = 96; e = 672 if j < n - 1 else rs.randint(250, 600)
+                        while x < e: w = rs.randint(18, 70); d.rounded_rectangle([x * z, y * z, min(x + w, e) * z, (y + 8) * z], 4 * z, fill=190); x += w + 9
+                        y += 21
+                        if y > 940: break
+                    y += 20
+                    if rs.uniform() < 0.45 and y < 880: x0 = rs.randint(200, 300); [d.rounded_rectangle([(x0 + 52 * i) * z, (y + 4) * z, (x0 + 52 * i + 34) * z, (y + 16) * z], 5 * z, fill=215) for i in range(rs.randint(4, 8))]; y += 46
+            a = art(768, 1024, page)[..., None]; pap = np.array([0.50, 0.465, 0.395], 'float32') * (1 + 0.05 * fib[:, :768])[..., None]; k.tex('page', pap * (1 - 0.86 * a) + np.array([0.02, 0.022, 0.03], 'float32') * 0.86 * a)
+            # a statement cut into slate: rows of short strokes, stepped in like a program's lines
+            def rows(d, z):
+                for j in range(15):
+                    x = 110 + 56 * [0, 1, 1, 2, 2, 1, 1, 2, 3, 3, 2, 1, 0, 1, 1][j]; y = 74 + 60 * j; e = x + rs.randint(300, 620)
+                    while x < min(e, 900): w = rs.randint(28, 110); d.rounded_rectangle([x * z, y * z, min(x + w, 915) * z, (y + 17) * z], 8 * z, fill=255); x += w + 22
+            a = cv2.GaussianBlur(art(1024, 1024, rows), (0, 0), 1.3); f1 = k.noise(1024, 1024, 20, 8, 105, 5); k.tex('cut', np.array([0.075, 0.100, 0.105], 'float32') * (1 + 0.20 * f1)[..., None] * (1 - a[..., None]) + np.array([0.62, 0.50, 0.28], 'float32') * a[..., None], np.clip(0.7 + 0.05 * f1 - 0.5 * a, 0, 1))
+            # bookcloth, and a gauge's face
+            n = 512; yy, xx = np.mgrid[0:n, 0:n].astype('float32'); wv = 0.5 + 0.25 * np.sin(xx * 2 * np.pi / 8) + 0.25 * np.sin(yy * 2 * np.pi / 8); k.tex('bookcloth', np.repeat(((0.80 + 0.30 * wv) * (1 + 0.10 * k.noise(n, n, 6, 6, 106, 4)))[..., None], 3, 2).astype('float32') * 0.8, wv)
+            def gauge(d, z):
+                for j in range(41):
+                    a = math.radians(-120 + 240 * j / 40); r0 = 450; r1 = 372 if j % 10 == 0 else (400 if j % 5 == 0 else 424); d.line([((512 + r0 * math.sin(a)) * z, (512 - r0 * math.cos(a)) * z), ((512 + r1 * math.sin(a)) * z, (512 - r1 * math.cos(a)) * z)], fill=255, width=int((15 if j % 10 == 0 else 7) * z))
+            a = art(1024, 1024, gauge)[..., None]; k.tex('gauge', np.array([0.33, 0.325, 0.29], 'float32') * (1 - a) + np.array([0.012, 0.016, 0.02], 'float32') * a)
+            # a wall of cut stone: courses, joints, the marks of the chisel, pits; its height in the fourth channel
+            n = 2048; yy, xx = np.mgrid[0:n, 0:n].astype('float32'); ch = n / 4; row = (yy // ch).astype(int); off = np.array([0, 300, 90, 420])[row]; bw = n / 2; xo = (xx + off) % n; bi = (xo // bw).astype(int); ex = np.minimum(xo % bw, bw - xo % bw); ey = np.minimum(yy % ch, ch - yy % ch); wob = 5 * k.noise(n, n, 60, 60, 111, 3); ed_ = np.minimum(ex, ey) + wob; jt = ease((ed_ - 5) / 8); bev = ease((ed_ - 5) / 26); sh = np.random.RandomState(8).uniform(0.80, 1.16, (4, 2)).astype('float32')[row, bi]; fine = k.noise(n, n, 420, 420, 112, 2); mid = k.noise(n, n, 110, 110, 113, 4); lo_ = k.noise(n, n, 9, 9, 114, 4); ch_ = k.noise(n, n, 190, 26, 115, 2); pits = ease((k.noise(n, n, 150, 150, 116, 2) - 0.72) / 0.22); hg = np.clip(0.30 + 0.42 * bev + 0.055 * fine + 0.085 * mid + 0.07 * ch_ - 0.20 * pits, 0, 1); k.tex('ashlar', np.array([0.235, 0.215, 0.185], 'float32') * ((1 + 0.13 * lo_ + 0.15 * mid + 0.15 * fine + 0.09 * ch_) * sh * (0.28 + 0.72 * jt) * (1 - 0.55 * pits))[..., None], hg)
+            # a target: three turned rings of dark wood
+            n = 1024; yy, xx = np.mgrid[0:n, 0:n].astype('float32'); rr = np.hypot(xx - 512, yy - 512) / 512; w1 = np.sqrt(k.X['wood'][0][..., :3].astype('float32') / 255 * 0 + 1); base = (k.X['wood'][0][..., :3].astype('float32') / 255) ** 2; gr = np.exp(-((rr[..., None] - np.array([0.25, 0.5, 0.75])) / 0.006) ** 2).sum(-1); sh = np.where((rr * 4).astype(int) % 2 == 0, 1.25, 0.72).astype('float32'); k.tex('target', base * sh[..., None] * (1 - 0.75 * np.clip(gr, 0, 1))[..., None] * np.array([0.85, 0.95, 1.0], 'float32'), np.clip(0.6 - 0.5 * gr, 0, 1))
+        @classmethod
+        def extra_mat(k, m):
+            m('page', 'page', thru=0.25); m('leaves', None, (0.50, 0.465, 0.395), thru=0.1); m('cut', 'cut', spec=0.04, rough=0.3, relief=0.006); m('bookcloth', 'bookcloth', spec=0.02, rough=0.5, relief=0.002); m('gauge', 'gauge', spec=0.03, rough=0.3); m('target', 'target', (1.5, 1.45, 1.4), spec=0.035, rough=0.35, relief=0.004); m('inlay', None, (0.95, 0.66, 0.30), 0.9, 0.22, 1); m('pave', 'rough', (1, 1, 1), spec=0.05, rough=0.20, mode=4); m('solidglass', None, (0.80, 0.96, 0.93), 0.05, 0.02, ghost=0, mode=3, relief=0.09); m('plain', None, (0.026, 0.040, 0.046), spec=0.05, rough=0.22, mode=1); m('ashlar', 'ashlar', spec=0.02, rough=0.5, relief=0.045); m('bcopper', 'brush', (0.90, 0.46, 0.30), 0.9, 0.26, 1); m('poured', None, (1.0, 0.66, 0.27), 0.9, 0.17, 1); m('hole', None, (0.006, 0.008, 0.010))
+        # -- the six on their cloth: the first picture and the last
+        SIX = (('stone', 0.05, 0.95, 0.64), ('steel', -1.42, 0.20, 0.44), ('glass', 1.34, 0.18, 0.46), ('red', 0.42, -0.72, 0.36), ('brass', -0.66, -0.98, 0.21), ('brass', -0.20, -1.22, 0.21))
+        def watch(k, c, r, turn, hand, yaw=0.0):
+            """A stopwatch lying on its back; hand = share of its one turn."""
+            if not k.go: return
+            c = np.asarray(c, 'float64'); k.lathe(c, [(0, 0.0), (r * 0.9, 0.0), (r * 1.06, r * 0.08), (r * 1.08, r * 0.17), (r * 1.02, r * 0.25), (r * 0.965, r * 0.255), (r * 0.94, r * 0.20)], 'bbrass', 72); R = rot_y(yaw); a = np.linspace(0, 2 * np.pi, 73); q = np.array([0.0, 0.5, 1.0])[:, None]; x, z = q * np.sin(a), q * np.cos(a); k.mesh(np.stack([x * r * 0.95, 0 * x + r * 0.20, z * r * 0.95], -1) @ R.T + c, 'dial', np.stack([0.5 + 0.5 * x, 0.5 - 0.5 * z], -1), N=np.broadcast_to(np.array([0, 1, 0], 'float32'), x.shape + (3,)))
+            b = -2 * math.pi * hand; H = R @ rot_y(-b); tip = lambda u_, w_: c + H @ np.array([w_ * r, r * 0.235, u_ * r]); k.quads([[tip(-0.20, -0.030), tip(0.80, -0.008), tip(0.80, 0.008), tip(-0.20, 0.030)]], 'mark', tint=(0.008, 0.012, 0.016), N=[(0, 1, 0)]); k.lathe(c, [(r * 0.055, r * 0.21), (r * 0.055, r * 0.25), (0, r * 0.262)], 'bbrass', 24)
+            d = R @ np.array([0, 0, 1.0]); k.rod(c + d * r * 1.04 + (0, r * 0.13, 0), c + d * r * 1.20 + (0, r * 0.13, 0), r * 0.075, 'bbrass'); k.rod(c + d * r * 1.20 + (0, r * 0.13, 0), c + d * r * 1.34 + (0, r * 0.13, 0), r * 0.13, 'bbrass')
+            la = np.linspace(0, 1, 9); k.lathe(c, np.stack([r * 0.955 * np.sin(la * np.pi / 2 + 1e-3), r * 0.245 + r * 0.10 * np.cos(la * np.pi / 2)], 1)[::-1], 'blown', 64)
+        def table(k, dents, x=(-7, 7), z=(-4.5, 6.5), n=150, glows=None): k.floor('cloth', x, z, uv=0.30, n=n, dents=dents, glows=glows)
+        def disc(k, c, r, mat, seg=40, tint=(1, 1, 1), R=None): k.lathe(c, [(r, 0.0), (0.0, 0.0)][::1], mat, seg, tint, R)
+        def hexpencil(k, c, ax, L_=2.4, r=0.075, tint=(0.05, 0.30, 0.28), spin=0.0, fine=True):
+            """A six-sided pencil; c = its tip, ax = the way from tip to end."""
+            if not k.go: return
+            R = k.face(ax); c = np.asarray(c, 'float64'); a = np.linspace(0, 2 * np.pi, 7) + spin; y0 = 0.40; ring = lambda rr, y: np.stack([rr * np.cos(a), 0 * a + y, rr * np.sin(a)], 1) @ R.T + c; lo, hi = ring(r, y0 + 0.02), ring(r, L_); am = (a[1:] + a[:-1]) / 2; N = np.stack([np.cos(am), 0 * am, np.sin(am)], 1) @ R.T; k.quads(np.stack([lo[:-1], lo[1:], hi[1:], hi[:-1]], 1), 'paint', tint=tint, N=N)
+            k.lathe(c, [(r * 0.99, y0 + 0.02), (r * 0.27, 0.115)], 'cedar', 20 if fine else 8, (1, 1, 1), R); k.lathe(c, [(r * 0.28, 0.118), (0.0035, 0.0)], 'black', 16 if fine else 6, (1, 1, 1), R); k.lathe(c, [(r * 0.98, L_), (0, L_)], 'cedar', 12 if fine else 6, (1, 1, 1), R)
+        PCOL = ((0.016, 0.135, 0.125), (0.30, 0.030, 0.022), (0.42, 0.22, 0.035), (0.020, 0.035, 0.055), (0.20, 0.235, 0.225))
+        def fallen(k, n, x, z, seed, keep=0.55, L_=2.4):
+            """Places for n pencils lying about, none across another."""
+            key = ('fallen', n, x, z, seed)
+            if key not in k.CA:
+                rs = np.random.RandomState(seed); S = []; tries = 0
+                def dist(a, b):
+                    u, v, w = a[1] - a[0], b[1] - b[0], a[0] - b[0]; d = 9.0; t_ = np.linspace(0, 1, 15)[:, None]; return float(np.linalg.norm((a[0] + u * t_)[:, None] - (b[0] + v * t_)[None], axis=-1).min())
+                while len(S) < n and tries < n * 60:
+                    tries += 1; p = np.array([rs.uniform(*x), rs.uniform(*z)]); a = rs.uniform(0, 2 * np.pi) if rs.uniform() < 0.35 else rs.normal(0.6, 0.45) + np.pi * (rs.uniform() < 0.5); d = np.array([math.cos(a), math.sin(a)]); q = np.array([p, p + d * L_])
+                    w = np.array([0.0, 0.0]); t_ = np.clip(np.dot(w - p, d), 0, L_)
+                    if np.linalg.norm(p + d * t_ - w) < keep: continue
+                    if all(dist(q, o[0]) > 0.19 for o in S if np.linalg.norm(o[0].mean(0) - q.mean(0)) < L_ + 0.2): S.append((q, a, rs.randint(5), rs.uniform(0, 1)))
+                k.CA[key] = S
+            return k.CA[key]
+        def strewn(k, S, fine=True): [k.hexpencil((q[0][0], 0.068, q[0][1]), (math.cos(a), 0.0, math.sin(a)), tint=k.PCOL[j], spin=math.pi / 6, fine=fine) for q, a, j, sp in S]
+        LEFTW = dict(box=(800, 0, 1920, 1080), left=(850, 1110), side=0.0)       # words at the left, picture at the right
+        RIGHTW = dict(box=(0, 0, 1130, 1080), right=(800, 1040), side=0.0)      # the other way round
+        def board(k, c, r, R, op=0.0, glow=0.0):
+            """A turned wooden target, upright: every point of it is one start. Across it runs the inlay that stands for the starts which end: a hair of brass (op = 0), or a patch with a real width."""
+            k.lathe(c, [(0, 0.0), (r, 0.0)][::-1], 'black', 64, R=R)
+            if k.go:
+                q = np.array([0, 0.25, 0.5, 0.75, 1.0])[:, None]; a = np.linspace(0, 2 * np.pi, 97); x, z = q * r * np.cos(a), q * r * np.sin(a); k.mesh(np.stack([x, 0 * x + 0.12, z], -1) @ R.T + c, 'target', np.stack([0.5 + 0.5 * x / r, 0.5 - 0.5 * z / r], -1), N=np.broadcast_to(R[:, 1].astype('float32'), x.shape + (3,)))
+            k.lathe(c, [(r, 0.0), (r * 1.05, 0.02), (r * 1.06, 0.14), (r * 1.03, 0.17), (r, 0.16), (r * 0.995, 0.115)], 'bsteel', 96, R=R)
+            if k.go:
+                t_ = np.linspace(0, 1, 70); px = -0.99 + 1.98 * t_; py = 0.20 + 0.30 * np.sin(2.6 * px + 0.5) + 0.10 * np.sin(6.3 * px + 1); lim = np.sqrt(np.maximum(0, 0.985 - px ** 2)); py = np.clip(py, -lim, lim); W_ = np.exp(-((px - 0.16) / 0.30) ** 2) * (0.235 + 0.045 * np.sin(13 * px)) + 0.07 * np.exp(-((px + 0.44) / 0.13) ** 2); up = 0.0080 + op * W_; dn = 0.0080 + op * W_ * (0.85 + 0.25 * np.sin(9 * px + 2)); tn = np.gradient(np.stack([px, py], 1), axis=0); tn /= np.linalg.norm(tn, axis=1)[:, None]; prof = ((1.0, 0.0, 0.85), (0.985, 0.55, 0.80), (0.93, 0.90, 0.38), (0.80, 1.0, 0.10), (0.4, 1.0, 0.03), (0.0, 1.0, 0.0), (-0.4, 1.0, -0.03), (-0.80, 1.0, -0.10), (-0.93, 0.90, -0.38), (-0.985, 0.55, -0.80), (-1.0, 0.0, -0.85)); P, N_ = [], []
+                for f_, h_, sl in prof: wd = up if f_ >= 0 else dn; hh = np.minimum(0.030, 0.9 * wd); ham = 0.07 * np.sin(23 * px + 9 * f_) + 0.05 * np.sin(41 * px - 13 * f_ + 2); P.append(np.stack([px * r, 0.1215 + hh * h_, (py + f_ * wd) * r], -1)); N_.append(np.stack([-tn[:, 1] * sl + ham * op, 0 * px + math.sqrt(1 - sl * sl), tn[:, 0] * sl + ham * 0.7 * op], -1))
+                k.mesh(np.array(P) @ R.T + c, 'poured', N=np.array(N_) @ R.T, mark=0.05 + 0.95 * glow)
+        def onboard(k, c, r, R, x, y, h=0.12): return np.asarray(c) + R @ np.array([x * r, h, y * r])
+        def dart(k, tip, d, tint, roll=0.0, sc=1.0):
+            """A dart whose point is at tip; d = the way from its point back to its feathers."""
+            if not k.go: return
+            R = k.face(d); b = sc; k.lathe(tip, [(0.0, 0.0), (0.012 * b, 0.05 * b), (0.014 * b, 0.20 * b), (0.034 * b, 0.235 * b)], 'steel', 14, R=R); a = [(0.034, 0.235), (0.042, 0.26)] + [(0.046 - 0.006 * (j % 2), 0.28 + 0.022 * j) for j in range(12)] + [(0.040, 0.56), (0.020, 0.59)]; k.lathe(tip, np.array(a) * b, 'dsteel', 18, (1.7, 1.7, 1.7), R=R); k.lathe(tip, np.array([(0.018, 0.59), (0.016, 0.86), (0.012, 1.10), (0, 1.11)]) * b, 'paint', 12, (0.03, 0.035, 0.04), R=R)
+            for j in range(4): q = roll + j * math.pi / 2; u_ = R @ np.array([math.cos(q), 0, math.sin(q)]); ax = R[:, 1]; n_ = np.cross(ax, u_); pts = np.array([ax * 0.80 + u_ * 0.012, ax * 0.90 + u_ * 0.135, ax * 1.08 + u_ * 0.145, ax * 1.13 + u_ * 0.012]) * b + tip; k.quads([pts], 'paint', tint=tint, N=[n_])
+        def throw(k, c, r, R, hits, dt=0.0):
+            """hits: (moment of landing, x, y on the board, colour)."""
+            for j, (th, x, y, col) in enumerate(hits):
+                q = k.tau + dt - th
+                if q < -0.42: continue
+                tp = k.onboard(c, r, R, x, y); back = R[:, 1] * 1.0 + np.array([0.18 - 0.05 * j, 0.20 + 0.03 * (j % 3), 0]); back /= np.linalg.norm(back)
+                if q < 0: v = -q; tp = tp + back * 13.0 * v + np.array([0.6 * v, 2.2 * v * (0.42 - v), 0]); k.dart(tp, back, col, 0.4 + 14 * v)
+                else: w = 0.10 * math.exp(-q * 7) * math.sin(q * 62); bk = back + R[:, 2] * w; k.dart(tp - back * 0.045, bk / np.linalg.norm(bk), col, 0.4)
+        def path(k, keys, t): q = k.tau; k.tau = t; v = k.flow(keys); k.tau = q; return v
+        def faced(k, x, y, d, c):      # a place that stands at pixel (x, y), d in front of the eye, and a turn that faces it
+            return k.pos + k.ax[2] * d + k.ax[0] * ((x - c[0]) * d / k.fc) - k.ax[1] * ((y - c[1]) * d / k.fc), np.stack([k.ax[0], -k.ax[2], k.ax[1]], 1)
+        def sumdial(k, c, r, R, t_, q, now):
+            """A round of slate whose whole turn is a finite time. Every trip lays down its own piece; each is the same share q of the one before, so they close in on the mark and never pass it."""
+            P = lambda prof, mat, tint=(1, 1, 1): k.lathe(c, np.array(prof) * r, mat, 72, tint, R)
+            P([(1.0, -0.10), (1.09, -0.08), (1.11, 0.02), (1.07, 0.08), (1.0, 0.07), (0.985, 0.0)], 'bbrass'); P([(0.99, 0.0), (0.0, 0.0)][::-1], 'matte', (0.030, 0.042, 0.048)); xy = lambda a, rr, h: np.stack([rr * np.sin(a), 0 * a + h, rr * np.cos(a)], -1) * r @ R.T + c
+            if k.go:
+                for j in range(40):
+                    a0, a1 = 1 - q ** j, 1 - q ** (j + 1)
+                    if now <= a0: break
+                    a = np.linspace(a0, min(a1, now), max(3, int(70 * (min(a1, now) - a0)) + 2)) * 2 * math.pi; f = float(ease((now - a0) / max(1e-4, a1 - a0) * 3)); G = np.stack([xy(a, 0.34, 0.030), xy(a, 0.90, 0.030)]); k.mesh(G, 'mark', tint=((0.50, 0.27, 0.075), (0.46, 0.44, 0.37))[j % 2], N=np.broadcast_to(R[:, 1].astype('float32'), G.shape))
+                an = np.array([now * 2 * math.pi]); u_ = xy(an, 0.96, 0.06)[0]; w_ = np.cross(R[:, 1], u_ - c); w_ /= np.linalg.norm(w_); ce = c + R[:, 1] * 0.06 * r; k.quads([[ce - w_ * 0.030 * r, u_ - w_ * 0.012 * r, u_ + w_ * 0.012 * r, ce + w_ * 0.030 * r]], 'matte', tint=(0.85, 0.87, 0.85), N=[R[:, 1]]); k.lathe(c, np.array([(0.10, 0.03), (0.10, 0.085), (0, 0.10)]) * r, 'bbrass', 24, R=R)
+                m = np.array([0.0]); tp = [c + R @ np.array(v) * r for v in ((0, 0.085, 0.90), (-0.075, 0.085, 1.13), (0.075, 0.085, 1.13))]; k.quads([[tp[0], tp[1], tp[2], tp[2]]], 'mark', tint=(0.80, 0.13, 0.06), N=[R[:, 1]], mark=0.0)
+        def holed(k, z, r, hw=3.6, y0=0.0, y1=4.6, cy=1.7, th=0.36, glow=0.0):
+            """A slab of rough stone across the way, with a round opening rimmed in brass."""
+            if not k.go: return
+            a = np.linspace(0, 2 * np.pi, 97); ca, sa = np.cos(a), np.sin(a); f = np.minimum(hw / np.maximum(np.abs(ca), 1e-6), np.where(sa > 0, (y1 - cy) / np.maximum(sa, 1e-6), (cy - y0) / np.maximum(-sa, 1e-6))); rr = np.stack([0 * a + r, r + (f - r) * 0.25, f]); G = np.stack([rr * ca, rr * sa + cy, 0 * rr + z], -1); k.mesh(G, 'ashlar', np.stack([G[..., 0] * 0.42 + z * 0.37, -G[..., 1] * 0.42 + z * 0.11], -1), N=np.broadcast_to(np.array([0, 0, -1.0], 'float32'), G.shape))
+            G = np.stack([np.stack([r * ca, r * sa + cy, 0 * a + z], -1), np.stack([r * ca, r * sa + cy, 0 * a + z + th], -1)]); k.mesh(G, 'rough', np.stack([np.repeat((a * r * 0.3)[None], 2, 0), np.repeat(np.array([[0.0], [th * 0.3]]), 97, 1)], -1), N=np.stack([np.stack([-ca, -sa, 0 * a], -1)] * 2)); R = np.array([[1.0, 0, 0], [0, 0, 1.0], [0, -1.0, 0]]).T; q = np.linspace(0, 2 * np.pi, 13); k.lathe((0, cy, z), np.stack([r + 0.030 * max(0.45, r) * np.cos(q), 0.030 * max(0.45, r) * np.sin(q)], 1), 'inlay', 96, R=R)
+        @staticmethod
+        def bulb(y): a = np.abs(y); return 0.030 + 0.50 * ease((a - 0.015) / 0.46) * np.sqrt(np.clip(1 - np.clip((a - 0.62) / 0.36, 0, 1) ** 2.4, 0, 1))
+        def hourglass(k, c, H_, top, turn=0.0, flow=1.0, tau=0.0):
+            """top = share of the sand still in the upper bulb; turn = how far it has been turned over (0 to 1)."""
+            if not k.go: return
+            if turn > 0.5: R = rot_z(math.pi * (turn - 1)); top = 1 - top
+            else: R = rot_z(math.pi * turn)
+            Y = np.linspace(0, 0.97, 200); A = np.cumsum(k.bulb(Y) ** 2); A = A / A[-1] * 1.28; yt = float(np.interp(top, A, Y)); yb = -float(np.interp(1 - (1 - top), A[-1] - A[::-1], 0.97 - Y[::-1] * 0)) if False else None; V_ = np.cumsum(k.bulb(np.linspace(-0.97, 0, 200)) ** 2); V_ = V_ / V_[-1] * 1.28; yb = float(np.interp(1 - top, V_, np.linspace(-0.97, 0, 200))); P = lambda prof, mat, tint=(1, 1, 1), seg=48: k.lathe(c, np.asarray(prof) * H_, mat, seg, tint, R)
+            if top > 0.004: y = np.linspace(-0.02, yt, 24); r = k.bulb(y) * 0.965; dip = min(0.16, 0.45 * yt) * (1 if flow > 0 else 0.5); P(np.stack([r, y], 1), 'sand'); q = np.linspace(1, 0, 9); P(np.stack([q * r[-1], yt - dip * (1 - q) ** 1.2], 1), 'sand')
+            y = np.linspace(-0.97, yb, 24); r = k.bulb(y) * 0.965; P(np.r_[[(0, -0.97)], np.stack([r, y], 1)], 'sand'); q = np.linspace(1, 0, 12); hp = 0.17 * min(1, 2.5 * (1 - top)) ; P(np.stack([q * r[-1], yb + hp * (1 - q ** 1.5) - 0.03 * q], 1), 'sand')
+            if flow > 0.01 and turn in (0.0, 1.0): ye = yb + hp; n = 14; y = np.linspace(ye, 0.0, n); P(np.stack([0.013 * flow ** 0.5 * (1 + 0.25 * np.sin(y * 40 + tau * 50)) + 0 * y, y], 1), 'sand', seg=10)
+            if flow > 0.01 and turn in (0.0, 1.0):      # single grains: falling beside the stream, and tumbling down the heap
+                ye = yb + hp; rs = np.random.RandomState(5); nq = 34; ph = (tau * (0.9 + 0.5 * rs.uniform(0, 1, nq)) + rs.uniform(0, 1, nq)) % 1.0; an = rs.uniform(0, 6.28, nq); up_ = np.arange(nq) < 16; yf = -(-ye) * 0 + 0.0 + (ye - 0.0) * ph ** 2; rf = 0.004 + 0.030 * ph * rs.uniform(0.3, 1, nq); rr_ = k.bulb(np.array([yb]))[0] * 0.95; yh = yb + hp * (1 - np.clip(ph, 0, 1) ** 1.5) - 0.03 * ph + 0.012; C = np.stack([np.where(up_, rf, rr_ * ph) * np.cos(an), np.where(up_, yf, yh), np.where(up_, rf, rr_ * ph) * np.sin(an)], 1) * H_ @ R.T + c; keep = np.where(up_, rs.uniform(0, 1, nq) < 0.45 + 0.5 * flow, True); k.dots(C[keep], 0.0125 * H_, 'matte', (0.62, 0.40, 0.17), 8, 6, low=-1.5)
+            y = np.linspace(-0.99, 0.99, 80); P(np.stack([k.bulb(y) + 0.016, y], 1), 'blown', seg=72)
+            for g in (-1, 1): P([(0, g * 0.985), (0.66, g * 0.985), (0.70, g * 1.00), (0.70, g * 1.06), (0.64, g * 1.10), (0, g * 1.10)][::g], 'wood', (1.2, 1.1, 1.05), 72)
+            for j in range(3): a = math.pi * (0.5 + 2 * j / 3.0) + 0.12; u_ = np.array([math.cos(a) * 0.61, 0, math.sin(a) * 0.61]); k.rod(c + R @ (u_ + (0, -1, 0)) * H_, c + R @ (u_ + (0, 1, 0)) * H_, 0.028 * H_, 'bbrass'); [k.orb(c + R @ (u_ + (0, g, 0)) * H_, 0.045 * H_, 'brass', seg=16, mat='bbrass') for g in (-0.94, 0.94)]
+        def volume(k, c, th, tau, plate=True, glint=0.0, flips=(), W_=2.0, Z_=1.38):
+            """A thick bound book lying down, its back at x = 0. th = how far its cover has been opened (0 to pi); flips = angles of pages on their way over."""
+            if not k.go: return
+            c = np.asarray(c, 'float64'); gr = (0.008, 0.040, 0.040); done = float(np.clip(th / math.pi, 0, 1)); hR, hL = 0.52, 0.0; k.block(c + (W_ / 2 + 0.05, 0.03, 0), (W_ / 2 + 0.05, 0.03, Z_ + 0.07), 'bookcloth', tint=gr, e=0.02); n = len(flips); over = sum(1 for a in flips if a > math.pi * 0.98); sh = 0.52 * (1 - 0.55 * over / max(1, n)); k.block(c + (W_ / 2, 0.06 + sh / 2, 0), (W_ / 2 - 0.02, sh / 2, Z_), 'leaves', e=0.01)
+            for j in range(9): y = 0.06 + sh * (j + 0.5) / 9; k.quads([[c + (0.05, y + 0.003, -Z_ - 0.002), c + (W_ - 0.03, y + 0.003, -Z_ - 0.002), c + (W_ - 0.03, y - 0.003, -Z_ - 0.002), c + (0.05, y - 0.003, -Z_ - 0.002)]], 'leaves', tint=(0.55, 0.52, 0.48), N=[(0, 0, -1)])
+            R = rot_z(th); hc = 0.60 * (1 - done) + 0.03 * done; piv = c + (0.0, hc + 0.02, 0); k.block(piv + R @ np.array([W_ / 2 + 0.05, 0.03, 0]), (W_ / 2 + 0.05, 0.03, Z_ + 0.07), 'bookcloth', R=R, tint=gr, e=0.02)
+            if plate and th < 1.5: pc = piv + R @ np.array([W_ / 2 + 0.05, 0.072, 0.25]); k.block(pc, (0.56, 0.014, 0.25), 'inlay', R=R, e=0.012); [k.lathe(pc + R @ np.array([x, 0.012, z]), [(0.030, 0), (0.026, 0.014), (0, 0.018)], 'bsteel', 14, R=R) for x in (-0.50, 0.50) for z in (-0.19, 0.19)]
+            if th > 2.6: sl = 0.52 * 0.55 * over / max(1, n) + 0.01; k.block(c + (-W_ / 2, 0.06 + sl / 2, 0), (W_ / 2 - 0.02, sl / 2, Z_), 'leaves', e=0.005); self_y = 0.062 + sl; x = np.array([[-W_ + 0.03, -0.02]] * 2); z = np.array([[Z_ - 0.02] * 2, [-Z_ + 0.02] * 2]); k.mesh(np.stack([x, 0 * x + self_y, z], -1) + c, 'page', np.array([[[0, 0], [1, 0]], [[0, 1], [1, 1]]]), N=np.broadcast_to(np.array([0, 1, 0], 'float32'), (2, 2, 3)))
+            if th > 0.3: x = np.array([[0.02, W_ - 0.03]] * 2); z = np.array([[Z_ - 0.02] * 2, [-Z_ + 0.02] * 2]); k.mesh(np.stack([x, 0 * x + 0.062 + sh, z], -1) + c, 'page', np.array([[[0, 0], [1, 0]], [[0, 1], [1, 1]]]), N=np.broadcast_to(np.array([0, 1, 0], 'float32'), (2, 2, 3)))
+            for a in flips:
+                if 0.02 < a < math.pi * 0.98:
+                    s_ = np.linspace(0, 1, 15); an = a + (1.15 + 0.35 * math.sin(a * 2 + 5.0 * flips.index(a))) * math.sin(a) * (0.5 - s_) * (1 if a < math.pi * 0.6 else 0.6) * -1.0; an = np.clip(an, 0.0, math.pi); dx = np.cumsum(np.cos(an)) * (W_ - 0.03) / 15; dy = np.cumsum(np.sin(an)) * (W_ - 0.03) / 15; y0 = 0.065 + sh * (1 - a / math.pi) + 0.2 * a / math.pi; G = np.stack([np.stack([dx, dy + y0, 0 * dx + z], -1) for z in (Z_ - 0.02, 0.0, -Z_ + 0.02)]) + c; k.mesh(G, 'page', np.stack(np.meshgrid(s_, np.array([0, 0.5, 1.0])), -1))
+        def half(k, c, r, side, h=0.16):
+            """Half of a round slate with a statement cut into it."""
+            if not k.go: return
+            a = np.linspace(-np.pi / 2, np.pi / 2, 41) + (0 if side > 0 else np.pi); q = np.array([0.0, 0.35, 0.7, 0.985])[:, None]; x, z = q * np.cos(a) * r, q * np.sin(a) * r; k.mesh(np.stack([x, 0 * x + h, z], -1) + c, 'cut', np.stack([0.5 + 0.5 * x / r, 0.5 - 0.5 * z / r], -1), N=np.broadcast_to(np.array([0, 1, 0], 'float32'), x.shape + (3,)))
+            ca, sa = np.cos(a), np.sin(a); nn = np.stack([ca, 0 * ca, sa], -1); k.mesh(np.stack([np.stack([ca * r * 0.985, 0 * a + h, sa * r * 0.985], -1), np.stack([ca * r, 0 * a + h - 0.02, sa * r], -1), np.stack([ca * r, 0 * a, sa * r], -1)]) + c, 'slate', N=np.stack([nn + [0, 1, 0], nn, nn])); k.quads([[c + (0, h, -r), c + (0, h, r), c + (0, 0, r), c + (0, 0, -r)]], 'slate', tint=(0.8, 0.8, 0.8), N=[(-side, 0, 0)])
+        def unlit(k, c, s_=1.0):
+            """A lamp that is off."""
+            k.lathe(c, np.array([(0.30, 0), (0.31, 0.03), (0.295, 0.06), (0.25, 0.085), (0.18, 0.10), (0.12, 0.125), (0.08, 0.17), (0.062, 0.25), (0.06, 0.42), (0.13, 0.46), (0.14, 0.60), (0.10, 0.62), (0, 0.62)]) * s_, 'bbrass', 36); a = np.linspace(0.35, np.pi, 22); k.lathe(c + np.array([0, 0.87 * s_, 0]), np.stack([0.30 * np.sin(a), -0.30 * np.cos(a)], 1) * s_, 'blown', 40); k.tube(c + np.array([(-0.05, 0.62, 0), (-0.06, 0.82, 0), (-0.03, 0.90, 0), (0.0, 0.84, 0), (0.03, 0.90, 0), (0.06, 0.82, 0), (0.05, 0.62, 0)]) * s_, 0.010 * s_, 'dsteel', seg=6)
+        def caliper(k, c, gap, y=0.95):
+            """A steel gauge on its stand: a fixed jaw, and one that slides along a marked bar."""
+            X0 = -0.9; k.block(c + np.array([0.55, 1.62, 0.16]), (1.95, 0.13, 0.055), 'bsteel', e=0.02, uvs=0.6)
+            n = 60; x = np.linspace(-0.75, 2.35, n); h = np.where(np.arange(n) % 10 == 0, 0.13, np.where(np.arange(n) % 5 == 0, 0.095, 0.065)); k.quads(np.stack([c + np.stack([x - 0.005, 0 * x + 1.70, 0 * x + 0.103], 1), c + np.stack([x + 0.005, 0 * x + 1.70, 0 * x + 0.103], 1), c + np.stack([x + 0.005, 1.70 - h, 0 * x + 0.103], 1), c + np.stack([x - 0.005, 1.70 - h, 0 * x + 0.103], 1)], 1), 'black', N=np.repeat([(0, 0, -1.0)], n, 0))
+            def jaw(x, g):      # its measuring face is at x, its body lies on the side g
+                for a, b, w0, w1 in ((1.50, 0.95, 0.34, 0.26), (0.95, 0.62, 0.26, 0.07)):
+                    P = lambda y_, w, z: c + np.array([x + g * w, y_, z]); F_ = lambda y_, z: c + np.array([x, y_, z]); q = [[F_(a, 0.06), P(a, w0, 0.06), P(b, w1, 0.06), F_(b, 0.06)], [F_(a, 0.06), F_(a, 0.26), F_(b, 0.26), F_(b, 0.06)], [P(a, w0, 0.06), P(a, w0, 0.26), P(b, w1, 0.26), P(b, w1, 0.06)]]; k.quads(q, 'bsteel', uv=((0, 0), (0.3, 0), (0.3, 0.5), (0, 0.5)), N=[(0, 0, -1), (-g, 0, 0), (g, -0.2, 0)])
+            jaw(X0, -1); k.block(c + np.array([X0 - 0.17, 1.62, 0.16]), (0.20, 0.26, 0.11), 'bsteel', e=0.02); jaw(X0 + gap, 1); k.block(c + np.array([X0 + gap + 0.26, 1.62, 0.16]), (0.30, 0.23, 0.12), 'bsteel', e=0.02, uvs=0.7); k.rod(c + np.array([X0 + gap + 0.26, 1.85, 0.16]), c + np.array([X0 + gap + 0.26, 1.98, 0.16]), 0.07, 'bbrass'); k.rod(c + np.array([2.2, 0, 0.16]), c + np.array([2.2, 1.55, 0.16]), 0.06, 'dsteel'); k.rod(c + np.array([-1.22, 0, 0.16]), c + np.array([-1.22, 1.4, 0.16]), 0.06, 'dsteel')
+            return c + np.array([X0, y, 0.16])
+        def key(k, c, yaw, s_=1.0):
+            if not k.go: return
+            R = rot_y(yaw); c = np.asarray(c, 'float64'); P = lambda x, y, z: c + R @ np.array([x, y, z]) * s_; a = np.linspace(0, 2 * np.pi, 40); k.tube(np.stack([P(-0.62 + 0.21 * math.cos(v), 0.045, 0.24 * math.sin(v)) for v in a]), 0.042 * s_, 'bbrass', seg=10); k.rod(P(-0.41, 0.045, 0), P(0.55, 0.045, 0), 0.042 * s_, 'bbrass'); [k.block(P(x, 0.045, 0.13), (0.042 * s_, 0.030 * s_, 0.10 * s_), 'bbrass', R=R, e=0.008) for x in (0.34, 0.48)]; k.rod(P(-0.36, 0.045, 0), P(-0.30, 0.045, 0), 0.068 * s_, 'bbrass')
+        def coin(k, c, r, mat, tilt=0.0, yaw=0.0): R = rot_y(yaw) @ rot_z(tilt); k.lathe(c, [(r * 0.98, 0), (r, 0.010), (r, 0.050), (r * 0.97, 0.062), (r * 0.88, 0.062), (r * 0.86, 0.050), (0, 0.050)], mat, 48, R=R)
+
+    def k_e1open(s, cfg, u, tau, t):
+        """Six polished balls drop one by one into dark cloth. They lift, swing round each other ever faster, and are gone past us in every direction. Six dents are left, and a stopwatch whose marks run out before its turn is complete. Then a plate of steel balls, each standing for one start: one of them brass, and then a whole patch."""
+        k = s._E01(s, cfg, u, tau, t); c = k.cue; tau = k.tau; TH = k.th
+        b = k.w('that', 1.0, -0.75)
+        if k.cut((1 - b) if not TH else 1) > 0.002 or not k.GO:
+            land = [c['law'] + 0.05, c['now'] + 0.1, c['now'] + 0.5, c['six'] + 0.15, c['six'] + 0.62, c['six'] + 0.86]; T0, T1 = c['allows'] - 0.15, c['infinity'] + 0.28; WP = np.array([2.62, 0.0, -1.02]); g_ = 11.0
+            def place(tt):
+                P = []
+                for j, (nm, x, z, r) in enumerate(k.SIX):
+                    q = tt - land[j]; dp = 0.24 * r; y = r + 0.5 * g_ * q * q if q < 0 else r - dp * (1 - math.exp(-q / 0.055) * math.cos(21 * q)); p = np.array([x, y, z], 'float64'); R = np.eye(3)
+                    if j == 0: ds = 0.55 * (1 - k.crowd((tt - land[0]) / (c['now'] - land[0] + 0.6))) ** 2.2; p[0] -= ds; R = k.turn((0, 0, 1), ds / r) @ k.turn((1, 0.3, 0), 0.4)
+                    if tt > T0:
+                        h = tt - T0; L_ = T1 - T0; lf = float(ease(h / 0.9)); f = max(T1 - tt, 1e-3) / L_; sw = (f ** -1.15); th = 1.15 * (f ** -0.55 - 1) * 1.0; gr = 1 + 0.55 * (sw - 1) * (0.9 + 0.13 * j); cx = np.array([0.0, 0.05]); v = np.array([x, z]) - cx
+                        if j >= 4: m = np.array([-0.43, -1.10]) - cx; w = 0.25 * np.array([math.cos(3.6 + (9 if j > 4 else 9) * (f ** -0.7 - 1) + math.pi * (j - 4)), math.sin(3.6 + 9 * (f ** -0.7 - 1) + math.pi * (j - 4))]) * (1.0 - 0.15 * lf) ; v = m * gr; w0 = np.array([x, z]) - cx - m; v = v + w0 * (1 - lf) + w * lf
+                        else: v = v * gr
+                        v = np.array([v[0] * math.cos(th) - v[1] * math.sin(th), v[0] * math.sin(th) + v[1] * math.cos(th)]) + cx; ht = (0.55, 0.95, 0.35, 0.75, 0.62, 0.62)[j]; y = p[1] + lf * ht * (0.6 + 0.55 * (gr - 1) * (0.25, 0.9, 0.5, 0.05, 0.45, 0.45)[j] + 0.4) + 0.05 * math.sin(2.3 * tt + j) * lf; p = np.array([v[0], y, v[1]]); R = k.turn((1, 0.4, 0.3 * j - 0.5), 1.1 * th + 0.3 * h)
+                    P.append((nm, p, r, R))
+                return P
+            dents = []
+            for j, (nm, x, z, r) in enumerate(k.SIX):
+                q = tau - land[j]; dp = 0.24 * r * (1 - math.exp(-q / 0.055) * math.cos(21 * q)) if q > 0 else 0.0; rel = float(ease((tau - T0) / 0.7)); dents.append((x - (0.55 * (1 - k.crowd((tau - land[0]) / (c['now'] - land[0] + 0.6))) ** 2.2 if j == 0 else 0), z, 0.78 * r, max(0.0, dp) * (1 - 0.20 * rel - 0.35 * k.w('motion', 2.5, 0.15 * j))))
+            g = k.flow([(-0.5, -1.4, 1.05, -4.1, -0.5, 0.30, 0.1), (c['now'], -0.9, 1.35, -4.7, -0.1, 0.35, 0.1), (c['allows'], 0.2, 1.9, -5.9, 0.0, 0.45, 0.1), (c['apart'], 0.5, 2.2, -6.6, 0.1, 0.6, 0.2), (c['infinity'] + 0.45, 1.1, 2.6, -6.1, 1.0, 0.15, -0.2), (c['second'], 2.5, 2.7, -3.9, 2.25, 0.05, -0.75), (c['motion'], 2.6, 2.75, -2.75, 2.55, 0.05, -0.90), (c['moment'] + 0.4, 2.72, 2.35, -2.25, 2.62, 0.08, -0.90), (c['that'] + 1, 2.74, 2.25, -2.15, 2.62, 0.08, -0.90)])
+            if TH: k.eye((0.3, 2.3, -6.3), (0, 0.0, -0.35), 1290, (968, 640))
+            else: k.eye(g[:3], g[3:], 1500, (960, 610), focus=k.flow([(0, 3.9), (c['allows'], 5.4), (c['infinity'] + 0.3, 5.4), (c['second'], 3.9), (c['motion'], 3.15), (c['moment'] + 1, 2.55)])[0])
+            k.table(dents); k.K[:3] = [45, k.K[1], 20] if TH else [120 - 75 * k.w('infinity', 1.0), k.K[1], 20]
+            if not TH: k.watch(WP, 0.62, 0, 0.934 * (1 - 0.5 ** ((lambda q_: math.floor(q_) + float(ease((q_ % 1) * 1.7)))(max(0.0, tau - c['infinity'] - 0.1) * 1.7))) if tau > c['infinity'] else 0.0, 0.18)
+            fade = 1 - float(ease((tau - T1 + 0.05) / 0.06)) if not TH else 1.0
+            if TH: k.watch(np.array([1.02, 0.0, -2.12]), 0.52, 0, 0.934, 0.10); [k.orb((x, r * 0.76, z), r, nm, k.turn((1, 0.3, j), 1.3 + j)) for j, (nm, x, z, r) in enumerate(k.SIX)]
+            elif tau < T1 - 0.012:
+                still = [tau < T0 - 0.05 and tau > l_ + 0.5 and not (j_ == 0 and tau < c['now'] + 0.7) for j_, l_ in enumerate(land)]; [k.orb(p, r, nm, R) for z_, (nm, p, r, R) in zip(still, place(tau)) if z_]
+                if not all(still): k.moving(lambda dt: [k.orb(p, r, nm, R) for z_, (nm, p, r, R) in zip(still, place(min(tau + dt, T1 - 0.010))) if not z_])
+            for a0_, a1_, h_ in ((c['motion'] - 0.4, c['moment'] - 0.5, 1.0), (c['moment'] - 0.3, c['that'] + 0.2, 0.9)):      # light passes over the watch
+                v_ = k.crowd((tau - a0_) / max(0.5, a1_ - a0_))
+                if 0 < v_ < 1 and not TH: k.lit(WP + np.array([-1.1 + 2.2 * v_, 0.75, 0.35 - 0.5 * v_]), np.array([1.0, 0.86, 0.60]) * 1.5 * h_ * math.sin(math.pi * v_), 0.5, 0.05)
+            k.shoot(sun=(-5.5, 7.5, 2.2), at=(0.5, 0, 0), width=5.0, col=(3.1, 2.9, 2.55), sky=(0.17, 0.23, 0.27), aor=0.45, aow=11, top=(330, 455), floor=0.04 + 0.26 * k.w('less', 1.5), studio=(0.35 + 0.02 * tau, 1.0, 0.3), far=(0.05, 0.10))
+            k.lab(960, 800, 'A DRAWING, NOT A SIMULATION', k.LGR, (1 - b) * k.w('allows', 0.5, 0.1) * (1 - k.w('less', 0.4)), 26)
+            k.say(WP + np.array([-0.11, 0.15, 0.40]), 'ONE SECOND', k.LCO, (1 - k.w('that', 0.4, -0.75)) * k.w('motion', 0.6, -0.2), 30, dy=-118)
+        # one start, and then a whole patch of them
+        if not TH and (k.cut(b) > 0.002 or not k.GO):
+            key = 'plate'
+            if key not in k.CA:
+                nx, nz = 46, 30; I, J = np.meshgrid(np.arange(nx), np.arange(nz)); X = (I + 0.5 * (J % 2) - nx / 2) * 0.40; Z = (J - 10) * 0.346; C = np.stack([X, 0 * X + 0.06, Z], -1).reshape(-1, 3); one = int(np.argmin(np.hypot(C[:, 0] - 0.1, C[:, 2] - 0.0))); rs = np.random.RandomState(9); d = np.hypot((C[:, 0] - 0.9) / 1.9, (C[:, 2] - 1.15) / 1.25); ang = np.arctan2(C[:, 2] - 1.15, C[:, 0] - 0.9); ins = d < 1 + 0.28 * np.sin(3 * ang + 0.6) + 0.12 * np.sin(5 * ang); k.CA[key] = (C, one, ins, np.hypot(C[:, 0] - C[one, 0], C[:, 2] - C[one, 2]), rs.uniform(0, 1, len(C)))
+            C, one, ins, ds, rn = k.CA[key]; on1 = k.w('known', 0.5, -0.1); wv = (tau - c['stronger'] - 0.02) * 3.1 / max(0.8, c['freak'] + 0.2 - c['stronger'])
+            f = np.where(ins, ease((wv - ds + 0.35 * rn) / 0.5), 0); f[one] = on1; hop = np.where(ins, np.sin(np.pi * np.clip((wv - ds + 0.35 * rn) / 0.9, 0, 1)) * 0.10, 0); hop[one] += 0.16 * math.sin(math.pi * k.crowd((tau - c['known'] + 0.1) / 0.55)); P = C + np.stack([0 * hop, hop, 0 * hop], 1); st, br = np.array([0.34, 0.39, 0.42]), np.array([1.12, 0.70, 0.27])
+            g = k.flow([(c['that'] - 1, 1.1, 0.95, -2.2, 0.3, 0.05, 0.3), (c['y1992'] + 0.3, 0.55, 0.85, -1.7, 0.12, 0.08, 0.1), (c['stronger'] - 0.3, 0.1, 1.9, -3.3, 0.2, 0.0, 0.3), (k.D + 0.3, -0.4, 3.4, -4.5, 0.45, 0.0, 0.85)]); k.eye(g[:3], g[3:], 1500, (960, 630), focus=(0.1, 0.1, 0.1)); k.K[:3] = [90, k.K[1], 22]
+            k.floor('slate', (-9.5, 9.5), (-3.6, 7), uv=0.22, n=30, y=-0.02); k.dots(P, 0.155, 'bead', st * (1 - f[:, None]) + br * f[:, None], seg=18, rings=8, low=-0.5)
+            v_ = k.crowd((tau - c['that'] + 0.5) / (c['known'] - c['that'] + 0.3)); k.lit((-2.6 + 4.2 * v_, 0.9, 1.4 - 1.2 * v_), np.array([0.85, 0.95, 1.0]) * 1.7 * math.sin(math.pi * v_) + 1e-4, 0.8, 0.1)
+            k.lit((1.2, 2.2, 0.9), np.array([1.0, 0.66, 0.30]) * 1.6 * k.w('stronger', 1.5) + 1e-4, 1.6, 0.6)
+            k.shoot(sun=(-5, 6.5, 3.5), at=(0.3, 0, 0.6), width=6.5, col=(2.5, 2.4, 2.2), aor=0.16, aow=12, top=(300, 430), floor=0.28, studio=(0.3 + 0.03 * (tau - c['that']), 0.95, 0.3), far=(0.075, 0.13))
+            k.say(C[one], 'ONE STARTING POSITION', k.LWH, b * k.w('known', 0.5) * (1 - k.w('stronger', 0.5, -0.9)), 28, dy=52)
+        return k.done()
+
+    def k_e1old(s, cfg, u, tau, t):
+        """A wooden triangle takes fifteen balls, and the one at its point is singled out. Three balls run on over slate for ever with us behind them. Pencils lie everywhere on a table and one stands on its tip, until it does not. Two whirling pairs and a fifth ball running between them. The table again, from higher up: still one pencil standing."""
+        k = s._E01(s, cfg, u, tau, t); c = k.cue; tau = k.tau; Cn = (1440, 560)
+        a1, a2, a3, a4 = k.w('start', 0.8, -0.55), k.w('his', 0.9, -0.55), k.w('in92', 0.8, -0.5), k.w('guess2', 0.9, -0.5)
+        # 1. fifteen open problems
+        if k.cut(1 - a1) > 0.002 or not k.GO:
+            fi = k.w('first', 1.0, -0.3); g = k.flow([(-0.5, 2.6, 2.9, -4.0, 0.1, 0.0, 0.05), (c['fifteen'], 0.4, 3.7, -4.3, 0.05, 0.0, -0.05), (c['problems'] + 0.5, 0.0, 3.4, -4.1, 0.0, 0.0, -0.1), (c['this'] + 0.4, -0.75, 1.15, -3.5, -0.05, 0.25, -1.15)]); k.eye(g[:3], g[3:], 1500, Cn, focus=k.flow([(0, 4.6), (c['first'], 5.2), (c['this'] + 0.4, 2.5)])[0]); k.K[:3] = [90, k.K[1], 20]
+            k.floor('slate', (-8, 8), (-6, 8), uv=0.2); s3 = math.sqrt(3); sp_ = 0.60; top = 0.20
+            P = [(sp_ * (i - r / 2.0), sp_ * s3 / 2 * r - 1.10) for r in range(5) for i in range(r + 1)]
+            # the board: a three-cornered block with its corners rounded
+            if k.go:
+                V3_ = [np.array([0, -1.10 - 0.62]), np.array([1.2 + 0.56, -1.10 + sp_ * s3 * 2 + 0.34]), np.array([-1.2 - 0.56, -1.10 + sp_ * s3 * 2 + 0.34])]; ce = sum(V3_) / 3; O = []
+                for j in range(3): p = V3_[j]; q = ce + (p - ce) * 0.90; d0 = V3_[j] - V3_[j - 1]; d1 = V3_[(j + 1) % 3] - V3_[j]; n0 = math.atan2(-d0[0], d0[1]); n1 = math.atan2(-d1[0], d1[1]); n1 = n1 + 2 * math.pi * round((n0 - n1) / (2 * math.pi)); n1 = n1 + (2 * math.pi if n1 - n0 < -math.pi else 0) - (2 * math.pi if n1 - n0 > math.pi else 0); O += [q + 0.17 * np.array([math.cos(a), math.sin(a)]) * np.array([-1, -1]) * (-1 if np.dot([math.cos((n0 + n1) / 2), math.sin((n0 + n1) / 2)], p - ce) > 0 else 1) for a in np.linspace(n0, n1, 9)]
+                O = np.array(O + O[:1]); mk = lambda f, y: np.stack([ce[0] + (O[:, 0] - ce[0]) * f, 0 * O[:, 0] + y, ce[1] + (O[:, 1] - ce[1]) * f], 1); G = np.stack([mk(0.0, top), mk(0.98, top)]); k.mesh(G, 'oak', G[..., [0, 2]] * 0.32, N=np.broadcast_to(np.array([0, 1, 0], 'float32'), G.shape)); G = np.stack([mk(0.98, top), mk(1.0, top - 0.03), mk(1.0, 0.0)]); nn = np.stack([O[:, 0] - ce[0], 0 * O[:, 0], O[:, 1] - ce[1]], 1); nn /= np.linalg.norm(nn, axis=1)[:, None]; k.mesh(G, 'oak', np.stack([np.repeat(np.linspace(0, 3, len(O))[None], 3, 0), np.repeat(np.array([[0.0], [0.02], [0.1]]), len(O), 1)], -1), N=np.stack([nn + [0, 1.5, 0], nn, nn]))
+            for j, (x, z) in enumerate(P):
+                k.lathe((x, top + 0.002, z), [(0.150, 0.0), (0.0, 0.0)], 'hole', 24); k.lathe((x, top, z), [(0.175, 0.002), (0.160, 0.008), (0.148, 0.002)], 'cedar', 24, (0.5, 0.4, 0.4)); tl = 0.95 + (c['problems'] - 0.60) * j / 14.0; q = tau - tl; r = 0.20
+                if q < -0.55: continue
+                y = top + r * 0.80 + (4.5 * q * q * 1.6 if q < 0 else 0.10 * math.exp(-q * 9) * abs(math.sin(q * 15))); up = 0.34 * k.sp(fi) * (j == 0) + 0.02 * math.sin(2 * tau) * (j == 0) * fi; k.orb((x, y + up, z), r, 'ivory', k.turn((1, 0.2 * j, 0.5), j + 0.8 * up))
+            k.lit((P[0][0] - 0.15, top + 1.15, P[0][1] - 0.25), np.array([1.0, 0.70, 0.34]) * 2.4 * fi + 1e-4, 0.5, 0.04)
+            k.shoot(sun=(-5.5, 7, 1.5), at=(0, 0, 0), width=5.4, col=np.array((2.7, 2.55, 2.3)) * (1 - 0.45 * fi), aor=0.35, studio=(0.2 + 0.02 * tau, 0.95, 0.3), **k.LEFTW); k.say((P[0][0], top + 0.05, P[0][1]), 'PROBLEM ONE', k.LGO, (1 - a1) * k.w('first', 0.5, 0.15) * (1 - k.w('start', 0.3, -0.6)), 32, dy=70)
+        # 2. can you always follow them?
+        if k.cut(a1 * (1 - a2)) > 0.002 or not k.GO:
+            q = tau - c['start'] + 1.0; adv = 2.1 * q + 0.10 * q * q; k.floor('tiles', (-14, 14), (-7, 34), uv=0.125, n=24, off=(0.03, 0.125 * adv), fade=0.02)
+            def go3(dt):
+                w = q + dt
+                for nm, r, am, f1, p1, z0, h in (('steel', 0.44, 1.05, 0.95, 0.0, 0.0, 0.66), ('red', 0.34, 1.15, 0.95, 2.1, 0.9, 0.80), ('stone', 0.58, 0.80, 0.95, 4.2, 1.5, 0.66)): x = am * math.sin(f1 * w + p1); z = z0 + 0.95 * math.cos(f1 * w + p1) + 1.1 * k.w('forever', 2.0, -0.6); k.orb((x, h + 0.14 * math.sin(1.7 * w + p1), z), r, nm, k.turn((1, 0, -0.4 * math.cos(f1 * w + p1)), 1.8 * w + 0.05 * w * w))
+            g = k.flow([(c['start'] - 1, -2.6, 2.2, -4.2, -0.1, 0.5, 0.6), (c['always'], -0.6, 1.35, -4.9, 0.05, 0.62, 1.5), (c['his'] + 0.6, 0.9, 1.0, -5.0, 0.1, 0.85, 3.0)]); k.eye(g[:3], g[3:], 1500, (1440, 500), focus=(0, 0.6, 0.5)); k.K[:3] = [90, k.K[1], 18]; k.moving(go3); k.shoot(sun=(-6, 7.5, 5.0), at=(0, 0, 1.5), width=8.5, col=(2.6, 2.5, 2.35), aor=0.4, aow=12, aoc=(0, 0, 1.5), studio=(0.3 + 0.05 * q, 1.0, 0.3), far=(0.035, 0.09), cone=(0.35, 0.98), **k.LEFTW)
+        # 3. almost every one lies down; 5. the same table from higher up
+        for a_, far_ in ((a2 * (1 - a3), False), (a4, True)):
+            if k.cut(a_) > 0.002 or not k.GO:
+                k.floor('oak', (-10, 10), (-7, 12), uv=0.13, n=20, tint=(0.55, 0.52, 0.52)); k.strewn(k.fallen(150, (-7.5, 7.5), (-4.5, 9.5), 4, 0.62), fine=not far_)
+                if not far_:
+                    t0 = c['never'] - 0.15; t1 = c['seen'] + 0.22; q = k.crowd((tau - t0) / (t1 - t0)); ph = (math.pi / 2 - 0.03) * ((math.exp(3.4 * q) - 1) / (math.exp(3.4) - 1)); z_ = tau - t1; ph -= 0.10 * abs(math.sin(z_ * 11)) * math.exp(-z_ * 5) if z_ > 0 else 0; wob = (0.010 * math.sin(tau * 5.1) + 0.007 * math.sin(tau * 8.3)) * (1 + 1.6 * k.w('possible', 1.4))
+                    def one(dt, ph=ph, wob=wob):
+                        qq = k.crowd((tau + dt - t0) / (t1 - t0)); p_ = ph if z_ > 0 else (math.pi / 2 - 0.03) * ((math.exp(3.4 * qq) - 1) / (math.exp(3.4) - 1)); d = np.array([math.cos(-0.35), 0, math.sin(-0.35)]); roll = 0.15 * k.w(t1, 0.6) ; k.hexpencil(np.array([0, 0.004 + 0.064 * q ** 3, 0]) + d * -0.25 * k.w(t1 - 0.1, 0.4), (d[0] * math.sin(p_ + wob), math.cos(p_ + wob), d[2] * math.sin(p_ + wob)), tint=k.PCOL[2], spin=0.3 + roll)
+                    v_ = k.crowd((tau - c['pencil'] - 0.5) / (c['never'] - c['pencil'] - 0.7)); k.lit((-1.8 + 3.4 * v_, 1.9 - 1.1 * v_, -0.9), np.array([1.0, 0.86, 0.60]) * 2.4 * math.sin(math.pi * v_) + 1e-5, 0.75, 0.05); k.moving(one); g = k.flow([(c['his'] - 1, -4.6, 1.3, -3.2, -3.6, 0.0, 0.4), (c['every'], -3.3, 1.25, -3.9, -2.5, 0.2, 0.4), (c['pencil'] + 0.2, -0.6, 1.0, -5.6, 0.0, 1.0, 0.0), (c['possible'], -0.9, 0.85, -5.3, 0.0, 1.0, 0.0), (c['in92'] + 0.5, -1.5, 1.35, -4.6, 0.35, 0.45, 0.0)]); k.eye(g[:3], g[3:], 1500, Cn, focus=k.flow([(c['his'], 3.6), (c['pencil'], 5.6), (c['in92'], 4.6)])[0]); k.K[:3] = [110, k.K[1], 22]
+                    k.shoot(sun=(-6, 6.5, 0.5), at=(0, 0, 0.5), width=6.0, col=(3.0, 2.75, 2.35), aor=0.22, studio=(0.3, 0.9, 0.3), pool=(0, 0, 0, 1.6, 6.0, 0.30), far=(0.06, 0.13), **k.LEFTW)
+                else:
+                    q = tau - c['guess2']; k.hexpencil((0, 0.004, 0), (0.008 * math.sin(tau * 5.1), 1, 0.008 * math.sin(tau * 3.7)), tint=k.PCOL[2], spin=0.3); g = k.flow([(c['guess2'] - 1, 0.5, 2.1, -4.6, 0.1, 0.8, 0.2), (c['example'], -0.3, 4.4, -6.3, 0.1, 0.3, 0.9), (k.D + 1, -0.9, 7.2, -7.2, 0.0, 0.0, 1.5)]); k.eye(g[:3], g[3:], 1500, Cn, focus=(0, 0.8, 0)); k.K[:3] = [60, k.K[1], 16]
+                    k.lit((0.3, 3.2, -0.6), np.array([1.0, 0.74, 0.42]) * 2.6 * k.w('example', 1.0, -0.3) + 1e-4, 1.5, 0.3); k.shoot(sun=(-6, 6.5, 0.5), at=(0, 0, 0.5), width=7.5, col=np.array((2.7, 2.5, 2.2)) * (1 - 0.5 * k.w('example', 1.2, -0.3)), aor=0.22, aow=14, studio=(0.3, 0.9, 0.3), far=(0.05, 0.10), **k.LEFTW)
+        # 4. five bodies, 1992: a fifth runs between two pairs
+        if k.cut(a3 * (1 - a4)) > 0.002 or not k.GO:
+            k.floor('tiles', (-9, 9), (-6, 12), uv=0.125, n=16, fade=0.03)
+            def five(dt):
+                q = tau + dt - c['in92']; H_ = 0.68 + 0.22 * max(0, q) / (c['guess2'] - c['in92']); cy = 1.66; sh = 0.95 * math.sin(2.35 * q + 0.4 + 0.10 * q * q); rs_ = k.w('in92', 1.0, -0.5)
+                for sg, nm, r in ((1, 'steel', 0.33), (-1, 'red', 0.33)):
+                    for e in (0, math.pi): a = sg * (3.4 * q + 0.2 * q * q) + e + 0.5; k.orb((0.74 * math.cos(a), cy + sg * H_, 0.74 * math.sin(a)), r * (0.4 + 0.6 * rs_), nm, k.turn((0, 1, 0), a * 2))
+                k.orb((0, cy + sh * (H_ - 0.05), 0), 0.20, 'ivory', k.turn((1, 0, 0.3), 5 * q))
+            g = k.flow([(c['in92'] - 1, 2.6, 2.7, -3.0, 0, 1.50, 0), (c['built'], 0.9, 2.35, -4.7, 0, 1.50, 0), (c['guess2'] + 1, -1.7, 1.75, -4.9, 0, 1.54, 0)]); k.eye(g[:3], g[3:], 1500, (1430, 560)); k.K[:3] = [80, k.K[1], 20]; k.moving(five); k.lit((1.6, 1.1, 1.6), (1.0, 0.72, 0.42), 1.1, 0.4); k.shoot(sun=(-5.5, 9, -1.0), at=(0, 0.6, 1.0), width=7.0, col=(4.3, 4.0, 3.55), aor=0.4, studio=(0.3 + 0.06 * tau, 1.0, 0.3), far=(0.05, 0.11), **k.LEFTW)
+            k.lab(1690, 560, 'FIVE BODIES, 1992', k.LGO, a3 * k.w('in92', 0.5, 0.4) * (1 - k.w('guess2', 0.3, -0.55)), 30)
+        return k.done()
+
+    def k_e1claim(s, cfg, u, tau, t):
+        """A target stands for all possible starts. With five balls on the shelf a hair of brass crosses it, and no dart finds it. A sixth ball rolls up: the hair opens into a patch, and darts hit it. Then the six alone, changing size, gliding in a plane, and rising off it."""
+        k = s._E01(s, cfg, u, tau, t); c = k.cue; tau = k.tau; Cn = (470, 520); a1, a2 = k.w('six', 0.9, -0.75), k.w('any', 0.8, -0.5)
+        R = k.face((0.0, 0.10, -1.0), (0, 0, 1)); R = np.stack([np.array([1.0, 0, 0]), np.array([0, 0.10, -1.0]) / math.sqrt(1.01), np.array([0, 1.0, 0.10]) / math.sqrt(1.01)], 1); B = np.array([0.0, 1.72, 0.35]); RB = 1.20; TE, RE = (0.016, 0.20, 0.185), (0.46, 0.05, 0.035)
+        shelf = lambda j, n: np.array([-1.25 + 0.50 * j, 0.0, -0.55])
+        RAD = dict(stone=0.26, steel=0.215, glass=0.215, red=0.20, brass=0.15)
+        for a_, six in ((1 - a1, False), (a1 * (1 - a2), True)):
+            if k.cut(a_) > 0.002 or not k.GO:
+                k.wall('plaster', 0.95, (-7, 7), (-1, 7), 0.18, (0.42, 0.46, 0.48)); k.block((0, -0.12, 0.1), (4.5, 0.12, 0.95), 'wood', e=0.03, uvs=0.35)
+                if six: op = k.w('wrong', 1.5, -0.55); op = float(k.sp(op)) * (1 - 0.34 * k.w('small', 0.7, -0.2)); gl = 0.75 * k.w('ends', 0.9); hits = [(c['hit'] + 0.05, -0.55, -0.42, TE), (c['throwing'] + 0.25, 0.10, 0.34, RE), (c['darts'] + 0.25, 0.26, 0.20, RE)]
+                else: op, gl = 0.0, 0.0; hits = [(c['right'] - 0.1, -0.42, 0.52, TE), (c['five'] + 0.1, 0.36, -0.30, TE), (c['almost'] + 0.15, -0.30, -0.44, TE), (c['start'] + 0.1, 0.58, 0.40, TE), (c['forever'], 0.03, 0.72, TE)]
+                k.board(B, RB, R, op, gl)
+                for j, nm in enumerate(('stone', 'steel', 'glass', 'red', 'brass')): p = shelf(j, 5); rr = RAD[nm]; ro = 0.05 * math.sin(0.9 * tau + 1.3 * j) * 0.6; en = 0.0 if six else max(0.0, 1 - k.crowd((tau - 0.15 - 0.36 * j) / 1.5)) ** 2.4; ro += (5.2 - 0.3 * j) * en / rr; k.orb((p[0] + ro * rr, rr, p[2]), rr, nm, k.turn((0, 0, 1), -ro + 0.8 * j))
+                if six: q = 1 - float(1 - (1 - k.crowd((tau - c['six'] + 0.75) / 1.3)) ** 2.4); rr = 0.15; x = 1.25 + 2.9 * q; k.orb((x, rr, -0.55), rr, 'brass', k.turn((0, 0, 1), -x / rr))
+                k.moving(lambda dt: k.throw(B, RB, R, hits, dt))
+                if six: g = k.flow([(c['six'] - 1, 0.7, 1.3, -5.0, 0.1, 1.0, 0.0), (c['wrong'] + 0.4, 0.2, 1.7, -6.2, 0, 1.35, 0.2), (c['small'], -0.5, 1.9, -5.9, 0.0, 1.4, 0.2), (c['darts'] + 0.3, -1.3, 2.2, -4.0, 0.12, 1.72, 0.2), (c['any'] + 0.8, -1.5, 2.2, -3.6, 0.15, 1.76, 0.2)])
+                else: g = k.flow([(-0.5, 2.0, 1.1, -4.9, 0.0, 1.15, 0.0), (c['almost'], 0.7, 1.6, -6.1, 0, 1.33, 0.2), (c['six'] + 0.5, -0.3, 1.8, -6.1, 0, 1.38, 0.2)])
+                k.eye(g[:3], g[3:], 1400, Cn, focus=(0.1, 1.7, 0.2)); k.K[:3] = [50, k.K[1], 16]; gq = (k.crowd((tau - c['right'] + 1.0) / 3.2), k.crowd((tau - c['almost'] + 0.6) / 2.4)) if not six else (k.crowd((tau - c['wrong'] - 0.9) / 2.6), k.crowd((tau - c['small'] + 1.2) / 2.6))
+                for v_ in gq:      # a light runs along the brass
+                    if 0 < v_ < 1: xq = -0.95 + 1.9 * v_; yq = 0.20 + 0.30 * math.sin(2.6 * xq + 0.5) + 0.10 * math.sin(6.3 * xq + 1); k.lit(k.onboard(B, RB, R, xq, yq + 0.03, 0.34), np.array([1.0, 0.84, 0.56]) * 2.6 * math.sin(math.pi * v_) ** 0.6, 0.36, 0.02)
+                k.lit(k.onboard(B, RB, R, 0.16, 0.25, 0.9), np.array([1.0, 0.62, 0.24]) * 1.4 * gl + 1e-4, 0.8, 0.2)
+                k.shoot(sun=(-4.5, 6.2, -5.2), at=(0, 1.3, 0.3), width=4.6, col=(3.0, 2.8, 2.45), soft=0.35, aor=0.35, aoc=(0, 0, 0), studio=(0.2 + 0.03 * tau, 1.0, 0.3), far=None, top=(118, 205), floor=0.10, cone=(0.40, 0.98), **k.RIGHTW)
+                k.lab(908, 800, 'FIVE BODIES' if not six else 'SIX BODIES', k.LGO, a_ * (k.w('five', 0.5, -0.2) if not six else k.w('six', 0.5, 0.1)) * (1 - k.w('small', 0.4, -0.3)), 30)
+        k.lab(480, 116, 'ALL POSSIBLE STARTS', k.LWH, (1 - a2) * k.w('right', 0.5, 0.2) * (1 - k.w('hit', 0.4, -0.5)), 26); k.lab(470, 806, 'THE SIZE OF THE PATCH IS FOR SHOW', k.LGR, (1 - k.w('any', 0.4, -0.5)) * k.w('hit', 0.5, -0.1), 24)
+        # the six, any masses, in a plane or in space
+        if k.cut(a2) > 0.002 or not k.GO:
+            k.floor('tiles', (-10, 10), (-7, 11), uv=0.125, n=16, fade=0.03); q = tau - c['any']; up = k.w('space', 1.5, -0.45)
+            def six_(dt):
+                w = q + dt
+                for j, (nm, r0, ra, a0, h) in enumerate((('stone', 0.52, 0.55, 0.3, 0.7), ('steel', 0.40, 1.65, 1.3, 1.9), ('glass', 0.42, 1.75, 2.9, 1.2), ('red', 0.36, 1.60, 4.3, 2.4), ('brass', 0.24, 1.45, 5.35, 0.45), ('brass', 0.24, 1.75, 5.85, 1.75))):
+                    r = r0 * (1 + 0.34 * math.sin(1.9 * w + 2.1 * j) * k.w('any', 0.8) * (1 - 0.6 * k.w('plane', 0.8))); a = a0 + 0.55 * w; k.orb((0.86 * ra * math.cos(a), r + 0.9 * h * k.sp(k.crowd(up * 1.25 - 0.05 * j)), 0.3 + 0.95 * ra * math.sin(a)), r, nm, k.turn((math.cos(a), 0, math.sin(a)), 1.4 * w * ra / max(r0, 0.2) * 0.3))
+            g = k.flow([(c['any'] - 1, 1.4, 3.4, -4.6, 0, 0.3, 0.1), (c['plane'], 0.3, 2.2, -5.9, 0, 0.55, 0.1), (k.D + 0.5, -0.9, 1.5, -6.6, 0, 1.25, 0.2)]); k.eye(g[:3], g[3:], 1400, (480, 580)); k.K[:3] = [70, k.K[1], 18]; k.moving(six_); k.shoot(sun=(-5.5, 8, -1.5), at=(0, 0.4, 0.2), width=5.5, col=(2.9, 2.75, 2.5), aor=0.45, studio=(0.3 + 0.05 * tau, 1.0, 0.3), far=(0.05, 0.11), **k.RIGHTW)
+        return k.done()
+
+    def k_e1how(s, cfg, u, tau, t):
+        """Two brass balls catch each other and whirl. Together they run from ball to ball and back; at every visit they close up a little, and the ball they leave is thrown back. Then from high up: every trip longer, the floor shrinking away below, while a dial adds up the trips in pieces that close in on a mark and never pass it. When the hand is there, nobody is in sight."""
+        k = s._E01(s, cfg, u, tau, t); c = k.cue; tau = k.tau; Cn = (1510, 560); a1 = k.w('so', 0.8, -0.55)
+        HOME = (('stone', (-1.55, 1.00, 1.7), 0.66), ('steel', (1.45, 1.25, 2.3), 0.44), ('glass', (1.00, 0.85, -0.35), 0.44), ('red', (0.15, 1.75, 3.9), 0.40))
+        if k.cut(1 - a1) > 0.002 or not k.GO:
+            m_ = lambda a, b, f=0.5: c[a] + (c[b] - c[a]) * f
+            V = [(c['pair'] + 0.35, 0), (c['between'] + 0.25, 1), (c['four'], 0), (c['messenger'] + 0.25, 2), (c['visit'] + 0.35, 0), (m_('tightens', 'energy'), 3), (c['energy'] + 0.25, 0), (c['flings'], 1), (c['faster'], 0), (c['so'] + 0.3, 2), (c['so'] + 0.9, 0)]
+            def single(j, tt):
+                h = np.array(HOME[j][1], 'float64'); o = h - np.array([0.1, 1.1, 1.3]); o[1] *= 0.5; o /= np.linalg.norm(o); q = sum(0.16 * (1 - math.exp(-(tt - tv) * 2.6)) for tv, w in V if w == j and tt > tv); return h + o * q + np.array([0, 0.05 * math.sin(1.3 * tt + 2 * j), 0])
+            START = np.array([-0.05, 1.05, -0.75]); K_ = [(0.0, *START), (c['pair'] - 0.5, *START)]
+            for i, (tv, j) in enumerate(V): b = single(j, tv); ot = single(V[i + 1][1] if i + 1 < len(V) else 1, tv); d = ot - b; d[1] = 0; d /= np.linalg.norm(d); sd = np.array([-d[2], 0, d[0]]) * (0.8 if i % 2 else -0.8); n_ = d * 0.55 + sd + np.array([0, 0.12, -0.25]); n_ /= np.linalg.norm(n_); K_.append((tv, *(b + n_ * (HOME[j][2] + 0.40))))
+            nv = lambda tt: sum(float(ease((tt - tv + 0.1) / 0.25)) for tv, w in V)
+            def pair(dt):
+                tt = tau + dt; ce = k.path(K_, tt); lk = float(ease((tt - c['lock'] + 0.5) / 1.1)); sep = 0.95 * (1 - lk) + 0.30 * lk; n = nv(tt); sep *= 0.90 ** n; ph = 0.8 + 1.0 * tt + 6.0 * max(0, tt - c['lock'] + 0.25) ** 1.0 * lk + sum(1.5 * max(0, tt - tv) for tv, w in V if tt > tv); ax = np.array([math.cos(ph), 0.28 * math.sin(ph), math.sin(ph)])
+                for e in (1, -1): k.orb(ce + ax * e * sep, 0.185, 'brass', k.turn((0, 1, 0), 0.6 * ph))
+                if dt == 0: k.ce = ce
+            for j, (nm, h, r) in enumerate(HOME): k.orb(single(j, tau), r, nm, k.turn((0.3, 1, 0.1 * j), 0.5 * tau + j))
+            k.floor('tiles', (-10, 10), (-6, 13), uv=0.125, n=16, fade=0.03); k.moving(pair); p = k.path(K_, tau); S0 = single(0, tau)
+            g = k.flow([(-0.5, -1.0, 1.5, -3.3, 0.0, 1.0, -0.6), (c['each'], 0.5, 1.55, -3.3, 0.0, 1.05, -0.7), (c['between'] + 0.3, 0.9, 2.5, -5.6, 0.15, 1.05, 0.9), (c['messenger'], 0.4, 3.0, -6.0, 0.1, 1.0, 1.0), (c['tightens'], -0.9, 1.9, -2.9, -0.95, 1.05, 1.0), (c['energy'], -0.2, 1.9, -3.3, -0.75, 1.05, 1.1), (c['faster'], 0.6, 2.9, -5.2, 0.0, 1.05, 1.1), (c['so'] + 0.6, 0.2, 4.6, -6.6, 0, 0.9, 1.1)]); k.eye(g[:3], g[3:], 1500, Cn, focus=k.flow([(0, 2.9), (c['each'], 2.7), (c['between'], 6.2), (c['messenger'], 6.6), (c['tightens'], 4.2), (c['energy'], 4.7), (c['faster'], 6.2), (c['so'] + 1, 7.5)])[0]); k.K[:3] = [90, k.K[1], 20]
+            k.shoot(sun=(-5.5, 8.5, -1.5), at=(0, 0.6, 1.2), width=6.2, col=(3.0, 2.85, 2.55), aor=0.45, aow=11, aoc=(0, 0, 1.2), studio=(0.3 + 0.04 * tau, 1.0, 0.3), far=(0.045, 0.10), **k.LEFTW)
+        # longer trips in less time: the camera climbs away for ever over inlaid stone. Every trip leaves its own length on the floor, in the colour of its own slice of the dial
+        if k.cut(a1) > 0.002 or not k.GO:
+            Ts, TE = c['so'] - 0.1, c['up'] + 0.05; Q = 0.80; T_ = TE - Ts; gone = tau >= TE - 0.02; O_ = np.array([0.1, 0.0, 1.3]); wu = k.w('up', 3.0, -0.1)
+            def grown(tt): return (T_ / max(TE - tt, 0.012)) ** 4
+            g = k.flow([(c['so'] - 1, -0.4, 4.0, -5.8, 0, 0.5, 0.7), (c['longer'], 0.0, 5.0, -6.3, 0, 0.25, 0.9), (c['total'], 0.5, 5.7, -6.5, 0, 0.1, 0.95), (c['up'], 0.3, 5.3, -6.8, 0, 0.1, 1.0), (c['far'], 0.0, 3.3, -7.2, 0, 0.5, 1.6), (k.D + 1, 0.0, 2.6, -7.3, 0, 0.75, 2.0)]); k.eye(g[:3], g[3:], 1500, (1475, 540), focus=(0, 0.4, 0.8)); k.K[:3] = [7, k.K[1], 8]
+            # the paving: while it runs it is smeared out as it gets too fast to follow; when the time is up it stands still, and nobody is on it
+            D_ = grown(min(tau, TE)) if tau < TE else 4.0 ** 14.3; rate = 4 / (30 * max(TE - tau, 0.02)); vis = 1 - float(ease((rate - 0.10) / 0.22)) if tau < TE else float(ease((tau - TE - 0.25) / 1.6)); L0 = int(math.floor(math.log(D_, 4))); k.PAVE = (1.45 * 4.0 ** L0 / D_, L0, O_[0], O_[2], vis, 1.0)
+            HM_ = [np.array(v) for v in ((-1.45, 0.75, 1.9), (1.75, 0.85, 2.5), (1.45, 0.70, -0.9), (0.15, 0.95, 4.1))]; tn = lambda n: Ts + T_ * (1 - Q ** n); idx = lambda n: 0 if n % 2 == 0 else 1 + (n // 2) % 3
+            def where(j, tt):
+                n = math.log(max(1e-9, (TE - tt) / T_)) / math.log(Q); kk = 0.0
+                for m in range(max(0, int(n) - 8), int(n) + 1):
+                    if idx(m) == j: e = tt - tn(m); d = T_ * Q ** m * 0.45; kk += 0.42 * (e / (0.25 * d)) * math.exp(1 - e / (0.25 * d)) if e > 0 else 0
+                ou = 1 / max(0.02, k.crowd((TE - tt) / 0.5)) ** 0.9 if tt > TE - 0.5 else 1.0; h = HM_[j]; o = O_ + (0, 0.6, 0); return o + (h - o) * (1 + kk * 0.5) * ou + np.array([0, 0.25 * kk, 0])
+            def meet(m):      # where visit m took place, in lengths of the whole at the start
+                p = where(idx(m), tn(m) + 1e-6); return (p - O_) * grown(tn(m))
+            nn = lambda tt: max(0.0, math.log(max(1e-9, (TE - tt) / T_)) / math.log(Q)); rad = lambda n: max(0.085, 0.215 * 0.93 ** n)
+            def pairat(tt):
+                n = nn(tt); m = int(n); f = (tt - tn(m)) / (tn(m + 1) - tn(m)); f = 0.75 * f + 0.25 * float(ease(f)); A, B = meet(m), meet(m + 1); p = (A + (B - A) * f) / grown(tt); sd = np.array([-(B - A)[2], 0, (B - A)[0]]); sd /= np.linalg.norm(sd) + 1e-6; return n, m, f, O_ + p + sd * 0.42 * math.sin(math.pi * f) * (1 if m % 2 else -1) + np.array([0, 0.25 * math.sin(math.pi * f), 0])
+            def pair(dt):
+                tt = min(tau + dt, TE - 0.004)
+                if gone: return
+                n, m, f, p = pairat(tt); rs_ = rad(n) * 1.55; ph = 9 * tt + 2.0 * sum(tt - tn(q) for q in range(1, min(m, 14) + 1)); ax = np.array([math.cos(ph), 0.25 * math.sin(ph), math.sin(ph)]); [k.orb(p + ax * e * rs_, rad(n), 'brass') for e in (1, -1)]
+            if not gone:
+                tt = min(tau, TE - 0.004); D1 = grown(tt); sh = max(D1 ** -0.16, 0.50)
+                for j, r in enumerate((0.60, 0.42, 0.44, 0.38)): k.orb(where(j, tt), r * sh, ('stone', 'steel', 'glass', 'red')[j], k.turn((0.3, 1, 0.2), 0.8 * tt + j))
+                n, m, f, pp = pairat(tt); fa = k.w('so', 0.6, 0.3) * (1 - float(ease((rate - 0.20) / 0.35)))
+                for q in range(max(0, m - 6), m + 1):      # the lengths, laid into the floor
+                    if fa < 0.02: break
+                    A, B = O_ + meet(q) / D1, O_ + meet(q + 1) / D1; B = B if q < m else np.array([pp[0], 0, pp[2]]) ; d = B - A; d[1] = 0; L_ = float(np.linalg.norm(d))
+                    if L_ < 0.03: continue
+                    d /= L_; s_ = np.array([-d[2], 0, d[0]]); w_ = min(0.060, 0.10 * L_ + 0.012) * fa; A, B = A * (1, 0, 1) + d * min(0.03, 0.1 * L_), B * (1, 0, 1); y = np.array([0, 0.006 + 0.0006 * (q % 5), 0]); k.quads([[A - s_ * w_ + y, B - s_ * w_ + y, B + s_ * w_ + y, A + s_ * w_ + y]], 'inlay' if q % 2 == 0 else 'mark', tint=(1, 1, 1) if q % 2 == 0 else (0.52, 0.50, 0.43), N=[(0, 1, 0)], mark=0.10 if q % 2 == 0 else 0.0); [k.lathe((P_[0], 0.004 + 0.0006 * (q % 5), P_[2]), [(w_ * 1.9, 0.0), (w_ * 1.7, 0.006), (0, 0.006)], 'inlay', 20) for P_ in ((A,) if q == m else (A, B))]
+            k.moving(pair); k.fine = True
+            # one last glint, going
+            if tau > TE - 0.05: q = max(0.0, tau - TE); z_ = 5.5 + 9.0 * q ** 1.5; br = (0.75 + 0.25 * math.sin(7.3 * q) * math.sin(3.1 * q)) * (1 - 0.75 * k.w('apart', 1.0)); k.lit((0.55, 0.45, min(z_, 9.0) - 0.3), np.array([1.0, 0.66, 0.30]) * 1.6 * br * math.exp(-0.5 * q), 0.9, 0.05)
+            k.floor('pave', (-14, 14), (-8, 24), uv=0.1, n=12, fade=0.02); now = k.crowd((tau - Ts) / T_); up = float(k.sp(k.w('so', 1.1, -0.3))); dc, dR = k.faced(1150, 672 + 400 * (1 - up), 3.0, k.cc); k.FL = [0.0, -1, 1, 0.020, 0.029, 0.032, 0.02, 0, 0, 0]; k.sumdial(dc, 0.262, dR, tau, Q, min(now, 0.9995))
+            k.shoot(sun=(-5.5, 9, -1.0), at=(0.1 - 0.3 * wu, 0.2, 1.0 + 0.8 * wu), width=8.5 - 3.4 * wu, soft=0.5 + 0.3 * wu, col=np.array((3.4, 3.2, 2.9)) * (1 - 0.52 * wu) * (0.42 + 0.58 * vis), sky=np.array((0.20, 0.26, 0.31)) * (1 - 0.35 * wu), aor=0.4, aow=13, aoc=(0, 0, 1.2), studio=(0.3 + 0.03 * tau, 1.0, 0.3), far=(0.050 - 0.012 * wu, 0.090 - 0.010 * wu), cone=(0.4, 0.98), **k.LEFTW); k.fine = False
+            if tau > TE - 0.05: k.spark((0.55, 0.9 + 0.045 * z_, z_), 7.5 - 3.5 * k.w('bodies', 2.0), (1.0, 0.72, 0.36), br * float(ease((q + 0.05) / 0.2)))
+            k.lab(1150, 818, 'TIME, TRIP BY TRIP', k.LGO, a1 * k.w('so', 0.5, 0.5), 25); k.lab(1610, 818, 'DISTANCE, TRIP BY TRIP', k.LGO, a1 * k.w('longer', 0.5, -0.25) * (1 - k.w('many', 0.4, -0.4)), 25); k.lab(1610, 818, 'A DRAWING, NOT TO SCALE', k.LGR, a1 * k.w('many', 0.5, 0.1) * (1 - k.w('when', 0.6)), 24)
+        return k.done()
+
+    def k_e1six(s, cfg, u, tau, t):
+        """We follow the whirling pair down a hall of stone slabs; each opening is smaller than the last. Then an hourglass and, behind it, the bodies racing off: with five its sand runs slower and slower and never ends. It is turned over, a sixth ball rolls in, and the last grain falls as they go."""
+        k = s._E01(s, cfg, u, tau, t); c = k.cue; tau = k.tau; Cn = (480, 560); a1 = k.w('five', 0.9, -0.55)
+        if k.cut(1 - a1) > 0.002 or not k.GO:
+            gp = 3.3; rad = [1.12 * 0.80 ** i for i in range(9)]; zs = [gp * i for i in range(9)]
+            pz = k.flow([(-0.6, -2.6), (c['every'] + 0.1, 0.4), (c['smaller'], 5.2), (c['room'] - 0.35, 11.2), (c['room'] + 0.9, 13.0), (c['five'] + 0.9, 15.4)])[0]; i_ = pz / gp; sc_ = 0.80 ** max(0.0, i_)
+            def pr_(dt):
+                v = 6.5 * (1 + 0.12 * i_); ph = v * (tau + dt); r = 0.46 * sc_; [k.orb((e * r * math.cos(ph), 1.7 + e * r * math.sin(ph), pz), 0.20 * sc_ ** 0.9, 'brass') for e in (1, -1)]
+            cz = pz - 3.1 - 0.4 * k.w('room', 1.5, -0.8) ; k.eye((0.22 * math.sin(0.7 * tau) * sc_, 1.7 + 0.16 * sc_ * math.cos(0.9 * tau), cz), (0, 1.7, pz + 1.0), 1250, (480, 545), focus=pz - cz + 0.3); k.K[:3] = [45, k.K[1], 16]
+            for i in range(9):
+                if zs[i] > cz - 0.5: k.holed(zs[i], rad[i])
+            k.floor('tiles', (-3.6, 3.6), (cz - 1, cz + 26), uv=0.125, n=20, fade=0.05, seen=False); k.moving(pr_, 0.35); k.lit((0.0, 1.7, pz - 0.5), (1.0, 0.72, 0.40), 1.05, 0.25); k.lit((0.0, 2.6, pz + 4.6), (0.55, 0.85, 0.95), 1.5, 0.5); k.lit((0.5, 3.4, cz + 0.3), (0.9, 0.9, 0.85), 1.6, 0.6)
+            k.shoot(sun=(-1.9, 4.0, cz - 3.6), at=(0, 1.6, pz + 0.5), width=4.2, col=(1.35, 1.30, 1.18), sky=(0.10, 0.14, 0.17), ao=0.5, studio=(0.3 + 0.08 * tau, 0.9, 0.3), far=(0.035, 0.12), top=(40, 300), floor=0.10, bottom=(740, 920), **k.RIGHTW)
+            j = 4; k.say((0, 1.7 + rad[j], zs[j]), 'ROOM FOR ERROR', k.LGO, (1 - a1) * k.w('room', 0.5, -0.1) * (1 - k.w('five', 0.3, -0.6)), 30, dy=-52)
+        if k.cut(a1) > 0.002 or not k.GO:
+            k.floor('tiles', (-14, 14), (-5, 30), uv=0.125, n=26, fade=0.02); HC = np.array([-0.95, 1.15, -0.6]); tf = c['sixth'] - 0.35; tu = k.crowd((tau - tf) / 1.0); tu = float(ease(tu)) if tu < 1 else 1.0
+            q = max(0.0, tau - c['five'] + 0.5); f5 = lambda q: 0.52 + 0.30 * math.exp(-q / 2.6); E5 = f5(tf - c['five'] + 0.5); T6 = c['runs'] + 0.02
+            if tau < tf + 0.5: top, fl = f5(min(q, tf - c['five'] + 0.5)), 0.12 + 0.9 * math.exp(-q / 2.4)
+            else: p = k.crowd((tau - tf - 1.0) / (T6 - tf - 1.0)); top = (1 - E5) * (1 - 0.35 * p - 0.65 * p ** 2.6); fl = (1.0 + 1.6 * p) * (top > 0.003)
+            hop = 0.34 * math.sin(math.pi * tu)
+            def hg(dt): z_ = k.crowd((tau + dt - tf) / 1.0); k.hourglass(HC + np.array([0, hop, 0]), 1.045, top if tu <= 0.5 else 1 - top if tu < 1 else top, float(ease(z_)) if z_ < 1 else 1.0, fl if tu in (0.0, 1.0) else 0.0, tau)
+            # the hourglass is told 'top' of the sand as it lay before it was turned
+            def hg2(dt):
+                z_ = k.crowd((tau + dt - tf) / 1.0); z_ = float(ease(z_)) if 0 < z_ < 1 else z_
+                if z_ >= 1: k.hourglass(HC, 1.045, top, 0.0, fl, tau)
+                else: k.hourglass(HC + np.array([0, 0.34 * math.sin(math.pi * z_), 0]), 1.045, min(top, 0.999) if z_ <= 0 else E5, z_, fl if z_ <= 0 else 0.0, tau)
+            BL = (('stone', 0.46), ('steel', 0.34), ('glass', 0.36), ('red', 0.30), ('brass', 0.19), ('brass', 0.19)); G0 = np.array([1.75, 0.0, 3.6])
+            def run(dt):
+                tt = tau + dt
+                for six in (False, True):
+                    t0 = c['five'] - 0.8 if not six else tf + 0.35; tg = c['away'] - 0.9 if not six else c['shrink'] - 0.5; te = None if not six else T6
+                    if six and tt < t0 or (not six and tt > tf + 0.1): continue
+                    for j, (nm, r) in enumerate(BL):
+                        if j == 5 and not six: continue
+                        a = 0.4 + 2 * math.pi * (j / 5.0 if j < 5 else 0.93) + 0.75 * (tt - t0); ra = 1.05 if j else 0.55; w = tt - tg; fa = 0.0
+                        if w > 0: fa = (0.55 * w ** 2.3) if not six else 1.3 * ((1 / max(0.012, 1 - w / (te - tg + 0.05))) ** 1.25 - 1)
+                        if six: ar = float(ease((tt - t0 - (0.12 * j if j < 5 else c['body'] - t0 - 0.4)) / 1.1)); fa += 6.5 * (1 - ar) ** 2
+                        u_ = np.array([math.cos(a), 0, math.sin(a)]); way = np.array([math.cos(0.15 + 0.62 * j + 0.15), 0, math.sin(0.15 + 0.55 * j)]) if w > 0 or six else u_; p = G0 + u_ * ra + way * fa + np.array([0, r + 0.25 + 0.16 * math.sin(1.4 * tt + 2 * j) + 0.03 * fa, 0])
+                        if np.linalg.norm(p) < 45: k.orb(p, r, nm, k.turn((-way[2], 0, way[0]), -fa / r * 0.3 + 0.6 * tt))
+            static = tu in (0.0, 1.0)
+            if static: hg2(0.0)
+            k.moving(lambda dt: (run(dt), None if static else hg2(dt)))
+            g = k.flow([(c['five'] - 1, 0.9, 1.1, -5.6, -0.2, 1.1, 0.0), (c['longer'], 0.35, 1.45, -6.3, 0.15, 1.10, 0.0), (c['never'], -0.2, 1.7, -6.0, 0.05, 1.12, 0.0), (c['sixth'], 0.3, 1.6, -6.4, 0.25, 1.10, 0.0), (c['shrink'], 0.1, 1.45, -6.0, 0.1, 1.05, 0.0), (c['runs'] + 0.2, -0.5, 1.25, -5.4, -0.50, 1.10, -0.2), (k.D + 1, -0.6, 1.2, -5.1, -0.62, 1.10, -0.2)]); k.eye(g[:3], g[3:], 1400, Cn, focus=k.flow([(c['five'], 5.2), (c['longer'], 5.8), (c['away'], 8.5), (c['never'], 5.4), (c['sixth'], 7.5), (c['shrink'], 5.6), (c['runs'], 4.8)])[0]); k.K[:3] = [85, k.K[1], 20]
+            k.lit(HC + np.array([0.9, 0.5, 0.9]), (1.0, 0.72, 0.40), 1.0, 0.3); k.shoot(sun=(-6, 7.5, -3.5), at=(0.3, 0.6, 1.2), width=6.5, col=(2.9, 2.7, 2.35), aor=0.4, aow=12, aoc=(0.5, 0, 1.5), studio=(0.3 + 0.03 * tau, 1.0, 0.3), far=(0.035, 0.085), top=(95, 175), floor=0.2, **k.RIGHTW); v = a1 * (1 - k.w('runs', 0.4, 0.3))
+            k.lab(760, 806, 'FIVE BODIES, IN SPACE', k.LTE, a1 * k.w('five', 0.5, 0.2) * (1 - k.w('sixth', 0.3, -0.5)), 28); k.lab(760, 806, 'SIX BODIES', k.LGO, k.w('body', 0.5, -0.2), 28)
+        return k.done()
+
+    def k_e1catch(s, cfg, u, tau, t):
+        """A thick book with a blank brass plate where a name should be; its pages run over. It is one of a wall of more than eight hundred. Two halves of a round slate slide together in a steel bed, a pinned brass roll beside them: the lamp above stays dark. An empty chair in a pool of light. A stair of stone, one of whose steps stands on four glass pillars."""
+        k = s._E01(s, cfg, u, tau, t); c = k.cue; tau = k.tau; Cn = (1440, 560); a1, a2, a3, a4 = k.w('release', 0.8, -0.5), k.w('what', 0.9, -0.55), k.w('found', 0.8, -0.5), k.w('names', 0.9, -0.6)
+        if k.cut(1 - a1) > 0.002 or not k.GO:
+            k.floor('wood', (-8, 8), (-6, 8), uv=0.18, tint=(0.6, 0.6, 0.62)); op = math.pi * k.w('paper', 1.1, -0.45); nf = 9; fl = lambda dt: [math.pi * float(ease((tau + dt - (c['paper'] + 0.35 + (c['pages'] - c['paper'] + 0.55) * (j / nf) ** 0.9)) / (0.72 + 0.10 * math.sin(2.3 * j)))) for j in range(nf)]; bk = lambda dt: k.volume((-0.9 + 0.75 * k.w('paper', 1.3, -0.4), 0, 0), op, tau, flips=fl(dt)); mv_ = c['paper'] + 0.3 < tau < c['release'] + 0.6; k.moving(bk, 0.9) if mv_ else bk(0.0)
+            sw = k.crowd((tau - c['unnamed'] + 0.5) / 1.8); k.lit((-1.4 + 3.4 * sw, 1.35, -0.3), np.array([1.0, 0.86, 0.62]) * 2.0 * math.sin(math.pi * sw) + 1e-4, 0.8, 0.10)
+            g = k.flow([(-0.5, 2.0, 2.6, -3.9, 0.1, 0.35, 0.0), (c['unnamed'] + 0.3, 0.5, 2.3, -2.9, 0.15, 0.5, 0.05), (c['paper'], 0.2, 2.8, -3.3, 0.15, 0.4, 0.0), (c['pages'] + 0.2, -0.3, 3.9, -4.4, -0.05, 0.4, 0.1), (c['release'] + 1, 0.0, 4.0, -4.6, 0.0, 0.4, 0.1)]); k.eye(g[:3], g[3:], 1500, Cn); k.K[:3] = [90, k.K[1], 18]; k.shoot(sun=(-5.5, 7, 2.0), at=(0, 0, 0), width=5.0, col=(2.9, 2.7, 2.35), aor=0.35, studio=(0.3 + 0.08 * tau, 1.0, 0.3), far=(0.05, 0.11), **k.LEFTW)
+        if k.cut(a1 * (1 - a2)) > 0.002 or not k.GO:
+            NC, NR, SW, SH_ = 92, 9, 0.118, 1.02
+            if 'wallofbooks' not in k.CA:
+                rs = np.random.RandomState(17); P_, T_, B_ = [], [], []; pal = np.array([(0.014, 0.050, 0.048), (0.072, 0.018, 0.014), (0.018, 0.027, 0.040), (0.074, 0.046, 0.018), (0.048, 0.050, 0.045), (0.030, 0.019, 0.014)])
+                for r in range(NR):
+                    m_ = 93 if r == 0 else 91; w = rs.uniform(0.80, 1.20, m_); w = w / w.sum() * NC * SW; x = np.r_[0, np.cumsum(w)] - NC * SW / 2
+                    for j in range(m_):
+                        h = 0.80 + 0.035 * math.sin(j * 0.21 + r * 2.0) + rs.uniform(-0.022, 0.022); d = rs.uniform(-0.012, 0.012); x0, x1 = x[j] + 0.005, x[j + 1] - 0.005; y0 = r * SH_
+                        if (r, j) == (4, 46): k.CA['mine'] = (x0, x1, y0, h, d); k.CA['count'] = k.CA.get('count', 0) + 1; continue      # this one is the block that slides out
+                        k.CA['count'] = k.CA.get('count', 0) + 1; P_.append([(x0, y0 + h, d), (x1, y0 + h, d), (x1, y0, d), (x0, y0, d)]); P_.append([(x0, y0 + h, d + 0.6), (x1, y0 + h, d + 0.6), (x1, y0 + h, d), (x0, y0 + h, d)]); t_ = pal[[0, 2, 4, 0, 5, 2, 1, 0, 3][(j // rs.randint(7, 10) + 2 * r) % 9]] * rs.uniform(0.85, 1.12); T_ += [t_, t_ * 0.8]
+                        for q in ((0.16, 0.19), (0.78, 0.81)) if False else ((0.775, 0.795),): B_.append([(x0, y0 + h * q[1], d - 0.002), (x1, y0 + h * q[1], d - 0.002), (x1, y0 + h * q[0], d - 0.002), (x0, y0 + h * q[0], d - 0.002)])
+                P_ = np.array(P_); n_ = len(P_); uv = np.stack([P_[..., 0] * 2.2, P_[..., 1] * 2.2], -1); k.CA['wallofbooks'] = (P_, np.array(T_), uv, np.tile(np.array([(0, 0, -1.0), (0, 1.0, 0)]), (n_ // 2, 1)), np.array(B_))
+            P_, T_, uv, N_, B_ = k.CA['wallofbooks']; k.quads(P_, 'bookcloth', uv, T_ * 1.4, N=N_); k.quads(B_, 'inlay', N=np.repeat([(0, 0.12, -1.0)], len(B_), 0))
+            for r in range(NR + 1): k.block((0, r * SH_ - 0.05, 0.24), (NC * SW / 2 + 0.1, 0.045, 0.40), 'wood', e=0.012)
+            for xx in (-1.0, -0.333, 0.333, 1.0): k.block((xx * (NC * SW / 2 + 0.06), NR * SH_ / 2, 0.27) if abs(xx) == 1 else (xx * NC * SW / 2, NR * SH_ / 2, 0.62), (0.06, NR * SH_ / 2, 0.44 if abs(xx) == 1 else 0.05), 'wood', e=0.012)
+            x0, x1, y0, h, d = k.CA['mine']; pl = 0.16 * (1 - k.w('hundred', 1.2, -0.4)); xm = (x0 + x1) / 2; k.block((xm, y0 + h / 2, d + 0.2 - pl), ((x1 - x0) / 2, h / 2, 0.2), 'bookcloth', tint=(0.016, 0.090, 0.084), e=0.008); k.block((xm, y0 + 0.5 * h, d - pl - 0.004), ((x1 - x0) * 0.40, 0.11, 0.006), 'inlay', e=0.003)
+            g = k.flow([(c['release'] - 1, 0.35, 4.75, -1.0, 0.06, 4.52, 0), (c['release'] + 0.4, 0.5, 4.8, -1.8, 0.08, 4.50, 0), (c['hundred'] + 0.3, 1.5, 4.9, -8.0, 0.0, 4.5, 0), (c['raw'], -1.6, 5.4, -13.5, 0.0, 4.55, 0), (c['what'] + 1, -2.9, 5.6, -14.5, 0.0, 4.55, 0)]); k.eye(g[:3], g[3:], 1500, (1455, 545), focus=-g[2]); k.K[:3] = [60, k.K[1], 16]
+            xs = -3.5 + 7 * k.crowd((tau - c['hundred']) / (c['what'] - c['hundred'])); k.lit((xs, 5.2, -2.4), np.array([1.0, 0.78, 0.48]) * 1.9, 2.6, 0.6)
+            k.shoot(sun=(-6, 13, -11), at=(0, 4.4, 0), width=10.5, col=(2.5, 2.4, 2.2), aoc=(0, 4, 0), aow=14, aor=0.25, studio=(0.3 + 0.05 * tau, 1.0, 0.3), far=None, cone=(0.45, 1.0), **k.LEFTW); k.lab(1455, 824, 'RAW RESEARCH DATA', k.LCO, a1 * k.w('raw', 0.5, -0.1) * (1 - k.w('what', 0.3, -0.6)), 30)
+        # two halves, a roll, and a lamp that is off
+        if k.cut(a2 * (1 - a3)) > 0.002 or not k.GO:
+            k.floor('slate', (-8, 8), (-6, 9), uv=0.2); k.block((0, 0.10, 0.1), (2.05, 0.10, 1.75), 'dsteel', e=0.04, uvs=0.3); sl = 1 - float(ease((tau - c['what'] - 0.5) / (c['halves'] - c['what'] - 0.25))); sl = sl if sl > 0 else 0.0; kn = 0.02 * math.exp(-max(0, tau - c['halves'] - 0.25) * 9) * (tau > c['halves'] + 0.25)
+            for g_ in (-1, 1): k.half(np.array([g_ * (0.006 + 1.55 * sl + kn), 0.20 + 0.28 * min(1, sl * 1.5), 0.25]), 1.18, g_)
+            R_ = np.array([[1.0, 0, 0], [0, 1, 0], [0, 0, 1]]); k.lathe((0, 0.20, 0.25), [(1.235, 0), (1.235, 0.10), (1.27, 0.13), (1.33, 0.13), (1.36, 0.10), (1.36, 0)], 'bbrass', 96)
+            # the proof: a brass roll set with pins, rolled up beside the slate, and a crank that nobody turns
+            ro = k.w('proof', 1.1, -0.5); xr = 3.4 * (1 - float(k.sp(ro))); zr = -1.32; A = np.array([-1.05 + xr, 0.40, zr]); Bq = np.array([1.05 + xr, 0.40, zr]); k.rod(A, Bq, 0.20, 'bbrass', 40); spin = -xr / 0.20
+            if k.go: rs = np.random.RandomState(3); n = 240; xp, ap = np.round(rs.uniform(-0.98, 0.98, n) * 22) / 22, rs.uniform(0, 2 * np.pi, n) + spin; k.dots(np.stack([xp + xr, 0.40 + 0.203 * np.sin(ap), zr + 0.203 * np.cos(ap)], 1), 0.022, 'bsteel', (1, 1, 1), 6, 4)
+            for x in (-1.22, 1.22): k.block((x, 0.36, zr), (0.06, 0.18, 0.13), 'bsteel', e=0.015)
+            k.rod((1.28, 0.40, zr), (1.50, 0.40, zr), 0.035, 'bsteel'); k.rod((1.48, 0.40, zr), (1.48, 0.86, zr + 0.06), 0.035, 'bsteel'); k.rod((1.42, 0.86, zr + 0.06), (1.86, 0.86, zr + 0.06), 0.06, 'black'); k.unlit(np.array([-1.55, 0.20, 1.30]), 1.15)
+            wt = k.crowd((tau - c['written'] + 0.2) / (c['proof'] - c['written'] + 0.1)); k.lit((-1.2 + 2.4 * ((wt * 3) % 1.0), 0.60, 1.15 - 1.8 * wt), np.array([1.0, 0.80, 0.50]) * 2.0 * math.sin(math.pi * wt) ** 0.5 * math.sin(math.pi * ((wt * 3) % 1.0)) ** 0.5 + 1e-4, 0.42, 0.03); rd = k.crowd((tau - c['read'] + 0.1) / (c['say'] - c['read'] + 1.0)); k.lit((-1.5 + 3.0 * rd, 0.85, 0.9 - 1.1 * rd), np.array([1.0, 0.80, 0.50]) * 2.6 * math.sin(math.pi * rd) ** 0.7 + 1e-4, 0.55, 0.05); nr = k.w('nrun', 0.8, -0.3)
+            g = k.flow([(c['what'] - 1, 2.6, 3.6, -5.2, 0.1, 0.25, 0.0), (c['halves'] + 0.3, 0.9, 3.9, -4.4, 0.0, 0.2, 0.05), (c['verify'], -0.8, 3.0, -4.5, 0.05, 0.3, -0.2), (c['read'] + 0.8, -0.5, 3.0, -2.6, -0.1, 0.2, 0.2), (c['say'] + 0.4, 0.2, 2.9, -2.5, 0.15, 0.2, 0.2), (c['nrun'] + 0.1, 0.2, 1.7, -3.5, -0.75, 0.75, 0.7), (c['found'] + 0.8, -0.2, 1.5, -3.2, -1.05, 0.85, 0.9)]); k.eye(g[:3], g[3:], 1500, Cn, focus=k.flow([(c['what'], 6.4), (c['halves'], 5.8), (c['verify'], 5.2), (c['read'] + 0.8, 4.0), (c['say'], 3.9), (c['nrun'] + 0.1, 4.9), (c['found'] + 1, 4.7)])[0]); k.K[:3] = [90, k.K[1], 18]
+            k.shoot(sun=(-5.5, 7.5, -1.0), at=(0, 0, 0), width=5.2, col=np.array((2.7, 2.6, 2.4)) * (1 - 0.55 * math.sin(math.pi * rd) ** 0.7), aor=0.35, studio=(0.3 + 0.04 * tau, 1.0, 0.3), far=(0.05, 0.11), **k.LEFTW); k.lab(1440, 812, 'THE PROOF: NOT RUN BY ME', k.LCO, a2 * nr * (1 - k.w('found', 0.3, -0.55)), 30)
+        # nobody has sat down to judge it yet
+        if k.cut(a3 * (1 - a4)) > 0.002 or not k.GO:
+            k.floor('tiles', (-10, 10), (-6, 14), uv=0.11, n=18, fade=0.03); yw = rot_y(-0.5); B = lambda p, h, e=0.02: k.block(yw @ np.array(p, 'float64'), h, 'wood', R=yw, tint=(1.5, 1.4, 1.35), e=e, uvs=0.5)
+            B((0, 1.00, 0), (0.56, 0.045, 0.54)); [B((x * 0.47, 0.48, z * 0.45), (0.045, 0.48, 0.045)) for x in (-1, 1) for z in (-1, 1)]; [B((x * 0.47, 1.68, 0.47), (0.045, 0.68, 0.040)) for x in (-1, 1)]; [B((0, y, 0.47), (0.44, hh, 0.022)) for y, hh in ((1.50, 0.07), (1.85, 0.07), (2.24, 0.12))]; [B((x * 0.47, 0.42, 0), (0.025, 0.03, 0.42)) for x in (-1, 1)]; B((0, 0.55, -0.45), (0.44, 0.03, 0.022))
+            g = k.flow([(c['found'] - 1, 1.2, 2.0, -5.4, 0, 1.0, 0), (c['verdict'] + 0.3, -0.5, 2.3, -6.6, 0, 1.05, 0), (c['names'] + 1, -1.1, 2.5, -7.2, 0, 1.05, 0)]); k.eye(g[:3], g[3:], 1500, Cn); k.K[:3] = [70, k.K[1], 16]; k.shoot(sun=(-2.6, 8.5, -1.2), at=(0, 0, 0), width=2.9, col=(4.2, 3.9, 3.3), soft=0.3, sky=(0.09, 0.12, 0.15), aor=0.4, studio=(0.3, 0.7, 0.3), far=(0.045, 0.10), cone=(0.55, 0.98), **k.LEFTW); k.lab(1440, 818, 'NO PUBLISHED VERDICT FOUND', k.LWH, a3 * k.w('verdict', 0.5, -0.1) * (1 - k.w('names', 0.3, -0.65)), 28)
+        # four glass pillars under one step
+        if k.cut(a4) > 0.002 or not k.GO:
+            k.floor('tiles', (-10, 10), (-6, 14), uv=0.11, n=18, fade=0.03); xs, hs = [-2.55, -1.35, -0.15, 1.05, 2.25], [0.42, 0.90, 1.38, 1.86, 2.34]; G_ = 2
+            for i in range(5):
+                x, h = xs[i], hs[i]; k.block((x, h - 0.10, 0), (0.68, 0.10, 1.05), 'rough', e=0.025, uvs=0.4, tint=(1.5, 1.5, 1.45))
+                if i != G_: k.block((x, (h - 0.20) / 2, 0), (0.60, (h - 0.20) / 2, 0.95), 'rough', e=0.02, uvs=0.4, tint=(0.85, 0.87, 0.88))
+            wr_ = k.crowd((tau - c['inside'] + 0.3) / 1.6); k.lit((xs[G_] - 0.7 + 1.3 * wr_, hs[G_] + 0.75, -0.9), np.array([1.0, 0.85, 0.58]) * 2.0 * math.sin(math.pi * wr_) + 1e-4, 0.6, 0.05); h = hs[G_] - 0.20; pil = [(xs[G_] + dx, dz) for dx, dz in ((-0.48, -0.78), (-0.17, 0.15), (0.17, -0.78), (0.47, 0.10))]
+            for j, (x, z) in enumerate(pil):
+                on = k.w(c['four'] - 0.25 + 0.42 * j, 0.5); pr_ = [(0.165, 0.0), (0.165, 0.05), (0.135, 0.08), (0.135, h - 0.08), (0.165, h - 0.05), (0.165, h)]; k.lathe((x, 0, z), pr_, 'solidglass', 40); k.lathe((x, 0, z), [(0.082, 0.02), (0.082, h - 0.02)], 'solidglass', 32); k.lathe((x, 0.02, z), [(0.0, 0), (0.020, 0.02), (0.020, h - 0.06), (0, h - 0.04)], 'lamp', 12, np.array([1.0, 0.62, 0.24]) * (0.02 + 2.6 * on)); k.lit((x, h * 0.55, z - 0.1), np.array([1.0, 0.62, 0.26]) * 0.9 * on + 1e-4, 0.42, 0.05)
+            for j, (nm, x, z, r) in enumerate((('steel', -0.38, -0.55, 0.24), ('red', 0.18, -0.45, 0.20), ('glass', -0.05, 0.25, 0.27))): dr_ = 0.006 * math.sin(7 * tau + j) * k.w('weak', 1.0); k.orb((xs[G_] + x + dr_, hs[G_] + r, z), r, nm, k.turn((0, 0, 1), -dr_ / r + j))
+            g = k.flow([(c['names'] - 1, 1.5, 3.0, -7.6, 0.0, 1.25, 0), (c['weak'], -0.9, 1.9, -6.6, -0.05, 1.05, 0), (c['four'] + 0.9, -1.2, 1.35, -4.6, -0.12, 0.85, 0), (c['step'], -0.5, 1.5, -4.5, -0.12, 0.95, 0), (k.D + 1, 0.0, 1.55, -4.7, -0.12, 0.95, 0)]); k.eye(g[:3], g[3:], 1500, Cn, focus=k.flow([(c['names'], 7.0), (c['weak'], 6.0), (c['four'] + 0.9, 3.95), (k.D, 3.9)])[0]); k.K[:3] = [80, k.K[1], 16]
+            k.shoot(sun=(-6, 8, -4.5), at=(0, 0.9, 0), width=5.6, col=np.array((2.5, 2.4, 2.2)) * (1 - 0.35 * k.w('four', 1.0)), aor=0.35, studio=(0.3 + 0.04 * tau, 1.0, 0.3), far=(0.05, 0.11), **k.LEFTW); k.lab(1440, 818, 'THE THREE-BODY STEP', k.LGO, a4 * k.w('inside', 0.5), 30)
+        return k.done()
+
+    def k_e1not(s, cfg, u, tau, t):
+        """A steel gauge closes on a ball that shrinks to a point, and the point is gone. Two rough stones meet and stop: real bodies have size. A needle climbs and leans on its pin. Three turning plates with the same six balls, big, half, quarter: the smaller, the sooner it is over. And the floor we followed them along in the second picture comes to an end."""
+        k = s._E01(s, cfg, u, tau, t); c = k.cue; tau = k.tau; Cn = (480, 560); a1, a2, a3, a4 = k.w('real', 0.8, -0.5), k.w('rel', 0.7, -0.45), k.w('second', 0.9, -0.5), k.w('news', 0.9, -0.5)
+        if k.cut(1 - a1) > 0.002 or not k.GO:
+            k.floor('slate', (-8, 8), (-6, 9), uv=0.2); sh = float(ease((tau - c['forecast'] + 0.4) / (c['points'] - c['forecast'] + 0.5))); r = 0.60 * (1 - sh) + 0.016; C_ = np.array([-0.25, 0.0, 0.0]); gp = 2 * r + 0.004; F_ = k.caliper(C_, gp, 1.12); pc = F_ + np.array([r, 0, 0]); tz = c['limit'] - 0.55; q = tau - tz
+            if q < 0: k.orb(pc, r, 'red', k.turn((0.2, 1, 0), 0.5 * tau)) if sh < 0.985 else k.orb(pc, 0.018, 'glow', seg=20); k.lit(pc + np.array([0, 0.1, -0.35]), np.array([1.0, 0.55, 0.30]) * 1.8 * sh + 1e-4, 0.25, 0.03)
+            if sh > 0.97 and q < 0.9:
+                def dash(dt):
+                    w = max(0.0, q + dt); d = np.array([0.80, 0.14, -0.58]); x = 0.5 * 60 * w ** 2.2; k.orb(pc + d * x, 0.017, 'glow', seg=20)
+                k.moving(dash)
+            g = k.flow([(-0.5, -1.9, 1.7, -4.4, -0.1, 1.0, 0.1), (c['bodies'], -0.9, 1.6, -4.3, -0.45, 1.05, 0.1), (c['points'] + 0.1, -0.5, 1.45, -3.2, -0.80, 1.16, 0.1), (c['real'] + 0.6, -0.3, 1.45, -3.3, -0.6, 1.14, 0.1)]); k.eye(g[:3], g[3:], 1500, Cn, focus=k.flow([(0, 4.5), (c['bodies'], 4.35), (c['points'], 3.3), (c['real'] + 1, 3.4)])[0]); k.K[:3] = [90, k.K[1], 18]
+            k.shoot(sun=(-5.5, 7.0, -3.5), at=(0, 0.6, 0.1), width=4.6, col=(2.8, 2.65, 2.35), aor=0.35, studio=(0.3 + 0.06 * tau, 1.0, 0.3), far=(0.05, 0.11), top=(95, 180), floor=0.15, **k.RIGHTW); k.say(pc, 'A POINT', k.LCO, (1 - a1) * k.w('points', 0.4) * (1 - k.w('limit', 0.3, -0.5)), 30, dy=60)
+        if k.cut(a1 * (1 - a2)) > 0.002 or not k.GO:
+            k.floor('slate', (-8, 8), (-6, 9), uv=0.2); th = c['size'] + 0.05; q = tau - th; ga = 0.9 * max(0.0, -q) ** 1.15 if q < 0 else 0.10 * math.sin(min(q * 5, math.pi)) * math.exp(-q * 2) * 0.6; R1, R2 = 0.92, 0.66
+            k.orb((-R1 * 0.98 - ga * 0.7, R1, 0.2), R1, 'granite', k.turn((0, 0, 1), ga * 0.7 / R1 + 0.4)); k.orb((R2 * 0.98 + ga, R2 * 1.0, 0.0), R2, 'granite', k.turn((0, 0, 1), -ga / R2 + 2.0))
+            if k.go and q > 0: rs = np.random.RandomState(4); n = 60; v = rs.normal(0, 1, (n, 3)) * (0.35, 0.55, 0.6) + (0, 0.5, -0.3); P_ = np.array([0.02, 0.80, 0.05]) + v * q * 0.9 - np.array([0, 2.4, 0]) * q ** 2; P_[:, 1] = np.maximum(P_[:, 1], 0.008); k.dots(P_, rs.uniform(0.006, 0.020, n), 'matte', (0.30, 0.28, 0.26), 7, 5, low=-1.5)
+            g = k.flow([(c['real'] - 1, 0.9, 1.9, -6.4, 0, 0.80, 0), (c['size'] + 0.2, 0.3, 1.45, -5.6, -0.1, 0.84, 0), (c['rel'] + 1, 0.0, 1.35, -5.3, -0.1, 0.85, 0)]); k.eye(g[:3], g[3:], 1500, Cn); k.K[:3] = [70, k.K[1], 16]; k.shoot(sun=(-5.5, 7.0, -3.0), at=(0, 0.5, 0), width=4.8, col=(3.0, 2.8, 2.45), aor=0.4, far=(0.05, 0.11), top=(95, 180), floor=0.15, **k.RIGHTW)
+        if k.cut(a2 * (1 - a3)) > 0.002 or not k.GO:
+            k.floor('slate', (-8, 8), (-6, 9), uv=0.2); R = k.face((0, 0.10, -1.0)); R = np.stack([np.array([1.0, 0, 0]), np.array([0, 0.10, -1.0]) / math.sqrt(1.01), np.array([0, 1.0, 0.10]) / math.sqrt(1.01)], 1); ce = np.array([0.0, 1.28, 0.0]); r = 1.10; k.lathe(ce, [(0, -0.30), (r * 0.9, -0.30), (r * 1.05, -0.2), (r * 1.08, 0.02), (r * 1.03, 0.10), (r, 0.07), (r * 0.985, 0.0)], 'bbrass', 96, R=R)
+            if k.go: a = np.linspace(0, 2 * np.pi, 73); qq = np.array([0, 0.5, 1.0])[:, None]; x, z = qq * np.sin(a), qq * np.cos(a); k.mesh(np.stack([x * r, 0 * x, z * r], -1) @ R.T + ce, 'gauge', np.stack([0.5 + 0.5 * x, 0.5 - 0.5 * z], -1), N=np.broadcast_to(R[:, 1].astype('float32'), x.shape + (3,)))
+            PIN = 84.0; q = tau - c['rel']; sp_ = PIN - 2.2 - 205 * math.exp(-3.4 * max(0.0, q + 0.35)) + 0.5 * math.sin(tau * 31) * float(ease((q - 0.9) / 0.5)); an = math.radians(sp_); tip = lambda u_, w_, h_=0.05: ce + R @ np.array([(u_ * math.sin(an) + w_ * math.cos(an)) * r, h_, (u_ * math.cos(an) - w_ * math.sin(an)) * r]); k.quads([[tip(-0.22, -0.030), tip(0.80, -0.007), tip(0.80, 0.007), tip(-0.22, 0.030)]], 'mark', tint=(0.50, 0.085, 0.045), N=[R[:, 1]]); k.lathe(ce, [(0.075, 0.0), (0.075, 0.08), (0, 0.10)], 'bbrass', 24, R=R); pa = math.radians(PIN); pp = ce + R @ np.array([0.72 * r * math.sin(pa), 0, 0.72 * r * math.cos(pa)]); k.lathe(pp, [(0.036, 0.0), (0.036, 0.13), (0.028, 0.15), (0, 0.155)], 'inlay', 20, R=R); k.lathe(ce, [(r * 0.98, 0.085), (r * 0.7, 0.13), (0.02, 0.15)][::-1], 'blown', 72, R=R); k.block((0, 0.08, 0.28), (0.75, 0.08, 0.42), 'wood', e=0.03)
+            g = k.flow([(c['rel'] - 1, -1.3, 1.6, -6.3, 0.0, 1.15, 0), (c['speed'], 0.25, 1.5, -5.5, 0.03, 1.18, 0), (c['second'] + 1, 0.9, 1.45, -4.9, 0.10, 1.20, 0)]); k.eye(g[:3], g[3:], 1500, (480, 520)); k.K[:3] = [60, k.K[1], 14]; k.shoot(sun=(-5.0, 6.5, -5.0), at=(0, 0.9, 0), width=4.4, col=(2.6, 2.5, 2.25), aor=0.35, far=(0.05, 0.11), studio=(0.2 + 0.05 * tau, 0.9, 0.3), top=(95, 180), floor=0.15, **k.RIGHTW); k.lab(480, 818, 'THE STOP: SPEED OF LIGHT', k.LCO, a2 * (1 - k.w('second', 0.3, -0.5)) * k.w('rel', 0.5, 0.3), 27)
+        # the same six, smaller and smaller: the time to the end goes as size to the power three halves, as gravity has it
+        if k.cut(a3 * (1 - a4)) > 0.002 or not k.GO:
+            k.floor('slate', (-9, 9), (-6, 10), uv=0.2); SC = ((1.0, np.array([-0.75, 0, 1.0])), (0.5, np.array([1.05, 0, -0.75])), (0.25, np.array([-0.35, 0, -1.30]))); Tb = 5.4; t0 = c['ends'] - 0.05 - Tb * 0.125
+            for m_, (z_, p0) in enumerate(SC): up = 1.0 if m_ == 0 else k.w(c['shrink'] - 0.15 + 0.45 * (m_ - 1), 0.8); y_ = 0.34 * z_ * float(k.sp(up)); k.lathe(p0, [(1.22 * z_, 0.0), (1.22 * z_, max(0.001, y_ - 0.06 * z_)), (1.17 * z_, max(0.002, y_)), (0, max(0.002, y_))], 'wood', 72, (1.3, 1.25, 1.2)); k.lathe(p0 + np.array([0, y_ - 0.10 * z_, 0]), [(1.222 * z_, 0), (1.245 * z_, 0.02 * z_), (1.222 * z_, 0.04 * z_)], 'inlay', 72)
+            def plates(dt):
+                for m_, (z_, p0) in enumerate(SC):
+                    up = 1.0 if m_ == 0 else k.w(c['shrink'] - 0.15 + 0.45 * (m_ - 1), 0.8)
+                    if up < 0.02: continue
+                    T_ = Tb * z_ ** 1.5; w = max(0.0, tau + dt - t0) / T_
+                    if w > 0.985: continue
+                    f = 1 - w; gr = f ** -1.1; th = 2.4 * (f ** -0.5 - 1) + 0.25 * tau
+                    for j, (nm, x, zz, r) in enumerate(k.SIX): x_, z2 = (x * 0.62) * gr, (zz * 0.62 + 0.03) * gr; k.orb(p0 + np.array([(x_ * math.cos(th) - z2 * math.sin(th)) * z_, (0.34 * float(k.sp(up)) + r * 0.60 + 0.04 + 0.28 * (gr - 1) * (0.5 + 0.2 * j)) * z_, (x_ * math.sin(th) + z2 * math.cos(th)) * z_]), r * 0.60 * z_ * up, nm, k.turn((0, 1, 0), -th))
+            k.moving(plates); g = k.flow([(c['second'] - 1, 0.5, 2.3, -4.0, -0.6, 0.45, 0.8), (c['shrink'] - 0.2, 0.0, 2.5, -4.6, -0.3, 0.4, 0.4), (c['same'], -0.3, 3.4, -6.6, 0.0, 0.10, -0.25), (c['news'] + 1, -0.9, 3.5, -6.5, 0.0, 0.15, -0.2)]); k.eye(g[:3], g[3:], 1400, Cn); k.K[:3] = [60, k.K[1], 16]; k.shoot(sun=(-5.5, 8, -2.0), at=(0, 0.2, 0), width=5.6, col=(3.0, 2.8, 2.45), aor=0.3, studio=(0.3 + 0.05 * tau, 1.0, 0.3), far=(0.05, 0.10), top=(95, 180), floor=0.15, **k.RIGHTW)
+            k.lab(480, 812, 'SMALLER: SOONER OVER', k.LGO, a3 * k.w('ends', 0.5, -0.2) * (1 - k.w('news', 0.3, -0.5)), 29)
+        # the floor ends
+        if k.cut(a4) > 0.002 or not k.GO:
+            tq = tau - c['news']; adv = k.flow([(c['news'] - 1, 0.0), (c['simplest'], 3.2), (c['promise'], 7.6), (c['future'] + 0.6, 10.2), (c['even'], 11.6), (k.D + 1, 12.6)])[0]; ZE = 13.2 - adv; sl = (-5.0, ZE); n = 24
+            if k.go and ZE > -4: X, Z = np.meshgrid(np.linspace(-2.5, 2.5, 7), np.linspace(-5, ZE, n)); k.FL = [-50, -1, 1, 0.01, 0.015, 0.018, 0.0, 0, 0, 0] if ZE < 1.0 else [0, k.MATS[k.MI['tiles']][0], 0.2, 1, 1, 1, 0.03, 0, 0, 0.2 * (adv - 13.2)]; k.mesh(np.stack([X, 0 * X, Z], -1), 'tiles', np.stack([X * 0.2, (Z - ZE) * 0.2], -1), N=np.broadcast_to(np.array([0, 1, 0], 'float32'), X.shape + (3,))); k.quads([[(-2.5, 0, ZE), (2.5, 0, ZE), (2.5, -0.5, ZE), (-2.5, -0.5, ZE)], [(-2.5, 0, -5), (-2.5, 0, ZE), (-2.5, -0.5, ZE), (-2.5, -0.5, -5)], [(2.5, 0, -5), (2.5, 0, ZE), (2.5, -0.5, ZE), (2.5, -0.5, -5)]], 'rough', uv=((0, 0), (4, 0), (4, 0.3), (0, 0.3)), N=[(0, 0, 1), (-1, 0, 0), (1, 0, 0)]); k.block((0, 0.004, ZE - 0.05), (2.5, 0.010, 0.05), 'inlay', e=0.004)
+            go_ = [c['promise'] + 0.1, c['future'] - 0.1, c['future'] + 0.45, c['fromsix'] + 0.15, c['even'] + 0.1, c['even'] + 0.1]; LN = (('red', 0.5, 2.0, 0.34), ('steel', -1.0, 1.4, 0.40), ('glass', 1.15, 0.6, 0.42), ('stone', -0.15, -0.1, 0.55), ('brass', 0.55, -0.9, 0.18), ('brass', 0.55, -0.9, 0.18))
+            def leave(dt):
+                tt = tau + dt
+                for j, (nm, x, z, r) in enumerate(LN):
+                    w = tt - go_[j]; z_ = min(z + 1.2, ZE - 0.9 - 0.0) if w < 0 else None; z0 = min(z + 1.2, ZE + 20); q = max(0.0, w); zz = z0 + 0.9 * q + 2.6 * q ** 2.4; ph = 7.5 * tt + math.pi * (j == 5); ox, oy = (0.30 * math.cos(ph), 0.30 * math.sin(ph) * 0.5) if j >= 4 else (0.22 * math.sin(0.9 * tt + j), 0.0); oz = 0.30 * math.sin(ph) if j >= 4 else 0
+                    if zz < 40: k.orb((x + ox, r + 0.28 + oy + 0.07 * math.sin(1.6 * tt + j), zz + oz), r, nm, k.turn((1, 0, -0.1), (adv + zz) / r * 0.35))
+            k.moving(leave); g = k.flow([(c['news'] - 1, -1.2, 2.0, -4.6, 0.1, 0.5, 2.5), (c['promise'], 0.2, 1.75, -4.4, 0.1, 0.45, 3.0), (c['even'], 0.7, 2.1, -3.9, 0.05, 0.1, 3.0), (k.D + 1, 0.4, 2.5, -3.3, 0.0, -0.3, 2.8)]); k.eye(g[:3], g[3:], 1400, (480, 540), focus=5.6); k.K[:3] = [60, k.K[1], 16]
+            k.shoot(sun=(-5.5, 8.5, -2.0), at=(0, 0, 2.2), width=8.0, col=(3.0, 2.85, 2.55), aor=0.4, aow=14, aoc=(0, 0, 2), studio=(0.3 + 0.04 * tau, 1.0, 0.3), far=(0.045, 0.085), bg=(0, 0, 0), cone=(0.4, 0.98), top=(95, 180), floor=0.15, **k.RIGHTW)
+        return k.done()
+
+    def k_e1score(s, cfg, u, tau, t):
+        """The six are back on their cloth. At 'both ways' one of them rolls aside: five, and six. A lamp that is still off; a key and some coins that do not care. Then they lift once more, and are gone into the distance, and the six dents lie in the lamplight."""
+        k = s._E01(s, cfg, u, tau, t); c = k.cue; tau = k.tau
+        T0, T1 = c['newton'] - 0.35, c['end'] + 0.30; side = k.w('both', 1.3, -0.3) * (1 - k.w('but', 1.4, -0.2)); ro = np.array([1.75, 0.0, 0.10]) * side; O_ = np.array([0.0, 0.0])
+        def place(tt):
+            P = []
+            for j, (nm, x, z, r) in enumerate(k.SIX):
+                y = r * 0.66; p = np.array([x, y, z], 'float64') + (ro if j == 5 else 0); R = k.turn((1, 0.3, j), 1.3 + j) if j != 5 else k.turn((0, 0, 1), -ro[0] / r) @ k.turn((1, 0.3, j), 1.3 + j)
+                if j == 5: p[1] += 0.34 * r * min(1, side * 6) * (side < 0.99 or 1) * 0.9 if side > 0.02 else 0
+                if tt > T0:
+                    h = tt - T0; f = max(T1 - tt, 1e-3) / (T1 - T0); lf = float(ease(h / 0.8)); gr = f ** -1.1 - 1; th = 0.9 * (f ** -0.5 - 1); v = np.array([x, z]); m = np.array([-0.43, -1.10])
+                    if j >= 4: an = 3.6 + 8 * (f ** -0.6 - 1) + math.pi * (j - 4); v = v * (1 - lf) + (m + 0.25 * np.array([math.cos(an), math.sin(an)])) * lf
+                    v = np.array([v[0] * math.cos(th) - v[1] * math.sin(th), v[0] * math.sin(th) + v[1] * math.cos(th)]); wy = np.array([(-0.55, -0.9, 0.75, 0.35, 0.05, 0.05)[j], 1.0]); v = v * (1 + 0.3 * gr) + wy * gr * (1.0 + 0.12 * (j if j < 4 else 4)); p = np.array([v[0], y + lf * (0.35, 0.55, 0.25, 0.45, 0.4, 0.4)[j] + 0.10 * gr, v[1]])
+                P.append((nm, p, r, R))
+            return P
+        if not k.GO: return k.done()
+        em = k.w('end', 2.6, 0.2); dents = []
+        for j, (nm, x, z, r) in enumerate(k.SIX): w = float(ease((tau - T0) / 0.8)) if j != 5 else max(float(ease((tau - T0) / 0.8)), side); dents.append((x, z, (0.78 + 0.10 * em) * r, r * (0.34 * (1 - 0.06 * w) + 0.20 * em)))
+        g = k.flow([(-0.5, 2.4, 2.1, -6.2, 1.1, 0.2, 0.0), (c['size'] + 0.4, 0.9, 2.3, -6.9, 0.5, 0.2, 0.0), (c['both'] + 0.3, -0.4, 2.7, -6.6, 0.35, 0.15, 0.0), (c['proof'] + 0.5, -1.6, 2.0, -5.4, -1.5, 0.30, 0.0), (c['nobody'] + 0.6, -2.3, 1.7, -4.9, -2.15, 0.45, -0.3), (c['reach'] + 0.5, 1.4, 2.0, -5.0, 2.0, 0.10, -0.6), (c['own'] + 0.3, 2.3, 1.9, -4.6, 2.6, 0.05, -0.8), (c['nine'] + 0.5, 2.0, 2.1, -5.2, 2.1, 0.1, -0.5), (c['but'] + 0.8, 0.5, 2.3, -6.6, 0.3, 0.2, 0.1), (c['end'], 0.0, 2.5, -7.2, 0.1, 0.35, 0.4), (c['end'] + 1.9, -0.15, 3.5, -5.9, 0.0, 0.0, 0.0), (c['freak'] + 0.4, 0.0, 3.8, -5.7, 0.05, 0.0, -0.08), (k.D + 2.5, 0.12, 3.8, -5.5, 0.08, 0.0, -0.08)]); d_ = k.flow([(0, 6.6), (c['size'], 7.2), (c['both'], 6.9), (c['proof'] + 0.5, 5.3), (c['nobody'] + 0.6, 4.5), (c['reach'] + 0.5, 4.9), (c['own'] + 0.3, 4.3), (c['nine'] + 0.5, 4.9), (c['but'] + 0.8, 6.9), (c['end'], 8.0), (c['end'] + 1.9, 6.8), (c['freak'] + 0.4, 6.5), (k.D + 2.5, 6.3)])[0]
+        k.eye(g[:3], g[3:], 1500, (960, 690), focus=d_); k.K[:3] = [110 - 80 * em, k.K[1], 18]; k.table(dents, (-9, 9), (-5, 12), 170) if em < 0.02 else (k.table([], (-9, 9), (2.6, 12), 40), k.table([], (-9, -3.2), (-5, 2.6), 24), k.table([], (3.2, 9), (-5, 2.6), 24), k.table(dents, (-3.2, 3.2), (-5, 2.6), 170, [(x, z, 0.62 * r, 0.62 * k.w(c['six'] - 0.2 + (c['freak'] + 0.4 - c['six']) * j / 6.0, 0.8) * (1 + 0.05 * math.sin(5 * tau + 2 * j))) for j, (nm, x, z, r) in enumerate(k.SIX)])); k.unlit(np.array([-2.50, -0.01, -0.50]), 0.95); k.key((2.85, 0.0, -1.0), 0.45, 0.85); k.coin((2.05, 0, -0.55), 0.20, 'bcopper'); k.coin((2.32, 0.0, -0.20), 0.23, 'bsteel', yaw=1); k.coin((2.20, 0.055, -0.45), 0.17, 'bbrass', 0.0)
+        if tau < T0: [k.orb(p, r, nm, R) for nm, p, r, R in place(tau)]
+        elif tau < T1 - 0.012: k.moving(lambda dt: [k.orb(p, r, nm, R) for nm, p, r, R in place(min(tau + dt, T1 - 0.010)) if p[2] < 60])
+        s2_ = k.crowd((tau - c['but'] - 0.9) / (c['newton'] - c['but'] - 1.0)); k.lit((3.2 - 6.4 * s2_, 1.3, -1.3), np.array([0.85, 0.95, 1.0]) * 2.0 * math.sin(math.pi * s2_) + 1e-5, 0.9, 0.1)
+        s3_ = k.crowd((tau - c['nobody'] + 0.9) / 2.8); k.lit((-3.1 + 1.3 * s3_, 1.15, -1.0), np.array([1.0, 0.88, 0.66]) * 1.8 * math.sin(math.pi * s3_) + 1e-5, 0.55, 0.05)
+        sw = k.crowd((tau - c['question']) / (c['both'] - c['question'] + 0.6)); k.lit((-3.0 + 6.0 * sw, 1.5, -1.2), np.array([1.0, 0.80, 0.52]) * 2.2 * math.sin(math.pi * sw) + 1e-4, 0.9, 0.1); k.lit((0.0, 2.4, -0.3), np.array([1.0, 0.68, 0.34]) * (1.5 * em + 0.0) + 1e-4, 1.3, 0.5)
+        for j, (nm, x, z, r) in enumerate(k.SIX): on = k.w(c['six'] - 0.2 + (c['freak'] + 0.4 - c['six']) * j / 6.0, 0.5); k.lit((x + 0.10 * r, 0.10 + 0.16 * r, z + 0.10 * r), np.array([1.0, 0.62, 0.28]) * 4.0 * on + 1e-5, 0.30 * (r + 0.25), 0.012)
+        k.shoot(sun=(-5.5 - 1.5 * em, 7.5 - 4.6 * em, 2.2 + 0.8 * em), at=(0.3 - 0.3 * em, 0, 0), width=6.4 - 0.6 * em, col=np.array((3.0, 2.75, 2.35)) * (1 - 0.30 * em), sky=np.array((0.16, 0.21, 0.25)) * (1 - 0.35 * em), aor=0.45, aow=12, top=(455, 545), top2=(640, 960, 395, 500), floor=0.0, studio=(0.35 + 0.02 * tau, 1.0, 0.3), far=(0.045, 0.09), pulse=0.75); k.lab(0, 0, '', k.LWH, 0)
+        return k.done()
+    # <<< new_kinds_epic0101.py
+    # >>> new_kinds_idea92.py
+    # ---- Idea 92, "Which proofs did a machine check?" (1 Jan 2027). Six scenes by candlelight: rolled papers, violet sealing wax, brass, pearls, water.
+    # Solid things, drawn by seals92.c and laid on the film's ground as a picture, not as grains. Only an episode whose first scene is one of these kinds gets this way of
+    # laying down a frame; the switch hands every other film on to whatever 'cfgs' was before it, so older films are drawn as before.
+    # One thing, one meaning, all through: A ROLLED PAPER = a result (or a family of them). VIOLET WAX ON ITS END = the release's own mark, a proof file exists. A BRASS LOCK = the proof checker. SIX CANDLES = the six guesses.
+    I92K = ('i9open', 'i9mark', 'i9count', 'i9wrong', 'i9catch', 'i9next')
+    _cfgs_before92 = cfgs
+    def _set92(s, v):
+        import types
+        if v and v[0].get('kind') in s.I92K: s.__dict__['_cfgs'] = v; s.layer = types.MethodType(type(s)._lay92, s)
+        else: type(s)._cfgs_before92.fset(s, v)
+    cfgs = property(lambda s: s.__dict__['_cfgs'], _set92)
+    def _lay92(s, fr, i, tau, t):
+        """One frame: the scene's shots over the ground; each picture leaves in its last half second, because the next scene's words stand where it stood."""
+        K = s._I92; K.BASE = np.ascontiguousarray(np.asarray(fr, 'uint8')).copy(); cfg = s.cfgs[i]; K.TH = i == 0 and cfg['R'] == 330; K.GO = True
+        K.AMT = 1.0 if K.TH else float(ease(tau / (0.65 if i else 0.7))) * (1 - float(ease((tau - s.durs[i] + 0.45) / 0.42)) if i < len(s.cfgs) - 1 else 1.0); s.state(i, tau, t); K.GO = False; fr = Image.fromarray(K.BASE, 'RGB'); K.BASE = None
+        if K.TH: K.TH = False; return fr
+        dr = ImageDraw.Draw(fr, 'RGBA'); fa = min(1.0, max(0.0, (tau - 0.4) / 0.4)) * min(1.0, max(0.0, (s.durs[i] - 0.15 - tau) / 0.35))
+        for x, y, tx, col, al in s.labxy:
+            a = fa * al
+            if a < 0.02: continue
+            f = s.mono(s.lmap.get(tx, s.lsz)); c = tuple(int(255 * min(1, float(v))) for v in col); w_ = int(dr.textlength(tx, font=f)) + 80; h_ = int(f.size * 1.3) + 60
+            im = Image.new('L', (w_, h_), 0); ImageDraw.Draw(im).text((w_ / 2, 30), tx, font=f, fill=255, anchor='ma', stroke_width=5 if f.size < 36 else 12, stroke_fill=255); sh = Image.fromarray((cv2.GaussianBlur(np.asarray(im, 'float32'), (0, 0), 9) * 0.78 * a).clip(0, 255).astype('uint8')); fr.paste((8, 12, 15), (int(x - w_ / 2), int(y - 30)), sh)
+            dr.text((x, y), tx, font=f, fill=c + (int(255 * a),), anchor='ma')
+        return fr
+
+    class _I92:
+        LIB = None; X = {}; TI = {}; MI = {}; MATS = []; CA = {}; BASE = None; TH = False; GO = False; AMT = 1.0
+        LWH = np.array([0.95, 0.97, 0.97]); LGR = np.array([0.74, 0.81, 0.84]); LGO = np.array([1.0, 0.82, 0.48]); LCO = np.array([1.0, 0.66, 0.54]); LTE = np.array([0.52, 0.93, 0.86]); GOLD = np.array([1.0, 0.56, 0.16])
+        LVI = np.array([0.80, 0.74, 1.0])
+        def __init__(k, s, cfg, u, tau, t):
+            k.s, k.cfg, k.tau, k.t, k.cue = s, cfg, tau, t, cfg['T']; k.D = s.durs[s.cfgs.index(cfg)] if cfg in s.cfgs else tau / max(u, 1e-6); k.th = k.TH
+            if k.th: k.tau = float(cfg['thumb'])
+            s.lab = []; s.lsz = 27; s.lmap = {}; k.K = [200.0, 1 / 6.0, 20.0, 0.16, 1.0, 1.06]; k.sa = 0.0; k.cut(1.0)
+            if k.GO and k.LIB is None: k.setup()
+        def cut(k, a):
+            """Starts a shot that is a (0 to 1) there. Returns a. Shots are laid one over another in the order they are made."""
+            k.sa = float(a); k.go = k.GO and k.sa > 0.002; k.Vs, k.Ts, k.n, k.LP, k.SP, k.MV = [], [], 0, [], [], None; k.FL = [-1e9, -1, 1, 1, 1, 1, 0.06, 0, 0, 0]; return k.sa
+        def lit(k, p, col, r=1.0, soft=0.05): k.LP.append([*p, *col, r, soft])      # a small lamp at p
+        @classmethod
+        def mat(k, name, tex=None, col=(1, 1, 1), spec=0.0, rough=0.5, metal=0, thru=0.0, emit=0.0, ghost=0, mode=0, relief=0.0): k.MI[name] = len(k.MATS); k.MATS.append([-1 if tex is None else k.TI[tex], *col, spec, rough, metal, thru, emit, ghost, mode, relief])
+        def w(k, key, dur=0.8, lag=0.0): return float(ease((k.tau - (k.cue[key] if isinstance(key, str) else key) - lag) / dur))      # starts on the word
+        def to(k, key, dur=0.8, lag=0.0): return k.w(key, dur, lag - dur)                                                         # is there on the word
+        @staticmethod
+        def sp(x): x = np.clip(x, 0, 1); return 1 + 2.4 * (x - 1) ** 3 + 1.4 * (x - 1) ** 2                                      # arrives, goes a little past, settles
+        def flow(k, K):                                          # a path through keys (time, values...) that never stops dead and never overshoots
+            K = np.asarray(K, 'float64'); K = K[np.r_[True, np.diff(K[:, 0]) > 0.01]]; T_, V = K[:, 0], K[:, 1:]; q = float(np.clip(k.tau, T_[0], T_[-1] - 1e-4)); h = np.diff(T_)[:, None]; d = np.diff(V, axis=0) / h; m = np.zeros_like(V); w1, w2 = 2 * h[1:] + h[:-1], h[1:] + 2 * h[:-1]; ok = d[1:] * d[:-1] > 0
+            m[1:-1] = np.where(ok, (w1 + w2) / (w1 / np.where(ok, d[:-1], 1) + w2 / np.where(ok, d[1:], 1)), 0); i = min(int(np.searchsorted(T_, q, side='right') - 1), len(T_) - 2); H_ = float(h[i, 0]); f = (q - T_[i]) / H_
+            return V[i] * (2 * f ** 3 - 3 * f ** 2 + 1) + m[i] * H_ * (f ** 3 - 2 * f ** 2 + f) + V[i + 1] * (3 * f ** 2 - 2 * f ** 3) + m[i + 1] * H_ * (f ** 3 - f ** 2)
+        @classmethod
+        def noise(k, h, w, cy, cx, seed, oct=4):                 # soft noise that tiles
+            rs = np.random.RandomState(seed); o = np.zeros((h, w), 'float32'); a = 1.0
+            for q in range(oct):
+                g = rs.uniform(-1, 1, (max(2, cy), max(2, cx))).astype('float32'); g = np.pad(g, 2, mode='wrap'); big = cv2.resize(g, (int(w * g.shape[1] / max(2, cx)), int(h * g.shape[0] / max(2, cy))), interpolation=cv2.INTER_CUBIC); oy, ox = int(2 * h / max(2, cy)), int(2 * w / max(2, cx)); o += a * big[oy:oy + h, ox:ox + w]; a *= 0.5; cy *= 2; cx *= 2
+            return o
+        @classmethod
+        def tex(k, name, rgb, a=None):
+            """rgb in linear light 0..1; kept as square roots, with its smaller copies."""
+            i = len(k.TI); k.TI[name] = i; im = np.dstack([np.sqrt(np.clip(rgb, 0, 1)), np.zeros(rgb.shape[:2], 'float32') if a is None else np.clip(a, 0, 1)]).astype('float32'); L = [im]
+            while min(L[-1].shape[:2]) > 4 and len(L) < 12: q = L[-1].copy(); q[..., :3] **= 2; q = cv2.resize(q, (q.shape[1] // 2, q.shape[0] // 2), interpolation=cv2.INTER_AREA); q[..., :3] **= 0.5; L.append(q)
+            L = [np.ascontiguousarray((q * 255 + 0.5).astype('uint8')) for q in L]; k.X[name] = L
+            for j, q in enumerate(L): k.LIB.settex(i, j, q.ctypes.data_as(UP), q.shape[1], q.shape[0], len(L))
+        def add(k, V, T, mat):
+            if not k.go: return
+            T = np.asarray(T, 'int32'); m = np.broadcast_to(np.asarray([k.MI[q] for q in mat] if isinstance(mat, (list, tuple, np.ndarray)) else k.MI[mat], 'int32'), (len(T),)); k.Vs.append(np.asarray(V, 'float32')); k.Ts.append(np.concatenate([T + k.n, m[:, None]], 1).astype('int32')); k.n += len(V)
+        def quads(k, P, mat, uv=((0, 0), (1, 0), (1, 1), (0, 1)), tint=(1, 1, 1), mark=0.0, N=None):
+            """P (n,4,3)."""
+            if not k.go: return
+            P = np.asarray(P, 'float32').reshape(-1, 4, 3); n = len(P)
+            if not n: return
+            if N is None: N = np.cross(P[:, 1] - P[:, 0], P[:, 3] - P[:, 0])
+            V = np.zeros((n, 4, 12), 'float32'); V[..., :3] = P; V[..., 3:6] = np.asarray(N, 'float32').reshape(-1, 1, 3); uv = np.asarray(uv, 'float32'); V[..., 6:8] = uv if uv.ndim == 3 else uv[None]; tint = np.asarray(tint, 'float32'); V[..., 8:11] = tint[:, None] if tint.ndim == 2 else tint; mark = np.asarray(mark, 'float32'); V[..., 11] = mark[:, None] if mark.ndim == 1 else mark
+            i = np.arange(n)[:, None] * 4; T = np.concatenate([i + [0, 1, 2], i + [0, 2, 3]]); m = list(mat) * 2 if isinstance(mat, (list, tuple, np.ndarray)) else mat; k.add(V.reshape(-1, 12), T, m)
+        def lathe(k, c, prof, mat, seg=28, tint=(1, 1, 1), R=None, sq=1.0):
+            """A turned thing: (radius, height) from the bottom up."""
+            if not k.go: return
+            p = np.asarray(prof, 'float32'); d = np.gradient(p, axis=0); a = np.linspace(0, 2 * np.pi, seg + 1); ca, sa = np.cos(a), np.sin(a); m = len(p); V = np.zeros((m, seg + 1, 12), 'float32'); L_ = np.stack([p[:, :1] * ca, np.repeat(p[:, 1:], seg + 1, 1), p[:, :1] * sa * sq], -1); nn = np.stack([d[:, 1:] * ca, -np.repeat(d[:, :1], seg + 1, 1), d[:, 1:] * sa], -1); R = np.eye(3) if R is None else R
+            V[..., :3] = L_ @ np.asarray(R).T + np.asarray(c); V[..., 3:6] = nn @ np.asarray(R).T; V[..., 6] = a / 6.283 * 3; V[..., 7] = np.linspace(0, 1, m)[:, None]; V[..., 8:11] = tint; i = (np.arange(m - 1)[:, None] * (seg + 1) + np.arange(seg)[None]).ravel(); k.add(V.reshape(-1, 12), np.concatenate([np.stack([i, i + 1, i + seg + 2], 1), np.stack([i, i + seg + 2, i + seg + 1], 1)]), mat)
+        def tube(k, pts, r, mat, tint=(1, 1, 1), seg=7, mark=0.0):
+            if not k.go: return
+            p = np.asarray(pts, 'float32'); m = len(p); d = np.gradient(p, axis=0); d /= np.linalg.norm(d, axis=1)[:, None] + 1e-9; up = np.array([0, 1, 0.01]) if abs(d[:, 1]).mean() < 0.8 else np.array([0.01, 0, 1]); a1 = np.cross(d, up); a1 /= np.linalg.norm(a1, axis=1)[:, None] + 1e-9; a2 = np.cross(a1, d); a = np.linspace(0, 2 * np.pi, seg + 1); nn = a1[:, None] * np.cos(a)[None, :, None] + a2[:, None] * np.sin(a)[None, :, None]; r = np.broadcast_to(np.asarray(r, 'float32'), (m,)); V = np.zeros((m, seg + 1, 12), 'float32'); V[..., :3] = p[:, None] + nn * r[:, None, None]; V[..., 3:6] = nn; V[..., 6] = np.linspace(0, 1, m)[:, None]; V[..., 7] = a / 6.283; V[..., 8:11] = tint; V[..., 11] = mark
+            i = (np.arange(m - 1)[:, None] * (seg + 1) + np.arange(seg)[None]).ravel(); k.add(V.reshape(-1, 12), np.concatenate([np.stack([i, i + 1, i + seg + 2], 1), np.stack([i, i + seg + 2, i + seg + 1], 1)]), mat)
+        def eye(k, pos, at, f=1500, c=(960, 600), focus=None):
+            k.pos = np.asarray(pos, 'float32'); d = np.asarray(at, 'float32') - k.pos; k.dist = float(np.linalg.norm(d)); d = d / k.dist; r_ = np.cross((0, 1, 0), d) if abs(d[1]) < 0.999 else np.array([1.0, 0, 0]); r_ = r_ / np.linalg.norm(r_); k.ax = np.stack([r_, np.cross(d, r_), d]).astype('float32')
+            if k.th: a_ = k.cfg.get('fit', [960, 600, 1.0]); c = (c[0] + (1480 - a_[0]), c[1] + (560 - a_[1])); f = f * a_[2]
+            k.fc, k.cc = float(f), c; k.K[1] = 1 / (k.dist if focus is None else float(((np.asarray(focus, 'float32') - k.pos) @ k.ax[2]) if np.ndim(focus) else focus))
+        def pr(k, P): q = (np.asarray(P, 'float32') - k.pos) @ k.ax.T; z = np.maximum(q[..., 2], 0.05); return np.stack([k.cc[0] + k.fc * q[..., 0] / z, k.cc[1] - k.fc * q[..., 1] / z], -1)
+        def lab(k, x, y, txt, col, a=1.0, size=None):          # x = its middle, y = its top, in pixels; never lower than the captions allow
+            y = min(y, 856 - 1.15 * (size or k.s.lsz))
+            k.s.lab.append(((x - 960) / 540, (540 - y) / 540, 0.0, txt, np.asarray(col, 'float32'), float(np.clip(a, 0, 1))))
+            if size: k.s.lmap[txt] = size
+        def say(k, P, txt, col, a=1.0, size=None, dx=0, dy=0):
+            if a <= 0.004: return
+            m = k.pr(P); k.lab(float(m[0]) + dx, float(m[1]) + dy, txt, col, a, size)
+        def mesh(k, P, mat, uv=None, tint=(1, 1, 1), mark=0.0, N=None):
+            """A surface given as a grid of places (rows, columns, 3); it finds its own slopes."""
+            if not k.go: return
+            P = np.asarray(P, 'float32'); h, w = P.shape[:2]
+            if N is None: N = np.cross(np.gradient(P, axis=1), np.gradient(P, axis=0))
+            V = np.zeros((h, w, 12), 'float32'); V[..., :3] = P; V[..., 3:6] = N
+            if uv is None: uv = np.stack(np.meshgrid(np.linspace(0, 1, w), np.linspace(0, 1, h)), -1)
+            V[..., 6:8] = uv; V[..., 8:11] = tint; V[..., 11] = mark; i = (np.arange(h - 1)[:, None] * w + np.arange(w - 1)[None]).ravel(); k.add(V.reshape(-1, 12), np.concatenate([np.stack([i, i + 1, i + w + 1], 1), np.stack([i, i + w + 1, i + w], 1)]), mat)
+        @staticmethod
+        def face(d, up=(0, 1, 0)):      # a turn that points a turned thing's axis (its y) along d
+            d = np.asarray(d, 'float64'); d = d / np.linalg.norm(d); a = np.cross(d, up) if abs(np.dot(d, up)) < 0.999 else np.array([1.0, 0, 0]); a /= np.linalg.norm(a); return np.stack([a, d, np.cross(a, d)], 1)
+        def rod(k, A, B, r, mat, seg=20, tint=(1, 1, 1), caps=True):
+            A, B = np.asarray(A, 'float64'), np.asarray(B, 'float64'); L = float(np.linalg.norm(B - A))
+            if L < 1e-4: return
+            R = k.face((B - A) / L); k.lathe(A, [(r, 0), (r, L)], mat, seg, tint, R)
+            if caps: k.lathe(A, [(0, 0), (r, 0)], mat, seg, tint, R); k.lathe(A, [(r, L), (0, L)], mat, seg, tint, R)
+        def block(k, c, h, mat, R=None, tint=(1, 1, 1), e=0.02, uvs=0.5):
+            """A box whose edges are softened, so that they catch the light."""
+            if not k.go: return
+            h = np.asarray(h, 'float64'); R = np.eye(3) if R is None else np.asarray(R); e = min(e, 0.45 * h.min()); i = h - e; c = np.asarray(c, 'float64'); P, N = [], []
+            for a in range(3):
+                b, d = [(1, 2), (2, 0), (0, 1)][a]
+                for g in (-1, 1):
+                    q = np.zeros((4, 3)); q[:, a] = g * h[a]; q[:, b] = np.array([-1, 1, 1, -1]) * i[b]; q[:, d] = np.array([-1, -1, 1, 1]) * i[d]; n = np.zeros(3); n[a] = g; P.append(q); N.append(np.repeat(n[None], 4, 0))
+                    for g2 in (-1, 1): q = np.zeros((4, 3)); q[:2, a] = g * h[a]; q[:2, b] = g2 * i[b]; q[2:, a] = g * i[a]; q[2:, b] = g2 * h[b]; q[:, d] = np.array([-1, 1, 1, -1]) * i[d]; n1, n2 = np.zeros(3), np.zeros(3); n1[a] = g; n2[b] = g2; P.append(q); N.append(np.stack([n1, n1, n2, n2]))
+            for sx in (-1, 1):
+                for sy in (-1, 1):
+                    for sz in (-1, 1): g = np.array([sx, sy, sz]); q = np.array([g * (h[0], i[1], i[2]), g * (i[0], h[1], i[2]), g * (i[0], i[1], h[2]), g * (i[0], i[1], h[2])]); P.append(q); N.append(np.repeat((g / 1.732)[None], 4, 0))
+            P, N = np.array(P), np.array(N); V = np.zeros((len(P), 4, 12), 'float32'); V[..., :3] = P @ R.T + c; V[..., 3:6] = N @ R.T; ax = np.abs(N[:, 0]).argmax(1); u = np.array([1, 0, 0])[ax]; v = np.array([2, 2, 1])[ax]; I = np.arange(len(P)); V[..., 6] = np.stack([P[I, j, u] for j in range(4)], 1) * uvs + c[0] * 0.37 + 0.3; V[..., 7] = np.stack([P[I, j, v] for j in range(4)], 1) * uvs + c[2] * 0.53; V[..., 8:11] = tint; I = I[:, None] * 4; k.add(V.reshape(-1, 12), np.concatenate([I + [0, 1, 2], I + [0, 2, 3]]), mat)
+        def dots(k, C, r, mat, tint=(1, 1, 1), seg=14, rings=6, low=-0.35, mark=0.0):
+            """Many small balls at once (their lower halves left out). C (n,3); r, tint, mark may differ for each."""
+            if not k.go or not len(C): return
+            la, lo = np.linspace(low, np.pi / 2, rings), np.linspace(0, 2 * np.pi, seg + 1); N = np.stack([np.cos(la)[:, None] * np.cos(lo), np.repeat(np.sin(la)[:, None], seg + 1, 1), np.cos(la)[:, None] * np.sin(lo)], -1).reshape(-1, 3).astype('float32'); w = seg + 1; i = (np.arange(rings - 1)[:, None] * w + np.arange(seg)[None]).ravel(); T = np.concatenate([np.stack([i, i + 1, i + w + 1], 1), np.stack([i, i + w + 1, i + w], 1)]); C = np.asarray(C, 'float32'); n = len(C); r = np.broadcast_to(np.asarray(r, 'float32'), (n,)); V = np.zeros((n, len(N), 12), 'float32'); V[..., :3] = C[:, None] + N[None] * r[:, None, None]; V[..., 3:6] = N; tint = np.asarray(tint, 'float32'); V[..., 8:11] = tint[:, None] if tint.ndim == 2 else tint; V[..., 11] = np.broadcast_to(np.asarray(mark, 'float32'), (n,))[:, None]; k.add(V.reshape(-1, 12), (T[None] + (np.arange(n) * len(N))[:, None, None]).reshape(-1, 3), mat)
+        def floor(k, mat, x=(-9, 9), z=(-6, 6), y=0.0, uv=0.16, n=16, tint=(1, 1, 1), dents=None, glows=None, seen=True, fade=0.05, off=(0.0, 0.0)):
+            """A level ground; dents = places pressed into it: (x, z, width, depth) each. The balls mirror it (without its dents)."""
+            if seen: q = k.MATS[k.MI[mat]] if k.MATS else None; k.FL = [y, q[0], uv, *(np.array(q[1:4]) * tint), fade, 0, *off] if q else k.FL
+            if not k.go: return
+            X, Z = np.meshgrid(np.linspace(*x, n + 1), np.linspace(*z, n + 1)); Y = 0 * X; gx, gz = 0 * X, 0 * X
+            for a, b, w, d in (dents or []):
+                e = np.exp(-((X - a) ** 2 + (Z - b) ** 2) / w ** 2); rr = np.hypot(X - a, Z - b); lip = 0.16 * d * np.exp(-((rr - 1.9 * w) / (0.7 * w)) ** 2); Y += lip - d * e; gx += d * e * 2 * (X - a) / w ** 2 - lip * 2 * (rr - 1.9 * w) / (0.7 * w) ** 2 * (X - a) / (rr + 1e-4); gz += d * e * 2 * (Z - b) / w ** 2 - lip * 2 * (rr - 1.9 * w) / (0.7 * w) ** 2 * (Z - b) / (rr + 1e-4)
+            mk = 0.0
+            for a, b, w, q_ in (glows or []): mk = mk + q_ * np.exp(-((X - a) ** 2 + (Z - b) ** 2) / (w * w))
+            k.mesh(np.stack([X, Y + y, Z], -1), mat, np.stack([X * uv + off[0], Z * uv + off[1]], -1), tint, mark=mk, N=np.stack([-gx, 1 + 0 * X, -gz], -1))
+        def wall(k, mat, z=5, x=(-14, 14), y=(-0.5, 10), uv=0.14, tint=(1, 1, 1)): k.quads([[(x[0], y[1], z), (x[1], y[1], z), (x[1], y[0], z), (x[0], y[0], z)]], mat, [(x[0] * uv, -y[1] * uv), (x[1] * uv, -y[1] * uv), (x[1] * uv, -y[0] * uv), (x[0] * uv, -y[0] * uv)], tint, N=[(0, 0, -1)])
+        @staticmethod
+        def turn(ax, a):                                          # a turn by a about the axis ax
+            x, y, z = np.asarray(ax, 'float64') / (np.linalg.norm(ax) + 1e-12); c, s_ = math.cos(a), math.sin(a); C = 1 - c; return np.array([[c + x * x * C, x * y * C - z * s_, x * z * C + y * s_], [y * x * C + z * s_, c + y * y * C, y * z * C - x * s_], [z * x * C - y * s_, z * y * C + x * s_, c + z * z * C]], 'float32')
+        def moving(k, fn, shutter=0.55): k.MV = (fn, shutter / 30.0)      # fn(dt) puts down what moves fast, dt seconds away from now: it is drawn several times and averaged, as a shutter does
+        def crowd(k, x): return float(np.clip(x, 0, 1))
+        def shoot(k, box=(0, 0, 1920, 1080), sun=(-7, 8, -4), at=(0, 0.3, 0), width=5.5, col=(3.0, 2.95, 2.85), soft=0.5, sky=(0.20, 0.26, 0.31), bounce=(0.07, 0.08, 0.085), aoc=None, aow=9.0, aor=0.5, ao=1.0, cone=(0.5, 0.98), pool=None, studio=(0.0, 1.0, 0.3), pulse=0.0, bg=(0.012, 0.018, 0.022), left=None, right=None, top=None, top2=None, floor=0.30, side=0.14, bottom=(800, 930), bfloor=0.16, far=(0.036, 0.078)):
+            """Draws everything put down since the last cut, and lays it over the frame."""
+            if not k.go: return
+            sun, at = np.asarray(sun, 'float32'), np.asarray(at, 'float32'); d = at - sun; D_ = float(np.linalg.norm(d)); d /= D_; r_ = np.cross((0, 1, 0), d) if abs(d[1]) < 0.99 else np.array([1.0, 0, 0]); r_ /= np.linalg.norm(r_); u_ = np.cross(d, r_); foc = D_ / width; h_ = math.cos(math.atan(1 / foc)); up = np.array([0, 1, 0], 'float32'); hr = np.array([1.0, 0, 0]); hu = np.cross(up, hr); aoc = at if aoc is None else np.asarray(aoc, 'float32'); pc = pool or (0, 0, 0, 0, 0, 1)
+            L_ = np.array([*sun, *r_, *u_, *d, foc, 1.0, *col, 1 - (1 - h_) * cone[0], 1 - (1 - h_) * cone[1], soft, *sky, *bounce, 0, 1, 0, 0, *aoc, *hr, *hu, *up, 0.0, aow, aor, ao, *k.GOLD, pulse, 0, 0, *pc, 0, 0, 0, 0, 0, 0], 'float32'); cam = np.array([*k.pos, *k.ax.ravel(), k.fc, *k.cc, 0], 'float32'); IP = ctypes.POINTER(ctypes.c_int); cf = ctypes.c_float; Lf = k.LIB; MA = k.MA; bgc = np.array(bg, 'float32')
+            lp = np.zeros((12, 8), 'float32'); lp[:len(k.LP)] = np.array(k.LP[:12], 'float32').reshape(-1, 8); Lf.lamps(fp(lp), len(k.LP[:12])); Lf.studio(fp(np.array([*studio, 0], 'float32'))); Lf.ground(fp(np.array(k.FL, 'float32'))); Lf.paving(fp(np.array(getattr(k, 'PAVE', (1, 0, 0, 0, 1, 1)), 'float32'))); hold = (list(k.Vs), list(k.Ts), k.n, list(k.SP)); X0 = [int(v) for v in ((960, 0, 1920, 1080) if k.th else box)]
+            def pass_(H_, bx, geo):
+                V, T, sp = geo; Tp = T.ctypes.data_as(IP); sp_ = np.array(sp[:32], 'float32').reshape(-1, 12); Lf.balls(fp(np.ascontiguousarray(sp_)) if len(sp_) else None, len(sp_)); Lf.depthmap(fp(V), len(V), Tp, len(T), fp(MA), fp(L_), 2048, fp(k.SM), cf(0)); Lf.depthmap(fp(V), len(V), Tp, len(T), fp(MA), fp(L_[30:]), 768, fp(k.HM), cf(-50))
+                Lf.render(fp(V), len(V), Tp, len(T), fp(MA), fp(cam), fp(L_), fp(k.SM), 2048, fp(k.HM), 768, fp(k.GOB), 64, 1920, 1080, *bx, fp(H_), fp(bgc)); Lf.blown(None, fp(V), Tp, len(T), fp(MA), fp(cam), 1920, *bx, fp(H_))
+            def gather(dt):
+                k.Vs, k.Ts, k.n, k.SP = list(hold[0]), list(hold[1]), hold[2], list(hold[3]); n0 = k.n; k.MV[0](dt); mv = np.concatenate([v[:, :3] for v in k.Vs[len(hold[0]):]]) if len(k.Vs) > len(hold[0]) else None; return (np.ascontiguousarray(np.concatenate(k.Vs)), np.ascontiguousarray(np.concatenate(k.Ts)), k.SP), mv
+            H_ = k.HDR; H_[:] = 0; x0, y0, x1, y1 = X0
+            if k.MV is None:
+                if not k.Vs: return
+                pass_(H_, X0, (np.ascontiguousarray(np.concatenate(k.Vs)), np.ascontiguousarray(np.concatenate(k.Ts)), k.SP))
+            else:
+                sh = k.MV[1]; g0, ma = gather(-sh / 2); g1, mb = gather(sh / 2); mo = 0.0
+                if ma is not None and mb is not None and len(ma) == len(mb): za = (ma - k.pos) @ k.ax[2]; ok = za > 0.2; mo = float(np.abs(k.pr(ma[ok]) - k.pr(mb[ok])).max()) if ok.any() else 0.0
+                elif ma is not None or mb is not None: mo = 40.0
+                n = int(np.clip(mo / 4, 1, 24))
+                if n == 1 or k.th: pass_(H_, X0, gather(0.0)[0])
+                else:
+                    pass_(H_, X0, g0); Q = np.concatenate([q for q in (ma, mb) if q is not None]); fy = k.FL[0] if k.FL[0] > -1e8 else 0.0; dn = Q - sun; sh_ = sun + dn * ((fy - sun[1]) / np.minimum(dn[:, 1:2], -0.05)); Q = np.concatenate([Q, sh_[Q[:, 1] > fy]]); z_ = (Q - k.pos) @ k.ax[2]; near = (z_ < 0.25).any(); q = k.pr(Q[z_ >= 0.25]); b = X0 if near or not len(q) else [int(max(x0, q[:, 0].min() - 40)), int(max(y0, q[:, 1].min() - 40)), int(min(x1, q[:, 0].max() + 40)), int(min(y1, q[:, 1].max() + 40))]
+                    if b[2] > b[0] + 4 and b[3] > b[1] + 4:
+                        b = [b[0] // 2 * 2, b[1] // 2 * 2, b[2], b[3]]; sl = (slice(b[1], b[3]), slice(b[0], b[2])); acc = H_[sl].copy()
+                        ar_ = (b[2] - b[0]) * (b[3] - b[1]); n = min(n, 24 if getattr(k, 'fine', False) else 6 if ar_ > 900000 else 9 if ar_ > 300000 else 14 if ar_ > 120000 else 24)
+                        for j in range(1, n): pass_(k.HD2, b, gather(sh * (j / (n - 1) - 0.5))[0]); acc += k.HD2[sl]
+                        H_[sl] = acc / n
+            X, Y = np.arange(1920, dtype='float32')[None], np.arange(1080, dtype='float32')[:, None]; sm = lambda a, b, v: ease((v - a) / (b - a)); m = np.ones((1080, 1920), 'float32')
+            if k.th: m *= sm(1075, 1180, X)
+            else:
+                if top:
+                    a_, b_ = top
+                    if top2: w_ = sm(top2[0], top2[1], X); a_, b_ = a_ + (top2[2] - a_) * w_, b_ + (top2[3] - b_) * w_      # the fade sits higher at the right, where there are fewer words
+                    m *= floor + (1 - floor) * sm(a_, b_, Y)
+                if left: m *= side + (1 - side) * sm(left[0], left[1], X)
+                if right: m *= 1 - (1 - side) * sm(right[0], right[1], X)
+                m *= 1 - (1 - bfloor) * sm(bottom[0], bottom[1], Y)
+            if far: m *= cv2.GaussianBlur(ease((H_[..., 3] - far[0]) / (far[1] - far[0])).astype('float32'), (0, 0), 1.2)      # what is far off sinks into the film's ground
+            m[:y0] = 0; m[y1:] = 0; m[:, :x0] = 0; m[:, x1:] = 0; M_ = np.ascontiguousarray((m * k.AMT * k.sa).astype('float32')); K_ = np.array(k.K, 'float32'); gl = cv2.resize(H_[..., :3], (480, 270), interpolation=cv2.INTER_AREA)
+            if not np.isfinite(gl).all(): print('NOTE: a pixel without a value at', k.cfg['kind'], round(k.tau, 2)); np.nan_to_num(H_, copy=False, nan=0.0, posinf=4.0, neginf=0.0); gl = cv2.resize(H_[..., :3], (480, 270), interpolation=cv2.INTER_AREA)
+            hi = np.minimum(np.maximum(gl - 0.8, 0), 6); gl = np.ascontiguousarray((0.55 * cv2.GaussianBlur(hi, (0, 0), 4) + 0.45 * cv2.GaussianBlur(hi, (0, 0), 16)).astype('float32')); base = type(k).BASE; out = base.copy()
+            for ps in (0, 1): Lf.finish(fp(H_), 1920, 1080, x0, y0, x1, y1, fp(K_), fp(M_), base.ctypes.data_as(UP), out.ctypes.data_as(UP), fp(k.TMP), fp(gl), ps)
+            type(k).BASE = out
+        def spark(k, P, r, col, a):
+            """A far small light, laid on last: it is not hidden by the distance."""
+            if not k.go or a < 0.01: return
+            m = k.pr(P); x, y = float(m[0]), float(m[1]); R_ = int(r * 9) + 2; x0, x1, y0, y1 = max(0, int(x) - R_), min(1920, int(x) + R_), max(0, int(y) - R_), min(900, int(y) + R_)
+            if x1 <= x0 or y1 <= y0: return
+            X, Y = np.meshgrid(np.arange(x0, x1) - x, np.arange(y0, y1) - y); q = X * X + Y * Y; v = (1.25 * np.exp(-q / (r * r)) + 0.22 * np.exp(-q / (9 * r * r)) + 0.10 * np.exp(-np.abs(Y) / (0.35 * r)) * np.exp(-np.abs(X) / (2.6 * r))) * a * k.sa; B_ = type(k).BASE[y0:y1, x0:x1].astype('float32') / 255; type(k).BASE[y0:y1, x0:x1] = (255 * (1 - (1 - B_) * np.exp(-v[..., None] * np.asarray(col, 'float32') * 1.8))).clip(0, 255).astype('uint8')
+        def done(k): return k.s.base()[3:] + (0.0, 0.0)
+        # -- what things are made of
+        @classmethod
+        def fbm3(k, P, f, seed, oct=5, gain=0.5):
+            """Soft noise in space, read off at the places P, so that a ball's pattern has no seam and no pinched ends."""
+            from scipy.ndimage import map_coordinates
+            G = np.random.RandomState(seed).uniform(-1, 1, (32, 32, 32)).astype('float32'); o = 0; a = 1.0
+            for j in range(oct): q = (P * f + 7.3 * j + 50.0) % 32; o = o + a * map_coordinates(G, [q[..., 0], q[..., 1], q[..., 2]], order=1, mode='grid-wrap'); a *= gain; f *= 2.03
+            return o.astype('float32')
+        LEFTW = dict(box=(800, 0, 1920, 1080), left=(930, 1130), side=0.0)       # words at the left, picture at the right
+        RIGHTW = dict(box=(0, 0, 1130, 1080), right=(800, 990), side=0.0)      # the other way round
+        WAXC = np.array([0.135, 0.042, 0.300])                                    # the mark's violet
+        KIND = None
+        @classmethod
+        def setup(k):
+            src = os.path.join(HERE, 'seals92.c'); so = src[:-1] + 'so'
+            if not os.path.exists(src): src = '/tmp/recap/src/seals92.c'; so = src[:-1] + 'so'
+            if not os.path.exists(so) or os.path.getmtime(so) < os.path.getmtime(src): subprocess.check_call(['gcc', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-shared', '-fPIC', src, '-o', so, '-lm'])
+            k.LIB = ctypes.CDLL(so); k.HDR = np.zeros((1080, 1920, 4), 'float32'); k.HD2 = np.zeros((1080, 1920, 4), 'float32'); k.TMP = np.zeros((2, 540, 960, 4), 'float32'); k.SM = np.zeros((2048, 2048), 'float32'); k.HM = np.zeros((768, 768), 'float32'); k.GOB = np.ones((64, 64), 'float32'); mix = lambda a, b, w: np.array(a, 'float32') * (1 - w[..., None]) + np.array(b, 'float32') * w[..., None]
+            def art(w, h, draw, z=2): im = Image.new('L', (w * z, h * z), 0); draw(ImageDraw.Draw(im), z); return np.asarray(im.resize((w, h), Image.LANCZOS), 'float32') / 255
+            n = 1024; yy, xx = np.mgrid[0:n, 0:n].astype('float32'); rr = np.hypot(xx - 512, yy - 512) / 512; an = np.arctan2(yy - 512, xx - 512) / (2 * np.pi)
+            # laid paper: long fibres, a cloud, a few brown specks
+            f1, f2, f3 = k.noise(n, n, 300, 60, 1, 3), k.noise(n, n, 7, 7, 2, 5), k.noise(n, n, 130, 130, 3, 2); sp_ = ease((k.noise(n, n, 90, 90, 4, 2) - 0.80) / 0.2); k.tex('paper', mix((0.62, 0.545, 0.42), (0.43, 0.33, 0.215), np.clip(0.28 + 0.16 * f1 + 0.30 * f2 + 0.07 * f3 + 0.5 * sp_, 0, 1)), np.clip(0.5 + 0.16 * f1 + 0.05 * f3 + 0.25 * f2, 0, 1) * (1 - 0.55 * np.exp(-np.minimum(yy, n - yy) / 7)))
+            # the end of a rolled paper: one long spiral of edges, dark between the turns, a hollow in the middle
+            tn = 15.0; wob = 0.35 * k.noise(n, n, 5, 5, 11, 2); sp = (rr * tn - an + wob * (0.3 + rr)); fr = sp - np.floor(sp); ly = np.minimum(fr, 1 - fr) * 2; edge = ease((ly - 0.10) / 0.42); hole = ease((rr - 0.10) / 0.05); tone = 0.72 + 0.28 * np.sin(np.floor(sp) * 2.4) * 0.5 + 0.10 * k.noise(n, n, 60, 60, 12, 2); k.tex('spiral', np.array([0.60, 0.52, 0.395], 'float32') * ((0.20 + 0.80 * edge) * tone * (0.06 + 0.94 * hole))[..., None], np.clip((0.15 + 0.75 * edge + 0.06 * np.sin(np.floor(sp) * 1.7)) * hole, 0, 1))
+            # black stone with pale violet veins; its polish does the rest
+            a, b, c = k.noise(n, n, 3, 3, 21, 6), k.noise(n, n, 4, 4, 22, 6), k.noise(n, n, 18, 18, 23, 4); v1 = np.exp(-np.abs(a + 0.25 * b) * 26) * np.clip(0.55 + 0.8 * b, 0, 1); v2 = np.exp(-np.abs(b - 0.3 * a + 0.3) * 42) * np.clip(0.3 + a, 0, 1); k.tex('marble', mix(mix((0.0100, 0.0115, 0.0190), (0.0260, 0.0260, 0.0420), np.clip(0.45 + 0.5 * a + 0.2 * c, 0, 1)), (0.120, 0.112, 0.160), np.clip(0.75 * v1 + 0.5 * v2, 0, 1)))
+            # ink-blue velvet: a short pile, brushed here and there
+            p1, p2, p3 = k.noise(n, n, 380, 380, 31, 2), k.noise(n, n, 6, 6, 32, 4), k.noise(n, n, 60, 30, 33, 3); k.tex('velvet', np.array([0.0160, 0.0230, 0.0620], 'float32') * (1 + 0.30 * p1 + 0.34 * p2 + 0.14 * p3)[..., None], np.clip(0.5 + 0.22 * p1 + 0.20 * p3, 0, 1))
+            # rough dark plaster, and dark turned wood
+            r1, r2, r3 = k.noise(n, n, 44, 44, 41, 5), k.noise(n, n, 5, 5, 42, 5), k.noise(n, n, 260, 260, 43, 2); k.tex('wall', np.array([0.060, 0.064, 0.090], 'float32') * (1 + 0.20 * r1 + 0.26 * r2 + 0.08 * r3)[..., None], np.clip(0.5 + 0.24 * r1 + 0.07 * r3, 0, 1))
+            w1 = k.noise(n, n, 3, 2, 51, 3); v = yy / n * 9 + 0.9 * w1; rg = (0.5 + 0.5 * np.sin(6.283 * v)) ** 1.6; po = np.clip(k.noise(n, n, 320, 8, 52, 1) * 1.4 - 0.55, 0, 1); k.tex('wood', mix((0.030, 0.012, 0.010), (0.115, 0.046, 0.030), np.clip(0.45 + 0.4 * (rg - 0.5) + 0.25 * w1, 0, 1)) * (1 - 0.45 * po[..., None]), np.clip(0.6 - 0.35 * po, 0, 1))
+            br = k.noise(n, n, 300, 5, 61, 3); k.tex('brush', np.repeat((0.84 + 0.12 * br)[..., None], 3, 2).astype('float32')); pa = np.clip(0.5 + 0.7 * k.noise(n, n, 6, 6, 62, 5), 0, 1); k.tex('oldbrass', mix((0.90, 0.60, 0.25), (0.42, 0.24, 0.10), pa * 0.75) * (0.92 + 0.10 * br)[..., None], np.clip(0.5 + 0.1 * r1, 0, 1))
+            # what the seal says: a page with a turned corner, in a ring of beads. "A file exists", and nothing more: no tick, no cross
+            def page(d, z):
+                P = lambda *q: [(x * z, y * z) for x, y in q]
+                d.polygon(P((330, 232), (590, 232), (706, 348), (706, 792), (330, 792)), fill=255); d.polygon(P((590, 232), (590, 348), (706, 348)), fill=120)
+                for j, (a_, b_) in enumerate(((392, 540), (392, 644), (392, 610), (392, 644), (392, 560))): d.rounded_rectangle([a_ * z, (420 + 70 * j) * z, b_ * z, (420 + 70 * j + 30) * z], 15 * z, fill=70)
+                for j in range(44): q = 2 * math.pi * j / 44; x, y = 512 + 438 * math.cos(q), 512 + 438 * math.sin(q); d.ellipse([(x - 19) * z, (y - 19) * z, (x + 19) * z, (y + 19) * z], fill=230)
+            a = cv2.GaussianBlur(art(n, n, page), (0, 0), 5.0); ring = np.exp(-((rr - 0.765) / 0.014) ** 2) * 0.5; hg = np.clip(0.10 + 0.80 * np.maximum(a, ring) + 0.02 * r1, 0, 1); k.tex('emblem', (np.array([1.0, 1.0, 1.0], 'float32') * (0.80 + 0.28 * a + 0.05 * r1)[..., None]), hg)
+            # two ways of writing the same sort of thing: a hand, and a machine. Neither can be read, on purpose
+            rs = np.random.RandomState(7); W_, H_ = 896, 1152
+            def hand(d, z):
+                y = 120; j = 0
+                while y < 1060:
+                    big = j in (0,); stm = 5 <= j <= 7; x = 300 if big else (150 if stm else 96); end = 600 if big else (746 if stm else 800 - (rs.randint(0, 300) if j in (4, 8, 13) else rs.randint(0, 26))); am = 15 if big else 10.5; wd = 6 if big else 4.6
+                    while x < end:
+                        L = rs.randint(34, 104); m = max(3, int(L / 13)); q = []; ph = rs.uniform(0, 6)
+                        for i in range(m * 8 + 1): f = i / 8.0; up = 1.0 + 0.9 * (math.sin(2.3 * math.floor(f) + ph) > 0.55) + 0.0; q.append(((x + L * f / m + 4.2 * math.sin(6.283 * f)) * z, (y - am * up * (0.5 - 0.5 * math.cos(6.283 * f)) + am * 0.35 + (am * 0.9 if math.sin(1.7 * math.floor(f) + ph) > 0.86 else 0) * math.sin(3.1416 * (f % 1)) ** 2) * z))
+                        if x + L < end + 24: d.line(q, fill=255, width=int(wd * z), joint='curve')
+                        x += L + rs.randint(15, 24)
+                    y += 74 if big else 60; j += 1
+            def machine(d, z):
+                y = 96; j = 0; ind = [0, 1, 1, 2, 2, 1, 1, 2, 3, 3, 2, 1, 2, 2, 1, 0, 1, 1, 2, 2]; seg = [((0, 0), (1, 0)), ((0, 1), (1, 1)), ((0, 2), (1, 2)), ((0, 0), (0, 1)), ((0, 1), (0, 2)), ((1, 0), (1, 1)), ((1, 1), (1, 2)), ((0, 2), (1, 0)), ((0, 0), (1, 2))]
+                while y < 1070:
+                    x = 84 + 44 * ind[j % len(ind)]; end = min(x + rs.randint(330, 700), 812)
+                    while x < end:
+                        L = rs.randint(2, 9)
+                        for i in range(L):
+                            if x > 806: break
+                            for s_ in rs.choice(9, rs.randint(2, 5), replace=False, p=np.array([2, 2, 2, 2, 2, 2, 2, 1, 1]) / 16.0): (x0, y0), (x1, y1) = seg[s_]; d.line([((x + 10 * x0) * z, (y + 12 * y0) * z), ((x + 10 * x1) * z, (y + 12 * y1) * z)], fill=255, width=int(3.8 * z))
+                            x += 17
+                        x += 17
+                    y += 50; j += 1
+            pf = k.noise(H_, W_, 300, 60, 71, 3); pc = k.noise(H_, W_, 5, 5, 72, 5)
+            for nm, fn, base, ink in (('hand', hand, (0.62, 0.545, 0.42), (0.020, 0.022, 0.060)), ('machine', machine, (0.50, 0.53, 0.55), (0.016, 0.030, 0.045))): a = art(W_, H_, fn); k.tex(nm, np.array(base, 'float32') * (1 + 0.07 * pf + 0.10 * pc)[..., None] * (1 - 0.94 * a[..., None]) + np.array(ink, 'float32') * 0.94 * a[..., None], np.clip(0.5 + 0.2 * pf - 0.1 * a, 0, 1))
+            k.MATS.clear(); k.MI.clear(); m = k.mat; wx = k.WAXC; m('none'); m('paper', 'paper', spec=0.018, rough=0.50, relief=0.0016, thru=0.10); m('spiral', 'spiral', spec=0.01, rough=0.6, relief=0.020); m('marble', 'marble', spec=0.05, rough=0.15); m('velvet', 'velvet', spec=0.010, rough=0.75, relief=0.006); m('silk', 'velvet', (3.1, 2.3, 4.0), spec=0.05, rough=0.34, relief=0.004); m('wall', 'wall', spec=0.012, rough=0.6, relief=0.020); m('wood', 'wood', (1.3, 1.25, 1.2), spec=0.045, rough=0.24); m('bbrass', 'oldbrass', spec=0.92, rough=0.24, metal=1); m('pbrass', None, (0.96, 0.66, 0.30), 0.95, 0.13, 1); m('dbrass', 'oldbrass', (0.34, 0.30, 0.27), 0.5, 0.42, 1); m('copper', 'brush', (0.92, 0.47, 0.30), 0.9, 0.26, 1); m('steel', 'brush', (0.74, 0.78, 0.84), 0.92, 0.20, 1); m('iron', 'oldbrass', (0.30, 0.37, 0.66), 0.8, 0.36, 1); m('dsteel', 'brush', (0.20, 0.23, 0.27), 0.8, 0.34, 1)
+            m('wax', None, wx, spec=0.045, rough=0.24, mode=5); m('seal', 'emblem', wx, spec=0.045, rough=0.27, mode=5, relief=0.050); m('seals', 'emblem', wx * 1.15, spec=0.045, rough=0.30, mode=5, relief=0.020); m('cwax', None, (0.66, 0.56, 0.42), spec=0.035, rough=0.36, mode=5); m('flame', None, emit=1.0, ghost=1); m('black', None, (0.012, 0.014, 0.022), 0.05, 0.3); m('dark', None, (0.010, 0.008, 0.008), 0.02, 0.5); m('band', None, (0.030, 0.085, 0.100), 0.02, 0.5); m('china', None, (0.66, 0.68, 0.70), 0.05, 0.12); m('jet', None, (0.014, 0.013, 0.020), 0.06, 0.12); m('paint', None, spec=0.05, rough=0.2); m('pearl', None, (0.72, 0.68, 0.72), 0.10, 0.17, mode=5); m('water', None, (0.010, 0.048, 0.072), 0.06, 0.07); m('hand', 'hand', spec=0.012, rough=0.6, relief=0.003, thru=0.55); m('machine', 'machine', spec=0.012, rough=0.6, relief=0.003, thru=0.55); m('machinet', 'machine', (0.9, 0.9, 0.9), spec=0.0, rough=0.6, thru=1.0); m('handt', 'hand', (0.9, 0.9, 0.9), spec=0.0, rough=0.6, thru=1.0); m('lens', None, (0.97, 0.99, 1.0), 0.05, 0.02, ghost=1, mode=3, relief=0.02); m('ghost', None, emit=1.0, ghost=1); k.MA = np.array(k.MATS, 'float32')
+        # -- rolled papers, and the wax on their ends
+        @classmethod
+        def sealshape(k, seg, hi, seed=3, drip=0.0):
+            """Wax pressed on a round end of radius 1: (rings, seg+1) places, slopes and picture places. It overhangs the edge a little, never evenly."""
+            th = np.linspace(0, 2 * np.pi, seg + 1); rs = np.random.RandomState(seed); p = rs.uniform(0, 6.28, 5); lo = 1 + 0.045 * np.sin(2 * th + p[0]) + 0.040 * np.sin(3 * th + p[1]) + 0.030 * np.sin(5 * th + p[2]) + (0.014 * np.sin(9 * th + p[3]) if hi else 0)
+            pr = [(0.0, 0.075, 0), (0.35, 0.075, 0), (0.70, 0.075, 0), (0.755, 0.082, 0.2), (0.80, 0.135, 0.5), (0.855, 0.165, 0.8), (0.92, 0.155, 1), (0.99, 0.110, 1), (1.040, 0.045, 1), (1.050, -0.01, 1)] if hi else [(0.0, 0.08, 0), (0.72, 0.08, 0), (0.82, 0.155, 0.5), (0.96, 0.125, 1), (1.05, 0.0, 1)]
+            P, UV = [], []
+            for q, y, e in pr: r = q * (1 + (lo - 1) * e); r = np.maximum(r, 1.022) if q > 1.0 else r; P.append(np.stack([r * np.cos(th), 0 * th + y, r * np.sin(th)], -1)); s_ = min(q / 0.74, 1) * 0.485; UV.append(np.stack([0.5 + s_ * np.cos(th), 0.5 - s_ * np.sin(th)], -1))
+            if drip > 0:
+                d = np.zeros_like(th)
+                for a_, l_, w_ in ((3.6, 0.50, 0.15), (4.35, 0.95, 0.125), (5.15, 0.36, 0.17), (2.2, 0.55, 0.13), (0.9, 0.45, 0.14)): d = np.maximum(d, l_ * np.exp(-np.abs((th - a_) / (1.15 * w_)) ** 2.6))
+                d = d * drip
+                for f in (0.25, 0.5, 0.75, 0.93, 1.0): bulge = np.maximum(1.035, 1.045 * lo ** 0.6) + 0.035 * ease(d / 0.2) * math.sin(math.pi * min(1, f * 1.02)) ** 0.7; P.append(np.stack([bulge * np.cos(th), -0.02 - f * (0.05 + d), bulge * np.sin(th)], -1)); UV.append(UV[-1])
+                P.append(np.stack([0.995 * np.cos(th), -0.03 - (0.05 + d), 0.995 * np.sin(th)], -1)); UV.append(UV[-1])
+            P = np.array(P); Q = np.concatenate([P[:, -2:-1], P, P[:, 1:2]], 1); N = np.cross(np.gradient(Q, axis=1), np.gradient(Q, axis=0))[:, 1:-1]; N[0] = (0, 1, 0); return P.astype('float32'), N.astype('float32'), np.array(UV, 'float32')
+        def many(k, P, T, N, uv, C, R, S, mat, tint, mark=0.0):
+            """The same small thing put down many times. C (n,3) places, R (n,3,3) turns, S (n,3) sizes."""
+            n, m = len(C), len(P); V = np.zeros((n, m, 12), 'float32'); V[..., :3] = np.einsum('nij,nmj->nmi', R, P[None] * S[:, None]) + C[:, None]; V[..., 3:6] = np.einsum('nij,nmj->nmi', R, N[None] / np.maximum(S[:, None], 1e-4)); V[..., 6:8] = uv; V[..., 8:11] = np.asarray(tint, 'float32').reshape(-1, 1, 3); V[..., 11] = np.broadcast_to(np.asarray(mark, 'float32'), (n,))[:, None]; k.add(V.reshape(-1, 12), (T[None] + (np.arange(n) * m)[:, None, None]).reshape(-1, 3), mat)
+        @staticmethod
+        def strips(h, w): i = (np.arange(h - 1)[:, None] * w + np.arange(w - 1)[None]).ravel(); return np.concatenate([np.stack([i, i + 1, i + w + 1], 1), np.stack([i, i + w + 1, i + w], 1)])
+        def rolls(k, C, R, r, h, seal=None, seg=14, tint=None, hi=False, bottom=True, band=True, mark=0.0, top=True, wax='seals', stint=None):
+            """Rolled papers. C: the middle of each one's foot; R: how it is turned (its length runs along its own y); seal: 0 to 1, how much of the wax is there."""
+            if not k.go or not len(C): return
+            C = np.asarray(C, 'float32').reshape(-1, 3); n = len(C); R = np.broadcast_to(np.asarray(R, 'float32'), (n, 3, 3)); S = np.broadcast_to(np.array([r, h, r], 'float32'), (n, 3)); th = np.linspace(0, 2 * np.pi, seg + 1); key = (seg, hi); rs = np.random.RandomState(99); tint = (0.86 + 0.24 * rs.uniform(0, 1, (max(n, 900), 1)) * np.array([1, 0.98, 0.94]))[:n] if tint is None else np.asarray(tint)
+            if key not in k.CA:
+                rad = 1 - 0.045 * th / (2 * np.pi); ys = np.array([0, 0.012, 0.5, 0.988, 1.0]); e = np.array([0.965, 1, 1, 1, 0.965]); P = np.stack([rad * np.cos(th) * e[:, None], np.repeat(ys[:, None], seg + 1, 1), rad * np.sin(th) * e[:, None]], -1); N = np.stack([np.cos(th) + 0 * ys[:, None], np.repeat(np.array([-0.5, 0, 0, 0, 0.5])[:, None], seg + 1, 1), np.sin(th) + 0 * ys[:, None]], -1); uv = np.stack([np.repeat(ys[:, None] * 1.1, seg + 1, 1), np.repeat((th / 6.283 * 1.0)[None], 5, 0)], -1)
+                q = np.array([0, 0.5, 0.966])[:, None]; E_ = np.stack([q * rad * np.cos(th), 0 * q + 1.0 + 0 * th, q * rad * np.sin(th)], -1); E2 = E_ * np.array([1, 0, 1]); uvE = np.stack([0.5 + 0.5 * q * np.cos(th), 0.5 - 0.5 * q * np.sin(th)], -1); B_ = np.stack([np.stack([1.018 * np.cos(th), 0 * th + y, 1.018 * np.sin(th)], -1) for y in (0.455, 0.545)]); k.CA[key] = (P, N, uv, E_, E2, uvE, B_)
+            P, N, uv, E_, E2, uvE, B_ = k.CA[key]; f = lambda a, c=3: a.reshape(-1, c).astype('float32'); w = seg + 1
+            k.many(f(P), k.strips(5, w), f(N), f(uv, 2), C, R, S, 'paper', tint, mark); up = np.broadcast_to(np.array([0, 1.0, 0]), E_.shape); k.many(f(E_), k.strips(3, w), f(up), f(uvE, 2), C, R, S, 'spiral', tint, mark) if top else None
+            if bottom: k.many(f(E2), k.strips(3, w), f(-up), f(uvE, 2), C, R, S, 'spiral', tint, mark)
+            if band: k.many(f(B_), k.strips(2, w), f(B_ * np.array([1, 0, 1])), f(uvE[:2], 2), C, R, S, 'band', np.ones((n, 3)))
+            if seal is not None:
+                seal = np.broadcast_to(np.asarray(seal, 'float32'), (n,)); on = np.where(seal > 0.01)[0]
+                if len(on):
+                    kk = ('seal', seg, hi)
+                    if kk not in k.CA: k.CA[kk] = k.sealshape(144 if hi else 16, hi, drip=0.55 if hi else 0.0)
+                    P, N, uv = k.CA[kk]; Ry = np.stack([rot_y(a) for a in np.random.RandomState(5).uniform(0, 6.28, 900)])[on] if n > 1 else np.eye(3)[None]; Ce = C[on] + np.einsum('nij,j->ni', R[on], np.array([0, h, 0])); z = seal[on]; Sz = np.stack([r * z, r * (0.5 + 0.5 * z), r * z], 1); em = P.shape[0]
+                    k.many(f(P), k.strips(em, P.shape[1]), f(N), f(uv, 2), Ce.astype('float32'), np.einsum('nij,njk->nik', R[on], Ry), Sz.astype('float32'), wax, np.ones((len(on), 3)) if stint is None else np.asarray(stint)[on], mark if np.ndim(mark) == 0 else np.asarray(mark)[on])
+        # -- candles. Six of them all through the film, one for each guess, always in the order the guesses were written and always the same six heights
+        CH = (0.98, 0.80, 1.08, 0.86, 1.02, 0.78)
+        def macro(k, an, others=True):
+            """The mark itself, very large, with other sealed rolls behind it."""
+            k.rolls([(0, -3.2, 0)], rot_y(0.5), 1.0, 3.2, None, 72, bottom=False, tint=(1, 1, 1)); P, N, uv = k.CA['macro'] if 'macro' in k.CA else k.CA.setdefault('macro', k.sealshape(180, True, drip=0.8)); k.mesh(P, 'seal', uv, N=N)
+            if others: k.rolls([(-2.6, -3.2, 1.9), (2.5, -3.2, 2.2), (-0.5, -3.2, 3.9), (-4.6, -3.2, 4.4), (1.9, -3.2, 5.4)], np.eye(3), 0.95, 2.6, np.ones(5), 36, hi=True, bottom=False, wax='seal')
+            k.lit((1.7 * math.sin(an), 0.62, 1.7 * math.cos(an)), np.array([1.0, 0.66, 0.40]) * 2.2, 1.0, 0.1)
+        def candle(k, c, r, h, lit=1.0, seed=0, glow=1.0, lean=0.0):
+            """A candle with a run-down rim. lit: 1 burning, 0 out. Its flame is light, and it brings a small lamp of its own."""
+            if not k.go: return
+            c = np.asarray(c, 'float64'); rs = np.random.RandomState(seed + 40); th = np.linspace(0, 2 * np.pi, 33); p = rs.uniform(0, 6.28, 6); d = np.zeros_like(th)
+            for j in range(5): a_ = rs.uniform(0.3, 6.0); d = np.maximum(d, rs.uniform(0.12, 0.6) * np.exp(-((th - a_) / rs.uniform(0.12, 0.2)) ** 4))
+            rim = 1 + 0.05 * np.sin(2 * th + p[0]) + 0.03 * np.sin(3 * th + p[1]); ht = h * (1 + 0.012 * np.sin(2 * th + p[2])); rows = [(1.0, 0 * th)] + [(1.0 + 0.085 * ease((d * h * f - (1 - f) * 0) / 0.02) * 0, 0 * th) for f in ()]; G, M_ = [], []
+            for f in (0.0, 0.25, 0.5, 0.62, 0.72, 0.8, 0.88, 0.94, 0.98): ins = ease((f - (1 - d)) / 0.05); G.append(np.stack([r * rim ** 0.5 * (1 + 0.10 * ins) * np.cos(th), f * ht, r * rim ** 0.5 * (1 + 0.10 * ins) * np.sin(th)], -1)); M_.append(0 * th + f)
+            for q, y in ((1.02, 1.0), (0.94, 1.012), (0.80, 0.995), (0.55, 0.975), (0.0, 0.97)): G.append(np.stack([r * rim * q * np.cos(th), y * ht + 0.0 * th, r * rim * q * np.sin(th)], -1)); M_.append(0 * th + 1)
+            G = np.array(G); M_ = np.array(M_); Q = np.concatenate([G[:, -2:-1], G, G[:, 1:2]], 1); N = np.cross(np.gradient(Q, axis=1), np.gradient(Q, axis=0))[:, 1:-1]; ab = h * (1 - M_); gl = lit * glow * 0.50 * np.exp(-ab / (1.6 * r)); k.mesh(G + c, 'cwax', tint=(1, 1, 1), mark=gl, N=N); t_ = c + np.array([0, 0.97 * h, 0]); wk = 0.34 * r + 0.05; k.tube(np.array([t_ + (0, 0, 0), t_ + (0.004, wk * 0.5, 0), t_ + (0.03 * r + 0.004, wk, 0)]), 0.055 * r + 0.004, 'dark', seg=6)
+            if lit > 0.02:
+                q = np.linspace(0, 1, 15); H_ = (1.75 * r + 0.10) * (0.35 + 0.65 * lit); fl = 1 + 0.05 * math.sin(5.1 * k.t + 2 * seed) + 0.03 * math.sin(8.7 * k.t + seed); rad = 0.40 * r * (0.5 + 0.5 * lit) * np.sin(np.pi * np.clip(q, 0, 1) ** 0.62) ** 1.15 * (1 - 0.25 * q) + 0.001; sx = (lean + 0.05 * math.sin(2.3 * k.t + 1.7 * seed) + 0.03 * math.sin(4.9 * k.t + seed)) * H_; tt = np.linspace(0, 2 * np.pi, 15); F = np.stack([rad[:, None] * np.cos(tt) + (sx * q ** 2)[:, None], np.repeat((q * H_ * fl)[:, None], 15, 1), rad[:, None] * np.sin(tt)], -1) + t_ + np.array([0, wk * 0.35, 0])
+                c0, c1, c2 = np.array([0.10, 0.16, 0.9]), np.array([4.6, 2.7, 0.95]), np.array([3.4, 1.15, 0.22]); tn = (c0 * (1 - ease(q / 0.28))[:, None] + c1 * ease(q / 0.28)[:, None]) * (1 - ease((q - 0.45) / 0.55))[:, None] + c2 * ease((q - 0.45) / 0.55)[:, None]; k.mesh(F, 'flame', tint=np.repeat(tn[:, None], 15, 1) * (0.3 + 0.7 * lit)); k.lit(t_ + np.array([sx * 0.4, wk + 0.45 * H_, 0]), np.array([1.0, 0.56, 0.23]) * 2.6 * lit * glow * (1 + 0.05 * math.sin(6.1 * k.t + 3 * seed)), 3.2 * r + 0.25, 0.02)
+            return t_ + np.array([0, wk, 0])
+        def smoke(k, p, since, seed=0, a=1.0, size=1.0, fade=None):
+            """A thread of smoke from p, begun 'since' seconds ago; laid on after the shot is drawn."""
+            if not k.go or since <= 0 or a <= 0.01: return
+            n = 90; q = np.linspace(0, 1, n); age = q * min(since, 3.4); y = 0.62 * age * size; sw = 0.030 + 0.13 * (age / 3.4) ** 1.4; x = sw * np.sin(3.1 * y / size - 2.2 * k.t + seed) * size + 0.05 * np.sin(1.3 * y - k.t) * age * 0.5; z = 0.02 * np.cos(2 * y); m = k.pr(np.stack([p[0] + x, p[1] + y, p[2] + z], 1)); u_ = k.fc / max(0.1, float((np.asarray(p, 'float32') - k.pos) @ k.ax[2])); L = np.zeros((540, 960), 'float32'); al = np.exp(-age / 1.3) * ease(age / 0.10) * np.clip(1.0 - ease((since - 3.0) / 2.4), 0, 1)
+            for i in range(n - 1):
+                w_ = max(1.5, (0.016 + 0.045 * age[i]) * size * u_ / 2); B_ = np.zeros_like(L) if False else None; x0, y0 = m[i] / 2; X0, X1, Y0, Y1 = int(max(0, x0 - 3 * w_)), int(min(960, x0 + 3 * w_ + 1)), int(max(0, y0 - 3 * w_)), int(min(450, y0 + 3 * w_ + 1))
+                if X1 <= X0 or Y1 <= Y0: continue
+                yy, xx = np.mgrid[Y0:Y1, X0:X1]; L[Y0:Y1, X0:X1] = np.maximum(L[Y0:Y1, X0:X1], al[i] * np.exp(-((xx - x0) ** 2 + (yy - y0) ** 2) / (w_ * w_)))
+            L = cv2.resize(cv2.GaussianBlur(L, (0, 0), 1.5), (1920, 1080))[..., None] * 0.50 * a * k.sa * k.AMT; L = L if fade is None else L * ease((np.arange(1080, dtype='float32')[:, None, None] - fade[0]) / (fade[1] - fade[0])); type(k).BASE = (type(k).BASE * (1 - L) + np.array([176, 182, 206], 'float32') * L).clip(0, 255).astype('uint8')
+        # -- the checker: a lock cut open. Its pins ride on the key, and they meet on one line only when every tooth is in its place
+        CUT = np.array([0.56, 0.74, 0.47, 0.68, 0.52])
+        def keyline(k, x):
+            """Height of the key's edge at x, measured from the key's own home."""
+            X = [-2.6, -1.42, -1.34]; Y = [0.84, 0.84, 0.84]; px = -1.0 + 0.5 * np.arange(5)
+            for j in range(5):
+                X += [px[j] - 0.085, px[j] + 0.085]; Y += [k.CUT[j]] * 2
+                if j < 4: X += [px[j] + 0.25]; Y += [max(k.CUT[j], k.CUT[j + 1]) + 0.115]
+            X += [1.20, 1.36]; Y += [0.50, 0.34]; return np.interp(x, X, Y)
+        def keyshape(k, O, R, s, twist=0.0, sc=1.0, mat='steel'):
+            if not k.go: return
+            O = np.asarray(O, 'float64'); ax = np.array([0, 0.60, 0.02]); Rt = k.turn((1, 0, 0), twist); W = lambda P: (((np.asarray(P, 'float64') - ax) @ Rt.T + ax) * sc) @ R.T + O; px = np.unique(np.r_[np.linspace(-2.05, 1.36, 70), (-1.0 + 0.5 * np.arange(5)[:, None] + np.array([-0.085, 0.085])).ravel()]); top = k.keyline(px); bot = 0.30 + 0.0 * px; z0, z1 = -0.05, 0.09; x = px + s
+            F = np.stack([np.stack([x, bot, 0 * x + z0], 1), np.stack([x, top - 0.018, 0 * x + z0], 1), np.stack([x, top, 0 * x + z0 + 0.018], 1), np.stack([x, top, 0 * x + z1], 1)]); n_ = np.array([[0, 0, -1.0]] * 2); tl = np.gradient(top, px); N1 = np.broadcast_to(np.array([0, 0, -1.0]), (2, len(x), 3)); k.mesh(W(F[:2]), mat, np.stack([np.stack([x * 0.3, 0 * x], 1), np.stack([x * 0.3, 0 * x + 0.3], 1)]), N=N1 @ Rt.T @ R.T); N2 = np.stack([-tl, 1 + 0 * tl, 0 * tl], 1); k.mesh(W(F[1:3]), mat, N=np.stack([N2 * 0.7 + (0, 0, -0.7), N2]) @ Rt.T @ R.T); k.mesh(W(F[2:4]), mat, N=np.stack([N2, N2]) @ Rt.T @ R.T)
+            g = [(x0 + s, 0.455 + 0.0 * x0, z0 - 0.004) for x0 in (-1.5, 1.1)]; k.quads([W([(-1.5 + s, 0.395, z0 - 0.003), (1.12 + s, 0.395, z0 - 0.003), (1.12 + s, 0.365, z0 - 0.003), (-1.5 + s, 0.365, z0 - 0.003)])], 'dsteel', N=[(R @ Rt @ np.array([0, 0, -1.0]))])
+            k.quads([W([(x[0], 0.30, z0), (x[-1], 0.30, z0), (x[-1], 0.30, z1), (x[0], 0.30, z1)])], mat, N=[R @ np.array([0, -1.0, 0])])
+            a = np.linspace(0, 2 * np.pi, 49); c0 = np.array([-2.55 + s, 0.58, 0.02]); q = np.linspace(0, 2 * np.pi, 13); ring = np.stack([np.stack([c0[0] + (0.40 + 0.115 * np.cos(v)) * np.cos(a) * 1.06, c0[1] + (0.40 + 0.115 * np.cos(v)) * np.sin(a), c0[2] + 0.075 * np.sin(v) + 0 * a], -1) for v in q]); k.mesh(W(ring), mat)
+        def lock(k, O, R, s=0.0, sc=1.0, glow=0.0, key=True, twist=0.0, rest=0.0):
+            """The cut-open lock at O. s: how far the key still is from home (minus: to the left)."""
+            if not k.go: return
+            O = np.asarray(O, 'float64'); W = lambda P: (np.asarray(P, 'float64') * sc) @ R.T + O; B = lambda c, h, m, t=(1, 1, 1): k.block(W(c), np.array(h) * sc, m, R, t, e=0.022 * sc, uvs=0.6 / sc); px = -1.0 + 0.5 * np.arange(5); SH = 0.95; tp = np.maximum(k.keyline(px - s) if key else 0 * px + 0.34, 0.34)
+            if s < -2.45 or not key: tp = 0 * px + 0.34
+            B((0.02, 1.03, 0.42), (1.52, 1.27, 0.14), 'dbrass'); edges = np.r_[-1.5, np.repeat(px, 2) + np.tile([-0.125, 0.125], 5), 1.54]
+            for j in range(6): a_, b_ = edges[2 * j], edges[2 * j + 1]; B(((a_ + b_) / 2, (SH + 0.014 + 2.02) / 2, 0.13), ((b_ - a_) / 2, (2.02 - SH - 0.014) / 2, 0.16), 'bbrass'); B(((a_ + b_) / 2, (0.875 + SH - 0.010) / 2, 0.13), ((b_ - a_) / 2, (SH - 0.010 - 0.875) / 2, 0.15), 'copper')
+            B((0.02, 2.16, 0.13), (1.52, 0.135, 0.18), 'bbrass'); B((0.02, 0.14, 0.13), (1.52, 0.145, 0.15), 'copper'); B((0.02, -0.15, 0.13), (1.52, 0.135, 0.18), 'bbrass'); B((1.62, 1.01, 0.13), (0.10, 1.30, 0.20), 'bbrass'); B((1.50, 0.58, 0.13), (0.045, 0.30, 0.14), 'copper')
+            for j in range(5):
+                x = px[j]; r_ = 0.108; y0, y1 = tp[j], tp[j] + SH - k.CUT[j]; y2 = y1 + 0.34; rd = lambda a, b, m, e=0.018: k.lathe(W((x, 0, 0.10)), np.array([(0, a), (r_ * 0.45, a), (r_, a + 0.07), (r_, b - e), (r_ - e, b), (0, b)]) * sc, m, 22, R=R); rd(y0, y1, 'pbrass'); k.lathe(W((x, 0, 0.10)), np.array([(0, y1 + 0.004), (r_ - 0.018, y1 + 0.004), (r_, y1 + 0.022), (r_, y2 - 0.018), (r_ - 0.018, y2), (0, y2)]) * sc, 'steel', 22, R=R); q = np.linspace(0, 1, 72); an = q * 2 * np.pi * 6.5; k.tube(W(np.stack([x + 0.070 * np.cos(an), y2 + (2.02 - y2) * q, 0.10 + 0.070 * np.sin(an)], 1)), 0.0165 * sc, 'steel', seg=6)
+            if glow > 0.01: k.quads([W([(-1.46, SH + 0.013, -0.02), (1.50, SH + 0.013, -0.02), (1.50, SH - 0.009, -0.02), (-1.46, SH - 0.009, -0.02)])], 'ghost', tint=np.array([2.6, 1.9, 0.9]) * glow + 0.02, N=[R @ np.array([0, 0, -1.0])])
+            if key: k.keyshape(O, R, s, twist, sc)
+        # -- small things
+        def sheet(k, c, w, h, R, mat, curl=0.0, tint=(1, 1, 1), seed=0, n=18, mark=0.0):
+            """A sheet of paper, its middle at c, lying in its own x z (its head towards +z), with a lazy curl."""
+            if not k.go: return
+            X, Z = np.meshgrid(np.linspace(-0.5, 0.5, n), np.linspace(0.5, -0.5, n)); Y = curl * ((2 * np.abs(X)) ** 3 * 0.6 + (2 * np.abs(Z)) ** 4 * 0.5 * (1 + 0.5 * np.sin(3 * X + seed))) + 0.012 * np.sin(5 * X + seed) * np.cos(4 * Z + 2 * seed) * (1 + curl); P = np.stack([X * w, Y, Z * h], -1); k.mesh(P @ np.asarray(R).T + np.asarray(c), mat, np.stack([X + 0.5, 0.5 - Z], -1), tint, mark)
+        def stamp(k, c, r):
+            """The seal stamp, its face at c."""
+            k.lathe(c, np.array([(0, 0.0), (0.97, 0.0), (1.0, 0.03), (1.0, 0.34), (0.96, 0.42), (0.80, 0.46), (0.50, 0.56), (0.38, 0.72), (0.34, 0.95), (0.44, 1.05), (0.46, 1.14), (0.40, 1.22)]) * r, 'pbrass', 56); k.lathe(c, np.array([(0.34, 1.20), (0.44, 1.30), (0.60, 1.62), (0.66, 2.05), (0.60, 2.50), (0.46, 2.84), (0.42, 3.05), (0.56, 3.35), (0.62, 3.60), (0.50, 3.86), (0.0, 3.96)]) * r, 'wood', 48)
+        def dish(k, c, share, hot=1.0):
+            """A turned brass dish with a round channel in it, ten studs for the tenths; violet wax has run round 'share' of the channel, from the top, the way a clock turns."""
+            if not k.go: return
+            k.lathe(c, np.array([(0, 0.16), (0.90, 0.16), (0.935, 0.175), (0.965, 0.19), (0.985, 0.175), (0.995, 0.03), (1.01, 0.02), (1.43, 0.02), (1.445, 0.03), (1.455, 0.175), (1.475, 0.19), (1.76, 0.20), (1.86, 0.185), (1.92, 0.13), (1.90, 0.02), (1.80, -0.06), (1.2, -0.12)]), 'bbrass', 120)
+            a = 2 * np.pi * np.arange(10) / 10; k.dots(np.stack([1.62 * np.sin(a), 0 * a + 0.195, 1.62 * np.cos(a)], 1) + c, np.where(np.arange(10) == 0, 0.062, 0.040), 'pbrass', low=0.0)
+            if share > 0.003:
+                e = share * 2 * np.pi; rc, rw = 1.22, 0.228; n = max(8, int(150 * share)); th = np.r_[np.linspace(0, e, n), e + np.linspace(0.02, 1, 9) * 0.17]; fa = np.r_[np.ones(n), np.sqrt(np.maximum(0, 1 - np.linspace(0.02, 1, 9) ** 2))]; st = np.sqrt(np.clip(th / 0.10, 0, 1)) * 0 + np.sqrt(np.clip(1 - (1 - np.clip(th / 0.12, 0, 1)) ** 2, 0, 1)); fa = np.minimum(fa, st); q = np.linspace(-1, 1, 15); hh = 0.155 * (1 - np.abs(q) ** 3.2) ** 0.6; rip = 1 + 0.05 * np.sin(13 * th) * np.exp(-(e - th) / 2.0) + 0.02 * np.sin(31 * th); rr = rc + rw * q[:, None] * fa; y = 0.02 + hh[:, None] * fa ** 0.8 * rip; P = np.stack([rr * np.sin(th), y, rr * np.cos(th)], -1) + c; fr = hot * np.exp(-np.maximum(0, e + 0.1 - th) / 0.30); k.mesh(P, 'wax', mark=0.16 * fr)
+        def swan(k, c, yaw, sc, mat, beak=(0.80, 0.30, 0.05), seed=0):
+            """A small china swan."""
+            if not k.go: return
+            R = rot_y(yaw) * sc; c = np.asarray(c, 'float64'); q = np.linspace(0, 1, 26); th = np.linspace(0, 2 * np.pi, 33); x = -0.98 + 1.75 * q; w = 0.44 * np.sin(np.pi * np.clip(q, 0, 1) ** 0.80) ** 0.62 + 0.0; h = 0.37 * np.sin(np.pi * np.clip(q, 0, 1) ** 0.95) ** 0.60; yc = 0.33 + 0.30 * (1 - q) ** 3.2 + 0.05 * q ** 3; w[0] = h[0] = w[-1] = h[-1] = 0.004
+            P = np.stack([np.repeat(x[:, None], 33, 1), yc[:, None] + h[:, None] * np.sin(th) * np.where(np.sin(th) > 0, 0.95, 0.88), w[:, None] * np.cos(th)], -1); k.mesh(P @ R.T + c, mat)
+            for g in (-1, 1):      # folded wings, in three overlapping rows of feathers
+                for f, (ln, ht, off) in enumerate(((1.28, 0.36, 0.0), (1.02, 0.29, 0.035), (0.72, 0.21, 0.065))):
+                    u_ = np.linspace(0, 1, 22); v = np.linspace(-1, 1, 11); X = 0.42 - ln * u_; wd = ht * np.sin(np.pi * u_ ** 0.72) ** 0.7 * (1 + 0.10 * np.abs(np.sin(u_ * 9 + f))); Y = 0.47 + 0.05 * f + 0.33 * u_ ** 2.0 + wd * v[:, None] * 0.92; Z = g * (0.36 + off + 0.10 * (1 - v[:, None] ** 2) * np.sin(np.pi * u_) ** 0.5 - 0.20 * np.maximum(0, v[:, None]) ** 2 - 0.15 * u_ ** 2); k.mesh(np.stack([np.broadcast_to(X, Y.shape), Y, Z], -1) @ R.T + c, mat)
+            T_ = np.array([(0, 0.52, 0.42), (0.12, 0.66, 0.50), (0.24, 0.78, 0.68), (0.37, 0.74, 0.92), (0.52, 0.60, 1.13), (0.66, 0.55, 1.33), (0.80, 0.64, 1.50), (0.92, 0.80, 1.52), (1.0, 0.93, 1.44)]); f = np.linspace(0, 1, 44); px = np.interp(f, T_[:, 0], T_[:, 1]); py = np.interp(f, T_[:, 0], T_[:, 2]); g_ = lambda a: cv2.GaussianBlur(np.pad(a, 6, mode='reflect', reflect_type='odd').astype('float32').reshape(1, -1), (0, 0), 2.2).ravel()[6:-6]; px, py = g_(px), g_(py); r = 0.215 * (1 - f) ** 1.6 + 0.088 + 0.045 * np.exp(-((f - 0.93) / 0.07) ** 2); r[-1] = 0.045; tx, ty = np.gradient(px), np.gradient(py); tl = np.hypot(tx, ty); tx, ty = tx / tl, ty / tl; v = np.linspace(0, 2 * np.pi, 25); nk = np.stack([-ty[:, None] * np.cos(v), tx[:, None] * np.cos(v), np.repeat(np.sin(v)[None], 44, 0)], -1); k.mesh((np.stack([px, py, 0 * px], 1)[:, None] + nk * r[:, None, None] * np.array([1, 1, 0.92])) @ R.T + c, mat, N=nk @ R.T)
+            e = np.stack([px, py, 0 * px], 1)[-1]; d = np.array([0.80, -0.50, 0]) / 0.943; k.tube(np.stack([e - d * 0.03 + d * 0.28 * v for v in np.linspace(0, 1, 9)]) @ R.T + c, np.array([0.062, 0.060, 0.055, 0.050, 0.046, 0.042, 0.036, 0.027, 0.006]) * sc, 'paint', beak, 12); k.dots(np.stack([(e + (-0.045, 0.045, g * 0.085)) for g in (-1, 1)]) @ R.T + c, 0.017 * sc, 'paint', (0.005, 0.005, 0.006), low=-1.5)
+        def chain(k, pts, size, mat='steel'):
+            """A chain along the places pts; every second link stands on edge."""
+            if not k.go: return
+            p = np.asarray(pts, 'float64'); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; return p, L
+        @staticmethod
+        def stack(n, wide, d=0.30):
+            """Places of n round ends stacked as logs are: rows of 'wide', every second row set over by half. Bottom row first."""
+            i = np.arange(n); return np.stack([((i % wide) - (wide - 1) / 2.0) * d + np.where((i // wide) % 2 == 1, d / 2, 0) - d / 4, (i // wide) * d * 0.868 + d / 2], 1)
+        def gauge92(k, xa, xb, y, a, side=-1):
+            """A brass rod slid across the front of the wall at the height y, a = 0 (away at the side) to 1 (in its place)."""
+            if a <= 0.003: return
+            e = float(k.sp(a)); off = side * 7.5 * (1 - e); z = -0.24; k.rod((xa + off, y, z), (xb + off, y, z), 0.040, 'pbrass', 18); k.dots(np.array([(xa + off, y, z), (xb + off, y, z)]), 0.078, 'pbrass', low=-1.5)
+        def ring12(k, seals, lift, shade=None, r=0.30, h=1.75, rr=2.75):
+            """Twelve rolled papers standing in a ring, like the hours. lift: how far each has risen."""
+            a = 2 * np.pi * (np.arange(12) + 1) / 12; hh = h * (1 + 0.10 * np.sin(5 * a + 1)); C = np.stack([rr * np.sin(a), lift, rr * np.cos(a)], 1)
+            for j in range(12): k.rolls(C[j:j + 1], rot_y(1.9 * j), r * (1 + 0.05 * math.sin(3.0 * j)), float(hh[j]), np.array([seals[j]]), 30, np.array([[1.0, 0.97, 0.92]]) * (0.92 + 0.14 * ((j * 7) % 5) / 5) * (1.0 if shade is None else shade[j]), hi=True, bottom=False, wax='seals', stint=np.full((1, 3), 1.0 if shade is None else shade[j]))
+            return C, hh
+        @classmethod
+        def zetaland(k):
+            """The size of Riemann's function over its critical strip, as a landscape: real values (Borwein's way of summing it). It touches the ground only at the zeros, and those shown here stand on one line."""
+            if 'zeta' in k.CA: return k.CA['zeta']
+            n = 64; sg = np.r_[np.linspace(-0.75, 0.30, 26), np.linspace(0.33, 0.67, 25), np.linspace(0.70, 2.3, 34)]; t = np.linspace(9.0, 64.0, 560); S = sg[None] + 1j * t[:, None]; f = lambda m: math.lgamma(m + 1); dk = np.cumsum([math.exp(f(n + i - 1) - f(n - i) - f(2 * i)) * 4.0 ** i * n for i in range(n + 1)]); Z = np.zeros_like(S)
+            for j in range(n): Z += (-1) ** j * (dk[j] - dk[n]) * np.exp(-S * math.log(j + 1))
+            Z = -Z / (dk[n] * (1 - 2 ** (1 - S))); H = 0.80 * np.log1p(1.25 * np.abs(Z)) ** 0.9; H = 0.60 * np.tanh(H / 1.3); k.CA['zeta'] = ((sg - 0.5) * 2.1, (t - 14.1) * 0.30, H); return k.CA['zeta']
+        ZET = np.array([14.1347, 21.0220, 25.0109, 30.4249, 32.9351, 37.5862, 40.9187, 43.3271, 48.0052, 49.7738, 52.9703, 56.4462, 59.3470, 60.8318, 65.1125, 67.0798, 69.5464, 72.0672, 75.7047, 77.1448, 79.3374])      # heights of the first zeros of Riemann's function
+        def vortex(k, c, rb, turn):
+            """Water going round in a brass bowl."""
+            k.lathe(c, np.array([(0, -0.62), (rb * 0.45, -0.60), (rb * 0.80, -0.42), (rb * 0.99, -0.06), (rb * 1.03, 0.10), (rb * 1.07, 0.15), (rb * 1.12, 0.13), (rb * 1.10, 0.02), (rb * 0.95, -0.42), (rb * 0.5, -0.70)]), 'bbrass', 96)
+            if not k.go: return
+            q = np.linspace(0.012, 1, 84)[:, None]; th = np.linspace(0, 2 * np.pi, 181)[None]; r = q * rb * 0.995; dip = -0.50 / (1 + (r / (0.20 * rb)) ** 2); arm = np.zeros_like(q * th); fo = 0 * arm
+            for m, sc_, am, sp_ in ((3, 5.2, 0.018, 1.0), (5, 7.5, 0.009, 1.25), (2, 3.4, 0.020, 0.8)): ph = m * (th + sc_ / m * np.log(q + 0.05) * 1.9 + turn * sp_); arm = arm + am * np.cos(ph); fo = fo + np.maximum(0, np.cos(ph)) ** 14 * am * 20
+            Y = dip + arm * (0.3 + q) * np.clip((1 - q) * 9, 0, 1) + 0.0; G = np.stack([r * np.cos(th), Y, r * np.sin(th)], -1) + np.asarray(c); fo = np.clip(fo * (0.25 + 0.75 * np.clip(1.15 - q, 0, 1)), 0, 1)[..., None]; k.mesh(G, 'water', tint=1 + fo * np.array([9.0, 4.6, 3.6]))
+        def lens(k, c, r, sheets, mag=1.7):
+            """A reading glass over sheets lying flat: under it the writing really is drawn larger. sheets: (middle x, z, half width, half height, material)."""
+            if not k.go: return
+            c = np.asarray(c, 'float64'); q = np.linspace(0, 2 * np.pi, 13); k.lathe(c, np.stack([r * 1.04 + 0.055 * np.cos(q), 0.055 * np.sin(q)], 1), 'pbrass', 72); a = -0.95; d = np.array([math.cos(a), 0, math.sin(a)]); k.rod(c + d * r * 1.08, c + d * (r * 1.08 + 0.22), 0.045, 'pbrass'); k.rod(c + d * (r * 1.08 + 0.20), c + d * (r * 1.08 + 1.25), 0.075, 'wood')
+            g = np.linspace(-1, 1, 57); X, Z = np.meshgrid(g, g); rr = np.hypot(X, Z); f = (1 / mag) * (1 + 0.55 * np.clip(rr, 0, 1) ** 4); sx, sz = c[0] + X * r * f, c[2] + Z * r * f
+            for (mx_, mz, hw, hh, mat) in sheets:
+                U = (sx - mx_) / (2 * hw) + 0.5; V_ = 0.5 - (sz - mz) / (2 * hh); ok = (rr <= 1.0) & (U > 0.003) & (U < 0.997) & (V_ > 0.003) & (V_ < 0.997); i = np.where((ok[:-1, :-1] & ok[1:, :-1] & ok[:-1, 1:] & ok[1:, 1:]).ravel())[0]
+                if not len(i): continue
+                i = i + i // 56; V = np.zeros((57 * 57, 12), 'float32'); V[:, 0] = (c[0] + X * r).ravel(); V[:, 1] = c[1] - 0.03; V[:, 2] = (c[2] + Z * r).ravel(); V[:, 4] = 1; V[:, 6] = U.ravel(); V[:, 7] = V_.ravel(); V[:, 8:11] = 1.06; k.add(V, np.concatenate([np.stack([i, i + 1, i + 58], 1), np.stack([i, i + 58, i + 57], 1)]), mat)
+            k.lathe(c, [(0, 0.05), (r * 0.5, 0.042), (r * 0.9, 0.012), (r, 0.0)], 'lens', 48)
+
+    def k_i9open(s, cfg, u, tau, t):
+        """821 rolled papers come rolling out of the dark and fill a polished floor; the camera climbs, and they go on and on. Then a brass lock, cut open: its pins meet on one line only when every tooth of the key is home; a tooth short, and it will not turn."""
+        k = s._I92(s, cfg, u, tau, t); c = k.cue; tau = k.tau; a1 = k.w('a', 0.9, -0.75) if not k.th else 0.0
+        if k.th:      # the small picture: the mark, close
+            k.cut(1.0); k.macro(-0.9); k.eye((0.2, 2.55, -2.75), (0.0, -0.04, 0.1), 1250, (960, 560)); k.K[:3] = [90, k.K[1], 20]; k.shoot(sun=(-3.4, 2.3, 2.2), at=(0, -0.1, 0), width=2.7, col=(3.5, 2.75, 2.1), soft=0.3, sky=(0.15, 0.17, 0.28), aow=7, aoc=(0, 0, 0), aor=0.25, studio=(0.9, 0.9, 0.3), far=(0.05, 0.14), bg=(0, 0, 0)); return k.done()
+        if k.cut(1 - a1) > 0.002 or not k.GO:
+            NL, L, r = 23, 1.30, 0.20; j = np.arange(821); row = j // NL; lane = j % NL; rs = np.random.RandomState(4); q = rs.uniform(-1, 1, (821, 4)); nr = np.where(row == 35, 821 - 35 * NL, NL); x = (lane - (nr - 1) / 2) * 1.66 + 0.14 * q[:, 0] + 0.8 * rs.uniform(-1, 1, 40)[row]; z = row * 0.80 + 0.13 * q[:, 1]; ya = 0.33 * q[:, 2] * np.abs(q[:, 2]) ** 0.3
+            T0, T1 = c['n821'] - 0.9, c['ai'] + 1.0; land = T0 + (T1 - T0) * (row / 35.0) ** 0.75 + 0.55 * q[:, 3] + 0.55 * np.sin(lane * 1.9 + 1.0); sl = np.maximum(0, land - tau); d = 2.9 * sl ** 1.55; back = np.where(tau > land, 0.035 * np.exp(-3.2 * np.maximum(0, tau - land)) * np.sin(7 * np.maximum(0, tau - land)), 0); z = z + d + back; on = z < 34 + 4
+            ro = (z / r)[:, None]; cy, sy = np.cos(ya), np.sin(ya); cr, sr = np.cos(z / r + 3 * q[:, 0]), np.sin(z / r + 3 * q[:, 0]); R = np.zeros((821, 3, 3), 'float32'); R[:, :, 1] = np.stack([cy, 0 * cy, sy], 1); e1 = np.stack([-sy, 0 * cy, cy], 1); e2 = np.array([0, 1.0, 0]); R[:, :, 0] = e1 * cr[:, None] + e2 * sr[:, None]; R[:, :, 2] = np.cross(R[:, :, 0], R[:, :, 1]); C = np.stack([x, 0 * x + r, z], 1) - R[:, :, 1] * L / 2; k.rolls(C[on], R[on], r, L, None, 14)
+            k.floor('marble', (-34, 34), (-14, 44), uv=0.085, n=30)
+            g = k.flow([(-0.6, 0.9, 0.95, -3.9, 0.3, 0.30, 2.4), (c['n821'] + 0.6, 0.5, 1.15, -4.1, 0.15, 0.28, 2.4), (c['ai'], -0.1, 1.9, -4.7, 0.0, 0.2, 2.4), (c['some'], -0.5, 2.3, -4.6, -0.2, 0.15, 2.0), (c['work'], -0.9, 1.75, -2.9, -0.5, 0.15, 1.2), (c['nobody'], -0.6, 2.9, -4.2, -0.3, 0.05, 2.3), (c['so'] + 0.5, 0.0, 10.8, -11.0, 0.0, 0.0, 8.6), (c['which'], 0.7, 11.0, -10.4, 0.1, 0.0, 9.0), (c['a'] + 1.0, 3.2, 8.6, -7.0, 1.6, 0.0, 8.0)]); k.eye(g[:3], g[3:], 1400, (960, 640)); hi_ = k.w('nobody', max(1.6, c['so'] + 0.5 - c['nobody'])); k.K[0] = 60 - 40 * hi_; k.K[2] = 14
+            sw = k.crowd((tau - c['so'] - 0.1) / (c['checked'] - c['so'] + 0.9)); k.lit((-13 + 26 * sw, 2.4, 9 + 3 * math.sin(3 * sw)), np.array([1.0, 0.62, 0.30]) * 7.0 * math.sin(math.pi * sw) ** 0.7 + 1e-4, 2.6, 0.6); pw = k.w('some', 1.0) * (1 - k.w('nobody', 1.0, 0.2)); k.lit((-1.5, 1.0, 0.1), np.array([1.0, 0.60, 0.28]) * 3.2 * pw + 1e-4, 1.0, 0.1)
+            k.shoot(sun=(-9 - 7 * hi_, 7.5 + 8 * hi_, 4 + 6 * hi_), at=(0, 0, 3 + 7 * hi_), width=7.5 + 11 * hi_, col=(3.5, 2.75, 1.95), soft=0.7, sky=(0.10, 0.12, 0.21), bounce=(0.05, 0.05, 0.07), aoc=(0, 0, 4 + 5 * hi_), aow=16 + 22 * hi_, aor=0.4 + 0.2 * hi_, studio=(0.4, 0.7, 0.3), far=(0.022 - 0.004 * hi_, 0.075 - 0.030 * hi_), top=(330, 470), floor=0.05, cone=(0.35, 1.0))
+        if not k.th and (k.cut(a1) > 0.002 or not k.GO):
+            O = np.array([0.35, 0.0, 0.0]); R = np.eye(3); q = k.crowd((tau - c['a'] + 0.4) / (c['step'] + 0.15 - c['a'] + 0.4)); s_ = -4.0 * (1 - q) ** 1.25 if q < 1 else 0.0
+            # the key goes in by steps, a tooth at a time, and is there on 'follows'
+            if 0 < q < 1: n_ = (s_ / 0.5); f = n_ - math.floor(n_); s_ = 0.5 * (math.floor(n_) + float(ease(f)) * 0.55 + f * 0.45)
+            pull = k.w('cannot', 0.55, -0.15); s_ -= 0.25 * pull; tw = 0.0
+            for m, v in ((c['talked'], 1.0), (c['into'] + 0.25, -0.8), (c['anything'] + 0.35, 0.9)):
+                h = tau - m
+                if h > -0.12: tw += v * 0.085 * (float(ease((h + 0.12) / 0.10)) * math.exp(-max(0, h) * 7) * (1 + 0.5 * math.sin(38 * h)))
+            gl = float(ease((tau - c['step'] - 0.15) / 0.3)) * (1 - float(ease(pull * 2))); k.lock(O, R, s_, 1.0, gl, True, tw)
+            k.wall('wall', 2.6, (-12, 12), (-4, 9), 0.16, (0.9, 0.9, 1.05)); k.floor('velvet', (-12, 12), (-5, 3), -0.30, uv=0.25, n=12)
+            g = k.flow([(c['a'] - 1, -2.6, 2.1, -7.6, -0.55, 0.95, 0), (c['only'], -0.3, 1.7, -7.5, -0.05, 0.98, 0), (c['step'] + 0.3, 1.1, 1.35, -6.9, 0.25, 0.98, 0), (c['talked'], 1.3, 1.4, -6.7, 0.25, 0.98, 0), (k.D + 1, 0.8, 1.6, -6.6, 0.2, 0.98, 0)]); k.eye(g[:3], g[3:], 1400, (960, 632)); k.K[0] = 50; k.K[2] = 14
+            k.lit((1.9 - 3.0 * q, 2.0, -1.6), (1.1, 0.68, 0.34), 1.2, 0.3)
+            k.shoot(sun=(-4.6, 5.6, -5.2), at=(0, 0.9, 0), width=3.4, col=(3.0, 2.5, 1.95), soft=0.35, sky=(0.10, 0.12, 0.20), aor=0.25, aoc=(0, 0, 0), studio=(0.15 + 0.03 * tau, 0.75, 0.3), far=None, top=(330, 455), floor=0.04, cone=(0.5, 1.05)); k.say((1.95, 0.99, 0), 'EVERY TOOTH MUST FIT', k.LGO, a1 * k.w('every', 0.5, -0.2), 30, dx=250, dy=-16)
+        return k.done()
+
+    def k_i9mark(s, cfg, u, tau, t):
+        """A brass stamp comes down on hot violet wax on the end of a rolled paper, and leaves a page with a turned corner: a file exists. Wax runs round a brass dish and stops at 42 of 100. White swans, and one black one set down: a counterexample. Then a chain, link after link out of the dark: a long proof."""
+        k = s._I92(s, cfg, u, tau, t); c = k.cue; tau = k.tau; Cn = (1440, 520); a1, a2, a3 = k.w('by', 0.8, -0.5), k.w('which', 0.9, -0.5), k.w('proof', 0.8, -0.5)
+        if k.cut(1 - a1) > 0.002 or not k.GO:
+            r = 0.95; top = 0.0; k.rolls([(0, top - 2.9, 0)], np.eye(3), r, 2.9, None, 72, bottom=False, tint=(1, 1, 1)); k.rolls([(-2.3, -2.9, 2.2), (2.5, -2.9, 2.6), (0.5, -2.9, 4.2)], np.eye(3), r * 0.95, 2.3, None, 40, bottom=False)
+            dn = k.to('mark', 0.85, 0.05); up = k.w('file', 0.9, 0.0); prs = float(ease((dn - 0.93) / 0.07)); gr = 0.62 + 0.38 * float(ease(min(1, (tau + 0.5) / 1.1)))
+            P, N, uv = k.sealshape(144, True, drip=0.25 + 0.55 * float(ease((tau - 0.2) / max(0.6, k.cue['by'] - 0.2)))); hot = 1 - 0.85 * k.w('file', 2.2)
+            if prs < 0.5: th = np.linspace(0, 2 * np.pi, 145); q = np.linspace(0, 1, 16)[:, None]; lo = P[7] / np.maximum(np.linalg.norm(P[7][:, [0, 2]], axis=1)[:, None], 1e-6); R_ = 1.0 * gr; G = np.stack([q * lo[:, 0] * R_, 0.19 * np.sqrt(np.maximum(0, 1 - q ** 3.4)) * (1 + 0.03 * np.sin(4 * th + 3 * tau)), q * lo[:, 2] * R_], -1) * r; N_ = np.cross(np.gradient(G, axis=1), np.gradient(G, axis=0)); N_[0] = N_[1]; N_[:2] = N_[:2] * 0 + (0, 1, 0); N_[:, 0] = N_[:, -1] = (N_[:, 0] + N_[:, -1]) / 2; k.mesh(G, 'wax', mark=0.10 * hot, N=N_)
+            else: k.mesh(P * r, 'seal', uv, N=N, mark=0.07 * hot)
+            sy = 0.085 * r + 3.1 * (1 - dn) + 3.6 * up ** 1.3 + 0.010 * math.sin(2 * tau) * (1 - prs); tl = 0.10 * (1 - dn) + 0.16 * up; k.moving(lambda dt: k.stamp(np.array([0.25 * (1 - dn) + 0.5 * up, 0.085 * r + 3.1 * (1 - k.crowd(k.to('mark', 0.85, 0.05 - dt))) + 3.6 * k.w('file', 0.9, -dt) ** 1.3, 0]), 0.715 * r), 0.4) if sy < 3.4 else None
+            g = k.flow([(-0.6, 1.7, 2.1, -4.9, 0.0, 0.55, 0), (c['mark'], 0.9, 1.9, -4.9, 0.0, 0.35, 0), (c['file'] + 0.3, 0.2, 2.5, -4.2, 0.0, 0.05, 0), (c['by'] + 0.8, -0.5, 3.1, -3.4, 0.0, -0.05, 0)]); k.eye(g[:3], g[3:], 1400, Cn); k.K[:3] = [110, k.K[1], 22]
+            k.lit((1.7, 1.2, 1.0), (1.0, 0.55, 0.26), 1.25, 0.2); k.shoot(sun=(-3.9, 3.7, 1.2), at=(0, 0, 0), width=2.8, col=(3.7, 2.85, 2.0), soft=0.35, sky=(0.11, 0.13, 0.22), aoc=(0, 0, 0), aow=8, aor=0.3, studio=(0.4 + 0.06 * tau, 0.9, 0.3), far=(0.05, 0.135), bg=(0, 0, 0), **k.LEFTW)
+        if k.cut(a1 * (1 - a2)) > 0.002 or not k.GO:
+            t0, t1 = c['by'] + 0.1, c['percent'] + 0.05; q = k.crowd((tau - t0) / (t1 - t0)); sh = 0.42 * (1 - (1 - q) ** 1.9); O = np.array([0.0, 0.0, 0.0]); k.dish(O, sh, 1 - 0.8 * k.w('headline', 2.0)); k.floor('velvet', (-8, 8), (-6, 10), -0.12, uv=0.22, n=20)
+            g = k.flow([(c['by'] - 1, -1.9, 2.5, -4.1, -0.1, 0.0, 0.1), (c['n42'], -0.4, 5.3, -4.9, 0.0, 0.0, 0.0), (c['which'] + 0.5, 0.5, 5.8, -4.3, 0.0, 0.0, 0.05)]); k.eye(g[:3], g[3:], 1500, (1460, 500)); k.K[:3] = [55, k.K[1], 14]; e = sh * 2 * math.pi; k.lit((1.22 * math.sin(e), 0.6, 1.22 * math.cos(e)), np.array([1.0, 0.56, 0.30]) * 1.5 * (1 - 0.7 * k.w('headline', 1.5)) + 1e-4, 0.55, 0.05)
+            k.shoot(sun=(-4.2, 5.2, 2.6), at=(0, 0, 0), width=3.6, col=(3.1, 2.5, 1.85), soft=0.4, sky=(0.11, 0.13, 0.22), aor=0.25, studio=(0.2 + 0.07 * tau, 0.85, 0.3), far=(0.05, 0.12), **k.LEFTW); v = a1 * (1 - a2) ** 2; k.say((0, 0.16, 0.0), 'ABOUT 42%', k.LWH, v * k.w('n42', 0.4, -0.15), 64, dy=-52); k.say((0, 0.16, 0.0), 'OF HEADLINE RESULTS', k.LGO, v * k.w('headline', 0.5, -0.1), 25, dy=34)
+        if k.cut(a2 * (1 - a3)) > 0.002 or not k.GO:
+            k.floor('marble', (-10, 10), (-6, 14), 0, uv=0.11, n=16); W_ = [(-1.65, 1.15, -0.25), (0.15, 1.75, -0.1), (1.85, 1.2, -0.45), (-0.75, 3.4, -0.2), (1.2, 3.7, -0.3), (2.9, 3.3, -0.35), (-2.6, 3.3, 0.0)]
+            gl = (tau - c['which']) if tau < c['object'] else (c['object'] - c['which']) + 0.9 * (1 - math.exp(-(tau - c['object']) / 0.9))      # they drift, as on dark water, and come to rest when the black one is there
+            for j, (x, z, ya) in enumerate(W_): k.swan((x + (0.085 + 0.020 * (j % 3)) * (gl - 4.0), 0, z + 0.02 * math.sin(0.9 * gl + j)), ya, 0.86, 'china', seed=j)
+            q = k.to('object', 0.9, 0.12); yb = 2.9 * (1 - q) ** 1.0 if q < 1 else 0.0; h = max(0, tau - c['object'] - 0.12); rock = 0.05 * math.exp(-5 * h) * math.sin(16 * h) if q >= 1 else 0.0; tn = math.pi - 0.35 + 0.28 * math.sin(0.5 * (tau - c['object'])) * 0
+            if q > 0.01: k.moving(lambda dt: k.swan((0.25, 2.9 * (1 - k.to('object', 0.9, 0.12 - dt)) + 0.02 * abs(rock), -0.75), tn + rock, 1.0, 'jet', (0.62, 0.045, 0.03)), 0.4) if yb < 2.7 else None
+            g = k.flow([(c['which'] - 1, 1.9, 1.15, -4.2, 0.3, 0.85, 1.4), (c['counter'], 0.5, 1.55, -5.9, 0.05, 0.85, 0.6), (c['show'], -0.5, 1.45, -5.4, 0.1, 0.80, 0.0), (c['proof'] + 0.5, -1.0, 1.35, -4.3, 0.1, 0.80, -0.3)]); fz = k.flow([(c['counter'] - 0.5, 6.6), (c['object'], 4.9), (c['proof'], 3.8)])[0]; k.eye(g[:3], g[3:], 1400, (1440, 560), focus=fz); k.K[:3] = [75, k.K[1], 18]; k.lit((1.9, 1.5, -1.9), np.array([1.0, 0.60, 0.30]) * 1.6 * k.w('object', 1.0) + 1e-4, 1.0, 0.2)
+            k.shoot(sun=(-5.0, 6.0, -2.8), at=(0, 0.5, 0.8), width=5.0, col=(2.9, 2.45, 1.95), soft=0.45, sky=(0.13, 0.15, 0.24), aor=0.4, aow=11, aoc=(0, 0, 1), studio=(0.3 + 0.05 * tau, 1.0, 0.3), far=(0.055, 0.14), top=(60, 170), floor=0.0, **k.LEFTW); k.lab(1440, 806, 'ALL SWANS ARE WHITE', k.LWH, a2 * (1 - a3) * k.w('easy', 0.5, 0.0) * (1 - k.w('object', 0.35, -0.15)), 30); k.lab(1440, 806, 'ONE BLACK SWAN SETTLES IT', k.LGO, a2 * (1 - a3) ** 2 * k.w('object', 0.5, 0.2), 30)
+        if k.cut(a3) > 0.002 or not k.GO:
+            k.floor('marble', (-12, 12), (-6, 30), 0, uv=0.11, n=18); pull = 0.55 * (tau - c['proof']) + 0.5 * k.w('another', 1.5, -0.3); n = 64; sp_ = 0.50; d = sp_ * np.arange(n) + (pull % (2 * sp_)) * -1 - 0.6
+            BS = 1.75
+            def way(d): z = -2.2 + 0.86 * d * BS; x = 0.55 + 0.75 * np.sin(0.30 * d * BS + 1.3) * np.clip(1.15 - d / 30, 0.3, 1) - 0.055 * d * BS; return np.stack([x, 0 * d, z], -1)
+            C = way(d); D_ = way(d + 0.05) - way(d - 0.05); D_ /= np.linalg.norm(D_, axis=1)[:, None]; sg = np.where(np.arange(n) % 2 == 0, 1, 0)
+            if k.go:
+                a = np.linspace(0, 2 * np.pi, 27); b = np.linspace(0, 2 * np.pi, 11); ln, wd, tk = 0.215, 0.17, 0.072; cx_ = np.sign(np.cos(a)) * 0.13 + 0.215 * np.cos(a); cz_ = 0.205 * np.sin(a); T_ = np.stack([np.gradient(cx_), np.gradient(cz_)], 1); T_ /= np.linalg.norm(T_, axis=1)[:, None]; nx, nz = T_[:, 1], -T_[:, 0]; P = np.stack([np.stack([cx_ + tk * np.cos(v) * nx, tk * np.sin(v) + 0 * a, cz_ + tk * np.cos(v) * nz], -1) for v in b]); N = np.stack([np.stack([np.cos(v) * nx, np.sin(v) + 0 * a, np.cos(v) * nz], -1) for v in b]); up_ = np.array([0, 1.0, 0]); Rr = np.zeros((n, 3, 3)); si = np.cross(D_, up_)
+                roll = np.where(sg == 1, 0.32, 1.57 - 0.45); Y = up_ * np.cos(roll)[:, None] + si * np.sin(roll)[:, None]; Rr[:, :, 0] = D_; Rr[:, :, 1] = Y; Rr[:, :, 2] = np.cross(D_, Y); hy = BS * np.where(sg == 1, 0.072 + 0.27 * math.sin(0.32), 0.072 + 0.27 * math.sin(1.12)); C = C + np.stack([0 * hy, hy, 0 * hy], 1); k.many(P.reshape(-1, 3).astype('float32'), k.strips(11, 27), N.reshape(-1, 3).astype('float32'), np.zeros((297, 2), 'float32'), C.astype('float32'), Rr, np.full((n, 3), BS), 'iron', np.ones((n, 3)))
+            k.swan((-1.25, 0, 2.3), math.pi - 0.5, 0.80, 'jet', (0.62, 0.045, 0.03)); g = k.flow([(c['proof'] - 1, 1.5, 0.95, -4.6, 0.55, 0.45, 0.2), (c['conj'], 0.6, 1.45, -4.9, 0.35, 0.42, 1.4), (k.D + 1, -0.2, 2.1, -5.2, 0.30, 0.35, 2.8)]); k.eye(g[:3], g[3:], 1400, (1460, 580), focus=k.flow([(c['proof'], 4.0), (c['conj'], 5.0), (k.D, 6.6)])[0]); k.K[:3] = [42, k.K[1], 13]
+            lz = k.crowd((tau - c['proof'] + 0.2) / (k.D - c['proof'] + 0.6)); k.lit((-0.3, 2.3, -2.2 + 9 * lz), np.array([1.0, 0.56, 0.25]) * 2.6 * math.sin(math.pi * min(1, 0.12 + lz)) ** 0.6 + 1e-4, 1.7, 0.3)
+            k.shoot(sun=(-6.0, 6.0, 0.5), at=(0, 0, 3.0), width=7.0, col=(4.2, 3.2, 2.2), soft=0.5, sky=(0.12, 0.14, 0.24), aor=0.35, aow=13, aoc=(0, 0, 3), studio=(0.3 + 0.05 * tau, 1.0, 0.3), far=(0.040, 0.12), top=(60, 190), floor=0.0, **k.LEFTW)
+        return k.done()
+
+    def k_i9count(s, cfg, u, tau, t):
+        """386 rolled papers slide into a wall, ends towards us. Six candles are lit in front of it, the six guesses. Violet wax comes up on 258 of the ends. The sealed ones sink to the bottom; two brass rods show where the guess lay, between a third and a half, and the wax stands above both: the first candle goes out. Then the wall sorts itself: the 76 that build or disprove, 59 of them sealed; and the 212 that prove, 131 sealed. A rod marks each level, and the first reaches over, so that the gap is seen. The other 98 go back into the dark."""
+        k = s._I92(s, cfg, u, tau, t); c = k.cue; tau = k.tau; Cn = (460, 548); n = 386; d = 0.30; rs = np.random.RandomState(92); RH = d * 0.868
+        if k.CA.get('kinds') is None:      # 0 build or disprove (76, 59 marked), 1 prove (212, 131 marked), 2 neither (98, 68 marked), strewn over the wall
+            kd = np.r_[np.zeros(76), np.ones(212), np.full(98, 2)].astype(int); mk = np.r_[np.arange(76) < 59, np.arange(212) < 131, np.arange(98) < 68]; p = rs.permutation(386); kd, mk = kd[p], mk[p]; assert mk.sum() == 258 and len(kd) == 386; to = np.zeros((386, 2)); A = k.stack(76, 4); B = k.stack(212, 11); o_ = rs.permutation(386)
+            for g, P, x0 in ((0, A, -2.28), (1, B, 0.78)): ids = o_[kd[o_] == g]; ids = np.r_[ids[mk[ids]], ids[~mk[ids]]]; to[ids] = P + (x0, 0)
+            W0 = k.stack(386, 20); lv = np.zeros((386, 2)); ids = np.arange(386); ids = np.r_[ids[mk], ids[~mk]]; lv[ids] = W0      # the same wall, the sealed ones below
+            type(k).CA['kinds'] = (kd, mk, to, lv)
+        kd, mk, to, lv = k.CA['kinds']; P0 = k.stack(n, 20); q = rs.uniform(0, 1, (n, 3)); srt = c['of'] - 0.60; sk = c['themark'] + 0.10
+        T0, T1 = -0.2, c['families']; land = T0 + 0.5 + (T1 - T0 - 0.5) * ((np.arange(n) + 7 * q[:, 0]) / 393.0) ** 0.8; f = np.clip((tau - land + 1.9) / 1.9, 0, 1); f = 1 - (1 - f) ** 2.4; z = -(1 - f) * 3.5; x, y = P0[:, 0].copy(), P0[:, 1].copy(); y = y + (1 - f) * 4.6
+        x = x + (1 - f) * 1.0 * (q[:, 1] - 0.5); wv = k.CA.setdefault('wv', rs.uniform(0, 1, n)); seal = np.where(mk, k.sp(np.clip((tau - (c['two'] - 0.45 + (c['themark'] - c['two'] + 0.20) * (0.72 * (P0[:, 0] + 3) / 6 + 0.28 * wv))) / 0.45, 0, 1)), 0)
+        m0 = ease((tau - sk - 0.45 * wv) / 0.95); arc0 = np.sin(np.pi * np.clip(m0, 0, 1)); far0 = np.clip(np.abs(lv - P0).sum(1) / 2, 0, 1); x = x + (lv[:, 0] - x) * m0; y = y + (lv[:, 1] - y) * m0; z = z - arc0 * far0 * (0.35 + 0.9 * wv)
+        m1 = ease((tau - srt - 0.55 * wv - np.where(kd == 2, 0, 0.15)) / 1.15); go = kd != 2; out = ease((tau - srt - 0.35 * wv) / 0.9); arc = np.sin(np.pi * np.clip(m1, 0, 1)); x = np.where(go, x + (to[:, 0] - x) * m1, x); y = np.where(go, y + (to[:, 1] - y) * m1, y); z = z + np.where(go, -arc * (0.45 + 1.1 * wv), out * 1.5); vis = np.where(go, True, tau < srt + 1.6)
+        R = np.stack([np.array([1.0, 0, 0]), np.array([0, 0, -1.0]), np.array([0, 1.0, 0])], 1)
+        d1, d2 = k.w('of', 0.9, -0.1), k.w('of2', 0.9, -0.3); em = (1 - d2) * d1; both = k.w('sixty', 0.8, -0.1); ti = np.ones((n, 3)) * (0.86 + 0.26 * q[:, 2:3]); dim = np.where(kd == 1, 1 - 0.55 * em, np.where(kd == 0, 1 - 0.55 * d2 * (1 - both), 1 - 0.9 * out))[:, None]; ti = ti * dim; C = np.stack([x, y, z + 1.3], 1); wd = np.ones((n, 3)) * (0.35 + 0.65 * dim)
+        on = vis & (f > 0)
+        if tau < T1 + 0.45 and k.go:      # in flight: a shutter's blur
+            def fly(dt): f_ = np.clip((tau + dt - land + 1.9) / 1.9, 0, 1); g_ = (1 - f_) ** 2.4; C_ = np.stack([P0[:, 0] + g_ * (q[:, 1] - 0.5), P0[:, 1] + 4.6 * g_, 1.3 - 3.5 * g_], 1); k.rolls(C_[on], R, 0.147, 1.3, None, 14, ti[on], bottom=False, band=False)
+            k.moving(fly, 0.7)
+        else: k.rolls(C[on], R, 0.147, 1.3, seal[on], 14, ti[on], bottom=False, band=False, stint=wd[on])
+        gone = 1 - k.w(srt, 0.6, -0.1); y3, y2 = n / 3.0 / 20 * RH + 0.02, n / 2.0 / 20 * RH + 0.02; k.gauge92(-3.25, 3.25, y3, k.to('third', 0.8, 0.30) * gone, -1); k.gauge92(-3.25, 3.25, y2, k.to('half', 0.8, -0.42) * gone, 1)
+        L0, L1 = 59 / 4.0 * RH + 0.03, 131 / 11.0 * RH + 0.03; rch = k.w('sixty', 0.9, 0.25); k.gauge92(-3.05, -1.50 + 4.05 * rch, L0, k.w('seventy', 0.9, -0.25), -1); k.gauge92(-1.02, 2.55, L1, k.w('sixty', 0.8, -0.45), 1)
+        k.wall('wall', 1.62, (-9, 9), (-4, 9), 0.17, (0.8, 0.8, 1.0)); k.block((0, -0.16, 0.2), (4.2, 0.15, 1.35), 'wood', e=0.04, uvs=0.3)
+        ca = 1 - k.w(srt, 0.9); k.block((0, -1.47, -1.55), (4.6, 0.12, 0.55), 'wood', e=0.03, uvs=0.3)
+        o1 = c['half'] - 0.28; lt1 = 1 - float(ease((tau - o1) / 0.13)); pf = float(ease((tau - o1 + 0.2) / 0.15)); tip = None
+        if ca > 0.01 or not k.GO:
+            for j in range(6): on_ = float(ease((tau - (c['six'] - 0.25 + (c['first'] - c['six'] + 0.1) * j / 5.5)) / 0.35)); w_ = k.candle((-2.5 + j * 1.0, -1.35 - 1.6 * (1 - ca), -1.55), 0.155, 0.80 * k.CH[j], on_ * (lt1 if j == 0 else 1.0), j, 0.8, 0.5 * pf if j == 0 else 0.0); tip = w_ if j == 0 else tip
+        g = k.flow([(-0.5, -2.7, 1.5, -6.6, -1.5, 1.45, 0), (c['into'], -1.6, 2.1, -9.0, -0.7, 1.75, 0), (c['families'] + 0.6, -0.6, 2.1, -12.4, -0.05, 1.45, 0), (c['first'], 0.9, 1.7, -13.4, 0.0, 1.33, 0), (c['themark'], 1.1, 2.0, -13.1, 0.0, 1.35, 0), (c['half'], -0.9, 1.9, -13.2, -0.05, 1.36, 0), (c['of'], -0.3, 2.3, -12.9, -0.1, 1.50, 0), (c['hund'], -1.5, 2.4, -12.1, -0.34, 1.52, 0), (c['of2'], -0.6, 2.3, -12.4, -0.25, 1.52, 0), (k.D + 0.8, 1.3, 2.3, -12.3, -0.12, 1.52, 0)]); k.eye(g[:3], g[3:], 1400, Cn, focus=-g[2]); k.K[:3] = [90, k.K[1], 14]
+        sw = k.crowd((tau - c['counted'] + 0.2) / (c['six'] - c['counted'] + 0.5)); k.lit((-3.2 + 6.4 * sw, 2.9, -1.1), np.array([1.0, 0.66, 0.36]) * 2.0 * math.sin(math.pi * sw) + 1e-4, 0.9, 0.1)
+        for x_, h_, cu, w_ in ((-2.28, L0, 'build', 0.85), (0.78, L1, 'prove', 1.9)):      # a light climbs each stack and stays where the wax ends
+            f_ = k.w(cu, 1.5, -0.1); yy_ = 0.2 + (h_ - 0.2) * f_; k.lit((x_ + 0.35 * w_ * math.sin(1.1 * tau), yy_, -0.75), np.array([1.0, 0.70, 0.42]) * 1.5 * k.w(cu, 0.4, -0.1) + 1e-4, 0.55 + 0.25 * w_, 0.10)
+        k.shoot(sun=(-4.6, 6.2, -6.4), at=(0, 2.0, 0), width=4.7, col=np.array((3.1, 2.55, 1.95)) * (0.45 + 0.55 * k.w('sorts', 2.2, -0.4)), soft=0.4 + 0.9 * (1 - k.w('families', 0.8, -0.2)), sky=np.array((0.12, 0.14, 0.24)) * (2.0 - 1.0 * k.w('sorts', 2.2, -0.4)), bounce=(0.07, 0.06, 0.07), aoc=(0, 0, -0.5), aow=12, ao=0.55, aor=0.35, studio=(0.2 + 0.03 * tau, 0.9, 0.3), far=None, cone=(0.55, 1.08), top=(20, 120), floor=0.0, bottom=(822, 884), bfloor=0.0, **k.RIGHTW)
+        if k.go and tau > o1 and tip is not None and ca > 0.2: k.smoke(tip, tau - o1, 2, 1.0 * ca, 1.3)
+        v = k.w('two', 0.5, 0.3) * (1 - k.w(srt, 0.4, -0.2)); k.lab(600, 88, '258 OF 386 FAMILIES', k.LGO, v, 30); gv = k.w('third', 0.5, 0.15) * (1 - k.w(srt, 0.35, -0.15)); k.say((0.0, (y3 + y2) / 2, -0.3), 'MY GUESS: A THIRD TO A HALF', k.LWH, gv, 30, dy=-20); e1 = k.w('seventy', 0.5, -0.1); e2 = k.w('sixty', 0.5, -0.1)
+        for x_, a_, n_, b_, l_ in ((-2.28, e1, '59 OF 76', k.w('build', 0.5), 'BUILD OR DISPROVE'), (0.78, e2, '131 OF 212', k.w('prove', 0.5), 'PROVE A STATEMENT')): px = float(k.pr((x_, 0, 0))[0]) + (18 if x_ < 0 else 0); k.lab(px, 757, n_, k.LGO, a_, 36); k.lab(px, 803, l_, k.LWH, b_, 23)
+        return k.done()
+
+    def k_i9wrong(s, cfg, u, tau, t):
+        """The six candles again, close; the first is already out. The second burns up on 'guessed'; the third goes out on 'wrong'. Twelve rolled papers stand in a ring round those candles, bare; eleven take their violet wax one after another and one stays bare. The five of New Year's Eve rise and the rest fall dark, and the sixth candle goes out. Then the landscape of Riemann's function with a pearl in every hollow, all on one brass line; and water going round in a bowl."""
+        k = s._I92(s, cfg, u, tau, t); c = k.cue; tau = k.tau; Cn = (1470, 540); a1, a2, a3 = k.w('newest', 0.9, -0.55), k.w('among', 0.9, -0.3), k.w('andab', 0.8, -0.35)
+        if k.cut(1 - a1) > 0.002 or not k.GO:
+            off = c['wrong'] + 0.02; pf = float(ease((tau - off + 0.22) / 0.16)); lt = 1 - float(ease((tau - off) / 0.13)); up = k.w('guessed', 0.45, -0.1) * (1 - 0.75 * k.w('guessed', 1.0, 0.75)); tips = []
+            for j in range(6): tips.append(k.candle(((j - 1.5) * 1.12, 0, (0.15, 0.0, -0.1, 0.25, 0.1, 0.3)[j]), 0.33, 1.75 * k.CH[j], (0.0, 1.0 + 0.55 * up, lt, 1.0, 1.0, 1.0)[j], j, 1.0 + (0.5 * up if j == 1 else 0), (0.55 * pf if j == 2 else 0.20 * pf * math.exp(-3.0 * max(0, tau - off)))))
+            k.floor('wood', (-7, 7), (-4, 6), uv=0.16, n=12); k.wall('wall', 5.5, (-12, 12), (-1, 9), 0.17, (0.7, 0.7, 0.95))
+            g = k.flow([(-0.5, -1.3, 2.25, -5.6, -0.75, 1.50, 0.1), (c['guessed'] + 0.2, -0.5, 2.1, -4.7, -0.40, 1.60, 0.0), (c['wrong'] + 0.3, 0.55, 2.2, -4.1, 0.45, 1.98, -0.1), (c['newest'] + 1.0, 0.75, 2.4, -4.0, 0.50, 2.15, -0.1)]); k.eye(g[:3], g[3:], 1400, Cn, focus=-g[2] - 0.05); k.K[:3] = [90, k.K[1], 18]
+            k.shoot(sun=(-4.5, 5.5, 1.5), at=(0, 1.0, 0), width=4.2, col=np.array((1.7, 1.45, 1.25)), soft=0.4, sky=(0.07, 0.085, 0.16), aor=0.3, studio=(0.3 + 0.05 * tau, 0.6, 0.3), far=(0.045, 0.13), pulse=0.9, **k.LEFTW)
+            if tau > off and k.go: k.smoke(tips[2], tau - off, 1, 1.0, 1.0)
+        ris = k.w('allfive', 1.3, -0.2)
+        if k.cut(a1 * (1 - a2)) > 0.002 or not k.GO:
+            order = [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]; seals = np.zeros(12); t0, t1 = c['most'] - 0.1, max(c['carry'], c['most'] + 1.6) + 0.1      # families 158 and 381 to 391, in that order round the ring. 381, the second, stays bare; the last five are 387 to 391
+            for i_, j in enumerate(order): seals[j] = max(0.0, float(k.sp(k.crowd((tau - t0 - (t1 - t0) * i_ / 10.0 + 0.15) / 0.42)))) if tau > t0 + (t1 - t0) * i_ / 10.0 - 0.15 else 0.0
+            lift = np.zeros(12); shade = np.ones(12)
+            for i_, j in enumerate((7, 8, 9, 10, 11)): w_ = k.crowd((tau - c['allfive'] + 0.15 - 0.16 * i_) / 1.0); lift[j] = (1.15 * float(k.sp(w_)) if w_ > 0 else 0) + 0.04 * math.sin(1.9 * tau + j) * ris
+            shade[:7] = 1 - 0.74 * k.w('allfive', 1.0, 0.1); shade[7:] = 1 + 0.16 * ris; k.ring12(seals, lift, shade)
+            o6 = c['five'] + 0.35; lt6 = 1 - float(ease((tau - o6) / 0.13)); pf = float(ease((tau - o6 + 0.2) / 0.15)); tips = []; k.lathe((0, 0, 0), np.array([(0, 0.0), (0.55, 0.0), (0.58, 0.05), (0.30, 0.10), (0.16, 0.18), (0.16, 0.42), (0.34, 0.50), (1.30, 0.54), (1.38, 0.60), (1.36, 0.66), (1.28, 0.62), (0, 0.60)]), 'pbrass', 72)
+            for j in range(6): tips.append(k.candle(((j - 2.5) * 0.41, 0.60, (0.10, -0.10, 0.12, -0.08, 0.10, -0.12)[j]), 0.135, 0.66 * k.CH[j], (0.0, 1.0, 0.0, 1.0, 1.0, lt6)[j], j, 0.85, 0.5 * pf if j == 5 else 0.0))
+            k.floor('velvet', (-9, 9), (-8, 10), uv=0.20, n=24); fl = 1 + 0.03 * math.sin(6.1 * t) + 0.02 * math.sin(9.7 * t)
+            g = k.flow([(c['newest'] - 1, 4.4, 2.6, -6.6, 0.0, 0.9, 0.0), (c['least'], 2.2, 4.2, -8.0, 0.0, 0.85, 0.0), (c['they'], 1.0, 5.0, -8.1, 0.0, 0.80, 0.0), (c['twelve'], -0.3, 5.5, -7.9, 0, 0.75, 0.0), (c['themark'], -1.3, 5.6, -7.8, 0, 0.8, 0), (c['allfive'] + 0.9, -3.1, 5.2, -7.9, -0.15, 1.2, 0.2), (c['among'] + 1, -3.9, 4.6, -6.9, -0.25, 1.4, 0.4)]); k.eye(g[:3], g[3:], 1130, (1480, 505)); k.K[:3] = [34, k.K[1], 10]
+            k.lit((-2.2, 3.9, 0.9), np.array([1.0, 0.74, 0.48]) * 3.4 * ris + 1e-4, 1.7, 0.5); k.shoot(sun=(0.10 + 0.03 * math.sin(3.3 * t), 4.3 + 0.6 * ris, 0.06 + 0.03 * math.sin(4.1 * t + 1)), at=(0, 0, 0.001), width=5.4, col=np.array((3.6, 2.60, 1.68)) * fl * (1 - 0.10 * ris), soft=0.22, sky=np.array((0.11, 0.135, 0.24)) * (1 - 0.35 * ris), bounce=(0.07, 0.06, 0.06), aoc=(0, 0, 0), aor=0.35, studio=(0.3 + 0.04 * tau, 0.9, 0.3), far=(0.05, 0.10), cone=(0.5, 1.0), pulse=0.7, **k.LEFTW)
+            if tau > o6 and k.go: k.smoke(tips[5], tau - o6, 3, 1.0, 0.9)
+            v = a1 * (1 - a2) ** 2; k.lab(1450, 806, 'THE 12 DECEMBER FAMILIES', k.LGO, v * k.w('newest', 0.5, 0.2) * (1 - k.w('allfive', 0.35, -0.3)), 30); k.lab(1450, 806, "FIVE FROM NEW YEAR'S EVE", k.LGO, v * k.w('allfive', 0.5, 0.1), 30)
+        if k.cut(a2 * (1 - a3)) > 0.002 or not k.GO:
+            if k.go: X_, Z_, H = k.zetaland(); G = np.stack([np.broadcast_to(X_, H.shape), H, np.broadcast_to(Z_[:, None], H.shape)], -1); k.mesh(G, 'silk', np.stack([G[..., 0] * 0.21, G[..., 2] * 0.21], -1)); mid = int(np.argmin(np.abs(X_))); k.tube(np.stack([0 * Z_, H[:, mid] + 0.012, Z_], 1)[::2], 0.026, 'pbrass', seg=8)
+            zz = (k.ZET - 14.1) * 0.30; en = np.clip((tau - c['among'] + 0.25 - 0.085 * np.arange(len(zz))) / 0.55, 0, 1); hp = 2.6 * (1 - en) ** 2 + 0.16 * np.abs(np.sin(np.pi * np.clip((tau - c['among'] - 0.30 - 0.085 * np.arange(len(zz))) / 0.45, 0, 1))); ok = (zz < 13.5) & (en > 0.0); k.dots(np.stack([0 * zz, 0.20 + hp, zz], 1)[ok], 0.20, 'pearl', seg=34, rings=20, low=-1.5)      # a pearl drops into every hollow
+            g = k.flow([(c['among'] - 1, -1.6, 4.3, -3.6, 0.0, 0.1, 2.6), (c['riemann'] + 0.3, -2.3, 3.6, -3.1, 0.05, 0.1, 2.3), (c['andab'] + 1, -2.9, 2.9, -2.2, 0.10, 0.1, 2.6)]); k.eye(g[:3], g[3:], 1400, (1405, 515), focus=(0, 0.3, 1.2)); k.K[:3] = [55, k.K[1], 15]; sw = k.crowd((tau - c['among']) / (c['andab'] - c['among'] + 0.4)); k.lit((0.5, 1.1, -0.5 + 8.5 * sw), np.array([1.0, 0.62, 0.32]) * 3.2, 0.9, 0.15)
+            k.shoot(sun=(4.8, 4.0, 5.0), at=(0, 0.4, 2.6), width=5.6, col=(3.4, 2.75, 2.1), soft=0.35, sky=(0.12, 0.14, 0.25), aor=0.5, aow=13, aoc=(0, 0, 3), studio=(0.3 + 0.06 * tau, 1.0, 0.3), far=(0.060, 0.15), top=(40, 200), floor=0.0, **k.LEFTW); k.lab(1450, 806, 'RIEMANN HYPOTHESIS', k.LWH, a2 * (1 - a3) ** 2 * k.w('riemann', 0.45, -0.1), 30)
+        if k.cut(a3) > 0.002 or not k.GO:
+            k.vortex((0, 0.72, 0), 1.75, -1.15 * (tau - c['andab'])); k.floor('velvet', (-9, 9), (-6, 12), uv=0.20, n=18); g = k.flow([(c['andab'] - 1, 1.7, 1.9, -3.4, 0.1, 0.5, 0.0), (c['navier'] + 0.3, 0.3, 4.3, -5.5, 0.0, 0.42, 0.0), (k.D + 1, -0.9, 5.2, -4.8, 0.0, 0.40, 0.0)]); k.eye(g[:3], g[3:], 1400, (1470, 478)); k.K[:3] = [55, k.K[1], 14]; k.lit((1.0, 2.0, 1.0), (1.2, 0.68, 0.34), 0.9, 0.2)
+            k.shoot(sun=(-4.0, 5.0, 2.4), at=(0, 0.6, 0), width=3.6, col=(3.1, 2.6, 2.05), soft=0.35, sky=(0.15, 0.18, 0.28), aor=0.3, studio=(0.3 + 0.08 * tau, 1.05, 0.3), far=(0.055, 0.14), **k.LEFTW); k.lab(1460, 806, 'NAVIER-STOKES EQUATIONS', k.LWH, a3 * k.w('navier', 0.45, -0.1), 30)
+        return k.done()
+
+    def k_i9catch(s, cfg, u, tau, t):
+        """The seal itself, very close: a page with a turned corner. Then the lock with its key lying beside it, not in it. Then two sheets, the file's and the paper's, a reading glass going from one to the other; and the dark slot between them."""
+        k = s._I92(s, cfg, u, tau, t); c = k.cue; tau = k.tau; Cn = (470, 540); a1, a2 = k.w('it', 0.9, -0.55), k.w('and_', 0.9, -0.55)
+        if k.cut(1 - a1) > 0.002 or not k.GO:
+            q = k.crowd((tau + 0.3) / (c['it'] + 0.6)); an = -2.5 + 2.9 * float(ease(q)); g = k.flow([(-0.5, 1.5, 2.9, -2.9, 0.0, 0.0, 0.1), (c['says'], 0.3, 2.3, -2.5, 0.0, 0.0, 0.08), (c['exists'], -0.3, 2.1, -2.25, 0.0, 0.0, 0.10), (c['it'] + 0.8, -0.8, 2.2, -2.4, 0.0, 0.0, 0.1)]); k.eye(g[:3], g[3:], 1400, (500, 500)); k.K[:3] = [110, k.K[1], 22]
+            k.macro(an); k.shoot(sun=(4.4 * math.sin(an * 0.35 - 1.0), 1.9, 3.6 * math.cos(an * 0.35 - 1.0)), at=(0, -0.1, 0), width=2.7, col=(3.5, 2.75, 2.1), soft=0.3, sky=(0.15, 0.17, 0.28), aow=7, aoc=(0, 0, 0), aor=0.25, studio=(0.5 + 0.12 * tau, 0.9, 0.3), far=(0.05, 0.14), bg=(0, 0, 0), top=(30, 150), floor=0.0, **k.RIGHTW)
+        if k.cut(a1 * (1 - a2)) > 0.002 or not k.GO:
+            R = rot_y(0.30); k.lock((0.15, 0.30, 0.9), R, 0.0, 0.92, 0, False); k.floor('velvet', (-9, 9), (-7, 8), 0.0, uv=0.22, n=18); k.wall('wall', 5.2, (-12, 12), (-1, 9), 0.17, (0.8, 0.8, 1.05)); Kk = np.stack([np.array([1.0, 0, 0]), np.array([0, 0.0, 1.0]), np.array([0, -1.0, 0])], 1); Kr = rot_y(-0.34) @ Kk; k.keyshape((0.95, 0.095, -1.25), Kr, 0.0, 0.0, 0.80)
+            q = k.crowd((tau - c['it'] + 0.2) / (c['and_'] - c['it'])); g = k.flow([(c['it'] - 1, -2.0, 3.0, -8.2, -0.1, 0.75, 0.0), (c['ran'], -0.4, 3.6, -7.9, -0.1, 0.62, -0.1), (c['and_'] + 0.7, 1.0, 3.9, -7.2, -0.15, 0.45, -0.4)]); k.eye(g[:3], g[3:], 1400, Cn, focus=k.flow([(c['it'], 9.3), (c['ran'] - 0.3, 9.0), (c['none'] + 0.4, 7.4), (c['and_'] + 1, 7.0)])[0]); k.K[:3] = [38, k.K[1], 9]; k.lit((-2.2 + 3.2 * q, 0.8, -2.4), np.array([1.0, 0.64, 0.36]) * 2.0, 0.8, 0.1)
+            k.shoot(sun=(-4.8, 5.6, -4.0), at=(0, 0.7, 0), width=4.2, col=np.array((3.0, 2.45, 1.9)) * (1 - 0.25 * k.w('none', 1.5)), soft=0.4, sky=(0.11, 0.13, 0.22), aor=0.3, aow=11, aoc=(0, 0, 0), studio=(0.15 + 0.05 * tau, 0.75, 0.3), far=None, top=(30, 200), floor=0.0, **k.RIGHTW); k.lab(470, 806, 'THE KEY WAS NEVER TRIED HERE', k.LWH, a1 * (1 - a2) ** 2 * k.w('ran', 0.5, 0.0), 28)
+        if k.cut(a2) > 0.002 or not k.GO:
+            gp = 0.20 + 0.13 * k.w('gap', max(1.4, k.D - c['gap'] - 0.3), -0.2); hw, hh = 0.92, 1.183; X0 = gp + hw; 
+            for g_, mat in ((-1, 'machine'), (1, 'hand')): k.sheet((g_ * X0, 0.02, 0.0), 2 * hw, 2 * hh, np.eye(3), mat, 0.035, seed=3 + g_); k.block((g_ * (gp - 0.02 + 2.5), -0.30, 0.3), (2.5, 0.30, 3.2), 'wood', e=0.035, uvs=0.3)
+            k.quads([[(-1, -3.0, 4), (1, -3.0, 4), (1, -3.0, -4), (-1, -3.0, -4)]], 'dark', N=[(0, 1, 0)])
+            t0, t1, t2 = c['statement'], c['file2'], c['paper2']; L_ = k.flow([(c['and_'] - 1, -2.4, -1.6), (t0, -1.32, 0.42), (t1 + 0.15, -0.95, 0.22), (c['paper'] + 0.45, 0.92, 0.34), (t2, 1.34, 0.18), (c['gap'] + 0.2, 1.55, -0.10), (c['where'] + 0.6, 2.9, -1.3), (k.D + 1, 3.4, -1.9)]); k.lens((L_[0], 0.24, L_[1]), 0.52, [(-X0, 0, hw, hh, 'machine'), (X0, 0, hw, hh, 'hand')])
+            g = k.flow([(c['and_'] - 1, -1.6, 4.4, -4.0, -0.2, 0.0, 0.0), (t1, -0.5, 5.7, -3.0, -0.05, 0.0, -0.05), (c['paper2'], 0.2, 5.8, -2.9, 0.05, 0.0, -0.05), (c['gap'], 0.1, 5.0, -2.8, 0.0, 0.0, -0.05), (c['wrong'], 0.05, 2.9, -2.25, 0.0, -0.10, 0.05), (k.D + 0.6, -0.06, 1.95, -1.85, 0.0, -0.35, 0.20)]); k.eye(g[:3], g[3:], 1400, Cn, focus=k.flow([(c['and_'], 6.2), (c['gap'], 5.6), (c['wrong'], 3.75), (k.D + 0.6, 2.75)])[0]); k.K[:3] = [45, k.K[1], 16]
+            dk = k.w('gap', 1.6); k.lit((L_[0], 1.2, L_[1] - 0.3), np.array([1.0, 0.74, 0.46]) * 1.2 * (1 - dk) + 1e-4, 0.9, 0.2); k.shoot(sun=(-3.6, 4.2, 2.2), at=(0, 0, 0), width=3.3, col=np.array((2.9, 2.45, 1.95)) * (1 - 0.35 * dk), soft=0.35, sky=(0.13, 0.15, 0.25), aor=0.4, ao=1.0, studio=(0.3 + 0.03 * tau, 0.8, 0.3), far=None, top=(30, 180), floor=0.0, **k.RIGHTW); v = a2 * (1 - k.w('gap', 0.5, 0.1))
+            k.lab(float(k.pr((-X0, 0.02, 0))[0]), 806, 'THE FILE', k.LGO, v * k.w('statement', 0.5, -0.2), 30); k.lab(float(k.pr((X0, 0.02, 0))[0]), 806, 'THE PAPER', k.LGO, v * k.w('paper', 0.5, 0.1), 30)
+        return k.done()
+
+    def k_i9next(s, cfg, u, tau, t):
+        """Low over 258 sealed rolls. Then two thin sheets against the light, one from the file and one from the paper, slid one over the other until you can look through both. Then thirty sealed rolls, two small sheets laid out before each. Then the six candles, close: one, three and six are out, and the three that held burn up, into the ending."""
+        k = s._I92(s, cfg, u, tau, t); c = k.cue; tau = k.tau; Cn = (960, 690); a1, a2 = k.w('whether', 0.9, -0.5), k.w('next', 1.0, -0.6); a3 = k.w('three', 0.9, -0.7); T2 = dict(top=(492, 590), floor=0.0); TOP = dict(top=(568, 655), top2=(560, 700, 425, 540), floor=0.0)
+        if k.cut(1 - a1) > 0.002 or not k.GO:
+            n = 258; rs = np.random.RandomState(6); q = rs.uniform(-1, 1, (n, 4)); w_ = 20; i = np.arange(n); C = np.stack([(i % w_ - 9.5) * 1.08 + 0.54 * (i // w_ % 2) + 0.16 * q[:, 0], 0 * i, (i // w_) * 1.05 + 0.16 * q[:, 1]], 1); hs = 1.45 + 0.30 * q[:, 2]; lv = np.digitize(hs, [1.27, 1.45, 1.63])
+            for v, h in enumerate((1.18, 1.36, 1.54, 1.72)): m = lv == v; k.rolls(C[m], np.stack([rot_y(a) for a in 3 * q[m, 3]]), 0.33, h, np.ones(int(m.sum())), 20, bottom=False)
+            k.floor('velvet', (-14, 14), (-6, 18), uv=0.2, n=16); g = k.flow([(-0.5, 2.6, 3.3, -3.6, 1.6, 0.9, 2.0), (c['many'], 0.4, 2.9, -2.4, 0.2, 1.0, 3.0), (c['whether'] + 0.8, -1.2, 3.6, -1.9, -0.8, 1.0, 3.6)]); k.eye(g[:3], g[3:], 1400, (960, 720), focus=5.0); k.K[:3] = [70, k.K[1], 16]; sw = k.crowd((tau - 0.3) / (c['whether'])); k.lit((3.5 - 7 * sw, 2.6, 1.6), np.array([1.0, 0.62, 0.34]) * 2.4, 1.1, 0.2)
+            k.shoot(sun=(-7, 6.5, 6.5), at=(0, 0.5, 3.5), width=7.5, col=(3.4, 2.65, 1.95), soft=0.5, sky=(0.12, 0.14, 0.25), aoc=(0, 0, 4), aow=16, aor=0.4, studio=(0.4 + 0.04 * tau, 0.9, 0.3), far=(0.045, 0.13), bottom=(840, 960), **T2)
+        if k.cut(a1 * (1 - a2)) > 0.002 or not k.GO:
+            q = k.flow([(c['whether'] - 1, 2.1), (c['checked'] - 0.1, 1.55), (c['headline'] + 0.1, 0.34), (c['next'] + 0.9, 0.16)])[0]; g = k.flow([(c['whether'] - 1, -0.9, 1.9, -5.3, 0, 1.75, 0), (c['says'], 0.2, 1.8, -4.9, 0, 1.72, 0), (c['next'] + 1, 0.9, 1.75, -4.4, 0, 1.72, 0)]); sway = 0.012 * math.sin(1.3 * tau)
+            for nm, sg, al in (('machine', -1, 1.0), ('hand', 1, 0.5)):      # the second sheet is laid on as half a picture, which is what looking through two sheets is
+                if nm == 'hand': k.cut(a1 * (1 - a2) * al)
+                R = np.stack([np.array([1.0, 0, 0]), np.array([0, 0, -1.0]), np.array([0, 1.0, 0])], 1); R = R @ rot_z(sway * sg); 
+                other = 'machine' if nm == 'hand' else 'hand'; zz = 0.0; W_ = 2.75; H_ = 3.53; ord_ = [(other, -sg, 0.03), (nm, sg, 0.0)]
+                for m_, g_, z_ in ord_: k.sheet((g_ * q * 0.92, 1.62 + 0.02 * g_, z_), W_, H_, rot_z(0.018 * g_ + sway * g_) @ np.stack([np.array([1.0, 0, 0]), np.array([0, 0, -1.0]), np.array([0, 1.0, 0])], 1), m_ + 't', 0.02, seed=g_)
+                k.wall('wall', 3.4, (-12, 12), (-2, 9), 0.17, (0.7, 0.7, 0.95)); k.eye(g[:3], g[3:], 1400, (960, 660)); k.K[:3] = [45, k.K[1], 12]; k.lit((0.0, 1.7, 2.3), (1.0, 0.60, 0.30), 1.2, 0.3)
+                k.shoot(sun=(0.5 * math.sin(0.5 * tau), 2.1, 3.1), at=(0, 1.65, 0), width=3.6, col=np.array((6.4, 4.7, 3.1)), soft=0.3, sky=(0.07, 0.085, 0.15), bounce=(0.04, 0.04, 0.05), aor=0.25, studio=(0.3, 0.3, 0.3), far=None, cone=(0.30, 1.0), bottom=(820, 950), **T2)
+            k.cut(a1 * (1 - a2)); m1 = k.pr((-q * 0.92, 0, 0))[0]; m2 = k.pr((q * 0.92, 0, 0))[0]; sep = k.crowd((m2 - m1 - 330) / 110.0); v = a1 * (1 - a2) ** 2; k.lab(float(m1), 812, 'THE FILE', k.LGO, v * k.w('checked', 0.4, -0.5) * sep, 28); k.lab(float(m2), 812, 'THE PAPER', k.LGO, v * k.w('checked', 0.4, -0.5) * sep, 28)
+        if k.cut(a2 * (1 - a3)) > 0.002 or not k.GO:
+            i = np.arange(30); col, row = i % 10, i // 10; C = np.stack([(col - 4.5) * 1.52 + 0.38 * (row - 1), 0 * i, row * 1.80], 1).astype('float64'); up = np.array([float(k.sp(k.crowd((tau - c['next'] + 0.25 - 0.045 * (a + 3 * b)) / 0.75))) for a, b in zip(col, row)]); k.rolls(C - np.array([0, 1, 0]) * (1.1 * (1 - up))[:, None], np.stack([rot_y(a * 1.3) for a in i]), 0.33, 0.74, np.ones(30), 24, hi=False, bottom=False)
+            rd = np.array([k.crowd((tau - (c['machine'] - 0.5 + (c['paper'] + 0.3 - c['machine']) * (a / 9.0)) - 0.12 * b) / 0.8) for a, b in zip(col, row)])
+            for g_, m_ in ((-1, 'machine'), (1, 'hand')):
+                e = np.array([float(k.sp(v)) for v in rd]); P = C + np.stack([g_ * 0.355 * np.clip(e * 1.2, 0, 1.1), 0.03 + 0.25 * np.sin(np.pi * np.clip(e, 0, 1)), -0.22 - 0.60 * e], 1); hw, hh = 0.33 * np.clip(e * 3, 0.02, 1), 0.44 * np.clip(e * 3, 0.02, 1); Qd = np.stack([P + np.stack([sx * hw, 0 * hw, sz * hh], 1) for sx, sz in ((-1, 1), (1, 1), (1, -1), (-1, -1))], 1); k.quads(Qd[rd > 0.01], m_, N=np.repeat([(0, 1.0, 0)], int((rd > 0.01).sum()), 0))
+            k.floor('velvet', (-15, 15), (-7, 16), uv=0.2, n=20); g = k.flow([(c['next'] - 1, -1.8, 6.6, -11.2, -0.3, 0.2, 1.2), (c['machine'], -0.3, 7.1, -12.3, 0.0, 0.2, 1.2), (c['three'] + 0.6, 1.3, 7.0, -11.9, 0.1, 0.2, 1.2)]); k.eye(g[:3], g[3:], 1400, (985, 716)); k.K[:3] = [45, k.K[1], 10]; rx = k.crowd((tau - c['machine'] + 0.5) / (c['paper'] + 0.8 - c['machine'])); k.lit((-7 + 14 * rx, 2.0, 1.0), np.array([1.0, 0.64, 0.36]) * 3.0 * math.sin(math.pi * rx) + 1e-4, 1.2, 0.3)
+            k.shoot(sun=(-7.5, 8.0, 4.5), at=(0, 0, 2.0), width=8.0, col=(3.3, 2.65, 2.0), soft=0.5, sky=(0.13, 0.15, 0.26), aoc=(0, 0, 2), aow=17, aor=0.4, studio=(0.3 + 0.04 * tau, 0.9, 0.3), far=None, bottom=(852, 940), top=(540, 600), floor=0.0)
+        if k.cut(a3) > 0.002 or not k.GO:
+            hl = k.w('held', 0.8, -0.35); hq = k.w('three', 1.2); X_ = (np.arange(6) - 2.5) * 1.12      # one, three and six went out as the story was told; nothing is put out here. The three that held burn up a little
+            for j in range(6): on_ = (0, 1, 0, 1, 1, 0)[j]; st = float(ease((tau - c['mysix'] + 0.1 - 0.28 * (0, 0, 0, 1, 2, 0)[j]) / 0.5)) if on_ else 0.0; k.candle((X_[j], 0, (0.0, 0.35, -0.1, 0.25, -0.05, 0.3)[j]), 0.27, k.CH[j], on_ * (0.85 + 0.40 * st + 0.10 * hl), j, 1.0 + 0.35 * st)
+            k.rolls([(-2.9, 0, 2.3), (-1.7, 0, 3.0), (-0.3, 0, 2.5), (1.0, 0, 3.1), (2.2, 0, 2.4), (3.5, 0, 2.9), (-4.2, 0, 3.0)], np.eye(3), 0.36, 1.2, np.ones(7), 32, hi=True, bottom=False); k.floor('velvet', (-9, 9), (-4, 9), uv=0.2, n=16); g = k.flow([(c['three'] - 1, -1.3, 2.3, -6.3, -0.3, 0.60, 0), (c['held'], 0.1, 2.0, -6.0, 0.0, 0.66, 0), (k.D + 2, 0.4, 1.8, -5.4, 0.0, 0.72, 0)]); k.eye(g[:3], g[3:], 1400, (960, 772), focus=-g[2] + 0.1); k.K[:3] = [85, k.K[1], 16]
+            k.shoot(sun=(-5.0, 5.5, 2.5), at=(0, 0.3, 0.5), width=4.8, col=np.array((1.7, 1.4, 1.15)) * (1 - 0.3 * k.w('held', 1.0)), soft=0.4, sky=(0.08, 0.10, 0.18), aoc=(0, 0, 1), aow=12, aor=0.3, studio=(0.3 + 0.04 * tau, 0.6, 0.3), far=(0.06, 0.15), pulse=0.9, bottom=(840, 960), top=(556, 592), top2=(600, 760, 425, 540), floor=0.0)
+        return k.done()
+    # <<< new_kinds_idea92.py
     def k_twin(s, cfg, u, tau, t):
         """Two columns growing side by side from the same floor over the same years ('grow'): the median paper in pages and the mean abstract in words, each drawn against its own 2019 height, so the two rises can be compared."""
         n, r, g, P, C, S = s.base(); grow = s.kv(cfg, 'grow', u, [0, 1], [0.1, 0.65]); cols = ((-0.5, 11, 18, 'THE PAPER', '%d PAGES', s.CORAL * 2.0), (0.5, 144, 180, 'ITS ABSTRACT', '%d WORDS', np.array([0.4, 1.0, 0.85], 'float32') * 1.5)); m = (n - 2000) // 2; base = -0.62

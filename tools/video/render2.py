@@ -303,7 +303,7 @@ for sc in scenes:
         return None
     els = [e for e in sc['screen'] if e['t'] in LEFT_T + STAGE_T or (e['t'] == 'para' and (e.get('keep') or e.get('font') == 'serif'))]
     if sc is scenes[-1]:
-        els.append({'t': 'tag', 'text': 'FULL WRITE-UP: LINK IN THE DESCRIPTION', 'st': cuts[-1][1]})
+        els.append({'t': 'tag', 'text': scenes[0].get('end_tag') or ('SOURCES: LINKS IN THE DESCRIPTION' if str(scenes[0].get('series', '')).upper().startswith('EPIC') else 'FULL WRITE-UP: LINK IN THE DESCRIPTION'), 'st': cuts[-1][1]})
     moved = [e for k, e in enumerate(els) if e['t'] == 'tag' and k + 1 < len(els) and els[k + 1]['t'] in ('bars', 'curve')]
     has = [e for e in els if e['t'] in ('big', 'bars', 'dots', 'curve')]; ic = None if LOOK else sc.get('icon')
     if not ic and ICON_LIST and not has and not LOOK: ic = ICON_LIST[icon_n % len(ICON_LIST)]; icon_n += 1

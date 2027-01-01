@@ -1,0 +1,499 @@
+[
+ {
+  "id": "s1",
+  "label": "WHY CARE",
+  "look": "particles",
+  "theme": "violet",
+  "series": "IDEA LOG  ·  IDEA 92",
+  "layout": "hero",
+  "thumb_at": 0.8,
+  "screen": [
+   {
+    "t": "title",
+    "text": "Which proofs did a machine check?",
+    "st": 0,
+    "px": 80,
+    "reveal": "words"
+   },
+   {
+    "t": "bar",
+    "text": "821 mathematics papers, written by an AI, in one release.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "One company has released 821 mathematics papers written by an AI. Some of them claim results that would each be a life's work.",
+    0
+   ],
+   [
+    "Nobody can read them all. So a different question matters: which of them has a machine checked?",
+    1
+   ],
+   [
+    "A proof checker is a program that accepts a proof only if every step follows. It cannot be talked into anything.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "i9open",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "released": 1.8,
+    "n821": 2.6,
+    "papers": 5.0,
+    "ai": 6.4,
+    "some": 7.8,
+    "each": 10.0,
+    "work": 11.43,
+    "nobody": 12.2,
+    "read": 12.8,
+    "all": 13.3,
+    "so": 14.2,
+    "which": 16.5,
+    "machine": 17.5,
+    "checked": 18.7,
+    "a": 19.84,
+    "program": 21.2,
+    "accepts": 21.8,
+    "only": 23.1,
+    "every": 23.8,
+    "step": 24.2,
+    "follows": 25.0,
+    "cannot": 25.6,
+    "talked": 26.2,
+    "into": 26.5,
+    "anything": 26.9
+   },
+   "thumb": 13.0
+  }
+ },
+ {
+  "id": "s2",
+  "label": "THE MARK",
+  "screen": [
+   {
+    "t": "title",
+    "text": "The mark",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "A result is marked when a proof file for the checker exists.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "The company's figure: about 42 percent of headline results.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "My guess: the easy-to-state ones.",
+    "st": 2,
+    "col": "amber",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "THE RELEASE'S OWN MARK  ·  I RAN NO PROOF",
+    "st": 0
+   }
+  ],
+  "parts": [
+   [
+    "The release puts a mark on a result when a proof file for the checker exists.",
+    0
+   ],
+   [
+    "By the company's own figure, that is about 42 percent of its headline results.",
+    1
+   ],
+   [
+    "Which ones? My guess was the easy-to-state ones. A counterexample is one object: show it, and you are done. A proof of a famous conjecture is another matter.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "i9mark",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "puts": 1.13,
+    "mark": 1.43,
+    "result": 2.13,
+    "when": 2.93,
+    "file": 3.43,
+    "checker": 4.43,
+    "exists": 4.93,
+    "by": 6.43,
+    "own": 7.23,
+    "about": 8.83,
+    "n42": 9.33,
+    "percent": 10.43,
+    "headline": 10.83,
+    "results": 11.73,
+    "which": 12.67,
+    "guess": 14.73,
+    "easy": 15.63,
+    "counter": 17.43,
+    "one": 18.33,
+    "object": 19.03,
+    "show": 19.93,
+    "done": 21.23,
+    "proof": 22.13,
+    "famous": 23.13,
+    "conj": 23.43,
+    "another": 24.83,
+    "matter": 25.46
+   }
+  }
+ },
+ {
+  "id": "s3",
+  "label": "THE COUNT",
+  "layout": "right",
+  "screen": [
+   {
+    "t": "title",
+    "text": "386 families, one count",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "Two in three carry the mark.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Build or disprove: 78 in 100.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Prove a statement: 62 in 100.",
+    "st": 3,
+    "col": "coral",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "The release sorts its results into 386 families. I counted the marks once, with six guesses written first.",
+    0
+   ],
+   [
+    "Two families in three carry the mark. I had guessed between a third and a half.",
+    1
+   ],
+   [
+    "Of those that build or disprove something, seventy-eight in a hundred.",
+    2
+   ],
+   [
+    "Of those that prove a statement, sixty-two.",
+    3
+   ]
+  ],
+  "viz": {
+   "kind": "i9count",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "sorts": 1.29,
+    "into": 2.49,
+    "n386": 3.09,
+    "families": 5.19,
+    "counted": 5.89,
+    "marks": 6.19,
+    "once": 6.59,
+    "six": 8.09,
+    "guesses": 8.49,
+    "written": 8.89,
+    "first": 9.69,
+    "two": 10.79,
+    "three": 11.79,
+    "carry": 12.49,
+    "themark": 13.09,
+    "had": 14.09,
+    "third": 15.69,
+    "half": 16.59,
+    "of": 17.79,
+    "build": 18.49,
+    "disprove": 19.59,
+    "seventy": 20.79,
+    "hund": 23.03,
+    "of2": 23.82,
+    "prove": 24.29,
+    "statement": 24.69,
+    "sixty": 25.29
+   }
+  }
+ },
+ {
+  "id": "s4",
+  "label": "WHAT I GOT WRONG",
+  "screen": [
+   {
+    "t": "title",
+    "text": "The newest claims",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "My guess: the biggest, newest claims are the least marked.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "December: 11 of 12 families carry the mark.",
+    "st": 1,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "All five from New Year's Eve.",
+    "st": 2,
+    "col": "coral",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "That gap, I had guessed. Then the part I got wrong. I expected the newest and biggest claims to be the least marked.",
+    0
+   ],
+   [
+    "They are the most. Eleven of the twelve December families carry the mark.",
+    1
+   ],
+   [
+    "All five from the New Year's Eve update do. Among them are claims about the Riemann hypothesis and about the Navier-Stokes equations.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "i9wrong",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "gapc": 0.47,
+    "guessed": 1.47,
+    "then": 1.87,
+    "part": 2.07,
+    "wrong": 2.77,
+    "expected": 3.97,
+    "newest": 4.87,
+    "biggest": 5.67,
+    "least": 7.27,
+    "marked": 8.25,
+    "they": 8.88,
+    "most": 9.07,
+    "eleven": 9.87,
+    "twelve": 11.87,
+    "december": 12.27,
+    "carry": 13.17,
+    "themark": 13.81,
+    "allfive": 14.32,
+    "five": 14.57,
+    "from_": 15.07,
+    "eve": 15.67,
+    "do": 16.47,
+    "among": 17.37,
+    "claims": 17.87,
+    "riemann": 18.87,
+    "hyp": 19.37,
+    "andab": 20.77,
+    "navier": 21.47,
+    "eq": 22.47
+   }
+  }
+ },
+ {
+  "id": "s5",
+  "label": "THE CATCH",
+  "layout": "right",
+  "screen": [
+   {
+    "t": "title",
+    "text": "What a mark is not",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "It says a proof file exists.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Not that the file passes.",
+    "st": 1,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Not that the file says what the paper says.",
+    "st": 2,
+    "col": "coral",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "But read the mark for what it is. It says a proof file exists.",
+    0
+   ],
+   [
+    "It does not say the file passes. I ran none of them.",
+    1
+   ],
+   [
+    "And it does not say that the statement in the file is the statement in the paper. That gap is where a wrong result would hide.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "i9catch",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "read": 0.76,
+    "mark": 1.26,
+    "what": 1.96,
+    "says": 3.06,
+    "file": 3.76,
+    "exists": 4.76,
+    "it": 6.06,
+    "passes": 7.46,
+    "ran": 8.56,
+    "none": 9.06,
+    "them": 9.62,
+    "and_": 10.46,
+    "that": 11.36,
+    "statement": 12.06,
+    "file2": 13.06,
+    "paper": 14.36,
+    "paper2": 15.66,
+    "gap": 16.46,
+    "where": 17.56,
+    "wrong": 17.96,
+    "hide": 19.16
+   }
+  }
+ },
+ {
+  "id": "s6",
+  "label": "NEXT",
+  "layout": "hero",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Ask what was checked",
+    "st": 0,
+    "size": 68,
+    "px": 76
+   },
+   {
+    "t": "bar",
+    "text": "Not how many are marked: what the checked statement says.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Next: thirty marked results, the two statements read side by side.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "IDEA 92  ·  ONE COUNT OF THE RELEASE'S OWN MARKS  ·  3 OF 6 GUESSES HELD",
+    "st": 1
+   }
+  ],
+  "parts": [
+   [
+    "So the number to ask for is not how many are marked. It is whether, for the claims that matter, the checked statement says what the headline says.",
+    0
+   ],
+   [
+    "Next: thirty marked results, with the machine's statement read beside the paper's. Three of my six guesses held.",
+    1
+   ]
+  ],
+  "viz": {
+   "kind": "i9next",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "number": 1.15,
+    "ask": 1.75,
+    "not_": 3.15,
+    "many": 3.95,
+    "marked": 4.45,
+    "whether": 4.95,
+    "claims": 6.65,
+    "matter": 7.25,
+    "checked": 8.35,
+    "says": 9.35,
+    "headline": 10.05,
+    "says2": 10.75,
+    "next": 11.69,
+    "thirty": 12.25,
+    "results": 13.35,
+    "machine": 14.95,
+    "read": 16.05,
+    "paper": 16.85,
+    "three": 18.55,
+    "mysix": 19.05,
+    "guesses": 19.45,
+    "held": 20.25
+   }
+  }
+ }
+]

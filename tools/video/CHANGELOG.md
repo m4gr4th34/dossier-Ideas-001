@@ -536,3 +536,26 @@ pass a test, 9 beside 8, two belts; the drawing as a map with the lamp going dow
 shot still for more than about three seconds, the rings brought into frame, "ABOUT" on the two wattages, "NOT TO SCALE" on
 the exaggerated mirror, the belts at 1.3 to 1. Not judged: play at full speed, the sound by ear, a television. Not to be
 reused in other videos.
+
+139. 1 Jan 2027, Epic result of the day: "Six bodies, one second, infinity: gravity's equations can end" (episode
+`episodes/epic-2027-01-01-six-bodies.json`, timing `.times.py`; pictures by the Opus helper, two takes, as a lit scene with
+its own small renderer `orbs0101.c`; take 1 on the free voice, one paid take for take 2). `render2.py`: the last scene's
+tag now reads "SOURCES: LINKS IN THE DESCRIPTION" when the series starts with EPIC (or scene 1 sets `end_tag`), and
+"FULL WRITE-UP: LINK IN THE DESCRIPTION" otherwise. Lesson of the day: run nothing heavy beside a build (a search running
+next to this one stretched it to 1 h 50 min). Not judged: play at full speed, the sound by ear, a television. Not to be
+reused in other videos.
+
+140. 1 Jan 2027, idea 92: "821 AI-written maths papers: which proofs did a machine check?" (episode
+`episodes/idea-92-which-proofs-checked.json`, timing `.times.py`; pictures by the Opus helper, two takes, a candlelit
+room drawn by `seals92.c`: a rolled paper is a result, violet wax with a turned-corner page is the release's mark, a
+cut-open lock is the proof checker, six candles are the six guesses and go out as each fails). A word fault was caught at
+take 1 and fixed before the paid voice: the script said everything so far was as guessed, when the first guess (35 to 50
+percent marked) had failed at 66.8. Between takes: the flood of papers made to last, the guessed band shown on the wall,
+the five New Year's Eve rolls lifted clear, no answer on screen before it is said. Measured on the finished file: no
+flicker frames, no hold over 1.0 s. Not judged: play at full speed, the sound by ear, a television. Not to be reused.
+
+141. 1 Jan 2027, the ending's raven: `finale.py` now draws the raven redesigned on 30 December ("Ink": built in depth,
+flat black shapes, one gold eye), perched, in place of the first one. Chosen by the author from a side-by-side clip. It
+looks toward the lamp as it catches, shakes its feathers out and turns to look at us. Same interface, length and
+sequence; `render2.py` unchanged; the corner mark still shows the first raven. Films built before this entry keep the
+first raven. Its cache file (`finale_lamplight_ink_cache.npz`, about 154 MB, rebuilt if missing) is not kept here.

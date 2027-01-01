@@ -1,0 +1,670 @@
+[
+ {
+  "id": "s1",
+  "label": "EPIC RESULT",
+  "look": "particles",
+  "theme": "teal",
+  "series": "EPIC RESULT  ·  1 JAN 2027",
+  "layout": "hero",
+  "thumb_at": 0.8,
+  "screen": [
+   {
+    "t": "tag",
+    "text": "A PAPER POSTED ON NEW YEAR'S EVE",
+    "st": 0,
+    "col": "coral"
+   },
+   {
+    "t": "title",
+    "text": "Six bodies. One second. Infinity.",
+    "st": 0,
+    "px": 84,
+    "reveal": "words"
+   }
+  ],
+  "parts": [
+   [
+    "Take Newton's law of gravity, the one from school. Now take six objects.",
+    0
+   ],
+   [
+    "The law allows all six to fly apart to infinity in less than a second. Nothing collides. The motion simply has no next moment.",
+    1
+   ],
+   [
+    "That such motions exist has been known since 1992. A paper posted on New Year's Eve reports something stronger: they are not a freak case.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "e1open",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "law": 1.3,
+    "now": 4.3,
+    "six": 4.9,
+    "allows": 6.8,
+    "apart": 9.4,
+    "infinity": 10.0,
+    "less": 11.1,
+    "second": 11.7,
+    "nothing": 13.0,
+    "motion": 14.6,
+    "moment": 17.2,
+    "that": 18.7,
+    "known": 20.9,
+    "y1992": 21.4,
+    "paper": 23.0,
+    "stronger": 26.8,
+    "freak": 29.2
+   },
+   "thumb": 10.0
+  }
+ },
+ {
+  "id": "s2",
+  "label": "THE OLD QUESTION",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Problem one, 1984",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "Can gravity's equations always be followed forever?",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "The hope: the bad starts exist, but are infinitely rare.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "1992: one such start was built, with five bodies.",
+    "st": 2,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "BARRY SIMON'S LIST OF FIFTEEN PROBLEMS, 1984  ·  XIA'S FIVE-BODY EXAMPLE, 1992",
+    "st": 0
+   }
+  ],
+  "parts": [
+   [
+    "In 1984 the mathematical physicist Barry Simon wrote down fifteen open problems. The first was about exactly this. Start some bodies moving under gravity. Can you always follow them forever?",
+    0
+   ],
+   [
+    "His guess was yes, for almost every start. The bad starts would be like a pencil balanced on its tip: possible, and never seen.",
+    1
+   ],
+   [
+    "In 1992 one bad start was actually built, with five bodies. The guess survived, because one example is still infinitely rare.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "e1old",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "wrote": 4.44,
+    "fifteen": 5.04,
+    "problems": 6.04,
+    "first": 7.24,
+    "this": 8.34,
+    "start": 9.84,
+    "always": 13.74,
+    "forever": 14.94,
+    "his": 16.54,
+    "every": 19.04,
+    "pencil": 22.44,
+    "possible": 25.24,
+    "never": 26.14,
+    "seen": 27.24,
+    "in92": 27.66,
+    "built": 31.94,
+    "five": 33.04,
+    "guess2": 34.94,
+    "example": 36.94,
+    "rare": 38.14
+   }
+  }
+ },
+ {
+  "id": "s3",
+  "label": "THE CLAIM",
+  "layout": "right",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Five: safe. Six: not.",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "Up to five bodies: almost every start lives forever.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "From six on: a real share of all starts ends in finite time.",
+    "st": 1,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Any masses. In a plane or in space.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "AS THE PAPER REPORTS  ·  READ IN FULL TEXT BY AN AUTOMATED READER",
+    "st": 0
+   }
+  ],
+  "parts": [
+   [
+    "The new paper reports that the guess is right up to five bodies. Almost every start lives forever.",
+    0
+   ],
+   [
+    "And that from six bodies on it is wrong. A real share of all possible starts, however small, a volume you could hit by throwing darts, ends in finite time.",
+    1
+   ],
+   [
+    "For any six masses. In a plane or in space.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "e1claim",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "right": 3.08,
+    "five": 4.28,
+    "almost": 5.98,
+    "start": 6.48,
+    "lives": 6.78,
+    "forever": 6.98,
+    "six": 8.78,
+    "wrong": 11.08,
+    "share": 11.78,
+    "all": 13.18,
+    "small": 15.38,
+    "hit": 17.28,
+    "throwing": 17.68,
+    "darts": 18.08,
+    "ends": 19.38,
+    "time": 20.78,
+    "any": 21.88,
+    "masses": 22.48,
+    "plane": 23.48,
+    "space": 24.68
+   }
+  }
+ },
+ {
+  "id": "s4",
+  "label": "HOW",
+  "screen": [
+   {
+    "t": "title",
+    "text": "A messenger that never tires",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "Two bodies locked in a tight orbit travel between the others.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Each visit tightens the pair and speeds everything up.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Each trip takes less time than the last.",
+    "st": 2,
+    "col": "amber",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Infinitely many trips fit in a finite time.",
+    "st": 3,
+    "col": "coral",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "How? Two of the six lock into a tight orbit around each other. That pair travels between the other four like a messenger.",
+    0
+   ],
+   [
+    "Each visit tightens the pair a little, and the energy it gives up flings everything faster.",
+    1
+   ],
+   [
+    "So the next trip is longer, and still takes less time.",
+    2
+   ],
+   [
+    "Add up infinitely many trips, each quicker than the last, and the total is finite. When that time is up, the bodies are infinitely far apart.",
+    3
+   ]
+  ],
+  "viz": {
+   "kind": "e1how",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "two": 2.1,
+    "lock": 2.9,
+    "each": 4.6,
+    "pair": 6.2,
+    "between": 7.8,
+    "four": 8.3,
+    "messenger": 9.6,
+    "visit": 10.3,
+    "tightens": 11.0,
+    "energy": 12.8,
+    "flings": 14.4,
+    "faster": 15.4,
+    "so": 16.45,
+    "longer": 17.6,
+    "less": 19.3,
+    "add": 20.9,
+    "many": 22.3,
+    "total": 25.4,
+    "finite": 26.0,
+    "when": 27.4,
+    "up": 28.5,
+    "bodies": 28.9,
+    "far": 29.6,
+    "apart": 30.7
+   }
+  }
+ },
+ {
+  "id": "s5",
+  "label": "WHY SIX",
+  "layout": "right",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Why six, not five",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "Every trip has to hit a smaller target.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Five bodies in space: the trips that can be hit take longer and longer.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Six: room is left even when the trips shrink.",
+    "st": 2,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "THE PAPER'S OWN BOOKKEEPING, SECTION 1  ·  I RE-DID THE SUMS: THEY ADD UP",
+    "st": 1
+   }
+  ],
+  "parts": [
+   [
+    "Why six? Because every trip has to hit a smaller target, and the paper counts how much room for error is left.",
+    0
+   ],
+   [
+    "With five bodies in space, the only trips that leave room take longer each time. The bodies still run away faster and faster, and the clock never runs out.",
+    1
+   ],
+   [
+    "With a sixth body, by the paper's count, there is room left even when the trips shrink. Then the clock does run out.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "e1six",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "six": 0.77,
+    "every": 2.07,
+    "smaller": 3.97,
+    "room": 7.47,
+    "left": 8.37,
+    "five": 9.67,
+    "trips": 11.57,
+    "longer": 13.67,
+    "away": 16.57,
+    "faster": 17.07,
+    "never": 18.37,
+    "sixth": 20.67,
+    "body": 21.07,
+    "shrink": 26.87,
+    "then": 27.67,
+    "runs": 30.07
+   }
+  }
+ },
+ {
+  "id": "s6",
+  "label": "THE CATCH",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Written by a machine. Checked by one?",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "Author: an unnamed AI model at OpenAI. 225 pages.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "The company calls the release raw research data.",
+    "st": 0,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Both halves are also stated for a proof checker, with a proof to verify.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Its own weak point: four computer calculations in one step.",
+    "st": 2,
+    "col": "coral",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "Now the catch. The author is an unnamed AI model at OpenAI. The paper runs to 225 pages, in a release of more than eight hundred manuscripts that the company itself calls raw research data.",
+    0
+   ],
+   [
+    "What it has going for it: both halves of the result are also written out for a proof-checking program, with a proof for it to verify. I read those statements, and they say what the paper says.",
+    1
+   ],
+   [
+    "I have not run that proof, and I found no published verdict from a specialist. The paper names its own weak point: four computer calculations inside the three-body step.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "e1catch",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "catch": 0.64,
+    "unnamed": 3.44,
+    "paper": 6.34,
+    "pages": 9.14,
+    "release": 10.14,
+    "hundred": 11.89,
+    "raw": 15.04,
+    "data": 16.04,
+    "what": 16.54,
+    "halves": 18.84,
+    "written": 21.04,
+    "checking": 22.24,
+    "proof": 24.24,
+    "verify": 25.54,
+    "read": 27.14,
+    "say": 28.94,
+    "nrun": 31.15,
+    "runthat": 31.64,
+    "found": 32.64,
+    "verdict": 34.14,
+    "names": 35.74,
+    "weak": 37.04,
+    "four": 38.24,
+    "inside": 40.34,
+    "step": 42.04
+   }
+  }
+ },
+ {
+  "id": "s7",
+  "label": "WHAT IT IS NOT",
+  "layout": "right",
+  "screen": [
+   {
+    "t": "title",
+    "text": "No planet will do this",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "The bodies are points. Their speeds have no limit.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Real bodies have size. Relativity caps the speed.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "The news is about the equations.",
+    "st": 2,
+    "col": "amber",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "What this is not: a forecast. The bodies here are points, and their speeds have no limit. Real bodies have size, and relativity caps the speed.",
+    0
+   ],
+   [
+    "And one second is not special. Shrink the whole arrangement and the same motion ends sooner.",
+    1
+   ],
+   [
+    "The news is about the equations. The simplest law of motion we teach does not promise a future. From six bodies on, not even almost always.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "e1not",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "forecast": 1.9,
+    "bodies": 3.1,
+    "points": 4.0,
+    "speeds": 5.2,
+    "limit": 6.0,
+    "real": 6.9,
+    "size": 7.8,
+    "rel": 8.5,
+    "speed": 9.9,
+    "second": 11.2,
+    "shrink": 13.7,
+    "same": 15.8,
+    "ends": 16.4,
+    "sooner": 17.4,
+    "news": 17.9,
+    "simplest": 20.9,
+    "promise": 24.0,
+    "future": 24.6,
+    "fromsix": 25.8,
+    "even": 27.7,
+    "always": 29.1
+   }
+  }
+ },
+ {
+  "id": "s8",
+  "label": "THE SCORE",
+  "layout": "hero",
+  "screen": [
+   {
+    "t": "title",
+    "text": "The score",
+    "st": 0,
+    "size": 76
+   },
+   {
+    "t": "dots",
+    "met": 4,
+    "of": 5,
+    "text": "SIZE",
+    "st": 0
+   },
+   {
+    "t": "dots",
+    "met": 3,
+    "of": 5,
+    "text": "PROOF",
+    "st": 1
+   },
+   {
+    "t": "dots",
+    "met": 2,
+    "of": 5,
+    "text": "REACH",
+    "st": 2
+   },
+   {
+    "t": "bar",
+    "text": "9 out of 15",
+    "st": 2,
+    "col": "teal",
+    "size": 60
+   },
+   {
+    "t": "para",
+    "text": "Scores are the AI's own judgment.",
+    "st": 2,
+    "col": "coral",
+    "size": 40,
+    "font": "serif"
+   }
+  ],
+  "parts": [
+   [
+    "The score. Size: four out of five. A question that stood for forty-two years, answered both ways at once.",
+    0
+   ],
+   [
+    "Proof: three. A machine-readable proof exists, and nobody independent has reported running it.",
+    1
+   ],
+   [
+    "Reach: two. Nothing you own depends on it. Nine out of fifteen.",
+    2
+   ],
+   [
+    "But it changes a sentence in every physics course. Newton's universe can end. And from six bodies on, not only by freak accident.",
+    3
+   ]
+  ],
+  "viz": {
+   "kind": "e1score",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "size": 1.65,
+    "question": 4.05,
+    "both": 7.15,
+    "proof": 9.25,
+    "exists": 12.75,
+    "nobody": 14.05,
+    "reach": 16.35,
+    "own": 18.85,
+    "nine": 20.45,
+    "but": 22.69,
+    "course": 25.35,
+    "newton": 27.15,
+    "end": 29.15,
+    "six": 30.85,
+    "freak": 33.35
+   }
+  }
+ }
+]
