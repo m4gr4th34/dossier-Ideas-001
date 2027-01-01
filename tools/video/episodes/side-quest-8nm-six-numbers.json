@@ -1,0 +1,586 @@
+[
+ {
+  "id": "s1",
+  "label": "SIDE QUEST",
+  "look": "particles",
+  "theme": "silver",
+  "series": "SIDE QUEST  ·  31 DEC 2026",
+  "layout": "hero",
+  "thumb_at": 0.8,
+  "screen": [
+   {
+    "t": "title",
+    "text": "Six numbers nobody publishes",
+    "st": 0,
+    "px": 88,
+    "reveal": "words"
+   },
+   {
+    "t": "bar",
+    "text": "What would a machine that prints 8 nm lines have to be?",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "The finest lines on the newest chips are printed by one kind of machine. Its maker says it can print lines eight nanometres wide. That is a few dozen atoms.",
+    0
+   ],
+   [
+    "So here is a question. Using only what is public, could you write down what that machine has to be?",
+    1
+   ],
+   [
+    "An open research dossier tried. It got stopped in six places. Each one is a number that sits in somebody's lab, and not in print.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "s8open",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "machine": 3.6,
+    "lines": 6.3,
+    "eight": 6.8,
+    "dozen": 9.5,
+    "atoms": 11.18,
+    "so": 12.03,
+    "question": 13.0,
+    "public": 15.3,
+    "could": 16.6,
+    "write": 17.3,
+    "be": 19.64,
+    "an": 20.63,
+    "dossier": 21.2,
+    "tried": 22.2,
+    "got": 22.8,
+    "six": 23.7,
+    "each": 24.8,
+    "print": 29.79
+   },
+   "thumb": 25.599999999999998
+  }
+ },
+ {
+  "id": "s2",
+  "label": "THE ATTEMPT",
+  "screen": [
+   {
+    "t": "title",
+    "text": "A list, not a blueprint",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "15 jobs the machine must do.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Beside each: what is publicly in hand.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Three hostile reviews. Three failed versions.",
+    "st": 1,
+    "col": "coral",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "The attempt is a list. Fifteen jobs the machine must do, and beside each one, what is publicly in hand. Print the line. Hold focus. Lay one layer on the last, to within about half a nanometre. Keep the mirrors cool.",
+    0
+   ],
+   [
+    "An AI wrote it. Three reviewers, each told to be hostile, failed three versions. This is the fourth. No reviewer has passed it yet, and it says of itself that it is not a blueprint.",
+    1
+   ]
+  ],
+  "viz": {
+   "kind": "s8list",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "attempt": 0.62,
+    "fifteen": 2.62,
+    "must": 4.82,
+    "publicly": 8.12,
+    "beside": 6.22,
+    "inhand": 9.32,
+    "line": 10.22,
+    "focus": 11.82,
+    "lay": 13.42,
+    "within": 15.72,
+    "cool": 19.02,
+    "ai": 21.05,
+    "reviewers": 22.22,
+    "says": 32.82,
+    "hostile": 24.62,
+    "failed": 25.72,
+    "fthree": 26.32,
+    "versions": 26.72,
+    "fourth": 28.42,
+    "none": 29.82
+   }
+  }
+ },
+ {
+  "id": "s3",
+  "label": "THE FIRST WALL",
+  "screen": [
+   {
+    "t": "title",
+    "text": "It should not print. It did.",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "Best published sharpness of the coating: 3.35 nm of blur.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "With that, the model gives 8 nm lines no room for focus.",
+    "st": 0,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "To print at all, the model needs 2.49 nm or less.",
+    "st": 2,
+    "col": "amber",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "THE PRINT: AS IMEC REPORTS  ·  THE MODEL: THE DOSSIER'S OWN",
+    "st": 1
+   }
+  ],
+  "parts": [
+   [
+    "Start with the strangest wall. Take the best published figure for how sharp the light-sensitive coating is, and put it in the model. The eight nanometre lines get no room for focus at all.",
+    0
+   ],
+   [
+    "But they have been printed. A research centre called imec showed them in 2024.",
+    1
+   ],
+   [
+    "So either the coating in that lab is sharper than anything published, or the model is too harsh. Nothing public decides which. How sharp is the coating today? That number is wall one.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "s8wall",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "best": 3.33,
+    "sharp": 5.13,
+    "coatingis": 6.93,
+    "figure": 3.83,
+    "put": 8.53,
+    "noroom": 11.63,
+    "all": 13.34,
+    "but": 14.23,
+    "printed": 16.63,
+    "imec": 18.33,
+    "y2024": 19.93,
+    "so": 21.53,
+    "either": 22.03,
+    "sharper": 23.83,
+    "ormodel": 26.53,
+    "toohars": 28.03,
+    "nothing": 29.63,
+    "which": 31.53,
+    "how": 32.23,
+    "wallone": 36.99
+   }
+  }
+ },
+ {
+  "id": "s4",
+  "label": "THE OTHER FIVE",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Five more",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "The mirrors: their design, and their measured error.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "The light: how steadily it holds its dose.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "The heat: how the mirrors bend under load.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "One position reading: how good, how slow.",
+    "st": 3,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "The maker's own error list, cause by cause.",
+    "st": 4,
+    "col": "teal",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "The other five are the same kind of thing. The design of the mirrors, and how far the real ones miss it.",
+    0
+   ],
+   [
+    "How steadily the light source holds its dose, over a few thousandths of a second.",
+    1
+   ],
+   [
+    "How the mirrors bend as they heat.",
+    2
+   ],
+   [
+    "How good one reading of the image position is, and how long it takes.",
+    3
+   ],
+   [
+    "And the maker's own list of what pushes one layer off another, cause by cause.",
+    4
+   ]
+  ],
+  "viz": {
+   "kind": "s8five",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "five": 0.7,
+    "design": 3.8,
+    "miss": 7.5,
+    "steadily": 8.92,
+    "holds": 10.8,
+    "thou": 13.1,
+    "how3": 15.94,
+    "bend": 16.2,
+    "heat": 17.8,
+    "good": 19.11,
+    "long": 22.8,
+    "takes": 23.75,
+    "own": 24.1,
+    "list": 24.7,
+    "what": 25.7,
+    "push": 25.9,
+    "cause": 29.19
+   }
+  }
+ },
+ {
+  "id": "s5",
+  "label": "HOW MUCH IT MATTERS",
+  "screen": [
+   {
+    "t": "title",
+    "text": "One fraction, two machines",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "Unpublished: the share of light that survives the mirrors.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "On one reading the source must give about 630 watts.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "On another: about 1,300.",
+    "st": 1,
+    "col": "coral",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "Do the gaps matter? Take the light source. How much power it needs depends on one fraction nobody publishes: the share of the light that survives the mirrors.",
+    0
+   ],
+   [
+    "On one reading of that share, the source must give about six hundred and thirty watts. On another, about thirteen hundred. Same machine, same job.",
+    1
+   ]
+  ],
+  "viz": {
+   "kind": "s8watts",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "take": 2.51,
+    "depends": 6.01,
+    "share": 9.01,
+    "survives": 10.51,
+    "mirrors": 11.64,
+    "onone": 12.71,
+    "give1": 15.51,
+    "n630": 16.81,
+    "watts": 18.51,
+    "onother": 18.61,
+    "n1300": 19.71,
+    "hundred": 21.81,
+    "same": 21.81
+   }
+  }
+ },
+ {
+  "id": "s6",
+  "label": "NOT A WALL",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Nine are just work",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "9 of the 15 jobs: nothing secret in the way.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Public papers and a computer would move them.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "Now the other side. Nine of the fifteen jobs are not blocked by anything secret. The work has simply not been done.",
+    0
+   ],
+   [
+    "Public papers and a computer would move every one of them.",
+    1
+   ]
+  ],
+  "viz": {
+   "kind": "s8nine",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "nine": 2.05,
+    "simply": 7.35,
+    "done": 8.84,
+    "public": 9.71,
+    "every": 12.45
+   }
+  }
+ },
+ {
+  "id": "s7",
+  "label": "THE RECORD MOVES",
+  "screen": [
+   {
+    "t": "title",
+    "text": "The record moves",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "December 2026: working wires at 18 nm pitch, in one exposure.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "That is 9 nm lines. One step from 8.",
+    "st": 1,
+    "col": "amber",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Two speeds, two modes. The modes are not explained.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "AS IMEC REPORTS  ·  THROUGHPUT: TRADE PRESS RELAYING THE MAKER'S TALK",
+    "st": 0
+   }
+  ],
+  "parts": [
+   [
+    "And the public record moves. In December 2026, imec, Samsung and the machine's maker reported wires at eighteen nanometre pitch that pass an electrical test, printed in one exposure.",
+    0
+   ],
+   [
+    "That is nine nanometre lines. One step from eight.",
+    1
+   ],
+   [
+    "And the trade press now relays two speeds for the maker's newest machine, in two modes. What the modes are, the reports do not say.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "s8moves",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "wires": 8.72,
+    "pass": 11.42,
+    "one": 13.92,
+    "samsung": 6.02,
+    "thatis": 15.44,
+    "nine2": 16.02,
+    "step": 18.42,
+    "maker2": 20.39,
+    "speeds": 22.12,
+    "modes": 25.12,
+    "notsay": 28.62
+   }
+  }
+ },
+ {
+  "id": "s8",
+  "label": "THE LIST",
+  "layout": "hero",
+  "screen": [
+   {
+    "t": "title",
+    "text": "A map of where public knowledge stops",
+    "st": 0,
+    "size": 68,
+    "px": 72
+   },
+   {
+    "t": "bar",
+    "text": "Six numbers. The kinds of lab that hold them.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Nobody has been asked. A list, not a request.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "SIDE QUEST  ·  A LIST OF REQUIREMENTS, NOT A DESIGN  ·  THE DOSSIER'S CLAIMS ARE LABELLED OPEN THERE",
+    "st": 0
+   }
+  ],
+  "parts": [
+   [
+    "So the result is not a machine. It is a map of where public knowledge stops. Six numbers, and the kinds of lab that hold them: the coating makers, the mirror maker, the machine maker, the chip makers.",
+    0
+   ],
+   [
+    "Nobody has been asked. This is a list, not a request. And a map like this tells you something else: which claims about this machine you can check from outside, and which you have to take on trust.",
+    1
+   ]
+  ],
+  "viz": {
+   "kind": "s8map",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "map": 4.54,
+    "stops": 7.54,
+    "six": 8.24,
+    "coat": 12.24,
+    "mirror": 13.74,
+    "machine": 15.14,
+    "chip": 16.64,
+    "nobody": 18.34,
+    "thisis": 20.04,
+    "tells": 24.04,
+    "which": 26.14,
+    "check": 28.44,
+    "outside": 30.04,
+    "which2": 30.64,
+    "take": 31.94,
+    "trust": 32.14
+   }
+  }
+ }
+]

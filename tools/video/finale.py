@@ -1,81 +1,104 @@
-# The ending, drawn as one lit shot: a moonlit night with depth, a moving camera, and one light that acts on everything.
-# render2.py owns the lettering (Logo5: its shape, the pen's order, the places of leaves) and the raven's performance (Logo5.act, Logo5.raven). This file is the camera, the light and the air.
-# STYLE 'gathered': the last picture of the video comes apart into its points of light, and those points become the moon, the stars and the ink; the world they make is the painted one, graded towards the film.
-# STYLE 'starlit': the same, and the world they make stays light: points and thin lines, as every other picture in the film is drawn.
-# Units: "world" is the final 1920x1080 frame with the camera at rest. depth 0 is infinitely far, 1 is the plane of the name, more than 1 is nearer than that.
-import math, os, numpy as np, cv2
-from viz3 import LIB, fp                                         # the film's own point-of-light routine
+# The ending, drawn as one lit shot: "Roots and Lamplight". The last picture of the film comes apart into its points of light; they become the moon and the stars, and the warmest of them gather at the foot of a tree, where they catch as a lamp. Its light runs down the roots, and the roots are the word.
+# It stands in for the earlier finale.py and is called in the same way: Finale(logo, fonts, credit, note), then frame(seconds into the ending, ground, last picture or None) -> a picture of 1920x1080.
+# It uses render2.py's Logo5 only for the raven (how it is drawn and how it sits). The lettering is drawn here, stroke by stroke; no font is under it.
+# The fixed things (hill, tree, word, clouds, moon) are drawn once and kept in CACHE beside this file. If the cache is missing or belongs to another version it is made again, by a process of its own so that its memory is given back. `python3 finale.py --cache` makes it by hand.
+import functools, math, os, subprocess, sys, numpy as np, cv2
 from PIL import Image, ImageDraw
 W, H = 1920, 1080
-STYLE = os.environ.get('ENDING', 'gathered')
-LIT = STYLE == 'starlit'
-LATE = 0.95                                                      # how much later everything in the night happens than the ending begins: the time the last picture takes to come apart
-NS = 1.36                                                        # the name, against the size Logo5 draws it at
-MOON = (652.0, 262.0); MR = 236.0                                # where the moon hangs, and its radius
-MOONC = np.array([0.80, 0.90, 1.0], 'float32'); GOLD = np.array([1.0, 0.70, 0.30], 'float32')
+LIT = False                                                      # one style only; kept because shared lines below ask for it
+NS = 1.36; MOON = (652.0, 262.0); MR = 236.0                     # as in the earlier ending: where the raven stands, where the moon hangs, its radius
+MOONC = np.array([0.80, 0.90, 1.0], 'float32')
+LEN = 9.9                                                        # render2.py's END: the clouds, the camera and the raven all come to rest on this moment
+LAMP = 1.7                                                       # the ending's seconds at which the lamplight's own clock begins; the lamp catches 0.65 s after
+HOME = os.path.dirname(os.path.abspath(__file__)); VERSION = 'lamplight-2'; CACHE = os.path.join(HOME, 'finale_lamplight_cache.npz')
 V3 = lambda *c: np.array(c, 'float32')
 sm = lambda v: np.clip(v, 0, 1) ** 2 * (3 - 2 * np.clip(v, 0, 1))
+def soft(x): x = np.clip(x, 0, 1); return x * x * x * (x * (6 * x - 15) + 10)
 blur = lambda a, s: cv2.GaussianBlur(a, (0, 0), s)
+half = lambda a: cv2.resize(a, (a.shape[1] // 2, a.shape[0] // 2), interpolation=cv2.INTER_AREA)
+U = lambda *a: np.maximum.reduce(a)
+UU = lambda first, *its: functools.reduce(lambda o, m: np.maximum(o, m, out=o), (m for it in its for m in it), first.copy())      # many full-size masks into one, without holding them all
+off = lambda m, dx, dy: cv2.warpAffine(m, np.float32([[1, 0, dx], [0, 1, dy]]), (m.shape[1], m.shape[0]), borderMode=cv2.BORDER_REPLICATE)
 def fbm(w, h, beta, seed, stretch=1.0):                          # cloud-like noise, 0 mean, unit spread, seamless
     r = np.random.default_rng(seed); fy = np.fft.fftfreq(h)[:, None] * stretch; fx = np.fft.rfftfreq(w)[None, :]; f = np.hypot(fx, fy); f[0, 0] = 1
     s = np.fft.rfft2(r.standard_normal((h, w))) / f ** (beta / 2); s[0, 0] = 0; n = np.fft.irfft2(s, (h, w)).astype('float32'); return n / n.std()
-def pchip(*k):
-    from scipy.interpolate import PchipInterpolator as PC
-    f = PC([a for a, _ in k], [b for _, b in k]); return lambda u: float(f(min(max(u, k[0][0]), k[-1][0])))
-
-class Finale:
-    def __init__(s, logo, fonts, credit, note):
-        s.L = logo.L if hasattr(logo, 'L') else [logo]; s.A = s.L[0]; s.credit, s.note, s.fonts = credit, note, fonts; s.age0, s.aged = (logo.t0, logo.dur) if hasattr(logo, 'L') else (99.0, 1.0)
-        s.cam = (pchip((0, 445), (1.6, 412), (2.5, 510), (3.4, 730), (4.3, 895), (5.3, 960), (99, 960)), pchip((0, 415), (1.4, 420), (2.6, 440), (3.8, 505), (4.9, 540), (99, 540)), pchip((0, 1.38), (1.5, 1.34), (2.6, 1.25), (3.8, 1.085), (5.3, 1.0), (9.4, 1.03), (99, 1.03)))
-        s.cy = 500.0; s.grain = [np.random.default_rng(70 + i).standard_normal((H, W)).astype('float32') for i in range(3)]
-        yy, xx = np.mgrid[0:H, 0:W].astype('float32'); s.vig = (1 - 0.42 * np.clip(np.hypot((xx - W / 2) / (W * 0.62), (yy - H * 0.46) / (H * 0.70)) - 0.45, 0, 1) ** 1.6)[..., None]
-        s.sky(); s.moonpic(); s.clouds(); s.trees(); s.letters(); s.sprites(); s.foliage(); s.airborne(); s.text()
-    def clock(s, u): return u - LATE * (1 - math.exp(-u / LATE))       # the night's own time: it starts from rest and is soon running at full speed
-    # ---- the last picture, taken apart ----
-    def points(s, fr, X, Y, S, C):                                     # many soft points at once, added
-        ok = (X > -20) & (X < W + 20) & (Y > -20) & (Y < H + 20) & (C.sum(1) > 0.002)
-        if not ok.any(): return
-        X, Y, S, C = (np.ascontiguousarray(v[ok].astype('float32')) for v in (X, Y, S, C)); LIB.splat(fp(fr), W, H, len(X), fp(X), fp(Y), fp(S), fp(C))
-    def take(s, pic, ground):                                         # every point is a piece of the picture: it has that piece's place and colour, a moment to leave, and somewhere to go
-        r = np.random.default_rng(91); d = np.clip(pic - ground, 0, 255) / 255; lum = d.max(2); w = np.where(lum > 0.035, lum ** 0.75, 0); w[H - 8:] = 0; c = np.cumsum(w.ravel()); n = 30000; i = np.searchsorted(c, r.random(n) * c[-1]); i = np.minimum(i, W * H - 1); y, x = np.divmod(i, W); col = d[y, x]
-        q = 0.5 + 0.5 * np.clip(fbm(480, 270, 3.0, 92) / 2.0, -1, 1); q = cv2.resize(q, (W, H)); yy, xx = np.mgrid[0:H, 0:W].astype('float32'); far = np.hypot(xx - 560, yy - 330) / 1500; v_ = 0.62 * q + 0.55 * far; lo_, hi_ = np.percentile(v_[lum > 0.05], (3, 97)); gn_ = cv2.resize(r.random((H // 2, W // 2)).astype('float32'), (W, H), interpolation=cv2.INTER_LINEAR); s.tr = (0.12 + 0.56 * np.clip((v_ - lo_) / (hi_ - lo_), 0, 1) + 0.34 * (gn_ - 0.5)).astype('float32')      # when each part of the picture lets go: in drifts, the parts nearest the coming moon first
-        m = s.pts(); kind = np.concatenate([np.full(len(p), k) for k, (p, *_ ) in enumerate(m)]); P = np.concatenate([p for p, *_ in m]); C = np.concatenate([c_ for _, c_, *_ in m]); D = np.concatenate([d_ for _, _, d_, *_ in m]); GT = np.concatenate([q_[3] if len(q_) > 3 else np.zeros(len(q_[0])) for q_ in m]); uu = np.linspace(0, 6, 1200); GT = np.interp(GT, uu - LATE * (1 - np.exp(-uu / LATE)), uu); k = r.permutation(len(P))[:n]
-        if len(k) < n: k = np.concatenate([k, r.integers(0, len(P), n - len(k))])
-        # neighbours stay neighbours: points are paired with places by the angle they stand at, so the picture winds in and does not scramble
-        a0 = np.arctan2(y - 330.0, x - 560.0); T = P[k]; a1 = np.arctan2(T[:, 1] - MOON[1], T[:, 0] - MOON[0]); o0, o1 = np.argsort(a0 + r.normal(0, 0.35, n)), np.argsort(a1 + r.normal(0, 0.2, n)); j = np.empty(n, int); j[o0] = k[o1]
-        t0 = s.tr[y, x] + r.uniform(-0.03, 0.12, n); mx_ = col.max(1, keepdims=True) + 1e-4; col = mx_ * (col / mx_) ** 1.9; s.mt = dict(b=np.minimum(0.42 + r.pareto(1.9, n) * 0.62, 5.0), x=x + r.uniform(-.5, .5, n), y=y + r.uniform(-.5, .5, n), c=col, t=t0, d=np.where(kind[j] == 3, np.maximum(0.7, GT[j] - 0.03 - t0), r.uniform(0.75, 1.25, n)), P=P[j], C=C[j], D=D[j], k=kind[j], a=0.85 * np.sin(q[y, x] * 26 + x / 130.0) + 0.22 * r.normal(0, 1, n), p=r.uniform(0, 6.28, n), s=r.uniform(0.75, 1.25, n) + (r.random(n) < 0.06) * r.uniform(0.5, 1.8, n)); s.mt['v'] = np.minimum(0.85 + r.pareto(3.0, n) * 0.55, 2.3); s.mt['w'] = 1.0 / np.maximum(1, np.bincount(j, minlength=len(P))[j])
-        s.mlanded = float((t0 + s.mt['d'])[kind[j] == 0].max())
-    def pts(s):                                                       # the places the points go to: the face of the moon, the stars, the bright edge of the cloud, and the pen
-        r = np.random.default_rng(93); t = s.moont[..., :3].max(2); c = np.cumsum((t ** 1.6).ravel()); i = np.searchsorted(c, r.random(9000 if LIT else 17000) * c[-1]); y, x = np.divmod(i, t.shape[1]); mp = np.stack([MOON[0] + (x + r.random(len(x)) - t.shape[1] / 2) * s.moonsc, MOON[1] + (y + r.random(len(y)) - t.shape[0] / 2) * s.moonsc], 1); mc = np.array([0.80, 0.92, 1.0] if LIT else [0.93, 0.97, 1.0]) * ((0.12 + 1.15 * t[y, x] ** 3.2) if LIT else (0.35 + 0.75 * t[y, x] ** 2))[:, None]
-        st = s.starp; sp = st[r.permutation(len(st))[:3400]]; e = s.edge; g = r.integers(0, len(s.gx), 5200); g = g[s.gt[g] < 2.9]
-        return [(mp, mc, np.full(len(mp), 0.10)), (sp[:, :2], sp[:, 2:5] * 1.6, np.full(len(sp), 0.05)), (e[:, :2], e[:, 2:5], np.full(len(e), 0.30)), (np.stack([s.gx[g], s.gy[g]], 1), np.tile([1.0, 0.74, 0.36], (len(g), 1)), np.full(len(g), 1.0), s.gt[g])]
-    def fly(s, buf, u, w):                                            # the points on their way, and what they are when they arrive; each leaves a short streak, so together they read as currents
-        for back, k_ in ((0.0, 0.52), (0.013, 0.28), (0.028, 0.20)) if u < 2.9 else ((0.0, 1.0),): s.fly1(buf, max(0.0, u - back), w, k_)
-    def fly1(s, buf, u, w, k_):
-        m = s.mt; q = np.clip((u - m['t']) / m['d'], 0, 1); on = np.clip((u - m['t'] + 0.10) / 0.10, 0, 1); e = q * q * (3 - 2 * q); e = 0.35 * e + 0.65 * e * e * (3 - 2 * e); X, Y = np.empty(len(q)), np.empty(len(q))
-        for dp in (0.10, 0.05, 0.30, 1.0): k = m['D'] == dp; z, tx, ty = s.view(w, dp); X[k], Y[k] = m['P'][k, 0] * z + tx, m['P'][k, 1] * z + ty
-        z, tx, ty = s.view(w, 0.10); cx, cy = MOON[0] * z + tx, MOON[1] * z + ty; r0, r1 = np.hypot(m['x'] - cx, m['y'] - cy), np.hypot(X - cx, Y - cy); a0, a1 = np.arctan2(m['y'] - cy, m['x'] - cx), np.arctan2(Y - cy, X - cx); da = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi; da = np.where(m['k'] == 0, np.where(da < -0.9, da + 2 * math.pi, da), da)      # they wind in round the moon, all the same way about
-        rr = r0 + (r1 - r0) * e + 60 * m['a'] * np.sin(math.pi * e); aa = a0 + da * e ** 1.15; arm = np.sin(math.pi * np.clip(e, 0, 1)) ** 0.7; aa = aa - arm * 0.92 / 7 * np.sin(7 * aa + rr / 105.0); x = cx + rr * np.cos(aa); y = cy + rr * np.sin(aa); lin = m['k'] != 0; x = np.where(lin, m['x'] + (X - m['x']) * e + 90 * m['a'] * np.sin(math.pi * e) + 40 * np.sin(math.pi * e) * np.sin(2.1 * u + m['p']), x); y = np.where(lin, m['y'] + (Y - m['y']) * e - 70 * np.sin(math.pi * e) + 40 * np.sin(math.pi * e) * np.cos(1.7 * u + m['p']), y)
-        gone = np.where(m['k'] == 3, 1 - np.clip((u - m['t'] - m['d'] + 0.12) / 0.12, 0, 1), np.where(m['k'] == 0, (1 - s.solid(u)) if not LIT else 1.0, (1.0 if LIT else 0.0) + (0 if LIT else 1) * (1 - np.clip((u - m['t'] - m['d']) / 0.7, 0, 1)))); land = np.where((q >= 1) & (m['k'] < 3), m['w'], 1.0); tw = 0.75 + 0.25 * np.sin(5 * u + m['p'])
-        y = np.where(lin, y - arm * 27 * np.sin(y / 27.0 + 2.6 * np.sin(x / 390.0 + y / 900.0) + x / 700.0), y); lift = 1 + (m['b'] - 1) * np.clip(arm * 1.4, 0, 1)
-        c = (m['c'] ** 0.8 * (1 - e[:, None]) + m['C'] * e[:, None]) * ((0.85 + 0.15 * np.clip((u - m['t']) / 0.10, 0, 1)) * on * gone * land * tw * k_ * lift * 1.25 * (3.4 + 3.4 * np.sin(math.pi * np.clip(e, 0, 1)) + 5.0 * (1 - e)))[:, None]; s.points(buf, x, y, m['s'] * (1 + 0.25 * np.sin(math.pi * e)) * (1 + (m['v'] - 1) * e * (m['k'] == 0)), c * (1 + (m['v'] ** 2.6 * 1.25 - 1) * e * (m['k'] == 0))[:, None] if LIT else c)
-    def patch(s, u):                                                  # the moon fills in where the points have settled, in patches, not as a fade
-        if not hasattr(s, 'mn'): n = s.moont.shape[0]; s.mn = (0.5 + 0.5 * np.clip(fbm(n, n, 1.7, 95) / 2, -1, 1))[..., None].astype('float32')
-        return np.clip(s.solid(u) * 1.5 - 0.5 * s.mn, 0, 1).astype('float32') if hasattr(s, 'mt') else np.float32(s.solid(u))
-    def finish(s, out, uw, w, ground, pic):                           # the handover: the film's own ground turns into the night behind, the last picture lets go piece by piece, and its points fly over both
-        kg = float(sm((uw - 0.30) / 1.7))
-        if kg < 1: out = ground + (out - ground) * kg
-        if hasattr(s, 'mt') and uw < 4.6:
-            if pic is not None: out = out + np.clip(pic - ground, 0, 255) * (sm((s.tr + 0.24 - uw) / 0.34))[..., None]
-            b = np.zeros((H, W, 3), 'float32'); s.fly(b, uw, w); g = cv2.resize(blur(cv2.resize(b, (W // 4, H // 4), interpolation=cv2.INTER_AREA), 7), (W, H)); out = np.clip(out, 0, 255); out = out + (255 - out) * (1 - np.exp(-(b + 0.9 * g)))
-        return Image.fromarray(np.clip(out, 0, 255).astype('uint8'))
-    def solid(s, u): return float(sm((u - 1.20) / 1.15))                # how far the moon has turned from points into a moon
-    # ---- camera ----
-    def view(s, u, p):                                              # world to screen at depth p: x' = z * x + tx
-        cx, cy, z = (c(u) for c in s.cam); z = 1 + (z - 1) * (0.30 + 0.70 * p); return z, W / 2 - z * (W / 2 + p * (cx - W / 2)), H / 2 - z * (H / 2 + p * (cy - H / 2))
+# ---------------------------------------------------------------- what is drawn once
+MX, MY = 1300., 522.                                              # the moon, on the picture of twice the size
+def curve(P,step=2.0):
+    """P: list of (x,y,halfwidth) in 1920 space -> dense centripetal Catmull-Rom in 2x space: x,y,r,s"""
+    P=np.array(P,float)*2; P=np.vstack([2*P[0]-P[1],P,2*P[-1]-P[-2]]); out=[]
+    for i in range(1,len(P)-2):
+        p0,p1,p2,p3=P[i-1:i+3]; d=lambda a,b: max(1e-3,np.hypot(*(a-b)[:2]))**0.5
+        t0=0;t1=t0+d(p0,p1);t2=t1+d(p1,p2);t3=t2+d(p2,p3); n=max(2,int(np.hypot(*(p2-p1)[:2])*1.15/step)); t=np.linspace(t1,t2,n,endpoint=False)[:,None]
+        A1=(t1-t)/(t1-t0)*p0+(t-t0)/(t1-t0)*p1; A2=(t2-t)/(t2-t1)*p1+(t-t1)/(t2-t1)*p2; A3=(t3-t)/(t3-t2)*p2+(t-t2)/(t3-t2)*p3
+        B1=(t2-t)/(t2-t0)*A1+(t-t0)/(t2-t0)*A2; B2=(t3-t)/(t3-t1)*A2+(t-t1)/(t3-t1)*A3; out.append((t2-t)/(t2-t1)*B1+(t-t1)/(t2-t1)*B2)
+    q=np.vstack(out+[P[-2:-1]]); q[:,2]=np.maximum(q[:,2],0.6); s=np.r_[0,np.cumsum(np.hypot(np.diff(q[:,0]),np.diff(q[:,1])))]; return q[:,0],q[:,1],q[:,2],s
+def blur1(a,n=9): k=np.ones(n)/n; return np.convolve(np.pad(a,n//2,mode='edge'),k,'valid')
+def normals(h,k=1.0):
+    gx,gy=cv2.Sobel(h,cv2.CV_32F,1,0)/8*k,cv2.Sobel(h,cv2.CV_32F,0,1)/8*k; l=np.sqrt(gx*gx+gy*gy+1); return -gx/l,-gy/l,1/l
+def draw_plate():                                              # the hill, its tree and the word that is its roots, drawn at twice the size. Its result is kept in the cache
+    W,H=3840,2160; yy,xx=np.mgrid[0:H,0:W].astype('float32')
+    fib=np.zeros((H,W),'float32'); r=np.random.default_rng(12); im=np.zeros((H,W),'uint8')
+    for i in range(15000):
+        x,y=r.uniform(0,W),r.uniform(700,H); a=r.uniform(0,6.28); l=r.uniform(14,60); b=r.normal(0,.5); p=np.array([[x+math.cos(a+b*t)*l*t,y+math.sin(a+b*t)*l*t] for t in (0,.33,.66,1)]); cv2.polylines(im,[(p*8).astype('int32')],False,int(r.integers(60,255)),1,cv2.LINE_AA,3)
+    fib=blur(im.astype('float32')/255,1.1); tooth=blur(r.standard_normal((H,W)).astype('float32'),1.7); tooth/=tooth.std(); cl=cv2.resize(fbm(W//4,H//4,2.6,13),(W,H))
+    def poly(P): m=np.zeros((H,W),'uint8'); cv2.fillPoly(m,[(np.array(P)*2*8).astype('int32')],255,cv2.LINE_AA,3); return m.astype('float32')/255
+    def snip(P,every=34):                                     # scissors turn in short straight runs: a curve becomes a few long facets, softly joined
+        x,y,rr,s=curve(P); n=max(2,int(s[-1]/2/every)); i=np.linspace(0,len(x)-1,n+1).astype(int); return x[i]/2,y[i]/2,rr[i]/2
+    def strip(P,every=34,flat=True):
+        x,y,w=snip(P,every); tx,ty=np.gradient(x),np.gradient(y); l=np.hypot(tx,ty)+1e-6; tx,ty=tx/l,ty/l; A,B=np.c_[x-ty*w,y+tx*w],np.c_[x+ty*w,y-tx*w]; m=np.zeros((H,W),'uint8')
+        for i in range(len(x)-1): cv2.fillConvexPoly(m,cv2.convexHull((np.array([A[i],A[i+1],B[i+1],B[i]])*16).astype('int32')),255,cv2.LINE_AA,3)
+        return m.astype('float32')/255
+    U=lambda *a: np.maximum.reduce(a)
+    # the hill
+    X=np.linspace(-40,1960,60); rj=np.random.default_rng(3); hy=478-26*np.sin((X-250)/470)+20*np.sin(X/210+1)+.00006*(X-900)**2+rj.normal(0,2.0,60); hyy=lambda q: np.interp(q/2,X,hy).astype('float32'); hill=poly(np.r_[np.c_[X,hy],[[1960,1100],[-40,1100]]])
+    # its tree, rooted on the brow, one bough held out under the bird
+    T_=lambda P: strip(P,9)
+    BR=[[(912,540,64),(896,470,30),(866,410,22),(820,350,17),(744,304,13),(660,284,11),(570,280,9),(490,290,7),(420,314,4),(362,318,1)],[(862,420,16),(890,340,14),(936,260,10),(962,180,7),(966,100,1)],[(922,290,9),(1000,250,7),(1070,196,5),(1130,176,1)],[(812,346,10),(800,290,7),(816,226,5),(806,170,1)],[(890,372,11),(970,346,8),(1060,338,6),(1150,300,1)],[(962,200,6),(910,150,4),(894,96,1)],[(1040,340,5),(1100,360,4),(1170,358,1)],[(1030,226,5),(1046,160,3),(1040,110,1)],[(490,290,5),(452,262,3),(420,256,1)]]
+    tree=UU(T_(BR[0]),(T_(p) for p in BR[1:])); lf=np.random.default_rng(17)
+    def leaf(x,y,a,l):
+        t=np.linspace(0,1,14); w=l*.25*np.sin(np.pi*t**.8)**.9; X_=l*t; c,d=math.cos(a),math.sin(a); b=.18*l*t*t; return np.r_[np.c_[x+X_*c-(w+b)*d,y+X_*d+(w+b)*c],np.c_[x+X_*c-(b-w)*d,y+X_*d+(b-w)*c][::-1]]
+    P_=[]
+    for n,br in enumerate(BR):
+        x,y,w,_=curve(br); x,y=x/2,y/2; N=len(x); st=.30 if n else .97
+        if n==8: continue
+        for q in np.arange(st,1.0,.085 if n in (1,2,4) else .13):
+            i=int(q*(N-1)); a=math.atan2(y[min(i+6,N-1)]-y[i-6],x[min(i+6,N-1)]-x[i-6]); P_.append(leaf(x[i],y[i],a+(1 if len(P_)%2 else -1)*lf.uniform(.6,1.1),lf.uniform(34,52)))
+        P_.append(leaf(x[-1],y[-1],math.atan2(y[-1]-y[-9],x[-1]-x[-9]),46))
+    tree=UU(tree,(poly(p) for p in P_))
+    # under the brow its roots go down, and the roots are the word
+    def sw(P): return strip(P,7)
+    Lw=[ # letters
+     [(604,624,14),(566,590,18),(500,566,19),(434,586,24),(408,634,27),(446,680,28),(514,712,28),(548,754,26),(516,798,22),(446,810,18),(374,786,13),(326,742,6),(312,712,1)],
+     [(680,576,15),(664,640,22),(662,720,23),(664,806,23),(668,822,14)],[(668,732,9),(724,694,14),(778,650,20),(800,638,13),(814,622,4)],[(706,698,12),(746,746,21),(796,800,22),(828,812,13),(850,816,6)],
+     [(826,630,2),(846,626,9),(862,650,18),(882,696,21),(914,746,17),(944,764,8)],[(1012,646,18),(976,722,19),(926,800,19),(856,836,13),(780,838,6),(728,820,1)],
+     [(1086,576,16),(1082,660,22),(1084,744,22),(1112,796,18),(1160,800,10),(1188,782,1)],[(1006,672,15),(1056,662,14),(1120,652,16),(1180,650,11),(1214,636,1)],
+     [(1214,636,3),(1234,652,15),(1238,730,21),(1236,800,22),(1236,820,13)],[(1242,716,9),(1274,670,16),(1326,648,19),(1366,662,13),(1374,682,3)]]
+    def e(dx,dy,t): return sw([(x+dx,y+dy,w) for x,y,w in [(1376,730,10),(1450,718,13),(1492,694,15),(1486,652,17),(1440,634,18),(1396,662,23),(1380,720,25),(1400,780,23),(1450,806,18)]+t])
+    RT=[ # three roots, from the foot of the trunk to the letters
+     [(912,456,9),(896,470,19),(864,490,18),(820,506,14),(760,522,11),(714,544,12),(678,582,17)],[(704,548,8),(660,566,8),(622,596,9),(600,628,12)],
+     [(908,456,9),(914,474,22),(940,508,17),(978,552,13),(1006,600,14),(1012,650,18)],[(904,456,9),(924,472,19),(964,492,14),(1020,508,11),(1066,534,12),(1086,580,17)],[(958,530,8),(946,566,5),(950,604,1)],[(1040,514,7),(1110,522,5),(1170,548,3),(1196,574,1)],[(800,510,7),(740,506,5),(680,516,3),(630,534,1)]]
+    word=UU(np.zeros((H,W),'float32'),(sw(p) for p in Lw),(sw(p) for p in RT),(e(0,0,[(1516,786,11),(1560,742,8)]),e(170,-2,[(1524,786,11),(1578,748,5),(1610,716,1)]))); word*=(yy>2*hyy(xx)+10); word=(blur(word,2.6)+.012*tooth); word=sm((word-.5)/.10+.5)
+    paper=np.clip(U(hill,tree),0,1); paper=sm((blur(paper,2.0)+.01*tooth-.5)/.12+.5)
+    # what is behind: a warm sheet, a lamp low behind the middle of the word, and the far edge of the paper's own thickness
+    lx,ly=(xx-1960)/1250,(yy-1420)/430; lamp=np.exp(-(lx*lx+ly*ly)*.72); sheet=(.56+.72*lamp)*(1+.060*cl-.10*fib+.030*tooth); glow=sheet[...,None]*(V3(1.02,.57,.235)*(1-.7*lamp[...,None])+V3(1.12,.86,.52)*.7*lamp[...,None])
+    # the black sheet: matte, with a tooth the moon finds from above, and lamplight leaking through its thin places
+    nx,ny,nz=normals(tooth*.55+fib*3.2+cl*1.0); md=np.hypot(xx-MX,yy-MY); k=np.clip(.55-.55*ny-.35*nx,0,1.4)/(1+(md/1500)**2); sheet_c=V3(.040,.062,.078)[None,None]*(.55+1.35*k)[...,None]
+    md1=half(md); word,paper,glow,sheet_c,fib,cl,lamp=(half(v) for v in (word,paper,glow,sheet_c,fib,cl,lamp)); G0=V3(.34,.155,.065)*(.8+.5*lamp)[...,None]*(1+.06*cl)[...,None]
+    # how far each bit of the cut is from the foot of the trunk, going only through the cut: the light takes that road
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import dijkstra
+    from scipy.spatial import cKDTree
+    m=cv2.resize(word,(960,540),interpolation=cv2.INTER_AREA)>.35; id_=np.full(m.shape,-1); id_[m]=np.arange(m.sum()); I,J,D=[],[],[]
+    for dy,dx in ((0,1),(1,0),(1,1),(1,-1),(1,2),(2,1),(1,-2),(2,-1)): A_=id_[:540-dy,max(0,-dx):960-max(0,dx)]; B_=id_[dy:,max(0,dx):960+min(0,dx)]; k=(A_>=0)&(B_>=0); I.append(A_[k]); J.append(B_[k]); D.append(np.full(k.sum(),2*math.hypot(dx,dy)))
+    g=coo_matrix((np.concatenate(D),(np.concatenate(I),np.concatenate(J))),shape=(m.sum(),)*2).tocsr(); py,px=np.nonzero(m); dist=dijkstra(g,directed=False,indices=int(np.argmin(np.hypot(px-454,py-233)))); ok=np.isfinite(dist)
+    yq,xq=np.mgrid[0:540,0:960]; dm=dist[ok][cKDTree(np.c_[px,py][ok]).query(np.c_[xq.ravel(),yq.ravel()])[1]].reshape(540,960); dm=cv2.resize(blur(dm.astype('float32'),2),(1920,1080)); arr=.75+3.55*(dm/float(dist[ok].max()))**.92
+    return dict(word=word,paper=paper,glow=glow,sheet=sheet_c,fib=fib,G0=G0,md=md1,dm=dm,arr=arr)
+class Scene:                                                      # the sky, the moon, the clouds and the firs, as they have been since 29 December: the same drawing, seen from where the camera comes to rest
+    Z0 = 1.0213981384                                             # the camera at rest: how near (at the plane of the raven), and the middle of its picture is (960, 540)
+    def view(s, u, p): z = 1 + (s.Z0 - 1) * (0.30 + 0.70 * p); return z, W / 2 - z * W / 2, H / 2 - z * H / 2
     def lay(s, tex, u, p, x0, y0, sc=1.0):                           # a texture whose corner is at world (x0, y0), sc world pixels to one of its own
         z, tx, ty = s.view(u, p); return cv2.warpAffine(tex, np.float32([[z * sc, 0, z * x0 + tx], [0, z * sc, z * y0 + ty]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
-    # ---- the world ----
     def sky(s):
         yy, xx = np.mgrid[-200:H + 200:2, -900:W + 500:2].astype('float32'); g = np.clip((yy + 200) / (H + 300), 0, 1)[..., None]; r = np.hypot(xx - MOON[0], (yy - MOON[1]) * 1.12)
         a = V3(0.020, 0.052, 0.080) * (1 - sm(g / 0.55)) + V3(0.035, 0.092, 0.118) * sm(g / 0.55) * (1 - sm((g - 0.55) / 0.45)) + V3(0.028, 0.066, 0.082) * sm((g - 0.55) / 0.45)
@@ -126,192 +149,121 @@ class Finale:
                     sides.append(q)
                 d.polygon([(x + ox, yb + oy - h_ - 4)] + sides[0] + sides[1][::-1], fill=255)
             a = blur(np.array(im, 'float32') / 255, 0.9 if dep > 0.8 else 1.3); yy = np.linspace(0, 1, 620)[:, None]; c = V3(*col)[None, None] * (1 + 0.8 * (1 - yy))[..., None]; rim = np.clip(a - np.roll(a, (3, -1), (0, 1)), 0, 1) * np.exp(-np.abs(np.arange(3400) - 900 - MOON[0]) / 700)[None, :]; c = c + (rim * 0.03)[..., None] * MOONC; s.rid.append((np.dstack([c * a[..., None], a]).astype('float32'), -900, 640, dep))
-    # ---- the name ----
+    def make(s):
+        global W
+        s.sky(); s.moonpic(); s.clouds(); s.trees(); u = 7.950081109185081; o = dict(sky=s.lay(s.skyt, u, 0.05, -900, -200, 2.0), moont=s.moont, starp=np.asarray(s.starp, 'float32'), edge=np.asarray(s.edge, 'float32'), vel=np.array([v * s.view(u, p)[0] for t, x, y, p, v in s.cl]))
+        for i, r in enumerate(s.rid): o['r%d' % i] = s.lay(r[0], u, r[3], r[1], r[2])[650:]
+        view = s.view; s.view = lambda u_, p: view(u_, p); W = 2400
+        try:
+            s.view = lambda u_, p: (lambda z: (z, 960 - z * 960, H / 2 - z * H / 2))(1 + (s.Z0 - 1) * (0.30 + 0.70 * p))      # a wider strip of each cloud, so that it can drift
+            for i, (t, x, y, p, v) in enumerate(s.cl): o['c%d' % i] = s.lay(t, u, p, x + v * u, y, 2.0)
+        finally: W = 1920
+        return o
+def build():                                                      # all that is fixed, in one file
+    o = draw_plate(); o.update(Scene().make()); o = {k: (v.astype('float16') if v.size > 2e5 else v) for k, v in o.items()}; o['version'] = np.array(VERSION); return o
+def plates():
+    def read():
+        with np.load(CACHE) as z:
+            if str(z['version']) != VERSION: raise ValueError('another version')
+            return {k: z[k] for k in z.files if k != 'version'}
+    try: o = read()
+    except Exception:
+        print('NOTE: the ending draws its fixed parts once (about ten seconds)', flush=True)
+        try: subprocess.run([sys.executable, os.path.abspath(__file__), '--cache'], check=True, env=dict(os.environ, OPENBLAS_NUM_THREADS='1')); o = read()
+        except Exception as e: print('NOTE: the cache could not be kept (%s); drawing in memory instead' % e, flush=True); o = build(); o.pop('version')
+    return {k: np.ascontiguousarray(v.astype('float32')) for k, v in o.items()}
+def save_cache():
+    t = CACHE[:-4] + '.%d.tmp.npz' % os.getpid(); np.savez(t, **build()); os.replace(t, CACHE)
+# ---------------------------------------------------------------- the ending
+def put(fr, t): fr *= 1 - t[..., 3:]; fr += t[..., :3]
+def caps(t):                                                      # the small line comes in capitals; here it is set as a sentence. Anything else is left as it is written
+    if not t.isupper(): return t
+    keep = {'AI', 'US', 'UK', 'EU', 'UN', 'TV', 'NASA', 'CO2', 'DNA', 'PHD', 'DOI', 'PDF'}; out = []
+    for q in t.split('·'):
+        w = [x if x.strip(',.;:()') in keep else x.lower() for x in q.split(' ')]; i = next((n for n, x in enumerate(w) if x), None)
+        if i is not None: w[i] = w[i][:1].upper() + w[i][1:]
+        out.append(' '.join(w))
+    return '·'.join(out)
+class Finale:
+    def __init__(s, logo, fonts, credit, note):
+        s.L = logo.L if hasattr(logo, 'L') else [logo]; s.A = s.L[0]; s.credit, s.note, s.fonts = credit, caps(note), fonts; s.cy = 500.0; s.bcov = None
+        from viz3 import LIB, fp                                   # the film's own point-of-light routine
+        globals().update(LIB=LIB, fp=fp); z = plates(); s.z = z; s.grain = [np.random.default_rng(70 + i).standard_normal((H, W)).astype('float32') for i in range(3)]
+        yy, xx = np.mgrid[0:H, 0:W].astype('float32'); s.vig = (1 - 0.42 * np.clip(np.hypot((xx - W / 2) / (W * 0.62), (yy - H * 0.46) / (H * 0.70)) - 0.45, 0, 1) ** 1.6)[..., None]
+        s.moont, s.moonsc, s.starp, s.edge = z['moont'], MR / 330, z['starp'], z['edge']; s.moon = s.lay(s.moont, LEN, 0.10, MOON[0] - s.moont.shape[1] / 2 * s.moonsc, MOON[1] - s.moont.shape[0] / 2 * s.moonsc, s.moonsc, rest=True)
+        # the hill and its word, split into what never changes and the two places where something moves
+        pa = z['paper']; s.R0 = min(H, int(np.nonzero((pa < 0.999).any(1))[0].max()) + 16); w = z['word']; ys, xs = np.nonzero(w > 0.004); s.wr = (slice(ys.min() - 2, ys.max() + 3), slice(xs.min() - 2, xs.max() + 3)); s.lr = (slice(max(0, ys.min() - 180), min(H, ys.max() + 180)), slice(0, W)); s.lo = slice(650, H)
+        rim = lambda p, q: np.clip(p - off(p, 1.5, 2.5), 0, 1)[..., None] * (0.50 / (1 + (z['md'][q] / 900) ** 2))[..., None] * V3(.62, .84, 1.); al = (slice(0, H), slice(0, W)); s.still = z['sheet'] + rim(pa, al); s.cr = (slice(40, 460), slice(840, 1260)); s.sheetc = z['sheet'][s.cr].copy(); s.mdc = z['md'][s.cr].copy(); s.crown = (np.clip((432 - yy) / 330, 0, 1) ** 1.4 * sm((xx - 872) / 120))[s.cr]; s.cxy = (xx[s.cr] - s.cr[1].start, yy[s.cr] - s.cr[0].start)
+        s.mist = (sm((yy - 715) / 180) * 0.9)[s.lo][..., None]; s.wsoft = blur(w, 3)[s.lo][..., None]; s.flk = (lambda n: n / n.std())(np.convolve(np.random.default_rng(6).standard_normal(404), np.ones(5) / 5, 'valid')); s.wd = {k: z[k][s.wr] for k in ('word', 'glow', 'G0', 'arr', 'dm')}
+        yq, xq = np.ogrid[0:270, 0:480]; s.dsk = cv2.resize(np.clip((np.hypot(xq - 162.4, yq - 64.95) - 59.47) / 12, 0, 1).astype('float32'), (W, H))[:s.R0][..., None]; s.perching(); s.text()
+        for k in ('glow', 'G0', 'sheet', 'md'): z.pop(k)
+    # ---- camera: it starts a little near and draws back all the time, slower and slower; far things move less
+    def zoom(s, u, p): return 1 + (0.013 + 0.021 * min(1.0, max(0.0, (p - 0.3) / 0.7))) * (1 - min(1.0, max(0.0, u / LEN))) ** 1.7
+    def view(s, u, p, rest=False): z = 1 + (Scene.Z0 - 1) * (0.30 + 0.70 * p); q = 1.0 if rest else s.zoom(u, p); return z * q, (W / 2 - z * W / 2) * q + 960 * (1 - q), (H / 2 - z * H / 2) * q + 500 * (1 - q)
+    def lay(s, tex, u, p, x0, y0, sc=1.0, rest=False): z, tx, ty = s.view(u, p, rest); return cv2.warpAffine(tex, np.float32([[z * sc, 0, z * x0 + tx], [0, z * sc, z * y0 + ty]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+    def near(s, tex, q, dx=0.0, y0=0, rows=None, how=cv2.INTER_LINEAR): a = rows or (0, H); return cv2.warpAffine(tex, np.float32([[q, 0, 960 * (1 - q) - q * dx], [0, q, 500 * (1 - q) + q * y0 - a[0]]]), (W, a[1] - a[0]), flags=how, borderMode=cv2.BORDER_REPLICATE)
     def w2x(s, mx, my): return W / 2 + NS * (mx / 2 - s.A.w1 / 2), s.cy + NS * (my / 2 - s.A.h1 / 2)       # the wordmark's own pixels (twice Logo5's) to the world
-    def letters(s):                                                  # every stroke is a rounded branch: its height is worked out from its outline, and the light falls on that
-        s.sdf, s.rgb = [], []; h, w = s.A.wordf.shape; yy, xx = np.mgrid[0:h, 0:w].astype('float32'); wx, wy = s.w2x(xx, yy); mx, my = MOON[0] - wx, MOON[1] - wy; md = np.hypot(mx, my) + 1; fall = 1 / (1 + (md / 620) ** 2); lx, ly = mx / md, my / md; sob = lambda a: (cv2.Sobel(a, cv2.CV_32F, 1, 0) / 8, cv2.Sobel(a, cv2.CV_32F, 0, 1) / 8)
-        F = lambda c: sm((xx / 2 - 60 - c * (w / 2 - 120)) / 110 + 0.5); q1, q2, q3 = F(0.33), F(0.575), F(0.775); nz = np.random.default_rng(9); G = blur(nz.standard_normal((256, 4096)).astype('float32'), 1.3); G /= G.std(); G2 = fbm(w, h, 2.6, 31)
-        for i, L in enumerate(s.L):
-            ag = i / max(1, len(s.L) - 1); m = (L.wordf > 118).astype('uint8'); di, do = cv2.distanceTransform(m, cv2.DIST_L2, cv2.DIST_MASK_PRECISE), cv2.distanceTransform(1 - m, cv2.DIST_L2, cv2.DIST_MASK_PRECISE); s0 = np.clip(di, 0, 60) - np.clip(do, 0, 60); sd = blur(s0, 1.5); hair = sm((3.2 - cv2.dilate(di, np.ones((9, 9), 'uint8'))) / 1.4); sd = sd * (1 - hair) + (blur(s0, 0.7) + 0.9) * hair      # the finest tendrils keep their line
-            hw = blur(cv2.dilate(di, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41))), 7) + 0.8; e = np.clip(sd / hw, 0, 1); ht = hw * np.sqrt(np.clip(1 - (1 - e) ** 2, 0, 1)); al = (np.clip(L.tau, 0, 1.6) * 9000).astype('float32')
-            gr = cv2.remap(G, (al * 0.55) % 4095, 20 + e * 34 + G2 * 2, cv2.INTER_LINEAR); gr2 = cv2.remap(G, (al * 0.16) % 4095, 120 + e * 60, cv2.INTER_LINEAR); fm = ht; ht = (1.0 + 0.7 * ag) * (0.55 * gr + 0.45 * gr2) * np.clip(sd / 4, 0, 1)
-            fx1, fy1 = sob(blur(fm.astype('float32'), 4.2)); fx2, fy2 = sob(blur(fm.astype('float32'), 1.4)); fx3, fy3 = sob(blur(ht.astype('float32'), 1.1)); nx, ny = -(0.95 * fx1 + 0.30 * fx2 + fx3), -(0.95 * fy1 + 0.30 * fy2 + fy3); ln = np.sqrt(nx ** 2 + ny ** 2 + 0.55); nx, ny, nzz = nx / ln, ny / ln, math.sqrt(0.55) / ln
-            alb = sum(V3(*c)[None, None] * k[..., None] for c, k in (((0.95, 0.86, 0.66), 1 - q1), ((0.96, 0.76, 0.42), q1 - q2), ((0.93, 0.53, 0.25), q2 - q3), ((0.58, 0.68, 0.80), q3))); alb = alb * (1 - 0.15 * (0.85 + 0.45 * ag) * np.clip(gr * 0.6 + gr2 * 0.7, -1.2, 1.6))[..., None] * (1 + 0.05 * G2)[..., None]
-            rimd = np.clip((nx * lx + ny * ly + 0.05) / 1.05, 0, 1) ** 1.25; keyd = np.clip((nx * -0.40 + ny * -0.55 + nzz * 0.74 + 0.22) / 1.22, 0, 1); und = np.clip(ny, 0, 1); spec = np.clip(nx * -0.30 + ny * -0.42 + nzz * 0.86, 0, 1) ** 26
-            c = alb * (0.13 + 0.80 * keyd[..., None] ** 1.35) * V3(1.0, 0.95, 0.88) + (rimd ** 1.3 * (0.28 + 1.5 * fall))[..., None] * MOONC * (0.35 + 0.65 * alb) + (0.13 * spec)[..., None] * V3(1.0, 0.95, 0.85) + (0.09 * und)[..., None] * V3(0.25, 0.62, 0.72)
-            ins = sm((MR + 10 - md) / 40)[..., None]; c = c * (1 - 0.42 * ins) + (0.40 * ins[..., 0] * np.clip(1 - nzz, 0, 1) ** 2)[..., None] * MOONC
-            a0, a1 = L.sx; sn = np.zeros((h, w), 'float32'); sn[:, a0:a1] = L.snow; sx, sy = sob(blur(sn, 3.0)); up = np.clip(0.70 + 8.0 * sy + 3.5 * sx + 0.05 * G2, 0.0, 1.0)[..., None]; sc = V3(0.26, 0.42, 0.60) * (1 - up) + V3(0.95, 0.98, 1.0) * up + blur((nz.random((h, w)) > 0.9985).astype('float32'), 0.9)[..., None] * 3.0      # snow: a soft body lit from above, blue in its own shadow, with a glint here and there
-            if LIT:                                                       # a stroke in the film's own drawing: a line of light round it, lines of light along its grain, and points where the moon would fall on it
-                rl = np.random.default_rng(300); hue = sum(V3(*c_)[None, None] * k_[..., None] for c_, k_ in (((1.22, 0.98, 0.84), 1 - q1), ((0.40, 0.88, 0.84), q1 - q2), ((1.0, 0.66, 0.30), q2 - q3), ((0.62, 0.82, 1.0), q3)))
-                rim_ = np.exp(-((sd - 1.4) / 1.25) ** 2); flow = np.exp(-((gr * 0.5 + gr2 * 0.9) / 0.13) ** 2) * np.clip(sd / 4, 0, 1); dots = (rl.random((h, w)) < 0.016 * (0.10 + 1.7 * np.clip(keyd + 0.8 * rimd * fall, 0, 1) ** 1.6) * (sd > 1.5)).astype('float32') * np.minimum(rl.pareto(2.2, (h, w)) * 0.5 + 0.45, 3.0); dots = blur(dots.astype('float32'), 1.25) * 9.0
-                c = hue * (1.35 * rim_ * (0.45 + 0.75 * keyd + 0.5 * rimd * fall) + (0.42 + 0.30 * ag) * flow * (0.30 + 1.2 * keyd) + 0.85 * dots + 0.05 + 0.16 * keyd ** 2)[..., None]
-                es = np.clip(sn, 0, 1); er = np.clip(blur(es, 1.0) - blur(es, 3.2), 0, 1) * 4.0; sc = V3(0.72, 0.88, 1.0) * (0.9 * er + 0.10 + 0.9 * blur((rl.random((h, w)) < 0.020 * (0.3 + up[..., 0])).astype('float32') * rl.uniform(0.4, 1.0, (h, w)), 1.0) * 6.0)[..., None]
-            s.rgb.append((c.astype('float32'), sn, sc.astype('float32'))); s.sdf.append(sd)
-        s.tau = s.A.tau.astype('float32')
-        nx_, ny_, nt_ = (np.asarray(v, 'float32') for v in (s.A.nx, s.A.ny, s.A.nt)); jp = np.nonzero(np.hypot(np.diff(nx_), np.diff(ny_)) > 20)[0]; s.nend = int(jp[3]) + 1 if len(jp) > 4 else len(nx_); s.tend = float(nt_[s.nend - 1])      # where the letters end and the boughs, which only come with age, begin
-        from scipy.spatial import cKDTree
-        ly_, lx_ = np.nonzero((s.sdf[0] > -5) & (s.tau > s.tend)); s.tau[ly_, lx_] = nt_[cKDTree(np.c_[nx_[:s.nend], ny_[:s.nend]]).query(np.c_[lx_, ly_])[1]]      # no part of a letter waits for a stroke that is not written yet
-        B = s.L[-1]; near = cv2.dilate((s.sdf[0] > -1).astype('uint8'), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25))); ex = ((s.sdf[-1] > -3) & (near == 0)).astype('uint8'); n_, lab = cv2.connectedComponents(cv2.dilate(ex, np.ones((5, 5), 'uint8'))); s.boughs = np.zeros((h, w), 'float32')      # what age adds: the boughs. They grow out along their length, they do not fade in
-        for j in range(1, n_):
-            k = lab == j
-            if k.sum() < 500: continue
-            lo, hi = np.percentile(B.tau[k], (1, 99)); X_ = xx[k]; m0, m1 = (0.32, 0.0) if X_.min() > 1380 and X_.max() < 1840 else (0.68, 0.32) if X_.min() > 1600 and yy[k].mean() < 600 else (1.0, 0.0); s.boughs[k] = 0.001 + m1 + m0 * (np.clip((B.tau[k] - lo) / max(hi - lo, 1e-4), 0, 1) if hi - lo > 0.02 else (X_ - X_.min()) / (np.ptp(X_) + 1))
-        bx, by, bt = (np.asarray(v, 'float32') for v in (B.nx, B.ny, B.nt)); jp = np.nonzero(np.hypot(np.diff(bx), np.diff(by)) > 20)[0] + 1
-        if len(jp) > 4:                                                # along the pen's own path where there is one, so a bough never shows its end before its middle
-            a_ = int(jp[3]); y_, x_ = np.nonzero(((s.sdf[-1] > -16) | (s.rgb[-1][1] > 0.01)) & (s.sdf[0] < -5) & (cv2.dilate(s.rgb[0][1], np.ones((17, 17), 'uint8')) < 0.02)); db_ = cKDTree(np.c_[bx[:a_], by[:a_]]).query(np.c_[x_, y_])[0]; dd_, ii_ = cKDTree(np.c_[bx[a_:], by[a_:]]).query(np.c_[x_, y_]); prog = np.concatenate([(bt[p:q] - bt[p]) / max(1e-6, float(bt[q - 1] - bt[p])) for p, q in zip(jp[3:], list(jp[4:]) + [len(bt)])]); ok_ = (dd_ < 60) & ((dd_ < db_) | (dd_ < 24)); s.boughs[y_[ok_], x_[ok_]] = 0.001 + prog[ii_[ok_]]
-        bo = s.boughs > 0; root = cv2.dilate(bo.astype('uint8'), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (45, 45))) > 0; rt = root & ~bo & (s.sdf[-1] > -3) & (s.sdf[0] < 1); y_, x_ = np.nonzero(rt); near_ = cKDTree(np.argwhere(bo)[::7]).query(np.c_[y_, x_])[1]; src_ = np.argwhere(bo)[::7][near_]; s.boughs[y_, x_] = np.maximum(0.0015, s.boughs[src_[:, 0], src_[:, 1]] - 0.01)      # where a bough leaves a letter it belongs to the bough
-        bo = s.boughs > 0; cd_ = (cv2.dilate(bo.astype('uint8'), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (49, 49))) > 0) & ~bo & (s.sdf[0] < -5) & (cv2.dilate(s.rgb[0][1], np.ones((17, 17), 'uint8')) < 0.02); src_ = np.argwhere(bo)[::5]; y_, x_ = np.nonzero(cd_); nn_ = src_[cKDTree(src_).query(np.c_[y_, x_])[1]]; s.boughs[y_, x_] = s.boughs[nn_[:, 0], nn_[:, 1]]      # a bough stands a little higher in the middle ages than in the last: that ground belongs to it too, or a sliver of it shows early
-        s.colx = s.w2x(np.arange(w, dtype='float32'), 0)[0]
-    def name(s, u):                                                   # the name at u: premultiplied colour and cover, in its own pixels
-        fr = (u - s.A.T0) / s.A.TW
-        if fr <= 0: return None
-        g = float(np.clip((u - s.age0) / s.aged, 0, 1)); q = g * g * (3 - 2 * g) * (len(s.L) - 1); i = min(max(0, len(s.L) - 2), int(q)); f = q - i; gg = min(1.0, max(0.0, (g - 0.05) / 0.90)) * 1.45; bo = s.boughs > 0
-        if f < 1e-3: sd, (c, sn, sc) = s.sdf[i], s.rgb[i]
-        elif f > 1 - 1e-3: sd, (c, sn, sc) = s.sdf[i + 1], s.rgb[i + 1]
-        else: sd = cv2.addWeighted(s.sdf[i], 1 - f, s.sdf[i + 1], f, 0); c, sn, sc = (cv2.addWeighted(a, 1 - f, b, f, 0) for a, b in zip(s.rgb[i], s.rgb[i + 1]))
-        if g < 1 and len(s.L) > 1: sd = np.where(bo, s.sdf[-1] - 9 * (1 - np.clip((gg - s.boughs) / 0.40, 0, 1)), sd); c = c if g == 0 else np.where(bo[..., None], s.rgb[-1][0], c); sn = np.where(bo, s.rgb[-1][1], sn); v = sn      # a bough grows from its root, thin at the tip and filling out behind
-        if g < 1 and len(s.L) > 1: sd = np.where(bo & (s.boughs >= gg), -99.0, sd).astype('float32')
-        a = np.clip(sd / 1.7 + 0.5, 0, 1); hot = None; v = sn
-        if fr < 1.45: a = a * blur(np.clip((fr - s.tau) / 0.012, 0, 1).astype('float32'), 2.4); hot = np.exp(-np.clip(fr - s.tau, 0, 3) * s.A.TW / 0.30) * a; pass
-        ks = np.clip((u - s.A.T0 - s.A.TW * np.minimum(s.tau, 1) - 0.55) / 1.3, 0, 1)
-        if u < 6.5: v = sn * np.clip((ks * 70 - np.maximum(0, 2 - s.sdf[0]) + 1) / 3.5, 0, 1) * np.clip(ks * 5, 0, 1)      # snow gathers: thin on the bough first, then deeper
-        if g < 1 and len(s.L) > 1:
-            a = a * np.where(bo, np.clip((gg - s.boughs) / 0.035, 0, 1), 1.0); v = v * np.where(bo, np.clip((gg - s.boughs - 0.12) / 0.10, 0, 1), 1.0)
-            if g > 0: tip = 0.7 * np.exp(-np.clip(gg - s.boughs, 0, 1) / 0.05) * bo * a; hot = tip if hot is None else np.maximum(hot, tip)
-        if 0 < g < 1: xs = -100 + 2150 * g; c = c * (1 + 0.85 * math.sin(math.pi * g) ** 0.5 * np.exp(-((s.colx - xs) / 170) ** 2))[None, :, None]      # the years go over it as a slow band of light, and leave it deeper in grain and colour
-        rgb = c * (1 - v[..., None]) + sc * v[..., None]; a = np.maximum(a, v); out = np.dstack([rgb * a[..., None], a]).astype('float32')
-        if hot is not None: out[..., :3] += (hot[..., None] * GOLD * 1.25 * (0.55 + 0.9 * c.max(2)[..., None]) + hot[..., None] ** 5 * V3(0.55, 0.55, 0.48)).astype('float32')
-        return out
-    def agef(s, u): g = float(np.clip((u - s.age0) / s.aged, 0, 1)); return g * g * (3 - 2 * g)
-    # ---- leaves, blossom, berries: little pictures, lit once ----
-    def leafpic(s, c1, c2, seed=0, wide=0.30, n=192):
-        r = np.random.default_rng(seed); h = n // 2; yy, xx = np.mgrid[0:h, 0:n].astype('float32'); t = xx / (n - 1); y = (yy - h / 2) / n - 0.05 * np.sin(math.pi * t) * r.uniform(-1, 1); w = wide * 0.80 * np.sin(math.pi * t ** 0.80) .clip(0) ** 0.85 * (1 - 0.30 * t) * (1 + 0.035 * np.sin(t * 60 + 2 * np.sign(y))) + 1e-4; v = y / w; av = np.abs(v); up = v < 0; a = np.clip((1 - av) * w * n / 1.3, 0, 1) * (t > 0.01); c1, c2 = V3(*c1), V3(*c2)
-        vein = np.exp(-((((t * 9.0 - av * 2.2) % 1.0) - 0.5) / 0.09) ** 2) * np.clip(1 - av, 0, 1) ** 0.5; mid = np.exp(-(y * n / 1.5) ** 2); shade = np.where(up, 1.0, 0.66) * (0.72 + 0.42 * np.minimum(av, 1.2) ** 1.5 * up + 0.10 * np.minimum(av, 1.2)) * (1 + 0.06 * fbm(n, h, 2.6, 100 + seed)); rim = np.clip(1 - (1 - av) * w * n / 4.0, 0, 1) * up * a
-        c = (c1 * (1 - t[..., None]) + c2 * t[..., None]) * shade[..., None] + (0.22 * vein * np.where(up, 0.8, 0.5))[..., None] * c2 + (0.35 * mid)[..., None] * V3(0.9, 0.9, 0.6) * c2 + (0.42 * rim)[..., None] * MOONC * V3(0.8, 1.0, 0.95)
-        if LIT: ed = np.exp(-(((1 - av) * w * n - 2.2) / 1.7) ** 2); lm = (V3(0.42, 0.95, 0.84) if c2[1] > c2[0] else V3(1.0, 0.42 + 0.45 * float(c2[1]), 0.24)); c = lm * (1.15 * ed + 0.75 * mid + 0.55 * vein + 0.10 + 0.12 * up)[..., None]; a = np.clip(a, 0, 1)
-        return np.dstack([c * a[..., None], a]).astype('float32')
-    def bloompic(s, seed, tilt, n=160):
-        r = np.random.default_rng(seed); yy, xx = np.mgrid[0:n, 0:n].astype('float32'); X, Y = (xx - n / 2) / (n * 0.46), (yy - n / 2) / (n * 0.46 * tilt); out = np.zeros((n, n, 4), 'float32'); a0 = r.uniform(0, 6)
-        for p in (0, 2, 4, 1, 3):
-            an = a0 + p * 1.2566 + r.uniform(-0.09, 0.09); ca, sa = math.cos(an), math.sin(an); q, v = X * ca + Y * sa, -X * sa + Y * ca; L_ = 0.97 * r.uniform(0.92, 1.0); t = q / L_; w = 0.42 * np.sin(math.pi * np.clip(t, 0, 1) ** 0.72 * 0.93 + 0.02).clip(0) ** 0.75; notch = np.clip((L_ - 0.10 * np.exp(-(v / 0.07) ** 2) - q) * n * 0.30, 0, 1); a = (np.clip((w - np.abs(v)) * n * 0.30, 0, 1) * notch * (t > 0.02)).astype('float32')
-            k = sm((t - 0.05) / 0.62)[..., None]; c = V3(0.80, 0.30, 0.46) * (1 - k) + V3(1.0, 0.86, 0.90) * k; sh = 0.74 + 0.26 * sm(np.abs(v) / (w + 1e-3) * 0.9 + 0.1) + 0.08 * np.sin(v * 60) * (1 - k[..., 0]); lit = 0.90 - 0.16 * sa - 0.05 * ca + 0.25 * v; c = c * (sh * lit)[..., None]
-            if LIT: ed = np.exp(-(((np.minimum(w - np.abs(v), L_ - 0.10 * np.exp(-(v / 0.07) ** 2) - q)) * n * 0.46 - 1.6) / 1.4) ** 2); c = V3(1.0, 0.70, 0.70) * (1.45 * ed + 0.16 + 0.50 * (1 - k[..., 0]) + 0.40 * np.exp(-(v / 0.018) ** 2) * (t < 0.7))[..., None]
-            out[..., :3] *= (1 - 0.45 * blur(a, 4) * (1 - a))[..., None]; out = np.dstack([c * a[..., None] + out[..., :3] * (1 - a[..., None]), a + out[..., 3] * (1 - a)]).astype('float32')
-        out = np.ascontiguousarray(out); c = n // 2
-        for j in range(13): an, q = r.uniform(0, 6.283), r.uniform(0.12, 0.34); p = (int(c + q * n * 0.46 * math.cos(an)), int(c + q * n * 0.46 * tilt * math.sin(an))); cv2.line(out, (c, c), p, (0.98, 0.72, 0.70, 1.0), 1, cv2.LINE_AA); cv2.circle(out, p, 3, (1.0, 0.80, 0.34, 1.0), -1, cv2.LINE_AA)
-        cv2.circle(out, (c, c), 5, (0.78, 0.62, 0.26, 1.0), -1, cv2.LINE_AA); return out
-    def sprites(s):
-        s.pics = {'spring': [s.leafpic((0.30, 0.46, 0.16), (0.62, 0.80, 0.34), i) for i in range(3)], 'summer': [s.leafpic((0.07, 0.24, 0.13), (0.24, 0.52, 0.25), 3 + i, 0.34) for i in range(4)],
-                  'autumn': [s.leafpic(a, b, 8 + i, 0.36) for i, (a, b) in enumerate((((0.50, 0.14, 0.05), (0.92, 0.42, 0.12)), ((0.62, 0.28, 0.06), (1.0, 0.66, 0.20)), ((0.34, 0.10, 0.07), (0.70, 0.25, 0.12)), ((0.55, 0.20, 0.05), (0.95, 0.52, 0.14))))], 'bloom': [s.bloompic(i, t) for i, t in enumerate((1.0, 0.86, 0.72, 0.94, 0.80))]}
-        n = 96; yy, xx = np.mgrid[0:n, 0:n].astype('float32'); X, Y = (xx - n / 2) / (n * 0.42), (yy - n / 2) / (n * 0.42); r = np.hypot(X, Y); a = np.clip((1 - r) * n * 0.42 / 1.4, 0, 1); k = np.clip(-X * 0.45 - Y * 0.6 + np.sqrt(np.clip(1 - r * r, 0, 1)) * 0.66, 0, 1); c = V3(0.75, 0.07, 0.06) * (0.18 + 0.95 * k)[..., None] + (0.9 * k ** 40)[..., None] + (0.35 * np.clip(r - 0.75, 0, 1) * np.clip(-Y, 0, 1))[..., None] * MOONC; c = c if not LIT else V3(1.0, 0.56, 0.40) * (0.25 + 1.1 * k + 1.2 * k ** 12)[..., None]; s.pics['berry'] = [np.dstack([c * a[..., None], a]).astype('float32')]
-        n = 120; yy, xx = np.mgrid[0:n, 0:n].astype('float32'); t = xx / n; y = (yy - n / 2) / n; w = 0.34 * np.sin(math.pi * t ** 0.72 * 0.95) ** 0.8 + 1e-3; a = np.clip((w - np.abs(y)) * n / 2, 0, 1) * np.clip((0.95 - 0.12 * np.exp(-(y / 0.06) ** 2) - t) * n / 2, 0, 1); c = (V3(0.86, 0.42, 0.55) * (1 - t[..., None]) + V3(1.0, 0.84, 0.88) * t[..., None]) * (0.80 + 0.35 * y / 0.3)[..., None]; c = c if not LIT else V3(1.0, 0.74, 0.74) * (0.55 + 1.0 * np.exp(-(((w - np.abs(y)) * n - 3) / 3.0) ** 2))[..., None]; s.pics['petal'] = [np.dstack([c * a[..., None], a]).astype('float32')]
-        for k_ in list(s.pics): s.pics[k_] = [[p] + [cv2.resize(p, None, fx=f, fy=f, interpolation=cv2.INTER_AREA) for f in (0.5, 0.25)] for p in s.pics[k_]]
-    def stamp(s, fr, mip, M, alpha=1.0, light=1.0, soft=0.0):             # one little picture onto the frame; M is its 2x3 matrix from its own full-size pixels
-        big = max(math.hypot(M[0][0], M[1][0]), math.hypot(M[0][1], M[1][1])); l = 0 if big > 0.55 else 1 if big > 0.27 else 2; p = mip[l]; M = np.array(M, 'float32'); M[:, :2] *= 2 ** l; h, w = p.shape[:2]; c = M @ np.array([[0, w, 0, w], [0, 0, h, h], [1, 1, 1, 1]], 'float32'); e = 2 + int(3 * soft); X0, Y0, X1, Y1 = max(0, int(c[0].min()) - e), max(0, int(c[1].min()) - e), min(W, int(c[0].max()) + e + 1), min(H, int(c[1].max()) + e + 1)
-        if X1 <= X0 or Y1 <= Y0: return
-        M[0, 2] -= X0; M[1, 2] -= Y0; t = cv2.warpAffine(p, M, (X1 - X0, Y1 - Y0), flags=cv2.INTER_LINEAR)
-        if soft > 0.4: t = blur(t, soft)
-        if alpha < 0.999: t = t * alpha
-        r = fr[Y0:Y1, X0:X1]; r *= 1 - t[..., 3:]
-        if r.shape[2] == 4: t = t * V3(light, light, light, 1)
-        else: t = t[..., :3] * light
-        r += t
-    def foliage(s):
-        r = np.random.default_rng(12); s.lv = []; L = s.A
-        for n, q in enumerate(L.leaf):
-            x, y, ang, ln, tq = q[:5]; kd = L.kind[n]
-            if kd[0] == 'none': continue
-            x2, y2 = s.L[-1].leaf[n][:2]; f = x / 2 / L.w1; sea = 'spring' if f < 0.36 else 'summer' if f < 0.60 else 'autumn'; add = lambda **k: s.lv.append(dict(n=n, **k))
-            if kd[0] == 'bloom':
-                for j in range(1 + int(r.integers(1, 3))): d = 34 if j else 0; an = r.uniform(0, 6.28); cx, cy = d * math.cos(an), d * math.sin(an); add(k='bloom', i=int(r.integers(5)), a=(x + cx, y + cy), b=(x2 + cx, y2 + cy), ang=r.uniform(0, 360), ln=(r.uniform(22, 36) if j else r.uniform(42, 56)), t=tq + 0.05 * j, z=(0.80 if j else 1.0) * r.uniform(0.92, 1.04))
-            elif kd[0] == 'berry':
-                for j in range(4): an = math.radians(ang + (j - 1.5) * 34); d = r.uniform(26, 50); cx, cy = d * math.cos(an), d * math.sin(an); add(k='berry', i=0, a=(x + cx, y + cy), b=(x2 + cx, y2 + cy), root=(x, y, x2, y2), ang=0, ln=r.uniform(13, 17), t=tq + 0.03 * j, z=1.0)
-            else:
-                for j in range(3): add(k=sea, i=int(r.integers(len(s.pics[sea]))), a=(x, y), b=(x2, y2), ang=ang + (0, 46, -52)[j] + r.uniform(-12, 12), ln=ln * (1.0 if sea != 'spring' else 0.8) * (1.0, 0.72, 0.50)[j] * r.uniform(0.9, 1.1) * NS / 2 * 1.05, t=tq + 0.03 * j, z=(1.0, 0.86, 0.76)[j], fl=-1 if r.random() < 0.5 else 1)
-        s.lv.sort(key=lambda q: (q['k'] in ('bloom', 'berry'), q['z']))
-    def leaves(s, fr, u, age):
-        out = fr; fr = np.zeros((H, W, 4), 'float32'); z, tx, ty = s.view(u, 1.0); L = s.A; gust = lambda x: 7 * math.exp(-((u - 5.4 - x / 1500) / 0.55) ** 2) * math.sin(9 * u + x / 90)
-        for q in s.lv:
-            v = min(9, (u - (L.T0 + L.TW * q['t'] + 0.10)) / 0.62)
-            if v <= 0: continue
-            e = 1 - math.exp(-5.2 * v) * math.cos(7.0 * v); mix = lambda i: q['a'][i] + (q['b'][i] - q['a'][i]) * age; xw, yw = s.w2x(mix(0), mix(1)); st = L.stir(q['n'], q['a'][0] / 2, q['a'][1] / 2, u); sw = 3.2 * math.sin(1.5 * u + 1.7 * q['n'] + q['ln']) + st + gust(xw); X, Y = xw * z + tx, yw * z + ty; d = math.hypot(xw - MOON[0], yw - MOON[1]); li = q['z'] * (0.80 + 0.45 / (1 + (d / 420) ** 2)); ln = q['ln'] * z * max(0.03, e)
-            if q['k'] in ('bloom', 'berry'):
-                if q['k'] == 'berry': R = q['root']; rx, ry = s.w2x(R[0] + (R[2] - R[0]) * age, R[1] + (R[3] - R[1]) * age); cv2.line(fr, (int((rx * z + tx) * 8), int((ry * z + ty) * 8)), (int(X * 8), int(Y * 8)), (0.16, 0.10, 0.08, 1.0), 2, cv2.LINE_AA, 3)
-                n = s.pics[q['k']][0][0].shape[0]; k = ln / n; an = math.radians(q['ang'] + sw * 1.4 + 40 * (1 - e)); ca, sa = math.cos(an) * k, math.sin(an) * k; s.stamp(fr, s.pics[q['k']][q['i']], [[ca, -sa, X - (ca - sa) * n / 2], [sa, ca, Y - (sa + ca) * n / 2]], 1.0, li)
-            else: an = math.radians(q['ang'] + sw + (1 - e) * 30 * q['fl']); k = ln / 192; fo = q['fl'] * (0.80 + 0.20 * math.cos(0.9 * u + q['n']) - 0.010 * abs(st)); ca, sa = math.cos(an) * k, math.sin(an) * k; s.stamp(fr, s.pics[q['k']][q['i']], [[ca, -sa * fo, X + sa * fo * 48], [sa, ca * fo, Y - ca * fo * 48]], 1.0, li)
-        sh = blur(cv2.resize(fr[..., 3], (W // 2, H // 2), interpolation=cv2.INTER_AREA), 2.6); sh = cv2.resize(cv2.warpAffine(sh, np.float32([[1, 0, 2.2], [0, 1, 3.6]]), (W // 2, H // 2)), (W, H)); out *= (1 - 0.62 * sh * s.cover)[..., None]; out *= 1 - fr[..., 3:]; out += fr[..., :3]      # leaves and blossom throw a small shadow on the wood
-    # ---- things in the air ----
-    def airborne(s):
-        r = np.random.default_rng(33); U = r.uniform
-        s.pet = [dict(x=U(120, 900), y=U(-60, 620), v=U(34, 62), w=U(20, 46), p=U(0, 6.28), q=U(1.4, 3.0), z=(1.0 if r.random() < 0.75 else U(1.5, 2.3)), s=U(12, 19), t=U(1.3, 3.0), k='petal', i=0) for _ in range(34)] + [dict(x=U(980, 1400), y=U(180, 520), v=U(46, 78), w=U(14, 40), p=U(0, 6.28), q=U(1.0, 2.2), z=(1.0 if r.random() < 0.7 else 1.7), s=U(20, 32), t=U(3.6, 6.4), k='autumn', i=int(r.integers(4))) for _ in range(12)]
-        tp = s.A.flight()[6]; px, py = s.w2x(s.A.perch[0] * 2, s.A.perch[1] * 2); s.pet += [dict(x=px + U(-70, 90), y=py + U(-10, 14), v=U(40, 80), w=U(-60, 80), p=U(0, 6.28), q=U(2.0, 3.6), z=1.0, s=U(12, 18), t=tp + U(0, 0.08), k='petal', i=0, up=U(60, 130)) for _ in range(14)]
-        n = 230; s.sn = dict(x=U(1040, 2050, n), y=U(0, 1, n), v=U(34, 70, n), p=U(0, 6.28, n), z=np.where(r.random(n) < 0.86, U(0.6, 1.1, n), U(1.7, 3.2, n)), b=U(0.35, 1.0, n)); s.ff = [dict(x=U(740, 1330), y=U(300, 770), p=U(0, 6.28), q=U(0.5, 1.1), z=U(0.9, 1.35), r=U(1.6, 3.0), t=U(2.6, 4.6)) for _ in range(17)]
-        L = s.A; n = 9000; my, mx = np.nonzero((s.sdf[0] > 0) & (s.tau <= s.tend)); k = r.integers(0, len(my), n); s.gx, s.gy = s.w2x(mx[k] + r.normal(0, 3, n), my[k] + r.normal(0, 3, n)); s.gt = L.T0 + L.TW * s.tau[my[k], mx[k]] - 0.02; s.ga, s.gr, s.go, s.gp = U(0, 6.283, n), U(60, 560, n), U(0.5, 1.2, n), U(0, 6.283, n); s.gl = U(0.7, 1.5, n); s.gb = r.pareto(2.5, n) * 0.25 + 0.25; s.gk = r.random(n); s.dr = U(-1, 1, (n, 2))
-    def dot(s, fr, x, y, rad, col, a, edge=0.0):                      # a soft round light, added; with an edge, an out-of-focus disc
-        R = int(math.ceil(rad * (3 if not edge else 1) + edge * 2)) + 1; xi, yi = int(math.floor(x)), int(math.floor(y)); X0, Y0, X1, Y1 = max(0, xi - R), max(0, yi - R), min(W, xi + R + 1), min(H, yi + R + 1)
-        if X1 <= X0 or Y1 <= Y0: return
-        if edge: m = np.clip((rad - np.hypot(np.arange(X0, X1)[None, :] - x, np.arange(Y0, Y1)[:, None] - y)) / edge + 0.5, 0, 1)
-        else: m = np.exp(-((np.arange(Y0, Y1) - y) / rad) ** 2)[:, None] * np.exp(-((np.arange(X0, X1) - x) / rad) ** 2)[None, :]
-        fr[Y0:Y1, X0:X1] += m.astype('float32')[..., None] * (V3(*col) * float(a))
-    def air(s, fr, u, front):                                         # what floats behind the bird (front False) and before it (front True)
-        for q in s.pet:
-            if (q['z'] > 1.2) != front or u < q['t']: continue
-            w_ = u - q['t']; g = max(0.0, u - 5.2); x = q['x'] + q['w'] * w_ + 26 * math.sin(q['q'] * w_ + q['p']) + 60 * g * math.exp(-0.5 * g); y = q['y'] + q['v'] * w_ - q.get('up', 0) * w_ * math.exp(-1.6 * w_) * 1.6 + 10 * math.cos(2 * q['q'] * w_ + q['p']); tp, k = s.A.wake((q['x'] - W / 2) / NS + s.A.w1 / 2, (q['y'] + 40 - s.cy) / NS + s.A.h1 / 2); d = max(0.0, u - tp); k *= (1 - math.exp(-3 * d)) * math.exp(-0.3 * d); x += 120 * k; y -= 60 * k
-            z, tx, ty = s.view(u, q['z']); X, Y = x * z + tx, y * z + ty; a = min(1.0, w_ / (0.5 if 'up' not in q else 0.06)) * float(np.clip((880 - y) / 160, 0, 1)); c1, c2 = math.cos(q['q'] * 1.7 * w_ + q['p']), math.cos(q['q'] * 1.1 * w_ + 2 * q['p']); pic = s.pics[q['k']][q['i']]; h, n = pic[0].shape[:2]; near = q['z'] > 1.2; k_ = q['s'] * z * (q['z'] * 1.25 if near else 1) / n; an = q['p'] + 0.5 * w_ * q['q']; ca, sa = math.cos(an) * k_, math.sin(an) * k_; f1, f2 = 0.35 + 0.65 * abs(c1), (0.55 + 0.45 * abs(c2)) * (1 if c1 > 0 else -1)
-            if near and u > 2.0 and s.bxy is not None: a *= float(sm((math.hypot(X - s.bxy[0], Y - s.bxy[1]) - 150) / 90))      # nothing out of focus drifts across the raven
-            if a > 0.02: s.stamp(fr, pic, [[ca * f2, -sa * f1, X - ca * f2 * n / 2 + sa * f1 * h / 2], [sa * f2, ca * f1, Y - sa * f2 * n / 2 - ca * f1 * h / 2]], a * (0.72 if near else 1.0), 0.72 + 0.4 * abs(c1), 1.6 * q['z'] if near else 0.0)
-        S = s.sn; on = float(sm((u - 3.4) / 1.4))
-        for i in range(len(S['x']) if on > 0.01 else 0):
-            zz = S['z'][i]
-            if (zz > 1.2) != front: continue
-            y = (S['y'][i] * 900 + S['v'][i] * zz ** 0.5 * u) % 900 - 20; x = S['x'][i] - 9 * u + 14 * math.sin(0.8 * u + S['p'][i]); a = on * S['b'][i] * min(1, (y + 20) / 90) * float(np.clip((880 - y) / 260, 0, 1)) * float(sm((x - 1040) / 260))
-            if a < 0.03: continue
-            z, tx, ty = s.view(u, min(zz, 1.8)); X, Y = x * z + tx, y * z + ty
-            if zz < 1.2: s.dot(fr, X, Y, 1.3 + 1.5 * zz, (0.72, 0.84, 0.95), 0.9 * a)
-            else: s.dot(fr, X, Y, 3.2 * zz, (0.60, 0.74, 0.88), 0.17 * a, 2.0)
-        for q in (s.ff if front else ()):
-            if u < q['t']: continue
-            x = q['x'] + 34 * math.sin(q['q'] * u + q['p']) + 15 * math.sin(1.9 * q['q'] * u); y = q['y'] + 22 * math.cos(1.2 * q['q'] * u + 2 * q['p']); b = min(1, (u - q['t']) / 0.6) * (0.25 + 0.75 * max(0.0, math.sin(1.7 * q['q'] * u + q['p'])) ** 1.5); z, tx, ty = s.view(u, q['z']); X, Y = x * z + tx, y * z + ty
-            for k, c, a in ((7, (1.0, 0.62, 0.20), 0.10), (2.2, (1.0, 0.74, 0.30), 0.42), (0.8, (1.0, 0.95, 0.75), 1.1)): s.dot(fr, X, Y, q['r'] * k, c, a * b)
-    def grains(s, fr, u):                                             # the points of light the whole film is made of: they gather into the line just ahead of the pen, and a few drift off it
-        z, tx, ty = s.view(u, 1.0); lead = u - s.gt; on = (lead > -1.5) & (lead < s.gl) & (u > 0.12)
-        if not on.any(): return
-        l = lead[on]; e = np.clip((l + 1.05) / 1.05, 0, 1); e = e ** 2.2 * (3.2 - 2.2 * e); an = s.ga[on] + s.go[on] * (l + 1.5) * 1.5; rr = s.gr[on] * (1 - e); af = np.clip(l, 0, 9); x = s.gx[on] + rr * np.cos(an) * 1.25 + 60 * (1 - e) + s.dr[on, 0] * 34 * af + 16 * af; y = s.gy[on] + rr * 0.55 * np.sin(an) + s.dr[on, 1] * 24 * af - 34 * af * af
-        a = np.where(l < 0, np.clip((l + 1.5) / 0.5, 0, 1) * (0.35 + 0.65 * e), np.where(s.gk[on] < 0.30, np.exp(-2.6 * af), np.exp(-22 * af))) * s.gb[on] * (0.6 + 0.4 * np.sin(5 * u + s.gp[on])); X, Y = x * z + tx, y * z + ty; ok = (X > 1) & (X < W - 3) & (Y > 1) & (Y < H - 3); X, Y, a = X[ok], Y[ok], np.minimum(a[ok], 1.6); k = np.clip(e[ok], 0, 1)[:, None]; col = (np.array([0.35, 0.80, 0.85]) * (1 - k) + np.array([1.0, 0.74, 0.36]) * k) * a[:, None]
-        buf = np.zeros((H, W, 3), 'float32'); xi, yi = X.astype(int), Y.astype(int); fx, fy = X - xi, Y - yi
-        for dx, dy, w in ((0, 0, (1 - fx) * (1 - fy)), (1, 0, fx * (1 - fy)), (0, 1, (1 - fx) * fy), (1, 1, fx * fy)): np.add.at(buf, (yi + dy, xi + dx), (col * w[:, None]).astype('float32'))
-        fr += blur(buf, 0.8) * 2.6; q = (u - s.A.T0) / s.A.TW
-        if 0 < q < s.tend:
-            m = min(int(np.searchsorted(s.A.nt, q)), s.nend - 1); X, Y = s.w2x(float(s.A.nx[m]), float(s.A.ny[m])); X, Y = X * z + tx, Y * z + ty
-            for r, c, a in ((95, (1.0, 0.58, 0.20), 0.20), (22, (1.0, 0.72, 0.34), 0.50), (5.0, (1.0, 0.96, 0.84), 1.6)): s.dot(fr, X, Y, r, c, a * (0.45 if LIT and r > 20 else 1.0))
-    def splat(s, fr, X, Y, col, k=2.6, soft=0.8):
-        ok = (X > 1) & (X < W - 3) & (Y > 1) & (Y < H - 3); X, Y, col = X[ok], Y[ok], col[ok]
-        if not len(X): return
-        x0, y0, x1, y1 = max(0, int(X.min()) - 6), max(0, int(Y.min()) - 6), min(W, int(X.max()) + 8), min(H, int(Y.max()) + 8); buf = np.zeros((y1 - y0, x1 - x0, 3), 'float32'); xi, yi = X.astype(int), Y.astype(int); fx, fy = X - xi, Y - yi
-        for dx, dy, w in ((0, 0, (1 - fx) * (1 - fy)), (1, 0, fx * (1 - fy)), (0, 1, (1 - fx) * fy), (1, 1, fx * fy)): np.add.at(buf, (yi + dy - y0, xi + dx - x0), (col * w[:, None]).astype('float32'))
-        fr[y0:y1, x0:x1] += blur(buf, soft) * k
-    def tipat(s, v):                                                  # where the two wing tips and the tail are, in the world, at moment v
-        A = s.A.act(v); th = A['th']; ct, st = math.cos(th), math.sin(th); g = 1.42 * 1.3 * A['size']; px, py = s.w2x(s.A.perch[0] * 2, s.A.perch[1] * 2); cx, cy = px + 1.42 * (A['off'][0] - 10.4), py + 1.42 * (A['off'][1] - 50); out = []
-        for q in (A['WF'][2] * 1.45, A['WN'][2] * 1.45, np.array([-88.0, 0, 0])): x, y = q[0] * 0.848 - q[2] * 0.530, -q[0] * 0.530 - q[2] * 0.848; x, y = x + (10 if q[0] > -87 else 0), y - (10 if q[0] > -87 else 0); out.append((cx + (x * ct - y * st) * g, cy + (x * st + y * ct) * g))
-        return out
-    def wakes(s, fr, u):                                              # the air made visible: points of light shed from the wing tips, left hanging along the curve it has flown
-        if not hasattr(s, 'wk'):
-            r = np.random.default_rng(55); f = s.A.flight(); tp = f[6]; T = np.linspace(f[0] + 0.1, tp + 0.02, 170); P = np.array([s.tipat(v) for v in T]); n = 7000; te = r.uniform(T[0], T[-1], n); w = r.choice(3, n, p=(0.42, 0.42, 0.16)); s.wk = (te, np.stack([np.array([np.interp(te[w == 0], T, P[:, 0, c]) for c in (0,)])[0] if False else np.choose(w, [np.interp(te, T, P[:, j, c]) for j in range(3)]) for c in (0, 1)], 1), r.normal(0, 1, (n, 2)), r.pareto(2.4, n) * 0.22 + 0.16, r.uniform(0, 6.28, n), r.uniform(1.1, 2.6, n), w)
-        te, P, J, b, ph, dk, w = s.wk; a = u - te; on = (a > 0) & (a < 2.6)
-        if not on.any(): return
-        a, J, ph = a[on], J[on], ph[on]; sp = 2.5 + 26 * a ** 0.8; x = P[on, 0] + J[:, 0] * sp + 18 * a + 10 * a * np.sin(3 * a + ph); y = P[on, 1] + J[:, 1] * sp * 0.8 + 10 * a * a + 8 * a * np.cos(2.6 * a + ph); br = b[on] * np.exp(-dk[on] * a) * np.clip(a / 0.05, 0, 1) * (0.55 + 0.45 * np.sin(9 * u + ph)); z, tx, ty = s.view(u, 1.0); s.splat(fr, x * z + tx, y * z + ty, np.minimum(br, 1.3)[:, None] * np.array([0.55, 0.86, 1.0]), 6.0)
-    def sap(s, fr, u):                                                # the ink was points of light, and some of them go on moving along the grain of the wood
-        if not hasattr(s, 'sp'): r = np.random.default_rng(96); n = 1500; s.sp = (r.random(n) * s.tend, r.uniform(0.006, 0.016, n), r.normal(0, 1, (n, 2)), r.pareto(2.6, n) * 0.5 + 0.35, r.uniform(0, 6.28, n))
-        p, v, j, b, ph = s.sp; q = (p + v * u) % s.tend; fr_ = (u - s.A.T0) / s.A.TW; m = np.minimum(np.searchsorted(s.A.nt[:s.nend], q), s.nend - 1); x, y = s.w2x(np.asarray(s.A.nx)[m] + j[:, 0] * 5, np.asarray(s.A.ny)[m] + j[:, 1] * 5); a = b * (q < fr_ - 0.10) * np.clip(0.2 + 0.8 * np.sin(1.9 * u + ph), 0, 1) * (1 - 0.55 * s.agef(u)); z, tx, ty = s.view(u, 1.0); f = np.clip((x - 1240) / 260, 0, 1)[:, None]
-        s.points(fr, x * z + tx, y * z + ty, np.full(len(x), 1.15), np.minimum(a, 2.2)[:, None] * (np.array([1.0, 0.78, 0.42]) * (1 - f) + np.array([0.65, 0.85, 1.0]) * f) * 3.0)
-    # ---- the raven, lit ----
+    # ---- the last picture, taken apart (as in the ending called Gathered) ----
+    def points(s, fr, X, Y, S, C):                                     # many soft points at once, added
+        ok = (X > -20) & (X < W + 20) & (Y > -20) & (Y < H + 20) & (C.sum(1) > 0.002)
+        if not ok.any(): return
+        X, Y, S, C = (np.ascontiguousarray(v[ok].astype('float32')) for v in (X, Y, S, C)); LIB.splat(fp(fr), W, H, len(X), fp(X), fp(Y), fp(S), fp(C))
+    def take(s, pic, ground):                                         # every point is a piece of the picture: it has that piece's place and colour, a moment to leave, and somewhere to go
+        r = np.random.default_rng(91); d = np.clip(pic - ground, 0, 255) / 255; lum = d.max(2); w = np.where(lum > 0.035, lum ** 0.75, 0); w[H - 8:] = 0; c = np.cumsum(w.ravel()); n = 30000; i = np.searchsorted(c, r.random(n) * c[-1]); i = np.minimum(i, W * H - 1); y, x = np.divmod(i, W); col = d[y, x]
+        q = 0.5 + 0.5 * np.clip(fbm(480, 270, 3.0, 92) / 2.0, -1, 1); q = cv2.resize(q, (W, H)); yy, xx = np.mgrid[0:H, 0:W].astype('float32'); far = np.hypot(xx - 560, yy - 330) / 1500; v_ = 0.62 * q + 0.55 * far; lo_, hi_ = np.percentile(v_[lum > 0.05], (3, 97)); gn_ = cv2.resize(r.random((H // 2, W // 2)).astype('float32'), (W, H), interpolation=cv2.INTER_LINEAR); s.tr = (0.12 + 0.56 * np.clip((v_ - lo_) / (hi_ - lo_), 0, 1) + 0.34 * (gn_ - 0.5)).astype('float32')      # when each part of the picture lets go: in drifts, the parts nearest the coming moon first
+        m = s.pts(); kind = np.concatenate([np.full(len(p), k) for k, (p, *_ ) in enumerate(m)]); P = np.concatenate([p for p, *_ in m]); C = np.concatenate([c_ for _, c_, *_ in m]); D = np.concatenate([d_ for _, _, d_, *_ in m]); GT = np.concatenate([q_[3] if len(q_) > 3 else np.zeros(len(q_[0])) for q_ in m]); k = r.permutation(len(P))[:n]
+        if len(k) < n: k = np.concatenate([k, r.integers(0, len(P), n - len(k))])
+        # neighbours stay neighbours: points are paired with places by the angle they stand at, so the picture winds in and does not scramble
+        a0 = np.arctan2(y - 330.0, x - 560.0); T = P[k]; a1 = np.arctan2(T[:, 1] - MOON[1], T[:, 0] - MOON[0]); o0, o1 = np.argsort(a0 + r.normal(0, 0.35, n)), np.argsort(a1 + r.normal(0, 0.2, n)); j = np.empty(n, int); j[o0] = k[o1]
+        t0 = s.tr[y, x] + r.uniform(-0.03, 0.12, n); mx_ = col.max(1, keepdims=True) + 1e-4; col = mx_ * (col / mx_) ** 1.9; s.mt = dict(b=np.minimum(0.42 + r.pareto(1.9, n) * 0.62, 5.0), x=x + r.uniform(-.5, .5, n), y=y + r.uniform(-.5, .5, n), c=col, t=t0, d=np.where(kind[j] == 3, np.maximum(0.7, GT[j] - 0.03 - t0), r.uniform(0.75, 1.25, n)), P=P[j], C=C[j], D=D[j], k=kind[j], a=0.85 * np.sin(q[y, x] * 26 + x / 130.0) + 0.22 * r.normal(0, 1, n), p=r.uniform(0, 6.28, n), s=r.uniform(0.75, 1.25, n) + (r.random(n) < 0.06) * r.uniform(0.5, 1.8, n)); s.mt['v'] = np.minimum(0.85 + r.pareto(3.0, n) * 0.55, 2.3); s.mt['w'] = 1.0 / np.maximum(1, np.bincount(j, minlength=len(P))[j])
+        s.mlanded = float((t0 + s.mt['d'])[kind[j] == 0].max())
+    def pts(s):                                                   # the places the points go to: the face of the moon, the stars, the cloud's bright edge, the moonlit rim of the hill and the tree, and the foot of the trunk, where they become the lamp. None goes to a place that the hill, the tree or the raven hides
+        r = np.random.default_rng(93); t = s.moont[..., :3].max(2); c = np.cumsum((t ** 1.6).ravel()); i = np.searchsorted(c, r.random(17000) * c[-1]); i = np.minimum(i, t.size - 1); y, x = np.divmod(i, t.shape[1]); mp = np.stack([MOON[0] + (x + r.random(len(x)) - t.shape[1] / 2) * s.moonsc, MOON[1] + (y + r.random(len(y)) - t.shape[0] / 2) * s.moonsc], 1); mc = np.array([0.93, 0.97, 1.0]) * (0.35 + 0.75 * t[y, x] ** 2)[:, None]
+        st = s.starp; st = st[r.permutation(len(st))[:3400]]; e = s.edge; hide = s.z['paper'].copy(); b = np.zeros((H, W, 3), 'float32'); s.bird(b, LEN); y0, y1, x0, x1, av = s.bcov; hide[y0:y1, x0:x1] = np.maximum(hide[y0:y1, x0:x1], av)
+        def clear(P, p): z, tx, ty = s.view(0, p, True); X, Y = (P[:, 0] * z + tx).astype(int), (P[:, 1] * z + ty).astype(int); ok = (X >= 0) & (X < W) & (Y >= 0) & (Y < H); ok[ok] = hide[Y[ok], X[ok]] < 0.3; return ok
+        back = lambda X, Y: (lambda v: np.stack([(X - v[1]) / v[0], (Y - v[2]) / v[0]], 1))(s.view(0, 1.0, True))
+        a, sa, ea = clear(mp, .10), clear(st[:, :2], .05), clear(e[:, :2], .30); pa = s.z['paper']; L = np.clip(pa - off(pa, 1.5, 2.5), 0, 1); L[620:] = 0; L /= 1 + (np.hypot(np.arange(W)[None, :] - MX / 2, np.arange(H)[:, None] - MY / 2) / 420) ** 2; c = np.cumsum(L.ravel()); i = np.minimum(np.searchsorted(c, r.random(4200) * c[-1]), L.size - 1); ry, rx = np.divmod(i, W)
+        q = s.z['word'] * np.exp(-s.z['dm'] / 62.0); c = np.cumsum(q.ravel()); i = np.minimum(np.searchsorted(c, r.random(6200) * c[-1]), q.size - 1); fy, fx = np.divmod(i, W); ga = s.z['arr'][fy, fx] + LAMP - 0.02 - np.where(s.z['dm'][fy, fx] < 60, r.exponential(0.28, len(fx)), 0.0)
+        return [(mp[a], mc[a], np.full(a.sum(), 0.10)), (st[sa, :2], st[sa, 2:5] * 1.6, np.full(sa.sum(), 0.05)), (np.concatenate([e[ea, :2]]), e[ea, 2:5], np.full(ea.sum(), 0.30)), (back(fx + r.random(len(fx)), fy + r.random(len(fy))), np.tile([1.0, 0.70, 0.32], (len(fx), 1)), np.full(len(fx), 1.0), ga), (back(rx + r.random(len(rx)), ry + r.random(len(ry))), np.tile([0.40, 0.58, 0.72], (len(rx), 1)), np.full(len(rx), 1.0))]
+    def fly(s, buf, u, w):                                            # the points on their way, and what they are when they arrive; each leaves a short streak, so together they read as currents
+        for back, k_ in ((0.0, 0.52), (0.013, 0.28), (0.028, 0.20)) if u < 2.9 else ((0.0, 1.0),): s.fly1(buf, max(0.0, u - back), w, k_)
+    def fly1(s, buf, u, w, k_):
+        m = s.mt; q = np.clip((u - m['t']) / m['d'], 0, 1); on = np.clip((u - m['t'] + 0.10) / 0.10, 0, 1); e = q * q * (3 - 2 * q); e = 0.35 * e + 0.65 * e * e * (3 - 2 * e); X, Y = np.empty(len(q)), np.empty(len(q))
+        for dp in (0.10, 0.05, 0.30, 1.0): k = m['D'] == dp; z, tx, ty = s.view(w, dp); X[k], Y[k] = m['P'][k, 0] * z + tx, m['P'][k, 1] * z + ty
+        z, tx, ty = s.view(w, 0.10); cx, cy = MOON[0] * z + tx, MOON[1] * z + ty; r0, r1 = np.hypot(m['x'] - cx, m['y'] - cy), np.hypot(X - cx, Y - cy); a0, a1 = np.arctan2(m['y'] - cy, m['x'] - cx), np.arctan2(Y - cy, X - cx); da = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi; da = np.where(m['k'] == 0, np.where(da < -0.9, da + 2 * math.pi, da), da)      # they wind in round the moon, all the same way about
+        rr = r0 + (r1 - r0) * e + 60 * m['a'] * np.sin(math.pi * e); aa = a0 + da * e ** 1.15; arm = np.sin(math.pi * np.clip(e, 0, 1)) ** 0.7; aa = aa - arm * 0.92 / 7 * np.sin(7 * aa + rr / 105.0); x = cx + rr * np.cos(aa); y = cy + rr * np.sin(aa); lin = m['k'] != 0; x = np.where(lin, m['x'] + (X - m['x']) * e + 90 * m['a'] * np.sin(math.pi * e) + 40 * np.sin(math.pi * e) * np.sin(2.1 * u + m['p']), x); y = np.where(lin, m['y'] + (Y - m['y']) * e - 70 * np.sin(math.pi * e) + 40 * np.sin(math.pi * e) * np.cos(1.7 * u + m['p']), y)
+        gone = np.where(m['k'] == 3, 1 - np.clip((u - m['t'] - m['d']) / 0.40, 0, 1), np.where(m['k'] == 0, (1 - s.solid(u)) if not LIT else 1.0, (1.0 if LIT else 0.0) + (0 if LIT else 1) * (1 - np.clip((u - m['t'] - m['d']) / 0.7, 0, 1)))); land = np.where((q >= 1) & (m['k'] < 3), m['w'], 1.0); tw = 0.75 + 0.25 * np.sin(5 * u + m['p'])
+        y = np.where(lin, y - arm * 27 * np.sin(y / 27.0 + 2.6 * np.sin(x / 390.0 + y / 900.0) + x / 700.0), y); lift = 1 + (m['b'] - 1) * np.clip(arm * 1.4, 0, 1)
+        c = (m['c'] ** 0.8 * (1 - e[:, None]) + m['C'] * e[:, None]) * ((0.85 + 0.15 * np.clip((u - m['t']) / 0.10, 0, 1)) * on * gone * land * tw * k_ * lift * 1.25 * (3.4 + 3.4 * np.sin(math.pi * np.clip(e, 0, 1)) + 5.0 * (1 - e)))[:, None]; s.points(buf, x, y, m['s'] * (1 + 0.25 * np.sin(math.pi * e)) * (1 + (m['v'] - 1) * e * (m['k'] == 0)), c * (1 + (m['v'] ** 2.6 * 1.25 - 1) * e * (m['k'] == 0))[:, None] if LIT else c)
+    def patch(s, u):                                                  # the moon fills in where the points have settled, in patches, not as a fade
+        if not hasattr(s, 'mn'): n = s.moont.shape[0]; s.mn = (0.5 + 0.5 * np.clip(fbm(n, n, 1.7, 95) / 2, -1, 1))[..., None].astype('float32')
+        return np.clip(s.solid(u) * 1.5 - 0.5 * s.mn, 0, 1).astype('float32') if hasattr(s, 'mt') else np.float32(s.solid(u))
+    def finish(s, out, uw, w, ground, pic):                           # the handover: the film's own ground turns into the night behind, the last picture lets go piece by piece, and its points fly over both
+        kg = float(sm((uw - 0.30) / 1.7))
+        if kg < 1: out = ground + (out - ground) * kg
+        if hasattr(s, 'mt') and uw < 4.6:
+            if pic is not None: out = out + np.clip(pic - ground, 0, 255) * (sm((s.tr + 0.24 - uw) / 0.34))[..., None]
+            b = np.zeros((H, W, 3), 'float32'); s.fly(b, uw, w); g = cv2.resize(blur(cv2.resize(b, (W // 4, H // 4), interpolation=cv2.INTER_AREA), 7), (W, H)); out = np.clip(out, 0, 255); out = out + (255 - out) * (1 - np.exp(-(b + 0.9 * g)))
+        return Image.fromarray(np.clip(out, 0, 255).astype('uint8'))
+    def solid(s, u): return float(sm((u - 1.20) / 1.15))                # how far the moon has turned from points into a moon
+    # ---- the raven: it sits, breathes, blinks and looks about ----
+    def perching(s):
+        L = s.A; U0 = 7.950081109185081; act0 = L.act; B = act0(U0); s.cover = np.zeros((H, W), 'float32'); KEY = [(-9, .10), (0.9, -.20), (2.7, .16), (4.1, -.26), (5.5, .05), (7.3, 0.0)]
+        def act(u):
+            t = u - LEN + 9.0; v = KEY[0][1]
+            for (a, h0), (tk, to) in zip(KEY, KEY[1:]):
+                q = t - tk
+                if q > 0: v = h0 + (to - h0) * (1 - math.exp(-13 * q) * (math.cos(11 * q) + .9 * math.sin(11 * q)))
+            A = dict(B); A['hd'] = B['hd'] + v; A['sy'] = B['sy'] + .013 * math.sin(2.1 * (t - 9.0)); A['blink'] = 1.0 if any(a <= t < a + .13 for a in (1.0, 3.4, 5.55, 6.9)) else 0.0; return A
+        s.act = act
+    def agef(s, u): return 1.0
     def bird(s, fr, u):
-        L = s.A; A = L.act(u)
+        L = s.A; A = s.act(u)
         if A is None: return
         z3 = 3.3; ax, ay, C = 150, 235, (-8, -40); th, lf = A['th'], A['legs']; ct, st = math.cos(th), math.sin(th); M = 1.42; g = 1.3 * A['size']; gx, gy = g * A['sy'] ** -0.6, g * A['sy']; age = s.agef(u); pw = np.array(s.L[0].perch) * (1 - age) + np.array(s.L[-1].perch) * age; px, py = s.w2x(pw[0] * 2, pw[1] * 2)
         def place(v):
-            B = L.act(v) or A; k = B['feet']; q = 1.3 * B['size']; qx, qy = B['swing'] * B['legs'] + 8, B['leg'] * B['legs'] + 40; c_, s_ = math.cos(B['th']), math.sin(B['th']); z, tx, ty = s.view(v, 1.0)
-            return (px + M * (B['off'][0] - 10.4 * (1 - k) - (qx * c_ - qy * s_) * q * B['sy'] ** -0.6 * k)) * z + tx, (py + M * (B['off'][1] - 50 * (1 - k) + 2 * k + (L.dip(v) * NS / M) * k - (qx * s_ + qy * c_) * q * B['sy'] * k)) * z + ty
+            B = s.act(v); k = B['feet']; q = 1.3 * B['size']; qx, qy = B['swing'] * B['legs'] + 8, B['leg'] * B['legs'] + 40; c_, s_ = math.cos(B['th']), math.sin(B['th']); z, tx, ty = s.view(v, 1.0)
+            return (px + M * (B['off'][0] - 10.4 * (1 - k) - (qx * c_ - qy * s_) * q * B['sy'] ** -0.6 * k)) * z + tx, (py + M * (B['off'][1] - 50 * (1 - k) + 2 * k + (0.0 * NS / M) * k - (qx * s_ + qy * c_) * q * B['sy'] * k)) * z + ty
         z, tx, ty = s.view(u, 1.0); X, Y = place(u); xb, yb = place(u - 1 / 120); vx, vy = X - xb, Y - yb; k = M * z; hw = int(168 * gx * k) + 8; X0, Y0, X1, Y1 = max(0, int(X) - hw), max(0, int(Y) - hw), min(W, int(X) + hw), min(H, int(Y) + hw)      # vx, vy: how far it moves across the picture while the shutter is open, half a frame
         if X1 - X0 < 8 or Y1 - Y0 < 8: return
         w = [None if A['fd' + c_] > 0.985 else (A['W' + c_], A['o' + c_], A['v' + c_]) for c_ in 'FN']; dr = lambda ww: L.raven(u, th, tuple(ww), lf, 0.0, 0.0, 0.0, A['sy'], (A['fan'], A['droop']), (0, 0), 0.0, A['st'], A['hd'], A['hf'], leg=(A['swing'], A['leg']), blink=A['blink'] > 0.5, fine=True)
@@ -330,74 +282,56 @@ class Finale:
         if sc > 1.25: im = blur(im, 0.40 * sc)
         t = cv2.remap(im, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT); d = math.hypot(vx, vy); q_ = min(1.0, 8.0 / (d + 1e-6)); vx, vy, d = vx * q_, vy * q_, d * q_
         if d > 1.5: r = int(d / 2) + 2; K = np.zeros((2 * r + 1, 2 * r + 1), 'float32'); cv2.line(K, (int((r - vx / 2) * 16), int((r - vy / 2) * 16)), (int((r + vx / 2) * 16), int((r + vy / 2) * 16)), 1.0, 1, cv2.LINE_AA, 4); t = cv2.filter2D(t, -1, K / K.sum(), borderType=cv2.BORDER_CONSTANT)
-        if A['feet'] > 0.5: fx, fy = int((px + 4) * z + tx), int((py + 7 + L.dip(u) * NS) * z + ty); sh = np.zeros((60, 200), 'float32'); cv2.ellipse(sh, (100, 30), (62, 9), 0, 0, 360, 1.0, -1); fr[fy - 30:fy + 30, fx - 100:fx + 100] *= 1 - (0.45 * blur(sh, 7) * s.cover[fy - 30:fy + 30, fx - 100:fx + 100])[..., None]       # its shadow on the letter it stands on
+        if A['feet'] > 0.5: fx, fy = int((px + 4) * z + tx), int((py + 7 + 0.0 * NS) * z + ty); sh = np.zeros((60, 200), 'float32'); cv2.ellipse(sh, (100, 30), (62, 9), 0, 0, 360, 1.0, -1); fr[fy - 30:fy + 30, fx - 100:fx + 100] *= 1 - (0.45 * blur(sh, 7) * s.cover[fy - 30:fy + 30, fx - 100:fx + 100])[..., None]       # its shadow on the letter it stands on
         roi = fr[Y0:Y1, X0:X1]; wrap = cv2.resize(blur(cv2.resize(roi, None, fx=0.25, fy=0.25, interpolation=cv2.INTER_AREA), 4), (X1 - X0, Y1 - Y0)); av = t[..., 3]; inn = np.clip(1 - blur(av, 5), 0, 1) * av; s.bcov = (Y0, Y1, X0, X1, av); roi *= 1 - t[..., 3:]; roi += t[..., :3] + wrap * ((0.10 if LIT else 0.34) * inn)[..., None]      # the bright sky behind bleeds round its edge, as it does in a lens
     # ---- words ----
     def text(s):
         s.tx = []
-        for tx, f, y, sp, col, t0 in ((s.credit, s.fonts[0], 893, 1.5, (1.0, 0.93, 0.82), 5.0), (s.note, s.fonts[1], 978, 3.2, (0.66, 0.77, 0.80), 5.5)):
-            w = sum(f.getlength(c) + sp * 2 for c in tx) - sp * 2; im = Image.new('L', (int(w) + 160, 200), 0); d = ImageDraw.Draw(im); x = 80.0
-            for c in tx: d.text((x, 100), c, font=f, fill=255, anchor='ls'); x += f.getlength(c) + sp * 2
-            a = cv2.resize(np.array(im, 'float32') / 255, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA); s.tx.append((a, blur(a, 14), y - 50, V3(*col), t0))
-    def scatter(s):                                                   # the far things, as points: the cloud lit from behind, the firs along their edges
-        r = np.random.default_rng(97); s.fog = []
-        for (t, x0, y0, p, v), n, g0 in zip(s.cl, (3000, 15000, 7000), (0.7, 1.0, 0.6)): L_ = np.clip(t[..., :3].max(2) - 0.085 * t[..., 3], 0, 1) ** 1.35; c = np.cumsum(L_.ravel()); i = np.searchsorted(c, r.random(n) * c[-1]); y, x = np.divmod(np.minimum(i, L_.size - 1), L_.shape[1]); s.fog.append((x * 2.0 + x0 + r.uniform(-1, 1, n), y * 2.0 + y0 + r.uniform(-1, 1, n), p, v, (np.array([0.42, 0.70, 0.95]) * (0.25 + 1.9 * L_[y, x] ** 0.7)[:, None] * g0), r.uniform(0.8, 1.7, n), r.uniform(0, 6.28, n)))
-        s.fir = []
-        for t, x0, y0, p in s.rid: a = t[..., 3]; E = np.clip(a - np.roll(a, 2, 0), 0, 1) + 0.25 * np.clip(a - np.roll(a, 2, 1), 0, 1) + 0.03 * a; E[420:] = 0; c = np.cumsum((E ** 1.2).ravel()); n = 9000 if p > 0.8 else 6500; i = np.searchsorted(c, r.random(n) * c[-1]); y, x = np.divmod(np.minimum(i, E.size - 1), E.shape[1]); wx = x + x0; s.fir.append((wx + r.uniform(-.5, .5, n), y + y0 + r.uniform(-.5, .5, n), p, (np.array([0.30, 0.62, 0.70]) * (r.pareto(2.4, n) * 0.55 * (0.22 if p > 0.8 else 0.16) * (0.30 + np.exp(-np.abs(wx - MOON[0]) / 520)))[:, None]), t))
-    def light(s, uw, u, ground, pic):                                 # one frame of the starlit world. fr holds light; it becomes brightness at the very end, as in every other picture of the film
-        if not hasattr(s, 'fog'): s.scatter()
-        Q = (W // 4, H // 4); fr = np.zeros((H, W, 3), 'float32'); kg = float(sm((uw - 0.45) / 1.5)); dark = np.ones((H, W, 1), 'float32'); proj = lambda x, y, p: (lambda v: (x * v[0] + v[1], y * v[0] + v[2]))(s.view(u, p)); tw = lambda ph, f=2.0: 0.72 + 0.28 * np.sin(f * uw + ph)
-        st = s.starp; X, Y = proj(st[:, 0], st[:, 1], 0.05); s.points(fr, X, Y, np.full(len(X), 0.95), st[:, 2:5] * (2.6 * kg * tw(np.arange(len(X)) * 2.4))[:, None])
-        z, tx, ty = s.view(u, 0.10); mx, my = MOON[0] * z + tx, MOON[1] * z + ty; near = np.exp(-np.hypot(np.arange(W)[None, :] - mx, np.arange(H)[:, None] - my) / 330).astype('float32'); fr += (near * 0.16 * kg)[..., None] * V3(0.25, 0.62, 0.95)
-        so = s.solid(uw)
-        if so > 0: t = s.lay(s.moont, u, 0.10, MOON[0] - s.moont.shape[1] / 2 * s.moonsc, MOON[1] - s.moont.shape[0] / 2 * s.moonsc, s.moonsc); fr *= 1 - 0.9 * so * t[..., 3:]; fr += t[..., :3] ** 3.0 * V3(0.55, 0.80, 1.0) * (0.36 * so)      # behind the points, the faint body of the moon, so it stands as a ball
-        s.fly(fr, uw, u) if hasattr(s, 'mt') else None
-        for n_, (x, y, p, v, c, sz, ph) in enumerate(s.fog):
-            if n_ == 1: cl = s.lay(s.cl[1][0], u, p, -900 + v * u, 120, 2.0)[..., 3:]; fr *= 1 - 0.80 * kg * cl
-            X, Y = proj(x + v * u, y, p); s.points(fr, X, Y, sz, c * (1.9 * kg * tw(ph, 1.3))[:, None])
-        for x, y, p, c, t in s.fir: a = s.lay(t, u, p, -900, 640)[..., 3:]; fr *= 1 - a * kg; dark *= 1 - 0.55 * a * kg; X, Y = proj(x, y, p); s.points(fr, X, Y, np.full(len(X), 0.85), c * (4.2 * kg))
-        s.air(fr, u, False); nm = s.name(u); s.cover = np.zeros((H, W), 'float32'); age = s.agef(u)
-        if nm is not None:
-            dp = s.A.dip(u)
-            if abs(dp) > 0.2: h, w = nm.shape[:2]; col = (dp * 2 * np.exp(-((np.arange(w) / 2 - s.A.perch[0]) / 150.0) ** 2)).astype('float32'); yy, xx = np.mgrid[0:h, 0:w].astype('float32'); nm = cv2.remap(nm, xx, yy - col[None, :], cv2.INTER_LINEAR)
-            x, y = s.w2x(0, 0); t = s.lay(nm, u, 1.0, x, y, NS / 2); s.cover = t[..., 3].copy(); fr *= 1 - 0.90 * t[..., 3:]; dark *= 1 - 0.35 * t[..., 3:]; fr += t[..., :3] * 1.45; s.sap(fr, u); s.leaves(fr, u, age)
-        s.grains(fr, u); s.wakes(fr, u); s.bcov = None; s.bird(fr, u); s.air(fr, u, True)
-        g = cv2.resize(blur(cv2.resize(fr, Q, interpolation=cv2.INTER_AREA), 7), (W, H)); g2 = cv2.resize(blur(cv2.resize(fr, (W // 8, H // 8), interpolation=cv2.INTER_AREA), 11), (W, H), interpolation=cv2.INTER_CUBIC); base = ground / 255 * dark * (1 - 0.22 * kg); gl = 0.55 * g + 0.30 * g2
-        if s.bcov: y0, y1, x0, x1, av = s.bcov; gl[y0:y1, x0:x1] *= (1 - 0.86 * av)[..., None]; base[y0:y1, x0:x1] *= (1 - 0.7 * av)[..., None]
-        lt = fr + gl; out = 1 - (1 - base) * np.exp(-1.15 * lt)
-        for a, hz, y, col, t0 in s.tx:
-            e = float(sm((u - t0) / 0.9))
-            if e > 0.004: h, w = a.shape; x0 = (W - w) // 2; r = out[y:y + h, x0:x0 + w]; r *= (1 - 0.6 * e * np.clip(hz * 2.2, 0, 1))[..., None]; r *= (1 - a * e)[..., None]; r += (a * e)[..., None] * col * 0.97
-        out = out * 255
-        if pic is not None and hasattr(s, 'tr'): out = np.clip(out + np.clip(pic - ground, 0, 255) * (sm((s.tr + 0.24 - uw) / 0.34))[..., None], 0, 255)
-        return Image.fromarray(np.clip(out, 0, 255).astype('uint8'))
+        for tx, size, y, sp, col, t0 in ((s.credit, 92, 922, 1.0, (1.0, .80, .52), 6.05), (s.note, 54, 988, 0.8, (.74, .74, .70), 6.35)):
+            f = s.fonts[0].font_variant(size=size); wd = lambda: sum(f.getlength(c) + sp * 2 for c in tx) - sp * 2
+            while tx and wd() > 3520 and size > 24: size -= 2; f = s.fonts[0].font_variant(size=size)
+            im = Image.new('L', (3840, 200), 0); d = ImageDraw.Draw(im); x = 1920 - wd() / 2
+            for c in tx: d.text((x, 130), c, font=f, fill=255, anchor='ls'); x += f.getlength(c) + sp * 2
+            s.tx.append((half(np.array(im, 'float32') / 255)[..., None] * .96, y - 65, V3(*col), t0))
     def grade(s, fr):                                                 # one film stock for the whole video: the mist is let down to the depth of the film's own ground, and the colours keep to its family: cool blue and teal, and amber for what matters
         l = cv2.transform(fr, V3(0.30, 0.55, 0.15).reshape(1, 3)); l = l if l.ndim == 3 else l[..., None]; low = np.clip(1 - l / 0.42, 0, 1); fr = fr * (1 - 0.30 * low); r, g, b = cv2.split(fr); pink = np.clip(np.minimum(r, b) - g, 0, 1); green = np.clip(g - np.maximum(r, b), 0, 1); red = np.clip(r - np.maximum(g, b * 1.0), 0, 1)
         g = g + 0.55 * pink - 0.10 * green + 0.10 * red; r = r - 0.05 * pink; b = b + 0.75 * green - 0.10 * pink + 0.04 * red; m = cv2.merge([r, g, b]); return l + (m - l) * 0.90
+    def flame(s, d): r = d - (LEN - LAMP); e = min(1, max(0, -r / 1.0)); q = d - 4.35; sw = .80 + .20 * (1 - math.exp(-2.4 * q) * math.cos(4.2 * q)) if q > 0 else .80; f = float(np.interp(max(0.0, d) * 9, np.arange(400), s.flk)); return sw + e * (.016 * f + .02 * math.sin(2.1 * d)), 1.6 * math.sin(1.7 * r) + .9 * math.sin(2.9 * r), 1.2 * math.sin(1.3 * r)      # an oil lamp: it catches, flares, draws down, then breathes
     # ---- one frame ----
     def frame(s, uw, ground=None, pic=None):
-        s.bxy = None; u = s.clock(uw); ground = np.broadcast_to(V3(14, 26, 32), (H, W, 3)) if ground is None else ground
+        ground = np.broadcast_to(V3(14, 26, 32), (H, W, 3)) if ground is None else ground; s.bxy = None
         if pic is not None and not hasattr(s, 'mt'): s.take(pic, ground)
-        if LIT: return s.light(uw, u, ground, pic)
-        fr = s.lay(s.skyt, u, 0.05, -900, -200, 2.0)
-        def over(t, k=1.0): m = t[..., 3:] * k; np.multiply(fr, 1 - m, out=fr); np.add(fr, t[..., :3] * k, out=fr)
-        mz, mtx, mty = s.view(u, 0.10); mxs, mys = MOON[0] * mz + mtx, MOON[1] * mz + mty; over(s.lay(s.moont * s.patch(uw) if uw < 2.4 else s.moont, u, 0.10, MOON[0] - s.moont.shape[1] / 2 * s.moonsc, MOON[1] - s.moont.shape[0] / 2 * s.moonsc, s.moonsc))
-        for t, x, y, p, v in s.cl[:2]: over(s.lay(t, u, p, x + v * u, y, 2.0))
-        Q = (W // 4, H // 4); ry = np.clip(cv2.resize(fr, Q, interpolation=cv2.INTER_AREA) - 0.42, 0, 2); yq, xq = np.ogrid[0:H // 4, 0:W // 4]; dsk = np.clip((np.hypot(xq - mxs / 4, yq - mys / 4) - MR * mz / 4) / 12, 0, 1).astype('float32'); dsk = cv2.resize(dsk, (W, H))[..., None]                            # shafts of moonlight: the bright sky drawn out away from the moon
-        for k in (1.05, 1.10, 1.21, 1.46): ry = 0.5 * (ry + cv2.warpAffine(ry, np.float32([[k, 0, mxs / 4 * (1 - k)], [0, k, mys / 4 * (1 - k)]]), Q))
-        fr += cv2.resize(blur(ry, 3), (W, H)) * V3(0.30, 0.44, 0.52) * dsk
-        for r in (s.rid[0], None, s.rid[1]):
-            if r is None: t, x, y, p, v = s.cl[2]; over(s.lay(t, u, p, x + v * u, y, 2.0))
-            else: over(s.lay(r[0], u, r[3], r[1], r[2]))
-        s.air(fr, u, False); nm = s.name(u); s.cover = np.zeros((H, W), 'float32'); age = s.agef(u)
-        if nm is not None:
-            dp = s.A.dip(u)
-            if abs(dp) > 0.2: h, w = nm.shape[:2]; col = (dp * 2 * np.exp(-((np.arange(w) / 2 - s.A.perch[0]) / 150.0) ** 2)).astype('float32'); yy, xx = np.mgrid[0:h, 0:w].astype('float32'); nm = cv2.remap(nm, xx, yy - col[None, :], cv2.INTER_LINEAR)
-            x, y = s.w2x(0, 0); t = s.lay(nm, u, 1.0, x, y, NS / 2); s.cover = t[..., 3].copy(); sh = cv2.warpAffine(blur(cv2.resize(t[..., 3], Q, interpolation=cv2.INTER_AREA), 5), np.float32([[1, 0, 1.5], [0, 1, 3]]), Q); fr *= (1 - 0.42 * cv2.resize(sh, (W, H)))[..., None]; hz = cv2.resize(t[..., :3], (W // 8, H // 8), interpolation=cv2.INTER_AREA); fr += cv2.resize(blur(hz, 9) * 0.20 + blur(hz, 26) * 0.30, (W, H), interpolation=cv2.INTER_CUBIC) * V3(1.0, 0.80, 0.62); over(t); s.sap(fr, u); s.leaves(fr, u, age)
-        s.grains(fr, u); s.wakes(fr, u); s.bird(fr, u); s.air(fr, u, True); over(s.lay(s.fore, u, 1.7, -1400 + 60 * u, 60, 3.4), float(1 - sm((u - 3.2) / 1.6)) * 1.25 + 0.12)
-        for a, hz, y, col, t0 in s.tx:
-            e = float(sm((u - t0) / 0.9))
-            if e > 0.004: h, w = a.shape; x0 = (W - w) // 2; r = fr[y:y + h, x0:x0 + w]; r *= (1 - 0.35 * e * np.clip(hz * 2.2, 0, 1))[..., None]; r *= (1 - a * e)[..., None]; r += (a * e)[..., None] * col * 0.96 + (hz * e * 0.10)[..., None] * col
-        b = np.clip(cv2.resize(fr, (W // 2, H // 2), interpolation=cv2.INTER_AREA) - 0.62, 0, 3); fr += cv2.resize(blur(b, 4), (W, H)) * 0.26 + cv2.resize(blur(cv2.resize(b, (W // 8, H // 8), interpolation=cv2.INTER_AREA), 6), (W, H), interpolation=cv2.INTER_CUBIC) * 0.42      # the lens: bloom, a curve, a vignette, grain
-        fr = s.grade(fr); fr *= s.vig; fr = np.clip(fr * (1.0 + 0.16 * fr) / (1.0 + 0.27 * fr * fr), 0, 1.0); i = int(round(u * 30)); out = cv2.pow(fr.astype('float32'), 0.90) * 255 + (np.roll(s.grain[i % 3], ((i * 37) % H, (i * 101) % W), (0, 1)) * 1.15)[..., None]
-        return s.finish(out, uw, u, ground, pic)
+        z = s.z; rem = LEN - uw; d = uw - LAMP; n = s.R0; q0, q1 = s.zoom(uw, 0), s.zoom(uw, 1.0); dr = lambda i: float(z['vel'][i]) * rem
+        # the night, as far down as the hill lets it be seen
+        fr = s.near(z['sky'], q0, rows=(0, n), how=cv2.INTER_CUBIC)
+        if uw < 2.4: k = s.lay(s.moont * s.patch(uw), uw, 0.10, MOON[0] - s.moont.shape[1] / 2 * s.moonsc, MOON[1] - s.moont.shape[0] / 2 * s.moonsc, s.moonsc)[:n]
+        else: k = s.near(s.moon, q0, rows=(0, n), how=cv2.INTER_CUBIC)
+        put(fr, k); put(fr, s.near(z['c0'], q0, dr(0), rows=(0, n))); put(fr, s.near(z['c1'], q0, dr(1), rows=(0, n)))
+        ry = np.zeros((270, 480, 3), 'float32'); ry[:n // 4] = np.clip(cv2.resize(fr[:n // 4 * 4], (480, n // 4), interpolation=cv2.INTER_AREA) - 0.42, 0, 2)
+        for k in (1.05, 1.10, 1.21, 1.46): ry = 0.5 * (ry + cv2.warpAffine(ry, np.float32([[k, 0, 162.4 * (1 - k)], [0, k, 64.95 * (1 - k)]]), (480, 270)))
+        fr += cv2.resize(blur(ry, 3), (W, H))[:n] * V3(0.30, 0.44, 0.52) * s.dsk
+        # the hill and the tree: the crown sways
+        pa = z['paper']; C = s.still
+        if rem > 0.01: br = s.crown * (5.5 * math.sin(1.15 * -rem) + 2.6 * math.sin(2.05 * -rem)); p_ = cv2.remap(pa[s.cr], (s.cxy[0] - br).astype('float32'), s.cxy[1], cv2.INTER_LINEAR); pa = pa.copy(); pa[s.cr] = p_; C = C.copy(); C[s.cr] = s.sheetc + np.clip(p_ - off(p_, 1.5, 2.5), 0, 1)[..., None] * (0.50 / (1 + (s.mdc / 900) ** 2))[..., None] * V3(.62, .84, 1.)
+        elif C is s.still: C = C.copy()
+        # the lamp, and its light on the road through the roots
+        D = s.wd; L0, sx, sy = s.flame(d); q = d - D['arr']; on = sm((q + .10) / .42); L = on * (L0 + .55 * np.exp(-((q - .16) / .20) ** 2)); em = float(soft((uw - 1.35) / 1.05)); L = np.maximum(L, .62 * em * np.exp(-(D['dm'] / (14 + 26 * em)) ** 2)) if d < 2 else L      # em: the ember that the gathered points make
+        w = D['word']; inner = off(w, 4.5 + sx * .5, 6 + sy * .5) * w; edge = np.clip(w - inner, 0, 1)[..., None]; cast = np.clip(blur(off(w, 10 + sx, 13 + sy), 6), 0, 1); gl = (D['glow'] * (.42 + .58 * cast)[..., None] * (1 - edge) + D['G0'] * edge) * L[..., None]; hot = np.exp(-((q - .10) / .16) ** 2) * on; gl += (hot * .30)[..., None] * (1 - edge) * V3(1.0, .80, .48)
+        if d > -0.5 or em > 0: lk = np.zeros((270, 480), 'float32'); f_ = np.zeros((H, W), 'float32'); f_[s.wr] = w * L; lk = cv2.resize(blur(cv2.resize(f_, (480, 270), interpolation=cv2.INTER_AREA), 16), (W, H))[s.lr]; C[s.lr] += (lk * .07 * (1 + .9 * z['fib'][s.lr]))[..., None] * V3(1.0, .42, .14)
+        gl += (1 - np.clip(L, 0, 1))[..., None] * C[s.wr] * (.90 - .22 * edge); f = np.empty((H, W, 4), 'float32'); f[..., :3] = C * pa[..., None]; f[..., 3] = pa; k = w[..., None]; f[s.wr][..., :3] *= 1 - k; f[s.wr][..., :3] += gl * k
+        hs = cv2.resize(blur(cv2.resize(pa, (480, 270), interpolation=cv2.INTER_AREA), 5), (W, H))[:n]; fr *= (1 - .25 * hs * (1 - pa[:n]))[..., None]
+        f = s.near(f, q1, how=cv2.INTER_CUBIC) if q1 > 1.00001 else f; out = f[..., :3].copy(); out[:n] += fr * (1 - f[:n, :, 3:])
+        # the firs stand in front of its foot, in their mist
+        a = s.lo.start; g = s.near(z['r0'], q0, y0=650, rows=(a, H))
+        for r in (s.near(z['c2'], q0, dr(2), rows=(a, H)), s.near(z['r1'], q0, y0=650, rows=(a, H))): g *= 1 - r[..., 3:]; g += r
+        lw = np.zeros((H, W), 'float32'); lw[s.wr] = np.clip(L, 0, 1); g *= s.mist * (1 - s.wsoft * lw[s.lo][..., None]); put(out[s.lo], g)
+        s.bird(out, uw)
+        for a, y, col, t0 in s.tx:
+            e = float(soft((uw - t0) / 0.9))
+            if e > 0.002: r = out[y:y + a.shape[0]]; r *= 1 - a * e; r += a * e * col
+        b = np.clip(cv2.resize(out, (W // 2, H // 2), interpolation=cv2.INTER_AREA) - 0.62, 0, 3); out += cv2.resize(blur(b, 4), (W, H)) * 0.26 + cv2.resize(blur(cv2.resize(b, (W // 8, H // 8), interpolation=cv2.INTER_AREA), 6), (W, H), interpolation=cv2.INTER_CUBIC) * 0.42      # the lens: bloom, a curve, a vignette, grain
+        out = s.grade(out); out *= s.vig; out = np.clip(out * (1.0 + 0.16 * out) / (1.0 + 0.27 * out * out), 0, 1.0); i = int(round(uw * 30)); out = cv2.pow(out.astype('float32'), 0.90) * 255 + (np.roll(s.grain[i % 3], ((i * 37) % H, (i * 101) % W), (0, 1)) * 1.0)[..., None]
+        return s.finish(out, uw, uw, ground, pic)
+if __name__ == '__main__':
+    if '--cache' in sys.argv: save_cache(); print('kept', CACHE)
+    else: print(__doc__ or 'finale.py is used by render2.py; --cache makes its cache')

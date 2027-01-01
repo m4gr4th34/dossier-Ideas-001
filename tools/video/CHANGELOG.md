@@ -511,3 +511,28 @@ a thread stretched level that the pile pushes up; a hundred papers on a desk and
 thin book. Between takes: three amber sheets added to the winter piles (317 of 11,514), "A DRAWING, NOT A COUNT" on the
 drawer, a picture for "a link is not a cause" (two leaves falling in step, nothing joining them). Not judged: a television,
 the sound by ear. Not to be reused in other videos.
+
+137. 31 Dec 2026, a new ending, "Lamplight" (`finale.py` replaced; same interface and length, `render2.py` unchanged). The
+director chose it from four from-scratch pitches by the Opus helper, first as stills, then in motion, then against a version
+with the raven flying in ("Flying adds nothing"). The film's last picture still breaks into points of light; the pale ones
+gather into a moon, a hill and a tree with a perched raven, the gold ones stream to the foot of the trunk and catch as a
+lamp, and its light runs down the roots, which are the word Skytree, drawn stroke by stroke in code with no font beneath.
+Credits follow and hold for about 2.6 seconds. It draws a little faster than the old ending and adds about a third of the
+memory. A cache file (`finale_lamplight_cache.npz`, about 154 MB) is built beside `finale.py` on first use and is not kept
+in this repository. Install only between builds: `render2.py` loads `finale.py` when it reaches the ending. The earlier
+ending ("Moonlit", in its "Gathered" form) is in this file's history.
+
+138. 31 Dec 2026, side quest: "Six numbers nobody publishes" (episode `episodes/side-quest-8nm-six-numbers.json`, timing
+`episodes/side-quest-8nm-six-numbers.times.py`, silver), a reading of chapter 4 of the EUV dossier: what a machine that
+prints 8 nm lines would have to be, and the six places where the chapter stops for a number that is not published. Made
+the new way (script judged in text, first pictures on the free voice, one paid take for the final build, `BODY_CRF=18`) and
+the first film to carry the Lamplight ending. The Opus helper drew it as a lit scene with its own renderer (`draft8n.c`,
+grown from the method of `paper91.c`: reflections on metal, a wafer's sheen, ink that arrives along its strokes, beams of
+light, several shots per scene). One sign runs through it: a brass ring round a blank white face is a number nobody
+publishes. Eight pictures, two takes: a wafer, a line a few dozen atoms wide and a drafting sheet that inks itself;
+fifteen blocks and four versions with three stamps; the coating as the model has it and as it was printed; a travel along
+an optical bench past five blanks; a hall of eight mirrors and two columns of light; nine wheels and six rings; wires that
+pass a test, 9 beside 8, two belts; the drawing as a map with the lamp going down on six white faces. Between takes: no
+shot still for more than about three seconds, the rings brought into frame, "ABOUT" on the two wattages, "NOT TO SCALE" on
+the exaggerated mirror, the belts at 1.3 to 1. Not judged: play at full speed, the sound by ear, a television. Not to be
+reused in other videos.
