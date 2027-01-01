@@ -2,9 +2,9 @@
 
 **RULE ONE. Every scene of every video gets a NEW picture, made for what that scene says.** No existing kind is reused without excellent cause. This guide holds no ready-made pictures, no house recipe and no example to copy, on purpose: it teaches the tools. If your idea would suit another video just as well, it is the wrong idea.
 
-**The bar.** On a television it should feel beautifully made, and each picture should make the idea "more delicious" to take in (the author's word). Show the thing itself, doing what the sentence says, at the moment it is said.
+**The bar.** On a television it should feel beautifully made, and each picture should make the idea "more delicious" to take in (Irfan's word). Show the thing itself, doing what the sentence says, at the moment it is said.
 
-**The look may grow.** The body of the videos is drawn in glowing points and thin lines of light on a deep blue-green ground, and the ending ("Moonlit", in its "Gathered" form) grows out of those points into a painted, moonlit world. After seeing that, the author said the visual style of the rest of the video "can improve and vary over time". So the look is a living thing, not a cage: you may bring in richer light, depth, texture and substance where it serves the idea, video by video, as long as the film still feels like one film from its first frame to the ending, and reads on a phone.
+**The look may grow.** The body of the videos is drawn in glowing points and thin lines of light on a deep blue-green ground, and the ending ("Moonlit", in its "Gathered" form) grows out of those points into a painted, moonlit world. After seeing that, Irfan said the visual style of the rest of the video "can improve and vary over time". So the look is a living thing, not a cage: you may bring in richer light, depth, texture and substance where it serves the idea, video by video, as long as the film still feels like one film from its first frame to the ending, and reads on a phone.
 
 ## 1. Before any code
 1. Read the narration, then the source's numbers. For each sentence write one line: what is seen, and what changes on which word.
@@ -120,3 +120,12 @@ python3 ../eps/times_EP.py; cp ../eps/EP.json script.json
 
 ## 10. Rough times (2-core machine, video of about 3.5 minutes)
 Build about 9 minutes; ten stills under 20 seconds; label check 20 seconds; older-picture check under a minute. The first video made this way took about 35 minutes to a finished take 1 (two builds) and about 45 more for take 2 (three builds). Builds are most of it: settle all you can with stills first.
+
+## 11. The television test (added 31 Dec 2026, his words)
+Irfan on 31 Dec: the pictures "look fantastic on a phone" but "very mechanical and 'ok' on a tv or large screen". This is now the first thing to fix in every video. Judge each scene at 100 percent on a 1920 x 1080 frame, as seen from three metres, before judging it small. Causes to look for in your own work, and the cure for each:
+- **Mechanical movement.** Things that start and stop on a straight ramp, all arrive together, or move at one speed. Cure: ease in and out, let parts arrive a beat apart, let a move overshoot a little and settle, and keep something alive when nothing is happening (a slow drift, a breath), never a loop the eye can count.
+- **Diagram, not picture.** Thin lines and dots floating on flat dark with nothing between them. Cure: give the scene a ground, a light and a near and a far; let one large form carry the scene and let detail sit on it; use size and overlap for depth.
+- **Hairlines and sparkle.** Fine points and one-pixel lines shimmer and smear once YouTube compresses them. Cure: fewer, bolder strokes; grains of 2 px and up for anything that matters; no fine sparkle as decoration.
+- **Empty glow.** Glow standing in for detail reads as cheap at this size. Cure: surface you can see (grain, weave, layers, ink that pools) where a form is large.
+- **Same picture nine times.** Same distance, same angle, same rhythm. Cure: at least one wide scene, one close scene and one scene with a real camera move in every video.
+In your take 1 critique, give each scene one line headed TV: what would look mechanical or thin from the sofa, and what take 2 does about it. The encode is being raised as well (the body can now be built at a higher data rate), so do not soften a picture to hide compression.

@@ -494,3 +494,20 @@ heading mark, moved the "5" on screen to the moment it is spoken (one part split
 reviewers' label on screen for as long as their slabs overhang, and replaced two flower-like figures with two prints from
 one plate. Known soft spots: the cipher diagram in the fifth scene is whole for about a second, and the seventh scene
 changes picture five times. Not to be reused in other videos.
+
+136. 31 Dec 2026, idea 91: "Where did all the papers come from?" (episode `episodes/idea-91-flood-and-footnote.json`, timing
+`episodes/idea-91-flood-and-footnote.times.py`, rose). Three changes to how a video is made. First, the voice: the script was
+judged in text, the first pictures were built on the free draft voice (`free_voice.py`), and one paid take was made only for
+the final build; the timing script finds every cue from the word times, so it re-ran on the new take without change. Second,
+the look: the pictures guide has a new section 11, "The television test" (mechanical movement, diagrams in place of pictures,
+hairlines, empty glow, the same picture nine times), and for this film the Opus helper drew the body as a lit scene of paper,
+wood, linen and brass with window light and a moving camera (`paper91.c`, switched on through a `cfgs` property and
+`_lay91` in `viz3.py` only when scene 1 uses one of its kinds; older films draw as before, checked pixel for pixel on two of
+them). Third, the data rate: `render2.py` now reads `BODY_CRF` and `BODY_PRESET` from the environment (defaults unchanged);
+this film was built with `BODY_CRF=18`, about 4.9 Mbit/s against about 0.9 before. Eight pictures, two takes: two piles of
+sheets, 115 and 255, one sheet for a hundred papers; the foot of a page; a cabinet of 48 drawers; the 48 fields as two sorted
+rows joined by threads, with a labelled view of what a perfect match would be; a block of 140 sheets of which 116 turn amber;
+a thread stretched level that the pile pushes up; a hundred papers on a desk and a hundred on a bench; a lamp, a pile and a
+thin book. Between takes: three amber sheets added to the winter piles (317 of 11,514), "A DRAWING, NOT A COUNT" on the
+drawer, a picture for "a link is not a cause" (two leaves falling in step, nothing joining them). Not judged: a television,
+the sound by ear. Not to be reused in other videos.

@@ -6308,6 +6308,441 @@ void vrt(float* out, int w, int h, float x0, float y0, float st, int spp, const 
             k.lab(1452, Y0 + 44, 'MY LABELS: COVERED', k.LWH, k.w('labels', 0.5, -1.05), 34); k.lab(1452, 74, 'A SECOND READER, THE SAME 40 PAGES', k.LTL, e * k.w('second', 0.5, 0.0), 28)
         return k.done(1010, 60, 1910, 850, k.VI * 0.6 + 0.2, 0.35)
     # <<< new_kinds_idea76r.py
+    # >>> new_kinds_idea91.py
+    # ---- Idea 91, "Where did all the papers come from?" (31 Dec 2026). Eight pictures of real things: paper, wood, thread and brass in window light.
+    # They are solid (near hides far), so they are drawn by paper91.c and laid on the film's ground as a picture, not as grains. Only an episode whose first scene is one of
+    # these kinds gets the other way of laying down a frame (the 'cfgs' property below switches it on for that one Viz object); every older film is drawn as before.
+    # One colour carries one meaning all through: AMBER = the line saying an AI tool helped. One sheet of a pile = 100 papers wherever a pile stands for a count.
+    P91 = ('p91fall', 'p91foot', 'p91drawers', 'p91threads', 'p91block', 'p91string', 'p91uses', 'p91evening')
+    def _set91(s, v):
+        import types
+        s.__dict__['_cfgs'] = v
+        if v and v[0].get('kind') in s.P91: s.layer = types.MethodType(type(s)._lay91, s)
+    cfgs = property(lambda s: s.__dict__['_cfgs'], _set91)
+    def _lay91(s, fr, i, tau, t):
+        """One frame: the scene's picture over the ground; for the first half second the last scene's picture is still leaving."""
+        base = np.ascontiguousarray(np.asarray(fr, 'uint8')).copy(); cfg = s.cfgs[i]; th = i == 0 and cfg['R'] == 330; labs = []; s._th91 = th
+        if i > 0 and tau < 0.7:
+            e = 1 - float(ease(tau / 0.7)); s._go91 = True; s.state(i - 1, s.durs[i - 1] + tau, t); s._go91 = False; base = s._k91.finish(base, e)
+        s._go91 = True; s.state(i, tau, t); s._go91 = False; base = s._k91.finish(base, float(ease(tau / (0.7 if i else 0.9))) if not th else 1.0); fr = Image.fromarray(base, 'RGB')
+        if th: return fr
+        dr = ImageDraw.Draw(fr, 'RGBA'); fa = min(1.0, max(0.0, (tau - 0.5) / 0.5)) * min(1.0, max(0.0, (s.durs[i] - tau) / 0.35))
+        for x, y, tx, col, al in s.labxy:
+            a = fa * al
+            if a < 0.02: continue
+            f = s.mono(s.lmap.get(tx, s.lsz)); c = tuple(int(255 * min(1, float(v))) for v in col)
+            w_ = int(dr.textlength(tx, font=f)) + 60; h_ = int(f.size * 1.3) + 50; im = Image.new('L', (w_, h_), 0); ImageDraw.Draw(im).text((w_ / 2, 25), tx, font=f, fill=255, anchor='ma', stroke_width=4 if f.size < 36 else 12, stroke_fill=255); sh = Image.fromarray((cv2.GaussianBlur(np.asarray(im, 'float32'), (0, 0), 7) * 0.80 * a).clip(0, 255).astype('uint8')); fr.paste((10, 13, 15), (int(x - w_ / 2), int(y - 25)), sh)      # a soft dark breath under the letters, not an outline
+            dr.text((x, y), tx, font=f, fill=c + (int(255 * a),), anchor='ma')
+        return fr
+
+    class _P91:
+        LIB = None; X = {}; TI = {}; MI = {}; MATS = []; HDR = None
+        AMB = np.array([1.0, 0.30, 0.025], 'float32'); ROS = np.array([0.94, 0.55, 0.67]); LAM = np.array([1.0, 0.80, 0.44]); LWH = np.array([0.97, 0.95, 0.90]); LGR = np.array([0.78, 0.82, 0.82]); LCO = np.array([1.0, 0.66, 0.54])
+        def __init__(k, s, cfg, u, tau, t):
+            k.s, k.cfg, k.tau, k.t, k.cue = s, cfg, tau, t, cfg['T']; k.D = s.durs[s.cfgs.index(cfg)] if cfg in s.cfgs else tau / max(u, 1e-6); k.go = getattr(s, '_go91', False); k.th = getattr(s, '_th91', False); s._k91 = k; s.lab = []; s.lsz = 27; s.lmap = {}; k.Vs, k.Ts, k.n = [], [], 0
+            k.K = [260.0, 1 / 6.0, 20.0, 0.16, 1.0, 1.06]; k.look = {}; k.mask = None
+            if k.go and k.LIB is None: k.setup()
+        # -- time
+        def w(k, key, dur=0.8, lag=0.0): return float(ease((k.tau - (k.cue[key] if isinstance(key, str) else key) - lag) / dur))      # starts on the word
+        def to(k, key, dur=0.8, lag=0.0): return k.w(key, dur, lag - dur)                                                         # is there on the word
+        @staticmethod
+        def sp(x): x = np.clip(x, 0, 1); return 1 + 2.4 * (x - 1) ** 3 + 1.4 * (x - 1) ** 2                                      # arrives, goes a little past, settles
+        def flow(k, K):                                          # a path through keys (time, values...) that never stops dead and never overshoots
+            K = np.asarray(K, 'float64'); K = K[np.r_[True, np.diff(K[:, 0]) > 0.01]]; T_, V = K[:, 0], K[:, 1:]; q = float(np.clip(k.tau, T_[0], T_[-1] - 1e-4)); h = np.diff(T_)[:, None]; d = np.diff(V, axis=0) / h; m = np.zeros_like(V); w1, w2 = 2 * h[1:] + h[:-1], h[1:] + 2 * h[:-1]; ok = d[1:] * d[:-1] > 0
+            m[1:-1] = np.where(ok, (w1 + w2) / (w1 / np.where(ok, d[:-1], 1) + w2 / np.where(ok, d[1:], 1)), 0); i = min(int(np.searchsorted(T_, q, side='right') - 1), len(T_) - 2); H_ = float(h[i, 0]); f = (q - T_[i]) / H_
+            return V[i] * (2 * f ** 3 - 3 * f ** 2 + 1) + m[i] * H_ * (f ** 3 - 2 * f ** 2 + f) + V[i + 1] * (3 * f ** 2 - 2 * f ** 3) + m[i + 1] * H_ * (f ** 3 - f ** 2)
+        # -- surfaces
+        @classmethod
+        def noise(k, h, w, cy, cx, seed, oct=4):                 # soft noise that tiles
+            rs = np.random.RandomState(seed); o = np.zeros((h, w), 'float32'); a = 1.0
+            for q in range(oct):
+                g = rs.uniform(-1, 1, (max(2, cy), max(2, cx))).astype('float32'); g = np.pad(g, 2, mode='wrap'); big = cv2.resize(g, (int(w * g.shape[1] / max(2, cx)), int(h * g.shape[0] / max(2, cy))), interpolation=cv2.INTER_CUBIC); oy, ox = int(2 * h / max(2, cy)), int(2 * w / max(2, cx)); o += a * big[oy:oy + h, ox:ox + w]; a *= 0.5; cy *= 2; cx *= 2
+            return o
+        @classmethod
+        def tex(k, name, rgb, a=None):
+            """rgb in linear light 0..1; kept as square roots, with its smaller copies."""
+            i = len(k.TI); k.TI[name] = i; im = np.dstack([np.sqrt(np.clip(rgb, 0, 1)), np.zeros(rgb.shape[:2], 'float32') if a is None else np.clip(a, 0, 1)]).astype('float32'); L = [im]
+            while min(L[-1].shape[:2]) > 4 and len(L) < 12: q = L[-1].copy(); q[..., :3] **= 2; q = cv2.resize(q, (q.shape[1] // 2, q.shape[0] // 2), interpolation=cv2.INTER_AREA); q[..., :3] **= 0.5; L.append(q)
+            L = [np.ascontiguousarray((q * 255 + 0.5).astype('uint8')) for q in L]; k.X[name] = L
+            for j, q in enumerate(L): k.LIB.settex(i, j, q.ctypes.data_as(UP), q.shape[1], q.shape[0], len(L))
+        @classmethod
+        def mat(k, name, tex=None, col=(1, 1, 1), spec=0.0, rough=0.5, metal=0, thru=0.0, emit=0.0, ghost=0): k.MI[name] = len(k.MATS); k.MATS.append([-1 if tex is None else k.TI[tex], *col, spec, rough, metal, thru, emit, ghost, 0, 0])
+        @classmethod
+        def setup(k):
+            src = os.path.join(HERE, 'paper91.c'); so = src[:-1] + 'so'
+            if not os.path.exists(so) or os.path.getmtime(so) < os.path.getmtime(src): subprocess.check_call(['gcc', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-shared', '-fPIC', src, '-o', so, '-lm'])
+            k.LIB = ctypes.CDLL(so); k.HDR = np.zeros((1080, 1920, 4), 'float32'); k.TMP = np.zeros((2, 540, 960, 4), 'float32'); k.SM = np.zeros((2048, 2048), 'float32'); k.HM = np.zeros((768, 768), 'float32')
+            F_ = lambda n, z: ImageFont.truetype('/tmp/fonts/' + n, int(z)); from PIL import ImageFont
+            fib = k.noise(1024, 1024, 60, 60, 3, 4) * 0.5 + 0.5 * k.noise(1024, 1024, 12, 200, 4, 3) * 0.5; blot = k.noise(1024, 1024, 3, 3, 5, 3)
+            cream = np.array([0.80, 0.735, 0.615], 'float32')
+            def paper(w, h, draw=None, band=None, seed=0, tone=1.0, opent=False):
+                """A sheet: fibre, a little blotching, darker towards its edges; ink sinks in unevenly."""
+                f = cv2.resize(np.roll(fib, seed * 131, (0, 1)), (w, h)); b = cv2.resize(np.roll(blot, seed * 77, (0, 1)), (w, h)); yy, xx = np.mgrid[0:h, 0:w].astype('float32'); e = np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy + (1e6 if opent else 0), h - 1 - yy)) / w; L_ = (1 + 0.045 * f + 0.05 * b) * (1 - 0.14 * np.exp(-e / 0.018)) * tone; c = cream * L_[..., None]; c[..., 2] *= 1 - 0.05 * np.clip(b, 0, 1)
+                if draw: im = Image.new('L', (w * 2, h * 2), 0); draw(ImageDraw.Draw(im), 2.0); ink = np.asarray(im.resize((w, h), Image.LANCZOS), 'float32') / 255; ink = np.clip(ink * (0.90 + 0.16 * f), 0, 1)[..., None]; c = c * (1 - ink) + np.array([0.030, 0.027, 0.036], 'float32') * ink
+                a = None
+                if band: im = Image.new('L', (w, h), 0); band(ImageDraw.Draw(im)); a = cv2.GaussianBlur(np.asarray(im, 'float32') / 255, (0, 0), w / 700) * (0.90 + 0.12 * f)
+                return c, a
+            SY = ['vro', 'zek', 'quilv', 'nuv', 'thrax', 'plov', 'gryn', 'wexu', 'othl', 'bralk', 'skev', 'ulmi', 'yrd', 'fepo', 'dosk', 'krinu', 'vassu', 'jorv', 'morkl', 'triv', 'eblu', 'ozni', 'hulv', 'cindr']
+            def word(rs): return ''.join(SY[rs.randint(len(SY))] for _ in range(rs.randint(2, 4)))
+            def para(d, z, rs, x, y, w, rows, lh, sz, fill=215, last=0.6, math_=0.0):      # set text: justified, in a real book face, of made-up syllables: texture, not words to read
+                f = F_('Spectral-Regular.ttf', sz * z); r_ = 0
+                while r_ < rows:
+                    ww = w * (last if r_ == rows - 1 else 1); L_ = []; tot = 0
+                    while True:
+                        q = word(rs); lq = d.textlength(q, font=f)
+                        if tot + lq + len(L_) * sz * 0.26 * z > ww * z: break
+                        L_.append((q, lq)); tot += lq
+                    gap = (ww * z - tot) / max(1, len(L_) - 1) if r_ < rows - 1 else sz * 0.3 * z; xx = x * z
+                    for q, lq in L_: d.text((xx, (y + r_ * lh) * z), q, font=f, fill=fill); xx += lq + gap
+                    r_ += 1
+            G_ = F_('Spectral-Regular.ttf', 10)
+            def eqn(d, z, rs, cx, y, sz): tx = ['∫ f(x) dx = F(b) − F(a)', 'a² + b² = c²', 'Σ 1/n² = π²/6', 'x = (a + b) / 2', '|G| = |H| [G : H]'][rs.randint(5)]; d.text((cx * z, y * z), tx, font=F_('Spectral-Regular.ttf', sz * z), fill=225, anchor='ma')
+            def page(v, foot):
+                def d_(d, z):
+                    rs = np.random.RandomState(40 + v); W_ = 768
+                    if v != 3: d.text((384 * z, 70 * z), ' '.join(word(rs).capitalize() for _ in range(3)), font=F_('Spectral-SemiBold.ttf', 34 * z), fill=235, anchor='ma'); d.text((384 * z, 124 * z), word(rs).capitalize() + ' ' + word(rs).capitalize(), font=F_('Spectral-Regular.ttf', 20 * z), fill=210, anchor='ma'); para(d, z, rs, 150, 172, 468, 5, 21, 15.5); y = 300
+                    else: y = 74
+                    while y < 790:
+                        q = rs.randint(3, 6); para(d, z, rs, 92, y, 584, q, 25, 18.5); y += q * 25 + 8
+                        if y < 740 and rs.uniform() < 0.6: eqn(d, z, rs, 384, y + 6, 25); y += 52
+                    if foot: d.line([(92 * z, 872 * z), (290 * z, 872 * z)], fill=200, width=int(2 * z)); d.text((92 * z, 880 * z), '1', font=F_('Spectral-SemiBold.ttf', 15 * z), fill=235); para(d, z, rs, 108, 880, 556, 2, 31, 25, 240, 0.7)
+                return paper(768, 1000, d_, (lambda d: d.rounded_rectangle([76, 872, 692, 952], radius=8, fill=235)) if foot else None, v + (7 if foot else 0))
+            for v in range(4): k.tex('p%d' % v, *page(v, False)); k.tex('f%d' % v, *page(v, True))
+            k.tex('plain', *paper(768, 1000, None, None, 9))
+            # the foot of one page, close: 2048 x 1365 of it, with its note set in small capitals
+            def footpage(d, z):
+                rs = np.random.RandomState(5); para(d, z, rs, 190, 20, 1668, 8, 84, 62, 225, 1.0); para(d, z, rs, 190, 20 + 8 * 84, 1668, 1, 84, 62, 225, 0.45); d.line([(190 * z, 905 * z), (760 * z, 905 * z)], fill=225, width=int(4 * z)); d.text((192 * z, 935 * z), '1', font=F_('Spectral-SemiBold.ttf', 50 * z), fill=240); d.text((232 * z, 940 * z), 'AN AI TOOL HELPED WITH THIS.', font=F_('Spectral-Regular.ttf', 86 * z), fill=245)
+            k.tex('foot', *paper(2048, 1365, footpage, lambda d: d.rounded_rectangle([160, 934, 1640, 1066], radius=18, fill=240), 3, 1.0, True))
+            for nm, tx, sz in (('writing', 'THE WRITING', 104), ('code', 'THE CODE', 104), ('research', 'THE RESEARCH', 104)):
+                k.tex('c_' + nm, *paper(1024, 256, lambda d, z: d.text((512 * z, 62 * z), tx, font=F_('Spectral-SemiBold.ttf', sz * z), fill=245, anchor='ma'), None, 20 + len(nm), 0.96)); 
+            def slip(d, z): d.line([(20 * z, 20 * z), (256 * z, 190 * z), (492 * z, 20 * z)], fill=90, width=int(3 * z))
+            k.tex('slip', *paper(512, 340, slip, None, 27, 0.97)); k.tex('blank', *paper(768, 1000, lambda d, z: (para(d, z, np.random.RandomState(6), 92, 74, 584, 29, 25, 18.5), d.line([(92 * z, 872 * z), (290 * z, 872 * z)], fill=120, width=int(2 * z)), [d.line([(x * z, y * z), ((x + 22) * z, y * z)], fill=110, width=int(3 * z)) for y in (890, 946) for x in range(84, 670, 40)]), None, 15))
+            def wood(w, h, seed, a, b, knots=3, fine=1.0):
+                n1 = k.noise(h, w, 3, 2, seed, 3); rs = np.random.RandomState(seed); yy, xx = np.mgrid[0:h, 0:w].astype('float32'); v = yy / h * 13 + 1.1 * n1
+                for _ in range(knots): cx, cy, r = rs.uniform(0, w), rs.uniform(0, h), rs.uniform(20, 46) * h / 1024; dx = (xx - cx + w / 2) % w - w / 2; dy = (yy - cy + h / 2) % h - h / 2; v += 1.5 * np.exp(-(dx / (4.2 * r)) ** 2 - (dy / r) ** 2) * np.sign(dy + 1e-3) * np.exp(-np.abs(dy) / r)
+                ring = 0.5 + 0.5 * np.sin(6.283 * v * 1.0 + 1.2 * k.noise(h, w, 20, 3, seed + 1, 2)); ring = ring ** 1.6; pore = np.clip(k.noise(h, w, 340, 9, seed + 2, 1) * 1.4 - 0.55, 0, 1); str_ = k.noise(h, w, 150, 4, seed + 3, 3); L_ = np.clip(0.52 + 0.30 * (ring - 0.5) + 0.20 * str_ * fine + 0.16 * n1, 0, 1)[..., None]; return (np.array(a, 'float32') * (1 - L_) + np.array(b, 'float32') * L_) * (1 - 0.45 * pore[..., None])
+            k.tex('oak', wood(2048, 1024, 11, (0.060, 0.028, 0.013), (0.235, 0.125, 0.060))); k.tex('walnut', wood(1024, 512, 21, (0.060, 0.026, 0.014), (0.200, 0.098, 0.050), 1)); k.tex('cedar', wood(1024, 128, 31, (0.50, 0.27, 0.07), (0.72, 0.43, 0.13), 0))
+            pl = k.noise(1024, 1024, 5, 5, 41, 6); k.tex('wall', np.array([0.20, 0.20, 0.185], 'float32') * (1 + 0.10 * pl[..., None]))
+            yy, xx = np.mgrid[0:512, 0:512].astype('float32'); wv = 0.5 + 0.25 * np.sin(xx * 2 * np.pi / 8) * np.sign(np.sin(yy * np.pi / 4)) + 0.25 * np.sin(yy * 2 * np.pi / 8); k.tex('linen', np.array([0.30, 0.33, 0.33], 'float32') * ((0.72 + 0.42 * wv) * (1 + 0.14 * k.noise(512, 512, 40, 6, 51, 3) + 0.12 * k.noise(512, 512, 6, 40, 52, 3)))[..., None])
+            k.tex('cork', np.array([0.33, 0.19, 0.095], 'float32') * np.clip(1 + 0.55 * k.noise(1024, 1024, 70, 70, 61, 3) - 0.5 * np.clip(k.noise(1024, 1024, 44, 44, 62, 2) - 0.5, 0, 1), 0.2, 2)[..., None])
+            lf = np.array([0.50, 0.20, 0.045], 'float32') * (1 + 0.35 * k.noise(256, 256, 6, 6, 71, 3))[..., None]; lx = np.abs(xx[:256, :256] - 128); vn = np.exp(-(lx / 2.2) ** 2) + 0.6 * np.exp(-((((yy[:256, :256] + 0.8 * lx) % 34) - 17) / 1.5) ** 2); k.tex('leaf', lf * (1 - 0.45 * np.clip(vn, 0, 1))[..., None] + np.array([0.22, 0.11, 0.03]) * np.clip(vn, 0, 1)[..., None] * 0.6)
+            for v in range(4): [k.mat(q + str(v), q + str(v), thru=0.34) for q in ('p', 'f')]
+            k.mat('plain', 'plain', thru=0.34); k.mat('edge', None, (0.74, 0.675, 0.555), thru=0.05); k.mat('foot', 'foot', thru=0.2); k.mat('oak', 'oak', (1.5, 1.4, 1.3), 0.035, 0.42); k.mat('walnut', 'walnut', (1.25, 1.15, 1.1), 0.035, 0.38); k.mat('cedar', 'cedar', (1, 1, 1), 0.04, 0.35); k.mat('wall', 'wall'); k.mat('linen', 'linen'); k.mat('cork', 'cork'); k.mat('leaf', 'leaf', thru=0.5, spec=0.02, rough=0.5)
+            [k.mat(q, q, thru=0.1) for q in ('c_writing', 'c_code', 'c_research', 'slip')]; k.mat('blank', 'blank', thru=0.34); k.mat('wax', None, (0.42, 0.045, 0.085), 0.06, 0.28); k.mat('flag', 'plain', (1.2, 1.25, 1.35), thru=0.3)
+            k.mat('brass', None, (0.90, 0.62, 0.25), 0.9, 0.30, 1); k.mat('steel', None, (0.62, 0.64, 0.66), 0.9, 0.28, 1); k.mat('dark', None, (0.016, 0.018, 0.022), 0.05, 0.35); k.mat('paint', None, (1, 1, 1), 0.05, 0.30); k.mat('matte', None, (1, 1, 1)); k.mat('thread', None, (1, 1, 1), thru=0.15); k.mat('lamp', None, (1, 1, 1), emit=1.0, ghost=1); k.mat('glow', None, (1, 1, 1), thru=0.9)
+            # leaf shadows from a tree outside the window: three blurs of the same kind of branch
+            rs = np.random.RandomState(8); im = Image.new('L', (1024, 1024), 255); d = ImageDraw.Draw(im)
+            for _ in range(150):
+                x, y, a, l = rs.uniform(0, 1024), rs.uniform(0, 1024), rs.uniform(0, 6.28), rs.uniform(34, 74); c, s_ = math.cos(a), math.sin(a); P_ = [(l * q, 0.34 * l * math.sin(math.pi * q) ** 0.8 * sg) for sg, qs in ((1, np.linspace(0, 1, 9)), (-1, np.linspace(1, 0, 9))) for q in qs]
+                for ox in (-1024, 0, 1024):
+                    for oy in (-1024, 0, 1024): d.polygon([(x + ox + p * c - q * s_, y + oy + p * s_ + q * c) for p, q in P_], fill=0)
+            g = np.asarray(im, 'float32') / 255; g3 = np.tile(g, (3, 3)); k.GOB = np.ascontiguousarray((0.55 * cv2.GaussianBlur(g3, (0, 0), 10) + 0.45 * cv2.GaussianBlur(np.roll(g3, (190, 333), (0, 1)), (0, 0), 24))[1024:2048, 1024:2048]); k.GOB = np.ascontiguousarray(np.clip((cv2.resize(k.GOB, (512, 512), interpolation=cv2.INTER_AREA) - 0.35) / 0.5, 0, 1)); k.MA = np.array(k.MATS, 'float32')
+        # -- things. Every corner: place, normal, place on its surface, tint, amber
+        def add(k, V, T, mat):
+            if not k.go: return
+            T = np.asarray(T, 'int32'); m = np.broadcast_to(np.asarray([k.MI[q] for q in mat] if isinstance(mat, (list, tuple, np.ndarray)) else k.MI[mat], 'int32'), (len(T),)); k.Vs.append(np.asarray(V, 'float32')); k.Ts.append(np.concatenate([T + k.n, m[:, None]], 1).astype('int32')); k.n += len(V)
+        def quads(k, P, mat, uv=((0, 0), (1, 0), (1, 1), (0, 1)), tint=(1, 1, 1), mark=0.0, N=None):
+            """P (n,4,3)."""
+            if not k.go: return
+            P = np.asarray(P, 'float32').reshape(-1, 4, 3); n = len(P)
+            if not n: return
+            if N is None: N = np.cross(P[:, 1] - P[:, 0], P[:, 3] - P[:, 0])
+            V = np.zeros((n, 4, 12), 'float32'); V[..., :3] = P; V[..., 3:6] = np.asarray(N, 'float32').reshape(-1, 1, 3); uv = np.asarray(uv, 'float32'); V[..., 6:8] = uv if uv.ndim == 3 else uv[None]; tint = np.asarray(tint, 'float32'); V[..., 8:11] = tint[:, None] if tint.ndim == 2 else tint; mark = np.asarray(mark, 'float32'); V[..., 11] = mark[:, None] if mark.ndim == 1 else mark
+            i = np.arange(n)[:, None] * 4; T = np.concatenate([i + [0, 1, 2], i + [0, 2, 3]]); m = list(mat) * 2 if isinstance(mat, (list, tuple, np.ndarray)) else mat; k.add(V.reshape(-1, 12), T, m)
+        def box(k, c, h, mat, R=None, tint=(1, 1, 1), uvs=0.5, grain=0, mark=0.0):
+            """A block: middle c, half sizes h. Its surface runs along axis 'grain'."""
+            if not k.go: return
+            c, h = np.asarray(c, 'float32'), np.asarray(h, 'float32'); R = np.eye(3) if R is None else R; P, U = [], []
+            for a in range(3):
+                b, d = [(1, 2), (2, 0), (0, 1)][a]
+                for sg in (-1, 1):
+                    q = np.zeros((4, 3)); q[:, a] = sg * h[a]; o = [(-1, -1), (1, -1), (1, 1), (-1, 1)] if sg > 0 else [(-1, 1), (1, 1), (1, -1), (-1, -1)]; q[:, b] = [v[0] * h[b] for v in o]; q[:, d] = [v[1] * h[d] for v in o]; P.append(c + q @ np.asarray(R).T); g_ = grain if grain != a else b; o_ = ({0, 1, 2} - {a, g_}).pop(); U.append(np.stack([q[:, g_] * uvs * 0.5 + 0.13 * a + c[0] * 0.37, q[:, o_] * uvs + 0.31 * sg + 0.17 * a + c[1] * 0.71], 1))
+            k.quads(np.array(P), mat, np.array(U), tint, mark)
+        def sheets(k, P, R, mat, w=1.0, h=1.3, curl=0.0, wave=0.0, ph=0.0, tint=(1, 1, 1), mark=0.0, gx=5, gy=7, uv=(0, 0, 1, 1), lift=0.0, wipe=None):
+            """Free sheets, each with its own bend. P (n,3) middles, R (n,3,3): columns = across, up the page, out of the page."""
+            if not k.go: return
+            P = np.asarray(P, 'float32').reshape(-1, 3); n = len(P)
+            if not n: return
+            R = np.broadcast_to(np.asarray(R, 'float32'), (n, 3, 3)); col = lambda v: np.broadcast_to(np.asarray(v, 'float32'), (n,))[:, None]
+            w, h = col(w), col(h); x, y = np.meshgrid(np.linspace(-0.5, 0.5, gx), np.linspace(-0.5, 0.5, gy)); x, y = x.ravel()[None], y.ravel()[None]; cu, wa, p_, li = col(curl), col(wave), col(ph), col(lift); a, b = 0.8, 1.1
+            z = cu * (y * y * 4 + 0.35 * x * y * 2) + wa * np.sin(5.0 * (a * y + b * x * 0.5) + p_) + li * np.maximum(0, x - y - 0.45) ** 2 * 4; fx = (cu * 0.7 * y + wa * 2.5 * b * np.cos(5.0 * (a * y + b * x * 0.5) + p_) + li * 8 * np.maximum(0, x - y - 0.45)) / w; fy = (cu * (8 * y + 0.7 * x) + wa * 5 * a * np.cos(5.0 * (a * y + b * x * 0.5) + p_) - li * 8 * np.maximum(0, x - y - 0.45)) / h
+            L_ = np.stack([np.broadcast_to(x * w, z.shape), np.broadcast_to(y * h, z.shape), z], -1); N = np.stack([-fx, -fy, np.ones_like(z)], -1); V = np.zeros((n, gx * gy, 12), 'float32'); V[..., :3] = P[:, None] + np.einsum('nij,nmj->nmi', R, L_); V[..., 3:6] = np.einsum('nij,nmj->nmi', R, N); V[..., 6] = uv[0] + (x + 0.5) * (uv[2] - uv[0]); V[..., 7] = uv[1] + (0.5 - y) * (uv[3] - uv[1]); tint = np.asarray(tint, 'float32'); V[..., 8:11] = tint[:, None] if tint.ndim == 2 else tint; V[..., 11] = col(mark) * (1 if wipe is None else np.clip((wipe - (x + 0.5)) * 9, 0, 1))
+            i = (np.arange(gy - 1)[:, None] * gx + np.arange(gx - 1)[None]).ravel(); T = np.concatenate([np.stack([i, i + 1, i + gx + 1], 1), np.stack([i, i + gx + 1, i + gx], 1)]); nt = len(T); T = (T[None] + (np.arange(n) * gx * gy)[:, None, None]).reshape(-1, 3); k.add(V.reshape(-1, 12), T, [m for m in mat for _ in range(nt)] if isinstance(mat, (list, tuple, np.ndarray)) else mat)
+        @staticmethod
+        def flat(yaw=0.0): c, s_ = math.cos(yaw), math.sin(yaw); return np.array([[c, s_, 0], [0, 0, 1], [-s_, c, 0]], 'float32')      # lying on the table, its foot towards us
+        def pile(k, x, z, n, th, seed, y0=0.0, mark=None, top='p0', w=1.0, h=1.3, mess=1.0, ys=None, dx=None, tint=None, upto=None):
+            """n sheets one on another, none quite square with the next. Returns the height of its top."""
+            rs = np.random.RandomState(seed); m = 400; yaw = 0.022 * mess * rs.normal(0, 1, m) + 0.05 * mess * np.cumsum(rs.normal(0, 1, m)) / 20; ox, oz = 0.012 * mess * rs.normal(0, 1, m), 0.014 * mess * rs.normal(0, 1, m); tn = 1 + rs.uniform(-0.17, 0.05, m); warm = rs.uniform(-1, 1, m); n = int(n)
+            if n <= 0 or not k.go: return y0 + n * th
+            i = np.arange(n); c, s_ = np.cos(yaw[i]), np.sin(yaw[i]); y = (y0 + i * th) if ys is None else np.asarray(ys)[i]; cx, cz = x + ox[i] + (0 if dx is None else np.asarray(dx)[i]), z + oz[i]; A = np.array([(-1, 1), (1, 1), (1, -1), (-1, -1)], 'float32') * (w / 2, h / 2); px = cx[:, None] + c[:, None] * A[:, 0] + s_[:, None] * A[:, 1]; pz = cz[:, None] - s_[:, None] * A[:, 0] + c[:, None] * A[:, 1]; t_ = th * 0.90; lo = np.stack([px, np.repeat(y[:, None], 4, 1), pz], -1); hi = lo + np.array([0, t_, 0], 'float32')
+            tt = (tn[i][:, None] * np.stack([1 + 0.02 * warm[i], np.ones(n), 1 - 0.05 * warm[i]], 1)).astype('float32') * (1 if tint is None else np.asarray(tint, 'float32')); mk = np.zeros(n, 'float32') if mark is None else np.asarray(mark, 'float32')[i]
+            for a, b in ((3, 2), (2, 1), (0, 3), (1, 0)): k.quads(np.stack([lo[:, a], lo[:, b], hi[:, b], hi[:, a]], 1), 'edge', tint=tt, mark=mk)
+            k.quads(hi[:-1], 'edge', tint=tt[:-1] * 0.9, mark=mk[:-1]); k.quads(hi[-1:], top, tint=tt[-1:], mark=mk[-1:]); return float(y[-1] + th)
+        def lathe(k, c, prof, mat, seg=28, tint=(1, 1, 1), R=None, sq=1.0):
+            """A turned thing: (radius, height) from the bottom up."""
+            if not k.go: return
+            p = np.asarray(prof, 'float32'); d = np.gradient(p, axis=0); a = np.linspace(0, 2 * np.pi, seg + 1); ca, sa = np.cos(a), np.sin(a); m = len(p); V = np.zeros((m, seg + 1, 12), 'float32'); L_ = np.stack([p[:, :1] * ca, np.repeat(p[:, 1:], seg + 1, 1), p[:, :1] * sa * sq], -1); nn = np.stack([d[:, 1:] * ca, -np.repeat(d[:, :1], seg + 1, 1), d[:, 1:] * sa], -1); R = np.eye(3) if R is None else R
+            V[..., :3] = L_ @ np.asarray(R).T + np.asarray(c); V[..., 3:6] = nn @ np.asarray(R).T; V[..., 6] = a / 6.283 * 3; V[..., 7] = np.linspace(0, 1, m)[:, None]; V[..., 8:11] = tint; i = (np.arange(m - 1)[:, None] * (seg + 1) + np.arange(seg)[None]).ravel(); k.add(V.reshape(-1, 12), np.concatenate([np.stack([i, i + 1, i + seg + 2], 1), np.stack([i, i + seg + 2, i + seg + 1], 1)]), mat)
+        def tube(k, pts, r, mat, tint=(1, 1, 1), seg=7, mark=0.0):
+            if not k.go: return
+            p = np.asarray(pts, 'float32'); m = len(p); d = np.gradient(p, axis=0); d /= np.linalg.norm(d, axis=1)[:, None] + 1e-9; up = np.array([0, 1, 0.01]) if abs(d[:, 1]).mean() < 0.8 else np.array([0.01, 0, 1]); a1 = np.cross(d, up); a1 /= np.linalg.norm(a1, axis=1)[:, None] + 1e-9; a2 = np.cross(a1, d); a = np.linspace(0, 2 * np.pi, seg + 1); nn = a1[:, None] * np.cos(a)[None, :, None] + a2[:, None] * np.sin(a)[None, :, None]; r = np.broadcast_to(np.asarray(r, 'float32'), (m,)); V = np.zeros((m, seg + 1, 12), 'float32'); V[..., :3] = p[:, None] + nn * r[:, None, None]; V[..., 3:6] = nn; V[..., 6] = np.linspace(0, 1, m)[:, None]; V[..., 7] = a / 6.283; V[..., 8:11] = tint; V[..., 11] = mark
+            i = (np.arange(m - 1)[:, None] * (seg + 1) + np.arange(seg)[None]).ravel(); k.add(V.reshape(-1, 12), np.concatenate([np.stack([i, i + 1, i + seg + 2], 1), np.stack([i, i + seg + 2, i + seg + 1], 1)]), mat)
+        def pencil(k, c, yaw, L_=1.15, tint=(1, 1, 1), roll=0.0, y=0.045, R=None):
+            R = R if R is not None else np.stack([np.cross((math.cos(yaw), 0, -math.sin(yaw)), (0, 1, 0)), (math.cos(yaw), 0, -math.sin(yaw)), (0, 1, 0)], 1); c = np.asarray(c, 'float32') + (0, y, 0); r = 0.042
+            k.lathe(c, [(r, -L_ / 2), (r, L_ / 2 - 0.20)], 'paint', 6, tint, R); k.lathe(c, [(r, L_ / 2 - 0.20), (0.012, L_ / 2 - 0.03)], 'cedar', 12, R=R); k.lathe(c, [(0.012, L_ / 2 - 0.03), (0.0, L_ / 2)], 'dark', 10, R=R); k.lathe(c, [(r * 1.04, -L_ / 2 - 0.09), (r * 1.04, -L_ / 2)], 'brass', 14, R=R); k.lathe(c, [(0.0, -L_ / 2 - 0.19), (r * 0.9, -L_ / 2 - 0.18), (r * 0.95, -L_ / 2 - 0.09)], 'matte', 12, (0.50, 0.16, 0.14), R)
+        def leaf(k, c, yaw, size=0.3, tilt=(0.0, 0.0), curl=0.10, tint=(1, 1, 1)):
+            if not k.go: return
+            m = 11; q = np.linspace(0, 1, m); hw = 0.36 * np.sin(np.pi * q ** 0.85) ** 0.75 * (1 + 0.10 * np.cos(q * 40)) ; V = np.zeros((m, 3, 12), 'float32'); x = np.stack([-hw, 0 * hw, hw], 1); y = np.repeat((q - 0.5)[:, None], 3, 1); z = curl * (4 * y ** 2) + 0.55 * np.abs(x) * (0.6 + curl * 2); R = (rot_y(yaw) @ rot_x(tilt[0]) @ rot_z(tilt[1])).astype('float32'); L_ = np.stack([x, z, y], -1) * size; n = np.stack([-0.5 * np.sign(x), np.ones_like(x), -8 * curl * y], -1)
+            V[..., :3] = L_ @ R.T + np.asarray(c); V[..., 3:6] = n @ R.T; V[..., 6] = 0.5 + x; V[..., 7] = y + 0.5; V[..., 8:11] = tint; i = (np.arange(m - 1)[:, None] * 3 + np.arange(2)[None]).ravel(); k.add(V.reshape(-1, 12), np.concatenate([np.stack([i, i + 1, i + 4], 1), np.stack([i, i + 4, i + 3], 1)]), 'leaf'); tip = np.array([(0, curl * size, 0.5 * size), (0, curl * size * 1.3, 0.72 * size)]) @ R.T + np.asarray(c); k.tube(tip, 0.010 * size / 0.3, 'matte', (0.16, 0.07, 0.02), 5)
+        def table(k, mat='oak', y=0.0, x=(-9, 9), z=(-6, 5), uv=0.16, n=10, tint=(1, 1, 1)):
+            if not k.go: return
+            X, Z = np.linspace(*x, n + 1), np.linspace(*z, n + 1); P = np.array([[(X[i], y, Z[j + 1]), (X[i + 1], y, Z[j + 1]), (X[i + 1], y, Z[j]), (X[i], y, Z[j])] for i in range(n) for j in range(n)]); k.quads(P, mat, np.stack([P[..., 0] * uv, P[..., 2] * uv * 2], -1), tint, N=np.broadcast_to(np.array([0, 1, 0]), (n * n, 3)))
+        # -- camera, light, and the picture itself
+        def eye(k, pos, at, f=1500, c=(960, 600), focus=None):
+            k.pos = np.asarray(pos, 'float32'); d = np.asarray(at, 'float32') - k.pos; k.dist = float(np.linalg.norm(d)); d = d / k.dist; r_ = np.cross((0, 1, 0), d) if abs(d[1]) < 0.999 else np.array([1.0, 0, 0]); r_ = r_ / np.linalg.norm(r_); k.ax = np.stack([r_, np.cross(d, r_), d]).astype('float32')
+            if k.th: a_ = k.cfg.get('fit', [960, 600, 1.0]); c = (c[0] + (1480 - a_[0]), c[1] + (560 - a_[1])); f = f * a_[2]
+            k.fc, k.cc = float(f), c; k.K[1] = 1 / (k.dist if focus is None else float(((np.asarray(focus, 'float32') - k.pos) @ k.ax[2]) if np.ndim(focus) else focus))
+        def pr(k, P): q = (np.asarray(P, 'float32') - k.pos) @ k.ax.T; z = np.maximum(q[..., 2], 0.05); return np.stack([k.cc[0] + k.fc * q[..., 0] / z, k.cc[1] - k.fc * q[..., 1] / z], -1)
+        def lab(k, x, y, txt, col, a=1.0, size=None):          # x = its middle, y = its top, in pixels
+            k.s.lab.append(((x - 960) / 540, (540 - y) / 540, 0.0, txt, np.asarray(col, 'float32'), float(np.clip(a, 0, 1))))
+            if size: k.s.lmap[txt] = size
+        def say(k, P, txt, col, a=1.0, size=None, dx=0, dy=0): m = k.pr(P); k.lab(float(m[0]) + dx, float(m[1]) + dy, txt, col, a, size)
+        def shoot(k, box=(0, 0, 1920, 1080), sun=(-9, 6.5, -1.0), at=(0, 0.4, 0), width=5.5, col=(3.3, 2.55, 1.70), soft=0.42, sky=(0.30, 0.37, 0.46), bounce=(0.16, 0.11, 0.07), leaves=0.75, lscale=1.5, drift=(0.006, 0.004), up=(0, 1, 0), aoc=None, aow=9.0, aor=0.55, ao=1.0, amber=0.25, gloss=0.3, cone=(0.62, 0.95), pool=None, window=(1.0, 0.035, 0.03), bg=(0.02, 0.03, 0.035), left=None, right=None, top=(250, 420), floor=0.30, side=0.16, bottom=(800, 930), bfloor=0.16):
+            """Draws everything put down so far. box = the part of the frame that is drawn at all; left/right/top = where the picture fades into the film's ground."""
+            if not k.go or not k.Vs: return
+            V = np.ascontiguousarray(np.concatenate(k.Vs)); T = np.ascontiguousarray(np.concatenate(k.Ts)); sun, at = np.asarray(sun, 'float32'), np.asarray(at, 'float32'); d = at - sun; D_ = float(np.linalg.norm(d)); d /= D_; r_ = np.cross((0, 1, 0), d) if abs(d[1]) < 0.99 else np.array([1.0, 0, 0]); r_ /= np.linalg.norm(r_); u_ = np.cross(d, r_); foc = D_ / width; h_ = math.cos(math.atan(1 / foc)); t = k.t; b_ = 0.5 * math.sin(0.37 * t) + 0.3 * math.sin(0.83 * t + 1) + 0.2 * math.sin(1.7 * t + 2)
+            up = np.asarray(up, 'float32'); hf = -up; hr = np.cross((0, 0, 1), up) if abs(up[2]) < 0.9 else np.array([1.0, 0, 0]); hr = hr / np.linalg.norm(hr); hu = np.cross(up, hr); aoc = at if aoc is None else np.asarray(aoc, 'float32'); H_ = [*aoc, *hr, *hu, *up, 0.0, aow]; pc = pool or (0, 0, 0, 0, 0, 1)
+            L_ = np.array([*sun, *r_, *u_, *d, foc, 1.0, *col, 1 - (1 - h_) * cone[0], 1 - (1 - h_) * cone[1], soft, *sky, *bounce, leaves, lscale, drift[0] * t * 2 + 0.018 * b_, drift[1] * t + 0.012 * math.sin(0.61 * t), *H_, aor, ao, *k.AMB, amber, gloss, 0.5 + 0.02 * b_, *pc[:3], *pc[3:], *window, 0, 0, 0], 'float32'); cam = np.array([*k.pos, *k.ax.ravel(), k.fc, *k.cc, 0], 'float32'); IP = ctypes.POINTER(ctypes.c_int); cf = ctypes.c_float; Lf = k.LIB; Tp = T.ctypes.data_as(IP)
+            Lf.depthmap(fp(V), len(V), Tp, len(T), fp(k.MA), fp(L_), 2048, fp(k.SM), cf(0)); Lf.depthmap(fp(V), len(V), Tp, len(T), fp(k.MA), fp(L_[30:]), 768, fp(k.HM), cf(-50))
+            x0, y0, x1, y1 = [int(v) for v in ((960, 0, 1920, 1080) if k.th else box)]; k.box = x0, y0, x1, y1; k.HDR[:] = 0; Lf.render(fp(V), len(V), Tp, len(T), fp(k.MA), fp(cam), fp(L_), fp(k.SM), 2048, fp(k.HM), 768, fp(k.GOB), 512, 1920, 1080, x0, y0, x1, y1, fp(k.HDR), fp(np.array(bg, 'float32')))
+            X, Y = np.arange(1920, dtype='float32')[None], np.arange(1080, dtype='float32')[:, None]; sm = lambda a, b, v: ease((v - a) / (b - a)); m = np.ones((1080, 1920), 'float32')
+            if k.th: m *= sm(1075, 1180, X)
+            else:
+                if top: m *= floor + (1 - floor) * sm(top[0], top[1], Y)
+                if left: m *= side + (1 - side) * sm(left[0], left[1], X)
+                if right: m *= 1 - (1 - side) * sm(right[0], right[1], X)
+                m *= 1 - (1 - bfloor) * sm(bottom[0], bottom[1], Y)
+            m[:y0] = 0; m[y1:] = 0; m[:, :x0] = 0; m[:, x1:] = 0; k.mask = m.astype('float32')
+        def finish(k, base, a):
+            if k.mask is None: return base
+            x0, y0, x1, y1 = k.box; Lf = k.LIB; cf = ctypes.c_float; H_ = k.HDR; K_ = np.array(k.K, 'float32'); gl = cv2.resize(H_[..., :3], (480, 270), interpolation=cv2.INTER_AREA); gl = np.ascontiguousarray((0.55 * cv2.GaussianBlur(np.maximum(gl - 0.75, 0), (0, 0), 5) + 0.45 * cv2.GaussianBlur(np.maximum(gl - 0.75, 0), (0, 0), 17)).astype('float32')); out = base.copy(); M_ = np.ascontiguousarray((k.mask * a).astype('float32'))
+            for ps in (0, 1): Lf.finish(fp(H_), 1920, 1080, x0, y0, x1, y1, fp(K_), fp(M_), base.ctypes.data_as(UP), out.ctypes.data_as(UP), fp(k.TMP), fp(gl), ps)
+            return out
+        def done(k): return k.s.base()[3:] + (0.0, 0.0)
+
+    def k_p91fall(s, cfg, u, tau, t):
+        """Window light on a desk. Sheets come down out of the air like leaves: 115 in the winter pile, 255 in the autumn one (a sheet is 100 papers). One last sheet settles in front of us; its foot is lit, and then the focus goes back to the pile, where the same amber shows on the edges of most of what is new."""
+        k = s._P91(s, cfg, u, tau, t); c = k.cue; TH = 0.0078; xw, xa = -1.75, 1.45; rs = np.random.RandomState(91)
+        if k.th: k.tau = tau = float(cfg['thumb'])
+        N = [(115, xw, 0.0, 0.55, c['papers'] + 0.1, 11), (255, xa, 0.0, c['in3'] + 0.25, c['thou2'] + 0.15, 12)]; mk = np.zeros(400); new = 115 + rs.permutation(140)[:116]; mk[new] = 1; mk[[20, 55, 90]] = 1; mw = np.zeros(400); mw[[31, 66, 97]] = 1
+        sw = k.w('most', 1.8, -0.5); wipe = np.clip(sw * 1.5 - 0.5 * (1 - np.arange(400) / 255.0), 0, 1); k.table(); fall = []; gone = tau > c['so'] and not k.th
+        for n, x, z, a, b, sd in N:
+            f = (np.arange(n) + 0.5) / n; tl = a + (b - a) * (0.35 * f + 0.65 * (f * f * (3 - 2 * f))) + 0.2; down = int(np.searchsorted(tl, tau)); k.pile(x, z, down - (1 if gone and x == xa else 0), TH, sd, mark=(mk if x == xa else mw) * wipe, top='p%d' % (down % 4))
+            r = np.random.RandomState(sd + 50).uniform(0, 1, (n, 8))
+            if k.th and x == xa: tl = tau + 0.25 + 0.23 * np.arange(n); n, down = 8, 0; r[:, 5:7] = r[:, 5:7] * 1.5 - 0.25
+            for j in range(down, n):
+                q = tl[j] - tau
+                if q > 2.4 or j - down > 150: continue
+                h_ = (255 if k.th else down) * TH; g = 1 - math.exp(-2.2 * q); ph = 6.283 * r[j, 0] + (2.3 + 1.2 * r[j, 1]) * q; y = h_ + (j - down) * TH * 0.3 + 1.55 * q + 0.10 * g * math.cos(2 * ph); R = rot_y((r[j, 2] - 0.5) * 5 * g * min(1, q)) @ rot_x(0.75 * g * math.sin(ph) * (0.5 + r[j, 3])) @ rot_z(0.55 * g * math.cos(ph * 0.8 + r[j, 4] * 6)); fall.append(((x + (r[j, 5] - 0.5) * 2.2 * g * min(1.2, q) + 0.30 * g * math.sin(ph), y + 0.01, z + (r[j, 6] - 0.5) * 1.6 * g * min(1.2, q) + 0.2 * g * math.cos(ph)), R @ k.flat(0.0), j % 4, 0.10 * g * math.sin(ph + 1), ph))
+        if fall: k.sheets([f_[0] for f_ in fall], np.array([f_[1] for f_ in fall]), ['p%d' % f_[2] for f_ in fall], curl=[f_[3] for f_ in fall], wave=0.02, ph=[f_[4] for f_ in fall], gx=4, gy=5)
+        # the one that tells: the top sheet of the autumn pile stirs in the draught, slides off, and glides down in front of us (the pile is then 254 and this one)
+        X0 = np.array([-0.15, 0.012, -1.45]); H1 = 255 * TH
+        if gone:
+            f = float(np.clip((tau - c['so'] - 0.25) / (c['clue'] + 0.55 - c['so'] - 0.25), 0, 1)); e = f * f * (3 - 2 * f); a_ = float(ease(f / 0.30)); b_ = float(ease((f - 0.16) / 0.84)); sg = math.sin(math.pi * np.clip((f - 0.12) / 0.88, 0, 1)); P0 = np.array([xa, H1, 0.0]); P_ = P0 * (1 - b_) + X0 * b_; P_[1] = max(0.012, H1 * (1 - float(np.clip((f - 0.20) / 0.80, 0, 1)) ** 1.5) + 0.06 * a_ * (1 - b_)); P_[2] -= 0.95 * a_ * (1 - b_); P_[0] += 0.34 * sg * math.sin(7.5 * f); P_[1] += 0.10 * sg * (1 + math.cos(13 * f)); R = rot_y(0.20 * e + 0.55 * sg * math.sin(5 * f)) @ rot_x(0.42 * sg * math.sin(11 * f + 2.6)) @ rot_z(0.34 * sg * math.cos(9 * f)); k.sheets([P_], (R @ k.flat(0.0))[None], ['f1'], curl=0.06 * sg + 0.018 * e, wave=0.012 + 0.03 * sg, ph=6 * f, lift=0.05 * e + 0.10 * (1 - e) * (0.5 + 0.5 * math.sin(3.1 * tau + 1)), mark=1.15 * k.w('footnote', 0.7, -0.25), gx=11, gy=14)
+        if tau > c['hard'] - 0.4 and not k.th and not gone: fl_ = k.w('hard', 1.2); k.sheets([(xa + 0.01, H1 + 0.006, 0.0)], k.flat(0.02)[None], ['f1'], curl=0.004 + 0.014 * fl_ * (1 + math.sin(2.3 * tau)), lift=0.12 * fl_ * (0.5 + 0.5 * math.sin(3.1 * tau + 1)), wave=0.006, ph=2.5 * tau, gx=11, gy=13)
+        k.leaf((3.35, 0.03, -1.1), 0.9, 0.42); k.leaf((2.75, 0.03, -1.75), 2.4, 0.34, tint=(1.25, 1.1, 0.8)); k.pencil((-3.35, 0, -0.9), 1.25, tint=(0.10, 0.16, 0.20))
+        # behind: a wall with the window's light on it
+        k.quads([[(-12, 9, 5), (12, 9, 5), (12, -0.2, 5), (-12, -0.2, 5)]], 'wall', [(0, 0), (2.4, 0), (2.4, 0.9), (0, 0.9)], N=[(0, 0, -1)])
+        a0, a1, h0, cl_ = c['autumn'], c['twenty'] + 1.2, c['hard'], c['clue']
+        g = k.flow([(-0.5, -2.35, 1.10, -4.9, -1.75, 0.40), (c['posted'], -2.2, 1.25, -5.4, -1.62, 0.52), (c['papers'], -1.9, 1.45, -6.1, -1.25, 0.66), (a0 + 0.6, -0.6, 1.75, -7.6, -0.1, 0.84), (a1, 0.15, 1.95, -8.9, 0.0, 0.92), (c['so'], 0.55, 1.95, -7.9, 0.25, 0.98), (cl_ - 0.9, 0.35, 2.25, -7.0, 0.20, 0.72), (c['footnote'] + 0.1, -0.12, 2.75, -5.3, -0.06, 0.16), (c['most'] - 0.5, -0.08, 2.72, -5.15, -0.05, 0.16), (c['most'] + 1.0, 0.50, 1.95, -7.5, 0.36, 0.98), (k.D + 2, 0.75, 1.80, -7.0, 0.50, 1.02)]); rack = k.w('clue', 0.9, -0.2) * (1 - k.w('most', 0.9, -0.5))
+        if k.th: g = [0.35, 1.75, -9.3, -0.13, 0.98]; rack = 0.0
+        k.eye(g[:3], (g[3], g[4], -1.1 * rack), 1560, (960 + (14 if k.th else 0), 590)); z1 = float((X0 + (0, 0, -0.45) - k.pos) @ k.ax[2]); z2 = float((np.array([g[3], 0.5, -0.5]) - k.pos) @ k.ax[2]); k.K[1] = (1 - rack) / z2 + rack / z1; k.K[0] = 190
+        if not k.th:
+            k.say((xw, 0, -0.72), 'JANUARY TO MARCH: 11,514', k.LWH, k.w('papers', 0.6, -0.4) * (1 - k.w('clue', 0.5, -0.4)), 27, dy=26); k.say((xa, 0, -0.72), 'SEPTEMBER TO NOVEMBER: 25,535', k.LWH, k.w('thou2', 0.6, -0.3) * (1 - k.w('clue', 0.5, -0.4)), 27, dy=26)
+            k.lab(1640, 806, 'ONE SHEET = 100 PAPERS', k.LGR, 0.9 * k.w('thousand', 0.6, 0.3) * (1 - k.w('twenty', 0.5, -0.3)), 22)
+        s.lab = [(x_, max(y_, (540 - 822) / 540), z_, q_, c_, a_) for x_, y_, z_, q_, c_, a_ in s.lab]; hb = k.w('hard', 0.6, -0.3); k.shoot(top=(270 + 65 * hb, 430 + 40 * hb), floor=0.30 - 0.10 * hb, at=(0.3, 0.9, 0.6), width=5.6); return k.done()
+
+    def k_p91foot(s, cfg, u, tau, t):
+        """Close on the foot of one page: amber runs along its note. Three slips are laid by it: the writing, the code, the research. Then up and back: a whole table of pages, fields by months, and a brass rule drawn across them finds the note wherever it stands. An illustration, and it says so."""
+        k = s._P91(s, cfg, u, tau, t); c = k.cue; k.table('walnut', x=(-16, 16), z=(-9, 9), uv=0.14, n=14); rs = np.random.RandomState(17); NC, NR = 9, 5; px, pz = 1.16, 1.50; hc, hr = 4, 1
+        far = k.w('group', 1.2, -0.3); X0 = np.array([0, 0.012, 0]); wz = 0.667
+        k.quads([[(-0.5, 0.012, 0.65), (0.5, 0.012, 0.65), (0.5, 0.012, 0.0170), (-0.5, 0.012, 0.0170)]], 'f1', [(0, 0), (1, 0), (1, 0.487), (0, 0.487)], N=[(0, 1, 0)]); k.sheets([(0, 0.012, 0.017 - wz / 2)], k.flat(0)[None], 'foot', 1.0, wz, mark=1.0, wipe=1.45 * k.w('line', 1.9, -0.1) * 0.9, gx=40, gy=6, curl=0.0)
+        for j, (key, nm) in enumerate((('writing', 'c_writing'), ('code', 'c_code'), ('research', 'c_research'))):
+            q = float(np.clip((c[key] + 0.10 - tau) / 0.75, 0, 1)); al = tau > c[key] - 0.65
+            if al and far < 0.999: g = q * q; lv = 1 + 0; yw = (-0.05, 0.035, -0.02)[j] + 0.5 * g; k.sheets([((-0.325, -0.070, 0.185)[j] + 0.10 * g, 0.018 + 0.42 * g, (-0.735, -0.765, -0.742)[j] - 0.25 * g)], (rot_x(-0.5 * g) @ k.flat(yw))[None], nm, 0.245, 0.0612, curl=0.004, wave=0.0006, gx=8, gy=4)
+        # the table of pages
+        if tau > c['group'] - 0.55:
+            P, M_, mk = [], [], []; bar = -3.6 + 9.4 * k.w('searches', c['month'] - c['searches'] + 1.9, 0.05)
+            for r in range(NR):
+                for q in range(NC):
+                    j1, j2, j3, j4 = rs.uniform(0, 1, 4); has = j1 < (0.26 + 0.10 * q) * (0.58 + 0.28 * ((r * 2 + 1) % NR)); 
+                    if r == hr and q == hc: continue
+                    x, z = (q - hc) * px + 0.04 * (j2 - 0.5), (r - hr) * pz + 0.05 * (j3 - 0.5); dn = float(ease((tau - c['group'] + 0.55 - 0.05 * math.hypot(x, z)) / 1.3)); out_ = 1 + 1.3 * (1 - dn); P.append((x * out_, 0.012, z * out_, 0.07 * (j4 - 0.5) + 0.6 * (1 - dn) * (j2 - 0.5)))      # the other pages slide in over the table, never past the lens
+                    M_.append(('f' if has else 'p') + str((q + r) % 4)); mk.append(float(np.clip((bar - x) / 0.35, 0, 1)) * (1.15 if has else 0))
+            th_ = k.w('ask', c['grow'] - c['ask'] + 1.0, 0.25); nn = 15.0 * th_      # the question: every field's newest pages begin to thicken, all alike, because nothing has been counted yet
+            if th_ > 0.01:
+                for j_, p in enumerate(P):
+                    if p[0] > 0.5 * px: k.pile(p[0], p[2], int(nn), 0.024, 200 + j_, mess=1.6, w=0.99, h=1.29); P[j_] = (p[0], 0.014 + 0.024 * nn, p[2], p[3])
+            k.sheets([p[:3] for p in P], np.array([k.flat(p[3]) for p in P]), M_, curl=0.006, wave=0.006, ph=[p[0] * 3 + p[2] for p in P], mark=mk, gx=6, gy=7)
+            if bar > -3.55: k.box((bar, 0.045, 1.0 + 0.5), (0.055, 0.022, 4.6), 'brass'); k.box((bar, 0.075, 1.5), (0.018, 0.012, 4.6), 'brass')
+        g = k.flow([(-0.5, -0.20, 0.74, -1.22, -0.12, -0.46), (c['line'], -0.13, 0.78, -1.28, -0.08, -0.48), (c['research'] + 0.6, -0.05, 0.90, -1.44, -0.05, -0.55), (c['group'] + 0.1, -0.05, 1.00, -1.55, -0.05, -0.52), (c['searches'] + 1.0, -0.35, 6.4, -4.3, -0.1, 0.75), (c['month'] + 1.2, 0.35, 7.0, -4.5, 0.15, 0.95), (c['question'] + 0.8, 0.50, 6.6, -4.8, 0.25, 0.95), (c['ask'] + 0.6, 0.35, 4.6, -5.0, 0.55, 0.75), (k.D + 1, 0.15, 3.1, -4.7, 0.95, 0.65)])
+        k.eye(g[:3], (g[3], 0, g[4]), 1500, (1455 - 35 * far, 500), focus=(0.0, 0.01, -0.53)); k.K[1] = k.K[1] ** (1 - far) * (1 / k.dist) ** far; k.K[0] = 9 * (150 / 9) ** far; k.K[2] = 16
+        a = k.w('field', 0.5, -0.1) * (1 - k.w('question', 0.5, -0.1)); k.lab(1430, 790, 'FIELD BY FIELD, MONTH BY MONTH', k.LWH, a, 27); k.lab(1430, 790, 'MORE FOOTNOTES, MORE GROWTH?', k.LAM, k.w('most', 0.6, -0.1), 30); k.lab(1430, 828, 'A DRAWING, NOT A COUNT', k.LGR, 0.9 * max(a, k.w('most', 0.6)), 21)
+        k.shoot(top=None, left=(880, 1230), side=0.10, sun=(-7, 6.0, 3.5), at=(0.2 * far, 0, 0.9 * far), width=1.3 + 6.2 * far, aow=3.0 + 10 * far, aor=0.16 + 0.34 * far, window=(1.0, 0.05 - 0.015 * far, 0.02 + 0.01 * far), leaves=0.80, bottom=(770, 930), col=(2.5 + 0.3 * far, 1.95 + 0.25 * far, 1.30 + 0.2 * far), lscale=1.5, amber=0.20); return k.done()
+
+    def k_p91drawers(s, cfg, u, tau, t):
+        """A cabinet of 48 small drawers. One comes open: in it a winter bundle and an autumn one that thickens, some of its sheets edged in amber. It shuts, and five sealed slips are set down in front of it before anything else is opened."""
+        k = s._P91(s, cfg, u, tau, t); c = k.cue; NX, NY = 8, 6; W_, H_ = 0.74, 0.50; x0, y0 = -(NX - 1) / 2 * W_, 0.42; dc, dr_ = 4, 3; op = k.sp(float(np.clip((tau - c['num'] + 0.15) / 1.2, 0, 1))) * (1 - k.w('before', 0.8, -0.45)); rs = np.random.RandomState(3); oak = (0.95, 0.90, 0.86)
+        k.table('walnut', x=(-9, 9), z=(-6, 2), uv=0.15, tint=(0.9, 0.9, 0.9)); w2, h2 = NX * W_ / 2 + 0.10, NY * H_ + 0.20; k.box((0, 0.06, 0.55), (w2 + 0.06, 0.06, 0.66), 'oak', tint=oak); k.box((0, h2 + 0.11, 0.55), (w2 + 0.10, 0.05, 0.70), 'oak', tint=oak, uvs=0.4); k.box((0, h2 / 2 + 0.10, 0.62), (w2, h2 / 2, 0.52), 'dark')
+        for i in range(NX + 1): k.box((x0 + (i - 0.5) * W_, h2 / 2 + 0.09, 0.08), (0.022, h2 / 2 - 0.02, 0.05), 'oak', grain=1, tint=oak)
+        for j in range(NY + 1): k.box((0, y0 + (j - 0.5) * H_, 0.08), (w2, 0.022, 0.052), 'oak', tint=oak)
+        for i in (-1, 1): k.box((i * (w2 - 0.03), h2 / 2 + 0.09, 0.5), (0.05, h2 / 2, 0.55), 'oak', grain=1, tint=oak)
+        for j in range(NY):
+            for i in range(NX):
+                o = op * 1.02 if (i == dc and j == dr_) else 0.0; cx, cy, z = x0 + i * W_, y0 + j * H_, 0.045 - o + 0.012 * rs.uniform(-1, 1); v_ = rs.uniform(0, 1, 3); ti = np.array([0.98, 0.90 - 0.10 * v_[1], 0.84 - 0.26 * v_[1]]) * (0.66 + 0.56 * v_[0]); dm = 'walnut' if v_[2] < 0.22 else 'oak'; ti = ti * (1.25 if dm == 'walnut' else 1); k.box((cx, cy, z), (W_ / 2 - 0.030, H_ / 2 - 0.030, 0.035), dm, tint=ti, uvs=0.38 + 0.25 * v_[1]); k.box((cx, cy + 0.065, z - 0.040), (0.155, 0.068, 0.010), 'brass'); k.quads([[(cx - 0.135, cy + 0.113, z - 0.052), (cx + 0.135, cy + 0.113, z - 0.052), (cx + 0.135, cy + 0.017, z - 0.052), (cx - 0.135, cy + 0.017, z - 0.052)]], 'plain', [(0, 0), (0.4, 0), (0.4, 0.15), (0, 0.15)], N=[(0, 0, -1)])
+                for q in range(2): k.quads([[(cx - 0.10, cy + 0.088 - 0.032 * q, z - 0.0525), (cx + (0.10, 0.02)[q], cy + 0.088 - 0.032 * q, z - 0.0525), (cx + (0.10, 0.02)[q], cy + 0.074 - 0.032 * q, z - 0.0525), (cx - 0.10, cy + 0.074 - 0.032 * q, z - 0.0525)]], 'dark', N=[(0, 0, -1)])
+                k.lathe((cx, cy - 0.10, z - 0.035), [(0.018, 0), (0.016, 0.03), (0.040, 0.045), (0.045, 0.065), (0.030, 0.082), (0.0, 0.086)], 'brass', 16, R=np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]], 'float32'))
+                if o > 0.02:
+                    for sg in (-1, 1): k.box((cx + sg * (W_ / 2 - 0.05), cy - 0.05, z + 0.55), (0.014, 0.16, 0.52), 'oak', tint=ti, grain=2)
+                    k.box((cx, cy - 0.20, z + 0.55), (W_ / 2 - 0.05, 0.012, 0.52), 'oak', tint=ti, grain=2); gr = k.to('autumn', 1.3, 0.25); n1, n2 = 11, 11 + int(round(14 * gr)); r2 = np.random.RandomState(9); sh = k.w('share', 1.2, 0.0)
+                    zs = [z + 0.075 + 0.017 * q for q in range(n1)] + [z + 0.325 + 0.0195 * q for q in range(n2)]; hh = np.array([0.34 + 0.012 * r2.uniform(-1, 1) for _ in range(60)])[:len(zs)]; am = np.array([0] * n1 + [float(r2.uniform() < 0.45) for _ in range(40)])[:len(zs)]; ln = 0.05
+                    lo = np.array([[(cx - 0.285, cy - 0.185, q), (cx + 0.285, cy - 0.185, q), (cx + 0.285, cy - 0.185 + h_, q + ln), (cx - 0.285, cy - 0.185 + h_, q + ln)] for q, h_ in zip(zs, hh)], 'float32'); k.quads(lo, 'plain', N=np.broadcast_to(np.array([0, 0.15, -1]), (len(zs), 3))); tp = lo[:, [3, 2, 2, 3]].copy(); tp[:, 2:, 2] += 0.011; k.quads(tp, 'edge', N=np.broadcast_to(np.array([0, 1, -0.1]), (len(zs), 3)), mark=am * sh); fr_ = lo[:, [3, 2, 2, 3]].copy(); fr_[:, 2:, 1] -= 0.045; fr_[:, :, 2] -= 0.003; k.quads(fr_[am > 0], 'edge', N=np.broadcast_to(np.array([0, 0, -1]), (int(am.sum()), 3)), mark=sh * np.ones(int(am.sum())))
+                    k.box((cx, cy - 0.02, z + 0.290), (0.29, 0.175, 0.005), 'brass')
+        for j in range(5):                                      # five sealed slips, set down one after another
+            q = float(np.clip((c['five'] - 0.25 + 0.17 * j + 0.5 - tau) / 0.6, 0, 1))
+            if q >= 1: continue
+            fw = k.w('main', 0.9, -0.15) if j == 2 else 0.0; g = q * q; yw = (-0.10, 0.06, -0.03, 0.09, -0.07)[j] * (1 - fw); P_ = np.array([(-1.36, -0.68, 0.0, 0.68, 1.36)[j], 0.014 + 1.3 * g, -1.45 - 0.62 * fw - 0.4 * g]); R = (rot_x(-0.6 * g) @ k.flat(yw + 0.6 * g)).astype('float32'); k.sheets([P_], R[None], 'slip', 0.58, 0.385, curl=0.006, gx=5, gy=5); k.lathe(P_ + R @ np.array([0, -0.03, 0.006]), [(0.075, 0.0), (0.083, 0.012), (0.066, 0.026), (0.048, 0.020), (0.0, 0.022)], 'wax', 20, R=R @ np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], 'float32'), sq=0.93)
+        dx, dy = x0 + dc * W_, y0 + dr_ * H_; g = k.flow([(-0.5, -2.7, 1.55, -7.0, -0.02, 1.66), (c['each'] + 0.4, -1.1, 1.85, -7.35, 0.05, 1.66), (c['num'], -0.55, 2.1, -6.6, 0.15, 1.68), (c['num'] + 1.6, 0.15, 3.3, -3.9, dx - 0.05, dy - 0.02), (c['winter'] + 0.3, dx - 0.15, 3.75, -3.0, dx, dy - 0.0), (c['foot'], dx + 0.25, 3.70, -2.8, dx, dy), (c['before'] + 0.3, 0.4, 3.0, -4.3, 0.2, 1.3), (c['five'] + 0.9, -0.1, 2.35, -6.2, 0.0, 0.85), (c['link'] + 0.6, 0.15, 2.35, -5.3, 0.02, 0.45), (k.D + 2, 0.3, 2.3, -5.0, 0.03, 0.40)]); zt = -0.55 * op - 0.9 * k.w('five', 0.9, -0.3)
+        k.eye(g[:3], (g[3], g[4], zt), 1260, (1420, 500 - 70 * k.w('main', 1.0, -0.4))); k.K[0] = 90
+        lw = k.w('winter', 0.5, -0.1) * (1 - k.w('before', 0.4, -0.5)); k.say((dx - 0.36, dy + 0.15, -0.80 * op), 'WINTER', k.LWH, lw, 26, dx=-70, dy=-16); k.say((dx - 0.36, dy + 0.15, -0.42 * op), 'AUTUMN', k.LWH, k.w('autumn', 0.5, -0.1) * (1 - k.w('before', 0.4, -0.5)), 26, dx=-70, dy=-18); sq_ = k.w('share', 0.5, 0.1) * (1 - k.w('before', 0.4, -0.5)); k.lab(1440, 786, 'WHAT SHARE HAS THE FOOTNOTE?', k.LAM, sq_, 27); k.lab(1440, 824, 'A DRAWING, NOT A COUNT', k.LGR, 0.9 * sq_, 21); k.lab(1430, 812, 'THE MAIN GUESS: SOME LINK', k.LWH, k.w('link', 0.5, -0.3), 28)
+        k.shoot(top=None, left=(880, 1220), side=0.10, sun=(-6.5, 6.5, -8.0), at=(0, 1.2, -0.3), width=3.5, col=(3.5, 2.75, 1.9), up=(0, 0, -1) if k.w('five', 0.01, -0.6) < 0.5 else (0, 0.7071, -0.7071), aoc=(0, 1.5, 0), aow=8, aor=0.22, leaves=0.70, lscale=1.5); return k.done()
+
+    F48 = [(0.4221, 2.2774), (0.5711, 2.3457), (0.4023, 2.2606), (0.5371, 3.2462), (0.5873, 2.5321), (0.4464, 2.8315), (0.5695, 2.9459), (0.4335, 1.8947), (0.4347, 2.6762), (0.4697, 2.2164), (0.6945, 2.2716), (0.4636, 1.502), (0.2851, 1.6389), (0.4877, 2.3939), (0.3204, 1.7715), (0.4731, 2.3912), (0.3596, 2.1903), (0.5244, 2.2086), (0.3835, 1.6885), (0.2573, 1.2373), (0.179, 1.2342), (0.1913, 1.3057), (0.1429, 1.2403), (0.2361, 1.5216), (0.1151, 1.2269), (0.107, 1.2207), (0.1197, 1.2131), (0.114, 1.2315), (0.2423, 1.5172), (0.1987, 1.2833), (0.0762, 1.123), (0.1981, 1.5213), (0.0986, 1.1165), (0.1851, 1.5555), (0.429, 1.861), (0.3873, 2.0482), (0.1079, 1.497), (0.1982, 1.3714), (0.301, 1.7861), (0.2277, 1.441), (0.1429, 1.1589), (0.067, 1.2025), (0.1754, 1.2749), (0.2145, 1.0987), (0.3783, 1.619), (0.2494, 1.461), (0.2591, 1.4804), (0.3477, 1.5308)]      # the 48 fields, counted from the tracker's file with the idea's own rule: share of autumn papers with the line, and growth
+    def k_p91threads(s, cfg, u, tau, t):
+        """48 fields on a linen board: amber slips as long as the share with the footnote, paper slips as long as the growth. Each side is put in order, then a thread is run from every field's place on the left to its place on the right. They hardly cross. The top third, then the bottom third, is picked out."""
+        k = s._P91(s, cfg, u, tau, t); c = k.cue; F = np.array(s.F48); n = 48; pt = 0.108; yr = lambda q: 2.72 - pt * np.asarray(q, 'float64'); r1 = np.empty(n); r1[np.argsort(-F[:, 0], kind='stable')] = np.arange(n); r2 = np.empty(n); r2[np.argsort(-F[:, 1], kind='stable')] = np.arange(n); al = np.arange(n); rs = np.random.RandomState(4); ji = rs.uniform(0, 1, n)
+        k.quads([[(-9, 7, 0.05), (9, 7, 0.05), (9, -7, 0.05), (-9, -7, 0.05)]], 'linen', [(0, 0), (9, 0), (9, 7), (0, 7)], N=[(0, 0, -1)], tint=(0.26, 0.40, 0.44)); xl, xr = -1.95, 1.95; WH = np.array([0.60, 0.66, 0.68]); AM_ = np.array([0.95, 0.36, 0.04])
+        mv = lambda key, e, lag: np.array([k.sp((tau - c[key] - lag - e * ji[q]) / 0.95) for q in range(n)]); m1, m2 = mv('rank1', 0.9, -0.35), mv('rank2', 0.75, -0.35); Y1, Y2 = yr(al * (1 - m1) + r1 * m1), yr(al * (1 - m2) + r2 * m2); lf1, lf2 = 0.22 * np.sin(np.pi * np.clip(m1, 0, 1)) * (0.4 + ji), 0.22 * np.sin(np.pi * np.clip(m2, 0, 1)) * (0.4 + ji)
+        top, bot = k.w('top', 0.7, -0.35), k.w('bot', 0.6, -0.35); top = top * (1 - bot); g1, g3 = r1 < 16, r1 >= 32; br = np.where(g1, 1 - 0.86 * bot, np.where(g3, 1 - 0.86 * top, 1 - 0.86 * max(top, bot))); up_ = np.where(g1, top, np.where(g3, bot, 0)) * 0.05; arr = np.clip((tau + 0.55 - 0.9 * np.arange(n) / n) / 0.6, 0, 1); arr = np.array([k.sp(v) for v in arr])
+        for q in range(n):
+            a, b = F[q, 0] * 1.85 * arr[q], F[q, 1] * 0.50 * arr[q]; h = 0.040
+            if a > 0.01: k.box((xl - 0.06 - a / 2, Y1[q], -0.012 - lf1[q] - up_[q]), (a / 2, h, 0.014), 'edge', tint=np.array([1, 1, 1]) * br[q], mark=0.95 * br[q] ** 0.5); k.box((xr + 0.06 + b / 2, Y2[q], -0.012 - lf2[q] - up_[q]), (b / 2, h, 0.014), 'flag', tint=np.array([1, 1, 1]) * br[q] * (1 - 0.85 * k.w('where', 0.6, -0.1) * (1 - k.w('perfect', 0.7, 0.35))) * (0.90 + 0.12 * ji[q]))
+        lead = 4; pf = k.w('where', 0.75, 0.0) * (1 - k.w('perfect', 0.85, 0.05)); tr = np.array([k.w('orders', 1.05, -0.35) if q == lead else k.w('match', 0.9, -1.0 + 1.2 * r1[q] / n) for q in range(n)]); x8 = np.linspace(0, 1, 15)      # one field goes across first; the others follow it down the board
+        for q in range(n):
+            if tr[q] <= 0.003: continue
+            f = x8 * tr[q]; sh_ = min(1.0, F[q, 0] / 0.60) ** 1.3; col = WH * (1 - sh_) + AM_ * sh_; on = max(top * g1[q], bot * g3[q]); ld = (q == lead) * (1 - k.w('match', 0.8, 0.5)); col = col * (1 - pf) + np.array([0.30, 0.62, 0.80]) * pf; yr_ = Y2[q] * (1 - pf) + Y1[q] * pf; z = -0.10 - 0.03 * np.sin(np.pi * f) - 2.2 * up_[q] - 0.05 * ld; k.tube(np.stack([xl + (xr - xl) * f, Y1[q] + (yr_ - Y1[q]) * f - 0.020 * np.sin(np.pi * f) * (1 + 0.5 * math.sin(0.9 * t + q)) * (1 - pf), z + 0 * f], 1), 0.0275 * (1 + 0.15 * on + 0.55 * ld), 'thread', col * br[q] ** 1.6 * (1 + 0.35 * on) * 1.05, 7)
+        Rz = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]], 'float32')
+        if tau > c['rank1'] - 0.5:
+            pn = k.w('rank1', 0.8, 1.2); pn2 = k.w('rank2', 0.8, 0.9)
+            for q in range(n):
+                for v, x, Y in ((pn, xl, Y1), (pn2, xr, Y2)):
+                    if v > 0.02: k.lathe((x, Y[q], 0.04 - 1.0 * (1 - v)), [(0.008, 0.0), (0.008, 0.15), (0.032, 0.155), (0.034, 0.175), (0.0, 0.19)], 'brass', 10, R=Rz)
+        g = k.flow([(-0.5, -1.5, 0.70, -7.9, 0.10, 0.22, 1060), (c['rank1'] + 0.3, -0.6, 0.50, -8.2, 0.16, 0.14, 1060), (c['rank2'] + 0.8, 0.7, 0.20, -8.6, 0.22, 0.02, 1060), (c['match'] + 1.0, 1.0, 0.05, -8.9, 0.24, 0.0, 1060), (c['top'] + 0.9, 0.9, 1.1, -7.9, 0.24, 0.95, 1060), (c['bot'] - 0.5, 0.8, 1.0, -7.8, 0.24, 0.85, 1060), (c['bot'] + 0.9, 0.5, -0.9, -7.9, 0.22, -0.85, 1060), (k.D + 2, 0.4, -1.0, -7.7, 0.22, -0.95, 1060)]); k.eye(g[:3], (g[3], g[4], 0), g[5], (1425, 468)); k.K[0] = 60
+        hd = k.w('rank1', 0.5, 0.3) * (1 - k.w('top', 0.4, -0.5)); hd2 = k.w('rank2', 0.5, 0.1) * (1 - k.w('top', 0.4, -0.5)); k.lab(1180, 828, 'SHARE WITH FOOTNOTE', k.LAM, hd, 24); k.lab(1690, 828, 'GROWTH', k.LWH, hd2, 24)
+        k.say((0, 0.30, -0.3), 'IF IT WERE PERFECT: 1.0', np.array([0.70, 0.92, 1.0]), pf ** 2, 40); k.say((0, 0.30, -0.3), 'THE REAL MATCH: 0.90', k.LAM, k.w('zero', 0.5, 0.0) * (1 - k.w('where', 0.35, -0.3)), 40); k.say((0, yr(r1[lead]) - 0.30, -0.2), 'ONE FIELD, FOLLOWED ACROSS', k.LAM, k.w('orders', 0.4, -0.2) * (1 - k.w('match', 0.4, -0.35)), 24)
+        t_, b2 = k.w('top', 0.5, 0.1) * (1 - k.w('bot', 0.35, -0.75)), k.w('bot', 0.5, 0.0)
+        k.say((0, yr(24), -0.2), 'MEDIAN OF THIS THIRD', k.LGR, t_, 24, dy=-44); k.say((0, yr(24), -0.2), '2.3 TIMES', k.LWH, t_, 54, dy=-10); k.say((0, yr(23), -0.2), 'MEDIAN OF THIS THIRD', k.LGR, b2, 24, dy=-54); k.say((0, yr(23), -0.2), '1.2 TIMES', k.LWH, b2, 54, dy=-20)
+        k.shoot(top=None, left=(880, 1150), side=0.10, sun=(-6.5, 5.0, -7.5), at=(0, 0.1, 0), width=4.9, col=(3.1, 2.4, 1.65), up=(0, 0, -1), aoc=(0, 0, 0), aow=10, aor=0.16, leaves=0.60, lscale=1.4, amber=0.10); return k.done()
+
+    def k_p91block(s, cfg, u, tau, t):
+        """Very close on the cut edges of a pile: winter's 115 sheets, and then the 140 that autumn added come down on top. They lift clear; amber runs through 116 of them, and the 24 without it slide out."""
+        k = s._P91(s, cfg, u, tau, t); c = k.cue; TH = 0.0132; n0, n1 = 115, 140; rs = np.random.RandomState(21); k.table('oak', x=(-9, 9), z=(-6, 4), uv=0.13, tint=(0.8, 0.8, 0.8)); k.quads([[(-12, 9, 4), (12, 9, 4), (12, -0.2, 4), (-12, -0.2, 4)]], 'wall', [(0, 0), (2, 0), (2, 0.8), (0, 0.8)], N=[(0, 0, -1)], tint=(0.55, 0.60, 0.62))
+        hit = c['fourteen'] - 0.05; q = tau - hit; y1 = n0 * TH; fall = (float(np.clip(-q / 0.95, 0, 4)) ** 1.9) * 3.4 if q < 0 else 0.0; sq = 0.045 * math.exp(-5.5 * q) * math.sin(17 * q) if q > 0 else 0.0; op = 0.24 * k.sp(float(np.clip((tau - c['extra'] + 0.25) / 0.9, 0, 1)))
+        mw = np.zeros(n0); mw[[24, 58, 93]] = 1; ru = k.w('eighty', 1.5, -0.35); k.pile(0, 0, n0, TH, 31, w=2.15, h=1.6, top='plain', mess=0.55, ys=np.arange(n0) * TH * (1 - 0.35 * max(0, sq) * np.arange(n0) / n0), tint=(0.93, 0.95, 0.97), mark=mw * ru)
+        mk = np.zeros(n1); mk[rs.permutation(n1)[:116]] = 1; f = np.arange(n1) / n1; lit = mk * np.clip(ru * 1.5 - 0.5 * (0.7 * f + 0.3 * rs.uniform(0, 1, n1)), 0, 1); out_ = k.w('carry', 1.0, 0.0); dx = np.where(mk > 0, 0, -(0.16 + 0.07 * rs.uniform(0, 1, n1)) * np.clip(out_ * 1.4 - 0.4 * (1 - f), 0, 1))
+        # the falling sheets have air between them; the lowest land first, the rest close down on them, and the whole stack leans, rocks once and is still
+        nn = rs.uniform(-1, 1, n1); qi = q - 0.42 * f; air = np.where(qi < 0, np.clip(-qi / 0.55, 0, 1.3) ** 1.4, 0.0) * 0.55; bn = np.where(qi > 0, 0.05 * np.exp(-7 * np.maximum(qi, 0)) * np.abs(np.sin(15 * qi)), 0) * f; sway = (0.055 * math.sin(2.6 * q + 0.5) if q < 0 else 0.055 * math.exp(-3.2 * q) * math.sin(9 * q + 0.5)) * f ** 1.5 + 0.035 * nn * np.minimum(air * 3, 1)
+        if fall < 6: k.pile(0.02, 0.0, n1, TH, 33, w=2.15, h=1.6, top='p0', mess=0.55, y0=0, ys=y1 + fall + op + np.arange(n1) * TH + air * (0.25 + f) + bn, mark=lit, dx=dx + sway)
+        g = k.flow([(-0.5, -1.5, 1.15, -4.4, -0.15, 0.95), (c['fourteen'] - 0.2, -1.1, 1.75, -5.2, 0.10, 1.55), (c['extra'], -0.9, 2.0, -5.3, 0.12, 1.80), (c['carry'], -0.55, 2.55, -4.7, 0.16, 2.35), (k.D + 2, -0.35, 2.6, -4.4, 0.20, 2.45)]); k.eye(g[:3] + np.array([0, 0.012 * (math.exp(-5 * q) * math.sin(30 * q) if q > 0 else 0), 0]), (g[3], g[4], -0.6), 1160, (1395, 470), focus=(0, g[4], -0.8)); k.K[0] = 150
+        e1 = k.w('fourteen', 0.5, 0.3) * (1 - k.w('eighty', 0.4, -0.1)); ym = y1 + op + n1 * TH / 2; k.lab(1745, 380, '14,021', k.LWH, e1, 50); k.lab(1745, 442, 'MORE THAN', k.LGR, e1, 24); k.lab(1745, 472, 'WINTER', k.LGR, e1, 24); e2 = k.w('eighty', 0.5, 0.7); k.lab(1745, 380, '11,636', k.LAM, e2, 50); k.lab(1745, 442, 'WITH THE', k.LAM, e2, 24); k.lab(1745, 472, 'FOOTNOTE', k.LAM, e2, 24); k.lab(1745, 800, 'SHEET = 100', k.LGR, 0.85 * k.w('fourteen', 0.5, 0.6), 21)
+        k.shoot(top=None, left=(870, 1130), side=0.10, at=(0.2, 1.4, 0.2), sun=(-8, 7.0, -4.5), width=4.2, col=(3.4, 2.6, 1.75), leaves=0.7, aor=0.4, amber=0.22); return k.done()
+
+    def k_p91string(s, cfg, u, tau, t):
+        """Five sealed slips; two fall over. Behind them the pile of papers WITHOUT the note, and a red thread stretched level across its top: the guess. The pile rises by a fifth and pushes the thread up. Pencils roll in, leaves come down, and one sheet slides out with an empty foot."""
+        k = s._P91(s, cfg, u, tau, t); c = k.cue; TH = 0.0128; n0, n1 = 112, 136; k.table('oak', uv=0.15, tint=(0.92, 0.92, 0.95)); k.quads([[(-12, 9, 4.5), (12, 9, 4.5), (12, -0.2, 4.5), (-12, -0.2, 4.5)]], 'wall', [(0, 0), (2.4, 0), (2.4, 0.9), (0, 0.9)], N=[(0, 0, -1)], tint=(0.9, 0.95, 0.95)); gr = 0.34 * k.sp(float(np.clip((tau - c['didnot'] + 0.05) / 0.7, 0, 1))) + 0.66 * k.to('fifth', c['fifth'] - c['rose'] + 0.5, 0.15); n = n0 + (n1 - n0) * gr; f = n - int(n); m = int(n); top = k.pile(0, 0, m, TH, 41, top='p1'); top += f * TH
+        slide = k.w('or', 1.5, -0.1); rest = [n0 * TH] * 2; yS = n0 * TH + 0.028; xs = np.linspace(-1.62, 1.62, 41); hw = 0.53; rise = max(0.0, top + 0.014 - yS); tent = rise * np.where(np.abs(xs) < hw, 1.0, np.clip((1.62 - np.abs(xs)) / (1.62 - hw), 0, 1)); hum = sum(a_ * math.exp(-2.6 * (tau - q0)) * math.sin(34 * (tau - q0)) * (np.cos(np.pi * xs / 3.24) if j_ == 0 else np.sin(np.pi * np.clip((np.abs(xs) - hw) / (1.62 - hw), 0, 1))) for j_, (q0, a_) in enumerate(((c['expected'] + 1.05, 0.040), (c['didnot'] + 0.1, 0.045), (c['fifth'] + 0.1, 0.030))) if tau > q0); st = float(k.w('expected', 1.0, 0.1))
+        for sg in (-1, 1): k.lathe((sg * 1.62, 0, -0.15), [(0.17, 0), (0.17, 0.05), (0.05, 0.09), (0.035, 0.30), (0.035, yS - 0.06), (0.055, yS - 0.04), (0.055, yS + 0.05), (0.03, yS + 0.09), (0.0, yS + 0.10)], 'brass', 24)
+        if st > 0.01: q = xs <= -1.62 + 3.24 * st + 1e-6; (k.tube(np.stack([xs, yS + tent + hum, 0 * xs - 0.15], 1)[q], 0.0165, 'thread', (0.80, 0.10, 0.18), 8) if q.sum() > 2 else None)
+        for j in range(5):                                      # the guesses; two of them go over
+            dn = k.sp(float(np.clip((tau - c['wrong'] - 0.05 - 0.28 * (j == 3)) / 0.55, 0, 1))) if j in (1, 3) else 0.0; lv = k.w('expected', 1.1, 0.5); an = -0.22 - 1.34 * dn; x = (j - 2) * 0.60 + 0.04; z = -1.75 - 1.5 * lv; h = 0.60; w_ = 0.52; R = np.stack([(1, 0, 0), (0, math.cos(an), -math.sin(an)), (0, math.sin(an), -math.cos(an))], 1).astype('float32')
+            if lv < 0.99: P_ = np.array([x, 0.012, z]) + R[:, 1] * h / 2; k.sheets([P_], R[None], 'slip', w_, h, gx=5, gy=5, curl=0.01, tint=np.array([1, 1, 1]) * (1 - 0.25 * dn)); k.lathe(P_ + R @ np.array([0, 0.02, 0.006]), [(0.065, 0.0), (0.072, 0.012), (0.056, 0.024), (0.040, 0.018), (0.0, 0.02)], 'wax', 20, R=R @ np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]], 'float32'))
+        for j, (x, z, yw, col) in enumerate(((-1.25, -1.22, 1.38, (0.055, 0.13, 0.16)), (-1.02, -1.30, 1.50, (0.40, 0.20, 0.035)), (-0.77, -1.20, 1.66, (0.30, 0.045, 0.075)))):
+            q = float(np.clip((tau - c['more'] + 0.35 - 0.22 * j) / 1.2, 0, 1)); q = 1 - (1 - q) ** 3
+            if q > 0: k.pencil((x - 3.4 * (1 - q), 0, z), yw, 1.05, col)
+        for j in range(7):
+            r = np.random.RandomState(60 + j).uniform(0, 1, 8); tl = c['autumn'] + 0.55 + 0.33 * j; q = tl - tau; x, z = [(1.05, -1.25), (0.62, -1.5), (1.45, -0.95), (0.2, 0.05), (1.85, -1.4), (-0.25, 0.2), (1.2, -1.75)][j]; y = top + 0.03 if j in (3, 5) else 0.03
+            if q < 2.2: q = max(q, 0); g = 1 - math.exp(-2.2 * q); p = 6.28 * r[0] + 2.6 * q; k.leaf((x + 0.45 * g * math.sin(p), y + 1.25 * q, z + 0.3 * g * math.cos(p * 0.8)), 6.28 * r[1] + 1.5 * q, 0.30 + 0.10 * r[2], (0.9 * g * math.sin(p), 0.9 * g * math.cos(p)), 0.10 + 0.08 * r[3], (0.9 + 0.5 * r[4], 0.75 + 0.55 * r[5], 0.8))
+        if slide > 0: e = slide; k.sheets([(0.03 - 0.02 * e, max(0.016, (top * 0.62) * (1 - e) ** 1.3 + 0.016), -0.25 - 1.42 * e)], (rot_x(-0.25 * math.sin(math.pi * e)) @ k.flat(0.06 * e))[None], 'blank', curl=0.02 + 0.06 * math.sin(math.pi * e), wave=0.008, gx=9, gy=11)
+        g = k.flow([(-0.5, 0.5, 1.15, -5.2, 0.0, 0.42), (c['wrong'] + 0.5, 0.25, 1.20, -5.0, 0.0, 0.48), (c['flat'] - 0.2, -0.35, 1.50, -5.3, 0.0, 0.95), (c['fifth'] + 0.4, -0.2, 1.62, -4.9, 0.0, 1.05), (c['more'] + 0.9, -0.1, 2.1, -5.6, 0.0, 0.66), (c['autumn'] + 1.0, 0.15, 2.3, -5.7, 0.05, 0.62), (c['say'], 0.2, 2.9, -5.0, 0.05, 0.25), (k.D + 2, 0.25, 3.0, -4.7, 0.05, 0.18)]); k.eye(g[:3], (g[3], g[4], -0.5), 1180, (1420, 500), focus=(0, 0.3, -1.75 + 1.1 * k.w('expected', 1.0, 0.2) - 0.7 * k.w('or', 1.2, 0.4))); k.K[0] = 130
+        a = k.w('flat', 0.5, -0.4) * (1 - k.w('didnot', 0.4, 0.2)); k.say((0, yS, -0.5), 'MY GUESS: FLAT', k.LCO, a, 28, dy=-74); b = k.w('fifth', 0.5, -0.5) * (1 - k.w('more', 0.5, 0.9)); k.say((0, top, -0.5), 'UP A FIFTH', k.LCO, b, 30, dy=-88); lo = k.w('expected', 0.5, 0.9) * (1 - k.w('more', 0.4, -0.3)); k.lab(1420, 806, 'PAPERS WITHOUT THE FOOTNOTE, IN MATHEMATICS', k.LWH, lo, 24); k.lab(1420, 814, 'NOT SAID', k.LWH, k.w('say', 0.5, -0.5), 28)
+        sl_ = 1 - k.w('expected', 1.6, 0.2)
+        k.shoot(top=None, left=(880, 1200), side=0.10, at=(0.1, 0.7, 0.2), sun=(-9 + 2.5 * sl_, 6.5 - 1.0 * sl_, -4.2 - 4.8 * sl_), sky=(0.30 + 0.14 * sl_, 0.37 + 0.13 * sl_, 0.46 + 0.10 * sl_), width=5.0, leaves=0.7, aor=0.5); return k.done()
+
+    def k_p91uses(s, cfg, u, tau, t):
+        """From straight above. A hundred papers on a wooden desk: 23 get an amber flag, research. Across to a hundred on a steel bench: 5. Then both together with the flags for writing help, 27 and 14. At the end the amber is back, and the light stays on the desk."""
+        k = s._P91(s, cfg, u, tau, t); c = k.cue; rs = np.random.RandomState(12); GX = 3.95; k.table('walnut', x=(-14, 0.35), z=(-16, 10), uv=0.15, n=12); k.table('linen', x=(0.35, 14), z=(-16, 10), uv=0.5, n=10, tint=(0.50, 0.56, 0.60)); k.box((0.35, 0.02, 0), (0.05, 0.03, 9), 'steel', grain=2)
+        r5, r6 = c['theory'], c['inst']; am = [(23, c['t23'] - 0.25, 1.25), (5, c['five'] - 0.80, 0.55)]; wr = [(27, c['writing'] + 0.35, 1.3), (14, c['writing'] + 0.75, 1.1)]; off = k.w('writing', 0.5, -0.35); on2 = k.w('but', 0.6, 0.5); P, M_, R_ = [], [], []; fl = []
+        for g_ in (0, 1):
+            o1, o2 = rs.permutation(100), rs.permutation(100); cx = -GX if g_ == 0 else GX
+            for q in range(100):
+                i, j = q % 10, q // 10; v = rs.uniform(-1, 1, 3); x, z = cx + (i - 4.5) * 0.635 + 0.055 * v[0], (4.5 - j) * 0.80 + 0.055 * v[1]; yw = 0.17 * v[2]; d = 0.0; spn = 0.0
+                if g_ == 0: dq = float(np.clip((0.15 + (c['did'] + 0.5) * ((9 - j) * 10 + (i if j % 2 else 9 - i)) / 100.0 + 0.55 - tau) / 0.85, 0, 1)); d = dq ** 1.7; spn = d
+                P.append((x + 1.3 * spn, 0.010 + 0.003 * ((i + 2 * j) % 3) + 1.5 * d * (1.2 - 0.5 * d), z - 4.2 * spn)); R_.append(rot_x(-0.55 * math.sin(math.pi * min(1, spn * 1.6)) * (spn > 0)) @ k.flat(yw + 1.1 * spn * v[0])); M_.append('p%d' % ((i * 3 + j) % 4)); w1 = int(np.nonzero(o1 == q)[0][0]); w2 = int(np.nonzero(o2 == q)[0][0]); m, a, sp_ = am[g_]
+                if w1 < m: e = max(float(np.clip((tau - a - sp_ * w1 / m) / 0.45, 0, 1)) * (1 - off), on2); (fl.append((x, z, yw, e, 0)) if e > 0.01 else None)
+                m, a, sp_ = wr[g_]
+                if w2 < m: e = float(np.clip((tau - a - sp_ * w2 / m) / 0.45, 0, 1)) * (1 - k.w('but', 0.5, 0.1)); (fl.append((x, z, yw, e, 1)) if e > 0.01 else None)
+        k.sheets(P, np.array(R_), M_, 0.50, 0.65, curl=0.006, wave=0.003, ph=[p[0] * 2 for p in P], gx=4, gy=5)
+        for x, z, yw, e, kd in fl: d = (1 - k.sp(e)); k.sheets([(x + 0.03, 0.026 + 0.5 * abs(d), z - 0.12 - 0.3 * d)], (rot_x(-0.8 * d) @ k.flat(yw + 0.05))[None], 'edge', 0.49, 0.30, curl=0.016, gx=4, gy=4, tint=(0.95, 0.95, 0.95) if kd == 0 else (0.95, 0.16, 0.36), mark=1.0 if kd == 0 else 0.0, )
+        # on "reasoning on paper" the pencil gets up and works along a line, then lies down again
+        pw = k.w('reason', 0.7, -0.35) * (1 - k.w('t23', 0.6, -0.15)); px_ = -GX + 1.15 + 0.35 * math.sin(2.1 * (tau - c['reason'])) * pw + 0.03 * math.sin(19 * tau) * pw; rest_ = np.array([-GX + 3.60, 0.045, 0.9]); tip = np.array([px_, 0.0, -0.95]); ax_ = np.array([math.cos(1.75), 0, -math.sin(1.75)]) * (1 - pw) + np.array([-0.42, -0.80, 0.42]) * pw; ax_ = ax_ / np.linalg.norm(ax_); mid = rest_ * (1 - pw) + (tip - ax_ * 0.78) * pw + np.array([0, 0.5 * math.sin(math.pi * pw), 0]); sd_ = np.cross(ax_, (0, 1, 0)); sd_ = sd_ / np.linalg.norm(sd_); k.pencil(mid, 0, 1.5, (0.055, 0.13, 0.16), y=0.0, R=np.stack([sd_, ax_, np.cross(sd_, ax_)], 1)); k.pencil((-GX - 3.42, 0, -1.2), 1.35, 1.4, (0.38, 0.19, 0.035))
+        # a brass lens barrel and a calliper: the bench's own tools
+        k.lathe((GX + 3.65, 0.0, 1.5), [(0.42, 0), (0.42, 0.10), (0.34, 0.14), (0.34, 0.50), (0.38, 0.52), (0.38, 0.62), (0.30, 0.62), (0.28, 0.45), (0.0, 0.44)], 'brass', 40); k.box((GX + 3.62, 0.05, -1.3), (0.07, 0.03, 1.15), 'steel', grain=2); k.box((GX + 3.45, 0.06, -0.35), (0.26, 0.045, 0.09), 'steel'); k.box((GX + 3.45, 0.06, -1.05), (0.26, 0.05, 0.16), 'steel')
+        b_ = c['inst']; g = k.flow([(-0.5, -GX - 1.6, 4.6, -7.6, -GX - 0.1, -1.1), (c['did'], -GX - 0.5, 6.9, -8.6, -GX, -0.55), (c['t23'], -GX + 0.3, 8.2, -7.9, -GX, -0.35), (b_ - 0.4, -GX + 0.7, 8.3, -7.8, -GX + 0.05, -0.35), (b_ + 1.35, GX - 0.5, 8.2, -7.9, GX, -0.35), (c['writing'] - 0.4, GX - 0.7, 8.2, -7.8, GX - 0.05, -0.35), (c['writing'] + 1.9, 0.3, 13.9, -14.0, 0.0, -0.9), (c['but'], 0.1, 13.8, -13.9, 0.0, -0.9), (c['but'] + 2.6, -1.9, 9.9, -10.3, -2.0, -0.7), (k.D + 2, -2.5, 9.0, -9.6, -2.5, -0.65)]); k.eye(g[:3], (g[3], 0, g[4]), 1180, (1430, 430)); k.K[0] = 70
+        one = k.w('t23', 0.5, 0.4) * (1 - k.w('inst', 0.5, 0.0)); k.lab(1430, 804, 'RESEARCH: 23 IN 100', k.LAM, one, 32); k.lab(1430, 804, 'RESEARCH: 5 IN 100', k.LAM, k.w('five', 0.5, -0.1) * (1 - k.w('writing', 0.4, -0.3)), 32)
+        xa, xb = [float(k.pr((v * GX, 0, -4.2))[0]) for v in (-1, 1)]; wa = k.w('writing', 0.5, 1.5) * (1 - k.w('but', 0.4, -0.1)); yb = 738; k.lab(xa, yb, 'WRITING: 27 IN 100', k.ROS * 1.05, wa, 26); k.lab(xb, yb, 'WRITING: 14 IN 100', k.ROS * 1.05, wa, 26); k.lab(xa, yb + 34, 'THEORY FIELDS', k.LWH, wa, 22); k.lab(xb, yb + 34, 'WITH INSTRUMENTS', k.LWH, wa, 22)
+        both = k.w('writing', 1.6, 0); k.shoot(top=None, left=(880, 1090), side=0.10, sun=(float(g[0]) - 9, 9.5, 4.0), at=(float(g[0]) * (1 - 0.15 * both), 0, 0), width=6.0 + 6.5 * both, leaves=0.55, lscale=1.5 + 1.2 * both, aow=22, aoc=(0, 0, 0), aor=0.20, amber=0.12, col=(2.6, 2.05, 1.42), pool=(-GX, 0, 0, 4.5, 8.5, 1 - 0.62 * k.w('but', 1.4, 0.6))); return k.done()
+
+    def k_p91evening(s, cfg, u, tau, t):
+        """The same desk at night, one lamp. A pile doubles beside a thin bound book that does not. Then amber runs up the pile's edges and the pile is no higher. Last, forty sheets from each season are dealt out under the lamp, to be read."""
+        k = s._P91(s, cfg, u, tau, t); c = k.cue; TH = 0.0084; k.table('oak', uv=0.15, x=(-11, 11), z=(-6, 5), n=14); k.quads([[(-12, 9, 5), (12, 9, 5), (12, -0.2, 5), (-12, -0.2, 5)]], 'wall', [(0, 0), (2.4, 0), (2.4, 0.9), (0, 0.9)], N=[(0, 0, -1)], tint=(0.8, 0.9, 1.0)); xp, xl = -1.55, 0.92
+        n0, n1 = 62, 124; dl = k.w('next', 2.6, 0.0); rs = np.random.RandomState(14); tl = c['double'] - 0.25 + (c['knows'] - c['double'] - 0.2) * np.sort(rs.uniform(0, 1, n1 - n0)); dn = n0 + int(np.searchsorted(tl, tau)); f = np.arange(400) / n1; lit = (np.random.RandomState(5).uniform(0, 1, 400) < 0.8) * np.clip(k.w('declare', c['raise'] - c['declare'] + 1.2, 0.0) * 1.6 - 0.6 * f, 0, 1); k.pile(xp, 0.15, dn, TH, 51, top='p2', mark=lit, w=1.0, h=1.3)
+        r = np.random.RandomState(15).uniform(0, 1, (n1, 8)); fa = []
+        for j in range(dn, n1):
+            q = tl[j - n0] - tau
+            if q > 1.9: break
+            g = 1 - math.exp(-2.2 * q); p = 6.28 * r[j, 0] + 2.8 * q; fa.append(((xp + 0.5 * g * (r[j, 1] - 0.5) * 2 * min(q, 1) + 0.25 * g * math.sin(p), dn * TH + 0.01 + 1.5 * q, 0.15 + 0.3 * g * math.cos(p)), rot_y((r[j, 2] - 0.5) * 3 * g * min(1, q)) @ rot_x(0.6 * g * math.sin(p)) @ rot_z(0.4 * g * math.cos(p)) @ k.flat(0), 'p%d' % (j % 4), 0.08 * g))
+        if fa: k.sheets([v[0] for v in fa], np.array([v[1] for v in fa]), [v[2] for v in fa], curl=[v[3] for v in fa], gx=4, gy=5)
+        # what the field knows: one thin bound book
+        bx = -0.16; k.box((bx, 0.045, 0.1), (0.44, 0.038, 0.58), 'edge', tint=(0.9, 0.88, 0.85)); [k.box((bx, y, 0.1), (0.47, 0.010, 0.61), 'paint', tint=(0.20, 0.035, 0.065)) for y in (0.010, 0.092)]; k.box((bx - 0.465, 0.051, 0.1), (0.012, 0.051, 0.61), 'paint', tint=(0.20, 0.035, 0.065)); k.quads([[(bx - 0.20, 0.1035, 0.36), (bx + 0.20, 0.1035, 0.36), (bx + 0.20, 0.1035, 0.20), (bx - 0.20, 0.1035, 0.20)]], 'plain', [(0, 0), (0.4, 0), (0.4, 0.2), (0, 0.2)], N=[(0, 1, 0)])
+        # one of the papers is drawn out under the lamp, looked at, and put back: right, or worth reading? This film cannot say
+        lk = k.w('whether', 1.5, -0.2) * (1 - k.w('field', 1.0, -0.75)); P_ = np.array([xp + (0.62 - xp) * lk, 62 * TH * (1 - lk) ** 1.5 + 0.015 + 0.16 * math.sin(math.pi * lk), 0.15 - 1.08 * lk])
+        if 0.002 < lk: k.sheets([P_], (rot_x(-0.22 * math.sin(math.pi * lk)) @ k.flat(0.10 * lk))[None], 'p0', 0.98, 1.27, curl=0.02 + 0.03 * math.sin(math.pi * lk), wave=0.008, gx=9, gy=11)
+        # a link that is not a cause: two leaves come down in step, and nothing joins them
+        for sg in (-1, 1):
+            q = c['cause'] + 0.15 - tau
+            if q < 2.9 and tau > c['link'] - 1.0: q = max(q, 0.0); g_ = 1 - math.exp(-2.0 * q); p = 2.9 * q; k.leaf((0.36 + 0.62 * sg + 0.34 * g_ * math.sin(p), 0.035 + 0.62 * q, -0.64 + 0.10 * g_ * math.cos(p)), 0.5 + 0.9 * q, 0.40, (0.7 * g_ * math.sin(p + 0.6), 0.8 * g_ * math.cos(p)), 0.12, (1.15, 0.95, 0.8))
+        # a rule is stood against the pile: when the amber has run up its edges, the height is what it was
+        ru = k.w('rule', 1.1, -0.1) * (1 - k.w('next', 0.7, -0.5)); hr = n1 * TH + 0.02
+        if ru > 0.01:
+            rx, rz = xp - 0.60 - 3.0 * (1 - ru), -0.52; k.box((rx, 0.70, rz), (0.062, 0.70, 0.012), 'brass', grain=1); [k.box((rx + 0.062 - w_, 0.07 * (i + 1), rz - 0.0135), (w_, 0.0045, 0.002), 'dark') for i in range(19) for w_ in ((0.040 if i % 5 == 4 else 0.022),)]; ln_ = k.w('rule', 0.8, 0.8) * (1 - k.w('next', 0.5, -0.6)); (k.tube([(rx - 0.03, hr, rz - 0.03), (rx - 0.03 + 1.45 * ln_, hr, rz - 0.03)], 0.011, 'thread', (0.80, 0.10, 0.18), 7) if ln_ > 0.02 else None)
+        # the lamp
+        k.lathe((xl + 0.62, 0, 0.55), [(0.36, 0.0), (0.36, 0.05), (0.30, 0.075), (0.06, 0.10), (0.035, 0.16), (0.032, 1.80), (0.0, 1.81)], 'brass', 36); arm = np.array([(xl + 0.62, 1.75, 0.55), (xl + 0.55, 1.91, 0.52), (xl + 0.35, 2.01, 0.42), (xl + 0.12, 2.00, 0.30), (xl, 1.91, 0.22)]); k.tube(arm, 0.030, 'brass', seg=10); k.lathe((xl, 1.47, 0.22), [(0.58, 0.0), (0.56, 0.03), (0.30, 0.28), (0.16, 0.40), (0.05, 0.45), (0.0, 0.46)], 'paint', 40, (0.030, 0.105, 0.085)); k.lathe((xl, 1.485, 0.22), [(0.545, 0.0), (0.285, 0.26), (0.0, 0.36)], 'lamp', 32, (2.3, 1.65, 0.90)); k.lathe((xl, 1.49, 0.22), [(0.0, 0.0), (0.09, 0.03), (0.11, 0.10), (0.06, 0.2), (0.0, 0.22)], 'lamp', 16, (5, 4.2, 2.8))
+        k.lathe((2.55, 0, -0.35), [(0.0, 0.01), (0.21, 0.01), (0.23, 0.04), (0.235, 0.42), (0.225, 0.43), (0.21, 0.42), (0.205, 0.33), (0.0, 0.33)], 'paint', 36, (0.24, 0.22, 0.19)); k.tube([(2.55 + 0.23 + 0.13 * math.sin(a), 0.23 + 0.12 * math.cos(a), -0.35) for a in np.linspace(0, math.pi, 12)], 0.024, 'paint', (0.24, 0.22, 0.19), 10)
+        # forty and forty, dealt in two long overlapping rows
+        for g_, x0 in enumerate((-1.42, 1.30)):
+            P, R_, M_, Z_ = [], [], [], []; rj = np.random.RandomState(70 + g_).uniform(-1, 1, (40, 3))
+            for j in range(40):
+                q = float(np.clip((tau - c['forty'] + 0.55 - 0.034 * j - 0.45 * g_) / 0.85, 0, 1))
+                if q <= 0: continue
+                e = 1 - (1 - q) ** 3; i_, rw = j % 10, j // 10; tx, tz = x0 + (i_ - 4.5) * 0.232 + 0.010 * rj[j, 0], -0.84 - 0.305 * rw + 0.010 * rj[j, 1]; sx, sy, sz = xp, dn * TH, 0.15; P.append((sx + (tx - sx) * e, sy * (1 - e) + 0.35 * math.sin(math.pi * e) * (1 - e) + 0.012, sz + (tz - sz) * e)); R_.append(rot_x(-0.3 * math.sin(math.pi * e)) @ k.flat(0.07 * rj[j, 2] * e + 1.2 * (1 - e) * rj[j, 0])); M_.append('p%d' % (j % 4)); Z_.append(0.205 + 0.5 * (1 - e) ** 2)
+            if P: k.sheets(P, np.array(R_), M_, Z_, np.array(Z_) * 1.3, curl=0.010, gx=4, gy=5, tint=(0.78 + 0.08 * rj[:len(P), 2])[:, None] * np.ones((1, 3)))
+        rd = k.w('read', c['claim'] - c['read'] + 0.2, -0.3)
+        if rd > 0: ca = np.linspace(0, 2 * np.pi, 41); cx, cz = -0.75 + 1.15 * rd, -1.45 + 0.10 * math.sin(3 * rd); k.tube(np.stack([cx + 0.27 * np.cos(ca), 0 * ca + 0.18, cz + 0.27 * np.sin(ca)], 1), 0.026, 'brass', seg=10); k.tube([(cx + 0.28, 0.15, cz - 0.05), (cx + 0.42, 0.14, cz - 0.12), (cx + 0.86, 0.11, cz - 0.34)], [0.022, 0.040, 0.046], 'paint', (0.12, 0.05, 0.02), 12)
+        g = k.flow([(-0.5, 1.3, 1.9, -7.6, 0.35, 0.72), (c['field'], 0.2, 1.75, -6.6, -0.30, 0.66), (c['knows'], -0.3, 1.70, -6.2, -0.45, 0.66), (c['rule'], -0.6, 1.75, -5.7, -0.75, 0.66), (c['anything'], -0.5, 1.80, -5.5, -0.70, 0.64), (c['forty'] + 0.9, 0.15, 3.0, -6.3, -0.03, 0.18), (k.D + 2, 0.30, 3.15, -5.9, 0.0, 0.05)]); k.eye(g[:3], (g[3], g[4], -0.3), 1500, (960, 625 - 35 * dl), focus=(0, 0.3, -0.4 - 0.9 * dl)); k.K[0] = 150; k.K[3] = 0.35
+        a = k.w('double', 0.5, 0.0) * (1 - k.w('link', 0.5, -0.2)); X_ = lambda x, z=-0.55: float(k.pr((x, 0, z))[0]); k.lab(X_(xp), 822, 'OUTPUT', k.LWH, a, 27); k.lab(X_(bx), 822, 'WHAT IT KNOWS', k.LWH, k.w('knows', 0.5, -0.9) * (1 - k.w('link', 0.5, -0.2)), 27); k.lab(X_(xp) + 40, 826, 'MORE FOOTNOTES, SAME PILE', k.LAM, k.w('raise', 0.5, 0.3) * (1 - k.w('next', 0.4, -0.5)), 27)
+        b = k.w('season', 0.5, 0.0); k.lab(X_(-1.42, -1.6), 826, 'WINTER: 40', k.LWH, b, 27); k.lab(X_(1.30, -1.6), 826, 'AUTUMN: 40', k.LWH, b, 27)
+        k.shoot(top=(430 + 110 * dl, 600 + 80 * dl), floor=0.34 - 0.16 * dl, sun=(xl - 0.02, 1.585, 0.20), at=(xl - 0.10, 0, 0.10), width=4.3, col=(3.5, 2.45, 1.30), soft=0.16, sky=(0.060, 0.095, 0.15), bounce=(0.10, 0.065, 0.035), leaves=0.0, window=(0, 0, 0), cone=(0.80, 1.06), pool=(xl - 0.5, 0, -0.5, 1.5, 6.0, 0.25), aor=0.5, amber=0.40, gloss=0.1, bg=(0.01, 0.015, 0.02)); return k.done()
+    # <<< new_kinds_idea91.py
     def k_twin(s, cfg, u, tau, t):
         """Two columns growing side by side from the same floor over the same years ('grow'): the median paper in pages and the mean abstract in words, each drawn against its own 2019 height, so the two rises can be compared."""
         n, r, g, P, C, S = s.base(); grow = s.kv(cfg, 'grow', u, [0, 1], [0.1, 0.65]); cols = ((-0.5, 11, 18, 'THE PAPER', '%d PAGES', s.CORAL * 2.0), (0.5, 144, 180, 'ITS ABSTRACT', '%d WORDS', np.array([0.4, 1.0, 0.85], 'float32') * 1.5)); m = (n - 2000) // 2; base = -0.62

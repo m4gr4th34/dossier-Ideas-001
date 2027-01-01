@@ -1,0 +1,537 @@
+[
+ {
+  "id": "s1",
+  "label": "WHY CARE",
+  "look": "particles",
+  "theme": "rose",
+  "series": "IDEA LOG  ·  IDEA 91",
+  "layout": "hero",
+  "thumb_at": 0.8,
+  "screen": [
+   {
+    "t": "title",
+    "text": "Where did all the papers come from?",
+    "st": 0,
+    "px": 80,
+    "reveal": "words"
+   },
+   {
+    "t": "bar",
+    "text": "Mathematics on arXiv, 2026: more than twice as many papers by autumn.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "In the first three months of 2026, mathematicians posted about eleven and a half thousand new papers. In three months of autumn, they posted more than twenty-five thousand.",
+    0
+   ],
+   [
+    "It is hard to believe the number of mathematicians doubled. So where did the papers come from?",
+    1
+   ],
+   [
+    "There is one clue. It is a footnote. And it sits on most of the new ones.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "p91fall",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "posted": 4.2,
+    "papers": 8.7,
+    "thousand": 6.9,
+    "autumn": 10.5,
+    "twenty": 12.8,
+    "in3": 9.5,
+    "thou2": 14.17,
+    "hard": 14.83,
+    "so": 19.0,
+    "clue": 22.2,
+    "footnote": 23.9,
+    "most": 25.9
+   },
+   "thumb": 28.099999999999998,
+   "fit": [
+    960,
+    600,
+    1.0
+   ]
+  }
+ },
+ {
+  "id": "s2",
+  "label": "THE FOOTNOTE",
+  "screen": [
+   {
+    "t": "title",
+    "text": "The footnote",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "A line in the paper: an AI tool helped with this.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "A tracker searches every new paper for that line.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "THE TRACKER: EPOCH AI, AS IT REPORTS",
+    "st": 1
+   }
+  ],
+  "parts": [
+   [
+    "More and more papers now carry a line saying an AI tool helped. With the writing, with the code, or with the research itself.",
+    0
+   ],
+   [
+    "A research group called Epoch AI searches every new paper for that line. Field by field, month by month.",
+    1
+   ],
+   [
+    "So I can put a simple question to its count. Did the fields with the most footnotes grow the most?",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "p91foot",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "line": 2.82,
+    "helped": 4.42,
+    "writing": 6.32,
+    "code": 7.42,
+    "research": 8.92,
+    "group": 10.92,
+    "searches": 13.32,
+    "field": 15.82,
+    "month": 17.02,
+    "question": 18.52,
+    "ask": 21.72,
+    "most": 22.72,
+    "grow": 24.12
+   }
+  }
+ },
+ {
+  "id": "s3",
+  "label": "THE TEST",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Forty-eight fields",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "48 fields of physics, mathematics and statistics.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Winter, January to March, against autumn, September to November.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Five guesses, written first.",
+    "st": 1,
+    "col": "amber",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "Forty-eight fields. For each one, two numbers. How much did it grow from winter to autumn? And in autumn, what share of its papers carry the footnote?",
+    0
+   ],
+   [
+    "Before looking, I wrote down five guesses. The main one was modest: some link between the two.",
+    1
+   ]
+  ],
+  "viz": {
+   "kind": "p91drawers",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "fields": 0.44,
+    "each": 2.0,
+    "num": 3.4,
+    "two": 4.4,
+    "winter": 6.6,
+    "autumn": 7.2,
+    "share": 9.7,
+    "foot": 12.11,
+    "before": 13.2,
+    "five": 14.5,
+    "main": 16.4,
+    "link": 18.3
+   }
+  }
+ },
+ {
+  "id": "s4",
+  "label": "THE ANSWER",
+  "screen": [
+   {
+    "t": "title",
+    "text": "They line up",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "Rank correlation: 0.90.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Most footnotes: grew 2.3 times.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Fewest footnotes: grew 1.2 times.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "It is not some link. Rank the fields by footnotes, rank them by growth, and the two orders nearly match. The correlation is zero point nine, where one would be a perfect match.",
+    0
+   ],
+   [
+    "The third of fields with the most footnotes typically grew two point three times.",
+    1
+   ],
+   [
+    "The third with the fewest grew one point two.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "p91threads",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "rank1": 3.91,
+    "rank2": 5.71,
+    "orders": 7.71,
+    "match": 8.51,
+    "zero": 11.21,
+    "where": 12.81,
+    "perfect": 14.73,
+    "top": 15.65,
+    "bot": 21.64
+   }
+  }
+ },
+ {
+  "id": "s5",
+  "label": "MATHEMATICS",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Mathematics, counted",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "Extra papers in one season: 14,021.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "With the footnote: 11,636. That is 83%.",
+    "st": 1,
+    "col": "amber",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "Take mathematics alone. Autumn brought fourteen thousand more papers than winter.",
+    0
+   ],
+   [
+    "Of those extra papers, eighty-three in a hundred carry the footnote.",
+    1
+   ]
+  ],
+  "viz": {
+   "kind": "p91block",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "take": 0.44,
+    "fourteen": 3.51,
+    "winter": 6.06,
+    "extra": 6.21,
+    "eighty": 7.91,
+    "carry": 10.41
+   }
+  }
+ },
+ {
+  "id": "s6",
+  "label": "WHAT I GOT WRONG",
+  "screen": [
+   {
+    "t": "title",
+    "text": "What I got wrong",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "My guess: papers without the footnote stay flat.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "They rose too: up 21% in mathematics.",
+    "st": 1,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "3 of 5 guesses held.",
+    "st": 1,
+    "col": "amber",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "Two of my guesses were wrong, both in the same way. I expected the papers without the footnote to stay flat.",
+    0
+   ],
+   [
+    "They did not. In mathematics they rose by a fifth. Maybe more people are writing. Maybe autumn is simply busier. Or some use the tools and do not say so.",
+    1
+   ]
+  ],
+  "viz": {
+   "kind": "p91string",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "two": 0.45,
+    "wrong": 2.15,
+    "expected": 4.95,
+    "flat": 8.44,
+    "didnot": 9.39,
+    "rose": 12.45,
+    "fifth": 13.95,
+    "more": 15.05,
+    "autumn": 17.05,
+    "or": 19.85,
+    "say": 22.73
+   }
+  }
+ },
+ {
+  "id": "s7",
+  "label": "WHAT FOR",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Not just spelling",
+    "st": 0,
+    "size": 68,
+    "px": 72
+   },
+   {
+    "t": "bar",
+    "text": "Theory fields: 23% of papers credit the AI with research.",
+    "st": 1,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Fields that work with instruments: 5%.",
+    "st": 1,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Writing help is still the commonest use in both.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "NOVEMBER 2026  ·  AS EPOCH AI REPORTS  ·  FIELDS SORTED BY NAME BEFORE THE COUNT",
+    "st": 1
+   }
+  ],
+  "parts": [
+   [
+    "One more count, from the same tracker. What do the footnotes say the AI did?",
+    0
+   ],
+   [
+    "In theory fields, where the work is reasoning on paper, twenty-three papers in a hundred credit it with research itself. In fields that work with instruments, five.",
+    1
+   ],
+   [
+    "Writing help is still the most common use in both groups. But where research can be done on paper, the tools are already being credited with research.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "p91uses",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "one": 0.47,
+    "what": 3.67,
+    "theory": 7.49,
+    "t23": 11.17,
+    "inst": 16.67,
+    "five": 18.9,
+    "writing": 19.77,
+    "both": 22.77,
+    "did": 4.77,
+    "reason": 9.97,
+    "but": 23.67
+   }
+  }
+ },
+ {
+  "id": "s8",
+  "label": "NEXT",
+  "layout": "hero",
+  "screen": [
+   {
+    "t": "title",
+    "text": "More papers is not more truth",
+    "st": 0,
+    "size": 68,
+    "px": 76
+   },
+   {
+    "t": "bar",
+    "text": "A count of papers is not a count of results.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Next: forty papers from each season, read for what they claim.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "IDEA 91  ·  ONE RUN  ·  FIGURES AS EPOCH AI REPORTS THEM  ·  A LINK, NOT A CAUSE",
+    "st": 0
+   }
+  ],
+  "parts": [
+   [
+    "What this cannot tell you is whether the extra papers are right, or worth reading. A field can double its output without doubling what it knows.",
+    0
+   ],
+   [
+    "And a link is not a cause. A rule that asks authors to declare would raise the footnotes without raising anything else.",
+    1
+   ],
+   [
+    "Next, forty papers from each season, read for what they actually claim.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "p91evening",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "what": 0.5,
+    "worth": 5.1,
+    "whether": 2.3,
+    "field": 6.6,
+    "double": 7.4,
+    "knows": 9.98,
+    "link": 10.73,
+    "cause": 13.1,
+    "rule": 13.2,
+    "declare": 15.7,
+    "raise": 17.4,
+    "anything": 20.51,
+    "next": 21.6,
+    "forty": 22.2,
+    "season": 23.6,
+    "read": 24.8,
+    "claim": 26.93
+   }
+  }
+ }
+]
