@@ -559,3 +559,16 @@ flat black shapes, one gold eye), perched, in place of the first one. Chosen by 
 looks toward the lamp as it catches, shakes its feathers out and turns to look at us. Same interface, length and
 sequence; `render2.py` unchanged; the corner mark still shows the first raven. Films built before this entry keep the
 first raven. Its cache file (`finale_lamplight_ink_cache.npz`, about 154 MB, rebuilt if missing) is not kept here.
+
+142. 1 to 2 Jan 2027, remake of the 26 December research log: "Does inequality slow growth? Between countries, yes.
+Within one country, no sign" (episode `episodes/research-log-inequality-between-and-within.json`, timing `.times.py`;
+pictures by the Opus helper as a lit scene drawn by `sky26.c`: one balloon per country per decade over a valley, its
+panels the shares of income, wooden spars for the tilt of growth against inequality, mist where nothing can be told, a
+silk tie for one country's own past). The research was redone first: a further check with six predictions written before
+its one run, published in the economics dossier. Faults caught before the paid voice: the script said four rechecked
+studies where the paper re-ran three; bars that showed an answer before it was said. A fault caught after the second
+build: a label naming the poor end stood over the rich end for three seconds; fixed and built again, because a label on
+screen has to be true. Take 2 added motion blur on fast moves (take 1 had about 100 frames flagged, the final file none).
+First film with the ending of entry 141 drawn finer (the tree and lettering slimmed, chosen by the author). Two machine
+restarts killed one build; a notes file beside the picture code now records what is built and what is running. Not
+judged: play at full speed, the sound by ear, a television. Not to be reused in other videos.

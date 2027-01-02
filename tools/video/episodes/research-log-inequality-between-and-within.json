@@ -1,0 +1,683 @@
+[
+ {
+  "id": "s1",
+  "label": "WHY CARE",
+  "look": "particles",
+  "theme": "teal",
+  "series": "RESEARCH LOG  ·  INEQUALITY AND GROWTH",
+  "layout": "hero",
+  "thumb_at": 0.8,
+  "screen": [
+   {
+    "t": "title",
+    "text": "Does inequality slow growth?",
+    "st": 0,
+    "px": 84,
+    "reveal": "words"
+   },
+   {
+    "t": "bar",
+    "text": "One famous answer, from 2000: it depends how rich the country is.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "Does a wide gap between rich and poor slow a country down? Arguments about taxes turn on the answer.",
+    0
+   ],
+   [
+    "Inequality has a standard measure, the Gini index. Zero means everyone has the same. A hundred means one person has it all.",
+    1
+   ],
+   [
+    "In 2000, the Harvard economist Robert Barro reported a famous answer: it depends how rich the country is. In poor countries, more inequality went with slower growth. In rich ones, with faster growth.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "r6ask",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "does": 0.4,
+    "wide": 0.8,
+    "gap": 1.2,
+    "rich": 2.1,
+    "poor": 2.5,
+    "slow": 3.0,
+    "down": 4.0,
+    "taxes": 6.0,
+    "turn": 6.6,
+    "answer": 7.85,
+    "ineq": 8.9,
+    "measure": 10.6,
+    "gini": 11.4,
+    "zero": 12.9,
+    "everyone": 13.8,
+    "same": 15.0,
+    "hundred": 15.0,
+    "onehas": 16.3,
+    "all": 17.64,
+    "in2000": 18.64,
+    "barro": 21.3,
+    "famous": 22.4,
+    "depends": 24.2,
+    "howrich": 25.0,
+    "poorc": 26.5,
+    "more": 27.9,
+    "went": 29.2,
+    "slower": 29.7,
+    "slowend": 30.8,
+    "richc": 31.1,
+    "faster": 32.5,
+    "end": 33.28
+   },
+   "thumb": 16.4,
+   "fit": [
+    1520,
+    430,
+    0.93
+   ]
+  }
+ },
+ {
+  "id": "s2",
+  "label": "THE BET",
+  "screen": [
+   {
+    "t": "title",
+    "text": "I bet against it. I lost.",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "My bet, written first: the pattern will not survive.",
+    "st": 0,
+    "col": "amber",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Poorest third: 10 more Gini points, about 0.7 points less growth a year.",
+    "st": 1,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Richest third: nothing that can be told from zero.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "HEIGHT: GROWTH AFTER ALLOWING FOR INCOME AND DECADE  ·  ASSOCIATION ONLY",
+    "st": 0
+   }
+  ],
+  "parts": [
+   [
+    "His data ended in the mid-nineties. So I took three decades up to 2015, 141 countries, and wrote my bet down first: the pattern would not survive.",
+    0
+   ],
+   [
+    "I lost. Among the poorest third, ten more points of inequality went with about seven tenths of a point less growth, every year.",
+    1
+   ],
+   [
+    "Among the richest third, nothing I could tell from zero. So the harm was there. The boost was not.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "r6bet",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "his": 0.45,
+    "ended": 1.15,
+    "so": 3.35,
+    "three": 4.25,
+    "decades": 4.55,
+    "y2015": 5.65,
+    "n141": 7.05,
+    "wrote": 9.65,
+    "bet": 10.15,
+    "pattern": 11.75,
+    "survive": 13.05,
+    "lost": 14.55,
+    "among": 15.15,
+    "third": 16.85,
+    "ten": 16.85,
+    "points": 17.75,
+    "ineq": 18.05,
+    "seven": 20.45,
+    "less": 22.05,
+    "year": 24.34,
+    "rich": 25.38,
+    "richest": 25.85,
+    "nothing": 27.65,
+    "zero": 28.95,
+    "soharm": 30.15,
+    "harm": 30.55,
+    "there": 31.45,
+    "boost": 32.15,
+    "not_": 32.95,
+    "end": 33.43
+   }
+  }
+ },
+ {
+  "id": "s3",
+  "label": "HIS OWN SECOND LOOK",
+  "layout": "right",
+  "screen": [
+   {
+    "t": "title",
+    "text": "The author looked again in 2008",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "The harm in poorer countries: clearer.",
+    "st": 1,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "The boost in rich ones: little evidence.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "The harm fades near 12,000 dollars a person. My rough count: near 10,000.",
+    "st": 3,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "BARRO 2008, ADB WORKING PAPER 11  ·  HIS DOLLARS ARE OF 2000, MINE OF 2011",
+    "st": 3
+   }
+  ],
+  "parts": [
+   [
+    "The missing half bothered me. Then I read the author's own second look, from 2008, with more years of data.",
+    0
+   ],
+   [
+    "The harm in poorer countries had become clearer.",
+    1
+   ],
+   [
+    "The boost in rich ones? He reported little evidence for it.",
+    2
+   ],
+   [
+    "In his numbers the harm simply fades, at about twelve thousand dollars of income per person. In my rough count it fades near ten thousand.",
+    3
+   ]
+  ],
+  "viz": {
+   "kind": "r6again",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "missing": 0.62,
+    "half": 1.02,
+    "then": 3.22,
+    "read": 3.62,
+    "second": 4.52,
+    "look": 5.52,
+    "y2008": 5.82,
+    "data": 8.22,
+    "harm": 8.32,
+    "poorer": 9.12,
+    "clearer": 10.72,
+    "boost": 11.86,
+    "rich": 12.52,
+    "he": 13.72,
+    "little": 14.62,
+    "evidence": 15.02,
+    "for_": 15.89,
+    "his": 16.95,
+    "numbers": 17.42,
+    "simply": 18.82,
+    "fades": 19.22,
+    "twelve": 21.02,
+    "dollars": 22.32,
+    "person": 23.72,
+    "my": 24.52,
+    "rough": 24.92,
+    "fades2": 26.02,
+    "ten": 26.72,
+    "end": 27.54
+   }
+  }
+ },
+ {
+  "id": "s4",
+  "label": "TRY TO SINK IT",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Six ways it could fall apart",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "Six predictions, with odds, written before one run.",
+    "st": 0,
+    "col": "amber",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Without 28 former Eastern-bloc countries: it holds.",
+    "st": 3,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Leave out any one decade: it holds, three times.",
+    "st": 6,
+    "col": "teal",
+    "size": 44
+   }
+  ],
+  "parts": [
+   [
+    "A result I did not expect deserves an attack. On New Year's Day I wrote down six ways it could fall apart, with my odds for each, and ran them once.",
+    0
+   ],
+   [
+    "Is it only the former Eastern bloc, which began the nineties equal and collapsing?",
+    1
+   ],
+   [
+    "Take those twenty-eight countries out.",
+    2
+   ],
+   [
+    "The pattern holds.",
+    3
+   ],
+   [
+    "Is it one odd decade?",
+    4
+   ],
+   [
+    "Leave out each decade in turn.",
+    5
+   ],
+   [
+    "It holds, three times.",
+    6
+   ]
+  ],
+  "viz": {
+   "kind": "r6sink",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "result": 1.17,
+    "expect": 2.37,
+    "attack": 3.77,
+    "new": 4.27,
+    "wrote": 5.77,
+    "six": 6.37,
+    "ways": 6.77,
+    "fall": 7.57,
+    "apart": 8.37,
+    "odds": 9.07,
+    "each": 9.37,
+    "ran": 10.07,
+    "once": 10.47,
+    "is1": 11.67,
+    "eastern": 13.47,
+    "bloc": 13.77,
+    "nineties": 15.57,
+    "equal": 16.27,
+    "collapsing": 17.17,
+    "take": 18.67,
+    "n28": 19.07,
+    "out": 20.05,
+    "pattern": 20.79,
+    "holds": 21.17,
+    "is2": 22.37,
+    "decade": 23.17,
+    "leave": 24.73,
+    "each2": 25.37,
+    "turn": 26.07,
+    "holds2": 27.11,
+    "three": 27.97,
+    "end": 28.71
+   }
+  }
+ },
+ {
+  "id": "s5",
+  "label": "THE LIMIT",
+  "layout": "right",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Between countries, yes. Within one, not seen.",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "110 countries: nothing that can be told from zero.",
+    "st": 2,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Found: unequal poor countries grew more slowly.",
+    "st": 4,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Not shown: a country grows faster when its gap narrows.",
+    "st": 5,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "FIVE OF SIX PREDICTIONS HELD  ·  THE WITHIN-COUNTRY ONE DID NOT, AS I HAD BET",
+    "st": 2
+   }
+  ],
+  "parts": [
+   [
+    "Then the test that mattered. Stop comparing countries with each other. Follow each country against its own past. When its own inequality moved, did its growth move?",
+    0
+   ],
+   [
+    "Not that I could tell.",
+    1
+   ],
+   [
+    "Across a hundred and ten countries, nothing different from zero.",
+    2
+   ],
+   [
+    "So here are two sentences that sound alike.",
+    3
+   ],
+   [
+    "Unequal poor countries grew more slowly: that, I found.",
+    4
+   ],
+   [
+    "Make a poor country more equal and it will grow faster: that, this cannot say.",
+    5
+   ]
+  ],
+  "viz": {
+   "kind": "r6own",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "then": 0.44,
+    "test": 1.04,
+    "mattered": 1.54,
+    "stop": 2.04,
+    "comparing": 2.64,
+    "other": 4.24,
+    "follow": 5.04,
+    "country": 5.74,
+    "own": 7.04,
+    "past": 7.84,
+    "when": 8.54,
+    "moved": 10.14,
+    "did": 11.14,
+    "growth": 11.54,
+    "move": 12.02,
+    "no": 13.14,
+    "tellno": 14.01,
+    "across": 14.84,
+    "hund": 15.46,
+    "countries": 16.74,
+    "nothing": 17.24,
+    "zero": 18.44,
+    "here": 19.79,
+    "two": 20.44,
+    "sound": 21.54,
+    "alike": 21.84,
+    "unequal": 23.24,
+    "poorc": 23.84,
+    "slowly": 25.14,
+    "found": 26.94,
+    "make": 27.44,
+    "equal": 28.94,
+    "grow": 30.14,
+    "faster": 30.34,
+    "cannot": 32.34,
+    "say": 33.16
+   }
+  }
+ },
+ {
+  "id": "s6",
+  "label": "THE FIELD",
+  "screen": [
+   {
+    "t": "title",
+    "text": "The field splits on the same line",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "2018, following each country: the reverse pattern.",
+    "st": 0,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "2015, three studies rechecked: tools too weak to give a sign.",
+    "st": 1,
+    "col": "amber",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "2026, 531 estimates pooled: a small harm on average.",
+    "st": 2,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "BRUECKNER AND LEDERMAN 2018  ·  KRAAY 2015  ·  CAPRETTI AND TONNI 2026",
+    "st": 0
+   }
+  ],
+  "parts": [
+   [
+    "And the research splits on that same line. A 2018 study that follows each country through time reports the reverse of the famous pattern: inequality helping growth in poor countries, and hurting it in rich ones.",
+    0
+   ],
+   [
+    "A World Bank recheck of three studies that had reported clear harm found their tools too weak to show either direction.",
+    1
+   ],
+   [
+    "And in 2026, a pooled look at 531 estimates found a small harm on average, with studies that follow countries through time leaning the other way.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "r6field",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "research": 0.79,
+    "splits": 1.39,
+    "line": 2.59,
+    "study": 4.49,
+    "follows": 5.19,
+    "through": 6.39,
+    "reports": 7.69,
+    "reverse": 8.29,
+    "pattern": 9.79,
+    "helping": 11.89,
+    "poor": 12.99,
+    "hurting": 14.39,
+    "rich": 15.09,
+    "bank": 15.69,
+    "check": 16.39,
+    "four": 17.19,
+    "clear": 19.09,
+    "harm": 19.89,
+    "found": 20.29,
+    "tools": 20.79,
+    "weak": 21.59,
+    "either": 22.49,
+    "direction": 23.29,
+    "and_": 24.1,
+    "pooled": 25.79,
+    "n531": 27.09,
+    "estimates": 29.29,
+    "small": 30.19,
+    "average": 31.49,
+    "with_": 32.59,
+    "follow": 33.69,
+    "leaning": 35.39,
+    "other": 36.44
+   }
+  }
+ },
+ {
+  "id": "s7",
+  "label": "WHAT TO ASK",
+  "layout": "hero",
+  "screen": [
+   {
+    "t": "title",
+    "text": "Ask which comparison was made",
+    "st": 0,
+    "size": 68,
+    "px": 68
+   },
+   {
+    "t": "bar",
+    "text": "Compare countries: more inequality, slower growth, where people are poor.",
+    "st": 0,
+    "col": "teal",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "Follow one country: the answer blurs, or flips.",
+    "st": 0,
+    "col": "coral",
+    "size": 44
+   },
+   {
+    "t": "bar",
+    "text": "One run of each count. Income is the only control. No cause is shown.",
+    "st": 2,
+    "col": "amber",
+    "size": 44
+   },
+   {
+    "t": "src",
+    "text": "RESEARCH LOG  ·  ONE RUN OF EACH COUNT  ·  THE PREDICTIONS WERE WRITTEN FIRST",
+    "st": 2
+   }
+  ],
+  "parts": [
+   [
+    "So, a quarter of a century on. Compare countries, and inequality goes with slower growth where people are poor. Follow one country, and the answer blurs, or flips.",
+    0
+   ],
+   [
+    "When someone tells you inequality is good for growth, or bad for it, ask which comparison they made.",
+    1
+   ],
+   [
+    "My counts are rough: one run each, income as the only control, and no cause shown.",
+    2
+   ]
+  ],
+  "viz": {
+   "kind": "r6which",
+   "c": [
+    960,
+    540
+   ],
+   "R": 540,
+   "T": {
+    "quarter": 1.54,
+    "century": 2.24,
+    "compare": 3.04,
+    "ineq": 5.14,
+    "slower": 6.44,
+    "where": 7.54,
+    "poor": 8.64,
+    "follow": 9.44,
+    "country": 10.84,
+    "answer": 11.64,
+    "blurs": 11.94,
+    "flips": 13.54,
+    "when": 15.14,
+    "good": 17.24,
+    "bad": 18.74,
+    "ask": 20.04,
+    "which": 20.54,
+    "made": 21.94,
+    "my": 22.77,
+    "rough": 23.44,
+    "one": 24.14,
+    "income": 25.74,
+    "control": 26.94,
+    "no": 28.34,
+    "cause": 28.54,
+    "shown": 29.14
+   }
+  }
+ }
+]

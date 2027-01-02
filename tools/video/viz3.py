@@ -8730,6 +8730,597 @@ void vrt(float* out, int w, int h, float x0, float y0, float st, int spp, const 
             k.shoot(sun=(-5.0, 5.5, 2.5), at=(0, 0.3, 0.5), width=4.8, col=np.array((1.7, 1.4, 1.15)) * (1 - 0.3 * k.w('held', 1.0)), soft=0.4, sky=(0.08, 0.10, 0.18), aoc=(0, 0, 1), aow=12, aor=0.3, studio=(0.3 + 0.04 * tau, 0.6, 0.3), far=(0.06, 0.15), pulse=0.9, bottom=(840, 960), top=(556, 592), top2=(600, 760, 425, 540), floor=0.0)
         return k.done()
     # <<< new_kinds_idea92.py
+    # >>> new_kinds_rl1226r.py
+    # ---- Research log, "Does inequality slow growth?" (1 Jan 2027). Seven scenes in one evening sky over a misty valley. Solid things, drawn by sky26.c and laid on the film's ground as a picture.
+    # Only an episode whose first scene is one of these kinds gets this way of laying down a frame; the switch hands every other film on to whatever 'cfgs' was before it, so older films are drawn as before.
+    # One thing, one meaning, all through: A BALLOON = one country in one decade. ITS TEN PANELS = ten equal groups of its people, each as wide as its share of the income (the cream one is the richest tenth).
+    # FURTHER RIGHT = more unequal. HIGHER = grew faster. ROSE = the poorest third, TEAL = the richest third, GREY-GOLD = between. A WOODEN SPAR = the way growth goes as inequality rises. A SPAR THAT SWINGS IN MIST = it cannot be told. A SILK TIE BETWEEN BALLOONS = one country's own past.
+    R26K = ('r6ask', 'r6bet', 'r6again', 'r6sink', 'r6own', 'r6field', 'r6which')
+    _cfgs_before26 = cfgs
+    def _set26(s, v):
+        import types
+        if v and v[0].get('kind') in s.R26K: s.__dict__['_cfgs'] = v; s.layer = types.MethodType(type(s)._lay26, s)
+        else: type(s)._cfgs_before26.fset(s, v)
+    cfgs = property(lambda s: s.__dict__['_cfgs'], _set26)
+    def _lay26(s, fr, i, tau, t):
+        """One frame: the scene's shots over the ground; each picture leaves in its last half second, because the next scene's words stand where it stood."""
+        K = s._R26; K.BASE = np.ascontiguousarray(np.asarray(fr, 'uint8')).copy(); cfg = s.cfgs[i]; K.TH = i == 0 and cfg['R'] == 330; K.GO = True
+        K.AMT = 1.0 if K.TH else float(ease(tau / (0.65 if i else 0.7))) * (1 - float(ease((tau - s.durs[i] + 0.45) / 0.42)) if i < len(s.cfgs) - 1 else 1.0); K.shutter(s, i, tau, t); s.state(i, tau, t); K.PH = None; K.GO = False; fr = Image.fromarray(K.BASE, 'RGB'); K.BASE = None
+        if K.TH: K.TH = False; return fr
+        dr = ImageDraw.Draw(fr, 'RGBA'); fa = min(1.0, max(0.0, (tau - 0.4) / 0.4)) * min(1.0, max(0.0, (s.durs[i] - 0.15 - tau) / 0.35))
+        for x, y, tx, col, al in s.labxy:
+            a = fa * al
+            if a < 0.02: continue
+            f = s.mono(s.lmap.get(tx, s.lsz)); c = tuple(int(255 * min(1, float(v))) for v in col); w_ = int(dr.textlength(tx, font=f)) + 80; h_ = int(f.size * 1.3) + 60
+            im = Image.new('L', (w_, h_), 0); ImageDraw.Draw(im).text((w_ / 2, 30), tx, font=f, fill=255, anchor='ma', stroke_width=5 if f.size < 36 else 12, stroke_fill=255); sh = Image.fromarray((cv2.GaussianBlur(np.asarray(im, 'float32'), (0, 0), 9) * 0.78 * a).clip(0, 255).astype('uint8')); fr.paste((8, 12, 15), (int(x - w_ / 2), int(y - 30)), sh)
+            dr.text((x, y), tx, font=f, fill=c + (int(255 * a),), anchor='ma')
+        return fr
+
+    class _R26:
+        # a shutter's blur: where things move fast, the whole scene is drawn several times across the time the shutter is open, and the light averaged before the lens and the film curve
+        PH = None; SI = 0; ACC = []; PTS = []; NB = {}; SHUT = 0.62 / 30
+        @classmethod
+        def shutter(K, s, i, tau, t):
+            K.PH = None; K.ACC = []; K.SI = 0
+            if K.TH: return
+            cfg = s.cfgs[i]; fn = getattr(s, 'k_' + cfg['kind']); D = s.durs[i]; key = (i, int(tau * 30 + 0.5) // 3)
+            if key not in K.NB:      # how far things move on the screen while it is open, looked up once for three frames
+                tm = (key[1] * 3 + 1) / 30.0; q = []; K.PH = 'geo'
+                for g in (-0.5, 0.5): K.PTS = []; K.SI = 0; ta = tm + g * K.SHUT; fn(cfg, ta / D, ta, t - tau + ta); q.append(K.PTS)
+                mo = 0.0
+                for a, b in zip(*q):
+                    if len(a) != len(b): mo = max(mo, 9.0); continue
+                    ok = (np.abs(a - (960, 450)) < (1000, 560)).all(1) & (np.abs(b - (960, 450)) < (1000, 560)).all(1)
+                    if ok.sum() > 20: mo = max(mo, float(np.percentile(np.abs(a[ok] - b[ok]).max(1), 99)))
+                K.NB = {key: int(np.clip(round(mo / 2.7), 1, 8))}; K.PH = None
+            n = K.NB[key]
+            if n < 2: return
+            K.PH = 'acc'
+            for j in range(n): K.SI = 0; ta = tau + ((j + 0.5) / n - 0.5) * K.SHUT; fn(cfg, ta / D, ta, t - tau + ta)
+            K.PH = 'fin'; K.SI = 0
+        LIB = None; X = {}; TI = {}; MI = {}; MATS = []; CA = {}; BASE = None; TH = False; GO = False; AMT = 1.0
+        LWH = np.array([0.95, 0.97, 0.97]); LGR = np.array([0.74, 0.81, 0.84]); LGO = np.array([1.0, 0.82, 0.48]); LCO = np.array([1.0, 0.66, 0.54]); LTE = np.array([0.52, 0.93, 0.86]); GOLD = np.array([1.0, 0.56, 0.16])
+        LVI = np.array([0.80, 0.74, 1.0])
+        def __init__(k, s, cfg, u, tau, t):
+            k.s, k.cfg, k.tau, k.t, k.cue = s, cfg, tau, t, cfg['T']; k.D = s.durs[s.cfgs.index(cfg)] if cfg in s.cfgs else tau / max(u, 1e-6); k.th = k.TH
+            if k.th: k.tau = float(cfg['thumb'])
+            s.lab = []; s.lsz = 27; s.lmap = {}; k.K = [200.0, 1 / 6.0, 20.0, 0.16, 1.0, 1.06]; k.sa = 0.0; k.cut(1.0)
+            if k.GO and k.LIB is None: k.setup()
+        def cut(k, a):
+            """Starts a shot that is a (0 to 1) there. Returns a. Shots are laid one over another in the order they are made."""
+            type(k).SI += 1; k.sa = float(a); k.go = k.GO and k.sa > 0.002; k.Vs, k.Ts, k.n, k.LP, k.WG, k.MV = [], [], 0, [], [], None; return k.sa
+        def lit(k, p, col, r=1.0, soft=0.05): k.LP.append([*p, *col, r, soft])      # a small lamp at p
+        @classmethod
+        def mat(k, name, tex=None, col=(1, 1, 1), spec=0.0, rough=0.5, metal=0, thru=0.0, emit=0.0, ghost=0, mode=0, relief=0.0): k.MI[name] = len(k.MATS); k.MATS.append([-1 if tex is None else k.TI[tex], *col, spec, rough, metal, thru, emit, ghost, mode, relief])
+        def w(k, key, dur=0.8, lag=0.0): return float(ease((k.tau - (k.cue[key] if isinstance(key, str) else key) - lag) / dur))      # starts on the word
+        def to(k, key, dur=0.8, lag=0.0): return k.w(key, dur, lag - dur)                                                         # is there on the word
+        @staticmethod
+        def sp(x): x = np.clip(x, 0, 1); return 1 + 2.4 * (x - 1) ** 3 + 1.4 * (x - 1) ** 2                                      # arrives, goes a little past, settles
+        @staticmethod
+        def glide(x): x = np.clip(x, 0, 1); return x ** 3 * (x * (6 * x - 15) + 10)                                                  # a long way, gently: starts from rest and comes to rest
+        def flow(k, K):                                          # a path through keys (time, values...) that never stops dead and never overshoots
+            K = np.asarray(K, 'float64'); K = K[np.r_[True, np.diff(K[:, 0]) > 0.01]]; T_, V = K[:, 0], K[:, 1:]; q = float(np.clip(k.tau, T_[0], T_[-1] - 1e-4)); h = np.diff(T_)[:, None]; d = np.diff(V, axis=0) / h; m = np.zeros_like(V); w1, w2 = 2 * h[1:] + h[:-1], h[1:] + 2 * h[:-1]; ok = d[1:] * d[:-1] > 0
+            m[1:-1] = np.where(ok, (w1 + w2) / (w1 / np.where(ok, d[:-1], 1) + w2 / np.where(ok, d[1:], 1)), 0); i = min(int(np.searchsorted(T_, q, side='right') - 1), len(T_) - 2); H_ = float(h[i, 0]); f = (q - T_[i]) / H_
+            return V[i] * (2 * f ** 3 - 3 * f ** 2 + 1) + m[i] * H_ * (f ** 3 - 2 * f ** 2 + f) + V[i + 1] * (3 * f ** 2 - 2 * f ** 3) + m[i + 1] * H_ * (f ** 3 - f ** 2)
+        @classmethod
+        def noise(k, h, w, cy, cx, seed, oct=4):                 # soft noise that tiles
+            rs = np.random.RandomState(seed); o = np.zeros((h, w), 'float32'); a = 1.0
+            for q in range(oct):
+                g = rs.uniform(-1, 1, (max(2, cy), max(2, cx))).astype('float32'); g = np.pad(g, 2, mode='wrap'); big = cv2.resize(g, (int(w * g.shape[1] / max(2, cx)), int(h * g.shape[0] / max(2, cy))), interpolation=cv2.INTER_CUBIC); oy, ox = int(2 * h / max(2, cy)), int(2 * w / max(2, cx)); o += a * big[oy:oy + h, ox:ox + w]; a *= 0.5; cy *= 2; cx *= 2
+            return o
+        @classmethod
+        def tex(k, name, rgb, a=None):
+            """rgb in linear light 0..1; kept as square roots, with its smaller copies."""
+            i = len(k.TI); k.TI[name] = i; im = np.dstack([np.sqrt(np.clip(rgb, 0, 1)), np.zeros(rgb.shape[:2], 'float32') if a is None else np.clip(a, 0, 1)]).astype('float32'); L = [im]
+            while min(L[-1].shape[:2]) > 4 and len(L) < 12: q = L[-1].copy(); q[..., :3] **= 2; q = cv2.resize(q, (q.shape[1] // 2, q.shape[0] // 2), interpolation=cv2.INTER_AREA); q[..., :3] **= 0.5; L.append(q)
+            L = [np.ascontiguousarray((q * 255 + 0.5).astype('uint8')) for q in L]; k.X[name] = L
+            for j, q in enumerate(L): k.LIB.settex(i, j, q.ctypes.data_as(UP), q.shape[1], q.shape[0], len(L))
+        def add(k, V, T, mat):
+            if not k.go: return
+            T = np.asarray(T, 'int32'); m = np.broadcast_to(np.asarray([k.MI[q] for q in mat] if isinstance(mat, (list, tuple, np.ndarray)) else k.MI[mat], 'int32'), (len(T),)); k.Vs.append(np.asarray(V, 'float32')); k.Ts.append(np.concatenate([T + k.n, m[:, None]], 1).astype('int32')); k.n += len(V)
+        def quads(k, P, mat, uv=((0, 0), (1, 0), (1, 1), (0, 1)), tint=(1, 1, 1), mark=0.0, N=None):
+            """P (n,4,3)."""
+            if not k.go: return
+            P = np.asarray(P, 'float32').reshape(-1, 4, 3); n = len(P)
+            if not n: return
+            if N is None: N = np.cross(P[:, 1] - P[:, 0], P[:, 3] - P[:, 0])
+            V = np.zeros((n, 4, 12), 'float32'); V[..., :3] = P; V[..., 3:6] = np.asarray(N, 'float32').reshape(-1, 1, 3); uv = np.asarray(uv, 'float32'); V[..., 6:8] = uv if uv.ndim == 3 else uv[None]; tint = np.asarray(tint, 'float32'); V[..., 8:11] = tint[:, None] if tint.ndim == 2 else tint; mark = np.asarray(mark, 'float32'); V[..., 11] = mark[:, None] if mark.ndim == 1 else mark
+            i = np.arange(n)[:, None] * 4; T = np.concatenate([i + [0, 1, 2], i + [0, 2, 3]]); m = list(mat) * 2 if isinstance(mat, (list, tuple, np.ndarray)) else mat; k.add(V.reshape(-1, 12), T, m)
+        def lathe(k, c, prof, mat, seg=28, tint=(1, 1, 1), R=None, sq=1.0):
+            """A turned thing: (radius, height) from the bottom up."""
+            if not k.go: return
+            p = np.asarray(prof, 'float32'); d = np.gradient(p, axis=0); a = np.linspace(0, 2 * np.pi, seg + 1); ca, sa = np.cos(a), np.sin(a); m = len(p); V = np.zeros((m, seg + 1, 12), 'float32'); L_ = np.stack([p[:, :1] * ca, np.repeat(p[:, 1:], seg + 1, 1), p[:, :1] * sa * sq], -1); nn = np.stack([d[:, 1:] * ca, -np.repeat(d[:, :1], seg + 1, 1), d[:, 1:] * sa], -1); R = np.eye(3) if R is None else R
+            V[..., :3] = L_ @ np.asarray(R).T + np.asarray(c); V[..., 3:6] = nn @ np.asarray(R).T; V[..., 6] = a / 6.283 * 3; V[..., 7] = np.linspace(0, 1, m)[:, None]; V[..., 8:11] = tint; i = (np.arange(m - 1)[:, None] * (seg + 1) + np.arange(seg)[None]).ravel(); k.add(V.reshape(-1, 12), np.concatenate([np.stack([i, i + 1, i + seg + 2], 1), np.stack([i, i + seg + 2, i + seg + 1], 1)]), mat)
+        def tube(k, pts, r, mat, tint=(1, 1, 1), seg=7, mark=0.0):
+            if not k.go: return
+            p = np.asarray(pts, 'float32'); m = len(p); d = np.gradient(p, axis=0); d /= np.linalg.norm(d, axis=1)[:, None] + 1e-9; up = np.array([0, 1, 0.01]) if abs(d[:, 1]).mean() < 0.8 else np.array([0.01, 0, 1]); a1 = np.cross(d, up); a1 /= np.linalg.norm(a1, axis=1)[:, None] + 1e-9; a2 = np.cross(a1, d); a = np.linspace(0, 2 * np.pi, seg + 1); nn = a1[:, None] * np.cos(a)[None, :, None] + a2[:, None] * np.sin(a)[None, :, None]; r = np.broadcast_to(np.asarray(r, 'float32'), (m,)); V = np.zeros((m, seg + 1, 12), 'float32'); V[..., :3] = p[:, None] + nn * r[:, None, None]; V[..., 3:6] = nn; V[..., 6] = np.linspace(0, 1, m)[:, None]; V[..., 7] = a / 6.283; V[..., 8:11] = tint; V[..., 11] = mark
+            i = (np.arange(m - 1)[:, None] * (seg + 1) + np.arange(seg)[None]).ravel(); k.add(V.reshape(-1, 12), np.concatenate([np.stack([i, i + 1, i + seg + 2], 1), np.stack([i, i + seg + 2, i + seg + 1], 1)]), mat)
+        def eye(k, pos, at, f=1500, c=(960, 600), focus=None):
+            k.pos = np.asarray(pos, 'float32'); d = np.asarray(at, 'float32') - k.pos; k.dist = float(np.linalg.norm(d)); d = d / k.dist; r_ = np.cross((0, 1, 0), d) if abs(d[1]) < 0.999 else np.array([1.0, 0, 0]); r_ = r_ / np.linalg.norm(r_); k.ax = np.stack([r_, np.cross(d, r_), d]).astype('float32')
+            if k.th: a_ = k.cfg.get('fit', [960, 600, 1.0]); c = (c[0] + (1480 - a_[0]), c[1] + (560 - a_[1])); f = f * a_[2]
+            k.fc, k.cc = float(f), c; k.K[1] = 1 / (k.dist if focus is None else float(((np.asarray(focus, 'float32') - k.pos) @ k.ax[2]) if np.ndim(focus) else focus))
+        def pr(k, P): q = (np.asarray(P, 'float32') - k.pos) @ k.ax.T; z = np.maximum(q[..., 2], 0.05); return np.stack([k.cc[0] + k.fc * q[..., 0] / z, k.cc[1] - k.fc * q[..., 1] / z], -1)
+        def lab(k, x, y, txt, col, a=1.0, size=None):          # x = its middle, y = its top, in pixels; never lower than the captions allow
+            y = min(y, 856 - 1.15 * (size or k.s.lsz))
+            k.s.lab.append(((x - 960) / 540, (540 - y) / 540, 0.0, txt, np.asarray(col, 'float32'), float(np.clip(a, 0, 1))))
+            if size: k.s.lmap[txt] = size
+        def say(k, P, txt, col, a=1.0, size=None, dx=0, dy=0):
+            if a <= 0.004: return
+            m = k.pr(P); k.lab(float(m[0]) + dx, float(m[1]) + dy, txt, col, a, size)
+        def mesh(k, P, mat, uv=None, tint=(1, 1, 1), mark=0.0, N=None):
+            """A surface given as a grid of places (rows, columns, 3); it finds its own slopes."""
+            if not k.go: return
+            P = np.asarray(P, 'float32'); h, w = P.shape[:2]
+            if N is None: N = np.cross(np.gradient(P, axis=1), np.gradient(P, axis=0))
+            V = np.zeros((h, w, 12), 'float32'); V[..., :3] = P; V[..., 3:6] = N
+            if uv is None: uv = np.stack(np.meshgrid(np.linspace(0, 1, w), np.linspace(0, 1, h)), -1)
+            V[..., 6:8] = uv; V[..., 8:11] = tint; V[..., 11] = mark; i = (np.arange(h - 1)[:, None] * w + np.arange(w - 1)[None]).ravel(); k.add(V.reshape(-1, 12), np.concatenate([np.stack([i, i + 1, i + w + 1], 1), np.stack([i, i + w + 1, i + w], 1)]), mat)
+        @staticmethod
+        def face(d, up=(0, 1, 0)):      # a turn that points a turned thing's axis (its y) along d
+            d = np.asarray(d, 'float64'); d = d / np.linalg.norm(d); a = np.cross(d, up) if abs(np.dot(d, up)) < 0.999 else np.array([1.0, 0, 0]); a /= np.linalg.norm(a); return np.stack([a, d, np.cross(a, d)], 1)
+        def rod(k, A, B, r, mat, seg=20, tint=(1, 1, 1), caps=True):
+            A, B = np.asarray(A, 'float64'), np.asarray(B, 'float64'); L = float(np.linalg.norm(B - A))
+            if L < 1e-4: return
+            R = k.face((B - A) / L); k.lathe(A, [(r, 0), (r, L)], mat, seg, tint, R)
+            if caps: k.lathe(A, [(0, 0), (r, 0)], mat, seg, tint, R); k.lathe(A, [(r, L), (0, L)], mat, seg, tint, R)
+        def block(k, c, h, mat, R=None, tint=(1, 1, 1), e=0.02, uvs=0.5):
+            """A box whose edges are softened, so that they catch the light."""
+            if not k.go: return
+            h = np.asarray(h, 'float64'); R = np.eye(3) if R is None else np.asarray(R); e = min(e, 0.45 * h.min()); i = h - e; c = np.asarray(c, 'float64'); P, N = [], []
+            for a in range(3):
+                b, d = [(1, 2), (2, 0), (0, 1)][a]
+                for g in (-1, 1):
+                    q = np.zeros((4, 3)); q[:, a] = g * h[a]; q[:, b] = np.array([-1, 1, 1, -1]) * i[b]; q[:, d] = np.array([-1, -1, 1, 1]) * i[d]; n = np.zeros(3); n[a] = g; P.append(q); N.append(np.repeat(n[None], 4, 0))
+                    for g2 in (-1, 1): q = np.zeros((4, 3)); q[:2, a] = g * h[a]; q[:2, b] = g2 * i[b]; q[2:, a] = g * i[a]; q[2:, b] = g2 * h[b]; q[:, d] = np.array([-1, 1, 1, -1]) * i[d]; n1, n2 = np.zeros(3), np.zeros(3); n1[a] = g; n2[b] = g2; P.append(q); N.append(np.stack([n1, n1, n2, n2]))
+            for sx in (-1, 1):
+                for sy in (-1, 1):
+                    for sz in (-1, 1): g = np.array([sx, sy, sz]); q = np.array([g * (h[0], i[1], i[2]), g * (i[0], h[1], i[2]), g * (i[0], i[1], h[2]), g * (i[0], i[1], h[2])]); P.append(q); N.append(np.repeat((g / 1.732)[None], 4, 0))
+            P, N = np.array(P), np.array(N); V = np.zeros((len(P), 4, 12), 'float32'); V[..., :3] = P @ R.T + c; V[..., 3:6] = N @ R.T; ax = np.abs(N[:, 0]).argmax(1); u = np.array([1, 0, 0])[ax]; v = np.array([2, 2, 1])[ax]; I = np.arange(len(P)); V[..., 6] = np.stack([P[I, j, u] for j in range(4)], 1) * uvs + c[0] * 0.37 + 0.3; V[..., 7] = np.stack([P[I, j, v] for j in range(4)], 1) * uvs + c[2] * 0.53; V[..., 8:11] = tint; I = I[:, None] * 4; k.add(V.reshape(-1, 12), np.concatenate([I + [0, 1, 2], I + [0, 2, 3]]), mat)
+        def dots(k, C, r, mat, tint=(1, 1, 1), seg=14, rings=6, low=-0.35, mark=0.0):
+            """Many small balls at once (their lower halves left out). C (n,3); r, tint, mark may differ for each."""
+            if not k.go or not len(C): return
+            la, lo = np.linspace(low, np.pi / 2, rings), np.linspace(0, 2 * np.pi, seg + 1); N = np.stack([np.cos(la)[:, None] * np.cos(lo), np.repeat(np.sin(la)[:, None], seg + 1, 1), np.cos(la)[:, None] * np.sin(lo)], -1).reshape(-1, 3).astype('float32'); w = seg + 1; i = (np.arange(rings - 1)[:, None] * w + np.arange(seg)[None]).ravel(); T = np.concatenate([np.stack([i, i + 1, i + w + 1], 1), np.stack([i, i + w + 1, i + w], 1)]); C = np.asarray(C, 'float32'); n = len(C); r = np.broadcast_to(np.asarray(r, 'float32'), (n,)); V = np.zeros((n, len(N), 12), 'float32'); V[..., :3] = C[:, None] + N[None] * r[:, None, None]; V[..., 3:6] = N; tint = np.asarray(tint, 'float32'); V[..., 8:11] = tint[:, None] if tint.ndim == 2 else tint; V[..., 11] = np.broadcast_to(np.asarray(mark, 'float32'), (n,))[:, None]; k.add(V.reshape(-1, 12), (T[None] + (np.arange(n) * len(N))[:, None, None]).reshape(-1, 3), mat)
+        @staticmethod
+        def turn(ax, a):                                          # a turn by a about the axis ax
+            x, y, z = np.asarray(ax, 'float64') / (np.linalg.norm(ax) + 1e-12); c, s_ = math.cos(a), math.sin(a); C = 1 - c; return np.array([[c + x * x * C, x * y * C - z * s_, x * z * C + y * s_], [y * x * C + z * s_, c + y * y * C, y * z * C - x * s_], [z * x * C - y * s_, z * y * C + x * s_, c + z * z * C]], 'float32')
+        def moving(k, fn, shutter=0.55): k.MV = (fn, shutter / 30.0)      # fn(dt) puts down what moves fast, dt seconds away from now: it is drawn several times and averaged, as a shutter does
+        def crowd(k, x): return float(np.clip(x, 0, 1))
+        def shoot(k, box=(0, 0, 1920, 1080), sun=(-7, 8, -4), at=(0, 0.3, 0), width=5.5, col=(3.0, 2.95, 2.85), soft=0.5, sky=(0.20, 0.26, 0.31), bounce=(0.07, 0.08, 0.085), aoc=None, aow=9.0, aor=0.5, ao=1.0, cone=(0.5, 0.98), pool=None, studio=(0.0, 1.0, 0.3), pulse=0.0, bg=(0.012, 0.018, 0.022), left=None, right=None, top=None, top2=None, floor=0.30, side=0.14, bottom=(776, 952), bfloor=0.10, far=None, air=None):
+            """Draws everything put down since the last cut, and lays it over the frame."""
+            if not k.go: return
+            T_ = type(k); si = T_.SI
+            if T_.PH == 'geo': T_.PTS.append(k.pr(np.concatenate(k.Vs)[::5, :3]) if k.Vs else np.zeros((0, 2))); return
+            sun, at = np.asarray(sun, 'float32'), np.asarray(at, 'float32'); d = at - sun; D_ = float(np.linalg.norm(d)); d /= D_; r_ = np.cross((0, 1, 0), d) if abs(d[1]) < 0.99 else np.array([1.0, 0, 0]); r_ /= np.linalg.norm(r_); u_ = np.cross(d, r_); foc = D_ / width; h_ = math.cos(math.atan(1 / foc)); up = np.array([0, 1, 0], 'float32'); hr = np.array([1.0, 0, 0]); hu = np.cross(up, hr); aoc = at if aoc is None else np.asarray(aoc, 'float32'); pc = pool or (0, 0, 0, 0, 0, 1)
+            L_ = np.array([*sun, *r_, *u_, *d, foc, 1.0, *col, 1 - (1 - h_) * cone[0], 1 - (1 - h_) * cone[1], soft, *sky, *bounce, 0, 1, 0, 0, *aoc, *hr, *hu, *up, 0.0, aow, aor, ao, *k.GOLD, pulse, 0, 0, *pc, 0, 0, 0, 0, 0, 0], 'float32'); cam = np.array([*k.pos, *k.ax.ravel(), k.fc, *k.cc, 0], 'float32'); IP = ctypes.POINTER(ctypes.c_int); cf = ctypes.c_float; Lf = k.LIB; MA = k.MA; bgc = np.array(bg, 'float32')
+            lp = np.zeros((12, 8), 'float32'); lp[:len(k.LP)] = np.array(k.LP[:12], 'float32').reshape(-1, 8); Lf.lamps(fp(lp), len(k.LP[:12])); Lf.studio(fp(np.array([*studio, 0], 'float32'))); Lf.air(fp(np.array(air, 'float32'))); hold = (list(k.Vs), list(k.Ts), k.n); X0 = [int(v) for v in ((960, 0, 1920, 1080) if k.th else box)]
+            def pass_(H_, bx, geo):
+                V, T = geo; Tp = T.ctypes.data_as(IP); Lf.depthmap(fp(V), len(V), Tp, len(T), fp(MA), fp(L_), 2048, fp(k.SM), cf(0)); Lf.depthmap(fp(V), len(V), Tp, len(T), fp(MA), fp(L_[30:]), 768, fp(k.HM), cf(-50))
+                Lf.render(fp(V), len(V), Tp, len(T), fp(MA), fp(cam), fp(L_), fp(k.SM), 2048, fp(k.HM), 768, fp(k.GOB), 64, 1920, 1080, *bx, fp(H_), fp(bgc));
+                for w_ in k.WG: Lf.wedge(fp(H_), 1920, 1080, *bx, fp(cam), fp(np.array(w_, 'float32')), k.TI['wisps'])
+            def gather(dt):
+                k.Vs, k.Ts, k.n = list(hold[0]), list(hold[1]), hold[2]; n0 = k.n; k.MV[0](dt); mv = np.concatenate([v[:, :3] for v in k.Vs[len(hold[0]):]]) if len(k.Vs) > len(hold[0]) else None; return (np.ascontiguousarray(np.concatenate(k.Vs)), np.ascontiguousarray(np.concatenate(k.Ts))), mv
+            H_ = k.HDR; H_[:] = 0; x0, y0, x1, y1 = X0
+            if T_.PH == 'fin' and si < len(T_.ACC) and T_.ACC[si][1]: H_ = T_.ACC[si][0]; H_ /= T_.ACC[si][1]
+            elif k.MV is None:
+                if not k.Vs: return
+                pass_(H_, X0, (np.ascontiguousarray(np.concatenate(k.Vs)), np.ascontiguousarray(np.concatenate(k.Ts))))
+            else:
+                sh = k.MV[1]; g0, ma = gather(-sh / 2); g1, mb = gather(sh / 2); mo = 0.0
+                if ma is not None and mb is not None and len(ma) == len(mb): za = (ma - k.pos) @ k.ax[2]; ok = za > 0.2; mo = float(np.abs(k.pr(ma[ok]) - k.pr(mb[ok])).max()) if ok.any() else 0.0
+                elif ma is not None or mb is not None: mo = 40.0
+                n = int(np.clip(mo / 4, 1, 24))
+                if n == 1 or k.th: pass_(H_, X0, gather(0.0)[0])
+                else:
+                    pass_(H_, X0, g0); Q = np.concatenate([q for q in (ma, mb) if q is not None]); z_ = (Q - k.pos) @ k.ax[2]; near = (z_ < 0.25).any(); q = k.pr(Q[z_ >= 0.25]); b = X0 if near or not len(q) else [int(max(x0, q[:, 0].min() - 40)), int(max(y0, q[:, 1].min() - 40)), int(min(x1, q[:, 0].max() + 40)), int(min(y1, q[:, 1].max() + 40))]
+                    if b[2] > b[0] + 4 and b[3] > b[1] + 4:
+                        b = [b[0] // 2 * 2, b[1] // 2 * 2, b[2], b[3]]; sl = (slice(b[1], b[3]), slice(b[0], b[2])); acc = H_[sl].copy()
+                        ar_ = (b[2] - b[0]) * (b[3] - b[1]); n = min(n, 24 if getattr(k, 'fine', False) else 6 if ar_ > 900000 else 9 if ar_ > 300000 else 14 if ar_ > 120000 else 24)
+                        for j in range(1, n): pass_(k.HD2, b, gather(sh * (j / (n - 1) - 0.5))[0]); acc += k.HD2[sl]
+                        H_[sl] = acc / n
+            if T_.PH == 'acc':
+                while len(T_.ACC) <= si: T_.ACC.append([np.zeros_like(H_), 0])
+                T_.ACC[si][0] += H_; T_.ACC[si][1] += 1; return
+            X, Y = np.arange(1920, dtype='float32')[None], np.arange(1080, dtype='float32')[:, None]; sm = lambda a, b, v: ease((v - a) / (b - a)); m = np.ones((1080, 1920), 'float32')
+            if k.th: m *= sm(1075, 1180, X)
+            else:
+                if top:
+                    a_, b_ = top
+                    if top2: w_ = sm(top2[0], top2[1], X); a_, b_ = a_ + (top2[2] - a_) * w_, b_ + (top2[3] - b_) * w_      # the fade sits higher at the right, where there are fewer words
+                    m *= floor + (1 - floor) * sm(a_, b_, Y)
+                if left: m *= side + (1 - side) * sm(left[0], left[1], X)
+                if right: m *= 1 - (1 - side) * sm(right[0], right[1], X)
+                m *= 1 - (1 - bfloor) * sm(bottom[0], bottom[1], Y)
+            if far: m *= cv2.GaussianBlur(ease((H_[..., 3] - far[0]) / (far[1] - far[0])).astype('float32'), (0, 0), 1.2)      # what is far off sinks into the film's ground
+            m[:y0] = 0; m[y1:] = 0; m[:, :x0] = 0; m[:, x1:] = 0; M_ = np.ascontiguousarray((m * k.AMT * k.sa).astype('float32')); K_ = np.array(k.K, 'float32'); gl = cv2.resize(H_[..., :3], (480, 270), interpolation=cv2.INTER_AREA)
+            if not np.isfinite(gl).all(): print('NOTE: a pixel without a value at', k.cfg['kind'], round(k.tau, 2)); np.nan_to_num(H_, copy=False, nan=0.0, posinf=4.0, neginf=0.0); gl = cv2.resize(H_[..., :3], (480, 270), interpolation=cv2.INTER_AREA)
+            hi = np.minimum(np.maximum(gl - 0.8, 0), 6); gl = np.ascontiguousarray((0.55 * cv2.GaussianBlur(hi, (0, 0), 4) + 0.45 * cv2.GaussianBlur(hi, (0, 0), 16)).astype('float32')); base = type(k).BASE; out = base.copy()
+            for ps in (0, 1): Lf.finish(fp(H_), 1920, 1080, x0, y0, x1, y1, fp(K_), fp(M_), base.ctypes.data_as(UP), out.ctypes.data_as(UP), fp(k.TMP), fp(gl), ps)
+            type(k).BASE = out
+        def done(k): return k.s.base()[3:] + (0.0, 0.0)
+        # -- what things are made of
+        @classmethod
+        def fbm3(k, P, f, seed, oct=5, gain=0.5):
+            """Soft noise in space, read off at the places P, so that a ball's pattern has no seam and no pinched ends."""
+            from scipy.ndimage import map_coordinates
+            G = np.random.RandomState(seed).uniform(-1, 1, (32, 32, 32)).astype('float32'); o = 0; a = 1.0
+            for j in range(oct): q = (P * f + 7.3 * j + 50.0) % 32; o = o + a * map_coordinates(G, [q[..., 0], q[..., 1], q[..., 2]], order=1, mode='grid-wrap'); a *= gain; f *= 2.03
+            return o.astype('float32')
+        LEFTW = dict(left=(560, 1240), side=0.40)        # words at the left, picture at the right
+        RIGHTW = dict(right=(760, 1330), side=0.40)      # the other way round
+        SERIF = '/tmp/fonts/Spectral-Regular.ttf'
+        XS, YS = 0.20, 0.62                                                      # one Gini point across, one point of yearly growth up, all through the film
+        ROSE, GOLD_, TEAL = np.array([0.80, 0.135, 0.105]), np.array([0.60, 0.330, 0.085]), np.array([0.030, 0.360, 0.370]); FAM = np.array([ROSE, GOLD_, TEAL])
+        LRO = np.array([1.0, 0.66, 0.72]); LTE = np.array([0.56, 0.95, 0.88])
+        PAL = {      # the evening, from first scene to last: overhead, horizon, round the sun, mist, strength of the sun, colour of the sun, fill from the sky
+            0: ((0.0045, 0.0165, 0.0260), (0.066, 0.038, 0.052), (0.62, 0.23, 0.10), (0.070, 0.048, 0.060), 3.3, (1.0, 0.74, 0.52), (0.085, 0.100, 0.130)),
+            1: ((0.0035, 0.0120, 0.0200), (0.034, 0.026, 0.042), (0.30, 0.105, 0.075), (0.042, 0.036, 0.052), 2.3, (1.0, 0.70, 0.56), (0.066, 0.084, 0.118)),
+            2: ((0.0025, 0.0080, 0.0130), (0.011, 0.020, 0.030), (0.02, 0.014, 0.02), (0.018, 0.027, 0.038), 0.75, (0.62, 0.78, 1.0), (0.036, 0.054, 0.080))}
+        @classmethod
+        def setup(k):
+            from PIL import ImageFont; k.ODF = ImageFont.truetype(k.SERIF, 190)
+            src = os.path.join(HERE, 'sky26.c'); so = src[:-1] + 'so'
+            if not os.path.exists(src): src = '/tmp/recap/src/sky26.c'; so = src[:-1] + 'so'
+            if not os.path.exists(so) or os.path.getmtime(so) < os.path.getmtime(src): subprocess.check_call(['gcc', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-shared', '-fPIC', src, '-o', so, '-lm'])
+            k.LIB = ctypes.CDLL(so); k.HDR = np.zeros((1080, 1920, 4), 'float32'); k.HD2 = np.zeros((1080, 1920, 4), 'float32'); k.TMP = np.zeros((2, 540, 960, 4), 'float32'); k.SM = np.zeros((2048, 2048), 'float32'); k.HM = np.zeros((768, 768), 'float32'); k.GOB = np.ones((64, 64), 'float32'); mix = lambda a, b, w: np.array(a, 'float32') * (1 - w[..., None]) + np.array(b, 'float32') * w[..., None]; n = 1024; yy, xx = np.mgrid[0:n, 0:n].astype('float32')
+            w = k.noise(n, n, 4, 4, 1, 6); w = (w - w.min()) / np.ptp(w); k.tex('wisps', np.repeat(w[..., None], 3, 2), w)
+            # planed ash wood, its grain along the spar, a few darker pores
+            a, b, c = k.noise(n, n, 4, 2, 11, 4), k.noise(n, n, 260, 6, 12, 2), k.noise(n, n, 60, 3, 13, 3); rg = 0.5 + 0.5 * np.sin(6.283 * (yy / n * 7 + 1.1 * a)); k.tex('ash', mix((0.50, 0.320, 0.165), (0.270, 0.145, 0.065), np.clip(0.30 + 0.45 * rg * 0.8 + 0.16 * c + 0.10 * b, 0, 1)), np.clip(0.55 + 0.10 * b + 0.12 * rg, 0, 1))
+            # wicker: canes over and under
+            u, v = xx / n * 16, yy / n * 16; iu, iv = np.floor(u), np.floor(v); ov = (iu + iv) % 2; bu, bv = np.sin(np.pi * (u - iu)), np.sin(np.pi * (v - iv)); h = np.where(ov > 0, bv ** 0.5 * (0.55 + 0.45 * bu), bu ** 0.5 * (0.35 + 0.35 * bv)); k.tex('wicker', mix((0.050, 0.022, 0.010), (0.42, 0.235, 0.105), np.clip(h * (0.9 + 0.2 * k.noise(n, n, 16, 16, 14, 2)), 0, 1)), h)
+            g1, g2 = k.noise(n, n, 9, 9, 21, 6), k.noise(n, n, 120, 120, 22, 3); k.tex('hill', mix((0.010, 0.024, 0.024), (0.040, 0.048, 0.034), np.clip(0.5 + 0.5 * g1 + 0.2 * g2, 0, 1)), np.clip(0.5 + 0.25 * g2 + 0.2 * g1, 0, 1))
+            s1, s2 = k.noise(n, n, 3, 3, 31, 5), k.noise(n, n, 340, 340, 32, 1); k.tex('weave', np.repeat((0.90 + 0.10 * s1 + 0.05 * s2)[..., None], 3, 2), np.clip(0.5 + 0.2 * s1, 0, 1))
+            # six plaques of pale wood, each with the odds burnt into it
+            from PIL import ImageFont
+            fo = k.ODF; base = np.repeat((0.90 + 0.06 * c + 0.05 * b)[..., None], 3, 2) * np.array([0.60, 0.42, 0.245], 'float32')
+            for j, tx in enumerate(('65%', '55%', '45%', '35%', '70%', '85%')):
+                im = Image.new('L', (512, 512), 0); ImageDraw.Draw(im).text((256, 262), tx, font=fo, fill=255, anchor='mm'); ImageDraw.Draw(im).rounded_rectangle([30, 30, 482, 482], 34, outline=150, width=7); a_ = np.asarray(im, 'float32') / 255; sg = cv2.GaussianBlur(a_, (0, 0), 7); bb = base[256 * (j % 3):256 * (j % 3) + 512, 200:712]; k.tex('odds%d' % j, bb * (1 - 0.90 * a_ - 0.25 * sg * (1 - a_))[..., None], np.clip(0.8 - 0.5 * a_, 0, 1))
+            k.MATS.clear(); k.MI.clear(); m = k.mat; [m('odds%d' % j, 'odds%d' % j, spec=0.03, rough=0.4, relief=0.010) for j in range(6)]; m('silk', None, spec=0.040, rough=0.42, thru=0.55, mode=6, relief=0.9); m('ash', 'ash', spec=0.040, rough=0.34, relief=0.004); m('wicker', 'wicker', spec=0.02, rough=0.6, relief=0.05); m('hill', 'hill', spec=0.0, rough=1.0, relief=0.0); m('sail', 'weave', spec=0.035, rough=0.46, thru=0.60); m('tie', 'weave', spec=0.04, rough=0.4, thru=0.3); m('cord', None, (0.42, 0.33, 0.22), 0.02, 0.6, ghost=1); m('brass', None, (0.95, 0.66, 0.30), 0.95, 0.22, 1); m('dark', None, (0.016, 0.010, 0.008), 0.02, 0.6); m('leather', None, (0.16, 0.075, 0.035), 0.05, 0.45); m('fire', None, emit=1.0, ghost=1); m('plain', None, spec=0.03, rough=0.5)
+            k.MA = np.ascontiguousarray(np.array(k.MATS, 'float32'))
+        # -- the numbers. data26.txt is written by data.py from the two scripts of the first look, and checked there against what they printed
+        @classmethod
+        def data(k):
+            if 'D' not in k.CA:
+                import json; D = json.loads(k.DATA); R = D['rows']; N = np.array([[r[2], r[3], r[4], r[7], r[8]] for r in R]); d = dict(who=[r[0] for r in R], yr=np.array([r[1] for r in R]), third=np.array([r[5] for r in R]), bloc=np.array([r[6] for r in R]) > 0, gini=N[:, 0], ly=N[:, 1], raw=N[:, 2], y3=N[:, 3], ya=N[:, 4], D=D); assert len(R) == 305 and (d['third'] == 0).sum() == 102 and (d['third'] == 2).sum() == 102 and len(set(np.array(d['who'])[d['bloc']])) == 28 and d['bloc'].sum() == 55
+                rs = np.random.RandomState(26); d['q'] = rs.uniform(0, 1, (305, 6)); W = []
+                for c, a in D['within'].items(): a = np.array(a); W.append((c, a, np.polyfit(a[:, 0], a[:, 1], 1)[0] if np.ptp(a[:, 0]) > 0.05 else None, c in D['lo']))
+                assert len(W) == 110; d['W'] = W; k.CA['D'] = d
+            return k.CA['D']
+        # -- the evening
+        def evening(k, h, sun=(-0.80, 0.16, 0.58), mist=(-6.4, 1.3, 0.14), haze=0.0075, clouds=0.9, drift=0.006):
+            """h: 0 a rose sunset, 1 dusk, 2 night. Keeps what shoot() needs."""
+            i = min(int(h), 1); f = h - i; A, B = k.PAL[i], k.PAL[i + 1]; L = lambda j: np.array(A[j]) * (1 - f) + np.array(B[j]) * f; sd = np.array(sun) / np.linalg.norm(sun); k.AIRV = [*sd, *L(1), *L(0), *L(2), haze, *mist, k.TI.get('wisps', 0), drift * k.t, 0.4 * drift * k.t, clouds, *L(3), 1.0, 0.50, 0.17, 0, 0, 0, 0, 0, 0]; k.EV = dict(col=L(4) * L(5), sky=L(6) * 1.0, mist=L(3)); return k.EV
+        def land(k, y=-9.0, x0=0.0, z0=0.0, tint=(1, 1, 1)):
+            """Hills, far below and far off; the mist lies between them."""
+            if not k.go: return
+            if 'land' not in k.CA: f = k.noise(150, 200, 5, 7, 77, 5); rg = k.noise(150, 200, 3, 6, 78, 5); X, Z = np.meshgrid(np.linspace(-75, 75, 200), np.linspace(2, 95, 150)); Y = 2.3 * f + 7.5 * np.clip(rg * ease((Z - 16) / 50), 0, 2) + 3.6 * ease((Z - 40) / 50); k.CA['land'] = (X, Y, Z)
+            X, Y, Z = k.CA['land']; k.mesh(np.stack([X + x0, Y + y, Z + z0], -1), 'hill', np.stack([X * 0.07, Z * 0.07], -1), tint)
+        def air(k, sun=(-9, 7, -7), at=(0, 0, 0), width=9.0, **kw):
+            E = k.EV; kw.setdefault('soft', 0.8); k.shoot(sun=sun, at=at, width=width, col=E['col'], sky=E['sky'] * 1.6, bounce=E['mist'] * 0.55, air=k.AIRV, aoc=at, aow=width * 2.2, aor=0.3, ao=0.7, studio=(0.3, 0.55, 0.3), **kw)
+        # -- a balloon
+        PROF = np.array([(0.150, -1.52), (0.190, -1.42), (0.330, -1.16), (0.520, -0.84), (0.735, -0.48), (0.905, -0.14), (0.985, 0.14), (1.000, 0.32), (0.975, 0.52), (0.880, 0.78), (0.700, 0.98), (0.460, 1.12), (0.220, 1.185), (0.0, 1.20)])
+        @classmethod
+        def bag(k, seg, rings):
+            key = ('bag', seg, rings)
+            if key not in k.CA:
+                from scipy.interpolate import CubicSpline
+                p = k.PROF; l = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; l /= l[-1]; v = np.linspace(0, 1, rings); q = CubicSpline(l, p)(v); d = CubicSpline(l, p)(v, 1); q[:, 0] = np.maximum(q[:, 0], 0); d /= np.linalg.norm(d, axis=1)[:, None]; u = np.linspace(0, 1, seg + 1); th = 2 * np.pi * u; sx, cz = -np.sin(th), np.cos(th)      # u = 0.5 looks at us (towards -z)
+                P = np.stack([q[:, :1] * sx, np.repeat(q[:, 1:], seg + 1, 1), q[:, :1] * cz], -1); N = np.stack([d[:, 1:] * sx, np.repeat(-d[:, :1], seg + 1, 1), d[:, 1:] * cz], -1); k.CA[key] = (P.reshape(-1, 3).astype('float32'), N.reshape(-1, 3).astype('float32'), np.stack([np.repeat(u[None], rings, 0), np.repeat(v[:, None], seg + 1, 1)], -1).reshape(-1, 2).astype('float32'), k.strips(rings, seg + 1))
+            return k.CA[key]
+        @staticmethod
+        def strips(h, w): i = (np.arange(h - 1)[:, None] * w + np.arange(w - 1)[None]).ravel(); return np.concatenate([np.stack([i, i + 1, i + w + 1], 1), np.stack([i, i + w + 1, i + w], 1)])
+        @classmethod
+        def car(k, hi):
+            """The basket and its ropes, for a balloon of radius 1 about the origin: one mesh, in parts."""
+            key = ('car', hi)
+            if key not in k.CA:
+                t, b, y1, y0 = 0.200, 0.165, -1.92, -2.20; S = [(-1, -1), (1, -1), (1, 1), (-1, 1)]; Q, N, UV, M = [], [], [], []
+                for i in range(4):
+                    (a, c), (e, f) = S[i], S[(i + 1) % 4]; Q.append([(a * t, y1, c * t), (e * t, y1, f * t), (e * b, y0, f * b), (a * b, y0, c * b)]); N.append(((a + e) / 2, 0, (c + f) / 2)); UV.append([(0, 0), (1, 0), (1, 0.8), (0, 0.8)]); M.append('wicker')
+                Q.append([(-b, y0, -b), (b, y0, -b), (b, y0, b), (-b, y0, b)]); N.append((0, -1, 0)); UV.append([(0, 0), (1, 0), (1, 1), (0, 1)]); M.append('dark'); Q.append([(-t, y1 - 0.02, -t), (t, y1 - 0.02, -t), (t, y1 - 0.02, t), (-t, y1 - 0.02, t)]); N.append((0, 1, 0)); UV.append([(0, 0), (1, 0), (1, 1), (0, 1)]); M.append('dark')
+                for i in range(4):
+                    a, c = S[i]; w = 0.012 if hi else 0.022; p0, p1 = np.array((a * t, y1, c * t)), np.array((a * 0.135, -1.46, c * 0.135)); Q.append([p0 - (w, 0, 0), p0 + (w, 0, 0), p1 + (w, 0, 0), p1 - (w, 0, 0)]); N.append((0, 0.2, -1)); UV.append([(0, 0), (1, 0), (1, 1), (0, 1)]); M.append('cord')
+                k.CA[key] = (np.array(Q, 'float32'), np.array(N, 'float32'), np.array(UV, 'float32'), np.array([k.MI[m] for m in M], 'int32'))
+            return k.CA[key]
+        def balloons(k, C, r, gini, col, glow=0.0, yaw=0.0, lod=0, sway=None, dim=1.0):
+            """Many balloons. C: the middle of each envelope; gini 0 to 100; glow: how bright the burner is; yaw: turns, 1 = once round."""
+            if not k.go: return
+            C = np.asarray(C, 'float32').reshape(-1, 3); n = len(C)
+            if not n: return
+            f = lambda a: np.broadcast_to(np.asarray(a, 'float32'), (n,)); r, gini, glow, yaw = f(r), f(gini), f(glow), f(yaw); col = np.broadcast_to(np.asarray(col, 'float32'), (n, 3)) * np.broadcast_to(np.asarray(dim, 'float32').reshape(-1, 1), (n, 1)); ok = r > 1e-3; C, r, gini, glow, yaw, col = C[ok], r[ok], gini[ok], glow[ok], yaw[ok], col[ok]; n = len(C)
+            if not n: return
+            P, N, uv, T = k.bag(*((16, 9), (30, 18), (72, 44))[lod]); m = len(P); R = np.broadcast_to(np.eye(3, dtype='float32'), (n, 3, 3)) if sway is None else np.stack([k.turn((0, 0, 1), float(a)) for a in np.broadcast_to(sway, (n,))]); V = np.zeros((n, m, 12), 'float32'); V[..., :3] = np.einsum('nij,nmj->nmi', R, P[None] * r[:, None, None]) + C[:, None]; V[..., 3:6] = np.einsum('nij,mj->nmi', R, N); V[..., 6] = uv[None, :, 0] + yaw[:, None]; V[..., 7] = uv[None, :, 1]; V[..., 8:11] = col[:, None]; V[..., 11] = (np.floor(np.clip(glow, 0, 9) * 50) + np.clip(gini / 100, 0, 0.9985))[:, None]; k.add(V.reshape(-1, 12), (T[None] + (np.arange(n) * m)[:, None, None]).reshape(-1, 3), 'silk')
+            Q, Nq, U, M = k.car(lod > 1); q = len(Q); V = np.zeros((n, q, 4, 12), 'float32'); V[..., :3] = np.einsum('nij,nqvj->nqvi', R, Q[None] * r[:, None, None, None]) + C[:, None, None]; V[..., 3:6] = Nq[None, :, None]; V[..., 6:8] = U[None]; V[..., 8:11] = np.minimum(1, col.max(1) * 3)[:, None, None, None]; i = np.arange(n * q)[:, None] * 4; T = np.concatenate([i + [0, 1, 2], i + [0, 2, 3]]).astype('int32'); mm = np.tile(M, n); k.Vs.append(V.reshape(-1, 12)); k.Ts.append(np.concatenate([T + k.n, np.r_[mm, mm][:, None]], 1).astype('int32')); k.n += n * q * 4
+        def bob(k, q, a=0.035): return np.stack([0.6 * a * np.sin(0.41 * k.t + 6.283 * q[:, 0]), a * np.sin(0.63 * k.t * (0.8 + 0.4 * q[:, 1]) + 6.283 * q[:, 2]), 0 * q[:, 0]], -1)
+        def fire(k, q, base=0.35): return base * (0.75 + 0.25 * np.sin(0.9 * k.t + 6.283 * q[:, 3])) + 0.9 * base * np.clip(np.sin(0.52 * k.t * (0.8 + 0.5 * q[:, 4]) + 6.283 * q[:, 5]) * 4 - 3, 0, 1)      # burners: a low light, and now and then a long breath
+        # -- a spar, its cords, a silk tie
+        def spar(k, c, half, slope, r=0.075, z=None, tint=(1, 1, 1), ax=None, caps=True):
+            """A wooden beam with brass ends, its middle at c, rising by 'slope' for each unit along it. Returns its two ends."""
+            c = np.asarray(c, 'float64'); d = np.array([1.0, slope, 0]); d /= np.linalg.norm(d); d = d if ax is None else np.asarray(ax, 'float64'); A, B = c - d * half, c + d * half
+            if k.go and half > 0.01:
+                n = 15; q = np.linspace(0, 1, n); rad = r * (0.74 + 0.26 * np.sin(np.pi * q) ** 0.6); R = k.face(d); L = 2 * half; seg = 18; V0 = k.n; k.lathe(A, np.stack([rad, q * L], 1), 'ash', seg, tint, R); v = k.Vs[-1].reshape(n, seg + 1, 12); u_, v_ = v[..., 6].copy(), v[..., 7].copy(); v[..., 6] = v_ * L * 0.22 + c[0] * 0.1; v[..., 7] = u_ / 3 * 0.35
+                if caps:
+                    for p, s_ in ((A, 1), (B, -1)): k.lathe(p, np.array([(0, -0.35), (0.55, -0.30), (0.98, 0.0), (1.0, 0.9), (0.90, 1.0)]) * r, 'brass', seg, (1, 1, 1), k.face(d * s_))
+            return A, B
+        def cord(k, A, B, r=0.013, sag=0.0, n=9, mat='cord', tint=(1, 1, 1)):
+            A, B = np.asarray(A, 'float64'), np.asarray(B, 'float64'); q = np.linspace(0, 1, n)[:, None]; p = A + (B - A) * q; p[:, 1] -= 4 * sag * (q * (1 - q))[:, 0]; k.tube(p, r, mat, tint, 5)
+        def tie(k, P, w=0.10, tint=(1, 1, 1), upto=1.0, glow=0.0):
+            """A band of silk through the places P."""
+            if not k.go or upto <= 0.01: return
+            from scipy.interpolate import PchipInterpolator
+            P = np.asarray(P, 'float64'); l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; L = l[-1]; n = 40; q = np.linspace(0, upto * L, n); X = np.stack([np.interp(q, l, P[:, j]) for j in range(3)], 1); i = np.clip(np.searchsorted(l, q, side='right') - 1, 0, len(l) - 2); f = (q - l[i]) / (l[i + 1] - l[i]); X[:, 1] -= 0.16 * (l[i + 1] - l[i]) * np.sin(np.pi * f) * 0.6; rp = 0.04 * np.sin(5 * q - 1.7 * k.t) * np.sin(np.pi * f); d = np.gradient(X, axis=0); d /= np.linalg.norm(d, axis=1)[:, None] + 1e-9; nn = np.stack([-d[:, 1], d[:, 0], 0 * q], 1); tw = 0.5 * np.sin(2.1 * q + 0.8 * k.t); a = nn * np.cos(tw)[:, None] + np.array([0, 0, 1.0]) * np.sin(tw)[:, None]; X[:, 2] += rp; k.mesh(np.stack([X - a * w / 2, X, X + a * w / 2]), 'tie', np.stack([np.repeat(q[None] * 0.3, 3, 0), np.repeat(np.array([0, 0.1, 0.2])[:, None], n, 1)], -1), tint, mark=glow)
+        def mist(k, c, half, lo, hi, a, out=1.0, thick=0.16, soft=0.16, col=None):
+            """The wedge that holds every tilt from lo to hi: what cannot be told."""
+            if k.go and a > 0.01: k.WG.append([*c, 1, 0, 0, 0, 1, 0, half, lo, hi, thick, a, *(k.EV['mist'] * 1.9 + 0.03 if col is None else col), soft, max(out, 0.01), 0.02 * k.t])
+        # -- the wing: silk stretched over spars, one spar for each level of income; each leans the way growth goes there as inequality rises
+        @staticmethod
+        def levels(n=15, a=600.0, b=42000.0): return np.linspace(math.log(a), math.log(b), n)
+        def wing(k, org, ly, tilt, half, dz, show=1.0, seen=None, r=0.06, rock=None, sagx=0.0, tints=None, sail=True, nsub=9, puff=0.30):
+            """org: where income ly[0] lies; each level dz further off. tilt(ly): slope of the spar there, in world units. show: 0..1 for each level (silk drawn out that far). Returns the middles and slopes."""
+            n = len(ly); rock = np.zeros(n) if rock is None else rock; sl = tilt(ly) + rock; z = (ly - ly[0]) * dz; ce = np.stack([0 * z + org[0], org[1] + 0 * z, org[2] + z], 1); sh = np.broadcast_to(np.asarray(show, 'float64'), (n,)); ca = np.cos(np.arctan(sl)); sa = np.sin(np.arctan(sl))
+            if tints is None: w = np.clip((ly - math.log(1500)) / (math.log(20000) - math.log(1500)), 0, 1)[:, None]; tints = np.where(w < 0.5, k.ROSE * (1 - 2 * w) + k.GOLD_ * 1.5 * 2 * w, k.GOLD_ * 1.5 * (2 - 2 * w) + k.TEAL * (2 * w - 1))
+            if k.go:
+                for i in range(n):
+                    h = half * float(sh[i]) 
+                    if h > 0.05: k.spar(ce[i], h, sl[i], r)
+                if sail:
+                    m = 21; a = np.linspace(-1, 1, m); qi = np.linspace(0, n - 1, (n - 1) * nsub + 1); I = lambda v: np.interp(qi, np.arange(n), v); f = qi - np.floor(qi); dip = -puff * np.sin(np.pi * f) ** 0.8 * (1 + 0.30 * np.sin(1.15 * k.t + 1.9 * np.floor(qi))); S_ = I(sh); X = org[0] + a[None] * (half * 0.94 * S_ * I(ca))[:, None]; Y = org[1] + a[None] * (half * 0.94 * S_ * I(sa))[:, None] - dip[:, None] * (1 - 0.85 * a[None] ** 4) - 0.03; Z = org[2] + np.repeat(I(z)[:, None], m, 1); tn = np.stack([I(tints[:, j]) for j in range(3)], 1); tn = tn[:, None] * (1 - 0.18 * (np.abs(a) > 0.86)[None, :, None]); k.mesh(np.stack([X, Y, Z], -1)[::-1], 'sail', np.stack([X * 0.2, Z * 0.2], -1)[::-1], np.broadcast_to(tn, X.shape + (3,))[::-1])
+            return ce, sl
+        DATA = r'''{"rows":[["Albania",1995,27.0,8.207,6.262,0,1,5.0,5.47],["Albania",2005,30.6,8.833,3.803,1,1,3.64,3.64],["Algeria",1985,37.4,8.607,-0.616,1,0,0.0,0.0],["Algeria",1995,35.3,8.545,6.62,1,0,5.86,5.86],["Angola",2005,42.7,8.218,8.514,0,0,7.05,8.3],["Argentina",1985,42.8,9.296,1.832,1,0,2.51,2.51],["Argentina",1995,48.9,9.479,1.592,2,0,-0.07,0.91],["Argentina",2005,47.8,9.638,2.398,2,0,2.06,2.31],["Armenia",1995,44.4,8.456,5.321,1,1,4.55,4.55],["Armenia",2005,36.0,8.988,2.265,1,1,2.12,2.12],["Australia",1985,32.5,10.124,2.08,2,0,2.79,2.83],["Australia",1995,32.6,10.332,3.115,2,0,2.65,2.51],["Australia",2005,33.1,10.643,1.432,2,0,2.51,1.44],["Austria",1995,29.9,10.296,2.396,2,0,1.88,1.79],["Austria",2005,28.7,10.536,0.926,2,0,1.85,0.92],["Azerbaijan",1995,34.6,8.006,9.236,0,1,8.32,8.43],["Azerbaijan",2005,26.6,8.93,8.379,1,1,8.23,8.23],["Bangladesh",1985,26.9,6.83,2.46,0,0,4.65,2.92],["Bangladesh",1995,32.9,7.076,4.872,0,0,5.52,3.98],["Bangladesh",2005,33.2,7.563,5.691,0,0,5.34,5.42],["Belarus",1995,28.7,8.853,5.91,1,1,5.17,5.17],["Belarus",2005,27.6,9.444,3.619,2,1,3.01,3.52],["Belgium",1985,25.2,10.081,2.072,2,0,2.73,2.82],["Belgium",1995,28.4,10.288,2.129,2,0,1.6,1.52],["Belgium",2005,29.3,10.501,0.596,2,0,1.47,0.59],["Benin",2005,38.6,7.537,0.912,0,0,0.6,0.64],["Bolivia",1995,58.1,8.26,1.398,0,0,0.05,0.61],["Bolivia",2005,58.5,8.4,3.327,1,0,3.13,3.13],["Bosnia and Herzegovina",2005,34.0,8.994,1.641,1,1,1.5,1.5],["Botswana",1985,54.2,8.102,6.493,0,0,6.54,7.06],["Botswana",1995,60.1,8.751,4.387,1,0,3.64,3.64],["Botswana",2005,61.5,9.19,4.128,1,0,4.0,4.0],["Brazil",1985,55.5,8.97,1.298,1,0,1.95,1.95],["Brazil",1995,59.5,9.1,2.335,1,0,1.62,1.62],["Brazil",2005,56.3,9.333,3.363,1,0,3.25,3.25],["Bulgaria",1995,32.8,9.056,3.167,1,1,2.45,2.45],["Bulgaria",2005,35.7,9.372,3.311,2,1,2.6,3.2],["Burkina Faso",1995,48.0,7.083,0.95,0,0,1.59,0.06],["Burkina Faso",2005,43.3,7.178,1.015,0,0,1.31,0.71],["Burundi",1995,33.3,6.84,-3.007,0,0,-1.96,-3.92],["Burundi",2005,33.4,6.539,0.034,0,0,1.41,-0.33],["Cameroon",1995,44.4,7.408,2.989,0,0,3.08,2.12],["Cameroon",2005,42.8,7.707,2.229,0,0,1.63,1.97],["Canada",1985,33.2,10.241,1.115,2,0,1.99,1.88],["Canada",1995,31.5,10.352,2.563,2,0,2.13,1.96],["Canada",2005,33.6,10.609,0.746,2,0,1.78,0.75],["Cape Verde",2005,47.2,8.447,2.963,1,0,2.77,2.77],["Central African Republic",1995,59.7,6.886,-1.309,0,0,-0.34,-2.22],["Central African Republic",2005,56.2,6.755,-3.991,0,0,-2.98,-4.33],["Chad",2005,39.8,7.144,6.328,0,0,6.68,6.02],["Chile",1985,56.2,8.99,5.361,1,0,6.01,6.01],["Chile",1995,56.4,9.526,2.227,2,0,0.63,1.55],["Chile",2005,47.7,9.749,2.309,2,0,2.13,2.23],["China",1985,27.1,7.871,4.234,0,0,4.67,4.79],["China",1995,35.2,8.294,5.049,0,0,3.64,4.26],["China",2005,40.9,8.799,6.139,1,0,5.98,5.98],["Colombia",1985,53.1,8.826,2.492,1,0,3.13,3.13],["Colombia",1995,56.8,9.075,0.865,1,0,0.15,0.15],["Colombia",2005,53.9,9.162,3.277,1,0,3.15,3.15],["Comoros",2005,55.9,7.143,2.927,0,0,3.28,2.62],["Congo",2005,47.3,8.481,2.632,1,0,2.44,2.44],["Costa Rica",1985,34.4,8.842,2.149,1,0,2.79,2.79],["Costa Rica",1995,45.7,9.057,1.839,1,0,1.12,1.12],["Costa Rica",2005,47.5,9.241,2.828,1,0,2.71,2.71],["Cote d'Ivoire",1985,45.5,7.914,-2.956,0,0,-2.59,-2.4],["Cote d'Ivoire",1995,40.6,7.618,1.279,0,0,1.01,0.43],["Cote d'Ivoire",2005,41.3,7.746,3.303,0,0,2.64,3.05],["Croatia",1985,22.8,9.552,-3.234,2,1,-3.32,-2.53],["Croatia",1995,28.7,9.228,5.464,1,1,4.76,4.76],["Croatia",2005,29.7,9.775,1.137,2,1,0.99,1.06],["Cyprus",2005,30.3,10.172,-0.47,2,0,-0.05,-0.51],["Czechia",1995,25.8,9.585,4.193,2,1,2.68,3.52],["Czechia",2005,26.9,10.005,2.422,2,1,2.6,2.37],["Democratic Republic of Congo",2005,41.6,6.196,5.328,0,0,7.28,4.94],["Denmark",1985,26.2,10.23,1.854,2,0,2.72,2.62],["Denmark",1995,23.0,10.415,2.367,2,0,2.02,1.77],["Denmark",2005,25.2,10.652,0.546,2,0,1.64,0.55],["Djibouti",2005,40.0,7.662,3.241,0,0,2.72,2.98],["Dominican Republic",1985,47.8,8.203,2.838,0,0,2.71,3.42],["Dominican Republic",1995,47.4,8.487,5.195,1,0,4.43,4.43],["Dominican Republic",2005,50.0,9.007,5.231,1,0,5.09,5.09],["Ecuador",1985,50.5,8.769,0.823,1,0,1.46,1.46],["Ecuador",1995,50.8,8.852,1.672,1,0,0.94,0.94],["Ecuador",2005,53.1,9.019,2.782,1,0,2.64,2.64],["Egypt",1995,30.1,8.517,4.725,1,0,3.96,3.96],["Egypt",2005,31.8,8.99,3.301,1,0,3.16,3.16],["El Salvador",1995,49.8,8.432,3.384,1,0,2.61,2.61],["El Salvador",2005,48.5,8.771,2.302,1,0,2.14,2.14],["Estonia",1995,30.1,9.464,5.586,2,1,3.9,4.9],["Estonia",2005,33.4,10.022,0.84,2,1,1.05,0.79],["Eswatini",1995,58.7,8.386,2.915,1,0,2.14,2.14],["Ethiopia",1995,44.6,6.612,1.083,0,0,2.52,0.15],["Ethiopia",2005,29.8,6.721,6.274,0,0,7.34,5.93],["Finland",1985,22.2,10.05,1.07,2,0,1.68,1.82],["Finland",1995,23.5,10.157,3.563,2,0,2.85,2.94],["Finland",2005,27.6,10.513,0.013,2,0,0.91,0.0],["France",1985,33.4,10.117,1.726,2,0,2.43,2.48],["France",1995,32.0,10.289,1.878,2,0,1.36,1.27],["France",2005,29.8,10.477,0.368,2,0,1.21,0.36],["Gabon",2005,42.2,9.429,3.91,2,0,3.28,3.81],["Gambia",1995,48.3,7.183,1.573,0,0,2.04,0.69],["Gambia",2005,47.3,7.341,1.472,0,0,1.49,1.18],["Georgia",1995,37.1,8.192,6.403,0,1,5.17,5.61],["Georgia",2005,37.4,8.832,4.369,1,1,4.21,4.21],["Germany",1995,28.7,10.271,2.264,2,0,1.72,1.66],["Germany",2005,31.6,10.497,2.016,2,0,2.89,2.01],["Ghana",1985,35.3,7.352,1.747,0,0,3.06,2.25],["Ghana",1995,40.1,7.526,2.614,0,0,2.5,1.76],["Ghana",2005,42.8,7.788,4.572,0,0,3.84,4.32],["Greece",1995,36.5,9.75,4.197,2,0,2.92,3.54],["Greece",2005,34.6,10.169,-1.507,2,0,-1.1,-1.55],["Guatemala",1985,54.1,8.574,0.387,1,0,1.0,1.0],["Guatemala",1995,49.4,8.613,1.083,1,0,0.33,0.33],["Guatemala",2005,54.5,8.721,1.522,1,0,1.35,1.35],["Guinea",1995,46.1,6.809,2.695,0,0,3.8,1.78],["Guinea",2005,39.4,7.079,1.393,0,0,1.86,1.08],["Guinea-Bissau",1995,43.6,7.178,-0.66,0,0,-0.18,-1.54],["Guinea-Bissau",2005,35.6,7.112,1.272,0,0,1.68,0.96],["Honduras",1995,55.5,8.06,1.966,0,0,0.95,1.16],["Honduras",2005,59.5,8.256,2.005,0,0,0.48,1.8],["Hungary",1985,20.9,9.255,-0.308,1,1,0.37,0.37],["Hungary",1995,33.3,9.224,5.822,1,1,5.12,5.12],["Hungary",2005,34.7,9.806,2.281,2,1,2.18,2.21],["Iceland",2005,29.0,10.542,0.475,2,0,1.41,0.47],["India",1985,27.2,7.45,3.146,0,0,4.29,3.66],["India",1995,26.1,7.765,3.658,0,0,3.15,2.83],["India",2005,27.7,8.131,5.34,0,0,4.03,5.12],["Indonesia",1985,32.3,8.053,5.586,0,0,5.71,6.15],["Indonesia",1995,34.2,8.612,1.652,1,0,0.89,0.89],["Indonesia",2005,29.9,8.777,4.808,1,0,4.65,4.65],["Iran",1985,47.4,8.832,0.345,1,0,0.98,0.98],["Iran",1995,43.0,8.867,6.142,1,0,5.41,5.41],["Iran",2005,43.6,9.481,2.149,2,0,1.59,2.05],["Iraq",2005,28.6,8.771,7.033,1,0,6.87,6.87],["Ireland",1985,35.5,9.605,4.922,2,0,4.91,5.63],["Ireland",1995,37.0,10.097,7.073,2,0,6.28,6.45],["Ireland",2005,33.8,10.804,0.978,2,0,2.28,1.0],["Israel",1985,36.5,9.831,2.284,2,0,2.59,3.01],["Israel",1995,38.1,10.06,0.942,2,0,0.1,0.31],["Israel",2005,42.3,10.154,1.865,2,0,2.26,1.83],["Italy",1985,31.3,10.02,2.436,2,0,3.0,3.18],["Italy",1995,35.2,10.263,1.96,2,0,1.4,1.35],["Italy",2005,33.8,10.459,-0.516,2,0,0.3,-0.53],["Jamaica",1985,43.2,8.479,3.24,1,0,3.85,3.85],["Jamaica",1995,40.4,8.803,0.608,1,0,-0.13,-0.13],["Jamaica",2005,45.5,8.864,-0.071,1,0,-0.23,-0.23],["Japan",2005,34.6,10.459,0.605,2,0,1.42,0.59],["Jordan",1985,36.1,8.933,-1.142,1,0,-0.5,-0.5],["Jordan",1995,36.4,8.819,3.775,1,0,3.04,3.04],["Jordan",2005,33.9,9.196,1.554,1,0,1.43,1.43],["Kazakhstan",1995,35.4,8.946,6.857,1,1,6.13,6.13],["Kazakhstan",2005,39.8,9.631,4.483,2,1,4.14,4.4],["Kenya",1995,43.1,7.49,1.87,0,0,1.82,1.01],["Kenya",2005,46.4,7.677,3.447,0,0,2.9,3.19],["Kyrgyzstan",1995,46.3,7.929,2.471,0,1,1.68,1.65],["Kyrgyzstan",2005,32.6,8.176,2.909,0,1,1.52,2.69],["Laos",1995,34.9,7.496,4.927,0,0,4.87,4.07],["Laos",2005,35.4,7.989,6.341,0,0,5.27,6.11],["Latvia",1995,31.0,9.072,6.729,1,1,6.01,6.01],["Latvia",2005,39.0,9.745,2.302,2,1,2.12,2.23],["Lesotho",1985,56.0,7.378,1.659,0,0,2.93,2.17],["Lesotho",1995,63.0,7.544,0.641,0,0,0.5,-0.21],["Lesotho",2005,51.2,7.608,2.969,0,0,2.54,2.7],["Liberia",2005,36.4,6.627,1.357,0,0,2.58,1.0],["Lithuania",1995,32.3,9.024,6.822,1,1,6.1,6.1],["Lithuania",2005,35.3,9.706,3.75,2,1,3.51,3.67],["Luxembourg",1985,26.3,10.241,3.763,2,0,4.64,4.53],["Luxembourg",1995,28.3,10.617,2.656,2,0,2.6,2.08],["Luxembourg",2005,30.8,10.883,0.496,2,0,1.91,0.52],["Madagascar",1995,45.2,7.03,1.22,0,0,1.95,0.32],["Madagascar",2005,39.9,7.152,0.634,0,0,0.97,0.33],["Malawi",1995,65.8,6.81,0.144,0,0,1.24,-0.77],["Malawi",2005,39.9,6.824,2.002,0,0,2.9,1.67],["Malaysia",1985,48.5,8.799,5.707,1,0,6.34,6.34],["Malaysia",1995,48.5,9.369,2.888,2,0,1.07,2.2],["Malaysia",2005,44.8,9.658,3.599,2,0,3.29,3.51],["Mali",1995,50.1,7.003,2.515,0,0,3.29,1.61],["Mali",2005,38.9,7.255,0.932,0,0,1.1,0.63],["Malta",2005,28.0,9.994,2.702,2,0,2.87,2.65],["Mauritania",1985,43.9,7.315,1.157,0,0,2.53,1.66],["Mauritania",1995,37.7,7.43,3.408,0,0,3.46,2.55],["Mauritania",2005,40.2,7.771,3.675,0,0,2.97,3.42],["Mauritius",2005,35.7,9.597,2.185,2,0,1.79,2.1],["Mexico",1985,48.5,9.189,0.162,1,0,0.83,0.83],["Mexico",1995,53.4,9.205,3.171,1,0,2.47,2.47],["Mexico",2005,50.9,9.522,1.644,2,0,1.15,1.55],["Moldova",1995,36.9,8.177,1.351,0,1,0.14,0.56],["Moldova",2005,36.3,8.312,3.49,0,1,1.87,3.29],["Mongolia",1995,33.2,7.672,8.088,0,0,7.73,7.25],["Mongolia",2005,35.8,8.481,9.443,1,0,9.25,9.25],["Montenegro",2005,30.2,9.105,6.503,1,1,6.37,6.37],["Morocco",1985,36.5,8.239,0.94,0,0,0.75,1.52],["Morocco",1995,39.4,8.333,3.171,0,0,1.7,2.39],["Morocco",2005,40.7,8.65,3.377,1,0,3.2,3.2],["Mozambique",1995,53.3,7.061,-0.513,0,0,0.16,-1.41],["Mozambique",2005,46.9,7.01,-0.041,0,0,0.54,-0.36],["Namibia",1995,71.1,8.637,1.884,1,0,1.13,1.13],["Namibia",2005,63.3,8.826,3.292,1,0,3.13,3.13],["Nepal",1985,30.1,7.085,2.066,0,0,3.83,2.55],["Nepal",1995,35.2,7.292,2.238,0,0,2.52,1.36],["Nepal",2005,43.8,7.516,2.904,0,0,2.63,2.63],["Netherlands",1985,28.4,10.101,2.306,2,0,2.99,3.06],["Netherlands",1995,30.4,10.331,2.821,2,0,2.36,2.22],["Netherlands",2005,29.0,10.613,0.98,2,0,2.02,0.98],["Nicaragua",1995,57.1,7.725,3.98,0,0,3.53,3.14],["Nicaragua",2005,48.8,8.123,3.671,0,0,2.37,3.45],["Niger",1995,41.5,6.555,0.75,0,0,2.28,-0.19],["Niger",2005,44.4,6.63,1.871,0,0,3.09,1.52],["Nigeria",1985,38.7,7.391,1.327,0,0,2.57,1.84],["Nigeria",1995,51.9,7.524,5.926,0,0,5.82,5.07],["Nigeria",2005,40.1,8.116,5.105,0,0,3.82,4.88],["North Macedonia",1995,28.1,8.859,2.44,1,1,1.71,1.71],["North Macedonia",2005,39.3,9.103,3.198,1,1,3.06,3.06],["Norway",1985,24.6,10.226,3.719,2,0,4.58,4.48],["Norway",1995,26.0,10.598,5.311,2,0,5.22,4.73],["Norway",2005,30.6,11.129,1.943,2,0,3.7,1.99],["Pakistan",1985,33.3,7.71,2.79,0,0,3.5,3.33],["Pakistan",1995,28.7,7.989,2.758,0,0,1.87,1.95],["Pakistan",2005,31.3,8.265,2.586,0,0,1.05,2.38],["Palestine",2005,34.7,8.432,0.862,1,0,0.67,0.67],["Panama",1995,57.6,9.054,2.861,1,0,2.14,2.14],["Panama",2005,53.8,9.34,5.986,1,0,5.87,5.87],["Paraguay",1995,58.1,8.606,0.807,1,0,0.05,0.05],["Paraguay",2005,51.4,8.687,3.658,1,0,3.49,3.49],["Peru",1985,45.6,8.673,-0.306,1,0,0.32,0.32],["Peru",1995,44.0,8.643,2.24,1,0,1.49,1.49],["Peru",2005,50.4,8.867,4.787,1,0,4.63,4.63],["Philippines",1985,41.0,8.05,1.487,0,0,1.62,2.05],["Philippines",1995,42.9,8.199,2.607,0,0,1.36,1.81],["Philippines",2005,47.2,8.46,4.006,1,0,3.81,3.81],["Poland",1985,25.1,9.107,0.419,1,1,1.08,1.08],["Poland",1995,34.6,9.149,5.045,1,1,4.34,4.34],["Poland",2005,35.8,9.654,4.394,2,1,4.08,4.31],["Portugal",2005,38.5,10.101,0.218,2,0,0.53,0.17],["Romania",1995,31.2,8.702,6.318,1,1,5.57,5.57],["Romania",2005,29.8,9.334,5.351,1,1,5.24,5.24],["Russia",1995,46.1,9.058,6.375,1,1,5.66,5.66],["Russia",2005,41.3,9.695,3.774,2,1,3.52,3.69],["Rwanda",2005,52.0,7.099,3.355,0,0,3.78,3.04],["Saint Lucia",1995,42.6,8.715,3.229,1,0,2.48,2.48],["Senegal",1995,39.2,7.543,1.172,0,0,1.03,0.32],["Senegal",2005,39.2,7.66,0.857,0,0,0.34,0.59],["Serbia",2005,36.5,9.127,3.277,1,1,3.14,3.14],["Seychelles",2005,42.8,9.627,5.266,2,0,4.92,5.18],["Sierra Leone",2005,40.2,7.11,2.447,0,0,2.86,2.14],["Slovakia",1995,26.3,9.382,3.963,2,1,2.17,3.27],["Slovakia",2005,29.3,9.778,3.315,2,1,3.18,3.24],["Slovenia",1985,23.6,9.936,-1.482,2,1,-1.03,-0.75],["Slovenia",1995,29.1,9.788,3.374,2,1,2.15,2.72],["Slovenia",2005,24.6,10.125,0.508,2,1,0.86,0.47],["South Africa",1995,59.3,8.765,3.827,1,0,3.08,3.08],["South Africa",2005,65.0,9.148,2.652,1,0,2.52,2.52],["South Korea",2005,31.7,10.22,2.509,2,0,2.99,2.47],["Spain",1985,34.4,9.595,3.819,2,0,3.79,4.52],["Spain",1995,35.7,9.977,3.612,2,0,2.65,2.98],["Spain",2005,32.4,10.338,0.307,2,0,0.96,0.28],["Sri Lanka",1985,32.5,8.156,2.999,0,0,2.95,3.58],["Sri Lanka",1995,35.4,8.456,3.224,1,0,2.45,2.45],["Sri Lanka",2005,39.7,8.778,5.057,1,0,4.89,4.89],["Sweden",1985,23.1,10.158,1.0,2,0,1.76,1.76],["Sweden",1995,25.2,10.258,3.196,2,0,2.63,2.59],["Sweden",2005,26.8,10.578,1.082,2,0,2.07,1.08],["Switzerland",1985,36.0,10.289,2.021,2,0,2.97,2.79],["Switzerland",1995,33.9,10.491,3.138,2,0,2.9,2.55],["Switzerland",2005,31.6,10.805,1.853,2,0,3.16,1.87],["Syria",1995,35.2,9.196,-3.368,1,0,-4.07,-4.07],["Syria",2005,40.1,8.859,-8.365,1,0,-8.52,-8.52],["Tajikistan",2005,33.6,7.79,4.496,0,1,3.76,4.25],["Tanzania",2005,40.3,7.349,5.014,0,0,5.02,4.72],["Thailand",1985,43.8,8.489,7.291,1,0,7.9,7.9],["Thailand",1995,43.5,9.218,1.526,1,0,0.82,0.82],["Thailand",2005,42.5,9.371,2.462,2,0,1.75,2.35],["Togo",2005,42.2,7.021,2.017,0,0,2.58,1.7],["Trinidad and Tobago",1985,42.6,9.721,-1.613,2,0,-1.46,-0.9],["Trinidad and Tobago",1995,40.2,9.56,6.305,2,0,4.76,5.63],["Tunisia",1985,43.4,8.525,1.826,1,0,2.44,2.44],["Tunisia",1995,41.7,8.708,3.955,1,0,3.21,3.21],["Tunisia",2005,37.7,9.103,2.08,1,0,1.95,1.95],["Turkey",1985,41.0,8.848,3.589,1,0,4.23,4.23],["Turkey",1995,41.3,9.207,3.745,1,0,3.04,3.04],["Turkey",2005,42.6,9.581,3.142,2,0,2.73,3.05],["Turkmenistan",1995,40.8,8.153,9.286,0,1,8.12,8.49],["Uganda",1995,39.0,6.961,3.191,0,0,4.04,2.29],["Uganda",2005,42.9,7.28,2.976,0,0,3.1,2.68],["Ukraine",1995,39.2,8.522,5.254,1,1,4.49,4.49],["Ukraine",2005,29.0,9.047,0.532,1,1,0.39,0.39],["United Kingdom",1985,30.4,10.025,2.102,2,0,2.68,2.85],["United Kingdom",1995,35.5,10.235,2.458,2,0,1.86,1.85],["United Kingdom",2005,35.5,10.481,0.363,2,0,1.21,0.35],["United States",1985,37.6,10.405,1.763,2,0,2.87,2.54],["United States",1995,39.9,10.581,2.316,2,0,2.2,1.73],["United States",2005,41.3,10.813,0.575,2,0,1.89,0.59],["Uruguay",1995,40.9,9.4,0.535,2,0,-1.24,-0.15],["Uruguay",2005,44.7,9.454,4.111,2,0,3.52,4.01],["Uzbekistan",1995,44.1,8.42,1.528,1,1,0.75,0.75],["Uzbekistan",2005,35.2,8.572,6.095,1,1,5.91,5.91],["Venezuela",1985,53.4,9.493,0.851,2,0,0.68,1.55],["Venezuela",1995,47.2,9.578,0.338,2,0,-1.18,-0.33],["Venezuela",2005,49.3,9.612,2.296,2,0,1.92,2.21],["Vietnam",1995,35.4,7.681,5.18,0,0,4.81,4.34],["Vietnam",2005,36.8,8.199,4.601,0,0,3.17,4.39],["Yemen",1995,35.0,8.249,1.597,0,0,0.27,0.81],["Yemen",2005,34.7,8.409,-4.557,1,0,-4.75,-4.75],["Zambia",1995,48.3,7.074,5.117,0,0,5.77,4.22],["Zambia",2005,54.3,7.586,5.684,0,0,5.29,5.42]],"poor":[-0.0728628358742672,2.855679284353158,41.493137254901974],"rich":[-0.018066783290518196,2.139570496029255,34.16764705882353],"all":[2.708945286481216,39.552786885245894],"mean_ly":8.807849335136437,"tilt":[-0.5491079934789926,0.059700544903444036],"tilt_nobloc":[-0.40593844826268044,0.045008866937010145],"tilt_wo":[[-0.6251134686080482,0.06722743736258587],[-0.5206046303490617,0.05936350994939939],[-0.4223107915019883,0.044140462228380015]],"within":{"Albania":[[-1.8,0.66],[1.8,-0.66]],"Armenia":[[4.2,1.16],[-4.2,-1.16]],"Azerbaijan":[[4.0,-0.77],[-4.0,0.77]],"Bangladesh":[[-4.1,-1.61],[1.9,0.12],[2.2,1.49]],"Bolivia":[[-0.2,-0.5],[0.2,0.5]],"Botswana":[[-4.4,0.68],[1.5,-0.38],[2.9,-0.3]],"Burkina Faso":[[2.35,0.53],[-2.35,-0.53]],"Burundi":[[-0.05,-0.12],[0.05,0.12]],"Cameroon":[[0.8,0.51],[-0.8,-0.51]],"Central African Republic":[[1.75,2.38],[-1.75,-2.38]],"China":[[-7.3,-1.17],[0.8,-0.27],[6.5,1.44]],"Cote d'Ivoire":[[3.03,-1.18],[-1.87,0.07],[-1.17,1.11]],"Dominican Republic":[[-0.6,-1.47],[-1.0,0.37],[1.6,1.09]],"Egypt":[[-0.85,0.47],[0.85,-0.47]],"El Salvador":[[0.65,0.58],[-0.65,-0.58]],"Ethiopia":[[7.4,-2.06],[-7.4,2.06]],"Gambia":[[0.5,0.48],[-0.5,-0.48]],"Georgia":[[-0.15,0.42],[0.15,-0.42]],"Ghana":[[-4.1,-0.44],[0.7,-0.55],[3.4,0.99]],"Guatemala":[[1.43,0.79],[-3.27,-0.08],[1.83,-0.71]],"Guinea":[[3.35,0.84],[-3.35,-0.84]],"Guinea-Bissau":[[4.0,-0.06],[-4.0,0.06]],"Honduras":[[-2.0,0.32],[2.0,-0.32]],"India":[[0.2,-0.66],[-0.9,-0.53],[0.7,1.18]],"Indonesia":[[0.17,1.41],[2.07,-1.87],[-2.23,0.46]],"Jamaica":[[0.17,2.63],[-2.63,-0.34],[2.47,-2.29]],"Kenya":[[-1.65,-0.42],[1.65,0.42]],"Kyrgyzstan":[[6.85,0.02],[-6.85,-0.02]],"Laos":[[-0.25,-0.99],[0.25,0.99]],"Lesotho":[[-0.73,1.0],[6.27,-1.04],[-5.53,0.04]],"Madagascar":[[2.65,0.8],[-2.65,-0.8]],"Malawi":[[12.95,-0.2],[-12.95,0.2]],"Mali":[[5.6,1.02],[-5.6,-1.02]],"Mauritania":[[3.3,-0.74],[-2.9,0.28],[-0.4,0.47]],"Moldova":[[0.3,-0.59],[-0.3,0.59]],"Mongolia":[[-1.3,-1.64],[1.3,1.64]],"Morocco":[[-2.37,-0.61],[0.53,0.29],[1.83,0.32]],"Mozambique":[[3.2,0.64],[-3.2,-0.64]],"Nepal":[[-6.27,0.42],[-1.17,-0.26],[7.43,-0.16]],"Nicaragua":[[4.15,0.07],[-4.15,-0.07]],"Niger":[[-1.45,0.04],[1.45,-0.04]],"Nigeria":[[-4.87,-2.35],[8.33,1.09],[-3.47,1.26]],"Pakistan":[[2.2,0.55],[-2.4,-0.02],[0.2,-0.54]],"Paraguay":[[3.35,-0.83],[-3.35,0.83]],"Philippines":[[-2.7,-0.35],[-0.8,-0.32],[3.5,0.66]],"Senegal":[[0.0,0.67],[0.0,-0.67]],"Sri Lanka":[[-3.37,-0.41],[-0.47,-0.63],[3.83,1.04]],"Thailand":[[0.53,2.9],[0.23,-1.48],[-0.77,-1.42]],"Tunisia":[[2.47,-0.21],[0.77,0.97],[-3.23,-0.75]],"Uganda":[[-1.95,0.19],[1.95,-0.19]],"Ukraine":[[5.1,2.01],[-5.1,-2.01]],"Uzbekistan":[[4.45,-1.85],[-4.45,1.85]],"Vietnam":[[-0.7,-0.05],[0.7,0.05]],"Yemen":[[0.15,3.5],[-0.15,-3.5]],"Zambia":[[-3.0,-0.61],[3.0,0.61]],"Algeria":[[1.05,-2.07],[-1.05,2.07]],"Argentina":[[-3.7,0.72],[2.4,-0.87],[1.3,0.16]],"Australia":[[-0.23,0.21],[-0.13,0.08],[0.37,-0.29]],"Austria":[[0.6,0.34],[-0.6,-0.34]],"Belarus":[[0.55,-0.51],[-0.55,0.51]],"Belgium":[[-2.43,1.05],[0.77,-0.06],[1.67,-0.99]],"Brazil":[[-1.6,-0.13],[2.4,-0.83],[-0.8,0.96]],"Bulgaria":[[-1.45,-0.75],[1.45,0.75]],"Canada":[[0.43,0.57],[-1.27,0.16],[0.83,-0.74]],"Chile":[[2.77,1.05],[2.97,-0.91],[-5.73,-0.14]],"Colombia":[[-1.5,0.96],[2.2,-1.54],[-0.7,0.58]],"Costa Rica":[[-8.13,0.49],[3.17,-0.94],[4.97,0.45]],"Croatia":[[-4.27,-2.04],[1.63,1.69],[2.63,0.35]],"Czechia":[[-0.55,-0.16],[0.55,0.16]],"Denmark":[[1.4,0.89],[-1.8,0.07],[0.4,-0.97]],"Ecuador":[[-0.97,0.35],[-0.67,-0.87],[1.63,0.52]],"Estonia":[[-1.65,0.83],[1.65,-0.83]],"Finland":[[-2.23,0.24],[-0.93,0.84],[3.17,-1.08]],"France":[[1.67,1.21],[0.27,-0.06],[-1.93,-1.14]],"Germany":[[-1.45,-0.23],[1.45,0.23]],"Greece":[[0.95,1.81],[-0.95,-1.81]],"Hungary":[[-8.73,-2.07],[3.67,1.18],[5.07,0.89]],"Iran":[[2.73,-2.09],[-1.67,1.3],[-1.07,0.79]],"Ireland":[[0.07,-1.36],[1.57,1.65],[-1.63,-0.29]],"Israel":[[-2.47,1.35],[-0.87,-1.02],[3.33,-0.33]],"Italy":[[-2.13,1.59],[1.77,0.2],[0.37,-1.79]],"Jordan":[[0.63,-0.82],[0.93,0.62],[-1.57,0.19]],"Kazakhstan":[[-2.2,-0.81],[2.2,0.81]],"Latvia":[[-4.0,0.26],[4.0,-0.26]],"Lithuania":[[-1.5,-0.45],[1.5,0.45]],"Luxembourg":[[-2.17,1.11],[-0.17,0.03],[2.33,-1.14]],"Malaysia":[[1.23,0.31],[1.23,-1.09],[-2.47,0.78]],"Mexico":[[-2.43,-0.25],[2.47,0.21],[-0.03,0.04]],"Namibia":[[3.9,-0.92],[-3.9,0.92]],"Netherlands":[[-0.87,0.57],[1.13,0.08],[-0.27,-0.66]],"North Macedonia":[[-5.6,-0.79],[5.6,0.79]],"Norway":[[-2.47,-0.9],[-1.07,0.69],[3.53,0.21]],"Panama":[[1.9,-2.13],[-1.9,2.13]],"Peru":[[-1.07,-0.86],[-2.67,-1.19],[3.73,2.05]],"Poland":[[-6.73,-2.19],[2.77,0.07],[3.97,2.12]],"Romania":[[0.7,-1.32],[-0.7,1.32]],"Russia":[[2.4,-0.52],[-2.4,0.52]],"Slovakia":[[-1.5,-0.64],[1.5,0.64]],"Slovenia":[[-2.17,-0.3],[3.33,0.83],[-1.17,-0.53]],"South Africa":[[-2.85,-0.32],[2.85,0.32]],"Spain":[[0.23,0.63],[1.53,0.5],[-1.77,-1.13]],"Sweden":[[-1.93,0.08],[0.17,0.33],[1.77,-0.41]],"Switzerland":[[2.17,0.05],[0.07,-0.05],[-2.23,-0.0]],"Syria":[[-2.45,4.16],[2.45,-4.16]],"Trinidad and Tobago":[[1.2,-2.05],[-1.2,2.05]],"Turkey":[[-0.63,-0.43],[-0.33,-0.37],[0.97,0.8]],"United Kingdom":[[-3.4,0.95],[1.7,0.15],[1.7,-1.1]],"United States":[[-2.0,0.9],[0.3,0.05],[1.7,-0.95]],"Uruguay":[[-1.9,-1.52],[1.9,1.52]],"Venezuela":[[3.43,1.28],[-2.77,-1.28],[-0.67,0.0]]},"lo":["Albania","Armenia","Azerbaijan","Bangladesh","Bolivia","Botswana","Burkina Faso","Burundi","Cameroon","Central African Republic","China","Cote d'Ivoire","Dominican Republic","Egypt","El Salvador","Ethiopia","Gambia","Georgia","Ghana","Guatemala","Guinea","Guinea-Bissau","Honduras","India","Indonesia","Jamaica","Kenya","Kyrgyzstan","Laos","Lesotho","Madagascar","Malawi","Mali","Mauritania","Moldova","Mongolia","Morocco","Mozambique","Nepal","Nicaragua","Niger","Nigeria","Pakistan","Paraguay","Philippines","Senegal","Sri Lanka","Thailand","Tunisia","Uganda","Ukraine","Uzbekistan","Vietnam","Yemen","Zambia"]}'''
+        # -- the field: where the 305 balloons hang
+        def spot(k, val='y3', gmid=42.0, ymid=2.6): D = k.data(); return np.stack([(D['gini'] - gmid) * k.XS, (D[val] - ymid) * k.YS], 1)
+        def hang(k, c, slope, half, P, r, m=11, a=1.0, z=0.0):
+            """Cords from a spar up to the balloons that hang over it: for m places along it, the nearest one above."""
+            if a <= 0.02 or not k.go: return
+            d = math.hypot(1, slope); used = set()
+            for x in np.linspace(-half * 0.95, half * 0.95, m):
+                px, py = c[0] + x / d, c[1] + x / d * slope; dy = P[:, 1] - 2.2 * r - py; cost = np.abs(P[:, 0] - px) * 1.6 + np.where(dy > 0.05, dy, 99); j = int(np.argmin(cost))
+                if cost[j] > 3.0 or j in used: continue
+                used.add(j); k.cord((px, py, c[2]), (P[j, 0], P[j, 1] - 2.2 * r, P[j, 2]), 0.014 * a)
+        # -- the pattern as a whole: how the tilt goes with income (points of yearly growth for one Gini point, at the log of income), in world units
+        def his(k, ly): return (-0.297 + 0.0316 * np.asarray(ly)) * k.YS / k.XS                       # the 2008 paper, as read
+        def mine(k, ly, which='tilt', i=None): a, b = k.data()['D'][which] if i is None else k.data()['D'][which][i]; return (a + b * np.asarray(ly)) * k.YS / k.XS
+        def bank(k, c, half, a, thick=0.9, soft=0.55):
+            if k.go and a > 0.01: k.WG.append([*c, 1, 0, 0, 0, 1, 0, half, 0.0, 0.0, thick, a, *(k.EV['mist'] * 1.7 + 0.02), soft, 1.0, 0.03 * k.t + 0.37 * c[2]])
+        def theirs(k, ly): return 0.30 - 0.60 * (np.asarray(ly) - math.log(700)) / (math.log(42000) - math.log(700))      # the 2018 study, drawn only as a pattern: poor end up, rich end down, by the same amount. Its own units are not ours
+
+    def k_r6ask(s, cfg, u, tau, t):
+        """One balloon, a country, in an evening sky: its widest panel spreads (a gap), and its climb slows while others pass it. Then the measure: ten panels alike at Gini 0, one panel all the way round at 100. Then the answer of 2000, drawn: five rose balloons whose heights fall away as their panels grow unequal, five teal ones whose heights climb."""
+        k = s._R26(s, cfg, u, tau, t); c = k.cue; tau = k.tau; D_ = k.data(); cutt = c['in2000'] - 0.25
+        a2 = k.w(cutt, 0.7); a1 = 1 - a2 if not k.th else 1.0
+        if k.cut(1.0) and a2 < 0.999:
+            k.evening(0.12 + 0.01 * tau); z_, h_ = c['zero'], c['onehas']
+            gi = float(k.flow([(-1, 36), (c['wide'], 36), (c['gap'] + 0.9, 58), (c['answer'], 52), (c['measure'], 47), (z_ - 0.15, 44), (c['everyone'] + 0.35, 0.5), (c['hundred'], 0.5), (h_, 30), (c['all'] - 0.15, 99.9), (c['all'] + 4, 99.9)])[0])
+            if k.th: gi = 52.0
+            yw = float(k.flow([(-1, -0.10), (c['taxes'], 0.03), (c['answer'] + 0.5, 0.97), (c['zero'], 1.03), (c['same'], 1.22), (h_, 1.03), (c['all'] + 3, 0.96)])[0]); rel = float(k.flow([(-1, 0.9), (c['gap'], 0.3), (c['slow'], 0.0), (c['answer'], 1.0), (c['zero'], 1.7), (c['in2000'] + 1, 2.7)])[0])
+            y0 = 0.05 * math.sin(0.7 * k.t) - 0.30 * (1 - k.w('does', 2.6, -0.9)); gl = 0.55 + 0.25 * math.sin(1.1 * k.t) + 0.7 * max(0.0, 1 - abs(tau - 0.9) / 0.8) + 0.5 * k.w('ineq', 1.0) * (0.6 + 0.4 * math.sin(0.8 * k.t))
+            k.balloons([(0, y0, 0)], 1.0, gi, k.GOLD_ * (1.05, 0.85, 0.8), gl * 0.75, yw, 2, 0.018 * math.sin(0.5 * k.t))
+            B = np.array([(-4.9, -2.2, 9, 30, 0), (-7.2, 0.3, 15, 44, 2), (3.3, -3.0, 9, 36, 2), (-11.5, -2.2, 17, 52, 0), (-4.4, 2.0, 24, 33, 1), (-15.5, 1.2, 27, 41, 1), (-9.3, -5.0, 21, 28, 2), (3.5, 1.0, 22, 47, 0), (-19.5, -4.2, 24, 50, 1), (-1.6, -6.4, 19, 38, 1), (-13.0, -7.5, 30, 35, 0), (-22.0, -0.5, 36, 31, 2), (-6.5, -9.0, 27, 45, 0), (1.0, 4.6, 33, 26, 2)]); q = D_['q'][:len(B)]; P = B[:, :3] + k.bob(q, 0.12) + np.stack([0 * q[:, 0], rel * (0.8 + 0.5 * q[:, 0]) - 2.2 - 0.045 * B[:, 2], 0 * q[:, 0]], 1); P[:, 0] -= 1.0
+            k.balloons(P, 0.95, B[:, 3], k.FAM[B[:, 4].astype(int)], k.fire(q, 0.45), q[:, 1] + 0.01 * tau, 1); k.land(-11, 0, 2)
+            dd = k.flow([(-1, 8.3), (c['answer'], 7.5), (c['zero'], 6.9), (c['in2000'] + 1, 6.6)])[0]; k.eye((0.0 + 0.25 * math.sin(0.11 * tau), -0.15, -dd), (0, -0.05, 0), 1500, (1520, 360), focus=dd); k.K[:3] = [60, k.K[1], 7]; k.air((-8, 6, -7), (0, -0.4, 0), 6.0)
+            g1 = k.w('measure', 0.5) * (1 - k.w(cutt, 0.4, -0.3)); k.lab(1190, 664, 'GINI %d' % int(round(min(gi, 100) if gi < 99.5 else 100)) if g1 > 0.01 else 'GINI', k.LWH, g1, 64)
+            e = k.w('everyone', 0.5, -0.2) * (1 - k.w('hundred', 0.4, 0.2)); k.lab(1190, 744, 'TEN PANELS, TEN EQUAL SHARES', k.LRO, e, 27); e = k.w('onehas', 0.5, 0.35) * (1 - k.w(cutt, 0.4, -0.3)); k.lab(1190, 744, 'ONE PANEL HAS IT ALL', k.LRO, e, 27)
+        if k.cut(a2) and not k.th:
+            k.evening(0.30 + 0.006 * tau); gi = np.linspace(26, 60, 5); X = np.linspace(-3.0, 3.0, 5); P, G, F, GL, SW = [], [], [], [], []; q = D_['q'][20:30]; n_ = np.arange(5)
+            for j, (x0, fam, go, mo, lt) in enumerate(((-4.15, 0, c['slower'] - 0.75, 1, c['poorc']), (4.15, 2, c['faster'] - 0.85, -1, c['richc']))):
+                sl = -mo * 0.175 * (float(k.glide((tau - go) / 1.7)) + 0.10 * math.sin(2.6 * (tau - go - 1.5)) * math.exp(-max(0.0, tau - go - 1.5) / 0.9) * (tau > go + 1.5)) + 0.022 * math.sin(0.62 * tau + 2.1 * j) * (1 - k.w(go, 0.8)); on = k.w(lt, 0.8, -0.3); wave = np.exp(-((tau - (c['depends'] + 0.35 * n_ + 1.75 * j)) / 0.55) ** 2); eq = np.array([k.w('more' if j == 0 else 'richc', 1.0, 0.22 * m + (-0.3 if j == 0 else 0.1)) for m in range(5)])
+                rise = k.glide((tau - cutt - (0.50 * n_ + 0.28 * j)) / 2.6); b = k.bob(q[j * 5:j * 5 + 5], 0.085); tug = np.array([0.5 * math.sin(0.9 * tau + 1.3 * m + 2 * j) for m in range(5)])
+                y = X * sl + b[:, 1] - 4.6 * (1 - rise); P.append(np.stack([x0 + X + 1.4 * b[:, 0], y, 0.25 * tug], 1)); G.append(40 + (gi - 40) * eq); F.append(np.repeat(k.FAM[fam][None], 5, 0)); GL.append(0.26 * k.fire(q[j * 5:j * 5 + 5], 1.0) + 0.26 + 0.50 * on + 0.95 * wave); SW.append(0.035 * tug)
+                sy = -1.62 - 4.6 * (1 - float(k.glide((tau - cutt - 1.1 - 0.28 * j) / 2.6))); k.spar((x0, sy, 0), 3.45, sl, 0.075)
+                for m in range(5): k.cord((P[-1][m][0], P[-1][m][1] - 1.20, P[-1][m][2]), (x0 + X[m] / math.hypot(1, sl), sy + X[m] * sl, 0), 0.014)
+            k.balloons(np.concatenate(P), 0.56, np.concatenate(G), np.concatenate(F), np.concatenate(GL), 0.03 * np.sin(0.5 * k.t + np.arange(10)), 2, np.concatenate(SW)); k.land(-9, 20, -4)
+            # the air behind them is not empty: others drift by, far off
+            B = np.array([(-16, -0.5, 17, 33, 1), (-9, 1.9, 24, 46, 2), (1.5, 0.7, 20, 38, 0), (9, 2.3, 28, 30, 1), (17, 0.2, 18, 52, 0), (22, 2.6, 30, 35, 2), (-21, 2.8, 31, 42, 0)]); qb = D_['q'][40:47]; k.balloons(B[:, :3] + k.bob(qb, 0.10) + np.stack([0.22 * (tau - cutt) + 0 * qb[:, 0], 0.07 * (tau - cutt) + 0 * qb[:, 0], 0 * qb[:, 0]], 1), 0.62, B[:, 3], k.FAM[B[:, 4].astype(int)], k.fire(qb, 0.35), 0, 1)
+            g = k.flow([(cutt, -4.6, -0.3, -9.2, -3.6, -0.35), (c['famous'], -1.2, 0.1, -12.9, -0.9, -0.50), (c['depends'] + 0.6, 0.2, 0.3, -14.5, 0.0, -0.55), (c['poorc'] + 0.4, -0.9, 0.25, -14.1, -0.35, -0.55), (c['slowend'], -0.9, 0.2, -14.0, -0.35, -0.55), (c['end'], 0.9, 0.3, -14.1, 0.25, -0.55), (k.D + 1, 1.1, 0.3, -14.3, 0.2, -0.55)])
+            k.eye(g[:3], (g[3], g[4], 0), 1500, (960, 590), focus=float(-g[2])); k.K[:3] = [90, k.K[1], 6]; k.air((-9, 8, -8), (0, -0.5, 0), 11.5, top=(150, 340), floor=0.55)
+            for x0, w_, col, n in ((-4.15, 'poorc', k.LRO, 'POOR COUNTRIES'), (4.15, 'richc', k.LTE, 'RICH COUNTRIES')): k.say((x0, -2.25, 0), n, col, k.w(w_, 0.5, -0.1), 32, dy=34)
+            k.say((-7.05, -2.25, 0), 'EQUAL', k.LGR, k.w('more', 0.5, -0.2), 24, dy=-4); k.say((-1.3, -2.25, 0), 'UNEQUAL', k.LGR, k.w('more', 0.5, 0.5), 24, dy=40); k.say((1.25, -2.25, 0), 'EQUAL ', k.LGR, k.w('richc', 0.5, 0.2), 24, dy=40); k.say((6.9, -2.25, 0), 'UNEQUAL ', k.LGR, k.w('richc', 0.5, 0.7), 24, dy=-4)
+        return k.done()
+
+    def k_r6bet(s, cfg, u, tau, t):
+        """305 balloons rise out of the mist in three waves, 56, 113 and 136 of them, one for each country and decade. The bet: the two spars of the famous pattern break loose and fall. Lost: one comes back. The poorest third (102) come forward, each at its real place, and the spar settles at its real tilt, 0.73 of a point down for ten Gini points. Then the richest third (102): their spar swings in a wedge of mist that holds every tilt the numbers allow, level among them."""
+        k = s._R26(s, cfg, u, tau, t); c = k.cue; tau = k.tau; D = k.data(); q = D['q']; th = D['third']; XS, YS = k.XS, k.YS; k.evening(0.34 + 0.006 * tau)
+        poor, rich = D['D']['poor'], D['D']['rich']; XY = k.spot(); n = 305; lst = c['lost'] - 0.25; ri = c['year'] + 0.05; bo = c['soharm'] - 0.95
+        wave = np.select([D['yr'] == 1985, D['yr'] == 1995], [c['his'] - 1.5, c['so'] - 0.5], c['decades'] + 0.2); up = k.glide((tau - wave - 1.3 * q[:, 0]) / 3.6); z0 = (D['ly'] - D['D']['mean_ly']) * 2.6 + 2.0; zf = (q[:, 1] - 0.5) * 1.3
+        P = np.stack([XY[:, 0], XY[:, 1] - 10.0 * (1 - up), z0], 1) + k.bob(q)
+        g0 = ease((tau - lst - 0.45 * q[:, 2]) / np.where(D['third'] == 1, 3.8, 2.9)); gR = ease((tau - ri - 0.35 * q[:, 2]) / 2.6); gB = ease((tau - bo - 0.30 * q[:, 3]) / 2.3); isp, isr = th == 0, th == 2; oth = ~isp & ~isr
+        P[:, 2] += (zf - P[:, 2]) * np.where(isp, g0, np.where(isr, gR, 0)); off = np.where(isp, -9.6 * gR * (1 - gB), np.where(isr, 9.6 * g0 * (1 - gR), 14.5 * g0)); P[:, 1] += off; P[:, 0] += np.where(isp, -4.5 * gB, np.where(isr, 4.9 * gB, 0)); keep = (P[:, 1] > -8.6) & (P[:, 1] < 9.0) & ~(oth & (g0 > 0.985)) & ~(isp & (gR > 0.985) & (gB < 0.01)) & ~(isr & (g0 > 0.985) & (gR < 0.01))
+        pt = k.w('ten', 0.5, -0.1) * (1 - k.w(ri, 0.5)); dm = np.where(isp, 1 - 0.74 * k.w('ten', 1.1, -0.3) * (1 - k.w(ri, 0.7)), 1.0); col = k.FAM[th]; glow = k.fire(q, 0.40) * dm
+        k.balloons(P[keep], 0.27, D['gini'][keep], col[keep], glow[keep], (0.10 * (q[:, 3] - 0.5) + 0.02 * np.sin(0.3 * k.t + 6 * q[:, 4]))[keep], 0, dim=dm[keep])
+        # the spars
+        sl = poor[0] * YS / XS; cp = np.array([0.80, (poor[1] - 2.6) * YS + sl * (0.80 - (poor[2] - 42) * XS), -1.3]); sr = rich[0] * YS / XS; lo, hi = -0.0749 * YS / XS, 0.0467 * YS / XS; cr = np.array([(rich[2] - 42) * XS, (rich[1] - 2.6) * YS, -1.3]); come = k.w('pattern', 0.9, -0.6); fall = max(0.0, tau - c['survive'] + 0.75); dn = 7.5 * float(ease(fall / 2.3))
+        if come > 0.01 and dn < 7.45:
+            for x0, g_, f in ((-2.1, -0.175, 1.0), (2.9, 0.175, 0.8)): c_ = np.array([x0, -0.3 + 2.5 * (1 - come) - dn * f, -4.5]); k.spar(c_, 2.3 * come, g_ + f * 0.16 * min(fall, 2.3) * (-1 if x0 < 0 else 1), 0.085)
+        bk = float(k.glide((tau - lst - 0.1) / 2.1)); gr_ = float(ease((tau - ri - 0.15) / 2.6)); gb_ = float(ease((tau - bo - 0.1) / 2.3)); off_ = -7.0 * (1 - bk) - 9.6 * gr_ * (1 - gb_)
+        if bk > 0.01 and off_ > -9:
+            c_ = cp + np.array([-4.5 * gb_, off_, 0]); w_ = 0.07 * math.sin(2.2 * (tau - lst - 1.6)) * math.exp(-max(0, tau - lst - 1.6) / 1.0) * float(ease((tau - lst - 1.2) / 0.5)); k.spar(c_, 3.95, sl + w_, 0.095); k.hang(c_, sl + w_, 3.95, P[isp], 0.27, 12, ease((bk - 0.8) / 0.2) * (1 - gr_ + gb_))
+        kr = float(k.glide((tau - ri - 0.5) / 2.3))
+        if kr > 0.01:
+            sw = (lo + hi) / 2 + (hi - lo) / 2 * 0.88 * (0.62 * math.sin(1.25 * (tau - ri)) + 0.38 * math.sin(0.71 * tau + 0.6)); c_ = cr + np.array([4.9 * gb_, 7.0 * (1 - kr), 0]); k.spar(c_, 3.6, sw, 0.095); k.mist(c_ + (0, 0, -0.15), 3.9, lo, hi, 1.0 * k.w('nothing', 0.9, -0.5), k.w('nothing', 1.3, -0.5), 0.14, 0.17)
+        # ten points along, seven tenths down
+        x1, x2 = -1.1, 0.9; Y = lambda x: cp[1] + (x - cp[0]) * sl
+        if pt > 0.01:
+            al = k.w('ten', 0.7, -0.1); dr = k.w('seven', 0.6, -0.25); z_ = -1.55; k.rod((x1, Y(x1), z_), (x1 + (x2 - x1) * al, Y(x1), z_), 0.052 * pt, 'plain', 12, (0.95, 0.93, 0.88)); k.dots(np.array([(x1, Y(x1), z_), (x1 + (x2 - x1) * al, Y(x1), z_)]), 0.13 * pt, 'brass', low=-1.5)
+            if dr > 0.01: k.rod((x2, Y(x1), z_), (x2, Y(x1) + (Y(x2) - Y(x1)) * dr, z_), 0.095 * pt, 'plain', 14, (1.0, 0.20, 0.12)); k.dots(np.array([(x2, Y(x1) + (Y(x2) - Y(x1)) * dr, z_)]), 0.13 * pt, 'brass', low=-1.5)
+        g = k.flow([(-1, -3.5, -5.0, -23.5, 0.6, 0.3, 2), (c['three'], -2.5, -3.4, -22.5, 0.7, 0.2, 2), (c['wrote'], 0.4, -1.0, -20.5, 0.6, 0.0, 1), (lst + 0.3, 1.2, -0.3, -19.4, 0.6, 0.0, 0), (c['ten'], 0.5, 0.1, -15.6, 0.60, 0.05, 0), (c['seven'] + 0.5, 0.1, 0.15, -11.2, 0.15, 0.12, 0), (c['year'] - 0.3, 0.2, 0.15, -11.4, 0.20, 0.10, 0), (ri + 2.4, -1.3, 0.0, -16.0, -1.4, 0.05, 0), (bo, -1.0, 0.0, -15.5, -1.4, 0.05, 0), (bo + 2.3, 0.2, 0.0, -28.6, 0.05, 0.4, 0), (k.D + 1, 0.0, 0.0, -27.9, 0.05, 0.4, 0)])
+        k.land(-10, 0, 1); k.eye(g[:3], g[3:], 1500, (1470, 470), focus=(0, 0, 0.0)); k.K[:3] = [70, k.K[1], 5]; k.air((-9, 9, -10), (0.3, 0, 0), 11 + 6 * gb_, **k.LEFTW)
+        k.lab(1470, 782, 'THE 2000 PATTERN', k.LWH, k.w('pattern', 0.5, -0.1) * (1 - k.w(lst, 0.4, -0.2)), 30)
+        ax = k.w('third', 0.5) * (1 - k.w(bo, 0.4)); k.lab(1135, 96, 'FASTER GROWTH', k.LGR, ax, 24); k.lab(1135, 800, 'EQUAL', k.LGR, ax, 24); k.lab(1780, 800, 'UNEQUAL', k.LGR, ax, 24)
+        for i, (y, w_) in enumerate((('1985', 'ended'), ('1995', 'so'), ('2005', 'decades'))): k.lab(1230 + 210 * i, 800, y, k.LWH, k.w(w_, 0.5, 0.5 if i < 2 else 0.9) * (1 - k.w('pattern', 0.5, -0.5)), 34)
+        if pt > 0.01: k.say((x1 - 0.1, Y(x1), -1.55), '10 GINI POINTS', k.LWH, k.w('points', 0.4, -0.2) * pt, 34, dx=135, dy=-64); k.say((x2, Y(x2), -1.55), '0.7 POINTS LESS A YEAR', k.LRO, k.w('seven', 0.5, 0.1) * pt, 34, dx=35, dy=52)
+        v = k.w('zero', 0.5, -0.9) * (1 - k.w(bo, 0.4, -0.1)); k.say(tuple(cr + (0, 0, 0)), 'COULD TILT EITHER WAY', k.LTE, v, 28, dy=118)
+        k.say((-3.9, 0, 0), 'HARM', k.LRO, k.w('harm', 0.5, 0.0), 32, dy=226); k.say((4.2, 0, 0), 'NO CLEAR BOOST', k.LTE, k.w('boost', 0.5, 0.0), 32, dy=226)
+        return k.done()
+
+    def k_r6again(s, cfg, u, tau, t):
+        """The pattern as one piece: a long wing of silk on spars, poor countries' end near us, rich far off; each spar leans as growth goes at that income. Half of it is missing. The second look: the far half is drawn out; the mist leaves the poor end, where the lean is plain; at the rich end it stays, and the spars rock in it. A brass spar travels along the wing and comes level at 11,900 dollars. Then my own tilts (steeper), and the brass spar comes back to 9,874."""
+        k = s._R26(s, cfg, u, tau, t); c = k.cue; tau = k.tau; k.evening(0.55 + 0.008 * tau); n = 8; LY = k.levels(n); dz = 2.15; half = 2.5; org = np.array([0, 0, 0.0]); my = k.w('my', 1.3, 0.0)
+        f = (LY - LY[0]) / (LY[-1] - LY[0]); far = np.clip((f - 0.52) / 0.1, 0, 1); arr = ease((tau - (c['y2008'] - 0.7) - 2.2 * np.clip((f - 0.5) * 2, 0, 1)) / 1.3); near = ease((tau + 0.7 - 1.6 * f) / 1.2); show = np.where(f < 0.52, near, arr)
+        clr = k.w('harm', 1.5, 0.0); tilt = lambda y: (1 - my) * k.his(y) + my * k.mine(y); loose = ease((f - 0.55) / 0.3); hz_ = k.w('he', 1.0, -0.6)
+        rock = loose * (0.05 + 0.15 * hz_) * np.sin(1.15 * tau + 5.0 * f) + (1 - clr) * (1 - loose) * 0.13 * np.sin(1.5 * tau + 4 * f); k.BR = None
+        ce, sl = k.wing(org, LY, tilt, half, dz, show, rock=rock, r=0.052, puff=0.36)
+        # the brass spar
+        go = k.w('his', 0.5, -0.1); y0 = math.log(700); q = float(k.flow([(-1, y0), (c['his'], y0), (c['simply'], math.log(2600)), (c['dollars'] - 0.35, math.log(11900)), (c['my'], math.log(11900)), (c['fades2'] + 0.2, math.log(9874)), (k.D + 2, math.log(9874))])[0])
+        if go > 0.01: z_ = (q - LY[0]) * dz; st = float(tilt(q)); k.spar((0, 0.44, z_), half * 1.16 * go, st, 0.10)
+        if go > 0.01 and k.go and len(k.Ts) > 2: k.Ts[-3][:, 3] = k.MI['brass']
+        for j in range(5): z_ = (0.55 + 0.11 * j) * (LY[-1] - LY[0]) * dz; k.bank((0.3 * math.sin(j), 0.25, z_ - 0.1), 3.6, (0.42 + 0.14 * j) * (0.55 + 0.45 * hz_), 0.35)
+        for j in range(4): z_ = (0.02 + 0.11 * j) * (LY[-1] - LY[0]) * dz; k.bank((0.2, 0.2, z_ - 0.15), 3.4, 0.80 * (1 - clr), 0.35)
+        g = k.flow([(-1, -0.9, 2.3, -7.4, 0.0, -0.1, 3.6), (c['then'], -0.6, 3.0, -7.6, 0.0, -0.2, 3.8), (c['data'], 0.2, 4.6, -8.0, 0.0, -0.3, 4.2), (c['clearer'], 0.5, 1.9, -5.9, 0.0, -0.2, 1.5), (c['rich'], 0.3, 2.7, -1.6, 0.0, -0.1, 6.5), (c['evidence'], 0.1, 2.5, 1.4, 0.0, 0.0, 9.0), (c['his'] + 0.2, -0.4, 4.2, -7.3, 0.0, -0.3, 3.6), (c['dollars'], -0.2, 3.9, -4.6, 0.0, -0.1, 5.4), (c['end'], 0.4, 4.1, -4.9, 0.0, -0.1, 5.2), (k.D + 1, 0.6, 4.1, -5.0, 0.0, -0.1, 5.2)])
+        k.land(-10, 0, 2); k.eye(g[:3], g[3:], 1150, (480, 480), focus=float(np.linalg.norm(g[3:] - g[:3]))); k.K[:3] = [60, k.K[1], 6]; k.air((-7, 9, -6), (0, 0, 4.5), 9.0, top=(90, 250), floor=0.10, **k.RIGHTW)
+        k.say((0, -0.5, -0.2), 'POOR', k.LRO, k.w('harm', 0.5) * (1 - k.w('boost', 0.5, 0.2)), 32, dy=30); k.say((0, 1.2, (LY[-1] - LY[0]) * dz), 'RICH', k.LTE, k.w('rich', 0.5) * (1 - k.w('his', 0.5, -0.1)), 32, dy=-70)
+        zc = (q - LY[0]) * dz; v = k.w('twelve', 0.5, 0.2) * (1 - k.w('fades2', 0.4, -0.2)); k.say((0, 0.3, zc), 'LEVEL NEAR $12,000', k.LGO, v, 32, dy=-110); k.say((0, 0.3, zc), 'MY COUNT: NEAR $10,000', k.LGO, k.w('ten', 0.5, -0.25), 32, dy=-118)
+        return k.done()
+
+    def k_r6sink(s, cfg, u, tau, t):
+        """The attack. The wing now hangs under all 305 balloons, each at its real inequality and income, and a gust shakes it. Six plaques drop from a spar, turn over one by one to show my odds, and one gust goes through them: the one run. Then the 55 balloons of the 28 former Eastern-bloc countries brighten (they hang at the equal side), sink and drift away, and the wing takes its tilt without them. Then each decade's balloons in turn: 56, 113, 136. Each time the wing sways and holds."""
+        k = s._R26(s, cfg, u, tau, t); c = k.cue; tau = k.tau; D = k.data(); q = D['q']; XS, YS = k.XS, k.YS; cA, cB = c['new'] - 0.45, c['is1'] - 0.45; a = k.w(cA, 0.6) * (1 - k.w(cB, 0.6)); k.evening(0.74 + 0.008 * tau)
+        if k.cut(1.0) and a < 0.999:
+            n = 8; LY = k.levels(n, 560, 46000); dz = 1.45; A = D['D']; x0 = (A['all'][1] - 42) * XS; top = 4.7; half = 3.7; gust = lambda t0: math.exp(-max(0, tau - t0) / 0.9) * math.sin(4.6 * (tau - t0)) * float(ease((tau - t0) / 0.25)) if tau > t0 else 0.0
+            tk = c['take']; lv = c['leave'] - 0.1; W3 = (c['end'] - lv + 0.55) / 3; bl = D['bloc']; back = k.w(c['is2'] - 0.2, 2.0); out = ease((tau - tk - 0.5 * q[:, 1]) / 2.3) * bl * (1 - back); dec = np.zeros(305); wt = []
+            for j, y_ in enumerate((1985, 1995, 2005)): a0 = lv + j * W3; e = ease((tau - a0 - 0.14 * W3 * q[:, 1]) / (0.40 * W3)) * (1 - ease((tau - a0 - 0.84 * W3 - 0.10 * W3 * q[:, 2]) / (0.42 * W3))); dec += e * (D['yr'] == y_); wt.append(float(ease((tau - a0) / (0.40 * W3)) * (1 - ease((tau - a0 - 0.90 * W3) / (0.34 * W3)))))
+            nb = float(k.w(tk, 1.4) * (1 - back)); tilt = lambda y: k.mine(y) * (1 - nb - min(1, sum(wt)) + 0.0) + nb * k.mine(y, 'tilt_nobloc') + sum(w_ * k.mine(y, 'tilt_wo', j) for j, w_ in enumerate(wt)) / max(1, sum(wt))
+            sh = gust(c['attack'] - 0.1) * 0.17 + gust(tk + 0.9) * 0.09 + sum(gust(lv + j * W3 + 0.10) for j in range(3)) * 0.075; f = np.arange(n) / (n - 1.0); rock = sh * np.cos(2.2 * f) + 0.012 * np.sin(0.9 * tau + 4 * f); drop = -0.55 * float(ease((tau - tk - 0.3) / 0.9)) * (1 - float(ease((tau - c['pattern'] + 0.25) / 0.9))) - 0.34 * sum(math.sin(math.pi * min(1.0, max(0.0, (tau - lv - j * W3 - 0.05) / (0.62 * W3)))) for j in range(3)) + 0.10 * sh
+            org = np.array([x0, drop, 0.0]); held = k.w('holds', 0.35, -0.15) * (1 - k.w('holds', 0.9, 0.5)) + sum(float(ease((tau - lv - (j + 0.62) * W3) / 0.25)) * (1 - float(ease((tau - lv - (j + 0.86) * W3) / 0.35))) for j in range(3)); ce, sl = k.wing(org, LY, tilt, half, dz, 1.0, rock=rock, r=0.075, puff=0.34); k.lit((x0 + 0.5, 1.5, -1.8), np.array([1.0, 0.74, 0.46]) * (0.55 + 2.6 * held), 2.3, 0.4)
+            hi = k.w('eastern', 0.7, -0.3) * (1 - k.w(c['pattern'], 0.6)); sink = k.w('collapsing', 1.0, -0.2) * bl * (1 - back)
+            P = np.stack([(D['gini'] - 42) * XS, (D['ya'] - 2.6) * YS + top + 1.0 * drop * (1 - out), (D['ly'] - LY[0]) * dz], 1) + k.bob(q); P[:, 1] -= 1.3 * sink * (1 - out); P[:, 1] += 8.5 * out + 1.5 * dec; P[:, 0] += 0.7 * sh * (0.5 + q[:, 0]); keep = P[:, 1] < 11.5; dm = np.where(bl, 1, 1 - 0.62 * hi) * (1 - 0.86 * dec); gl = (k.fire(q, 0.36) * dm + 0.55 * hi * bl) * (1 - dec)
+            k.balloons(P[keep], 0.25, D['gini'][keep], k.FAM[D['third']][keep], gl[keep], (0.1 * (q[:, 3] - 0.5))[keep], 0, dim=dm[keep], sway=(0.25 * sh * np.ones(305) + 0.0 * out)[keep])
+            # what carries it: from both ends of every spar to the nearest balloon still there
+            av = np.where(keep & (out < 0.02) & (dec < 0.02) & (P[:, 1] > ce[0, 1] + 1.3))[0]
+            for i in (0, 2, 4, 7):
+                e = half * 0.97 / math.hypot(1, sl[i])
+                for g_ in (-1, 1):
+                    p = ce[i] + np.array([g_ * e, g_ * e * sl[i], 0]); d = np.abs(P[av, 0] - p[0]) + 0.8 * np.abs(P[av, 2] - p[2]) + 0.5 * np.maximum(0, P[av, 1] - p[1] - 1.5); m = int(av[np.argmin(d)]); k.cord(p, P[m] - (0, 0.55, 0), 0.012, n=3) if k.go and len(av) else None
+            g = k.flow([(-1, 1.6, 1.9, -16.4, 0.3, 2.0, 4), (c['attack'], 0.8, 1.9, -14.6, 0.3, 1.9, 4), (cB, 1.2, 2.2, -15.6, 0.3, 2.1, 4), (c['equal'], -0.2, 2.4, -15.0, 0.1, 2.2, 4), (tk + 0.6, -0.6, 2.4, -14.6, 0.1, 1.9, 4), (c['holds'], -0.2, 2.9, -11.6, 0.35, 0.9, 4), (c['is2'] + 1.0, 0.6, 2.5, -14.6, 0.3, 1.8, 4), (lv + 0.6, 0.5, 2.8, -12.0, 0.35, 1.15, 4), (k.D + 1, 0.0, 2.9, -11.4, 0.35, 1.0, 4)])
+            k.land(-10, 0, 2); k.eye(g[:3], g[3:], 1330, (1520, 425), focus=(0, 0, 1.5)); k.K[:3] = [70, k.K[1], 4]; k.air((-10, 4.2, -13), (0, 1.5, 3), 10.5, **k.LEFTW)
+            v = k.w('n28', 0.5, -0.2) * (1 - k.w('is2', 0.4, -0.2)); k.lab(1235, 800, '28 COUNTRIES OUT', k.LGO, v, 32)
+            for j, tx in enumerate(('WITHOUT 1985 TO 1995', 'WITHOUT 1995 TO 2005', 'WITHOUT 2005 TO 2015')): k.lab(1235, 800, tx, k.LGO, min(1, 1.3 * wt[j]) if max(wt) == wt[j] and wt[j] > 0.3 else 0, 32)
+        if k.cut(a):
+            k.spar((0, 1.72, 0), 3.05, 0.015 * math.sin(0.8 * k.t), 0.10); gx = tau - c['ran'] + 0.1; g_ = (0.36 * math.exp(-gx / 1.3) * math.sin(3.1 * gx) * float(ease(gx / 0.5))) if gx > 0 else 0.0
+            for j in range(6):
+                r_, c_ = divmod(j, 3); x, y = -1.95 + 1.95 * c_, 1.60 - 0.0; L = 0.55 if r_ == 0 else 2.30; x += 0.0; t0 = c['new'] + 0.15 + (c['apart'] - c['new'] - 0.7) * j / 6.0; d_ = float(k.glide((tau - t0) / 1.25)); tf = c['odds'] - 0.15 + (c['ran'] - c['odds'] + 0.1) * j / 6.5; fl = float(k.glide((tau - tf) / 0.95))
+                an = g_ * (0.8 + 0.25 * math.sin(2.1 * j)) + 0.030 * math.sin(1.3 * tau + 1.9 * j) + 0.13 * math.exp(-max(0, tau - t0 - 0.9) / 0.7) * math.sin(3.6 * (tau - t0 - 0.9)) * (tau > t0 + 0.9); yw = math.pi * (1 - fl) + 0.0 + 0.10 * math.sin(0.9 * tau + j); R = k.turn((0, 0, 1), an) @ k.turn((0, 1, 0), yw); piv = np.array([x, 1.66 + 4.6 * (1 - d_), -0.12 if r_ else 0.10]); W_ = lambda p: piv + R @ np.asarray(p, 'float64'); wd = 0.72
+                if d_ < 0.01: continue
+                k.block(W_((0, -L - wd, 0)), (wd, wd, 0.06), 'ash', R, (1, 1, 1), 0.03, 0.35); Q = np.array([W_((a_ * wd * 0.97, -L - wd + b_ * wd * 0.97, -0.064)) for a_, b_ in ((-1, 1), (1, 1), (1, -1), (-1, -1))]); k.quads([Q], 'odds%d' % j, N=[R @ np.array([0, 0, -1.0])])
+                for s_ in (-1, 1): k.cord(W_((s_ * 0.5, 0, 0)), W_((s_ * 0.5, -L + 0.02, 0)), 0.016, n=2)
+            k.land(-9, 0, 6); d0 = k.flow([(cA, -8.1, 0.5), (c['odds'], -7.2, 0.1), (cB + 1, -6.9, -0.2)]); k.eye((d0[1], -0.1, d0[0]), (0, -0.55, 0), 1040, (1485, 470), focus=7.0); k.K[:3] = [60, k.K[1], 7]; k.air((-5, 5, -8), (0, -0.6, 0), 4.6, **k.LEFTW); k.lab(1485, 800, 'MY ODDS, WRITTEN FIRST', k.LGO, k.w('odds', 0.5) * (1 - k.w(cB, 0.3, -0.2)), 30)
+        return k.done()
+
+    def k_r6own(s, cfg, u, tau, t):
+        """The heart. First the comparison of countries with each other: the poorest third and the spar laid across them all. The spar lifts away, the others go, and we fly to one country and its own three decades on one tie of silk. Did its growth move with its inequality? Its own spar swings in mist: it cannot be told. Then all 110 countries that can be followed, each with its own spar at its own tilt; they part into the poorer 55 and the richer 55 and slide together, each half into one star, with the half's own result (a brass spar) and its own mist, level inside both. Last, two spars that look alike. One is laid across many balloons (found). On the other rides one balloon, and it swings in mist (not shown)."""
+        k = s._R26(s, cfg, u, tau, t); c = k.cue; tau = k.tau; D = k.data(); q = D['q']; XS, YS = k.XS, k.YS; k.evening(0.95 + 0.006 * tau); poor = D['D']['poor']; sl = poor[0] * YS / XS; isp = D['third'] == 0; XY = k.spot(); ONE = [i for i, w in enumerate(D['who']) if w == 'Nepal']; cB, cC = c['across'] - 0.55, c['here'] - 0.35; aB, aC = k.w(cB, 0.8) * (1 - k.w(cC, 0.7)), k.w(cC, 0.7)
+        fld = lambda: np.stack([XY[:, 0], XY[:, 1], (q[:, 1] - 0.5) * 1.3], 1) + k.bob(q); acro = lambda off: np.array([0.80, (poor[1] - 2.6) * YS + sl * (0.80 - (poor[2] - 42) * XS), -1.3]) + off
+        if k.cut(1.0) and aB + aC < 0.999 and tau < cB + 0.8:
+            P = fld(); st = c['stop']; go = ease((tau - st - 1.1 * q[:, 2]) / 3.0); P[:, 2] += 26 * go; P[:, 1] += (q[:, 0] - 0.35) * 24 * go; P[:, 0] += (q[:, 3] - 0.5) * 16 * go; fo = np.array(ONE); oth = isp.copy(); oth[fo] = False; oth &= go < 0.985; dm = 1 - 0.75 * go
+            k.balloons(P[oth], 0.27, D['gini'][oth], k.ROSE, (k.fire(q, 0.34) * dm)[oth], (0.1 * (q[:, 3] - 0.5))[oth], 0, dim=dm[oth])
+            lf = ease((tau - st) / 2.4); hl = 1 - float(lf)
+            if hl > 0.02: w_ = 0.05 * math.sin(3 * tau) * (1 - hl); k.spar(acro((0, 6.8 * float(lf), 0)), 3.95, sl + w_, 0.095); k.hang(acro((0, 0, 0)), sl, 3.95, P[isp], 0.27, 12, hl ** 6)
+            # one country, three decades
+            p3 = fld()[fo]; p3[:, 2] = np.array([0.0, 0.0, 0.0]) + p3[:, 2] * (1 - k.w(st, 1.5)); g3 = D['gini'][fo]; tr = k.w('follow', 0.6, 0.3); wn = np.array(D['D']['within']['Nepal']); p3[:, 1] += (p3[:, 1].mean() + 0.1 + wn[:, 1] * YS - p3[:, 1]) * k.w(st, 1.8, 0.2)      # of the countries whose three decades all lie in the poorest third, the one whose inequality moved most; its heights are growth less its own average, income and decade allowed for, as in the within count
+            run = float(k.flow([(-1, 0), (c['country'], 0), (c['past'] + 0.1, 1.0), (c['when'] + 0.1, 1.0), (c['moved'] + 0.55, 2.0), (k.D, 2.0)])[0]); at = np.array([np.interp(run, [0, 1, 2], p3[:, j]) for j in range(3)]); gi = float(np.interp(run, [0, 1, 2], g3)); big = k.w('follow', 1.2, -0.3)
+            fr = run % 1.0; at[1] -= 0.0; k.tie(p3 + (0, -0.02, 0.42), 0.13, k.ROSE * 1.1 + 0.05, min(1.0, 0.5 * run + 0.001) if tr > 0 else 0, 0.10)
+            k.balloons([at], 0.27 + 0.035 * big, gi, k.ROSE, 0.40 + 0.45 * big * (0.7 + 0.3 * math.sin(1.4 * tau)), 0.02 * math.sin(0.6 * tau), 2)
+            sh = [0.0 if big <= 0.01 else 0.66 * float(ease((run - j - 0.35) / 0.4)) for j in range(3)]; on = [j for j in range(3) if sh[j] > 0.01]
+            early = 1 - float(big)
+            for j in (1, 2):      # before we fly in, all its three stand in the field like the others; then the later two wait out of sight until the country reaches them
+                if early > 0.02: k.balloons([p3[j] + np.array([0, 0, 6 * (1 - early)])], 0.27 * early ** 0.3, g3[j], k.ROSE, 0.34, 0, 0)
+            if on: k.balloons(p3[on] + (0, 0, 0.28), np.array([0.27 * min(1.0, sh[j] / 0.40) for j in on]), g3[on], k.ROSE * 0.72, 0.14, 0.0, 2)
+            ask = [float(np.exp(-((tau - c['did'] - 0.42 * j) / 0.30) ** 2)) for j in range(3)]; b_ = np.polyfit(p3[:, 0], p3[:, 1], 1)
+            for j in range(3): k.lit(p3[j] + np.array([0, 0.15, -0.9]), np.array([1.0, 0.72, 0.42]) * 2.6 * ask[j] + 1e-4, 0.55, 0.06)      # the question goes from one to the next
+            own = k.w('no', 0.9, -0.35)
+            if own > 0.01: cx = p3[:, 0].mean(); sw = float(b_[0]) + 0.15 * math.sin(2.1 * (tau - c['no']) + 0.9); k.spar((cx, np.polyval(b_, cx), -0.46), 1.50 * float(k.glide((tau - c['no'] + 0.35) / 1.3)), sw, 0.036); k.mist((cx, np.polyval(b_, cx), -0.40), 1.75, float(b_[0]) - 0.24, float(b_[0]) + 0.24, 0.80 * own, own, 0.07, 0.09)
+            m = p3.mean(0); g = k.flow([(-1, 1.5, 0.3, -18.5, 0.9, 0.0, 0), (c['stop'], 0.9, 0.1, -15.6, 0.75, 0.0, 0), (c['follow'] + 1.0, p3[0, 0] + 0.5, p3[0, 1] - 0.05, -5.4, p3[0, 0] + 0.45, p3[0, 1] - 0.10, 0), (c['past'], m[0] - 0.45, m[1] - 0.02, -5.5, m[0] - 0.2, m[1] - 0.10, 0), (c['move'], m[0] + 0.20, m[1] + 0.05, -5.35, m[0] + 0.05, m[1] - 0.08, 0), (cB + 1, m[0] + 0.3, m[1] + 0.1, -5.9, m[0] + 0.08, m[1] - 0.05, 0)])
+            k.land(-10, 0, 1); k.eye(g[:3], g[3:], 1500, (478, 440), focus=(0, 0, -0.1)); k.K[:3] = [70, k.K[1], 6]; k.air((-9, 9, -10), (g[3], g[4], 0), 5 + 6 * (1 - k.w('follow', 1.0)), top=(70, 190), floor=0.12, **k.RIGHTW)
+            e = k.w('comparing', 0.5) * (1 - k.w('follow', 0.4, -0.3)); k.lab(480, 792, 'COUNTRIES COMPARED WITH EACH OTHER', k.LRO, k.w('then', 0.5) * (1 - k.w('follow', 0.4, -0.4)), 28)
+            for j, y_ in enumerate(('1985', '1995', '2005')): k.say(p3[j], y_, k.LWH, k.w('follow', 0.5, 0.6) * (j == 0) + (j > 0) * float(ease((run - j + 0.25) / 0.25)), 28, dy=212)
+            k.lab(480, 792, 'ONE COUNTRY, ITS OWN PAST', k.LGO, k.w('own', 0.5, -0.2), 30)
+        if k.cut(aB):
+            W = D['W']; G_ = {}; [G_.setdefault(w, []).append(i) for i, w in enumerate(D['who'])]; rs = D['q']; HX = 2.52; part = k.glide((tau - c['hund'] - 0.5) / 2.6); nj = [0, 0]
+            for j, (w, a, b, lo_) in enumerate(W):
+                ii = G_[w]; me = np.array([(D['gini'][ii].mean() - 42) * XS, (D['ya'][ii].mean() - 2.6) * YS, (rs[j, 1] - 0.5) * 1.6]); hx = -HX if lo_ else HX; e_ = float(k.glide((tau - c['hund'] - 0.35 - 1.1 * rs[j, 0]) / 2.5)); nj[lo_] += 1; pos = me * (1 - e_) + np.array([hx, 0, (nj[lo_] / 55.0 - 0.5) * 0.7]) * e_; gx, gy = np.ptp(a[:, 0]) / 2 * XS, np.ptp(a[:, 1]) / 2 * YS
+                if b is None: ax, h = np.array([0.02, 1.0, 0]), gy
+                else: d_ = np.array([1.0, b * YS / XS, 0]); h = math.hypot(gx, gx * b * YS / XS); ax = d_ / np.linalg.norm(d_)
+                gr = float(k.glide((tau - cB - 0.5 * rs[j, 2]) / 0.9)); an = 0.03 * math.sin(0.8 * tau + j); ax = k.turn((0, 0, 1), an) @ ax; bb = k.bob(rs[j:j + 1], 0.05)[0] * (1 - e_); k.spar(pos + bb, max(h, 0.06) * gr * (1 + 0.28 * e_), 0, 0.040 + 0.010 * e_, ax=ax, caps=False); k.dots(np.array([pos + bb - (0, 0, 0.03)]), 0.080 * gr, 'plain', (k.ROSE if lo_ else k.TEAL) * 0.9 + 0.10, 12, 6, low=-1.5)
+            zv = k.w('nothing', 1.0, 0.1); f_ = YS / XS
+            for hx, r_, lo, hi, ph in ((-HX, 0.0295, -0.0451, 0.1070, 0.3), (HX, 0.0222, -0.0955, 0.1345, 1.7)):      # the printed result of each half, and its printed interval
+                if zv > 0.01: k.mist((hx, 0, -0.75), 2.42, lo * f_, hi * f_, 0.90 * zv, zv, 0.10, 0.13); k.spar((hx, 0, -1.0), 2.05 * float(zv), r_ * f_ + 0.030 * math.sin(0.9 * tau + ph), 0.085, tint=(1.9, 1.35, 0.62)); k.rod((hx - 2.2 * zv, 0, -0.92), (hx + 2.2 * zv, 0, -0.92), 0.018, 'plain', 10, (0.95, 0.93, 0.88))
+            g = k.flow([(cB, 0.5, 0.0, -13.5, 0.1, 0.0, 0), (c['hund'] + 0.6, 0.35, 0.05, -18.0, 0.15, 0.0, 0), (c['zero'], -0.1, 0.1, -16.6, 0.0, 0.0, 0), (cC + 1, -0.4, 0.15, -16.2, 0.0, 0.0, 0)]); k.land(-10, 0, 1); k.eye(g[:3], g[3:], 1500, (492, 430), focus=(0, 0, 0)); k.K[:3] = [50, k.K[1], 4]; k.air((-9, 9, -10), (0, 0, 0), 8, top=(70, 190), floor=0.45, **k.RIGHTW)
+            k.lab(480, 800, '110 COUNTRIES, EACH AGAINST ITS OWN PAST', k.LWH, k.w('across', 0.5, 0.2) * (1 - k.w('nothing', 0.4, 0.4)), 28); k.lab(480, 796, 'NO SHARED TILT', k.LGO, k.w('zero', 0.5, -0.35), 36); v = k.w('nothing', 0.5, 0.3); k.say((-HX, -2.55, 0), 'POORER HALF', k.LRO, v, 28, dx=-90, dy=42); k.say((HX, -2.55, 0), 'RICHER HALF', k.LTE, v, 28, dx=-105, dy=42)
+        if k.cut(aC):
+            # two sentences that sound alike: two spars that look alike
+            n1, n2 = c['unequal'] - 0.35, c['make'] - 0.15; big = float(k.glide((tau - n1) / 1.6)); bk = float(k.glide((tau - n2) / 2.0)); q_ = q[isp]; ali = 0.035 * math.sin(1.2 * tau) * (1 - big); rise = [float(k.glide((tau - cC - 0.1 - 0.35 * j) / 1.3)) for j in range(2)]; alk = math.exp(-((tau - c['alike'] - 0.1) / 0.7) ** 2)
+            O = np.array([0.05, 0.92, 0.0]) + np.array([-0.10, 2.10, 8.0]) * bk; top_ = acro(O); y1 = 1.55 * (1 - big) + top_[1] * big; z1 = top_[2]; h1 = 3.95
+            k.spar((top_[0] * big + 0.0 * (1 - big), y1 - 0.5 * (1 - rise[0]), z1), h1 * rise[0], sl + ali, 0.100)
+            inf = k.glide((tau - n1 - 0.9 * q_[:, 2] - 0.25 * (D['gini'][isp] - 26) / 40) / 1.1); on = inf > 0.01
+            if on.any(): P = fld()[isp] + O; P[:, 1] -= 1.2 * (1 - inf); k.balloons(P[on], 0.27 * inf[on], D['gini'][isp][on], k.ROSE, (k.fire(q_, 0.42) * (1 - 0.35 * bk))[on], (0.1 * (q_[:, 3] - 0.5))[on], 0); k.hang(top_, sl, 3.95, P[on], 0.27, 12, float(ease((tau - n1 - 2.0) / 0.5)) * (1 - bk)) if on.all() else None
+            lo, hi = -0.0451 * YS / XS, 0.1070 * YS / XS; ms = k.w('make', 1.2, 0.3); sw = (sl + ali) * (1 - ms) + ms * ((lo + hi) / 2 + (hi - lo) / 2 * 0.95 * math.sin(1.45 * (tau - c['make']) + 0.4)); y2 = -1.75 * (1 - big) - 3.72 * big; ce = np.array([0.0, y2 - 0.5 * (1 - rise[1]), -1.3]); k.spar(ce, (3.95 - 0.5 * big) * rise[1], sw, 0.100)
+            k.lit((0, y1, -3.0), np.array([1.0, 0.74, 0.46]) * (1.6 * alk + 1.2 * math.exp(-((tau - c['found'] - 0.1) / 0.5) ** 2)) + 1e-4, 1.8, 0.3); k.lit((0, y2, -3.0), np.array([1.0, 0.74, 0.46]) * 1.6 * alk + 1e-4, 1.8, 0.3)
+            ride = float(k.glide((tau - n2) / 1.5)); gi = 52 - 26 * k.w('make', c['equal'] - c['make'] + 1.0, 0.9); R_ = 0.86
+            if ride > 0.01: x_ = 1.35 - 2.5 * k.w('make', c['equal'] - c['make'] + 1.2, 0.8) + 1.1 * k.w('grow', 2.0, -0.2) * math.sin(0.9 * (tau - c['grow'])); k.balloons([ce + np.array([x_, x_ * sw + 2.2 * R_ * ride + 0.10 + 0.03 * math.sin(1.1 * tau), 0.0])], R_ * ride, gi, k.ROSE, 0.95 * ride, 0.02 * math.sin(tau), 2)
+            k.mist(ce + (0, 0, -0.3), 3.5, lo, hi, 0.95 * k.w('grow', 1.0, -0.3), k.w('grow', 1.3, -0.3), 0.15, 0.18)
+            d_ = k.flow([(cC, -14.5, 0.35), (c['alike'], -15.6, 0.15), (c['poorc'] + 0.5, -18.6, 0.1), (c['found'], -18.0, -0.1), (c['make'] + 1.6, -18.6, 0.0), (k.D + 1, -18.1, -0.3)]); k.land(-10, 0, 1); k.eye((d_[1], 0.0, d_[0]), (0, 0.0, 0), 1500, (478, 440), focus=float(-d_[0])); k.K[:3] = [60, k.K[1], 4]; k.air((-9, 10, -9), (0, 0.8, 3), 11.0, top=(0, 110), floor=0.45, **k.RIGHTW)
+            k.say((3.0 + 0.2 * bk, O[1] + 2.2, O[2]), 'FOUND', k.LGO, k.w('found', 0.4, -0.25), 42, dy=-52, dx=75); k.lab(800, 792, 'NOT SHOWN', k.LRO, k.w('cannot', 0.4, -0.1), 42)
+        return k.done()
+
+    def k_r6field(s, cfg, u, tau, t):
+        """The wing of the first scenes, poor end near. A bright line runs along it and it splits in two: one half keeps the famous lean, the other turns over, poor end up, rich end down (the 2018 pattern, as a plain drawing). Then three spars, all leaning to harm; the tools prove too weak: mist comes, and all three swing either way. Then 531 pieces of wood fly together into one long board that leans a little: a small harm. A second, separate spar leans the other way."""
+        k = s._R26(s, cfg, u, tau, t); c = k.cue; tau = k.tau; XS, YS = k.XS, k.YS; k.evening(1.12 + 0.008 * tau); cB, cC = c['bank'] - 0.45, c['and_'] - 0.45; aC = k.w(cC, 0.6); aB = k.w(cB, 0.6) * (1 - aC); q = k.data()['q']
+        if k.cut(1.0) and aB + aC < 0.999 and tau < cB + 0.8:
+            n = 8; LY = k.levels(n, 700, 42000); dz = 1.75; f = np.arange(n) / (n - 1.0); sp_ = k.w('splits', c['line'] - c['splits'] + 0.5, -0.1); se = float(k.sp(np.clip(sp_, 0, 1))); hf = 2.35 - 0.50 * se; x1 = 2.02 * se; rv = k.w('reverse', max(2.2, c['helping'] - c['reverse'] - 0.2), -0.2); wv = ease((rv * 1.5 - 0.5 * f)); pr_, rc = k.w('helping', 0.9, -0.2), k.w('hurting', 0.9, -0.2); hold = 1 - k.w('reverse', 0.8, -0.3) * 0.0
+            idle = 0.018 * np.sin(0.9 * tau + 4 * f); dimA = 1 - 0.45 * k.w('study', 0.8)
+            base = np.clip((LY - math.log(1500)) / (math.log(20000) - math.log(1500)), 0, 1)[:, None]; tn = np.where(base < 0.5, k.ROSE * (1 - 2 * base) + k.GOLD_ * 1.5 * 2 * base, k.GOLD_ * 1.5 * (2 - 2 * base) + k.TEAL * (2 * base - 1))
+            k.wing(np.array([-x1, 0, 0]), LY, k.his, hf, dz, 1.0, rock=idle, r=0.050, puff=0.26, tints=tn * dimA)
+            if se > 0.001:
+                tilt = lambda y: k.his(y) * (1 - wv) + k.theirs(y) * wv; k.wing(np.array([x1, 0, 0]), LY, tilt, hf, dz, 1.0, rock=idle + 0.028 * np.sin(1.3 * tau + 3 * f) * wv + 0.04 * np.sin(1.0 * tau + 1.2 * f) * (k.w('follows', 1.0) * (1 - k.w('reverse', 1.0))), r=0.050, puff=0.26, tints=tn * (1 + 0.35 * pr_ * (f < 0.35)[:, None] * (1 - rc) + 0.35 * rc * (f > 0.55)[:, None]))
+            else: k.wing(np.array([0.0, -50, 0]), LY, k.his, 0.1, dz, 0.0, sail=False)
+            g = k.flow([(-1, 0.5, 3.6, -8.6, 0.0, 0.0, 3.6), (c['line'], 0.1, 3.5, -9.4, 0.05, 0.0, 3.4), (c['follows'], 0.9, 3.2, -8.6, 0.35, 0.0, 3.4), (c['reverse'], 0.9, 3.0, -8.6, 0.30, 0.0, 3.4), (c['helping'], 1.1, 2.4, -7.9, 0.55, 0.2, 2.4), (c['rich'], 0.55, 3.6, -8.1, 0.45, 0.0, 4.6), (cB + 1, 0.45, 3.7, -8.3, 0.4, 0.0, 4.6)])
+            if 0.02 < sp_ < 0.98: k.rod((0, 0.25, -1.2), (0, 0.25, -1.2 + 10.5 * sp_), 0.035, 'fire', 8, np.array([4.0, 2.6, 1.3]) * math.sin(math.pi * sp_)); k.lit((0, 0.7, -1.2 + 10.5 * sp_), np.array([1.0, 0.62, 0.32]) * 3.0 * math.sin(math.pi * sp_) + 1e-4, 1.2, 0.1)
+            k.land(-10, 0, 2); k.eye(g[:3], g[3:], 1120, (1470, 470), focus=float(np.linalg.norm(g[3:] - g[:3]))); k.K[:3] = [50, k.K[1], 5]; k.air((-7, 9, -6), (0, 0, 4.5), 9.0, **k.LEFTW)
+            e = k.w('line', 0.5, -0.3); k.say((-x1, -0.6, -0.5), 'COMPARED', k.LGR, e, 28, dy=52); k.say((x1, -0.6, -0.5), 'FOLLOWED', k.LGO, k.w('follows', 0.5, -0.1), 28, dy=52)
+            k.say((x1 + 0.75, -0.25, 0), 'POOR: UP', k.LRO, k.w('helping', 0.4, -0.1) * (1 - k.w('hurting', 0.3, 0.1)), 30, dy=14); k.say((x1, 1.6, (LY[-1] - LY[0]) * dz), 'RICH: DOWN', k.LTE, k.w('hurting', 0.4, 0.0), 30, dy=-50)
+        if k.cut(aB):
+            wk = k.w('tools', 1.6, -0.1); ce = []
+            for j in range(3):
+                x, y, z = ((-1.25, 1.95, 1.2), (1.05, 0.42, 0.3), (-1.0, -1.15, -0.5))[j]; t0 = c['bank'] + 0.05 + 0.5 * (c['four'] - c['bank']) * j; d_ = float(k.glide((tau - t0) / 1.5)); s0 = (-0.30, -0.26, -0.33)[j] * float(k.glide((tau - c['clear'] + 1.0 - 0.14 * j) / 1.3)); free = 0.42 * math.sin((1.10 + 0.14 * j) * (tau - c['weak']) + math.pi + 0.9 * j * wk)
+                sl = s0 * (1 - wk) + free * wk; p = np.array([x, y + 0.9 * (1 - d_), z]); ce.append(p)
+                if d_ > 0.01: k.spar(p, 2.05 * d_, sl, 0.100); [k.cord(p + np.array([g_ * 1.05 * d_, g_ * 1.05 * d_ * sl, 0]), p + np.array([0, 1.0, 0]), 0.013 * d_, n=2) for g_ in (-1, 1)]; k.cord(p + np.array([0, 1.0, 0]), p + (0, 9.0, 0), 0.013 * d_, n=2)
+                if wk > 0.01 and d_ > 0.9: k.mist(p + (0, 0, -0.2), 2.3, -0.44, 0.44, 0.72 * wk, 1.0, 0.13, 0.20)
+            g = k.flow([(cB, -0.8, 0.6, -11.5, 0, 0.55, 0), (c['harm'], 0.3, 0.5, -10.2, 0, 0.5, 0), (cC + 1, 0.9, 0.4, -9.6, 0, 0.45, 0)]); k.land(-9, 0, 2); k.eye(g[:3], g[3:], 1400, (1460, 455), focus=(0, 0, 0)); k.K[:3] = [60, k.K[1], 5]; k.air((-7, 8, -8), (0, 0.3, 0), 6.0, **k.LEFTW)
+            k.lab(1460, 800, 'THREE STUDIES', k.LWH, k.w('four', 0.5) * (1 - k.w('either', 0.4, -0.5)), 30); k.lab(1460, 800, 'EITHER WAY', k.LGO, k.w('either', 0.5, -0.1), 34)
+        if k.cut(aC):
+            nx, ny = 59, 9; rs = np.random.RandomState(531); Q = k.CA.setdefault('q531', rs.uniform(-1, 1, (531, 5))); i = np.arange(531); gx, gy = i % nx, i // nx; W_, H_ = 6.9 / nx, 0.155; sl = -0.016 * YS / XS * float(k.glide((tau - c['small'] + 0.4) / 1.5)); T0 = c['and_'] + 0.5; T1 = c['estimates'] + 0.2; land = T0 + 0.7 + (T1 - T0 - 0.7) * np.clip(gx / nx * 0.8 + 0.2 * (Q[:, 0] + 1) / 2, 0, 1); f = np.clip((tau - land + 1.7) / 1.7, 0, 1); f = f ** 2 * (3 - 2 * f); an = math.atan(sl); ca, sa = math.cos(an), math.sin(an); X = (gx - (nx - 1) / 2) * W_; Y = (gy - 4) * H_; C = np.stack([X * ca - Y * sa, X * sa + Y * ca + 0.75, 0.045 * Q[:, 4]], 1); g_ = (1 - f)[:, None]; C = C + g_ * np.stack([1.8 * Q[:, 1] + 1.0, 3.9 + 1.2 * Q[:, 2], -2.5 + 2.5 * Q[:, 3]], 1); 
+            if k.go:
+                sp2 = (1 - f) * 3.5 * Q[:, 4] + an; cs, sn = np.cos(sp2), np.sin(sp2); hx, hy, hz = W_ * 0.465, H_ * 0.47, 0.30; Fc = [((-1, 1, -1), (1, 1, -1), (1, -1, -1), (-1, -1, -1)), ((-1, 1, 1), (1, 1, 1), (1, 1, -1), (-1, 1, -1)), ((1, 1, -1), (1, 1, 1), (1, -1, 1), (1, -1, -1)), ((-1, 1, 1), (-1, 1, -1), (-1, -1, -1), (-1, -1, 1)), ((-1, -1, -1), (1, -1, -1), (1, -1, 1), (-1, -1, 1))]; Ns = [(0, 0, -1), (0, 1, 0), (1, 0, 0), (-1, 0, 0), (0, -1, 0)]; tn = (np.array([1.05, 0.98, 0.9]) * (0.72 + 0.28 * Q[:, 2:3]) + np.array([0.10, -0.05, -0.06]) * Q[:, 3:4]) 
+                for F_, N_ in zip(Fc, Ns):
+                    L = np.array(F_) * (hx, hy, hz); Pq = np.stack([L[None, :, 0] * cs[:, None] - L[None, :, 1] * sn[:, None], L[None, :, 0] * sn[:, None] + L[None, :, 1] * cs[:, None], np.repeat(L[None, :, 2], 531, 0)], -1) + C[:, None]; Nq = np.stack([N_[0] * cs - N_[1] * sn, N_[0] * sn + N_[1] * cs, 0 * cs + N_[2]], 1); u0 = gx * 0.021 + gy * 0.13; k.quads(Pq, 'ash', np.stack([np.stack([u0, gy * 0.11 + 0.10], 1), np.stack([u0 + 0.02, gy * 0.11 + 0.10], 1), np.stack([u0 + 0.02, gy * 0.11 + 0.01], 1), np.stack([u0, gy * 0.11 + 0.01], 1)], 1), np.clip(tn * 1.25, 0.2, 1.7), N=Nq)
+            lv = k.w('small', 1.0, -0.3); yl = 0.75 + 0.95; k.rod((-3.6 * lv, yl, -0.2), (3.6 * lv, yl, -0.2), 0.026, 'brass', 10) if lv > 0.01 else None
+            o_ = float(k.glide((tau - c['with_'] + 0.3) / 1.8)); up = 0.22 * float(k.glide((tau - c['leaning'] + 0.5) / 1.5))
+            if o_ > 0.01: p = np.array([0.4, -1.75 - 5 * (1 - o_), -0.3]); k.spar(p, 2.3, up + 0.045 * math.sin(1.1 * tau) * o_, 0.10); k.mist(p + (0, 0, -0.2), 2.5, 0.02, 0.42, 0.6 * k.w('leaning', 1.0), 1.0, 0.12, 0.15)
+            g = k.flow([(cC, 2.2, 2.6, -10.2, 0.35, 0.55, 0), (c["n531"], 1.5, 2.8, -10.8, 0.15, 0.45, 0), (c['small'] - 0.2, 0.5, 2.3, -11.2, 0.05, 0.20, 0), (c['average'], 0.0, 2.0, -11.5, 0.02, 0.05, 0), (k.D + 1, -0.3, 1.8, -11.9, 0.0, -0.20, 0)]); k.land(-9, 0, 2); k.eye(g[:3], g[3:], 1400, (1462, 440), focus=(0, 0, 0)); k.K[:3] = [50, k.K[1], 6]; k.air((-8, 8.0, -8.5), (0, 0.3, 0), 5.5, **k.LEFTW)
+            k.say((-2.2, 2.1, 0), '531 ESTIMATES', k.LWH, k.w('n531', 0.5), 30, dx=60, dy=-50); k.say((2.6, 1.78, 0), 'LEVEL', k.LGO, k.w('small', 0.5, 0.2), 25, dy=-36); k.say((0, -0.25, 0), 'A SMALL HARM ON AVERAGE', k.LRO, k.w('average', 0.5, -0.5) * (1 - 0.0), 30, dy=34); k.say((0.4, -2.2, 0), 'FOLLOWING COUNTRIES', k.LTE, k.w('follow', 0.5), 28, dy=64)
+        return k.done()
+
+    def k_r6which(s, cfg, u, tau, t):
+        """Nightfall. On one side the poorest third, one spar leaning across them all: countries compared. On the other one balloon on its own spar: one country followed; mist comes and the spar swings, then turns over. Each side lights as it is asked about. Then the spars are let go, because no cause is shown, and all 305 balloons spread out over the dark valley with their burners lit: points of light for the ending."""
+        k = s._R26(s, cfg, u, tau, t); c = k.cue; tau = k.tau; D = k.data(); q = D['q']; XS, YS = k.XS, k.YS; poor = D['D']['poor']; sl = poor[0] * YS / XS; isp = D['third'] == 0; XY = k.spot(); k.cut(1.0); k.evening(float(k.flow([(-1, 1.28), (c['made'] - 0.35, 1.52), (k.D + 1.5, 2.0)])[0]), haze=0.006)
+        i0 = [i for i, w in enumerate(D['who']) if w == 'Nepal'][-1]; m0 = c['made'] - 0.35; e = ease((tau - m0 - 0.9 * q[:, 2]) / 3.6); ey = ease((tau - m0 - 0.35 * q[:, 2]) / 1.9); O = np.array([-3.9, -0.20, 0.0]); up = k.glide((tau + 0.9 - 1.1 * q[:, 0]) / 2.8); cmp_ = k.w('compare', 0.8, -0.3)
+        # where they hang at the end: over the whole valley, near and far, clear of the words
+        if 'night' not in k.CA:
+            rs = np.random.RandomState(305); z = 46 * rs.uniform(0, 1, 305) ** 1.2 - 6; sx = 40 + 1840 * (np.arange(305) * 0.618034 % 1.0); sy = 672 + 185 * (1 - (z + 6) / 52) ** 1.3 * rs.uniform(0.35, 1, 305) + 26 * rs.uniform(-0.4, 1, 305); hi = (sx > 1690) & (rs.uniform(0, 1, 305) < 0.62); sy[hi] = rs.uniform(110, 660, hi.sum()); z[hi] += 6; ix = np.where(hi & isp)[0]; iy = np.where(~hi & ~isp)[0][:len(ix)]; sx[ix], sx[iy], sy[ix], sy[iy], z[ix], z[iy] = sx[iy], sx[ix], sy[iy], sy[ix], z[iy], z[ix]; d = 28 + z; k.CA['night'] = np.stack([(sx - 960) / 1500 * d, (650 - sy) / 1500 * d, z], 1)
+        N = k.CA['night']; A = np.stack([XY[:, 0], XY[:, 1], (q[:, 1] - 0.5) * 1.3], 1) + O; A[~isp] = N[~isp] + np.array([0, -16.0, 0]) - np.array([0, 0.5, 0]) * N[~isp][:, 2:3]; A[:, 1] -= 9 * (1 - up) * isp; P = A + (N - A) * np.stack([e, np.where(isp & (N[:, 1] < 0), ey, e), e], 1) + k.bob(q) * (1 + 1.5 * e[:, None]); arc = np.sin(np.pi * e); P[:, 1] -= 2.4 * arc * (isp & (N[:, 1] > 0)); go = ease((tau - m0) / 0.9); r = (0.27 + 0.09 * e); r[i0] *= 1 - float(go); lit = 0.16 + 0.36 * cmp_ * (1 - 0.55 * k.w('follow', 0.8, -0.2) * (1 - k.w('which', 0.6, -0.4))) + 0.45 * k.w('which', 0.5, -0.3) * (1 - k.w('which', 0.7, 0.45)); gl = k.fire(q, 1.0) * (lit * (1 - e) + (1.05 + 1.5 * sum(np.exp(-((tau - c[w_] - 1.5 * (N[:, 0] + 20) / 40) / 0.38) ** 2) for w_ in ('one', 'income', 'no'))) * e); keep = np.where(isp, P[:, 1] > -11.5, e > 0.02)
+        k.balloons(P[keep], r[keep], D['gini'][keep], k.FAM[D['third']][keep], gl[keep], (0.1 * (q[:, 3] - 0.5))[keep], 0, dim=((0.55 + 0.45 * cmp_) * (1 - e) + 0.60 * e)[keep])
+        fa = max(0.0, tau - c['control'] - 0.2); dn = 9.0 * float(ease(fa / 2.6)) if fa else 0.0; wb = 0.03 * math.sin(3.3 * tau) * k.w('rough', 0.6) + 0.02 * math.sin(0.9 * tau)
+        a_ = float(k.glide((tau - c['ineq'] + 0.5) / 1.7)); cp = np.array([0.80, (poor[1] - 2.6) * YS + sl * (0.80 - (poor[2] - 42) * XS), -1.3]) + O; pu = float(k.w(m0, 2.0)) 
+        if a_ > 0.01 and dn < 8.9: k.spar(cp + (0, 5.5 * (1 - a_) - dn - 2.0 * pu, 0), 3.95 * min(1, a_), sl + wb + 0.10 * min(fa, 2.6), 0.11); k.hang(cp, sl, 3.95, P[isp], 0.27, 12, float(ease((a_ - 0.9) / 0.1)) * (1 - pu) ** 4)
+        # the one country followed
+        fo = np.clip((tau - c['follow'] + 0.7) / 1.9, 0, 1); lo, hi = -0.0451 * YS / XS, 0.1070 * YS / XS; bl = k.w('blurs', 0.8, -0.5); fl = float(k.glide((tau - c['flips'] + 0.45) / 1.2)); sw = (lo * (1 - fl) + hi * fl) * bl * (1 - 0.0) + 0.05 * math.sin(1.7 * tau) * bl
+        sw = sw + (hi * 0.9 * math.cos(1.35 * (tau - c['when'])) - sw) * k.w('when', 1.0); ce = np.array([9.9, -2.95, 0.0]); R_ = 2.05; x_ = 1.2 - 2.2 * k.w('country', 2.0, -0.9) + 0.8 * math.sin(0.7 * tau) * bl; lt2 = 0.25 + 0.55 * fo * (1 - 0.35 * k.w('when', 0.8)) + 0.5 * k.w('which', 0.5, 0.35) * (1 - k.w(m0, 0.8))
+        if fo > 0.01:
+            e1 = float(ease((tau - m0) / 2.4)); pb = ce + np.array([x_, x_ * sw + 2.2 * R_ + 0.10, 0]) + np.array([0, -7.0 * (1 - float(k.glide(fo))), 0]); pb = pb + (N[i0] - pb) * e1; rr = R_ + (0.36 - R_) * e1; gi = 50 - 14 * k.w('country', 2.0, -0.9) + 10 * k.w('flips', 1.2, -0.3); k.balloons([pb + (0, 0.05 * math.sin(1.1 * tau), 0)], rr, gi, k.ROSE, lt2 * (1 - e1) + 1.35 * e1, 0.03 * math.sin(0.5 * tau), 2, 0.02 * math.sin(0.8 * tau))
+            if dn < 8.9: k.spar(ce + (0, -7.0 * (1 - float(k.glide(fo))) - dn - 1.0 * pu, 0), 4.6, sw + 0.10 * min(fa, 2.6), 0.13)
+            k.mist(ce + (0, 0, -0.4), 4.9, lo - 0.05, hi + 0.03, 0.85 * bl * (1 - pu) ** 2, bl, 0.20, 0.26, np.array([0.105, 0.120, 0.150]))
+        g = k.flow([(-1, -0.9, 0.3, -25.5, -0.4, 0.0, 0, 940, 642), (c['follow'], -0.3, 0.2, -26.6, -0.1, 0.0, 0, 940, 645), (c['when'], 0.1, 0.2, -26.0, 0.0, 0.0, 0, 945, 646), (c['ask'], 0.4, 0.2, -26.6, 0.0, 0.0, 0, 945, 646), (m0, 0.3, 0.1, -26.8, 0.0, 0.0, 0, 948, 646), (k.D + 1.7, 0.0, 0.1, -27.6, 0.0, 0.0, 0, 960, 650)]); k.land(-11, 0, 6, (1, 1, 1)); k.eye(g[:3], g[3:6], 1500, (g[6], g[7]), focus=28.0); k.K[:3] = [90, k.K[1], 4]; k.air((-10, 12, -14), (0, 0, 2), 14.0, top=(140, 420), floor=0.40, bottom=(820, 960))
+        ou = 1 - k.w(m0, 0.5, -0.2); k.say((O[0] - 4.6, -2.9, 0), 'COMPARED', k.LGR, k.w('compare', 0.5) * ou, 34, dy=0); k.say((ce[0] - 6.9, -2.9, 0), 'FOLLOWED', k.LGO, k.w('follow', 0.5) * ou, 34, dy=0)
+        return k.done()
+    # <<< new_kinds_rl1226r.py
     def k_twin(s, cfg, u, tau, t):
         """Two columns growing side by side from the same floor over the same years ('grow'): the median paper in pages and the mean abstract in words, each drawn against its own 2019 height, so the two rises can be compared."""
         n, r, g, P, C, S = s.base(); grow = s.kv(cfg, 'grow', u, [0, 1], [0.1, 0.65]); cols = ((-0.5, 11, 18, 'THE PAPER', '%d PAGES', s.CORAL * 2.0), (0.5, 144, 180, 'ITS ABSTRACT', '%d WORDS', np.array([0.4, 1.0, 0.85], 'float32') * 1.5)); m = (n - 2000) // 2; base = -0.62
