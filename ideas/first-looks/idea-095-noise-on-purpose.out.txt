@@ -1,0 +1,28 @@
+knob at zero, BB84 rate against 1 - 2 h(Q):
+  Q =  2.0 percent: 0.71711891  against  0.71711891
+  Q =  5.0 percent: 0.42720609  against  0.42720609
+  Q =  8.0 percent: 0.19564162  against  0.19564162
+  Q = 11.0 percent: 0.00016808  against  0.00016808
+thresholds, knob at zero: BB84 11.003 percent, six-state 12.619 percent
+thresholds, knob free:    BB84 12.412 percent, six-state 14.112 percent
+best knob setting and rate, BB84 (rate with the knob at zero in brackets):
+  Q =  1.00 percent: best q = 0.0000, rate 0.838414  (0.838414)
+  Q =  3.00 percent: best q = 0.0000, rate 0.611216  (0.611216)
+  Q =  5.00 percent: best q = 0.0000, rate 0.427206  (0.427206)
+  Q =  7.00 percent: best q = 0.0010, rate 0.268425  (0.268153)
+  Q =  9.00 percent: best q = 0.0115, rate 0.131869  (0.127060)
+  Q = 10.00 percent: best q = 0.0305, rate 0.074923  (0.062009)
+  Q = 10.50 percent: best q = 0.0490, rate 0.050583  (0.030705)
+  Q = 11.00 percent: best q = 0.0780, rate 0.029831  (0.000168)
+  Q = 11.50 percent: best q = 0.1265, rate 0.013566  (-0.029631)
+  Q = 12.00 percent: best q = 0.2195, rate 0.003050  (-0.058722)
+  Q = 12.30 percent: best q = 0.3420, rate 0.000240  (-0.075846)
+lowest error rate, in steps of 0.1 percent, at which the best knob setting is above zero (BB84): 6.3 percent
+best knob setting and rate, six-state:
+  Q =  5.00 percent: best q = 0.0000, rate 0.496816  (0.496816)
+  Q = 10.00 percent: best q = 0.0070, rate 0.155209  (0.152415)
+  Q = 12.50 percent: best q = 0.0725, rate 0.033022  (0.006607)
+  Q = 13.00 percent: best q = 0.1130, rate 0.017028  (-0.020882)
+  Q = 14.00 percent: best q = 0.3490, rate 0.000208  (-0.074325)
+P1..P6 met: [True, True, True, True, True, True] = 6 of 6; expected 4.25
+SINK MARK (BB84 threshold with the knob free at or below 11.1 percent): not reached

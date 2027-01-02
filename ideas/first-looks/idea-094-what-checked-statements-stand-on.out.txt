@@ -1,0 +1,3 @@
+families in CONTENTS.md: 386 ; with a Lean page linked: 258 ; pages missing locally: 0
+statements counted: 138 in 85 files, from 17 families; files missing locally: 0
+Fewer than 200 statements: the run does not count.

@@ -106,6 +106,17 @@
    ]
   },
   {
+   "name": "Idea 94 · A machine-checked proof rests on definitions written for the occasion: a dozen of them, in the median",
+   "thesis": "Twelve home-made declarations stand in front of the median checked statement; only 34 of 560 statements stand on the shared library alone. Conjecture with one unchecked first look, scored 17 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "oaimath2026",
+    "oaicomparator2026"
+   ]
+  },
+  {
    "name": "Idea 1 · An AI physicist with real photons in the loop",
    "thesis": "The agent does not stop at a design. It is told what the photons did. Untested conjecture, scored 16 of 20.",
    "status": "OPEN-UNVERIFIED",
@@ -1045,6 +1056,17 @@
     "monthdraw2026",
     "epochqp2026",
     "decembers2026"
+   ]
+  },
+  {
+   "name": "Idea 95 · Spoil your own key on purpose",
+   "thesis": "Flipping your own key bits at random moves the end of BB84's range from 11.0 to 12.4 percent errors, in a referee of forty lines. Conjecture with one unchecked first look, scored 14 of 20.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "kgr2005",
+    "rgk2005"
    ]
   },
   {
@@ -3812,6 +3834,84 @@
     "expr": "(80 + 75 + 85 + 60 + 70) / 100",
     "lo": 3.7,
     "hi": 3.7
+   },
+   {
+    "label": "Idea 94 total: upside 4 + novelty 3 + data speed 5 + solo fit 5 = 17 of 20",
+    "expr": "4 + 3 + 5 + 5",
+    "lo": 17,
+    "hi": 17
+   },
+   {
+    "label": "Idea 94: 34 of 560 statements is 6.1 percent",
+    "expr": "34 / 560",
+    "lo": 0.06,
+    "hi": 0.061
+   },
+   {
+    "label": "Idea 94: 330 of 560 statements is 58.9 percent",
+    "expr": "330 / 560",
+    "lo": 0.589,
+    "hi": 0.59
+   },
+   {
+    "label": "Idea 94: 59 of 560 statements is 10.5 percent",
+    "expr": "59 / 560",
+    "lo": 0.105,
+    "hi": 0.106
+   },
+   {
+    "label": "Idea 94: 494 of 497 files is 99.4 percent",
+    "expr": "494 / 497",
+    "lo": 0.993,
+    "hi": 0.995
+   },
+   {
+    "label": "Idea 94: the date groups of families with statements add up to 258",
+    "expr": "11 + 194 + 53",
+    "lo": 258,
+    "hi": 258
+   },
+   {
+    "label": "Idea 94: the two wording groups add up to 258",
+    "expr": "125 + 133",
+    "lo": 258,
+    "hi": 258
+   },
+   {
+    "label": "Idea 94: expected predictions met, 3.45 of 6",
+    "expr": "(60 + 55 + 60 + 55 + 50 + 65) / 100",
+    "lo": 3.45,
+    "hi": 3.45
+   },
+   {
+    "label": "Idea 95 total: upside 3 + novelty 1 + data speed 5 + solo fit 5 = 14 of 20",
+    "expr": "3 + 1 + 5 + 5",
+    "lo": 14,
+    "hi": 14
+   },
+   {
+    "label": "Idea 95: BB84's range gains 1.409 points, from 11.003 to 12.412 percent",
+    "expr": "12.412 - 11.003",
+    "lo": 1.408,
+    "hi": 1.41
+   },
+   {
+    "label": "Idea 95: the six-state range gains 1.493 points, from 12.619 to 14.112 percent",
+    "expr": "14.112 - 12.619",
+    "lo": 1.492,
+    "hi": 1.494
+   },
+   {
+    "label": "Idea 95: at 11 percent errors the knob lifts BB84's rate by 0.0297",
+    "expr": "0.029831 - 0.000168",
+    "lo": 0.0296,
+    "hi": 0.0297
+   },
+   {
+    "label": "Idea 95: expected predictions met, 4.25 of 6",
+    "expr": "(90 + 80 + 70 + 65 + 50 + 70) / 100",
+    "lo": 4.25,
+    "hi": 4.25
    }
   ]
  }

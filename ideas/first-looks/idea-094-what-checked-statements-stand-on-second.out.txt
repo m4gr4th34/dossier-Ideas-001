@@ -1,0 +1,12 @@
+families in CONTENTS.md: 386 ; with a Lean page linked: 258 ; pages missing locally: 0
+statements counted: 560 in 497 files, from 258 families; files missing locally: 0 ; links left out for want of a theorem line: 0 ; links with a line range: 124
+home-made declarations before a statement: median 12.0, mean 25.1, quartiles 5 and 22, largest 1155
+statements with none before them: 34 of 560 = 6.1 percent; with 10 or more: 330 = 58.9 percent; with 50 or more: 59 = 10.5 percent
+statement length in lines (links with a range only, 124 of them): median 9.0, quartiles 5 and 14, longest 28
+line at which the statement begins: median 65.0
+median family value: DECEMBER 6.5 (11 families), SEPTEMBER-ONLY 11.5 (194), between 13 (53)
+median family value: names a conjecture 10 (125 families), names none 12.5 (133)
+comparator files that are library-only: 494 of 497 = 99.4 percent (files with no import line at all: 70)
+the eight families with the largest family value (family number, value, December?, names a conjecture?): [(121, 1155, False, False), (260, 215, False, False), (390, 201.5, True, True), (307, 198, False, True), (299, 145, False, False), (317, 110, False, True), (100, 108.0, False, True), (280, 88, False, True)]
+G1..G6 met: [True, True, False, False, True, False] = 3 of 6 judged; expected 3.45 of 6
+SINK MARK (70 percent or more with none before them AND 80 percent or more library-only): not reached

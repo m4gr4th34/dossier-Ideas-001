@@ -1,0 +1,183 @@
+{
+ "n": 95,
+ "name": "Spoil your own key on purpose: a forty-line referee pays for a trick from 2005, and shows where it starts to pay",
+ "field": "Quantum cryptography; AI for research",
+ "slot": "Friday 1 January 2027, 16:10 PT (daily engine)",
+ "scores": {
+  "upside": 3,
+  "novelty": 1,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet: a search over cipher protocols finds only what its knobs can reach, so the knobs matter as much as the referee. Idea 93's search could only turn measurement directions. Give it one knob that looks like pure waste, the sender flipping her own key bits at random before error correction, and an honest key-rate referee is expected to pay for it near the end of a protocol's range, as two papers of 2005 reported. In one run by the AI drafter, a referee written from a closed formula pays for the knob: the error rate the 1984 protocol BB84 is expected to tolerate moves from 11.0 to 12.4 percent, and the six-state protocol's from 12.6 to 14.1. The best setting of the knob is zero up to about 6 percent errors and a third of all bits near the end. Six of six predictions were met. The effect is not new; the figures were matched to what the drafter remembered from the papers' bodies, which were not read here.",
+ "summary": "On 1 January 2027 the AI drafter wrote the secret key rate of two textbook protocols as a closed formula with one extra knob, q, the chance that the sender flips each of her own key bits before error correction, and ran it once with six predictions written first. Two papers of 2005 reported that such added noise makes these protocols more robust against noise in the channel [[kgr2005]] [[rgk2005]]; their abstracts give no figures. With the knob at zero the formula returns the textbook rate of BB84 to eight decimals and the known ends of range: 11.003 percent errors for BB84 and 12.619 for the six-state protocol. With the knob free the ends move to 12.412 and 14.112 percent. At 11 percent errors BB84's rate is 0.0002 with the knob at zero and 0.0298 with q at 0.078. The best q is zero at 1, 3 and 5 percent errors, first leaves zero at 6.3 percent on this grid, and is 0.13 at 11.5 percent, 0.22 at 12 and 0.34 at 12.3. All six predictions were met against 4.25 expected; the two ends of range with the knob match what the drafter remembered from the papers' bodies, 12.4 and 14.1 percent.",
+ "pitch": [
+  "Two people want a secret key. The line between them is noisy, and past a certain error rate the textbook says: no key.",
+  "In 2005 two papers reported something odd [[kgr2005]] [[rgk2005]]. If the sender spoils her own bits on purpose, flipping some at random, the range gets longer. Her partner loses a little. The eavesdropper loses more.",
+  "Idea 93 let a blind search loose on protocols with a key-rate calculation as its only referee. It could turn measurement directions and nothing else. It could never have found this.",
+  "So the test: write the referee from first principles, add the wasteful knob, and see whether the referee pays for it. Six guesses first.",
+  "It pays. The 1984 protocol's range moves from 11.0 to 12.4 percent errors, the six-state protocol's from 12.6 to 14.1.",
+  "And it shows where: the knob is worth nothing up to about 6 percent errors. Near the end of the range the sender is spoiling a third of her own bits."
+ ],
+ "pitch_punch": "Flipping your own key bits at random moves the end of BB84's range from 11.0 to 12.4 percent errors, in a referee of forty lines.",
+ "why_now": [
+  "A search scored by a referee is only as inventive as its knobs. This is the cheapest known case of a move that looks like waste and is not [[rgk2005]].",
+  "Six predictions with probabilities, all met. The knob at zero reproduces the textbook rate at four error rates (to within 0.000001). The zero-knob ends of range are 11.003 and 12.619 percent (between 10.95 and 11.05, and between 12.55 and 12.70). With the knob free BB84 ends at 12.412 percent (between 12.3 and 12.5) and the six-state protocol at 14.112 (between 14.0 and 14.2). At 5 percent errors the best knob setting is zero. At 12.3 percent it is 0.342 (above 0.3).",
+  "What the drafter knew beforehand is in the script: the two abstracts, which give no figures, and a memory of 12.4 and 14.1 percent from the papers' bodies, which the pass marks use and which were not read here [[kgr2005]].",
+  "The closed formula needs no solver, so the same check can sit inside any protocol search as a known-answer test."
+ ],
+ "why_punch": "A known trick that looks like waste is the right first exam for a search: does the referee pay for it, and did the search have the knob?",
+ "experiment": [
+  "Done once by the AI drafter on 1 January 2027: the closed formula with the knob, for BB84 and the six-state protocol, six predictions written first.",
+  "Next: put the knob into idea 93's blind search beside the measurement directions and count how many of ten seeds turn it on at 11.5 percent errors, pass mark written first.",
+  "Then: a second wasteful knob the 2005 papers do not cover in their abstracts, such as throwing away a share of rounds, to see whether the referee ever pays for a move nobody has named.",
+  "Last: the solver of idea 93 as referee for the same knob, to compare its number with the closed formula."
+ ],
+ "exp_punch": "Next: hand the knob to the blind search and count how many seeds turn it on.",
+ "breakthrough": [
+  "A forty-line known-answer test for protocol searches: the range must move from 11.0 to 12.4 percent when the knob is allowed.",
+  "A table of where the knob starts to pay: zero up to about 6 percent errors, 0.08 at 11 percent, a third near the end.",
+  "A rule for automated design: before trusting what a search did not find, list the knobs it was never given."
+ ],
+ "risks": [
+  "Nothing here is new physics. The effect was reported in 2005; this run only rebuilds it.",
+  "The figures it was matched to, 12.4 and 14.1 percent, are the drafter's memory of the papers' bodies. Only the abstracts were read, and they give no figures.",
+  "Ideal devices, endless keys, one-way error correction, the textbook symmetric attack. Real systems differ on each count.",
+  "The point where the knob first leaves zero, 6.3 percent, depends on the grid: the knob moves in steps of 0.0005.",
+  "The closed formula was derived by the drafter and checked by hand only at the two ends of the knob.",
+  "One run, and no person has looked."
+ ],
+ "open": "that a search over protocols scored by an honest key-rate referee is expected to find the 2005 trick once its knobs include it, and that we conjecture the knobs a search is given decide what it can rediscover as much as its referee does, is a conjecture; this run shows only that a closed-form referee pays for the knob. It is claim <span class=\"mono\">I95-C</span> in the public ledger. Claim <span class=\"mono\">I95-N</span> says what is not new here, and what to our knowledge is.",
+ "risk_punch": "The cheapest way this dies: the blind search, handed the knob, never turns it on.",
+ "rejected": [
+  "One candidate was tested for this slot. It does not reach the sprint’s bar and is published as a tested first look, by the author’s direction of 26 December 2026 to keep a daily engine running after the sprint.",
+  "Running the solver of idea 93 on the same knob. Dropped for this slot: a film was building on the same machine and the solver is heavy; the closed formula costs seconds.",
+  "A knob with no known answer. Dropped for this slot: a referee should pass a known-answer test before its verdict on an unknown one means anything."
+ ],
+ "score_note": "Upside 3: a known-answer test that any protocol search can carry, and a reminder of what a search cannot find. Novelty 1: the effect is from 2005. Data speed 5: tested within the hour. Solo fit 5: one formula and numpy. Total 14.",
+ "cost": "Nothing but time. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 95: BB84's range gains 1.409 points, from 11.003 to 12.412 percent",
+   "expr": "12.412 - 11.003",
+   "lo": 1.408,
+   "hi": 1.41
+  },
+  {
+   "label": "Idea 95: the six-state range gains 1.493 points, from 12.619 to 14.112 percent",
+   "expr": "14.112 - 12.619",
+   "lo": 1.492,
+   "hi": 1.494
+  },
+  {
+   "label": "Idea 95: at 11 percent errors the knob lifts BB84's rate by 0.0297",
+   "expr": "0.029831 - 0.000168",
+   "lo": 0.0296,
+   "hi": 0.0297
+  },
+  {
+   "label": "Idea 95: expected predictions met, 4.25 of 6",
+   "expr": "(90 + 80 + 70 + 65 + 50 + 70) / 100",
+   "lo": 4.25,
+   "hi": 4.25
+  }
+ ],
+ "card_cites": [
+  "kgr2005",
+  "rgk2005"
+ ],
+ "tried": "One run was made by the AI drafter on 1 January 2027, with six predictions and a sink mark written into the script first. The secret key rate of two textbook protocols was written as a closed formula with one extra knob, the sender flipping her own key bits at random, and evaluated once: with the knob free, the error rate BB84 is expected to tolerate moves from 11.003 to 12.412 percent and the six-state protocol's from 12.619 to 14.112; the best setting is zero at 5 percent errors and 0.34 at 12.3 percent. Six of six predictions were met. The effect was reported in 2005 and is not new; the figures were matched to the drafter's memory of papers whose abstracts alone were read, and no person has checked the formula or the run.",
+ "card": {
+  "order": 41,
+  "topic": "Noise on purpose",
+  "ask": "Does an honest key-rate referee pay a sender for flipping her own key bits at random?",
+  "answer": "Yes",
+  "big": "11.0 to 12.4",
+  "says": "percent errors: where the 1984 protocol BB84 is expected to stop giving a key, without and with the knob. For the six-state protocol, 12.6 to 14.1. The knob is worth nothing up to about 6 percent errors and reaches a third of all bits near the end. Six of six predictions met. Not new: reported in 2005, and matched here to figures the drafter remembered, since the abstracts give none. Ideal devices, endless keys.",
+  "met": 6,
+  "of": 6
+ },
+ "cites": {
+  "kgr2005": {
+   "chip": "Kraus ’05",
+   "who": "Kraus, Gisin and Renner (2005)",
+   "what": "A study of key distribution protocols with one-way classical communication. Its abstract says that full security can be proven by considering only collective attacks, gives computable lower and upper bounds on the secret key rate that involve only entropies of two-qubit states, and reports for the BB84, six-state and B92 protocols that the first classical step the two parties should apply is to add noise. The abstract gives no error-rate figures; the body was not read.",
+   "src": "‘Lower and upper bounds on the secret key rate for QKD protocols using one-way classical communication’, Physical Review Letters 95, 080501; arXiv:quant-ph/0410215; doi:10.1103/PhysRevLett.95.080501",
+   "kind": "paper",
+   "read": "abstract"
+  },
+  "rgk2005": {
+   "chip": "Renner ’05",
+   "who": "Renner, Gisin and Kraus (2005)",
+   "what": "A technique for proving the security of key distribution protocols by direct information-theoretic arguments. Its abstract reports for the BB84, six-state and B92 protocols with one-way error correction that performance increases if one party adds noise to the measurement data before error correction, which makes the protocols more robust against noise in the channel. The abstract gives no error-rate figures; the body was not read.",
+   "src": "‘An information-theoretic security proof for QKD protocols’, Physical Review A 72, 012332; arXiv:quant-ph/0502064",
+   "kind": "paper",
+   "read": "abstract"
+  }
+ },
+ "ledger": [
+  [
+   "I95-C",
+   "Idea 95 conjecture: a search over key distribution protocols scored by an honest key-rate referee is expected to find the 2005 noise trick once its knobs include it, and we conjecture that the knobs a search is given decide what it can rediscover as much as its referee does",
+   "EST",
+   "one run of a closed formula (I95-D1), which shows only that such a referee pays for the knob; proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I95-N",
+   "That noise added on purpose lengthens the range of these protocols is not new (2005) and is not claimed. Its use as a known-answer test for an automated protocol search, with predictions written first, is, to our knowledge, not published",
+   "NOVEL",
+   "no search was made",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I95-E",
+   "Idea 95 scores: upside 3, novelty 1, data speed 5, solo fit 5; total 14",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I95-D1",
+   "One run, six predictions with probabilities written first, all met (4.25 expected): with the knob at zero the formula equals 1 minus twice the binary entropy at 2, 5, 8 and 11 percent errors to eight decimals; ends of range with the knob at zero 11.003 percent (BB84) and 12.619 (six-state); with the knob free 12.412 and 14.112; best knob setting for BB84 zero at 1, 3 and 5 percent errors, 0.001 at 7, 0.0115 at 9, 0.0305 at 10, 0.078 at 11 (rate 0.029831 against 0.000168), 0.1265 at 11.5, 0.2195 at 12, 0.342 at 12.3; first above zero at 6.3 percent in steps of 0.1 percent with the knob in steps of 0.0005; sink mark not reached",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-095-noise-on-purpose.py, output beside it); the closed formula was derived by the drafter; not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I95-X1",
+   "Assumptions: pairs of two-level systems, the symmetric Bell-diagonal attack, key from one basis, one-way error correction at the Shannon limit, endless keys, ideal devices; for BB84 the eavesdropper chooses the one free weight",
+   "EST",
+   "stated by the AI drafter; untested beyond this run",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I95-X2",
+   "The figures 12.4 percent (BB84) and 14.1 percent (six-state) for the tolerable error rate with added noise are the drafter's recollection of the bodies of the two 2005 papers",
+   "EST",
+   "none; recollection only; the abstracts read here give no figures and the bodies were not read",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I95-N1",
+   "Sums only: 12.412 - 11.003 is 1.409; 14.112 - 12.619 is 1.493; 0.029831 - 0.000168 is 0.0297; the expected count is 4.25 of 6",
+   "NUM",
+   "python3 verification/verify_numbers.py recomputes each line",
+   "VERIFIED"
+  ],
+  [
+   "I95-S1",
+   "Kraus, Gisin and Renner (2005) report that for the BB84, six-state and B92 protocols the first classical processing the two parties should apply is to add noise",
+   "CITE",
+   "abstract fetched from arXiv's export service by the AI drafter's shell on 1 January 2027; no person read it",
+   "VERIFIED"
+  ],
+  [
+   "I95-S2",
+   "Renner, Gisin and Kraus (2005) report that the performance of these protocols increases if one party adds noise to the measurement data before error correction, making them more robust against channel noise",
+   "CITE",
+   "abstract fetched from arXiv's export service by the AI drafter's shell on 1 January 2027; no person read it",
+   "VERIFIED"
+  ]
+ ]
+}

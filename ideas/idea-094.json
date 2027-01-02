@@ -1,0 +1,208 @@
+{
+ "n": 94,
+ "name": "A machine-checked proof rests on definitions written for the occasion: a dozen of them, in the median",
+ "field": "Science of science; AI for research",
+ "slot": "Friday 1 January 2027, 16:10 PT (daily engine)",
+ "scores": {
+  "upside": 4,
+  "novelty": 3,
+  "data": 5,
+  "solo": 5
+ },
+ "thesis": "The bet: a proof checker certifies that a proof proves a statement, and the statement is written in definitions. Definitions from the shared library have been read by many people; definitions written for the occasion have not. In a public release of machine-written mathematics, most checked statements are expected to stand on home-made definitions, and that is where a statement that does not say what the paper says would be expected to hide. In two counts run once each by the AI drafter, the first did not reach its own floor and the second did: across 560 checked statements in 258 result families, the median statement has 12 home-made declarations in front of it, in a file that imports nothing but the shared library. Only 34 statements have none. Two guesses failed: the newest families and the ones naming a conjecture have fewer in front of them, not more. Three of six predictions were met. This is a count of text; no definition was read and no proof was run.",
+ "summary": "On 1 January 2027 the AI drafter counted text in the statement files of a public release of machine-written mathematics [[oaimath2026]]. Each of 258 result families with a machine-checked part has a page with a table of comparator statements, and each statement is a Lean file that states a theorem with its proof left out [[oaicomparator2026]]. Six predictions were written first. The first count took a statement to be a link with a line range, found 138 in 17 families and fell under its own floor of 200, so it does not count. The second count changed one definition (a statement is any linked file; where no line is given it begins at the file's first theorem line) and kept the guesses. It placed 560 statements in 497 files. The median number of home-made declarations before a statement is 12 (quartiles 5 and 22; largest 1,155). 34 statements (6.1 percent) have none; 330 (58.9 percent) have ten or more; 59 (10.5 percent) have fifty or more. 494 of 497 files import only the shared library, 70 of them with no import line at all. The median family value is 6.5 for the 11 December families against 11.5 for 194 September-only families, and 10 for families naming a conjecture against 12.5 for the rest. Where a line range is given (124 statements) the median statement is 9 lines long.",
+ "pitch": [
+  "A proof checker cannot be talked into anything. But it checks a proof against a <em>statement</em>, and somebody wrote the statement.",
+  "A statement is written in definitions. The shared library's definitions have been read by many people. Definitions written for the occasion have been read by whoever wrote them.",
+  "One release of machine-written mathematics publishes its checked statements as files anyone can open [[oaimath2026]] [[oaicomparator2026]]. So count: how many home-made declarations stand in front of each statement?",
+  "In the median, 12. Only 34 of 560 statements have none. One in ten has fifty or more, and one has 1,155.",
+  "The files import nothing but the shared library: 494 of 497. So the home-made part is all in the open, in the same file as the statement.",
+  "Two guesses failed. The newest families and the ones that name a conjecture have fewer declarations in front of them, not more."
+ ],
+ "pitch_punch": "Twelve home-made declarations stand in front of the median checked statement; only 34 of 560 statements stand on the shared library alone.",
+ "why_now": [
+  "The statement files are public at one fixed commit, and they are short: the median file is 85 lines [[oaicomparator2026]].",
+  "Six predictions with probabilities. Met: the median number of home-made declarations before a statement is 3 or more (12). Met: fewer than 30 percent of statements have none (6.1). Not met: December families have at least twice the September value (6.5 against 11.5). Not met: families naming a conjecture have a higher value than the rest (10 against 12.5). Met: at least 80 percent of files import only the shared library (99.4). Not met: the median statement is 8 lines or shorter (9, on the 124 statements with a line range).",
+  "The first count did not count, by its own rule, and is published beside the second with its output. What the drafter saw between the two is written in the second script: three printed lines and the forms of the links.",
+  "The release itself says its manuscripts are at different stages of verification [[oaimath2026]]; a reader deciding what to trust needs to know what a check does and does not cover."
+ ],
+ "why_punch": "The files are public and short, the guesses were written first, and half of them were wrong.",
+ "experiment": [
+  "Done once by the AI drafter on 1 January 2027: two counts of declarations before each checked statement; the first fell under its own floor, the second placed 560 statements.",
+  "Next: for thirty statements drawn at random, read every home-made definition before the statement and score, with the pass mark written first, whether each says what the paper's own definition says.",
+  "Then: split the declarations into new objects (def, structure, class, inductive) and conveniences (abbrev, instance), since only the first kind can change what a statement means.",
+  "Last: the same count on one human-written formalisation project, to learn whether twelve is many."
+ ],
+ "exp_punch": "Next: thirty statements, every home-made definition in front of them read against the paper.",
+ "breakthrough": [
+  "A first number for what a checked statement stands on: 12 home-made declarations in the median, none in 6 percent of cases.",
+  "A corrected expectation: the newest and most famous claims do not carry the largest piles; the largest sit under results that first have to define their own setting.",
+  "A reading rule: when a result is called machine-checked, ask which definitions the checked statement uses and who has read them."
+ ],
+ "risks": [
+  "A count of declarations is a proxy. A short home-made definition can be harmless, and a single one can change a meaning. No definition was read.",
+  "Where the page gives no line, the statement is taken to begin at the file's first theorem line; a file that states several theorems is undercounted for the later ones.",
+  "Instances and abbreviations are counted with definitions, and they often add no new meaning.",
+  "The first count failed its own floor; the second was written after seeing how the links are formed, though not after seeing any count of declarations.",
+  "Twelve may be ordinary for formal mathematics: no human-written project was counted for comparison.",
+  "One release from one company. One count each, and no person has looked."
+ ],
+ "open": "that checked statements in releases of machine-written mathematics are expected to stand mostly on definitions written for the occasion, and that we conjecture a mismatch between a checked statement and its paper would sit in those definitions, rests on one count of text in one release. It is claim <span class=\"mono\">I94-C</span> in the public ledger. That such a count has not been published is claim <span class=\"mono\">I94-N</span>, true only to our knowledge after no search.",
+ "risk_punch": "The cheapest way this dies: the definitions, read one by one, turn out to be plain restatements of the library's own.",
+ "rejected": [
+  "One candidate was tested for this slot. On the drafter’s own scores it stands at 17 of 20; it is published as a tested first look from the daily engine, by the author’s direction of 26 December 2026.",
+  "Reading thirty statements against their papers at once. Dropped for this slot: the papers are PDF files that the drafter could not open from the shell within the hour; it is the next step.",
+  "Running the comparator. Not possible here: the shared library is far larger than this machine's budget for one look."
+ ],
+ "score_note": "Upside 4: tells a reader what the words machine-checked leave open and gives a first number for it. Novelty 3: that a formal statement can differ from the intended one is well known; a count across a release, with guesses first, was not found, and no search was made. Data speed 5: tested within the hour. Solo fit 5: public files and a text count. Total 17.",
+ "cost": "Nothing but time. The files are public. Not priced.",
+ "numeric": [
+  {
+   "label": "Idea 94: 34 of 560 statements is 6.1 percent",
+   "expr": "34 / 560",
+   "lo": 0.06,
+   "hi": 0.061
+  },
+  {
+   "label": "Idea 94: 330 of 560 statements is 58.9 percent",
+   "expr": "330 / 560",
+   "lo": 0.589,
+   "hi": 0.59
+  },
+  {
+   "label": "Idea 94: 59 of 560 statements is 10.5 percent",
+   "expr": "59 / 560",
+   "lo": 0.105,
+   "hi": 0.106
+  },
+  {
+   "label": "Idea 94: 494 of 497 files is 99.4 percent",
+   "expr": "494 / 497",
+   "lo": 0.993,
+   "hi": 0.995
+  },
+  {
+   "label": "Idea 94: the date groups of families with statements add up to 258",
+   "expr": "11 + 194 + 53",
+   "lo": 258,
+   "hi": 258
+  },
+  {
+   "label": "Idea 94: the two wording groups add up to 258",
+   "expr": "125 + 133",
+   "lo": 258,
+   "hi": 258
+  },
+  {
+   "label": "Idea 94: expected predictions met, 3.45 of 6",
+   "expr": "(60 + 55 + 60 + 55 + 50 + 65) / 100",
+   "lo": 3.45,
+   "hi": 3.45
+  }
+ ],
+ "card_cites": [
+  "oaimath2026",
+  "oaicomparator2026"
+ ],
+ "tried": "Two counts were run once each by the AI drafter on 1 January 2027, with six predictions and a sink mark written into the script first. The first count took a checked statement to be a link with a line range, found 138 and fell under its own floor of 200; the second changed that one definition, kept the guesses and placed 560 statements in 258 result families of a public release of machine-written mathematics. The median statement has 12 home-made declarations in front of it; 34 of 560 have none; 494 of 497 statement files import only the shared library. Three of six predictions were met; the drafter wrongly expected the newest and the conjecture-naming families to carry the most. It is a count of text: no definition was read, no proof was run, and no person has checked it.",
+ "card": {
+  "order": 40,
+  "topic": "Checked statements",
+  "ask": "Do most machine-checked statements in the release stand on definitions written for the occasion?",
+  "answer": "Yes",
+  "big": "12",
+  "says": "home-made declarations stand in front of the median checked statement, in files that import only the shared library. 34 of 560 statements have none; one in ten has fifty or more; the largest has 1,155. Two guesses failed: the newest families and those naming a conjecture have fewer, not more. Three of six predictions met, on a second count after the first fell under its own floor. A count of text: no definition was read.",
+  "met": 3,
+  "of": 6
+ },
+ "cites": {
+  "oaimath2026": {
+   "chip": "OpenAI maths release ’26",
+   "who": "OpenAI, public repository “math”, state of 31 December 2026 (commit a2bbc6f)",
+   "what": "A company's release of mathematics manuscripts written by an unnamed internal AI model: by its own front page, 821 manuscripts in 386 result families, “at different stages of verification”, best read as “raw research data”, with about 42 percent of top-line results formalized in the Lean proof checker. Its table of contents marks a family with a Lean link when a note on a machine-checked proof exists for it. The drafter's script read the table of contents once (sha256 begins 900a968e8e09cd6b) and counted the marks; the front page and five of the Lean notes were read through a reader. No proof was run and no person opened the files.",
+   "src": "github.com/openai/math, commit a2bbc6fd79ca59f967fa6599169d1e688ca75185, files README.md, CONTENTS.md, lean/docs/387.md to 391.md; script and printed output in ideas/first-looks",
+   "kind": "repo",
+   "read": "page"
+  },
+  "oaicomparator2026": {
+   "chip": "Checked statement files ’26",
+   "who": "OpenAI, public repository “math”, its Lean pages and comparator statement files, state of 31 December 2026 (commit a2bbc6f)",
+   "what": "For each result family with a machine-checked part the release has a page with a table headed Comparator links, and each row links a Lean file that states a theorem with its proof left out; a short README says these are to be verified with the Lean community's comparator tool. The drafter's scripts fetched 259 pages and 502 statement files once and counted text in them. One page's layout was read before the guesses; the README and the outline of the largest file were read after the count. No proof was run, no statement was compared with a paper, and no person opened the files.",
+   "src": "github.com/openai/math, commit a2bbc6fd79ca59f967fa6599169d1e688ca75185, lean/docs/ and lean/ComparatorChallenges/; scripts and printed output in ideas/first-looks",
+   "kind": "repo",
+   "read": "page"
+  }
+ },
+ "ledger": [
+  [
+   "I94-C",
+   "Idea 94 conjecture: checked statements in releases of machine-written mathematics are expected to stand mostly on definitions written for the occasion, and we conjecture that a mismatch between a checked statement and its paper would sit in those definitions",
+   "EST",
+   "one count of text in one release (I94-D2); proposal drafted by AI",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I94-N",
+   "A count of home-made declarations standing before each machine-checked statement across a release of machine-written mathematics, with predictions written first, is, to our knowledge, not published",
+   "NOVEL",
+   "no search was made",
+   "TO-OUR-KNOWLEDGE"
+  ],
+  [
+   "I94-E",
+   "Idea 94 scores: upside 4, novelty 3, data speed 5, solo fit 5; total 17",
+   "EST",
+   "none; AI drafter's judgment, author sign-off pending",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I94-D1",
+   "First count, run once: a statement taken to be a link with a line range; 386 families, 258 with a Lean page, 138 statements in 85 files from 17 families; under the floor of 200 written beforehand, so the run does not count and none of its six predictions was judged",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-094-what-checked-statements-stand-on.py, output beside it); not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I94-D2",
+   "Second count, run once, one definition changed and the six predictions kept: 560 statements in 497 files from 258 families; home-made declarations before a statement: median 12, mean 25.1, quartiles 5 and 22, largest 1,155 (3 or more: MET); none before 34 of 560, 6.1 percent (under 30 percent: MET); ten or more before 330, fifty or more before 59; median family value 6.5 for 11 December families against 11.5 for 194 September-only families (at least twice: NOT MET) and 13 for 53 between; 10 for 125 families naming a conjecture against 12.5 for 133 naming none (higher: NOT MET); 494 of 497 files import only the shared library, 70 with no import line (at least 80 percent: MET); statement length on 124 links with a range: median 9 lines (8 or shorter: NOT MET); statements begin at line 65 in the median; 3 of 6 met, 3.45 expected; sink mark not reached",
+   "EST",
+   "computed once by the AI drafter's script (ideas/first-looks/idea-094-what-checked-statements-stand-on-second.py, output beside it); not checked by any person",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I94-X1",
+   "Assumptions: a line beginning def, abbrev, structure, class, inductive, instance, opaque or axiom is a home-made declaration; where a page gives no line, the statement begins at the file's first theorem or lemma line; a file whose import lines all name the shared library has no other home-made part",
+   "EST",
+   "stated by the AI drafter; untested here; no definition was read",
+   "OPEN-UNVERIFIED"
+  ],
+  [
+   "I94-N1",
+   "Sums only: 34 / 560 is 0.061; 330 / 560 is 0.589; 59 / 560 is 0.105; 494 / 497 is 0.994; 11 + 194 + 53 is 258; 125 + 133 is 258; the expected count is 3.45 of 6",
+   "NUM",
+   "python3 verification/verify_numbers.py recomputes each line",
+   "VERIFIED"
+  ],
+  [
+   "I94-S1",
+   "OpenAI's public repository “math” states that it holds 821 manuscripts in 386 result families produced by an unnamed internal model, at different stages of verification, with about 42 percent of top-line results formalized in Lean",
+   "REPORTED",
+   "front page fetched once on 1 January 2027 at commit a2bbc6f and read by the AI drafter; no person opened it",
+   "REPORTED"
+  ],
+  [
+   "I94-S2",
+   "The repository publishes, for each family with a machine-checked part, a page with a table of comparator statements and a Lean file per statement, and says they are to be verified with a comparator tool",
+   "REPORTED",
+   "259 pages and 502 files fetched once by a script on 1 January 2027; one page read before the guesses and the README after the count; the tool's own documentation was not read; no person opened them",
+   "REPORTED"
+  ],
+  [
+   "I94-S3",
+   "Seen after the count: the statement file with 1,155 declarations before its statement is 19,169 lines long and its first theorem line is line 19,146; the median statement file is 85 lines; every one of the 502 files contains the word sorry, which we conjecture is the design (the proof is left out of a statement file)",
+   "EST",
+   "three shell commands run by the AI drafter after the count; not checked by any person",
+   "OPEN-UNVERIFIED"
+  ]
+ ]
+}

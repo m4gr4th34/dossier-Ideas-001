@@ -11,7 +11,7 @@ MOONC = np.array([0.80, 0.90, 1.0], 'float32')
 LEN = 9.9                                                        # render2.py's END: the clouds, the camera and the raven all come to rest on this moment
 SEAT = (46.0, 3.0)                                                # the raven's feet, moved from where the earlier raven stood, in pixels
 LAMP = 1.7                                                       # the ending's seconds at which the lamplight's own clock begins; the lamp catches 0.65 s after
-HOME = os.path.dirname(os.path.abspath(__file__)); VERSION = 'lamplight-2-ink'; CACHE = os.path.join(HOME, 'finale_lamplight_ink_cache.npz')
+HOME = os.path.dirname(os.path.abspath(__file__)); VERSION = 'lamplight-3-finest-1'; CACHE = os.path.join(HOME, 'finale_lamplight_finest_cache.npz')
 V3 = lambda *c: np.array(c, 'float32')
 sm = lambda v: np.clip(v, 0, 1) ** 2 * (3 - 2 * np.clip(v, 0, 1))
 def soft(x): x = np.clip(x, 0, 1); return x * x * x * (x * (6 * x - 15) + 10)
@@ -37,6 +37,9 @@ def curve(P,step=2.0):
 def blur1(a,n=9): k=np.ones(n)/n; return np.convolve(np.pad(a,n//2,mode='edge'),k,'valid')
 def normals(h,k=1.0):
     gx,gy=cv2.Sobel(h,cv2.CV_32F,1,0)/8*k,cv2.Sobel(h,cv2.CV_32F,0,1)/8*k; l=np.sqrt(gx*gx+gy*gy+1); return -gx/l,-gy/l,1/l
+# how fine the drawing is. THICK and THIN: half the breadth of a stroke pulled down and of one pushed up, in pixels; NIB: the way the pen opens most, in degrees from level; DEEP: how thick the black sheet is that the word is cut through
+THICK, THIN, NIB, DEEP = 12.5, 2.9, 74.0, 0.40
+ROOT, GIRTH, LEAF, FLOW = 0.60, 0.48, (16, 31, .19), 1.0
 def draw_plate():                                              # the hill, its tree and the word that is its roots, drawn at twice the size. Its result is kept in the cache
     W,H=3840,2160; yy,xx=np.mgrid[0:H,0:W].astype('float32')
     fib=np.zeros((H,W),'float32'); r=np.random.default_rng(12); im=np.zeros((H,W),'uint8')
@@ -53,34 +56,63 @@ def draw_plate():                                              # the hill, its t
     U=lambda *a: np.maximum.reduce(a)
     # the hill
     X=np.linspace(-40,1960,60); rj=np.random.default_rng(3); hy=478-26*np.sin((X-250)/470)+20*np.sin(X/210+1)+.00006*(X-900)**2+rj.normal(0,2.0,60); hyy=lambda q: np.interp(q/2,X,hy).astype('float32'); hill=poly(np.r_[np.c_[X,hy],[[1960,1100],[-40,1100]]])
-    # its tree, rooted on the brow, one bough held out under the bird
-    T_=lambda P: strip(P,9)
-    BR=[[(912,540,64),(896,470,30),(866,410,22),(820,350,17),(744,304,13),(660,284,11),(570,280,9),(490,290,7),(420,314,4),(362,318,1)],[(862,420,16),(890,340,14),(936,260,10),(962,180,7),(966,100,1)],[(922,290,9),(1000,250,7),(1070,196,5),(1130,176,1)],[(812,346,10),(800,290,7),(816,226,5),(806,170,1)],[(890,372,11),(970,346,8),(1060,338,6),(1150,300,1)],[(962,200,6),(910,150,4),(894,96,1)],[(1040,340,5),(1100,360,4),(1170,358,1)],[(1030,226,5),(1046,160,3),(1040,110,1)],[(490,290,5),(452,262,3),(420,256,1)]]
-    tree=UU(T_(BR[0]),(T_(p) for p in BR[1:])); lf=np.random.default_rng(17)
-    def leaf(x,y,a,l):
-        t=np.linspace(0,1,14); w=l*.25*np.sin(np.pi*t**.8)**.9; X_=l*t; c,d=math.cos(a),math.sin(a); b=.18*l*t*t; return np.r_[np.c_[x+X_*c-(w+b)*d,y+X_*d+(w+b)*c],np.c_[x+X_*c-(b-w)*d,y+X_*d+(b-w)*c][::-1]]
-    P_=[]
+    # ---- the hand. A stroke is a path and a pressure; how broad the line is comes from the way the pen is going: it opens as it is pulled down and closes as it is pushed up or along, so thick and thin fall where a hand would put them
+    def gsm(a,sg): n=int(3*sg)+1; k=np.exp(-.5*(np.arange(-n,n+1)/sg)**2); k/=k.sum(); return np.convolve(np.r_[2*a[0]-a[n:0:-1],a,2*a[-1]-a[-2:-n-2:-1]],k,'valid')
+    def path(P,sg):                                                # P: x, y, and one more number, in 1920 space -> the same, close together and without corners
+        P=[p if len(p)>2 else (*p,1.) for p in P]; x,y,w,s=curve([(a,b,c*100) for a,b,c in P]); s=s/2; sg=min(sg,s[-1]/8); return gsm(x/2,sg),gsm(y/2,sg),gsm(w/200,sg*1.3),s
+    def ribbon(m,x,y,w):                                           # a line of changing breadth, laid on m
+        tx,ty=np.gradient(x),np.gradient(y); l=np.hypot(tx,ty)+1e-6; tx,ty=tx/l,ty/l; i=np.unique(np.r_[np.arange(0,len(x),4),len(x)-1]); A,B=(np.round(np.c_[x+k*-ty*w,y+k*tx*w][i]*32).astype('int32') for k in (1,-1)); t=np.zeros((H,W),'uint8')
+        for n in range(len(i)-1): cv2.fillConvexPoly(t,cv2.convexHull(np.array([A[n],A[n+1],B[n+1],B[n]])),255,cv2.LINE_AA,4)
+        for n in (0,-1): cv2.circle(t,(int(x[n]*32),int(y[n]*32)),max(8,int(w[n]*32)),255,-1,cv2.LINE_AA,4)
+        np.maximum(m,t,out=m)
+    def pen(m,P,a=1.,b=1.,sg=9.,ends=(60.,80.)):                    # a, b: how fine the line starts and ends, as a part of its breadth there. A point may carry a fourth number: a breadth of its own, as in the roots, which swell and thin as roots do; the line passes from the one to the other without a seam
+        x,y,p,s=path([q[:3] for q in P],sg); th=np.arctan2(gsm(np.gradient(y),8),gsm(np.gradient(x),8)); pr=np.clip(np.cos(th-math.radians(NIB)),0,1)**1.35; w=(THIN+(THICK-THIN)*gsm(pr,14.))*p
+        if any(len(q)>3 for q in P): g=path([(*q[:2],1. if len(q)>3 else 0.) for q in P],sg)[2]; e=path([(*q[:2],q[3]*ROOT if len(q)>3 else THIN) for q in P],sg)[2]; g=sm(gsm(np.clip(g,0,1),26.)); w=w*(1-g)+e*g
+        w=w*(a+(1-a)*sm(s/ends[0]))*(b+(1-b)*sm((s[-1]-s)/ends[1])**.8); ribbon(m,x,y,np.maximum(w,1.15))
+    def wood(m,P,sg=7.): x,y,w,s=path(P,sg); ribbon(m,x,y,np.maximum(w,.75))
+    # its tree, rooted on the brow: one long bough held out under the bird, a crown that rises from it, and twigs that thin to nothing
+    mt=np.zeros((H,W),'uint8'); gi=GIRTH; top=lambda x,y,w: (x,y+w*gi,w*gi)                                                          # top: a place on the bough given by its upper edge, where the raven stands
+    BR=[[(916,560,50*gi),(914,490,37*gi),(907,444,26*gi),(884,396,19.5*gi),(834,343,15.5*gi),top(760,295,13),top(680,271,11.3),top(618,267.5,10.2),top(560,272,8.8),top(496,284,6.8),top(430,303,4.6),top(376,312,2.6),top(340,309,1.2)],
+        [(903,432,17*gi),(908,372,12.5*gi),(930,304,10*gi),(962,238,7.5*gi),(979,172,5*gi),(980,120,3*gi),(973,80,1)],
+        [(930,304,9*gi),(980,262,7*gi),(1036,224,5*gi),(1088,178,3.4*gi),(1142,150,1)],
+        [(836,350,10*gi),(812,300,6.6*gi),(812,248,4.8*gi),(824,198,3*gi),(820,150,1)],
+        [(905,400,11*gi),(950,362,8*gi),(1012,344,6*gi),(1078,330,4.4*gi),(1142,300,3*gi),(1196,262,1)],
+        [(966,226,5.6*gi),(938,182,4*gi),(914,142,2.6*gi),(904,98,1)],[(1030,341,4.6*gi),(1086,356,3.4*gi),(1146,358,2.2*gi),(1196,344,1)],[(1034,226,4.4*gi),(1052,176,3*gi),(1048,126,2*gi),(1058,88,1)],[(502,283+6*gi,4.4*gi),(470,258,3*gi),(440,246,1.8*gi),(414,248,1)]]
+    lf=np.random.default_rng(23); ld=[]
+    def leaf(x,y,a,l):                                             # a slim blade on a stalk, bent to one side, no two the same
+        t=np.linspace(0,1,18); w=l*LEAF[2]*lf.uniform(.82,1.15)*np.sin(np.pi*t**.78)**1.05; b=lf.uniform(-.22,.22)*l*t*t; c,d=math.cos(a),math.sin(a); st=.24*l; X_=st+l*t; ld.append(np.r_[np.c_[x+X_*c-(w+b)*d,y+X_*d+(w+b)*c],np.c_[x+X_*c-(b-w)*d,y+X_*d+(b-w)*c][::-1]]); wood(mt,[(x,y,1.3),(x+.5*st*c,y+.5*st*d,1.1),(x+st*1.3*c,y+st*1.3*d,1.0)],2.)
     for n,br in enumerate(BR):
-        x,y,w,_=curve(br); x,y=x/2,y/2; N=len(x); st=.30 if n else .97
+        wood(mt,br,9. if n==0 else 7.); x,y,w,s=path(br,7.); N=len(x); an=lambda i: math.atan2(y[min(i+9,N-1)]-y[max(i-9,0)],x[min(i+9,N-1)]-x[max(i-9,0)])
+        leaf(x[-1],y[-1],an(N-1),lf.uniform(*LEAF[:2])); sd=1
+        if n==0: leaf(x[int(.965*N)],y[int(.965*N)],an(int(.965*N))-.75,LEAF[0]*1.1); leaf(x[int(.93*N)],y[int(.93*N)],an(int(.93*N))+.8,LEAF[0]); continue
         if n==8: continue
-        for q in np.arange(st,1.0,.085 if n in (1,2,4) else .13):
-            i=int(q*(N-1)); a=math.atan2(y[min(i+6,N-1)]-y[i-6],x[min(i+6,N-1)]-x[i-6]); P_.append(leaf(x[i],y[i],a+(1 if len(P_)%2 else -1)*lf.uniform(.6,1.1),lf.uniform(34,52)))
-        P_.append(leaf(x[-1],y[-1],math.atan2(y[-1]-y[-9],x[-1]-x[-9]),46))
-    tree=UU(tree,(poly(p) for p in P_))
-    # under the brow its roots go down, and the roots are the word
-    def sw(P): return strip(P,7)
-    Lw=[ # letters
-     [(604,624,14),(566,590,18),(500,566,19),(434,586,24),(408,634,27),(446,680,28),(514,712,28),(548,754,26),(516,798,22),(446,810,18),(374,786,13),(326,742,6),(312,712,1)],
-     [(680,576,15),(664,640,22),(662,720,23),(664,806,23),(668,822,14)],[(668,732,9),(724,694,14),(778,650,20),(800,638,13),(814,622,4)],[(706,698,12),(746,746,21),(796,800,22),(828,812,13),(850,816,6)],
-     [(826,630,2),(846,626,9),(862,650,18),(882,696,21),(914,746,17),(944,764,8)],[(1012,646,18),(976,722,19),(926,800,19),(856,836,13),(780,838,6),(728,820,1)],
-     [(1086,576,16),(1082,660,22),(1084,744,22),(1112,796,18),(1160,800,10),(1188,782,1)],[(1006,672,15),(1056,662,14),(1120,652,16),(1180,650,11),(1214,636,1)],
-     [(1214,636,3),(1234,652,15),(1238,730,21),(1236,800,22),(1236,820,13)],[(1242,716,9),(1274,670,16),(1326,648,19),(1366,662,13),(1374,682,3)]]
-    def e(dx,dy,t): return sw([(x+dx,y+dy,w) for x,y,w in [(1376,730,10),(1450,718,13),(1492,694,15),(1486,652,17),(1440,634,18),(1396,662,23),(1380,720,25),(1400,780,23),(1450,806,18)]+t])
-    RT=[ # three roots, from the foot of the trunk to the letters
-     [(912,456,9),(896,470,19),(864,490,18),(820,506,14),(760,522,11),(714,544,12),(678,582,17)],[(704,548,8),(660,566,8),(622,596,9),(600,628,12)],
-     [(908,456,9),(914,474,22),(940,508,17),(978,552,13),(1006,600,14),(1012,650,18)],[(904,456,9),(924,472,19),(964,492,14),(1020,508,11),(1066,534,12),(1086,580,17)],[(958,530,8),(946,566,5),(950,604,1)],[(1040,514,7),(1110,522,5),(1170,548,3),(1196,574,1)],[(800,510,7),(740,506,5),(680,516,3),(630,534,1)]]
-    word=UU(np.zeros((H,W),'float32'),(sw(p) for p in Lw),(sw(p) for p in RT),(e(0,0,[(1516,786,11),(1560,742,8)]),e(170,-2,[(1524,786,11),(1578,748,5),(1610,716,1)]))); word*=(yy>2*hyy(xx)+10); word=(blur(word,2.6)+.012*tooth); word=sm((word-.5)/.10+.5)
-    paper=np.clip(U(hill,tree),0,1); paper=sm((blur(paper,2.0)+.01*tooth-.5)/.12+.5)
+        q=s[-1]*(.34 if n in (1,2,4) else .30)
+        while q<s[-1]*.96:                                         # leaves by turns to either side, closer and smaller towards the tip; now and then a little twig of its own instead
+            i=int(q/s[-1]*(N-1)); k=q/s[-1]; a=an(i)+sd*lf.uniform(.55,.95); l=lf.uniform(*LEAF[:2])*(1.12-.34*k)
+            if lf.random()<.40 and k<.80:
+                L=lf.uniform(24,42); e=a-sd*.30; p=[(x[i],y[i],max(1.,w[i]*.55)),(x[i]+.5*L*math.cos(a),y[i]+.5*L*math.sin(a),1.3),(x[i]+.5*L*math.cos(a)+.5*L*math.cos(e),y[i]+.5*L*math.sin(a)+.5*L*math.sin(e),.9)]; wood(mt,p,3.); leaf(p[2][0],p[2][1],e,l*.92); leaf(p[1][0],p[1][1],a+sd*.75,l*.72)
+            else: leaf(x[i],y[i],a,l)
+            q+=lf.uniform(17,30)*(1.1-.3*k); sd=-sd
+    for p in ld: cv2.fillPoly(mt,[np.round(p*32).astype('int32')],255,cv2.LINE_AA,4)
+    tree=mt.astype('float32')/255; del mt
+    # under the brow its roots go down, and the roots are the word: each letter is the end of a root, drawn in one stroke with it
+    mw=np.zeros((H,W),'uint8'); L=lambda *a,**k: pen(mw,*a,**k); R=lambda P: wood(mw,[(a,b,c*ROOT) for a,b,c in P],8.); f=FLOW
+    c=26*GIRTH/ROOT; R([(908,430,c),(909,450,c*.98),(905,474,c*.80),(890,491,c*.45)]); R([(908,430,c),(912,452,c*.96),(922,474,c*.80),(944,489,c*.45)]); R([(909,440,c*.9),(911,470,c*.8),(914,496,c*.35)])                     # the foot of the trunk
+    L([(908,446,1,16),(890,478,1,15),(854,496,1,12.5),(802,508,1,9.5),(742,517,1,7.4),(682,526,1,6.4),(624,535,1,6),(566,545,1),(506,552,1),(456,574),(424,616),(428,662),(466,698),(516,728),(548,764),(540,806),(496,832),(434,836),(370,814),(322,776),(290,728)]+([(274,688),(276,646)] if f else []),b=.25,ends=(1,170))      # the long root to the left is the S
+    L([(620,626,.7),(618,598,.8),(596,568,.9),(560,552),(520,550)],a=.5,b=1.,ends=(40,1))                                                  # and its ear
+    L([(842,500,1,8),(790,510,1,8),(742,530,1,8.4),(710,566,1,9.5),(696,614),(687,672),(680,734),(672,790),(654,830),(630,848)],b=.16,ends=(1,105))      # a fork of it stands up as the k
+    L([(681,752),(704,716),(742,676),(780,651),(808,646),(824,655)],a=.6,b=.5,ends=(40,36)); L([(712,708,.5),(734,742),(766,784),(806,815),(850,818),(886,788)],a=.5,b=.25,ends=(50,90))
+    L([(848,676),(858,658),(872,666),(884,702),(904,744),(932,760),(966,738),(999,690)],a=.3,b=1.,ends=(40,1))                             # the middle one is the y
+    L([(912,452,1,18),(922,484,1,16),(946,516,1,12),(978,552,1,10.5),(1002,596,1,11.5),(1011,642),(1004,696),(980,752),(936,808),(876,846),(806,856),(752,842),(720,814),(708,788)],b=.2,ends=(1,170))
+    L([(914,448,1,17),(934,474,1,15),(976,493,1,11),(1022,508,1,9.5),(1060,534,1,9.5),(1080,578,1,11),(1087,630),(1084,690),(1082,744),(1094,792),(1126,810),(1164,792),(1194,752)],b=.22,ends=(1,110))      # the right one the t, and its bar, which goes on into the r
+    L([(1044,678),(1068,662),(1106,655),(1158,656),(1204,646),(1226,654),(1236,690),(1235,744),(1226,796),(1206,836),(1186,852)],a=.3,b=.16,ends=(50,100))
+    L([(1237,750),(1254,702),(1288,664),(1326,650),(1350,660),(1361,684)],a=.6,b=.4,ends=(40,40))                                         # r
+    L([(1376,748),(1426,734),(1470,704),(1478,666),(1448,646),(1410,664),(1386,710),(1386,764),(1414,804),(1462,812),(1512,786),(1548,744)],a=.5,b=1.,ends=(40,1))      # e, e: no two alike
+    L([(1540,752),(1594,738),(1642,704),(1652,660),(1620,636),(1578,654),(1552,704),(1552,764),(1584,810),(1638,820),(1700,794),(1752,742),(1790,682),(1808,630)]+([(1815,588),(1812,552)] if f else []),a=.6,b=.22,ends=(40,190))
+    R([(1036,512,6.5),(1096,514,4.8),(1160,528,3.6),(1216,554,2.6),(1262,596,1.3)]); R([(955,524,6),(942,556,4),(944,590,2.6),(934,624,1.2)]); R([(806,508,6),(764,500,4),(716,494,2.8),(668,496,1.2)]); R([(1118,516,3.6),(1148,542,2.4),(1158,572,1.1)]); R([(884,486,6),(872,520,4),(876,556,2.6),(862,592,1.2)])
+    q=mw[840:1030,1700:1960]; q[:]=cv2.morphologyEx(q,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(27,27)))                        # where roots part, the crotch is round
+    word=mw.astype('float32')/255; del mw; word*=(yy>2*hyy(xx)+4); word=(blur(word,1.5)+.008*tooth); word=sm((word-.5)/.16+.5)
+    paper=np.clip(U(hill,tree),0,1); paper=sm((blur(paper,1.1)+.006*tooth-.5)/.20+.5)
     # what is behind: a warm sheet, a lamp low behind the middle of the word, and the far edge of the paper's own thickness
     lx,ly=(xx-1960)/1250,(yy-1420)/430; lamp=np.exp(-(lx*lx+ly*ly)*.72); sheet=(.56+.72*lamp)*(1+.060*cl-.10*fib+.030*tooth); glow=sheet[...,None]*(V3(1.02,.57,.235)*(1-.7*lamp[...,None])+V3(1.12,.86,.52)*.7*lamp[...,None]); del hill,tree,im,lx,ly,sheet; glow=half(glow); word,paper,lamp=half(word),half(paper),half(lamp)
     # the black sheet: matte, with a tooth the moon finds from above, and lamplight leaking through its thin places
@@ -90,7 +122,7 @@ def draw_plate():                                              # the hill, its t
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import dijkstra
     from scipy.spatial import cKDTree
-    m=cv2.resize(word,(960,540),interpolation=cv2.INTER_AREA)>.35; id_=np.full(m.shape,-1); id_[m]=np.arange(m.sum()); I,J,D=[],[],[]
+    m=cv2.resize(word,(960,540),interpolation=cv2.INTER_AREA)>.30; m=m.astype('uint8'); cv2.line(m,(678,338),(696,354),1,2); m=m>0; id_=np.full(m.shape,-1); id_[m]=np.arange(m.sum()); I,J,D=[],[],[]
     for dy,dx in ((0,1),(1,0),(1,1),(1,-1),(1,2),(2,1),(1,-2),(2,-1)): A_=id_[:540-dy,max(0,-dx):960-max(0,dx)]; B_=id_[dy:,max(0,dx):960+min(0,dx)]; k=(A_>=0)&(B_>=0); I.append(A_[k]); J.append(B_[k]); D.append(np.full(k.sum(),2*math.hypot(dx,dy)))
     g=coo_matrix((np.concatenate(D),(np.concatenate(I),np.concatenate(J))),shape=(m.sum(),)*2).tocsr(); py,px=np.nonzero(m); dist=dijkstra(g,directed=False,indices=int(np.argmin(np.hypot(px-454,py-233)))); ok=np.isfinite(dist)
     yq,xq=np.mgrid[0:540,0:960]; dm=dist[ok][cKDTree(np.c_[px,py][ok]).query(np.c_[xq.ravel(),yq.ravel()])[1]].reshape(540,960); dm=cv2.resize(blur(dm.astype('float32'),2),(1920,1080)); arr=.75+3.55*(dm/float(dist[ok].max()))**.92
@@ -299,7 +331,7 @@ class Raven:
                 cv2.fillPoly(D, [cam(np.array([hip + pv * 3.1, hip * 0.4 + kn * 0.6 + pv * 1.9, kn + th * 0.8 + pv * 0.75, kn + th * 0.8 - pv * 0.75, hip * 0.4 + kn * 0.6 - pv * 1.9, hip - pv * 3.1]))], enc(unit(np.array([-0.2, -0.3, 0.9])), 96 * g, 0), cv2.LINE_8, 4); cv2.line(D, tuple(int(v) for v in q[2]), tuple(int(v) for v in q[3]), enc((-.3, -.2), 120 * g, 70), max(1, int(1.05 * px)), cv2.LINE_8, 4)
                 if A['reach'] > 0.12:
                     for a_, l, x_ in ((-0.9, 3.6, -0.2), (math.pi, 3.0, -1.3), (-0.3, 4.4, 1.3), (0.35, 4.6, 2.9)):                          # each toe goes over the top of the branch and down its near side; the claw hooks under
-                        p_ = np.array([ft, ft + np.array([x_ * 0.55, -0.25, 0.5]), ft + np.array([x_ * 0.95, 0.35, 1.3]), ft + np.array([x_ * 1.05, 1.55, 1.5])]); tip = ft + np.array([x_ * 1.05 - 0.5, 2.75, 1.1]); q_ = cam(p_)
+                        p_ = np.array([ft, ft + np.array([x_ * 0.55, -0.25, 0.5]), ft + np.array([x_ * 0.95, 0.35, 1.3]), ft + np.array([x_ * 1.05, 1.25, 1.5])]); tip = ft + np.array([x_ * 1.05 - 0.4, 2.15, 1.1]); q_ = cam(p_)
                         for n_, w_ in ((0, 1.0), (1, 1.0), (2, 0.88)): cv2.line(D, tuple(int(v) for v in q_[n_]), tuple(int(v) for v in q_[n_ + 1]), enc((-.3, -.45) if n_ < 2 else (-.1, .1), (122 if n_ < 2 else 112) * g, 60 if n_ < 2 else 30), max(1, int(w_ * px)), cv2.LINE_8, 4)
                         cv2.fillPoly(D, [cam(np.array([p_[3] + np.array([-.42, 0, 0]), tip, p_[3] + np.array([.42, 0, 0])]))], enc((-.2, 0), 70 * g, 0), cv2.LINE_8, 4)
         back = G['Rb'][2, 2] > 0.25                                   # do we see its back?
@@ -434,7 +466,7 @@ class Finale:
         elif C is s.still: C = C.copy()
         # the lamp, and its light on the road through the roots
         D = s.wd; L0, sx, sy = s.flame(d); q = d - D['arr']; on = sm((q + .10) / .42); L = on * (L0 + .55 * np.exp(-((q - .16) / .20) ** 2)); em = float(soft((uw - 1.35) / 1.05)); L = np.maximum(L, .62 * em * np.exp(-(D['dm'] / (14 + 26 * em)) ** 2)) if d < 2 else L      # em: the ember that the gathered points make
-        w = D['word']; inner = off(w, 4.5 + sx * .5, 6 + sy * .5) * w; edge = np.clip(w - inner, 0, 1)[..., None]; cast = np.clip(blur(off(w, 10 + sx, 13 + sy), 6), 0, 1); gl = (D['glow'] * (.42 + .58 * cast)[..., None] * (1 - edge) + D['G0'] * edge) * L[..., None]; hot = np.exp(-((q - .10) / .16) ** 2) * on; gl += (hot * .30)[..., None] * (1 - edge) * V3(1.0, .80, .48)
+        w = D['word']; inner = off(w, DEEP * 4.5 + sx * .5 * DEEP, DEEP * 6 + sy * .5 * DEEP) * w; edge = np.clip(w - inner, 0, 1)[..., None]; cast = np.clip(blur(off(w, DEEP * 10 + sx * DEEP, DEEP * 13 + sy * DEEP), 6 * DEEP), 0, 1); gl = (D['glow'] * (.42 + .58 * cast)[..., None] * (1 - edge) + D['G0'] * edge) * L[..., None]; hot = np.exp(-((q - .10) / .16) ** 2) * on; gl += (hot * .30)[..., None] * (1 - edge) * V3(1.0, .80, .48)
         if d > -0.5 or em > 0: lk = np.zeros((270, 480), 'float32'); f_ = np.zeros((H, W), 'float32'); f_[s.wr] = w * L; lk = cv2.resize(blur(cv2.resize(f_, (480, 270), interpolation=cv2.INTER_AREA), 16), (W, H))[s.lr]; C[s.lr] += (lk * .07 * (1 + .9 * z['fib'][s.lr]))[..., None] * V3(1.0, .42, .14)
         gl += (1 - np.clip(L, 0, 1))[..., None] * C[s.wr] * (.90 - .22 * edge); f = np.empty((H, W, 4), 'float32'); f[..., :3] = C * pa[..., None]; f[..., 3] = pa; k = w[..., None]; f[s.wr][..., :3] *= 1 - k; f[s.wr][..., :3] += gl * k
         hs = cv2.resize(blur(cv2.resize(pa, (480, 270), interpolation=cv2.INTER_AREA), 5), (W, H))[:n]; fr *= (1 - .25 * hs * (1 - pa[:n]))[..., None]
